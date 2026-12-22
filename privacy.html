@@ -39,7 +39,7 @@
   <a href="kasa.html" class="legal-back">← Back to Parishkar</a>
 
   <h1 class="legal-title">Privacy <em>Policy</em></h1>
-  <div class="legal-meta">Last updated: 24 September 2026 · Effective immediately</div>
+  <div class="legal-meta">Last updated &amp; reviewed: 23 December 2026 · Effective immediately</div>
 
   <div class="legal-body">
 
@@ -131,11 +131,21 @@
       <li><strong>OpenFreeMap</strong> (map tiles; it sees which area of the map you view) and <strong>MapLibre</strong> (map software, delivered via the unpkg and jsDelivr code servers)</li>
       <li><strong>Google Fonts</strong> (typefaces) — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a></li>
       <li><strong>Cloudflare Turnstile</strong> (spam protection, if enabled) — <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">privacy policy</a></li>
-      <li><strong>Sarvam AI</strong> (the "Ask Parishkar" help chat only) — the questions you type there are sent to Sarvam to write an answer; we keep only a daily count of questions per visitor — <a href="https://www.sarvam.ai/privacy-policy" target="_blank" rel="noopener">privacy policy</a></li>
       <li><strong>Google Vision API</strong> (photo checks, if enabled; receives the photo) — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a></li>
       <li><strong>Your browser's push service</strong> (for example Google, Mozilla or Apple), only if you turn on nearby alerts</li>
     </ul>
     <p>WhatsApp, email and X links open those services only when you choose to use them. None of these services receive your name or contact information from us. The only place we hold such details is the optional Join and Follow forms, stored privately with Supabase.</p>
+
+    <h2>7A. DPDP Act 2023 Role Mapping (Accountability)</h2>
+    <p>Under India's Digital Personal Data Protection Act, 2023, responsibility for personal data on Parishkar is mapped as follows:</p>
+    <table class="legal-table">
+      <thead><tr><th>DPDP Role</th><th>Entity</th><th>Scope &amp; Accountability</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Data Principal</strong></td><td>Citizens &amp; contributors</td><td>Holds rights to access, correction, erasure, consent withdrawal, and grievance redressal.</td></tr>
+        <tr><td><strong>Data Fiduciary</strong></td><td>Parishkar (Platform Administrator)</td><td>Determines purpose and means of processing; enforces lawful use, security controls, 72-hour breach notification, and 15-day grievance redressal.</td></tr>
+        <tr><td><strong>Data Processors</strong></td><td>Supabase (Mumbai DB/Auth/Storage), GitHub Pages (hosting), Resend (Join/Follow email relay), OpenFreeMap / CARTO (map tiles)</td><td>Process data strictly to deliver platform infrastructure; prohibited from repurposing or selling personal data.</td></tr>
+      </tbody>
+    </table>
 
     <h2>8. Your Rights</h2>
     <p>Under India's Digital Personal Data Protection Act, 2023, you have the right to:</p>
@@ -162,6 +172,14 @@
       <li>Automatic deletion of unused uploads.</li>
     </ul>
     <p>However, <strong>no system is completely secure</strong>. While we take reasonable precautions, we cannot guarantee absolute protection against all threats.</p>
+
+    <h2>10A. Personal Data Breach Notification (72-Hour Protocol)</h2>
+    <p>In the event of a confirmed personal data breach affecting stored contact records, coordinator details, or non-public user metadata:</p>
+    <ul>
+      <li><strong>Immediate containment:</strong> Revoke affected credentials/keys and isolate impacted endpoints upon detection.</li>
+      <li><strong>Within 72 hours:</strong> Notify the Data Protection Board of India and any affected Data Principals (where contact details exist) with the nature of the breach, likely impact, and remediation steps, in line with the DPDP Act, 2023.</li>
+      <li><strong>Public disclosure:</strong> Publish a factual post-incident summary on the <a href="changelog.html">Changelog</a> once containment is complete.</li>
+    </ul>
 
     <h2>11. Changes to This Policy</h2>
     <p>We may update this Privacy Policy from time to time. Material changes will be announced on the Platform. Continued use of Parishkar after a policy update constitutes acceptance of the revised terms.</p>

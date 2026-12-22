@@ -52,7 +52,22 @@
     <li>Reports: <code><span class="od-base"></span>/open311/v2/requests.json</code>, with <code>start_date</code>, <code>end_date</code>, <code>status=open|closed</code>, <code>service_code</code> (comma-separated). Without dates: the last 90 days, up to 1000.</li>
     <li>One report: <code><span class="od-base"></span>/open311/v2/requests/&lt;id&gt;.json</code></li>
   </ul>
-  <p>The same numbers as tables, one CSV per table, are on <a href="analytics.html">the numbers page</a>.</p>
+  <p>The same numbers as tables, one CSV per table (UTF-8, CC BY 4.0, photos excluded), are on <a href="analytics.html">the numbers page</a>.</p>
+
+  <h2>Standardized Taxonomy (MoHUA MGR ↔ Open311)</h2>
+  <p>Every report uses a fixed, coded category rather than free-text classification, mapped to India's Ministry of Housing and Urban Affairs (MoHUA) Municipal Grievance Redressal (MGR) domains so data can be compared cleanly across wards and urban local bodies:</p>
+  <div class="od-scroll"><table class="od-table">
+    <thead><tr><th>Open311 <code>service_code</code></th><th>MoHUA MGR Domain</th><th>Target SLA</th><th>Format &amp; Licence</th></tr></thead>
+    <tbody>
+      <tr><td><code>garbage</code></td><td>Solid Waste Management — Garbage / Unclean Spot</td><td>24–48 hours</td><td>JSON / CSV · CC BY 4.0</td></tr>
+      <tr><td><code>dumpsite</code></td><td>Solid Waste Management — Legacy / Bulk Dumpsite</td><td>7–15 days</td><td>JSON / CSV · CC BY 4.0</td></tr>
+      <tr><td><code>drain</code> / <code>waterlogging</code></td><td>Stormwater Drainage &amp; Sewerage</td><td>3–5 days</td><td>JSON / CSV · CC BY 4.0</td></tr>
+      <tr><td><code>road</code> / <code>pothole</code></td><td>Roads, Footpaths &amp; Public Works</td><td>7–15 days</td><td>JSON / CSV · CC BY 4.0</td></tr>
+      <tr><td><code>streetlight</code></td><td>Street Lighting &amp; Electrical</td><td>3–7 days</td><td>JSON / CSV · CC BY 4.0</td></tr>
+      <tr><td><code>water</code></td><td>Drinking Water Supply &amp; Hand Pumps (PHE)</td><td>3–7 days</td><td>JSON / CSV · CC BY 4.0</td></tr>
+      <tr><td><code>toilet</code></td><td>Public Sanitation &amp; Community Toilets</td><td>24–48 hours</td><td>JSON / CSV · CC BY 4.0</td></tr>
+    </tbody>
+  </table></div>
 
   <h2>Maps and people</h2>
   <div class="od-scroll"><table class="od-table">

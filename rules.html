@@ -41,7 +41,7 @@
   <a href="kasa.html" class="legal-back">← Back to Parishkar</a>
 
   <h1 class="legal-title">The <em>rules</em></h1>
-  <div class="legal-meta">Rules as of 14 October 2026 (added rule 19, checking evidence records; the rules after it move down one, so the daily moderator reminder is now rule 20 and who pays is rule 28) · Written for anyone — reporter, moderator, or official — to read and know exactly what's allowed. The mechanics behind these rules are on the <a href="methodology.html">How it works</a> page; this page is the conduct summary.</div>
+  <div class="legal-meta">Last reviewed: 23 December 2026 (added GIGW 3.0 CAP / CRP / CMAP lifecycle governance table) · Written for anyone — reporter, moderator, or official — to read and know exactly what's allowed. The mechanics behind these rules are on the <a href="methodology.html">How it works</a> page; this page is the conduct summary.</div>
 
   <div class="legal-body">
 
@@ -109,6 +109,17 @@
       </tbody>
     </table>
     <p style="font-size:.85rem;color:var(--text-md,inherit);">This table describes the mechanisms as built. If you think one of these has been applied wrongly to your account, write to the <a href="grievance.html">Grievance Officer</a>.</p>
+
+    <h2 id="lifecycle-policies">Information Lifecycle Governance (GIGW 3.0: CAP, CRP &amp; CMAP)</h2>
+    <p>To keep civic data accurate, traceable, and free from stale notices, Parishkar follows three published lifecycle policies aligned with GIGW 3.0:</p>
+    <table class="legal-table">
+      <thead><tr><th>Policy</th><th>Rule &amp; Cadence</th><th>Enforcement</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Content Archival Policy (CAP)</strong></td><td>Resolved reports remain on the live map for <strong>90 days</strong>, then archive permanently to the public record (<a href="record.html">The record</a> &amp; <a href="open-data.html">Open311/CSV</a>). Expired civic events and notices move off active lists automatically. Removed/takedown items are preserved privately for <strong>180 days</strong> per IT Rules 2021, then purged.</td><td>Automated database retention job (<code>kasa_retention_tick</code>) &amp; daily SHA-256 record snapshots.</td></tr>
+        <tr><td><strong>Content Review Policy (CRP)</strong></td><td><strong>Live reports &amp; queue:</strong> continuous moderation (3-day escalation reminder). <strong>Helplines, BDO/ward rosters &amp; MP/MLA data:</strong> reviewed quarterly or on official notification. <strong>Privacy, Terms &amp; Rules:</strong> reviewed semi-annually with visible review dates.</td><td>Public correction links on every page + tracked updates in <a href="changelog.html">Changelog</a>.</td></tr>
+        <tr><td><strong>Contribution, Moderation &amp; Approval Policy (CMAP)</strong></td><td>All public writes pass through server-validated <code>SECURITY DEFINER</code> functions; direct client table writes are blocked. Citizen reports are immutable once filed. Sensitive named records require dual-moderator review and documentary proof.</td><td>PostgreSQL Row Level Security + append-only <code>audit_log</code> verified in automated CI tests.</td></tr>
+      </tbody>
+    </table>
 
     <h2>The principle behind all the rules</h2>
     <p>What you file becomes part of a permanent, public document about West Bengal — one that will outlive this platform, this phone, and probably all of us. It's the only record of its kind for this state. Every rule exists to protect that record: to keep it accurate, permanent, and free from manipulation. Break the rules, and you break the record. Follow them, and you help build something that matters for years, not just for one complaint.</p>
