@@ -289,3 +289,52 @@ body[data-app-layout] .k-map-pill {
     transition: none !important;
   }
 }
+
+/* ── Namma Kasa Map-First HUD Polish (Civic Blue Liquid Glass) ── */
+.k-map-topbar {
+  gap: 0.42rem !important;
+  padding: 0.55rem 0.65rem !important;
+}
+.k-filter-toggle,
+.k-nearby-btn,
+.k-view-toggle,
+.k-filter-select {
+  border-radius: 999px !important;
+  box-shadow: var(--glass-highlight), 0 4px 14px rgba(15, 23, 42, 0.08) !important;
+}
+.k-view-btn.k-view-active,
+.k-nearby-btn[aria-pressed="true"],
+.k-filter-toggle[aria-expanded="true"] {
+  background: var(--glass-cta-bg) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+.k-nav-cta {
+  background: var(--glass-cta-bg) !important;
+  box-shadow: var(--glass-cta-highlight), 0 6px 18px rgba(0, 102, 204, 0.28) !important;
+  border-radius: 999px !important;
+}
+.k-map-pill {
+  border-radius: 999px !important;
+  box-shadow: var(--glass-highlight), var(--glass-shadow) !important;
+}
+.k-drawer {
+  border-radius: 20px 0 0 20px !important;
+  box-shadow: var(--glass-highlight), -14px 0 42px rgba(15, 23, 42, 0.18) !important;
+}
+.k-drawer-item {
+  border-radius: 14px !important;
+  transition: transform 0.18s var(--glass-spring), background 0.18s ease !important;
+}
+.k-drawer-item:hover {
+  transform: translateX(2px);
+}
+@media (max-width: 720px) {
+  .k-map-topbar {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .k-map-topbar::-webkit-scrollbar { display: none; }
+}
