@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://archiboltmusk.github.io/parishkar/og-bengal.jpg">
 <meta property="og:url" content="https://archiboltmusk.github.io/parishkar/works.html">
 <link rel="canonical" href="https://archiboltmusk.github.io/parishkar/works.html">
-<meta name="theme-color" content="#0a0805">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23DD3333' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23DD3333' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23DD3333'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1D70B8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%231D70B8' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%231D70B8' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%231D70B8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cnmikcyvyamplbldiivp.supabase.co" crossorigin>
@@ -21,46 +21,53 @@
 <link rel="stylesheet" href="kasa.css">
 <style>
   .an-wrap{max-width:1480px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,4rem) 7rem;}
-  .an-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;margin-bottom:2.4rem;}
+  .an-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;margin-bottom:2rem;}
   .an-title{font-family:var(--serif);font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:700;color:var(--cream);letter-spacing:-.02em;line-height:1.05;}
   .an-title em{font-style:italic;color:var(--amber);}
   .an-sub{margin-top:.8rem;color:var(--text-md);max-width:680px;line-height:1.6;}
   .an-meta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--text-lo);}
-  .an-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
-  .an-tile{background:var(--ink);padding:1.6rem 1.4rem;}
-  .an-tile-n{font-family:var(--serif);font-size:clamp(2rem,3.4vw,2.8rem);font-weight:700;color:var(--cream);line-height:1;}
-  .an-tile-l{margin-top:.6rem;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-md);}
+  .wk-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.05rem;}
+  .an-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--pk-border,var(--border));border:1px solid var(--pk-border,var(--border));border-radius:16px;overflow:hidden;}
+  .an-tile{background:var(--pk-surface,var(--ink));padding:1.45rem 1.35rem;}
+  .an-tile-n{font-family:var(--serif);font-size:clamp(2rem,3.4vw,2.6rem);font-weight:700;color:var(--cream);line-height:1;font-variant-numeric:tabular-nums;}
+  .an-tile-l{margin-top:.55rem;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-md);}
   .an-tile-s{margin-top:.35rem;font-size:.82rem;color:var(--text-lo);}
   .an-grid{display:grid;grid-template-columns:1fr;gap:1.4rem;margin-top:1.4rem;}
-  .an-card{background:rgba(var(--cream-rgb),.02);border:1px solid var(--border);border-radius:6px;padding:1.4rem 1.5rem;min-width:0;}
+  .an-card{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.45rem 1.55rem;min-width:0;}
   .an-card h2{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--cream);}
-  .an-card-sub{margin-top:.3rem;font-size:.86rem;color:var(--text-md);}
+  .an-card-sub{margin-top:.3rem;font-size:.86rem;color:var(--text-md);line-height:1.55;}
   .an-table-wrap{margin-top:1rem;overflow-x:auto;}
   .an-table{width:100%;border-collapse:collapse;font-size:.9rem;}
-  .an-table th,.an-table td{padding:.6rem .55rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;color:var(--text-hi);}
+  .an-table th,.an-table td{padding:.65rem .55rem;border-bottom:1px solid var(--pk-border,var(--border));text-align:left;vertical-align:top;color:var(--text-hi);}
   .an-table th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-md);font-weight:500;white-space:nowrap;}
   .an-table a{color:var(--amber);}
-  .an-table tr:target td{background:rgba(221,51,51,.08);}
+  .an-table tr:target td{background:rgba(29,112,184,.12);}
   .an-empty{padding:1.6rem 0 .4rem;color:var(--text-lo);font-family:var(--mono);font-size:12px;}
   .an-empty a{color:var(--amber);}
-  .an-footer{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .an-footer{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
   .an-footer a{color:var(--amber);}
-  .wk-thumb{display:block;width:88px;height:66px;object-fit:cover;border-radius:4px;border:1px solid var(--border);}
+  .wk-thumb{display:block;width:88px;height:66px;object-fit:cover;border-radius:8px;border:1px solid var(--pk-border,var(--border));}
   .wk-small{display:block;margin-top:.25rem;font-size:.82rem;color:var(--text-md);}
-  .ad-ok{color:#7fbf7f;} .ad-over{color:var(--text-lo);}
+  .ad-ok{color:#15803d;font-weight:600;}
+  :root[data-theme="dark"] .ad-ok{color:#7fbf7f;}
+  .ad-over{color:var(--text-lo);}
   .ad-steps{margin-top:1rem;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
-  .ad-steps div{border:1px solid var(--border);border-radius:6px;padding:1rem 1.1rem;color:var(--text-md);font-size:.9rem;line-height:1.55;}
+  .ad-steps div{border:1px solid var(--pk-border,var(--border));background:var(--pk-surface-2,transparent);border-radius:12px;padding:1rem 1.1rem;color:var(--text-md);font-size:.9rem;line-height:1.55;}
   .ad-steps b{display:block;color:var(--cream);font-family:var(--serif);font-size:1.05rem;margin-bottom:.25rem;}
   .ad-steps a{color:var(--amber);}
   .dg-law{color:var(--text-md);line-height:1.6;font-size:.92rem;}
   .dg-law h3{margin-top:1.2rem;font-family:var(--serif);font-size:1.1rem;color:var(--cream);}
-  .dg-law blockquote{margin:.6rem 0;padding:.4rem .9rem;border-left:2px solid var(--amber);color:var(--text-hi);font-style:italic;}
+  .dg-law blockquote{margin:.6rem 0;padding:.45rem .95rem;border-left:3px solid var(--amber);color:var(--text-hi);font-style:italic;}
   .dg-law a{color:var(--amber);}
-  .dg-form{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:1rem;}
+  .dg-form{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:1rem;}
   .dg-form label{display:flex;flex-direction:column;gap:.3rem;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-md);}
-  .dg-form input,.dg-form select{background:var(--ink);border:1px solid var(--border2);border-radius:4px;padding:.55rem .6rem;color:var(--text-hi);font:inherit;font-size:.92rem;text-transform:none;letter-spacing:0;min-width:0;}
-  #wk-rti{width:100%;min-height:420px;margin-top:1rem;background:var(--ink);border:1px solid var(--border2);border-radius:6px;padding:1rem;color:var(--text-hi);font:inherit;font-size:.9rem;line-height:1.55;}
-  .dg-btn{margin-top:.8rem;display:inline-block;background:var(--amber);color:var(--ink);border:0;border-radius:4px;padding:.6rem 1rem;font-family:var(--mono);font-size:12px;letter-spacing:.06em;cursor:pointer;text-decoration:none;}
+  .dg-form input,.dg-form select{background:var(--pk-surface-2,var(--ink));border:1px solid var(--pk-border,var(--border2));border-radius:10px;padding:.58rem .75rem;color:var(--text-hi);font:inherit;font-size:.92rem;text-transform:none;letter-spacing:0;min-width:0;}
+  .dg-form input:focus-visible,.dg-form select:focus-visible,#wk-rti:focus-visible,.dg-btn:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
+  #wk-rti{width:100%;min-height:420px;margin-top:1rem;background:var(--pk-surface-2,var(--ink));border:1px solid var(--pk-border,var(--border2));border-radius:12px;padding:1rem 1.1rem;color:var(--text-hi);font:inherit;font-size:.9rem;line-height:1.55;}
+  .dg-btn{background:var(--amber);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.58rem 1.15rem;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;transition:opacity .15s,border-color .15s;}
+  .dg-btn:hover{opacity:.92;}
+  .dg-btn-sec{background:var(--pk-surface,rgba(var(--cream-rgb),.04));color:var(--text-hi);border-color:var(--pk-border,var(--border));}
+  .dg-btn-sec:hover{opacity:1;border-color:var(--amber);color:var(--amber);}
   @media(max-width:600px){.an-tiles{grid-template-columns:1fr 1fr;}.an-tile{padding:1.2rem 1rem;}.an-card{padding:1.1rem 1rem;}.an-table{font-size:.84rem;}.an-table th,.an-table td{padding:.5rem .4rem;}}
 </style>
 <script src="bug-report.js"></script>
@@ -85,6 +92,12 @@
     <div>
       <h1 class="an-title">Public works: <em>who must fix it, free</em></h1>
       <p class="an-sub">When a government road, drain or building is finished, the contractor stays responsible for its defects for a fixed time, the defect liability period. If it cracks, sinks or leaks in that time, the contractor must repair it at their own cost. The board at the site often says who did the work and how long that period is. This page keeps those boards, shows which works are still covered, and gives you an RTI request for the work's papers.</p>
+      <div class="wk-actions">
+        <a href="kasa.html?work=1" class="dg-btn">+ Record a works board →</a>
+        <a href="#clues" class="dg-btn dg-btn-sec">Missing Clues ↓</a>
+        <a href="#rti" class="dg-btn dg-btn-sec">Ask by RTI ↓</a>
+        <a href="case.html" class="dg-btn dg-btn-sec">Track Case →</a>
+      </div>
     </div>
     <div class="an-meta"><span id="wk-updated">Loading…</span></div>
   </div>
@@ -148,13 +161,21 @@
         <label>Your address<input id="wk-f-addr" maxlength="160"></label>
       </div>
       <textarea id="wk-rti" readonly></textarea>
-      <button type="button" class="dg-btn" id="wk-copy">Copy the request</button>
+      <div class="wk-actions">
+        <button type="button" class="dg-btn" id="wk-copy">Copy the request</button>
+        <a href="rti-letter.html" class="dg-btn dg-btn-sec">Custom RTI Generator →</a>
+        <a href="rti-vault.html" class="dg-btn dg-btn-sec">RTI Reply Vault →</a>
+      </div>
     </section>
   </div>
 
   <div class="an-footer">
     <a href="kasa.html">Report map</a>
+    <a href="ward.html">Ward Scorecards</a>
+    <a href="municipality.html">Municipality</a>
     <a href="adopt.html">Adopted spots</a>
+    <a href="case.html">Track Case</a>
+    <a href="escalate.html">Escalate</a>
     <a href="analytics.html">Analytics</a>
     <a href="changelog.html">What's new</a>
     <a href="terms.html">Terms</a>
