@@ -219,6 +219,52 @@ button, input {
   margin-top: 1.9rem;
 }
 
+/* Namma Kasa-style 4-tile Quick Hub */
+.quick-hub {
+  margin-top: 1.65rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.quick-tile {
+  background: var(--ink-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--cream);
+  transition: border-color 0.14s ease, transform 0.14s ease, background 0.14s ease;
+}
+
+.quick-tile:hover {
+  border-color: var(--amber);
+  background: var(--ink-3);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.qt-k {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.quick-tile strong {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.qt-s {
+  font-size: 0.8rem;
+  color: var(--text-lo);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
