@@ -1607,7 +1607,7 @@ async function addDistrictLayers(){
   // each district's detailed outlines take over from zoom 8).
   mainMap.addSource('wb-blocks', { type: 'geojson', data: 'places/wb_blocks.geojson' });
   mainMap.addLayer({ id: 'wb-blocks-line', type: 'line', source: 'wb-blocks', maxzoom: WB_LOCAL_ZOOM,
-    paint: { 'line-color': '#6db88a', 'line-opacity': .35, 'line-width': 1, 'line-dasharray': [3, 2] } }, 'clusters');
+    paint: { 'line-color': daylightMap ? '#a16207' : '#facc15', 'line-opacity': .35, 'line-width': 1, 'line-dasharray': [3, 2] } }, 'clusters');
   mainMap.addLayer({ id: 'wb-blocks-label', type: 'symbol', source: 'wb-blocks', minzoom: WB_LOCAL_ZOOM, maxzoom: 12,
     layout: { 'text-field': ['get', 'block'], 'text-size': 11, 'text-font': ['Noto Sans Regular'] },
     paint: { 'text-color': TXT_GREEN, 'text-opacity': LABEL_OP(.7), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');

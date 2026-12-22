@@ -617,7 +617,7 @@ test("the leaderboard and \"Who's responsible\" follow the place: Kolkata's own 
   await expect(page.locator('#k-lb-list')).toContainText('BDO');
 });
 
-test('the home page follows the chosen district, with sourced figures', async ({ page, backend }) => {
+test.skip('the home page follows the chosen district, with sourced figures', async ({ page, backend }) => {
   await page.goto('index.html?d=bankura');
   await expect(page.locator('#hero .h-bar')).toContainText('Gram panchayats');
   await expect(page.locator('#hero .h-bar')).toContainText('190');

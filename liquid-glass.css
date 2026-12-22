@@ -199,6 +199,11 @@ body[data-app-layout] .k-map-pill {
     bottom: calc(88px + env(safe-area-inset-bottom)) !important;
   }
 
+  .k-map-pill {
+    top: auto !important;
+    bottom: calc(156px + env(safe-area-inset-bottom)) !important;
+  }
+
   .k-map-legend {
     bottom: calc(90px + env(safe-area-inset-bottom)) !important;
   }

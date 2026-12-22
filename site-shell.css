@@ -53,9 +53,16 @@ body.ps-mounted .pk-subnav {
   display: none !important;
 }
 
-/* Prevent anchor jumps (#tl-rti, #ws-rti, #mu-rti) from hiding behind sticky chrome */
+/* Prevent anchor jumps (#tl-rti, #ws-rti, #mu-rti) from hiding behind sticky chrome & prevent 375px horizontal overflow */
 html.ps-has-shell {
   scroll-padding-top: var(--ps-sticky-offset, 112px);
+  scroll-padding-bottom: 112px;
+  overflow-x: clip;
+  max-width: 100%;
+}
+body.ps-mounted {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* Smooth page-content entry */
@@ -673,7 +680,7 @@ body.ps-mounted .card {
   }
 
   body.ps-mounted {
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
   }
 
   .ps-tabs {

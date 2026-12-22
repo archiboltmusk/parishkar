@@ -311,8 +311,8 @@
       }
     }
 
-    // Sync or mount EN/BN/HI language switcher
-    var existingLang = document.querySelector('.pl-lang');
+    // Sync or mount EN/BN/HI language switcher (hoist .pl-lang, .cm-lang, or .pr-lang out of hidden nav)
+    var existingLang = document.querySelector('.pl-lang, .cm-lang, .pr-lang');
     var actions = document.getElementById('psActions');
     if (existingLang && actions) {
       actions.prepend(existingLang);
