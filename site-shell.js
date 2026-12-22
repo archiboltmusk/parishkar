@@ -1,6 +1,6 @@
-/* Unified Liquid Glass App Shell & Tabbed Hub System for Parishkar subpages.
- * Phase 3: Consolidates subpages into 7 cohesive tabbed hubs with active-parent
- * highlighting, contextual Case action bar, and streamlined More drawer.
+/* Unified Liquid Glass App Shell, Tabbed Hubs & Trilingual (EN/BN/HI) Chrome for Parishkar.
+ * Keeps top nav, 7 segmented hub bars, mobile bottom tab bar, More drawer,
+ * Light/Dark theme, and EN/বাংলা/हिन्दी language synced across all 39 subpages.
  */
 (function () {
   if (window.__PARISHKAR_SHELL__) return;
@@ -8,84 +8,153 @@
   if (path === 'kasa.html' || path === 'og-card.html') return;
   window.__PARISHKAR_SHELL__ = true;
 
+  var I18N = {
+    en: {
+      brand: 'Parishkar',
+      nav_map: 'Map', nav_wards: 'Wards', nav_analytics: 'Analytics', nav_communities: 'Communities', nav_track: 'Track',
+      cta_report: 'Report →', tab_report: 'Report', btn_more: 'More', drawer_title: 'Parishkar Hubs',
+      offline: 'Offline — showing cached page',
+      hub_accountability: 'Accountability', hub_stats: 'Data & Stats', hub_action: 'Track & Escalate',
+      hub_community: 'Community', hub_layers: 'Civic Layers', hub_admin: 'Operations', hub_about: 'About',
+      t_wards: 'Wards', t_municipality: 'Municipality', t_mp: 'MP & MLA', t_offices: 'Offices',
+      t_promises: 'Promises', t_works: 'Public Works', t_money: 'Tax & Spending',
+      t_overview: 'Overview', t_districts: 'Districts', t_profile: 'District Profile', t_record: 'Public Record', t_opendata: 'Open Data',
+      t_case: 'Track Case', t_escalate: 'Escalate', t_rtiletter: 'Draft RTI', t_rti: 'RTI Tracker', t_helplines: 'Helplines',
+      t_groups: 'Groups', t_demands: 'Public Demands', t_adopt: 'Adopt a Spot', t_digest: 'Weekly Digest', t_calendar: 'Civic Calendar',
+      t_toilets: 'Public Toilets', t_waste: 'Waste', t_schools: 'Schools', t_addtown: 'Add Your Town',
+      t_mod: 'Moderation', t_partner: 'Partner Queue',
+      t_blueprint: 'Blueprint', t_how: 'How It Works', t_rules: 'Rules', t_grievance: 'Grievance', t_privacy: 'Privacy', t_terms: 'Terms', t_changelog: 'Changelog',
+      case_title: 'Still unresolved past the fix date?', case_sub: 'Take official next steps using this case record.',
+      grp_layers: 'Civic Layers', grp_about: 'About & Governance'
+    },
+    bn: {
+      brand: 'পরিষ্কার',
+      nav_map: 'মানচিত্র', nav_wards: 'ওয়ার্ড', nav_analytics: 'পরিসংখ্যান', nav_communities: 'স্বেচ্ছাসেবক', nav_track: 'ট্র্যাক',
+      cta_report: 'রিপোর্ট →', tab_report: 'রিপোর্ট', btn_more: 'আরও', drawer_title: 'পরিষ্কার মেনু',
+      offline: 'অফলাইন — সংরক্ষিত পাতা দেখাচ্ছে',
+      hub_accountability: 'জবাবদিহি', hub_stats: 'তথ্য ও পরিসংখ্যান', hub_action: 'ট্র্যাক ও পদক্ষেপ',
+      hub_community: 'সমাজ ও দল', hub_layers: 'নাগরিক পরিষেবা', hub_admin: 'পরিচালনা', hub_about: 'পরিচিতি',
+      t_wards: 'ওয়ার্ড', t_municipality: 'পৌরসভা', t_mp: 'সাংসদ ও বিধায়ক', t_offices: 'দপ্তর',
+      t_promises: 'প্রতিশ্রুতি', t_works: 'সরকারি কাজ', t_money: 'কর ও ব্যয়',
+      t_overview: 'সারসংক্ষেপ', t_districts: 'জেলা তুলনা', t_profile: 'জেলা তথ্য', t_record: 'সরকারি নথি', t_opendata: 'ওপেন ডেটা',
+      t_case: 'কেস ট্র্যাক', t_escalate: 'ঊর্ধ্বতন অভিযোগ', t_rtiletter: 'RTI চিঠি', t_rti: 'RTI ট্র্যাকার', t_helplines: 'হেল্পলাইন',
+      t_groups: 'দলসমূহ', t_demands: 'নাগরিক দাবি', t_adopt: 'এলাকা দত্তক', t_digest: 'সাপ্তাহিক সারাংশ', t_calendar: 'নাগরিক ক্যালেন্ডার',
+      t_toilets: 'পাবলিক টয়লেট', t_waste: 'বর্জ্য ব্যবস্থাপনা', t_schools: 'বিদ্যালয়', t_addtown: 'শহর যোগ করুন',
+      t_mod: 'মডারেশন', t_partner: 'অফিসার কিউ',
+      t_blueprint: 'পরিকল্পনা', t_how: 'কীভাবে কাজ করে', t_rules: 'নিয়মাবলি', t_grievance: 'অভিযোগ আধিকারিক', t_privacy: 'গোপনীয়তা', t_terms: 'শর্তাবলি', t_changelog: 'পরিবর্তন তালিকা',
+      case_title: 'নির্ধারিত তারিখের পরেও সমাধান হয়নি?', case_sub: 'এই নথি ব্যবহার করে পরবর্তী সরকারি পদক্ষেপ নিন।',
+      grp_layers: 'নাগরিক পরিষেবা', grp_about: 'পরিচিতি ও নিয়ম'
+    },
+    hi: {
+      brand: 'परिष्कार',
+      nav_map: 'नक्शा', nav_wards: 'वार्ड', nav_analytics: 'आंकड़े', nav_communities: 'समुदाय', nav_track: 'ट्रैक',
+      cta_report: 'रिपोर्ट →', tab_report: 'रिपोर्ट', btn_more: 'और', drawer_title: 'परिष्कार मेन्यू',
+      offline: 'ऑफ़लाइन — सहेजा गया पेज दिख रहा है',
+      hub_accountability: 'जवाबदेही', hub_stats: 'डेटा और आंकड़े', hub_action: 'ट्रैक और कार्रवाई',
+      hub_community: 'समुदाय', hub_layers: 'नागरिक सेवाएं', hub_admin: 'संचालन', hub_about: 'परिचय',
+      t_wards: 'वार्ड', t_municipality: 'नगरपालिका', t_mp: 'सांसद और विधायक', t_offices: 'कार्यालय',
+      t_promises: 'वादे', t_works: 'सरकारी काम', t_money: 'कर और खर्च',
+      t_overview: 'सारांश', t_districts: 'ज़िले', t_profile: 'ज़िला प्रोफ़ाइल', t_record: 'सार्वजनिक रिकॉर्ड', t_opendata: 'ओपन डेटा',
+      t_case: 'केस ट्रैक', t_escalate: 'उच्च शिकायत', t_rtiletter: 'RTI पत्र', t_rti: 'RTI ट्रैकर', t_helplines: 'हेल्पलाइन',
+      t_groups: 'समूह', t_demands: 'जन मांगें', t_adopt: 'स्थान गोद लें', t_digest: 'साप्ताहिक सार', t_calendar: 'नागरिक कैलेंडर',
+      t_toilets: 'सार्वजनिक शौचालय', t_waste: 'कचरा प्रबंधन', t_schools: 'स्कूल', t_addtown: 'शहर जोड़ें',
+      t_mod: 'मॉडरेशन', t_partner: 'अधिकारी कतार',
+      t_blueprint: 'ब्लूप्रिंट', t_how: 'कैसे काम करता है', t_rules: 'नियम', t_grievance: 'शिकायत अधिकारी', t_privacy: 'गोपनीयता', t_terms: 'शर्तें', t_changelog: 'बदलाव लॉग',
+      case_title: 'तय तारीख के बाद भी समाधान नहीं हुआ?', case_sub: 'इस रिकॉर्ड के साथ अगला आधिकारिक कदम उठाएं।',
+      grp_layers: 'नागरिक सेवाएं', grp_about: 'परिचय और नियम'
+    }
+  };
+
+  function getLang() {
+    try {
+      var l = localStorage.getItem('kasa_lang') || 'en';
+      return I18N[l] ? l : 'en';
+    } catch (e) { return 'en'; }
+  }
+
+  function tr(key) {
+    var l = getLang();
+    return (I18N[l] && I18N[l][key]) || I18N.en[key] || key;
+  }
+
   var PRIMARY = [
-    { href: 'kasa.html', label: 'Map', hub: 'map' },
-    { href: 'ward.html', label: 'Wards', hub: 'accountability' },
-    { href: 'analytics.html', label: 'Analytics', hub: 'stats' },
-    { href: 'communities.html', label: 'Communities', hub: 'community' },
-    { href: 'case.html', label: 'Track', hub: 'action' }
+    { href: 'kasa.html', k: 'nav_map', hub: 'map' },
+    { href: 'ward.html', k: 'nav_wards', hub: 'accountability' },
+    { href: 'analytics.html', k: 'nav_analytics', hub: 'stats' },
+    { href: 'communities.html', k: 'nav_communities', hub: 'community' },
+    { href: 'case.html', k: 'nav_track', hub: 'action' }
   ];
 
   var HUBS = {
     accountability: {
-      kicker: 'Accountability',
+      k: 'hub_accountability',
       tabs: [
-        { href: 'ward.html', label: 'Wards' },
-        { href: 'municipality.html', label: 'Municipality' },
-        { href: 'mp.html', label: 'MP & MLA' },
-        { href: 'offices.html', label: 'Offices' },
-        { href: 'promises.html', label: 'Promises' },
-        { href: 'works.html', label: 'Public Works' },
-        { href: 'money.html', label: 'Tax & Spending' }
+        { href: 'ward.html', k: 't_wards' },
+        { href: 'municipality.html', k: 't_municipality' },
+        { href: 'mp.html', k: 't_mp' },
+        { href: 'offices.html', k: 't_offices' },
+        { href: 'promises.html', k: 't_promises' },
+        { href: 'works.html', k: 't_works' },
+        { href: 'money.html', k: 't_money' }
       ]
     },
     stats: {
-      kicker: 'Data & Stats',
+      k: 'hub_stats',
       tabs: [
-        { href: 'analytics.html', label: 'Overview' },
-        { href: 'districts.html', label: 'Districts' },
-        { href: 'data.html', label: 'District Profile' },
-        { href: 'record.html', label: 'Public Record' },
-        { href: 'open-data.html', label: 'Open Data' }
+        { href: 'analytics.html', k: 't_overview' },
+        { href: 'districts.html', k: 't_districts' },
+        { href: 'data.html', k: 't_profile' },
+        { href: 'record.html', k: 't_record' },
+        { href: 'open-data.html', k: 't_opendata' }
       ]
     },
     action: {
-      kicker: 'Track & Escalate',
+      k: 'hub_action',
       tabs: [
-        { href: 'case.html', label: 'Track Case' },
-        { href: 'escalate.html', label: 'Escalate' },
-        { href: 'rti-letter.html', label: 'Draft RTI' },
-        { href: 'rti.html', label: 'RTI Tracker' },
-        { href: 'helplines.html', label: 'Helplines' }
+        { href: 'case.html', k: 't_case' },
+        { href: 'escalate.html', k: 't_escalate' },
+        { href: 'rti-letter.html', k: 't_rtiletter' },
+        { href: 'rti.html', k: 't_rti' },
+        { href: 'helplines.html', k: 't_helplines' }
       ]
     },
     community: {
-      kicker: 'Community',
+      k: 'hub_community',
       tabs: [
-        { href: 'communities.html', label: 'Groups' },
-        { href: 'noticeboard.html', label: 'Public Demands' },
-        { href: 'adopt.html', label: 'Adopt a Spot' },
-        { href: 'digest.html', label: 'Weekly Digest' },
-        { href: 'calendar.html', label: 'Civic Calendar' }
+        { href: 'communities.html', k: 't_groups' },
+        { href: 'noticeboard.html', k: 't_demands' },
+        { href: 'adopt.html', k: 't_adopt' },
+        { href: 'digest.html', k: 't_digest' },
+        { href: 'calendar.html', k: 't_calendar' }
       ]
     },
     layers: {
-      kicker: 'Civic Layers',
+      k: 'hub_layers',
       tabs: [
-        { href: 'toilets.html', label: 'Public Toilets' },
-        { href: 'waste.html', label: 'Waste' },
-        { href: 'schools.html', label: 'Schools' },
-        { href: 'add-town.html', label: 'Add Your Town' }
+        { href: 'toilets.html', k: 't_toilets' },
+        { href: 'waste.html', k: 't_waste' },
+        { href: 'schools.html', k: 't_schools' },
+        { href: 'add-town.html', k: 't_addtown' }
       ]
     },
     admin: {
-      kicker: 'Operations',
+      k: 'hub_admin',
       tabs: [
-        { href: 'admin.html', label: 'Moderation' },
-        { href: 'partner.html', label: 'Partner Queue' }
+        { href: 'admin.html', k: 't_mod' },
+        { href: 'partner.html', k: 't_partner' }
       ]
     },
     about: {
-      kicker: 'About',
+      k: 'hub_about',
       tabs: [
-        { href: 'index.html', label: 'Overview' },
-        { href: 'blueprint.html', label: 'Blueprint' },
-        { href: 'methodology.html', label: 'How It Works' },
-        { href: 'rules.html', label: 'Rules' },
-        { href: 'grievance.html', label: 'Grievance' },
-        { href: 'privacy.html', label: 'Privacy' },
-        { href: 'terms.html', label: 'Terms' },
-        { href: 'changelog.html', label: 'Changelog' }
+        { href: 'index.html', k: 't_overview' },
+        { href: 'blueprint.html', k: 't_blueprint' },
+        { href: 'methodology.html', k: 't_how' },
+        { href: 'rules.html', k: 't_rules' },
+        { href: 'grievance.html', k: 't_grievance' },
+        { href: 'privacy.html', k: 't_privacy' },
+        { href: 'terms.html', k: 't_terms' },
+        { href: 'changelog.html', k: 't_changelog' }
       ]
     }
   };
@@ -105,29 +174,29 @@
   var activeHubKey = findActiveHub(path);
 
   var DRAWER_HUB_CARDS = [
-    { href: 'ward.html', icon: '📊', title: 'Accountability', sub: 'Wards, MP, Works, Money' },
-    { href: 'analytics.html', icon: '📈', title: 'Data & Stats', sub: 'Districts, Record, Open Data' },
-    { href: 'escalate.html', icon: '⚖️', title: 'Take Action', sub: 'Escalate, RTI, Helplines' },
-    { href: 'communities.html', icon: '🤝', title: 'Communities', sub: 'Groups, Demands, Digest' }
+    { href: 'ward.html', icon: '📊', k: 'hub_accountability', sub: 'Wards, MP, Works, Money' },
+    { href: 'analytics.html', icon: '📈', k: 'hub_stats', sub: 'Districts, Record, Open Data' },
+    { href: 'escalate.html', icon: '⚖️', k: 'hub_action', sub: 'Escalate, RTI, Helplines' },
+    { href: 'communities.html', icon: '🤝', k: 'hub_community', sub: 'Groups, Demands, Digest' }
   ];
 
   var DRAWER_GROUPS = [
     {
-      label: 'Civic Layers',
+      k: 'grp_layers',
       items: [
-        { href: 'toilets.html', title: 'Public Toilets', sub: 'Usability checks & RTI status' },
-        { href: 'waste.html', title: 'Waste Management', sub: 'Where the town’s waste goes' },
-        { href: 'schools.html', title: 'Schools', sub: 'Resident-verified school checks' },
-        { href: 'add-town.html', title: 'Add Your Town', sub: 'Expand Parishkar to a new town' }
+        { href: 'toilets.html', k: 't_toilets', sub: 'Usability checks & RTI status' },
+        { href: 'waste.html', k: 't_waste', sub: 'Where the town’s waste goes' },
+        { href: 'schools.html', k: 't_schools', sub: 'Resident-verified school checks' },
+        { href: 'add-town.html', k: 't_addtown', sub: 'Expand Parishkar to a new town' }
       ]
     },
     {
-      label: 'About & Governance',
+      k: 'grp_about',
       items: [
-        { href: 'index.html', title: 'Home & Overview', sub: 'About Parishkar' },
-        { href: 'methodology.html', title: 'How It Works', sub: 'Verification & SLA rules' },
-        { href: 'rules.html', title: 'Rules & Governance', sub: 'Community rules, Privacy & Terms' },
-        { href: 'changelog.html', title: 'Changelog', sub: 'Release & feature history' }
+        { href: 'index.html', k: 't_overview', sub: 'About Parishkar' },
+        { href: 'methodology.html', k: 't_how', sub: 'Verification & SLA rules' },
+        { href: 'rules.html', k: 't_rules', sub: 'Community rules, Privacy & Terms' },
+        { href: 'changelog.html', k: 't_changelog', sub: 'Release & feature history' }
       ]
     }
   ];
@@ -150,11 +219,25 @@
     }
   }
 
+  function applyShellLang(lang) {
+    if (!I18N[lang]) lang = 'en';
+    document.documentElement.lang = lang;
+    var nodes = document.querySelectorAll('[data-ps-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-ps-i18n');
+      nodes[i].textContent = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+    }
+    var langBtns = document.querySelectorAll('.ps-lang button[data-ps-lang]');
+    for (var j = 0; j < langBtns.length; j++) {
+      langBtns[j].setAttribute('aria-pressed', String(langBtns[j].getAttribute('data-ps-lang') === lang));
+    }
+  }
+
   function mount() {
     if (!document.body) return;
     document.body.classList.add('ps-mounted');
 
-    // 1. Top Liquid Glass Navigation Bar (keeps parent Hub highlighted!)
+    // 1. Top Liquid Glass Navigation Bar
     var nav = document.createElement('nav');
     nav.className = 'ps-nav';
     nav.setAttribute('aria-label', 'Primary');
@@ -162,20 +245,20 @@
     var linksHtml = PRIMARY.map(function (item) {
       var isCurrent = item.href === path || (activeHubKey && item.hub === activeHubKey);
       var active = isCurrent ? ' aria-current="page"' : '';
-      return '<a class="ps-link" href="' + item.href + '"' + active + '>' + item.label + '</a>';
+      return '<a class="ps-link" href="' + item.href + '"' + active + ' data-ps-i18n="' + item.k + '">' + tr(item.k) + '</a>';
     }).join('');
 
     var themeIcon = currentTheme() === 'dark' ? '☀️' : '🌙';
     nav.innerHTML =
       '<a class="ps-brand" href="kasa.html" aria-label="Parishkar Map">' +
         '<span class="ps-brand-dot" aria-hidden="true"></span>' +
-        '<span>Parishkar</span>' +
+        '<span data-ps-i18n="brand">' + tr('brand') + '</span>' +
       '</a>' +
       '<div class="ps-links">' + linksHtml + '</div>' +
       '<div class="ps-actions" id="psActions">' +
         '<button type="button" class="ps-icon-btn" id="psThemeBtn" aria-label="Toggle color theme" title="Toggle theme">' + themeIcon + '</button>' +
-        '<a class="ps-cta" href="kasa.html#report">Report →</a>' +
-        '<button type="button" class="ps-icon-btn" id="psMoreBtn" aria-label="Open menu" aria-expanded="false" aria-controls="psDrawer">☰ More</button>' +
+        '<a class="ps-cta" href="kasa.html#report" data-ps-i18n="cta_report">' + tr('cta_report') + '</a>' +
+        '<button type="button" class="ps-icon-btn" id="psMoreBtn" aria-label="Open menu" aria-expanded="false" aria-controls="psDrawer">☰ <span data-ps-i18n="btn_more">' + tr('btn_more') + '</span></button>' +
       '</div>';
 
     // 2. Segmented Liquid Glass Hub Sub-Navigation Bar
@@ -184,14 +267,14 @@
       var hub = HUBS[activeHubKey];
       hubBar = document.createElement('nav');
       hubBar.className = 'ps-hub-bar';
-      hubBar.setAttribute('aria-label', hub.kicker + ' sections');
+      hubBar.setAttribute('aria-label', tr(hub.k));
       var tabsHtml = hub.tabs.map(function (t) {
         var active = t.href === path ? ' aria-current="page"' : '';
-        return '<a class="ps-hub-tab" href="' + t.href + '"' + active + '>' + t.label + '</a>';
+        return '<a class="ps-hub-tab" href="' + t.href + '"' + active + ' data-ps-i18n="' + t.k + '">' + tr(t.k) + '</a>';
       }).join('');
       hubBar.innerHTML =
         '<div class="ps-hub-inner">' +
-          '<span class="ps-hub-kicker">' + hub.kicker + '</span>' +
+          '<span class="ps-hub-kicker" data-ps-i18n="' + hub.k + '">' + tr(hub.k) + '</span>' +
           tabsHtml +
         '</div>';
     }
@@ -199,7 +282,6 @@
     if (hubBar) document.body.prepend(hubBar);
     document.body.prepend(nav);
 
-    // Auto-scroll active hub tab into view on narrow mobile screens
     if (hubBar) {
       var activePill = hubBar.querySelector('.ps-hub-tab[aria-current="page"]');
       if (activePill && typeof activePill.scrollIntoView === 'function') {
@@ -207,33 +289,52 @@
       }
     }
 
-    // Move page-lang.js switcher into the unified top bar if present
+    // Sync or mount EN/BN/HI language switcher
     var existingLang = document.querySelector('.pl-lang');
     var actions = document.getElementById('psActions');
     if (existingLang && actions) {
       actions.prepend(existingLang);
       var langTop = document.querySelector('.pl-lang-top');
       if (langTop && !langTop.children.length) langTop.remove();
+      document.addEventListener('pagelang', function (e) {
+        applyShellLang((e && e.detail) || getLang());
+      });
+    } else if (actions) {
+      var langBox = document.createElement('div');
+      langBox.className = 'ps-lang';
+      langBox.setAttribute('role', 'group');
+      langBox.setAttribute('aria-label', 'Language');
+      langBox.innerHTML =
+        '<button type="button" data-ps-lang="en">EN</button>' +
+        '<button type="button" data-ps-lang="bn">বাং</button>' +
+        '<button type="button" data-ps-lang="hi">हिं</button>';
+      langBox.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-ps-lang]');
+        if (!b) return;
+        var next = b.getAttribute('data-ps-lang');
+        try { localStorage.setItem('kasa_lang', next); } catch (err) {}
+        applyShellLang(next);
+      });
+      actions.prepend(langBox);
     }
 
-    // 3. Contextual Action Strip on case.html (Escalate / Draft RTI / RTI Tracker / Helplines)
+    // 3. Contextual Action Strip on case.html
     if (path === 'case.html') {
       var strip = document.createElement('section');
       strip.className = 'ps-action-strip';
       strip.setAttribute('aria-label', 'Case next actions');
       strip.innerHTML =
         '<div>' +
-          '<p class="ps-action-strip-title">Still unresolved past the fix date?</p>' +
-          '<p class="ps-action-strip-sub">Take official next steps using this case record.</p>' +
+          '<p class="ps-action-strip-title" data-ps-i18n="case_title">' + tr('case_title') + '</p>' +
+          '<p class="ps-action-strip-sub" data-ps-i18n="case_sub">' + tr('case_sub') + '</p>' +
         '</div>' +
         '<div class="ps-action-pills">' +
-          '<a class="ps-action-pill" href="escalate.html">⚖️ Escalate</a>' +
-          '<a class="ps-action-pill" href="rti-letter.html">📝 Draft RTI</a>' +
-          '<a class="ps-action-pill" href="rti.html">📋 RTI Tracker</a>' +
-          '<a class="ps-action-pill" href="helplines.html">📞 Helplines</a>' +
+          '<a class="ps-action-pill" href="escalate.html">⚖️ <span data-ps-i18n="t_escalate">' + tr('t_escalate') + '</span></a>' +
+          '<a class="ps-action-pill" href="rti-letter.html">📝 <span data-ps-i18n="t_rtiletter">' + tr('t_rtiletter') + '</span></a>' +
+          '<a class="ps-action-pill" href="rti.html">📋 <span data-ps-i18n="t_rti">' + tr('t_rti') + '</span></a>' +
+          '<a class="ps-action-pill" href="helplines.html">📞 <span data-ps-i18n="t_helplines">' + tr('t_helplines') + '</span></a>' +
         '</div>';
-      var anchor = document.querySelector('main') || document.body;
-      anchor.appendChild(strip);
+      (document.querySelector('main') || document.body).appendChild(strip);
     }
 
     // 4. Streamlined Slide-Out Liquid Glass Drawer
@@ -250,7 +351,7 @@
     var cardsHtml = '<div class="ps-hub-cards">' + DRAWER_HUB_CARDS.map(function (c) {
       return '<a class="ps-hub-card" href="' + c.href + '">' +
         '<span class="ps-hub-card-icon" aria-hidden="true">' + c.icon + '</span>' +
-        '<span class="ps-hub-card-title">' + c.title + '</span>' +
+        '<span class="ps-hub-card-title" data-ps-i18n="' + c.k + '">' + tr(c.k) + '</span>' +
         '<span class="ps-hub-card-sub">' + c.sub + '</span>' +
       '</a>';
     }).join('') + '</div>';
@@ -260,18 +361,18 @@
         var active = it.href === path ? ' aria-current="page"' : '';
         return '<a class="ps-drawer-link" href="' + it.href + '"' + active + '>' +
           '<span class="ps-drawer-link-main">' +
-            '<span class="ps-drawer-link-title">' + it.title + '</span>' +
+            '<span class="ps-drawer-link-title" data-ps-i18n="' + it.k + '">' + tr(it.k) + '</span>' +
             '<span class="ps-drawer-link-sub">' + it.sub + '</span>' +
           '</span>' +
           '<span aria-hidden="true">›</span>' +
         '</a>';
       }).join('');
-      return '<div><p class="ps-group-label">' + g.label + '</p><div class="ps-group-list">' + items + '</div></div>';
+      return '<div><p class="ps-group-label" data-ps-i18n="' + g.k + '">' + tr(g.k) + '</p><div class="ps-group-list">' + items + '</div></div>';
     }).join('');
 
     drawer.innerHTML =
       '<div class="ps-drawer-head">' +
-        '<span class="ps-drawer-title">Parishkar Hubs</span>' +
+        '<span class="ps-drawer-title" data-ps-i18n="drawer_title">' + tr('drawer_title') + '</span>' +
         '<button type="button" class="ps-icon-btn" id="psDrawerClose" aria-label="Close menu">✕</button>' +
       '</div>' +
       '<div class="ps-drawer-body">' + cardsHtml + groupsHtml + '</div>';
@@ -279,16 +380,16 @@
     document.body.appendChild(backdrop);
     document.body.appendChild(drawer);
 
-    // 5. Floating Mobile Bottom Tab Bar (keeps parent hub active)
+    // 5. Floating Mobile Bottom Tab Bar
     var tabs = document.createElement('nav');
     tabs.className = 'ps-tabs';
     tabs.setAttribute('aria-label', 'Mobile navigation');
     tabs.innerHTML =
-      '<a class="ps-tab" href="kasa.html"' + (path === 'kasa.html' ? ' aria-current="page"' : '') + '><span class="ps-tab-icon" aria-hidden="true">🗺️</span><span>Map</span></a>' +
-      '<a class="ps-tab ps-tab-report" href="kasa.html#report"><span class="ps-tab-icon" aria-hidden="true">📷</span><span>Report</span></a>' +
-      '<a class="ps-tab" href="ward.html"' + (activeHubKey === 'accountability' ? ' aria-current="page"' : '') + '><span class="ps-tab-icon" aria-hidden="true">📊</span><span>Wards</span></a>' +
-      '<a class="ps-tab" href="case.html"' + (activeHubKey === 'action' ? ' aria-current="page"' : '') + '><span class="ps-tab-icon" aria-hidden="true">🔍</span><span>Track</span></a>' +
-      '<button type="button" class="ps-tab" id="psTabMore" aria-controls="psDrawer" aria-expanded="false"><span class="ps-tab-icon" aria-hidden="true">⋯</span><span>More</span></button>';
+      '<a class="ps-tab" href="kasa.html"' + (path === 'kasa.html' ? ' aria-current="page"' : '') + '><span class="ps-tab-icon" aria-hidden="true">🗺️</span><span data-ps-i18n="nav_map">' + tr('nav_map') + '</span></a>' +
+      '<a class="ps-tab ps-tab-report" href="kasa.html#report"><span class="ps-tab-icon" aria-hidden="true">📷</span><span data-ps-i18n="tab_report">' + tr('tab_report') + '</span></a>' +
+      '<a class="ps-tab" href="ward.html"' + (activeHubKey === 'accountability' ? ' aria-current="page"' : '') + '><span class="ps-tab-icon" aria-hidden="true">📊</span><span data-ps-i18n="nav_wards">' + tr('nav_wards') + '</span></a>' +
+      '<a class="ps-tab" href="case.html"' + (activeHubKey === 'action' ? ' aria-current="page"' : '') + '><span class="ps-tab-icon" aria-hidden="true">🔍</span><span data-ps-i18n="nav_track">' + tr('nav_track') + '</span></a>' +
+      '<button type="button" class="ps-tab" id="psTabMore" aria-controls="psDrawer" aria-expanded="false"><span class="ps-tab-icon" aria-hidden="true">⋯</span><span data-ps-i18n="btn_more">' + tr('btn_more') + '</span></button>';
     document.body.appendChild(tabs);
 
     // 6. Interactions
@@ -337,7 +438,8 @@
     var offPill = document.createElement('div');
     offPill.className = 'ps-offline-pill';
     offPill.setAttribute('role', 'status');
-    offPill.textContent = 'Offline — showing cached page';
+    offPill.setAttribute('data-ps-i18n', 'offline');
+    offPill.textContent = tr('offline');
     document.body.appendChild(offPill);
     function syncOnline() {
       offPill.classList.toggle('is-visible', navigator.onLine === false);
@@ -346,7 +448,7 @@
     window.addEventListener('offline', syncOnline);
     syncOnline();
 
-    // Dynamic sticky scroll-padding-top for anchor jumps (#tl-rti, #ws-rti, #mu-rti)
+    // Dynamic sticky scroll-padding-top for anchor jumps
     document.documentElement.classList.add('ps-has-shell');
     function syncStickyOffset() {
       var h = nav.offsetHeight + (hubBar ? hubBar.offsetHeight : 0) + 12;
@@ -366,6 +468,9 @@
         wrap.appendChild(tbl);
       }
     }
+
+    // Apply initial language state
+    applyShellLang(getLang());
 
     // Scroll compression + Back-to-top visibility
     var compact = false;
