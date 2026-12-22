@@ -26,26 +26,39 @@
     actions.insertBefore(btn, actions.firstChild);
   }
 
-  function injectBottomNav() {
-    if (document.querySelector(".pk-bottom-nav")) return;
-    const path = (location.pathname.split("/").pop() || "jago.html").toLowerCase();
+  function getNavLabels() {
     const isBn = (document.documentElement.lang || localStorage.getItem("jago_lang") || "en") === "bn";
-
-    const items = [
+    return [
       { href: "kasa.html", icon: "📍", label: isBn ? "ম্যাপ" : "Map", match: ["kasa.html"] },
       { href: "mlalad.html", icon: "₹", label: isBn ? "টাকা" : "Money", match: ["mlalad.html", "rti-vault.html"] },
       { href: "demands.html", icon: "📋", label: isBn ? "দাবিনামা" : "Demands", match: ["demands.html"] },
       { href: "jago.html", icon: "⚡", label: isBn ? "জাগো" : "Jago", match: ["jago.html", "purulia-digest.html"] }
     ];
+  }
 
-    const nav = document.createElement("nav");
-    nav.className = "pk-bottom-nav no-print";
-    nav.setAttribute("aria-label", "Mobile navigation");
-    nav.innerHTML = items.map((it) => {
+  function renderBottomNav(nav) {
+    const path = (location.pathname.split("/").pop() || "jago.html").toLowerCase();
+    nav.innerHTML = getNavLabels().map((it) => {
       const act = it.match.includes(path) ? ' class="is-active" aria-current="page"' : "";
       return `<a href="${it.href}"${act}><span class="pk-ic" aria-hidden="true">${it.icon}</span><span>${it.label}</span></a>`;
     }).join("");
+  }
+
+  function injectBottomNav() {
+    if (document.querySelector(".pk-bottom-nav")) return;
+    const nav = document.createElement("nav");
+    nav.className = "pk-bottom-nav no-print";
+    nav.setAttribute("aria-label", "Mobile navigation");
+    renderBottomNav(nav);
     document.body.appendChild(nav);
+
+    // Keep mobile bottom nav labels synced when EN/বাংলা toggles live
+    if (window.MutationObserver) {
+      new MutationObserver(() => renderBottomNav(nav)).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["lang"]
+      });
+    }
   }
 
   function init() {

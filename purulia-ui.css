@@ -128,3 +128,22 @@ html.pk-light .pk-bottom-nav {
     padding-bottom: 0 !important;
   }
 }
+
+/* Lightweight loading skeleton shimmer */
+.pk-skel {
+  height: 16px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(245, 240, 230, 0.06) 25%, rgba(245, 240, 230, 0.14) 50%, rgba(245, 240, 230, 0.06) 75%);
+  background-size: 200% 100%;
+  animation: pk-shimmer 1.3s infinite linear;
+  margin-bottom: 0.55rem;
+}
+.pk-skel-lg { height: 28px; width: 62%; }
+.pk-skel-sm { width: 40%; }
+@keyframes pk-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-skel { animation: none; }
+}
