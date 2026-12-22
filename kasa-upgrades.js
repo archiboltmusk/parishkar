@@ -84,14 +84,14 @@
     ctx.fillStyle = "#09090b";
     ctx.fillRect(0, 0, 1080, 1080);
 
-    // Deep Signal Crimson top accent bar
+    // Deep Palash Orange / Amber top accent bar
     const g = ctx.createLinearGradient(0, 0, 1080, 0);
-    g.addColorStop(0, "#f43f5e");
-    g.addColorStop(1, "#9f1239");
+    g.addColorStop(0, "#ea580c");
+    g.addColorStop(1, "#f59e0b");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 1080, 16);
 
-    ctx.fillStyle = "#f43f5e";
+    ctx.fillStyle = "#f59e0b";
     ctx.font = "700 26px 'JetBrains Mono', monospace";
     ctx.fillText("PARISHKAR BENGAL · PUBLIC CIVIC REPORT", 72, 96);
 
