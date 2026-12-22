@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T07:02:10Z",
+ "generated": "2026-12-22T19:38:15Z",
  "sources": [
   {
    "id": "open-meteo-forecast",
@@ -42,32 +42,32 @@
     22.7893
    ],
    "weather": {
-    "temp_c": 22.9,
-    "humidity_pct": 56,
+    "temp_c": 14.3,
+    "humidity_pct": 89,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 76.4,
-    "pm10": 78.9,
-    "us_aqi": 171,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 206.8,
+    "pm10": 210.0,
+    "us_aqi": 194,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
     "markets": 2,
-    "as_of": "21/12/2026",
+    "as_of": "22/12/2026",
     "commodities": [
      {
       "name": "Bitter gourd",
-      "modal_price_rs": 5000
+      "modal_price_rs": 5100
      },
      {
       "name": "Brinjal",
-      "modal_price_rs": 5000
+      "modal_price_rs": 5100
      },
      {
       "name": "Green Chilli",
-      "modal_price_rs": 4600
+      "modal_price_rs": 4750
      },
      {
       "name": "Lentil(Masur)(Whole)",
@@ -79,11 +79,11 @@
      },
      {
       "name": "Onion",
-      "modal_price_rs": 3150
+      "modal_price_rs": 3100
      },
      {
       "name": "Papaya(Raw)",
-      "modal_price_rs": 1400
+      "modal_price_rs": 1300
      },
      {
       "name": "Potato",
@@ -107,16 +107,16 @@
     22.0807
    ],
    "weather": {
-    "temp_c": 24.3,
-    "humidity_pct": 47,
+    "temp_c": 15.5,
+    "humidity_pct": 84,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 69.6,
-    "pm10": 72.4,
-    "us_aqi": 182,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 212.8,
+    "pm10": 217.0,
+    "us_aqi": 201,
+    "at": "2026-12-23T00:30"
    }
   },
   "alipurduar": {
@@ -126,32 +126,28 @@
     26.5815
    ],
    "weather": {
-    "temp_c": 23.8,
-    "humidity_pct": 43,
+    "temp_c": 14.6,
+    "humidity_pct": 71,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 27.5,
-    "pm10": 31.3,
-    "us_aqi": 158,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 100.6,
+    "pm10": 103.4,
+    "us_aqi": 161,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
     "markets": 1,
-    "as_of": "21/12/2026",
+    "as_of": "22/12/2026",
     "commodities": [
      {
-      "name": "Bitter gourd",
-      "modal_price_rs": 3000
-     },
-     {
       "name": "Brinjal",
-      "modal_price_rs": 2500
+      "modal_price_rs": 2400
      },
      {
       "name": "Cabbage",
-      "modal_price_rs": 800
+      "modal_price_rs": 900
      },
      {
       "name": "Green Chilli",
@@ -159,7 +155,7 @@
      },
      {
       "name": "Onion",
-      "modal_price_rs": 3000
+      "modal_price_rs": 3200
      },
      {
       "name": "Potato",
@@ -167,7 +163,7 @@
      },
      {
       "name": "Tomato",
-      "modal_price_rs": 2500
+      "modal_price_rs": 2700
      }
     ]
    }
@@ -179,19 +175,19 @@
     23.0877
    ],
    "weather": {
-    "temp_c": 22.6,
-    "humidity_pct": 46,
+    "temp_c": 14.1,
+    "humidity_pct": 80,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 109.4,
-    "pm10": 115.3,
-    "us_aqi": 189,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 216.1,
+    "pm10": 220.3,
+    "us_aqi": 216,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
-    "markets": 2,
+    "markets": 4,
     "as_of": "22/12/2026",
     "commodities": [
      {
@@ -200,15 +196,19 @@
      },
      {
       "name": "Brinjal",
-      "modal_price_rs": 4500
+      "modal_price_rs": 4512
      },
      {
       "name": "Cucumbar(Kheera)",
       "modal_price_rs": 3300
      },
      {
+      "name": "Green Chilli",
+      "modal_price_rs": 5000
+     },
+     {
       "name": "Masur Dal",
-      "modal_price_rs": 10800
+      "modal_price_rs": 10675
      },
      {
       "name": "Mustard",
@@ -220,27 +220,23 @@
      },
      {
       "name": "Paddy(Fine/Superfine/Grade A)",
-      "modal_price_rs": 2461
+      "modal_price_rs": 2448
      },
      {
       "name": "Potato",
-      "modal_price_rs": 1020
+      "modal_price_rs": 990
      },
      {
       "name": "Rice(Fine/Superfine/Grade A)",
-      "modal_price_rs": 3950
+      "modal_price_rs": 4130
      },
      {
       "name": "Sweet Pumpkin",
-      "modal_price_rs": 1800
+      "modal_price_rs": 1783
      },
      {
       "name": "Tomato",
       "modal_price_rs": 2000
-     },
-     {
-      "name": "Wheat",
-      "modal_price_rs": 2700
      }
     ]
    }
@@ -252,19 +248,19 @@
     24.0533
    ],
    "weather": {
-    "temp_c": 23.3,
-    "humidity_pct": 41,
+    "temp_c": 14.8,
+    "humidity_pct": 81,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 89.6,
-    "pm10": 95.0,
-    "us_aqi": 180,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 146.2,
+    "pm10": 149.5,
+    "us_aqi": 208,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
-    "markets": 3,
+    "markets": 4,
     "as_of": "22/12/2026",
     "commodities": [
      {
@@ -280,28 +276,36 @@
       "modal_price_rs": 11627
      },
      {
+      "name": "Mustard",
+      "modal_price_rs": 8500
+     },
+     {
       "name": "Mustard Oil",
       "modal_price_rs": 19125
      },
      {
       "name": "Onion",
-      "modal_price_rs": 4983
+      "modal_price_rs": 4612
      },
      {
       "name": "Paddy(Common)",
-      "modal_price_rs": 2490
+      "modal_price_rs": 2503
      },
      {
       "name": "Potato",
-      "modal_price_rs": 1082
+      "modal_price_rs": 976
      },
      {
       "name": "Rice",
-      "modal_price_rs": 3940
+      "modal_price_rs": 3793
      },
      {
       "name": "Tomato",
       "modal_price_rs": 4993
+     },
+     {
+      "name": "Wheat",
+      "modal_price_rs": 2800
      }
     ]
    }
@@ -313,16 +317,16 @@
     26.2814
    ],
    "weather": {
-    "temp_c": 22.9,
-    "humidity_pct": 46,
+    "temp_c": 13.6,
+    "humidity_pct": 83,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 21.7,
-    "pm10": 25.6,
-    "us_aqi": 163,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 98.5,
+    "pm10": 105.9,
+    "us_aqi": 166,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
     "markets": 6,
@@ -354,16 +358,16 @@
     26.8104
    ],
    "weather": {
-    "temp_c": 21.6,
-    "humidity_pct": 38,
+    "temp_c": 13.4,
+    "humidity_pct": 55,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 17.7,
-    "pm10": 22.1,
-    "us_aqi": 112,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 59.1,
+    "pm10": 66.1,
+    "us_aqi": 118,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
     "markets": 3,
@@ -427,20 +431,20 @@
     25.3649
    ],
    "weather": {
-    "temp_c": 23.2,
-    "humidity_pct": 44,
+    "temp_c": 13.8,
+    "humidity_pct": 89,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 55.8,
-    "pm10": 58.4,
-    "us_aqi": 167,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 129.9,
+    "pm10": 131.8,
+    "us_aqi": 179,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
     "markets": 2,
-    "as_of": "21/12/2026",
+    "as_of": "22/12/2026",
     "commodities": [
      {
       "name": "Brinjal",
@@ -452,7 +456,7 @@
      },
      {
       "name": "Carrot",
-      "modal_price_rs": 2800
+      "modal_price_rs": 2250
      },
      {
       "name": "Cauliflower",
@@ -460,11 +464,11 @@
      },
      {
       "name": "Cucumbar(Kheera)",
-      "modal_price_rs": 3500
+      "modal_price_rs": 3250
      },
      {
       "name": "Green Chilli",
-      "modal_price_rs": 4800
+      "modal_price_rs": 5300
      },
      {
       "name": "Onion",
@@ -476,7 +480,7 @@
      },
      {
       "name": "Raddish",
-      "modal_price_rs": 1700
+      "modal_price_rs": 1550
      },
      {
       "name": "Sweet Pumpkin",
@@ -496,16 +500,16 @@
     25.9239
    ],
    "weather": {
-    "temp_c": 23.1,
-    "humidity_pct": 46,
+    "temp_c": 12.8,
+    "humidity_pct": 88,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 54.7,
-    "pm10": 57.5,
-    "us_aqi": 167,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 102.7,
+    "pm10": 104.3,
+    "us_aqi": 172,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
     "markets": 3,
@@ -537,52 +541,68 @@
     22.8811
    ],
    "weather": {
-    "temp_c": 23.3,
-    "humidity_pct": 47,
+    "temp_c": 14.5,
+    "humidity_pct": 80,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 110.4,
-    "pm10": 115.3,
-    "us_aqi": 197,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 309.2,
+    "pm10": 312.9,
+    "us_aqi": 240,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
-    "markets": 1,
+    "markets": 3,
     "as_of": "22/12/2026",
     "commodities": [
      {
       "name": "Bitter gourd",
-      "modal_price_rs": 4800
+      "modal_price_rs": 5133
      },
      {
       "name": "Brinjal",
-      "modal_price_rs": 4100
+      "modal_price_rs": 4367
      },
      {
       "name": "Cabbage",
       "modal_price_rs": 1400
      },
      {
+      "name": "Jute",
+      "modal_price_rs": 13800
+     },
+     {
       "name": "Masur Dal",
-      "modal_price_rs": 11850
+      "modal_price_rs": 11825
      },
      {
       "name": "Onion",
-      "modal_price_rs": 2700
+      "modal_price_rs": 2833
+     },
+     {
+      "name": "Paddy(Fine/Superfine/Grade A)",
+      "modal_price_rs": 2820
      },
      {
       "name": "Potato",
-      "modal_price_rs": 1040
+      "modal_price_rs": 1107
+     },
+     {
+      "name": "Rice",
+      "modal_price_rs": 3660
      },
      {
       "name": "Rice(Fine/Superfine/Grade A)",
-      "modal_price_rs": 5300
+      "modal_price_rs": 4895
+     },
+     {
+      "name": "Sweet Pumpkin",
+      "modal_price_rs": 2200
      },
      {
       "name": "Tomato",
-      "modal_price_rs": 2600
+      "modal_price_rs": 2867
      }
     ]
    }
@@ -594,20 +614,20 @@
     22.5954
    ],
    "weather": {
-    "temp_c": 23.2,
-    "humidity_pct": 49,
+    "temp_c": 14.5,
+    "humidity_pct": 82,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 101.5,
-    "pm10": 105.5,
-    "us_aqi": 198,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 301.7,
+    "pm10": 306.4,
+    "us_aqi": 236,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
     "markets": 2,
-    "as_of": "21/12/2026",
+    "as_of": "22/12/2026",
     "commodities": [
      {
       "name": "Brinjal",
@@ -635,11 +655,15 @@
      },
      {
       "name": "Onion",
-      "modal_price_rs": 3400
+      "modal_price_rs": 3000
+     },
+     {
+      "name": "Pointed gourd(Parval)",
+      "modal_price_rs": 5500
      },
      {
       "name": "Potato",
-      "modal_price_rs": 1320
+      "modal_price_rs": 1340
      },
      {
       "name": "Pumpkin",
@@ -652,10 +676,6 @@
      {
       "name": "Rice(Fine/Superfine/Grade A)",
       "modal_price_rs": 3500
-     },
-     {
-      "name": "Tomato",
-      "modal_price_rs": 2500
      }
     ]
    }
@@ -667,16 +687,16 @@
     26.5682
    ],
    "weather": {
-    "temp_c": 22.2,
-    "humidity_pct": 46,
+    "temp_c": 12.3,
+    "humidity_pct": 83,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 28.2,
-    "pm10": 31.7,
-    "us_aqi": 155,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 89.2,
+    "pm10": 97.6,
+    "us_aqi": 158,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
     "markets": 2,
@@ -728,16 +748,16 @@
     22.3527
    ],
    "weather": {
-    "temp_c": 23.3,
-    "humidity_pct": 49,
+    "temp_c": 15.4,
+    "humidity_pct": 87,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 103.1,
-    "pm10": 110.4,
-    "us_aqi": 194,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 194.2,
+    "pm10": 201.6,
+    "us_aqi": 210,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
     "markets": 1,
@@ -789,16 +809,16 @@
     27.0471
    ],
    "weather": {
-    "temp_c": 14.4,
-    "humidity_pct": 43,
+    "temp_c": 7.0,
+    "humidity_pct": 50,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 16.7,
-    "pm10": 18.6,
-    "us_aqi": 95,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 51.9,
+    "pm10": 56.0,
+    "us_aqi": 96,
+    "at": "2026-12-23T00:30"
    }
   },
   "kolkata": {
@@ -808,21 +828,33 @@
     22.5086
    ],
    "weather": {
-    "temp_c": 22.7,
-    "humidity_pct": 51,
+    "temp_c": 17.1,
+    "humidity_pct": 76,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 86.4,
-    "pm10": 89.6,
-    "us_aqi": 196,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 296.2,
+    "pm10": 299.9,
+    "us_aqi": 231,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
     "markets": 1,
     "as_of": "22/12/2026",
     "commodities": [
+     {
+      "name": "Garlic",
+      "modal_price_rs": 12000
+     },
+     {
+      "name": "Ginger(Dry)",
+      "modal_price_rs": 5350
+     },
+     {
+      "name": "Onion",
+      "modal_price_rs": 2475
+     },
      {
       "name": "Potato",
       "modal_price_rs": 1430
@@ -837,36 +869,32 @@
     25.1647
    ],
    "weather": {
-    "temp_c": 22.6,
-    "humidity_pct": 49,
+    "temp_c": 13.6,
+    "humidity_pct": 89,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 77.8,
-    "pm10": 81.5,
-    "us_aqi": 176,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 133.6,
+    "pm10": 136.4,
+    "us_aqi": 189,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
-    "markets": 2,
-    "as_of": "21/12/2026",
+    "markets": 1,
+    "as_of": "22/12/2026",
     "commodities": [
      {
       "name": "Onion",
-      "modal_price_rs": 3550
+      "modal_price_rs": 3800
      },
      {
       "name": "Potato",
-      "modal_price_rs": 640
+      "modal_price_rs": 600
      },
      {
       "name": "Rice",
-      "modal_price_rs": 4825
-     },
-     {
-      "name": "Tomato",
-      "modal_price_rs": 2000
+      "modal_price_rs": 5300
      }
     ]
    }
@@ -878,16 +906,16 @@
     22.0469
    ],
    "weather": {
-    "temp_c": 23.6,
-    "humidity_pct": 47,
+    "temp_c": 16.2,
+    "humidity_pct": 81,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 96.9,
-    "pm10": 101.5,
-    "us_aqi": 193,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 255.2,
+    "pm10": 259.8,
+    "us_aqi": 221,
+    "at": "2026-12-23T00:30"
    }
   },
   "paschim-medinipur": {
@@ -897,16 +925,16 @@
     22.3898
    ],
    "weather": {
-    "temp_c": 23.6,
-    "humidity_pct": 47,
+    "temp_c": 15.2,
+    "humidity_pct": 88,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 109.9,
-    "pm10": 115.0,
-    "us_aqi": 196,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 282.2,
+    "pm10": 285.9,
+    "us_aqi": 231,
+    "at": "2026-12-23T00:30"
    }
   },
   "murshidabad": {
@@ -916,24 +944,60 @@
     24.2184
    ],
    "weather": {
-    "temp_c": 23.1,
-    "humidity_pct": 43,
+    "temp_c": 14.0,
+    "humidity_pct": 87,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 87.1,
-    "pm10": 91.3,
-    "us_aqi": 179,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 186.3,
+    "pm10": 189.5,
+    "us_aqi": 208,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
-    "markets": 1,
+    "markets": 4,
     "as_of": "22/12/2026",
     "commodities": [
      {
+      "name": "Brinjal",
+      "modal_price_rs": 5400
+     },
+     {
+      "name": "Garlic",
+      "modal_price_rs": 10250
+     },
+     {
+      "name": "Green Chilli",
+      "modal_price_rs": 3250
+     },
+     {
       "name": "Maize",
       "modal_price_rs": 2445
+     },
+     {
+      "name": "Mustard",
+      "modal_price_rs": 9200
+     },
+     {
+      "name": "Onion",
+      "modal_price_rs": 2900
+     },
+     {
+      "name": "Paddy(Common)",
+      "modal_price_rs": 2500
+     },
+     {
+      "name": "Potato",
+      "modal_price_rs": 1205
+     },
+     {
+      "name": "Rice",
+      "modal_price_rs": 3950
+     },
+     {
+      "name": "Wheat",
+      "modal_price_rs": 2733
      }
     ]
    }
@@ -945,68 +1009,64 @@
     23.5344
    ],
    "weather": {
-    "temp_c": 22.8,
-    "humidity_pct": 53,
+    "temp_c": 14.7,
+    "humidity_pct": 89,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 98.5,
-    "pm10": 102.0,
-    "us_aqi": 179,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 286.8,
+    "pm10": 290.6,
+    "us_aqi": 218,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
-    "markets": 5,
-    "as_of": "21/12/2026",
+    "markets": 3,
+    "as_of": "22/12/2026",
     "commodities": [
      {
       "name": "Brinjal",
-      "modal_price_rs": 5350
+      "modal_price_rs": 5533
      },
      {
       "name": "Cabbage",
-      "modal_price_rs": 1800
+      "modal_price_rs": 2200
      },
      {
       "name": "Cauliflower",
-      "modal_price_rs": 1800
+      "modal_price_rs": 2700
      },
      {
       "name": "Green Chilli",
-      "modal_price_rs": 4240
-     },
-     {
-      "name": "Jute",
-      "modal_price_rs": 11200
+      "modal_price_rs": 4200
      },
      {
       "name": "Masur Dal",
       "modal_price_rs": 12500
      },
      {
-      "name": "Mustard",
-      "modal_price_rs": 8700
-     },
-     {
       "name": "Onion",
-      "modal_price_rs": 3500
+      "modal_price_rs": 3433
      },
      {
       "name": "Potato",
-      "modal_price_rs": 1200
+      "modal_price_rs": 1213
      },
      {
       "name": "Pumpkin",
-      "modal_price_rs": 2150
+      "modal_price_rs": 2400
      },
      {
       "name": "Rice(Fine/Superfine/Grade A)",
-      "modal_price_rs": 5000
+      "modal_price_rs": 4950
      },
      {
-      "name": "Ridgeguard(Tori)",
-      "modal_price_rs": 5000
+      "name": "Sweet Pumpkin",
+      "modal_price_rs": 2450
+     },
+     {
+      "name": "Tomato",
+      "modal_price_rs": 3025
      }
     ]
    }
@@ -1018,16 +1078,16 @@
     23.6207
    ],
    "weather": {
-    "temp_c": 21.7,
-    "humidity_pct": 49,
+    "temp_c": 14.4,
+    "humidity_pct": 81,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 98.3,
-    "pm10": 104.3,
-    "us_aqi": 186,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 162.1,
+    "pm10": 166.7,
+    "us_aqi": 212,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
     "markets": 2,
@@ -1091,32 +1151,36 @@
     23.3787
    ],
    "weather": {
-    "temp_c": 23.4,
-    "humidity_pct": 43,
+    "temp_c": 14.1,
+    "humidity_pct": 77,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 109.7,
-    "pm10": 114.8,
-    "us_aqi": 191,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 320.4,
+    "pm10": 325.0,
+    "us_aqi": 237,
+    "at": "2026-12-23T00:30"
    },
    "mandi": {
     "markets": 5,
-    "as_of": "21/12/2026",
+    "as_of": "22/12/2026",
     "commodities": [
      {
       "name": "Brinjal",
-      "modal_price_rs": 5450
+      "modal_price_rs": 5275
      },
      {
       "name": "Cucumbar(Kheera)",
-      "modal_price_rs": 2967
+      "modal_price_rs": 3033
      },
      {
       "name": "Green Chilli",
-      "modal_price_rs": 4250
+      "modal_price_rs": 4150
+     },
+     {
+      "name": "Gur(Jaggery)",
+      "modal_price_rs": 6200
      },
      {
       "name": "Mustard",
@@ -1124,15 +1188,15 @@
      },
      {
       "name": "Onion",
-      "modal_price_rs": 2750
+      "modal_price_rs": 2550
      },
      {
       "name": "Potato",
-      "modal_price_rs": 1152
+      "modal_price_rs": 1148
      },
      {
       "name": "Rice",
-      "modal_price_rs": 3675
+      "modal_price_rs": 3658
      },
      {
       "name": "Rice(Fine/Superfine/Grade A)",
@@ -1140,11 +1204,11 @@
      },
      {
       "name": "Sweet Pumpkin",
-      "modal_price_rs": 1417
+      "modal_price_rs": 1433
      },
      {
       "name": "Tomato",
-      "modal_price_rs": 2600
+      "modal_price_rs": 2300
      }
     ]
    }
@@ -1156,16 +1220,16 @@
     23.2635
    ],
    "weather": {
-    "temp_c": 22.2,
-    "humidity_pct": 47,
+    "temp_c": 14.7,
+    "humidity_pct": 78,
     "rain_mm": 0.0,
-    "at": "2026-12-22T12:30"
+    "at": "2026-12-23T01:00"
    },
    "air": {
-    "pm2_5": 90.3,
-    "pm10": 97.6,
-    "us_aqi": 217,
-    "at": "2026-12-22T12:30"
+    "pm2_5": 218.4,
+    "pm10": 225.8,
+    "us_aqi": 231,
+    "at": "2026-12-23T00:30"
    }
   }
  },
