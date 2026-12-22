@@ -12,9 +12,9 @@
   --text-hi: #0a0a0a;
   --text-md: #3f3f46;
   --text-lo: #686870;
-  --amber: #c2410c;
-  --amber-dim: rgba(194, 65, 12, 0.09);
-  --gold: #d97706;
+  --amber: #a16207;
+  --amber-dim: rgba(234, 179, 8, 0.16);
+  --gold: #eab308;
   --red: #b91c1c;
   --red-dim: rgba(185, 28, 28, 0.09);
   --green: #15803d;
@@ -42,9 +42,9 @@
   --text-hi: #fafafa;
   --text-md: #c4c4c8;
   --text-lo: #8a8a92;
-  --amber: #f59e0b;
-  --amber-dim: rgba(245, 158, 11, 0.12);
-  --gold: #fbbf24;
+  --amber: #facc15;
+  --amber-dim: rgba(250, 204, 21, 0.14);
+  --gold: #fde047;
   --red: #ef4444;
   --red-dim: rgba(239, 68, 68, 0.13);
   --green: #22c55e;
@@ -82,10 +82,10 @@ body {
 .chip-btn.active,
 .pill-primary,
 .toast {
-  background: #ea580c !important;
-  color: #ffffff !important;
-  border-color: #ea580c !important;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.28) !important;
+  background: #facc15 !important;
+  color: #0a0a0a !important;
+  border-color: #eab308 !important;
+  box-shadow: 0 4px 14px rgba(234, 179, 8, 0.28) !important;
   border-radius: 999px !important;
   transition: transform 0.2s var(--lg-spring), background 0.15s ease !important;
 }
@@ -94,17 +94,17 @@ body {
 [data-theme="dark"] .chip-btn.active,
 [data-theme="dark"] .pill-primary,
 [data-theme="dark"] .toast {
-  background: #f59e0b !important;
+  background: #facc15 !important;
   color: #0a0a0a !important;
-  border-color: #f59e0b !important;
-  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.26) !important;
+  border-color: #facc15 !important;
+  box-shadow: 0 4px 16px rgba(250, 204, 21, 0.24) !important;
 }
 .btn-primary:hover {
   transform: translateY(-1px);
-  background: #c2410c !important;
+  background: #eab308 !important;
 }
 [data-theme="dark"] .btn-primary:hover {
-  background: #fbbf24 !important;
+  background: #fde047 !important;
 }
 
 .btn-ghost,
@@ -186,12 +186,13 @@ body {
   min-height: 118px;
 }
 .quick-tile:nth-child(1) {
-  background: linear-gradient(135deg, #c2410c, #9a3412) !important;
-  border-color: transparent !important;
-  color: #ffffff !important;
+  background: #facc15 !important;
+  border-color: #eab308 !important;
+  color: #0a0a0a !important;
 }
 [data-theme="dark"] .quick-tile:nth-child(1) {
-  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  background: #facc15 !important;
+  border-color: #facc15 !important;
   color: #0a0a0a !important;
 }
 .quick-tile:nth-child(1) .qt-k,

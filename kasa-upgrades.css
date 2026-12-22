@@ -22,9 +22,9 @@
   transform: translateY(-1px);
 }
 .ku-metoo-btn.is-on {
-  background: #ea580c;
-  color: #ffffff;
-  border-color: transparent;
+  background: #facc15;
+  color: #0a0a0a;
+  border-color: #eab308;
 }
 
 /* Sheet action bar (PNG card + +1 + Call BDO) */
@@ -55,9 +55,9 @@
 }
 .ku-btn:hover { transform: translateY(-1px); border-color: var(--amber, #0066cc); text-decoration: none; }
 .ku-btn-primary {
-  background: #ea580c;
-  color: #ffffff;
-  border-color: transparent;
+  background: #facc15;
+  color: #0a0a0a;
+  border-color: #eab308;
 }
 .ku-btn-primary.is-on {
   background: #15803d;
@@ -170,7 +170,8 @@
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background: #ea580c;
+  background: #facc15;
+  color: #0a0a0a;
   color: #ffffff;
   padding: 0.56rem 1rem;
   border-radius: 999px;
