@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WB MLALAD (BEUP) Tracker — Purulia — Parishkar</title>
+  <meta name="description" content="Track West Bengal's Bidhayak Elaka Unnayan Prakalpa (BEUP / MLALAD) entitlements across all 9 Purulia MLAs, view verified data sources and audit findings, and generate a ready-to-file RTI letter for actual spent/unspent work ledgers." />
+  <link rel="canonical" href="https://archiboltmusk.github.io/parishkar/mlalad.html" />
+  <meta name="theme-color" content="#0a0805" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="mlalad.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a href="jago.html#people" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span data-i18n="brand">WB BEUP / MLALAD TRACKER</span>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="jago.html" data-i18n="navJago">Jago Purulia</a>
+        <a href="jago.html#people" data-i18n="navMp">MP MPLADS</a>
+        <a href="demands.html" data-i18n="navDemands">Demands</a>
+        <a href="rti.html" data-i18n="navRti">RTI Helper</a>
+        <a href="index.html" data-i18n="navHome">Parishkar</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn" id="langToggle"><span id="langLabel">বাংলা</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow" data-i18n="eyebrow">WEST BENGAL · BIDHAYAK ELAKA UNNAYAN PRAKALPA (BEUP)</p>
+      <h1 class="title" data-i18n="title">Purulia MLALAD (BEUP) Fund Tracker</h1>
+      <p class="sub" data-i18n="sub">
+        Unlike Lok Sabha MPLADS (tracked publicly on <code>empoweredindian.in/mplads</code>), West Bengal has <strong>no centralized public machine-readable portal</strong> for BEUP spending. Below are all <strong>9 Purulia MLAs</strong> live-synced from Parishkar, their statutory entitlement, verified online findings, and a <strong>1-click RTI letter generator</strong> to get real spent/unspent work lists from the District Planning Officer, Purulia.
+      </p>
+
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <strong class="c-amber">₹1 Cr / yr</strong>
+          <span data-i18n="k1">Current statutory BEUP allocation per MLA</span>
+        </div>
+        <div class="kpi-box">
+          <strong class="c-cream">₹5 Cr</strong>
+          <span data-i18n="k2">5-year term entitlement per MLA</span>
+        </div>
+        <div class="kpi-box">
+          <strong class="c-amber">₹9 Cr / yr</strong>
+          <span data-i18n="k3">Total across 9 Purulia MLAs (₹45 Cr / term)</span>
+        </div>
+        <div class="kpi-box">
+          <strong class="c-red" data-i18n="k4Val">Not Published</strong>
+          <span data-i18n="k4">Online spent/unspent ledger — request via RTI</span>
+        </div>
+      </div>
+
+      <div class="alert-box">
+        <strong data-i18n="honestTitle">Why spent/unspent figures show “Request via RTI”</strong>
+        <p data-i18n="honestDesc">
+          Parishkar’s rule is simple: <strong>zero fabricated or guessed numbers.</strong> BEUP entries are maintained internally by the District Planning Section, Purulia. Where official portals do not publish a public work ledger, this page links real sources (CAG audits, guidelines, regional reports) and lets you generate an exact RTI to get the signed figures in 30 days.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="sec-title" data-i18n="mlaTitle">All 9 Purulia Assembly Constituencies (AC 238–246)</h2>
+      <p class="sec-sub" data-i18n="mlaSub">Click <strong>Generate BEUP RTI</strong> on any MLA card to create a pre-filled Right to Information letter for that constituency.</p>
+      <div class="mla-grid" id="mlaGrid" aria-live="polite">
+        <p class="sec-sub">Loading live Purulia MLA records…</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="sec-title" data-i18n="sourcesTitle">Verified Online Sources &amp; Official Contacts</h2>
+      <div class="src-grid">
+        <article class="src-card">
+          <span class="tag">ALLOCATION RULE</span>
+          <h3 data-i18n="s1h">₹1 Crore/Year Per MLA</h3>
+          <p data-i18n="s1p">West Bengal raised annual BEUP entitlement from ₹60L → ₹70L → ₹1 Cr per MLA. Released in installments tied to Utilization Certificates (UCs).</p>
+          <a href="https://www.gktoday.in/" target="_blank" rel="noopener noreferrer">GKToday / WB Budget ↗</a> ·
+          <a href="https://malda.gov.in/" target="_blank" rel="noopener noreferrer">WB District BEUP Guidelines ↗</a>
+        </article>
+        <article class="src-card">
+          <span class="tag">AUDIT &amp; PRESS</span>
+          <h3 data-i18n="s2h">CAG Audits &amp; Local Reporting</h3>
+          <p data-i18n="s2p">CAG reports flagged unspent BEUP balances retained in PD/PL accounts past deadlines; regional press reported end-of-term foundation-stone rushes in Purulia.</p>
+          <a href="https://bartamanpatrika.com/" target="_blank" rel="noopener noreferrer">Bartaman Patrika ↗</a>
+        </article>
+        <article class="src-card">
+          <span class="tag">DISTRICT OFFICE</span>
+          <h3 data-i18n="s3h">District Planning Section, Purulia</h3>
+          <p data-i18n="s3p">BEUP schemes, sanctions, and UCs are handled by the District Planning Officer (DPO) at the Purulia Collectorate / District Administrative Building.</p>
+          <div id="dmContactInline" class="dm-inline"></div>
+          <a href="https://www.puruliazillaparishad.in" target="_blank" rel="noopener noreferrer">puruliazillaparishad.in ↗</a> ·
+          <a href="https://purulia.gov.in/whos-who/" target="_blank" rel="noopener noreferrer">purulia.gov.in ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="rtiBuilder">
+      <div class="rti-panel">
+        <div class="rti-head">
+          <div>
+            <span class="tag" data-i18n="rtiTag">RTI ACT, 2005 · 30-DAY REPLY</span>
+            <h2 class="sec-title" style="margin-top:0.4rem" data-i18n="rtiTitle">Ready-to-File BEUP (MLALAD) RTI Letter</h2>
+          </div>
+          <div class="rti-actions no-print">
+            <button type="button" class="btn btn-primary btn-sm" id="copyRtiBtn" data-i18n="copyRti">Copy RTI Text</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="downloadRtiBtn" data-i18n="dlRti">Download .txt</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="printRtiBtn" data-i18n="printRti">Print</button>
+          </div>
+        </div>
+        <div class="rti-select-row no-print">
+          <label for="mlaSelect" data-i18n="pickMla">Select Constituency / MLA</label>
+          <select id="mlaSelect" class="mla-select"></select>
+        </div>
+        <pre id="rtiPreview" class="rti-pre" aria-live="polite"></pre>
+        <p class="footnote" data-i18n="rtiFoot">Note: Attach the prescribed ₹10 RTI fee (IPO / court fee stamp / online portal where applicable), keep a signed photocopy &amp; postal receipt, and track the 30-day deadline on <a href="rti.html">RTI Helper</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="container">
+      <p data-i18n="footerNote">Built on <a href="index.html">Parishkar Bengal</a> · Live MLA &amp; DM data synced from <code>places/wb_leaders.json</code>, <code>places/wb_affidavits.json</code>, and <code>places/wb_officials.json</code>.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="mlalad.js"></script>
+</body>
+</html>

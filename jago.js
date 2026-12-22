@@ -872,8 +872,8 @@
       const note = document.createElement("div");
       note.className = "mlalad-note";
       note.innerHTML = lang === "en"
-        ? `<strong>About MLA (MLALAD) fund data:</strong> <a href="https://github.com/Empowered-Indian/empowered-indian" target="_blank" rel="noopener noreferrer">Empowered Indian</a> (open-source AGPL-3.0) currently tracks Lok Sabha/Rajya Sabha MPLADS and is expanding into state MLALDS. West Bengal does not yet publish machine-readable MLA work ledgers on a single open portal — use <a href="rti.html">RTI Helper</a> to request any Purulia MLA’s 5-year MLALAD spend log.`
-        : `<strong>বিধায়ক তহবিল (MLALAD) প্রসঙ্গে:</strong> <a href="https://github.com/Empowered-Indian/empowered-indian" target="_blank" rel="noopener noreferrer">Empowered Indian</a> বর্তমানে সাংসদ তহবিল (MPLADS) ট্র্যাক করে এবং রাজ্য MLALDS-এ সম্প্রসারণ করছে। পশ্চিমবঙ্গের MLALAD-এর জন্য <a href="rti.html">RTI সহায়ক</a> দিয়ে ৫ বছরের খরচের হিসাব চাইতে পারেন।`;
+        ? `<strong>About MLA (BEUP / MLALAD) fund data:</strong> West Bengal MLAs get <strong>₹1 Cr/year (₹5 Cr/term)</strong> under BEUP, but WB has no central public portal like MPLADS. Open the <a href="mlalad.html">WB MLALAD (BEUP) Tracker →</a> to generate a 1-click RTI letter for any Purulia MLA’s 5-year spend ledger.`
+        : `<strong>বিধায়ক তহবিল (BEUP / MLALAD):</strong> পশ্চিমবঙ্গের বিধায়করা BEUP-এ <strong>বছরে ₹১ কোটি (৫ বছরে ₹৫ কোটি)</strong> পান, কিন্তু কেন্দ্রীয় পাবলিক পোর্টাল নেই। যেকোনো বিধায়কের ৫ বছরের হিসাব চাইতে <a href="mlalad.html">WB MLALAD ট্র্যাকার →</a> খুলুন।`;
       grid.appendChild(note);
       ["238", "239", "240", "241", "242", "243", "244", "245", "246"].forEach((acId) => {
         const mla = liveData.leaders.ac[acId];

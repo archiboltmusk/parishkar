@@ -2,6 +2,7 @@
 // Add a row only when its page exists. No figures here: facts stay on their own pages.
 (function () {
   var INDEX = [
+    { title: 'WB MLALAD (BEUP) Tracker for Purulia MLAs + RTI Generator', words: 'mlalad beup mla fund bidhayak elaka unnayan prakalpa purulia rti spent unspent cag', href: 'mlalad.html', text: 'Track all 9 Purulia MLAs’ statutory ₹1 Cr/yr BEUP entitlement, official sources, and generate a 1-click RTI letter for actual spend ledgers.' },
     { title: 'Purulia Citizen Charter & Demands (for Govt Officials)', words: 'demands charter memorandum government dm bdo mp mla municipality kpi budget purulia pdf print', href: 'demands.html', text: 'Formal 12-point bilingual Charter of Demands with exact technical deliverables, KPIs, funding paths, and print-ready PDF memorandum.' },
     { title: 'Jago Purulia: awareness, standards & local action', words: 'jago purulia awareness standards startup jobs youth students gaming run club civic literacy vote mplads budget', href: 'jago.html', text: 'Compare Purulia against leading cities, understand public funds and voting, reclaim youth time, and start local clubs.' },
     { title: 'Visit Purulia: tourism, routes and local services', words: 'tourism tourist travel trip holiday itinerary driver homestay hotel artisan mask charida ajodhya baranti', href: 'tourism.html', text: 'Plan a circuit, explore the map, calculate quoted costs and prepare local service enquiries.' },

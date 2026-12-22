@@ -1,0 +1,249 @@
+(function () {
+  const AC_IDS = ["238", "239", "240", "241", "242", "243", "244", "245", "246"];
+  let lang = localStorage.getItem("jago_lang") || "en";
+  let data = null;
+  let selectedAc = "242";
+
+  const UI = {
+    en: {
+      brand: "WB BEUP / MLALAD TRACKER",
+      navJago: "Jago Purulia",
+      navMp: "MP MPLADS",
+      navDemands: "Demands",
+      navRti: "RTI Helper",
+      navHome: "Parishkar",
+      eyebrow: "WEST BENGAL · BIDHAYAK ELAKA UNNAYAN PRAKALPA (BEUP)",
+      title: "Purulia MLALAD (BEUP) Fund Tracker",
+      sub: "Unlike Lok Sabha MPLADS (tracked publicly on <code>empoweredindian.in/mplads</code>), West Bengal has <strong>no centralized public machine-readable portal</strong> for BEUP spending. Below are all <strong>9 Purulia MLAs</strong> live-synced from Parishkar, their statutory entitlement, verified online findings, and a <strong>1-click RTI letter generator</strong> to get real spent/unspent work ledgers from the District Planning Officer, Purulia.",
+      k1: "Current statutory BEUP allocation per MLA",
+      k2: "5-year term entitlement per MLA",
+      k3: "Total across 9 Purulia MLAs (₹45 Cr / term)",
+      k4Val: "Not Published",
+      k4: "Online spent/unspent ledger — request via RTI",
+      honestTitle: "Why spent/unspent figures show “Request via RTI”",
+      honestDesc: "Parishkar’s rule is simple: <strong>zero fabricated or guessed numbers.</strong> BEUP entries are maintained internally by the District Planning Section, Purulia. Where official portals do not publish a public work ledger, this page links real sources (CAG audits, guidelines, regional reports) and lets you generate an exact RTI to get the signed figures in 30 days.",
+      mlaTitle: "All 9 Purulia Assembly Constituencies (AC 238–246)",
+      mlaSub: "Click <strong>Generate BEUP RTI</strong> on any MLA card to create a pre-filled Right to Information letter for that constituency.",
+      sourcesTitle: "Verified Online Sources & Official Contacts",
+      s1h: "₹1 Crore/Year Per MLA",
+      s1p: "West Bengal raised annual BEUP entitlement from ₹60L → ₹70L → ₹1 Cr per MLA. Released in installments tied to Utilization Certificates (UCs).",
+      s2h: "CAG Audits & Local Reporting",
+      s2p: "CAG reports flagged unspent BEUP balances retained in PD/PL accounts past deadlines; regional press reported end-of-term foundation-stone rushes in Purulia.",
+      s3h: "District Planning Section, Purulia",
+      s3p: "BEUP schemes, sanctions, and UCs are handled by the District Planning Officer (DPO) at the Purulia Collectorate / District Administrative Building.",
+      rtiTag: "RTI ACT, 2005 · 30-DAY REPLY",
+      rtiTitle: "Ready-to-File BEUP (MLALAD) RTI Letter",
+      copyRti: "Copy RTI Text",
+      dlRti: "Download .txt",
+      printRti: "Print",
+      pickMla: "Select Constituency / MLA",
+      rtiFoot: 'Note: Attach the prescribed ₹10 RTI fee (IPO / court fee stamp / online portal where applicable), keep a signed photocopy &amp; postal receipt, and track the 30-day deadline on <a href="rti.html">RTI Helper</a>.',
+      footerNote: 'Built on <a href="index.html">Parishkar Bengal</a> · Live MLA &amp; DM data synced from <code>places/wb_leaders.json</code>, <code>places/wb_affidavits.json</code>, and <code>places/wb_officials.json</code>.',
+      copied: "RTI letter copied!"
+    },
+    bn: {
+      brand: "WB BEUP / MLALAD ট্র্যাকার",
+      navJago: "জাগো পুরুলিয়া",
+      navMp: "MP MPLADS",
+      navDemands: "দাবিনামা",
+      navRti: "RTI সহায়ক",
+      navHome: "পরিষ্কার",
+      eyebrow: "পশ্চিমবঙ্গ · বিধায়ক এলাকা উন্নয়ন প্রকল্প (BEUP)",
+      title: "পুরুলিয়া MLALAD (BEUP) তহবিল ট্র্যাকার",
+      sub: "লোকসভার MPLADS (<code>empoweredindian.in/mplads</code>)-এর মতো পশ্চিমবঙ্গে BEUP খরচের <strong>কোনো কেন্দ্রীয় পাবলিক পোর্টাল নেই</strong>। নিচে পুরুলিয়ার সব <strong>৯ জন বিধায়কের</strong> লাইভ তথ্য, সরকারি বরাদ্দ, যাচাইকৃত সূত্র ও আসল হিসাব জানার <strong>১-ক্লিক RTI চিঠি</strong> দেওয়া হলো।",
+      k1: "প্রতি বিধায়কের বর্তমান বার্ষিক BEUP বরাদ্দ",
+      k2: "৫ বছরে প্রতি বিধায়কের মোট বরাদ্দ",
+      k3: "৯ জন বিধায়কের মোট (৫ বছরে ₹৪৫ কোটি)",
+      k4Val: "প্রকাশিত নয়",
+      k4: "অনলাইন খরচের তালিকা নেই — RTI-এ চান",
+      honestTitle: "খরচ/অব্যয়িত ঘরে “RTI-এ চান” কেন লেখা আছে?",
+      honestDesc: "পরিষ্কারের নিয়ম স্পষ্ট: <strong>কোনো বানানো বা অনুমান করা সংখ্যা নয়।</strong> BEUP-এর হিসাব জেলা পরিকল্পনা দপ্তর (পুরুলিয়া)-র অভ্যন্তরে থাকে। তাই সঠিক হিসাব পেতে ৩০ দিনের RTI চিঠি তৈরি করে দেওয়া হয়েছে।",
+      mlaTitle: "পুরুলিয়ার ৯টি বিধানসভা কেন্দ্র (AC 238–246)",
+      mlaSub: "যে কোনো বিধায়কের কার্ডে <strong>BEUP RTI তৈরি করুন</strong> বাটনে ক্লিক করে চিঠি পান।",
+      sourcesTitle: "যাচাইকৃত অনলাইন সূত্র ও সরকারি অফিস",
+      s1h: "বছরে ₹১ কোটি / বিধায়ক",
+      s1p: "পশ্চিমবঙ্গ সরকার BEUP বরাদ্দ ₹৬০ লক্ষ → ₹৭০ লক্ষ → ₹১ কোটিতে উন্নীত করেছে।",
+      s2h: "CAG অডিট ও সংবাদ প্রতিবেদন",
+      s2p: "CAG রিপোর্টে অব্যয়িত তহবিল PD/PL অ্যাকাউন্টে পড়ে থাকার কথা বলা হয়েছে; আঞ্চলিক সংবাদমাধ্যমে মেয়াদের শেষে তড়িঘড়ি শিলান্যাসের অভিযোগ উঠেছে।",
+      s3h: "জেলা পরিকল্পনা বিভাগ, পুরুলিয়া",
+      s3p: "BEUP প্রকল্প ও ইউটিলাইজেশন সার্টিফিকেট (UC) পুরুলিয়া কালেক্টরেটের District Planning Officer (DPO) পরিচালনা করেন।",
+      rtiTag: "RTI আইন ২০০৫ · ৩০ দিনে জবাব",
+      rtiTitle: "BEUP (MLALAD) হিসাব চাওয়ার RTI চিঠি",
+      copyRti: "RTI টেক্সট কপি",
+      dlRti: ".txt ডাউনলোড",
+      printRti: "প্রিন্ট",
+      pickMla: "বিধানসভা / বিধায়ক বেছে নিন",
+      rtiFoot: 'টীকা: নির্ধারিত ₹১০ RTI ফি যুক্ত করুন, স্বাক্ষরিত কপি ও ডাক রসিদ রাখুন এবং <a href="rti.html">RTI সহায়ক</a>-এ ৩০ দিনের সময়সীমা ট্র্যাক করুন।',
+      footerNote: '<a href="index.html">পরিষ্কার বেঙ্গল</a>-এ নির্মিত · <code>places/wb_leaders.json</code>, <code>wb_affidavits.json</code> ও <code>wb_officials.json</code> থেকে লাইভ যুক্ত।',
+      copied: "RTI চিঠি কপি হয়েছে!"
+    }
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const t = (k) => (UI[lang] && UI[lang][k]) || UI.en[k] || k;
+
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2000);
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = lang;
+    $("langLabel").textContent = lang === "en" ? "বাংলা" : "English";
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const v = t(el.getAttribute("data-i18n"));
+      if (v.includes("<")) el.innerHTML = v;
+      else el.textContent = v;
+    });
+  }
+
+  function buildRtiLetter(acId) {
+    const mla = (data && data.leaders.ac[acId]) || { name: "Purulia", person: "[MLA Name]", party: "" };
+    const dm = (data && data.officials.districts.purulia && data.officials.districts.purulia.dm) || {};
+    if (lang === "bn") {
+      return [
+        "প্রাপক,",
+        "জনতথ্য আধিকারিক (SPIO),",
+        "জেলা পরিকল্পনা দপ্তর (District Planning Section),",
+        "পুরুলিয়া কালেক্টরেট / জেলা প্রশাসনিক ভবন, পুরুলিয়া, পশ্চিমবঙ্গ।",
+        `(জেলাশাসক কার্যালয়: ${dm.phone || "03252222302"}, ইমেইল: ${dm.email || "dm-pur-wb@nic.in"})`,
+        "",
+        `বিষয়: তথ্য জানার অধিকার আইন, ২০০৫ (RTI Act)-এর অধীনে ${mla.name} (AC-${acId}) বিধানসভার বিগত ৫ বছরের BEUP (বিধায়ক এলাকা উন্নয়ন প্রকল্প / MLALAD) তহবিলের তথ্য প্রদান।`,
+        "",
+        "মহাশয়/মহাশয়া,",
+        `অনুগ্রহ করে ${mla.name} (AC-${acId}, বর্তমান বিধায়ক: ${mla.person}) বিধানসভা কেন্দ্রের গত ৫ অর্থবর্ষের BEUP তহবিলের নিম্নলিখিত প্রত্যয়িত তথ্য সরবরাহ করুন:`,
+        "১. বছরওয়ারি মোট বরাদ্দ, প্রাপ্ত অর্থ, ব্যয়িত অর্থ এবং অব্যয়িত (Unspent) অর্থের পরিমাণ।",
+        "২. সুপারিশকৃত ও অনুমোদিত প্রতিটি কাজের তালিকা (কাজের নাম, স্থান/ওয়ার্ড/গ্রাম, অনুমোদিত টাকা, ঠিকাদারের নাম, শুরুর তারিখ ও বর্তমান অবস্থা)।",
+        "৩. প্রতিটি সম্পন্ন কাজের ইউটিলাইজেশন সার্টিফিকেট (UC) জমা দেওয়ার তারিখ।",
+        "৪. যেসব কাজ অনুমোদিত হয়েও শুরু বা শেষ হয়নি, তার কারণ।",
+        "",
+        "বিনীত,",
+        "নাম: ____________________________",
+        "ঠিকানা ও ফোন নম্বর: ____________________________",
+        "তারিখ: ____________________________"
+      ].join("\n");
+    }
+    return [
+      "To,",
+      "The State Public Information Officer (SPIO),",
+      "Office of the District Planning Officer (District Planning Section),",
+      "Purulia Collectorate / District Administrative Building, Purulia, West Bengal.",
+      `(DM Office Ref: ${dm.phone || "03252222302"} | ${dm.email || "dm-pur-wb@nic.in"})`,
+      "",
+      `Subject: Request for certified 5-year BEUP (Bidhayak Elaka Unnayan Prakalpa / MLALAD) fund & work ledger for ${mla.name} Assembly Constituency (AC-${acId}) under RTI Act, 2005.`,
+      "",
+      "Sir / Madam,",
+      `Please provide certified information regarding the BEUP (MLALAD) funds for ${mla.name} (AC-${acId}, MLA: ${mla.person}, ${mla.party}) for the last five financial years:`,
+      "1. Financial-year-wise total allocation, funds released, total expenditure, and unspent balance (including any balance held in PD/PL accounts).",
+      "2. Complete list of recommended and sanctioned works: work description, exact location (block/GP/ward), sanctioned amount (Rs.), paid amount (Rs.), executing agency/contractor, start date, and current status.",
+      "3. Dates of submission of Utilization Certificates (UCs) for completed works.",
+      "4. Reasons for works recommended/sanctioned but not started or still pending.",
+      "",
+      "I am enclosing the prescribed RTI fee of Rs. 10/-. Kindly reply within 30 days as mandated under Section 7(1) of the RTI Act, 2005.",
+      "",
+      "Sincerely,",
+      "Name: ____________________________",
+      "Address & Phone: ____________________________",
+      "Date: ____________________________"
+    ].join("\n");
+  }
+
+  function render() {
+    applyI18n();
+    if (!data) return;
+
+    const dm = (data.officials.districts.purulia && data.officials.districts.purulia.dm) || null;
+    if (dm && $("dmContactInline")) {
+      $("dmContactInline").innerHTML = `DM: ${dm.name} · <a href="tel:${dm.phone}">${dm.phone}</a> · <a href="mailto:${dm.email}">${dm.email}</a>`;
+    }
+
+    const grid = $("mlaGrid");
+    const sel = $("mlaSelect");
+    grid.innerHTML = "";
+    sel.innerHTML = "";
+
+    AC_IDS.forEach((acId) => {
+      const mla = data.leaders.ac[acId];
+      if (!mla) return;
+      const aff = (data.affidavits.ac && data.affidavits.ac[acId]) || {};
+
+      const opt = document.createElement("option");
+      opt.value = acId;
+      opt.textContent = `AC-${acId} · ${mla.name} — ${mla.person}`;
+      if (acId === selectedAc) opt.selected = true;
+      sel.appendChild(opt);
+
+      const card = document.createElement("article");
+      card.className = "mla-card";
+      card.innerHTML = `
+        <span class="tag">AC-${acId} · ${mla.name} · ${mla.party}</span>
+        <h3>${mla.person}</h3>
+        <div class="mla-meta">
+          <span>${lang === "en" ? "Statutory BEUP: ₹1 Cr/yr · ₹5 Cr/term" : "সরকারি বরাদ্দ: ₹১ কোটি/বছর · ₹৫ কোটি/মেয়াদ"}</span>
+          ${aff.edu ? `<span>${lang === "en" ? "Education" : "শিক্ষা"}: ${aff.edu}</span>` : ""}
+          ${aff.cases !== undefined ? `<span>${lang === "en" ? "Declared Cases" : "মামলা"}: ${aff.cases}</span>` : ""}
+        </div>
+        <div class="mla-status">${lang === "en" ? "Spent / Unspent ledger: Not published online — Request via RTI" : "খরচ/অব্যয়িত হিসাব: অনলাইনে প্রকাশিত নয় — RTI-এ চান"}</div>
+        <div class="mla-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-gen="${acId}">${lang === "en" ? "Generate BEUP RTI" : "BEUP RTI তৈরি করুন"}</button>
+          ${aff.url ? `<a class="btn btn-ghost btn-sm" href="${aff.url}" target="_blank" rel="noopener noreferrer">MyNeta ↗</a>` : ""}
+        </div>
+      `;
+      card.querySelector("[data-gen]").addEventListener("click", () => {
+        selectedAc = acId;
+        $("mlaSelect").value = acId;
+        $("rtiPreview").textContent = buildRtiLetter(acId);
+        $("rtiBuilder").scrollIntoView({ behavior: "smooth" });
+      });
+      grid.appendChild(card);
+    });
+
+    $("rtiPreview").textContent = buildRtiLetter(selectedAc);
+  }
+
+  async function init() {
+    applyI18n();
+    try {
+      const [leaders, affidavits, officials] = await Promise.all([
+        fetch("places/wb_leaders.json").then((r) => r.json()),
+        fetch("places/wb_affidavits.json").then((r) => r.json()),
+        fetch("places/wb_officials.json").then((r) => r.json())
+      ]);
+      data = { leaders, affidavits, officials };
+      render();
+    } catch (e) {
+      $("mlaGrid").innerHTML = `<p class="sec-sub">${lang === "en" ? "Could not load live MLA records." : "লাইভ MLA তথ্য লোড হয়নি।"}</p>`;
+      $("rtiPreview").textContent = buildRtiLetter(selectedAc);
+    }
+  }
+
+  $("langToggle").addEventListener("click", () => {
+    lang = lang === "en" ? "bn" : "en";
+    localStorage.setItem("jago_lang", lang);
+    render();
+  });
+  $("mlaSelect").addEventListener("change", (e) => {
+    selectedAc = e.target.value;
+    $("rtiPreview").textContent = buildRtiLetter(selectedAc);
+  });
+  $("copyRtiBtn").addEventListener("click", () => {
+    const txt = $("rtiPreview").textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => toast(t("copied")));
+    }
+  });
+  $("downloadRtiBtn").addEventListener("click", () => {
+    const blob = new Blob([$("rtiPreview").textContent], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `beup-rti-ac-${selectedAc}-${lang}.txt`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  $("printRtiBtn").addEventListener("click", () => window.print());
+
+  init();
+})();
