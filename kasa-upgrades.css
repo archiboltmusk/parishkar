@@ -285,3 +285,71 @@ html[data-theme="light"] .k-bell {
   gap: 8px;
   margin-top: 4px;
 }
+
+/* Nearby duplicate guard inside report modal */
+.k-dup-guard {
+  margin: 10px 0 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #1D70B8;
+  background: rgba(29, 112, 184, 0.10);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.k-dup-head { font-size: 0.9rem; }
+.k-dup-body { font-size: 0.85rem; opacity: 0.9; }
+
+/* Upgraded Your Reports dashboard controls & pending action banner */
+.k-mine-pending {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #D97706;
+  background: rgba(217, 119, 6, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+.k-mine-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.k-mine-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.k-mine-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, 0.32);
+  background: transparent;
+  color: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.k-mine-tab.is-active {
+  background: #1D70B8;
+  border-color: #1D70B8;
+  color: #ffffff;
+}
+.k-mine-tab span {
+  opacity: 0.85;
+  font-size: 0.75rem;
+}
+.k-mine-empty-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}

@@ -4196,6 +4196,8 @@ function openReport(prefill){
   useGPS();
   const fileInput = document.getElementById('k-photo-file');
   if (fileInput) fileInput.value = '';
+  const dupBox = document.getElementById('k-dup-guard');
+  if (dupBox){ dupBox.hidden = true; dupBox.innerHTML = ''; }
   goToStep(1);
   openModal('k-modal');
   // Auto-open live camera only on mobile devices with camera support;
@@ -4236,6 +4238,7 @@ function selectCategory(key, advance = true){
   warn.hidden = !CATEGORIES[key].review && !CATEGORY_NOTES[key];
   warn.textContent = CATEGORIES[key].review ? t('illegal_note') : CATEGORY_NOTES[key] ? t(CATEGORY_NOTES[key]) : '';
   renderCategoryGrid();
+  checkNearbyDuplicates();
 }
 
 /* Report photos come only from the in-page camera: no gallery, no file picker. */
@@ -4367,7 +4370,45 @@ function setLocation(lat, lng, accuracy){
     `${lat.toFixed(5)}, ${lng.toFixed(5)} · ${t('step3_loc_gps', { acc: Math.round(accuracy) })}` + rough +
     (['town', 'rural', 'outside', 'place', 'india'].includes(place.kind) || draft.ward ? '' : ' · ' + t('step3_pick_ward'));
   if (draft.wasteType) renderIssues();
+  checkNearbyDuplicates();
   updateSubmitState();
+}
+
+/* Lightweight nearby-duplicate guard: warns before filing if an open report already sits within 100 m. */
+function checkNearbyDuplicates(){
+  const box = document.getElementById('k-dup-guard');
+  if (!box) return;
+  if (!draft || draft.lat == null || draft.lng == null || !Array.isArray(state.reports)){
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+  const maxDist = draft.category ? 100 : 50;
+  let best = null;
+  let bestDist = Infinity;
+  for (const r of state.reports){
+    if (!r || r.lat == null || r.lng == null) continue;
+    if (r.status === 'resolved' || r.status === 'closed') continue;
+    if (draft.category && r.category !== draft.category) continue;
+    const d = distanceMeters(draft.lat, draft.lng, r.lat, r.lng);
+    if (d <= maxDist && d < bestDist){ best = r; bestDist = d; }
+  }
+  if (!best){
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+  const c = CATEGORIES[best.category] || { icon: '📍' };
+  const distText = bestDist < 10 ? '<10 m' : `~${Math.round(bestDist)} m`;
+  box.hidden = false;
+  box.innerHTML = `
+    <div class="k-dup-head"><strong>Similar open report ${esc(distText)} away</strong></div>
+    <div class="k-dup-body">${c.icon} ${esc(t('cat_' + best.category))} · ${esc(placeText(best))}</div>
+    <button type="button" class="k-btn k-btn-secondary k-btn-sm" data-dup-open="${esc(best.id)}">Open &amp; support existing report</button>`;
+  box.querySelector('[data-dup-open]')?.addEventListener('click', () => {
+    closeModal('k-modal');
+    openSheet(best.id);
+  });
 }
 
 /* Fast Wi-Fi/cached fix — usually under a second, even on Macs without GPS. */
@@ -6604,8 +6645,21 @@ function renderWatchButton(){
    normalize() and the public detail sheet — includes reports the public feed hides
    (under review, hidden by a moderator) since the owner should still see their own. */
 let myReportsList = [];
+let myReportsFilter = 'all';
+let myReportsQuery = '';
+
+function myReportBucket(r){
+  if (r.status === 'resolved' || r.status === 'closed') return 'resolved';
+  if (r.status === 'claimed' || r.status === 'disputed') return 'pending';
+  return 'open';
+}
+
 async function loadMyReports(){
   const box = document.getElementById('k-mine-list');
+  const controls = document.getElementById('k-mine-controls');
+  const pendingBox = document.getElementById('k-mine-pending');
+  if (controls) controls.hidden = true;
+  if (pendingBox) pendingBox.hidden = true;
   box.innerHTML = `<div class="k-lb-empty">${esc(t('mine_loading'))}</div>`;
   try {
     await ensureSession();
@@ -6620,8 +6674,76 @@ async function loadMyReports(){
 
 function renderMyReports(list){
   const box = document.getElementById('k-mine-list');
-  if (!list.length){ box.innerHTML = `<div class="k-lb-empty">${esc(t('mine_empty'))}</div>`; return; }
-  box.innerHTML = list.map(r => {
+  const controls = document.getElementById('k-mine-controls');
+  const pendingBox = document.getElementById('k-mine-pending');
+  if (!list.length){
+    if (controls) controls.hidden = true;
+    if (pendingBox) pendingBox.hidden = true;
+    box.innerHTML = `
+      <div class="k-lb-empty k-mine-empty-cta">
+        <p>${esc(t('mine_empty'))}</p>
+        <button type="button" class="k-btn k-btn-primary k-btn-sm" data-mine-new>Report an issue</button>
+      </div>`;
+    box.querySelector('[data-mine-new]')?.addEventListener('click', () => {
+      closeModal('k-mine-modal');
+      openReportModal();
+    });
+    return;
+  }
+  const counts = { all: list.length, open: 0, pending: 0, resolved: 0 };
+  const pendingItems = [];
+  for (const r of list){
+    const b = myReportBucket(r);
+    counts[b]++;
+    if (b === 'pending') pendingItems.push(r);
+  }
+  if (controls){
+    controls.hidden = false;
+    Object.keys(counts).forEach(k => {
+      const el = controls.querySelector(`[data-mine-count="${k}"]`);
+      if (el) el.textContent = String(counts[k]);
+    });
+    controls.querySelectorAll('.k-mine-tab').forEach(btn => {
+      const on = btn.dataset.mineFilter === myReportsFilter;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+  }
+  if (pendingBox){
+    if (pendingItems.length){
+      const first = pendingItems[0];
+      pendingBox.hidden = false;
+      pendingBox.innerHTML = `
+        <div><strong>${pendingItems.length} ${pendingItems.length === 1 ? 'report needs' : 'reports need'} your check</strong> — verify whether the claimed fix is real.</div>
+        <button type="button" class="k-btn k-btn-primary k-btn-sm" data-mine-open="${esc(first.id)}">Check now</button>`;
+    } else {
+      pendingBox.hidden = true;
+      pendingBox.innerHTML = '';
+    }
+  }
+  const q = myReportsQuery.toLowerCase();
+  const filtered = list.filter(r => {
+    if (myReportsFilter !== 'all' && myReportBucket(r) !== myReportsFilter) return false;
+    if (!q) return true;
+    const hay = `${t('cat_' + r.category)} ${placeText(r)} ${r.landmark || ''} ${r.ward || ''} ${r.status || ''}`.toLowerCase();
+    return hay.includes(q);
+  });
+  if (!filtered.length){
+    box.innerHTML = `
+      <div class="k-lb-empty k-mine-empty-cta">
+        <p>No reports match this filter.</p>
+        <button type="button" class="k-btn k-btn-secondary k-btn-sm" data-mine-reset>Show all reports</button>
+      </div>`;
+    box.querySelector('[data-mine-reset]')?.addEventListener('click', () => {
+      myReportsFilter = 'all';
+      myReportsQuery = '';
+      const inp = document.getElementById('k-mine-search');
+      if (inp) inp.value = '';
+      renderMyReports(myReportsList);
+    });
+    return;
+  }
+  box.innerHTML = filtered.map(r => {
     const c = CATEGORIES[r.category];
     return `
     <button type="button" class="k-list-item" data-mine-open="${esc(r.id)}">
@@ -6636,6 +6758,10 @@ function renderMyReports(list){
 }
 
 function openMine(){
+  myReportsFilter = 'all';
+  myReportsQuery = '';
+  const inp = document.getElementById('k-mine-search');
+  if (inp) inp.value = '';
   openModal('k-mine-modal');
   loadMyReports();
 }
@@ -6879,6 +7005,16 @@ function wireUI(){
   document.getElementById('k-ev-submit').addEventListener('click', submitEvidence);
   document.getElementById('k-flag-submit').addEventListener('click', submitFlag);
   document.getElementById('k-list-search').addEventListener('input', e => { state.listQuery = e.target.value.trim(); renderList(); });
+  document.getElementById('k-mine-tabs')?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-mine-filter]');
+    if (!btn) return;
+    myReportsFilter = btn.dataset.mineFilter;
+    renderMyReports(myReportsList);
+  });
+  document.getElementById('k-mine-search')?.addEventListener('input', e => {
+    myReportsQuery = e.target.value.trim();
+    renderMyReports(myReportsList);
+  });
   document.getElementById('k-lb-search').addEventListener('input', e => { state.lbQuery = e.target.value.trim(); renderLeaderboard(); });
 
   // Tap a report photo to see it full screen; a gallery photo also gets prev/next.

@@ -475,6 +475,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
       <button type="button" class="k-btn k-btn-secondary k-photo-more" id="k-photo-more" hidden data-i18n="photo_more">📷 Add another photo</button>
       <div class="k-cat-warning" id="k-photo-note" hidden></div>
       <div class="k-coords" id="k-coords" data-i18n="step3_no_loc">No location set yet</div>
+      <div class="k-dup-guard" id="k-dup-guard" role="status" hidden></div>
       <div class="k-field-note" id="k-place" hidden></div>
       <button type="button" class="k-btn k-btn-secondary" id="k-gps-btn" data-i18n="step3_gps" hidden>⊕ Use my location</button>
       <p class="k-privacy" id="k-iab-report-note" data-i18n="loc_iab" hidden>Location doesn’t work inside this app, and reports need live GPS. Open this page in your browser to report.</p>
@@ -881,6 +882,16 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
     <button type="button" class="k-modal-close" data-close aria-label="Close">✕</button>
     <h3 class="k-modal-title" id="k-mine-title" data-i18n="mine_title">Your reports</h3>
     <p class="k-modal-sub" data-i18n="mine_sub">Only visible on this device — nothing here identifies you to anyone else.</p>
+    <div class="k-mine-pending" id="k-mine-pending" role="status" hidden></div>
+    <div class="k-mine-controls" id="k-mine-controls" hidden>
+      <div class="k-mine-tabs" id="k-mine-tabs" role="tablist" aria-label="Filter your reports">
+        <button type="button" class="k-mine-tab is-active" role="tab" aria-selected="true" data-mine-filter="all">All <span data-mine-count="all">0</span></button>
+        <button type="button" class="k-mine-tab" role="tab" aria-selected="false" data-mine-filter="open">Open <span data-mine-count="open">0</span></button>
+        <button type="button" class="k-mine-tab" role="tab" aria-selected="false" data-mine-filter="pending">Needs check <span data-mine-count="pending">0</span></button>
+        <button type="button" class="k-mine-tab" role="tab" aria-selected="false" data-mine-filter="resolved">Resolved <span data-mine-count="resolved">0</span></button>
+      </div>
+      <input type="search" id="k-mine-search" class="k-list-search" placeholder="Search by ward, place or issue" aria-label="Search your reports">
+    </div>
     <div class="k-lb-list" id="k-mine-list"></div>
   </div>
 </div>
