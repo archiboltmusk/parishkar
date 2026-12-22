@@ -33,7 +33,9 @@ export function mountIntelligence({ map, district, closeDrawer, renderList }) {
     container.replaceChildren();
     container.classList.add('k-intelligence-fallback');
     fallback = createFallback(container, read('places/in_states.geojson'));
-    append(container, 'p', 'Interactive report pins require WebGL2. Switch to List to browse civic reports.').className = 'k-intelligence-fallback-note';
+    append(container, 'p', 'Interactive map is unavailable on this device. Switching to List view automatically.').className = 'k-intelligence-fallback-note';
+    const listBtn = document.querySelector('#k-view-list, [data-view="list"], button[aria-controls="k-list"]');
+    if (listBtn) setTimeout(() => listBtn.click(), 0);
     draw();
   }
 
