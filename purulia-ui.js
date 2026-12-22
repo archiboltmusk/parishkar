@@ -33,10 +33,10 @@
   function getNavLabels() {
     const isBn = (document.documentElement.lang || localStorage.getItem("jago_lang") || "en") === "bn";
     return [
-      { href: "kasa.html", icon: "📍", label: isBn ? "ম্যাপ" : "Map", match: ["kasa.html"] },
-      { href: "mlalad.html", icon: "₹", label: isBn ? "টাকা" : "Money", match: ["mlalad.html", "rti-vault.html"] },
-      { href: "demands.html", icon: "📋", label: isBn ? "দাবিনামা" : "Demands", match: ["demands.html"] },
-      { href: "jago.html", icon: "⚡", label: isBn ? "জাগো" : "Jago", match: ["jago.html", "purulia-digest.html"] }
+      { href: "kasa.html", icon: "📍", label: isBn ? "ম্যাপ" : "Map", match: ["kasa.html", "case.html", "ward.html"] },
+      { href: "mlalad.html", icon: "₹", label: isBn ? "টাকা" : "Money", match: ["mlalad.html", "money.html", "mp.html", "offices.html", "rti.html", "rti-letter.html", "rti-vault.html"] },
+      { href: "demands.html", icon: "📋", label: isBn ? "পদক্ষেপ" : "Action", match: ["demands.html", "jago.html", "digest.html", "purulia-digest.html"] },
+      { href: "methodology.html", icon: "ℹ", label: isBn ? "সম্পর্কে" : "About", match: ["methodology.html", "rules.html", "privacy.html", "terms.html", "open-data.html"] }
     ];
   }
 
