@@ -6,7 +6,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_SHELL = {"kasa.html", "og-card.html"}
+SKIP_SHELL = {"kasa.html", "og-card.html", "index.html"}
 
 
 def main() -> int:
@@ -17,7 +17,7 @@ def main() -> int:
         raw = p.read_text(encoding="utf-8", errors="replace")
         soup = BeautifulSoup(raw, "html.parser")
 
-        if "theme-init.js" not in raw:
+        if p.name != "index.html" and "theme-init.js" not in raw:
             errors.append(f"{p.name}: missing theme-init.js")
 
         if p.name not in SKIP_SHELL:

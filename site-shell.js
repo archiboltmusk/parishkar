@@ -17,7 +17,7 @@
       hub_accountability: 'Accountability', hub_stats: 'Data & Stats', hub_action: 'Track & Escalate',
       hub_community: 'Community', hub_layers: 'Civic Layers', hub_admin: 'Operations', hub_about: 'About',
       t_wards: 'Wards', t_municipality: 'Municipality', t_mp: 'MP & MLA', t_offices: 'Offices',
-      t_promises: 'Promises', t_works: 'Public Works', t_money: 'Tax & Spending',
+      t_promises: 'Promises', t_works: 'Public Works', t_money: 'Tax & Spending', t_mlalad: 'MLA / MP Funds', t_rtivault: 'RTI Vault', t_demands12: '12 Demands', t_events: 'Events', t_jago: 'Jago', t_pdigest: 'Purulia Digest',
       t_overview: 'Overview', t_districts: 'Districts', t_profile: 'District Profile', t_record: 'Public Record', t_opendata: 'Open Data',
       t_case: 'Track Case', t_escalate: 'Escalate', t_rtiletter: 'Draft RTI', t_rti: 'RTI Tracker', t_helplines: 'Helplines',
       t_groups: 'Groups', t_demands: 'Public Demands', t_adopt: 'Adopt a Spot', t_digest: 'Weekly Digest', t_calendar: 'Civic Calendar',
@@ -35,7 +35,7 @@
       hub_accountability: 'জবাবদিহি', hub_stats: 'তথ্য ও পরিসংখ্যান', hub_action: 'ট্র্যাক ও পদক্ষেপ',
       hub_community: 'সমাজ ও দল', hub_layers: 'নাগরিক পরিষেবা', hub_admin: 'পরিচালনা', hub_about: 'পরিচিতি',
       t_wards: 'ওয়ার্ড', t_municipality: 'পৌরসভা', t_mp: 'সাংসদ ও বিধায়ক', t_offices: 'দপ্তর',
-      t_promises: 'প্রতিশ্রুতি', t_works: 'সরকারি কাজ', t_money: 'কর ও ব্যয়',
+      t_promises: 'প্রতিশ্রুতি', t_works: 'সরকারি কাজ', t_money: 'কর ও ব্যয়', t_mlalad: 'বিধায়ক/সাংসদ তহবিল', t_rtivault: 'RTI ভল্ট', t_demands12: '১২ দফা দাবি', t_events: 'অনুষ্ঠান', t_jago: 'জাগো', t_pdigest: 'পুরুলিয়া ডাইজেস্ট',
       t_overview: 'সারসংক্ষেপ', t_districts: 'জেলা তুলনা', t_profile: 'জেলা তথ্য', t_record: 'সরকারি নথি', t_opendata: 'ওপেন ডেটা',
       t_case: 'কেস ট্র্যাক', t_escalate: 'ঊর্ধ্বতন অভিযোগ', t_rtiletter: 'RTI চিঠি', t_rti: 'RTI ট্র্যাকার', t_helplines: 'হেল্পলাইন',
       t_groups: 'দলসমূহ', t_demands: 'নাগরিক দাবি', t_adopt: 'এলাকা দত্তক', t_digest: 'সাপ্তাহিক সারাংশ', t_calendar: 'নাগরিক ক্যালেন্ডার',
@@ -53,7 +53,7 @@
       hub_accountability: 'जवाबदेही', hub_stats: 'डेटा और आंकड़े', hub_action: 'ट्रैक और कार्रवाई',
       hub_community: 'समुदाय', hub_layers: 'नागरिक सेवाएं', hub_admin: 'संचालन', hub_about: 'परिचय',
       t_wards: 'वार्ड', t_municipality: 'नगरपालिका', t_mp: 'सांसद और विधायक', t_offices: 'कार्यालय',
-      t_promises: 'वादे', t_works: 'सरकारी काम', t_money: 'कर और खर्च',
+      t_promises: 'वादे', t_works: 'सरकारी काम', t_money: 'कर और खर्च', t_mlalad: 'विधायक/सांसद निधि', t_rtivault: 'RTI वॉल्ट', t_demands12: '12 मांगें', t_events: 'कार्यक्रम', t_jago: 'जागो', t_pdigest: 'पुरुलिया डाइजेस्ट',
       t_overview: 'सारांश', t_districts: 'ज़िले', t_profile: 'ज़िला प्रोफ़ाइल', t_record: 'सार्वजनिक रिकॉर्ड', t_opendata: 'ओपन डेटा',
       t_case: 'केस ट्रैक', t_escalate: 'उच्च शिकायत', t_rtiletter: 'RTI पत्र', t_rti: 'RTI ट्रैकर', t_helplines: 'हेल्पलाइन',
       t_groups: 'समूह', t_demands: 'जन मांगें', t_adopt: 'स्थान गोद लें', t_digest: 'साप्ताहिक सार', t_calendar: 'नागरिक कैलेंडर',
@@ -95,7 +95,8 @@
         { href: 'offices.html', k: 't_offices' },
         { href: 'promises.html', k: 't_promises' },
         { href: 'works.html', k: 't_works' },
-        { href: 'money.html', k: 't_money' }
+        { href: 'money.html', k: 't_money' },
+        { href: 'mlalad.html', k: 't_mlalad' }
       ]
     },
     stats: {
@@ -115,6 +116,8 @@
         { href: 'escalate.html', k: 't_escalate' },
         { href: 'rti-letter.html', k: 't_rtiletter' },
         { href: 'rti.html', k: 't_rti' },
+        { href: 'rti-vault.html', k: 't_rtivault' },
+        { href: 'demands.html', k: 't_demands12' },
         { href: 'helplines.html', k: 't_helplines' }
       ]
     },
@@ -125,6 +128,9 @@
         { href: 'noticeboard.html', k: 't_demands' },
         { href: 'adopt.html', k: 't_adopt' },
         { href: 'digest.html', k: 't_digest' },
+        { href: 'events.html', k: 't_events' },
+        { href: 'jago.html', k: 't_jago' },
+        { href: 'purulia-digest.html', k: 't_pdigest' },
         { href: 'calendar.html', k: 't_calendar' }
       ]
     },
