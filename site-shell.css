@@ -41,6 +41,8 @@
 /* Hide legacy per-page navbars and redundant top back-links once the unified shell mounts */
 body.ps-mounted > nav.k-nav,
 body.ps-mounted > nav.nav,
+body.ps-mounted > header.topbar,
+body.ps-mounted > a.skip-link,
 body.ps-mounted > .mobile-menu,
 body.ps-mounted > .mob-menu,
 body.ps-mounted > header.ad-header > a.ad-back,
