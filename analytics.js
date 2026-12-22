@@ -58,7 +58,11 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
   set('t-fixed', fixed.length);
   set('t-rate', all.length ? Math.round(100 * fixed.length / all.length) + '%' : '—');
   const byPhoto = fixed.filter(r => r.resolution_method === 'photo_check').length;
-  set('t-fixed-how', `${fixed.length - byPhoto} by neighbours · ${byPhoto} by photo check` + (relapsed.size ? ` · ${relapsed.size} more didn't last` : ''));
+  const resolvedOther = all.filter(r => r.status === 'resolved' && !fixed.includes(r) && !relapsed.has(String(r.id))).length;
+  const fixedNotes = [`${fixed.length - byPhoto} by neighbours`, `${byPhoto} by photo check`];
+  if (resolvedOther) fixedNotes.push(`${resolvedOther} closed by moderator`);
+  if (relapsed.size) fixedNotes.push(`${relapsed.size} more didn't last`);
+  set('t-fixed-how', fixedNotes.join(' · '));
   const med = median(fixed.map(fixDays));
   set('t-median', med == null ? '—' : med < 1 ? '< 1' : String(Math.round(med)));
   set('t-fake', all.reduce((n, r) => n + (r.rejected_claims || 0), 0));
@@ -91,6 +95,7 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
     const top = Math.ceil(max / step) * step;
     const iw = W - padL, ih = H - padB - padT, slot = iw / days.length, bw = Math.max(2, slot - 2);
     const y = v => padT + ih - (v / top) * ih;
+    const barFill = getComputedStyle(document.documentElement).getPropertyValue('--pk-accent').trim() || '#1D70B8';
     let g = '';
     for (let v = 0; v <= top; v += step){
       g += `<line x1="${padL}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${rgbaCream(v ? .07 : .22)}" stroke-width="1"/>`
@@ -98,7 +103,7 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
     }
     days.forEach((d, i) => {
       const x = padL + i * slot + 1, h = ih * d.n / top, yt = padT + ih - h, r = Math.min(4, bw / 2, h);
-      if (d.n) g += `<path d="M${x},${padT + ih} V${yt + r} Q${x},${yt} ${x + r},${yt} H${x + bw - r} Q${x + bw},${yt} ${x + bw},${yt + r} V${padT + ih} Z" fill="#DD3333"/>`;
+      if (d.n) g += `<path d="M${x},${padT + ih} V${yt + r} Q${x},${yt} ${x + r},${yt} H${x + bw - r} Q${x + bw},${yt} ${x + bw},${yt + r} V${padT + ih} Z" fill="${barFill}"/>`;
       g += `<rect class="an-hit" data-i="${i}" x="${padL + i * slot}" y="${padT}" width="${slot}" height="${ih}" fill="transparent"/>`;
     });
     [0, (days.length - 1) >> 1, days.length - 1].forEach(i => {

@@ -1,0 +1,67 @@
+/* Parishkar Design System — Canonical Design Tokens (Single Source of Truth)
+ * Apple Liquid Glass + GOV.UK Civic Navy (WCAG 2.1 AA / GIGW 3.0 compliant)
+ * Shared across all 47 pages via site-shell.css (46 subpages) & liquid-glass.css (kasa.html).
+ */
+
+:root {
+  /* Brand & Civic Accent */
+  --pk-accent: #1D70B8;
+  --pk-accent-strong: #144E81;
+  --pk-accent-soft: rgba(29, 112, 184, 0.12);
+  --pk-cta-bg: linear-gradient(180deg, #1D70B8, #144E81);
+  --pk-cta-solid: #1D70B8;
+
+  /* WCAG 2.1 AA High-Visibility Focus Ring */
+  --pk-focus-ring: #FFDD00;
+  --pk-focus-ink: #0B0C0C;
+
+  /* Semantic Status */
+  --pk-ok: #15803D;
+  --pk-warn: #B45309;
+  --pk-bad: #B91C1C;
+
+  /* Liquid Glass Light Surfaces */
+  --pk-bg: rgba(248, 246, 242, 0.84);
+  --pk-bg-strong: rgba(250, 248, 244, 0.94);
+  --pk-surface: rgba(255, 255, 255, 0.78);
+  --pk-surface-alt: rgba(15, 23, 42, 0.045);
+  --pk-border: rgba(15, 23, 42, 0.12);
+  --pk-text: #0F172A;
+  --pk-text-muted: #475569;
+
+  /* Optics, Motion & Geometry */
+  --pk-blur: blur(18px) saturate(175%);
+  --pk-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+  --pk-shadow: 0 10px 30px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --pk-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --pk-radius-card: 16px;
+  --pk-radius-pill: 999px;
+
+  /* Typography */
+  --pk-font-sans: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --pk-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-theme="dark"] {
+  --pk-accent: #60A5FA;
+  --pk-accent-strong: #3B82F6;
+  --pk-accent-soft: rgba(96, 165, 250, 0.16);
+  --pk-cta-bg: linear-gradient(180deg, #2563EB, #1D4ED8);
+  --pk-cta-solid: #2563EB;
+
+  --pk-ok: #4ADE80;
+  --pk-warn: #FBBF24;
+  --pk-bad: #F87171;
+
+  --pk-bg: rgba(15, 19, 28, 0.82);
+  --pk-bg-strong: rgba(15, 19, 28, 0.94);
+  --pk-surface: rgba(24, 30, 42, 0.80);
+  --pk-surface-alt: rgba(255, 255, 255, 0.06);
+  --pk-border: rgba(255, 255, 255, 0.14);
+  --pk-text: #F8FAFC;
+  --pk-text-muted: #CBD5E1;
+
+  --pk-blur: blur(20px) saturate(180%);
+  --pk-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+  --pk-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.28);
+}

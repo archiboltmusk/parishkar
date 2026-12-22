@@ -1,3 +1,5 @@
+@import url("tokens.css");
+
 /* Unified Apple Liquid Glass App Shell & Tabbed Hub System for Parishkar.
  * Provides consistent top navigation, active-hub segmented pill bar,
  * synced Light/Dark toggle, streamlined More drawer, floating mobile
@@ -5,37 +7,37 @@
  */
 
 :root {
-  --ps-bg: rgba(248, 246, 242, 0.84);
-  --ps-bg-strong: rgba(250, 248, 244, 0.94);
-  --ps-surface: rgba(255, 255, 255, 0.72);
-  --ps-surface-alt: rgba(26, 20, 16, 0.045);
-  --ps-border: rgba(26, 20, 16, 0.12);
-  --ps-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.82), inset 0 -1px 0 rgba(26, 20, 16, 0.04);
-  --ps-shadow: 0 10px 30px rgba(26, 20, 16, 0.11), 0 2px 6px rgba(26, 20, 16, 0.06);
-  --ps-text: #1a1410;
-  --ps-text-muted: #5a4e44;
-  --ps-accent: #1D70B8;
-  --ps-accent-soft: rgba(29, 112, 184, 0.12);
-  --ps-cta-bg: linear-gradient(180deg, #1D70B8, #144E81);
-  --ps-blur: blur(18px) saturate(175%);
-  --ps-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --ps-font: var(--serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif);
+  --ps-bg: var(--pk-bg);
+  --ps-bg-strong: var(--pk-bg-strong);
+  --ps-surface: var(--pk-surface);
+  --ps-surface-alt: var(--pk-surface-alt);
+  --ps-border: var(--pk-border);
+  --ps-highlight: var(--pk-highlight);
+  --ps-shadow: var(--pk-shadow);
+  --ps-text: var(--pk-text);
+  --ps-text-muted: var(--pk-text-muted);
+  --ps-accent: var(--pk-accent);
+  --ps-accent-soft: var(--pk-accent-soft);
+  --ps-cta-bg: var(--pk-cta-bg);
+  --ps-blur: var(--pk-blur);
+  --ps-spring: var(--pk-spring);
+  --ps-font: var(--serif, var(--pk-font-sans));
 }
 
 [data-theme="dark"] {
-  --ps-bg: rgba(18, 14, 10, 0.78);
-  --ps-bg-strong: rgba(22, 18, 13, 0.92);
-  --ps-surface: rgba(32, 26, 20, 0.76);
-  --ps-surface-alt: rgba(255, 255, 255, 0.06);
-  --ps-border: rgba(255, 255, 255, 0.14);
-  --ps-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.28);
-  --ps-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.28);
-  --ps-text: #f5f0e8;
-  --ps-text-muted: #b8aa9c;
-  --ps-accent: #60A5FA;
-  --ps-accent-soft: rgba(96, 165, 250, 0.16);
-  --ps-cta-bg: linear-gradient(180deg, #2563EB, #1D4ED8);
-  --ps-blur: blur(20px) saturate(180%);
+  --ps-bg: var(--pk-bg);
+  --ps-bg-strong: var(--pk-bg-strong);
+  --ps-surface: var(--pk-surface);
+  --ps-surface-alt: var(--pk-surface-alt);
+  --ps-border: var(--pk-border);
+  --ps-highlight: var(--pk-highlight);
+  --ps-shadow: var(--pk-shadow);
+  --ps-text: var(--pk-text);
+  --ps-text-muted: var(--pk-text-muted);
+  --ps-accent: var(--pk-accent);
+  --ps-accent-soft: var(--pk-accent-soft);
+  --ps-cta-bg: var(--pk-cta-bg);
+  --ps-blur: var(--pk-blur);
 }
 
 /* Hide legacy per-page navbars, custom cursors, and redundant top back-links once the unified shell mounts */
