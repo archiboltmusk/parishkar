@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://archiboltmusk.github.io/parishkar/schools.html">
 <link rel="canonical" href="https://archiboltmusk.github.io/parishkar/schools.html">
 <meta name="theme-color" content="#0a0805">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23DD3333' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23DD3333' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23DD3333'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%231D70B8' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%231D70B8' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%231D70B8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cnmikcyvyamplbldiivp.supabase.co" crossorigin>
@@ -54,50 +54,54 @@
   .an-table td:first-child,.an-table td.n{white-space:nowrap;}
   @media(max-width:600px){.an-tiles{grid-template-columns:1fr 1fr;}.an-tile{padding:1.2rem 1rem;}.an-card{padding:1.1rem 1rem;}.an-table{font-size:.84rem;}.an-table th,.an-table td{padding:.5rem .4rem;}}
   .sc-filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;}
-  .sc-filters select,.sc-filters input{background:var(--ink2,#14100b);color:var(--text-hi);border:1px solid var(--border2,var(--border));border-radius:4px;padding:.55rem .7rem;font:inherit;font-size:.9rem;}
+  .sc-filters select,.sc-filters input{background:var(--pk-bg-strong,var(--ink2));color:var(--pk-text,var(--text-hi));border:1px solid var(--pk-border,var(--border));border-radius:10px;padding:.55rem .75rem;font:inherit;font-size:.9rem;}
   .sc-filters input{flex:1;min-width:12rem;}
   .sc-row{display:grid;grid-template-columns:72px 1fr;gap:.9rem;padding:1rem 0;border-bottom:1px solid var(--border);}
-  .sc-row img{width:72px;height:72px;object-fit:cover;border-radius:4px;background:var(--ink3,#1c1710);}
-  .sc-noimg{width:72px;height:72px;border-radius:4px;border:1px dashed var(--border2,var(--border));display:grid;place-items:center;font-size:1.6rem;color:var(--text-lo);}
+  .sc-row img{width:72px;height:72px;object-fit:cover;border-radius:10px;background:var(--pk-surface-alt,var(--ink3));}
+  .sc-noimg{width:72px;height:72px;border-radius:10px;border:1px dashed var(--pk-border,var(--border));display:grid;place-items:center;font-size:1.6rem;color:var(--text-lo);}
   .sc-name{font-family:var(--serif);font-size:1.12rem;font-weight:700;color:var(--cream);}
   .sc-where{font-size:.82rem;color:var(--text-md);margin-top:.15rem;}
   .sc-ans{display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin-top:.5rem;font-family:var(--mono);font-size:11px;}
-  .sc-ans span{padding:.15rem .45rem;border-radius:3px;border:1px solid var(--border);}
-  .sc-ok{color:#7fbf7f;} .sc-bad{color:#e07a6a;border-color:rgba(224,122,106,.4)!important;}
-  .sc-score{font-family:var(--mono);font-size:11px;color:var(--amber);margin-left:.4rem;}
+  .sc-ans span{padding:.18rem .52rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));}
+  .sc-ok{color:#15803d;border-color:rgba(21,128,61,.35)!important;} [data-theme="dark"] .sc-ok{color:#4ade80;border-color:rgba(74,222,128,.35)!important;}
+  .sc-bad{color:#b91c1c;border-color:rgba(185,28,28,.35)!important;} [data-theme="dark"] .sc-bad{color:#f87171;border-color:rgba(248,113,113,.38)!important;}
+  .sc-score{font-family:var(--mono);font-size:11px;color:var(--pk-accent,#1D70B8);margin-left:.4rem;font-weight:700;}
   .sc-acts{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:.6rem;font-family:var(--mono);font-size:11px;letter-spacing:.06em;}
-  .sc-acts a,.sc-acts button{color:var(--amber);background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;}
-  .sc-rti{margin-top:.7rem;white-space:pre-wrap;font-size:.84rem;line-height:1.55;background:rgba(var(--cream-rgb),.03);border:1px solid var(--border);border-radius:4px;padding:.8rem .9rem;color:var(--text-hi);}
+  .sc-acts a,.sc-acts button{color:var(--pk-accent,#1D70B8);background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;}
+  .sc-rti{margin-top:.7rem;white-space:pre-wrap;font-size:.84rem;line-height:1.55;background:rgba(var(--cream-rgb),.03);border:1px solid var(--border);border-radius:10px;padding:.8rem .9rem;color:var(--text-hi);}
   .sc-legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.7rem;font-family:var(--mono);font-size:10.5px;color:var(--text-md);}
   .sc-legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;vertical-align:-.1rem;margin-right:.3rem;}
-  .sc-legend i.sq{border-radius:2px;}
-  .maplibregl-popup-content{background:var(--ink2,#14100b);color:var(--text-hi);font-family:inherit;border:1px solid var(--border);}
-  .maplibregl-popup-content a{color:var(--amber);}
+  .sc-legend i.sq{border-radius:3px;}
+  .maplibregl-popup-content{background:var(--pk-bg-strong,#14100b);color:var(--pk-text,#f0e6d0);font-family:inherit;border:1px solid var(--pk-border,var(--border));border-radius:12px;}
+  .maplibregl-popup-content a{color:var(--pk-accent,#1D70B8);}
   .maplibregl-popup-tip{display:none;}
-  .sc-todo{list-style:none;margin-top:.8rem;}
+  .sc-todo{list-style:none;margin-top:.8rem;padding:0;}
   .sc-todo li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--border);}
   .sc-todo strong{font-family:var(--serif);font-size:1rem;color:var(--cream);font-weight:600;}
   .sc-todo small{font-size:.8rem;color:var(--text-md);}
   .sc-todo-acts{display:flex;gap:.9rem;flex-shrink:0;font-family:var(--mono);font-size:11px;}
-  .sc-todo-acts a{color:var(--amber);}
+  .sc-todo-acts a{color:var(--pk-accent,#1D70B8);}
   .sc-unchecked-count{color:var(--text-md);font-size:.9rem;}
   .sc-unchecked-pick{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.7rem;}
-  .sc-unchecked-pick select{flex:1;min-width:14rem;background:var(--ink2,#14100b);color:var(--text-hi);border:1px solid var(--border2,var(--border));border-radius:4px;padding:.55rem .7rem;font:inherit;font-size:.9rem;}
-  .sc-unchecked-go{padding:.55rem 1rem;background:var(--amber);color:#0a0805;border:0;border-radius:4px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;cursor:pointer;}
-  .sc-unchecked-go:disabled{background:none;border:1px solid var(--border2,var(--border));color:var(--text-lo);cursor:not-allowed;}
-  .sc-unchecked-fix{align-self:center;font-family:var(--mono);font-size:11px;color:var(--amber);}
+  .sc-unchecked-pick select{flex:1;min-width:14rem;background:var(--pk-bg-strong,var(--ink2));color:var(--pk-text,var(--text-hi));border:1px solid var(--pk-border,var(--border));border-radius:10px;padding:.55rem .75rem;font:inherit;font-size:.9rem;}
+  .sc-unchecked-go{padding:.55rem 1.1rem;background:var(--pk-cta-bg,#1D70B8);color:#ffffff;border:0;border-radius:999px;font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer;}
+  .sc-unchecked-go:disabled{background:none;border:1px solid var(--pk-border,var(--border));color:var(--text-lo);cursor:not-allowed;}
+  .sc-unchecked-fix{align-self:center;font-family:var(--mono);font-size:11px;color:var(--pk-accent,#1D70B8);}
   .sc-near{margin-bottom:1.4rem;}
+  .sc-near-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin-top:.95rem;}
+  .sc-btn-sec{display:inline-flex;align-items:center;gap:.35rem;padding:.62rem 1.05rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface-alt,transparent);color:var(--pk-text,var(--text-hi)) !important;font-size:.88rem;font-weight:600;text-decoration:none;}
+  .sc-btn-sec:hover{border-color:var(--pk-accent,#1D70B8);color:var(--pk-accent,#1D70B8) !important;}
   .sc-off{margin-top:.45rem;font-size:.82rem;color:var(--text-md);}
-  .sc-gap{margin-top:.3rem;font-size:.82rem;color:#e07a6a;}
+  .sc-gap{margin-top:.3rem;font-size:.82rem;color:#b91c1c;} [data-theme="dark"] .sc-gap{color:#f87171;}
   .sc-bench{margin-top:.3rem;font-size:.8rem;color:var(--text-lo);}
   .sc-bestworst{margin-top:.6rem;font-size:.88rem;color:var(--text-md);}
-  .sc-bestworst a{color:var(--amber);}
+  .sc-bestworst a{color:var(--pk-accent,#1D70B8);}
   .sc-cmp small{color:var(--text-lo);font-size:.78em;}
   .sc-cmp td{white-space:nowrap;}
   .sc-cmp td:first-child{white-space:normal;min-width:11rem;}
   .an-details p{margin-top:.6rem;line-height:1.6;font-family:inherit;font-size:.84rem;}
-  .an-details a{color:var(--amber);}
-  .sc-near-btn{margin-top:.9rem;padding:.8rem 1.3rem;background:var(--amber);color:#0a0805;border:0;border-radius:4px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;cursor:pointer;}
+  .an-details a{color:var(--pk-accent,#1D70B8);}
+  .sc-near-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.65rem 1.2rem;background:var(--pk-cta-bg,#1D70B8);color:#ffffff;border:0;border-radius:999px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;}
 </style>
 <script src="bug-report.js"></script>
   <link rel="stylesheet" href="site-shell.css">
@@ -128,7 +132,11 @@
   <section class="an-card sc-near" id="sc-near">
     <h2 data-t="s7">Check a school near you</h2>
     <p class="an-card-sub" id="sc-near-text" data-t="s8">Stand at a school, answer a few questions and take one photo. It takes about two minutes.</p>
-    <button type="button" class="sc-near-btn" id="sc-near-btn" data-t="s9">📍 Find schools near me</button>
+    <div class="sc-near-actions">
+      <button type="button" class="sc-near-btn" id="sc-near-btn" data-t="s9">📍 Find schools near me</button>
+      <a class="sc-btn-sec" href="kasa.html?check=school">🏫 Check a school →</a>
+      <a class="sc-btn-sec" href="kasa.html?layer=schools">🗺️ Open schools map layer</a>
+    </div>
     <ul class="sc-todo" id="sc-near-list"></ul>
   </section>
 
@@ -163,11 +171,11 @@
       <h2 data-t="s19">Map</h2>
       <p class="an-card-sub"><a href="kasa.html?layer=schools">See these schools on the report map →</a> Schools with a known location are dots, coloured by the latest residents' check.</p>
       <div class="sc-legend" data-t="s21">
-        <span><i style="background:#5fae6b"></i>Checked, 80% or more working</span>
-        <span><i style="background:#DD3333"></i>Checked, 50–79%</span>
-        <span><i style="background:#d9594c"></i>Checked, under 50%</span>
+        <span><i style="background:#15803d"></i>Checked, 80% or more working</span>
+        <span><i style="background:#D97706"></i>Checked, 50–79%</span>
+        <span><i style="background:#DC2626"></i>Checked, under 50%</span>
         <span><i style="background:#8a8272"></i>Not checked yet</span>
-        <span><i class="sq" style="background:rgba(221,51,51,.55)"></i>Block: more of its schools checked</span>
+        <span><i class="sq" style="background:rgba(29,112,184,.55)"></i>Block: more of its schools checked</span>
       </div>
     </section>
 
@@ -196,6 +204,8 @@
 
   <div class="an-footer" data-t="s28">
     <a href="kasa.html">Report map</a>
+    <a href="case.html">Track Case</a>
+    <a href="escalate.html">Escalate</a>
     <a href="analytics.html">Analytics</a>
     <a href="changelog.html">What's new</a>
     <a href="terms.html">Terms</a>
