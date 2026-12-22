@@ -14,9 +14,9 @@
   --ps-shadow: 0 10px 30px rgba(26, 20, 16, 0.11), 0 2px 6px rgba(26, 20, 16, 0.06);
   --ps-text: #1a1410;
   --ps-text-muted: #5a4e44;
-  --ps-accent: #c81e1e;
-  --ps-accent-soft: rgba(200, 30, 30, 0.10);
-  --ps-cta-bg: linear-gradient(180deg, rgba(220, 38, 38, 0.94), rgba(185, 28, 28, 0.98));
+  --ps-accent: #1D70B8;
+  --ps-accent-soft: rgba(29, 112, 184, 0.12);
+  --ps-cta-bg: linear-gradient(180deg, #1D70B8, #144E81);
   --ps-blur: blur(18px) saturate(175%);
   --ps-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ps-font: var(--serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif);
@@ -32,9 +32,9 @@
   --ps-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.28);
   --ps-text: #f5f0e8;
   --ps-text-muted: #b8aa9c;
-  --ps-accent: #ef4444;
-  --ps-accent-soft: rgba(239, 68, 68, 0.16);
-  --ps-cta-bg: linear-gradient(180deg, rgba(239, 68, 68, 0.92), rgba(185, 28, 28, 0.98));
+  --ps-accent: #60A5FA;
+  --ps-accent-soft: rgba(96, 165, 250, 0.16);
+  --ps-cta-bg: linear-gradient(180deg, #2563EB, #1D4ED8);
   --ps-blur: blur(20px) saturate(180%);
 }
 
@@ -45,7 +45,9 @@ body.ps-mounted > .mobile-menu,
 body.ps-mounted > .mob-menu,
 body.ps-mounted > header.ad-header > a.ad-back,
 body.ps-mounted .legal-back,
-body.ps-mounted .mp-back {
+body.ps-mounted .mp-back,
+body.ps-mounted .pk-bottom-nav,
+body.ps-mounted .pk-subnav {
   display: none !important;
 }
 
@@ -165,7 +167,8 @@ body.ps-mounted .card {
 .ps-tabs :focus-visible,
 .ps-action-strip :focus-visible,
 .ps-top-btn:focus-visible {
-  outline: 2px solid var(--ps-accent);
+  outline: 3px solid #FFDD00;
+  box-shadow: 0 0 0 1px #0B0C0C;
   outline-offset: 2px;
 }
 
@@ -287,7 +290,7 @@ body.ps-mounted .card {
   border-radius: 999px;
   background: var(--ps-cta-bg);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 16px rgba(185, 28, 28, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 16px rgba(29, 112, 184, 0.30);
   color: #ffffff !important;
   text-decoration: none;
   font-size: 13px;
@@ -699,7 +702,7 @@ body.ps-mounted .card {
   .ps-tab-report {
     background: var(--ps-cta-bg);
     color: #ffffff !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 16px rgba(185, 28, 28, 0.34);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 16px rgba(29, 112, 184, 0.34);
     transform: translateY(-4px);
   }
 
