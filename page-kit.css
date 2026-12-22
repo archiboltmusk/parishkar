@@ -1,0 +1,242 @@
+/* Parishkar Unified Subgroup Page Kit (page-kit.css)
+ * Single architectural design layer loaded via site-shell.css across all 44 subpages.
+ * Harmonizes typography, surfaces, cards, buttons, forms, tables, and floating chrome
+ * on top of canonical tokens.css (Apple Liquid Glass + GOV.UK Civic Navy).
+ */
+
+/* ── Unified Canvas & Reading Rhythm ── */
+body.ps-mounted {
+  background-color: #f8f7f4;
+  background-image: radial-gradient(ellipse 75% 32% at 50% -8%, rgba(29, 112, 184, 0.075), transparent 65%);
+  background-attachment: fixed;
+  color: var(--pk-text);
+  font-family: var(--pk-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme="dark"] body.ps-mounted {
+  background-color: #0f131c;
+  background-image: radial-gradient(ellipse 75% 32% at 50% -8%, rgba(96, 165, 250, 0.10), transparent 65%);
+  color: var(--pk-text);
+}
+
+/* Keep print clean */
+@media print {
+  body.ps-mounted {
+    background: #ffffff !important;
+    color: #0b0c0c !important;
+  }
+}
+
+/* ── Unified Page Headings & Civic Navy Accents ── */
+body.ps-mounted h1,
+body.ps-mounted .hero-title,
+body.ps-mounted .legal-title,
+body.ps-mounted .an-title,
+body.ps-mounted .wd-title,
+body.ps-mounted .cf-title,
+body.ps-mounted .cm-title,
+body.ps-mounted .mp-title {
+  font-family: var(--pk-font-sans);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--pk-text);
+}
+
+body.ps-mounted h1 em,
+body.ps-mounted .hero-title em,
+body.ps-mounted .legal-title em,
+body.ps-mounted .an-title em,
+body.ps-mounted .wd-title em,
+body.ps-mounted .cm-title em {
+  color: var(--pk-accent);
+  font-style: italic;
+}
+
+body.ps-mounted h2,
+body.ps-mounted .section-title {
+  font-family: var(--pk-font-sans);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--pk-text);
+}
+
+body.ps-mounted .eyebrow,
+body.ps-mounted .kicker,
+body.ps-mounted .cf-no {
+  font-family: var(--pk-font-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--pk-accent);
+}
+
+/* ── Unified Liquid Glass Cards & Panels ── */
+body.ps-mounted .panel,
+body.ps-mounted .card,
+body.ps-mounted .cm-card,
+body.ps-mounted .an-card,
+body.ps-mounted .wd-card,
+body.ps-mounted .of-card,
+body.ps-mounted .signal-card,
+body.ps-mounted .gap-card,
+body.ps-mounted .audit-card,
+body.ps-mounted .village-card,
+body.ps-mounted .myth-card,
+body.ps-mounted .skill-card,
+body.ps-mounted .club-card,
+body.ps-mounted .demand-card,
+body.ps-mounted .ev-card,
+body.ps-mounted .kpi-card,
+body.ps-mounted .ml-card,
+body.ps-mounted .rti-card,
+body.ps-mounted .quick-tile {
+  border-radius: var(--pk-radius-card);
+  border: 1px solid var(--pk-border);
+  background: var(--pk-surface);
+  box-shadow: var(--pk-highlight), 0 4px 16px rgba(15, 23, 42, 0.05);
+  transition: transform 0.18s var(--pk-spring), border-color 0.16s ease, box-shadow 0.18s ease;
+}
+
+body.ps-mounted a.quick-tile:hover,
+body.ps-mounted .gap-card:hover,
+body.ps-mounted .ev-card:hover,
+body.ps-mounted .demand-card:hover {
+  border-color: var(--pk-accent);
+  transform: translateY(-2px);
+}
+
+/* ── Unified Pill Buttons & Filter Chips ── */
+body.ps-mounted .btn,
+body.ps-mounted .chip-btn,
+body.ps-mounted .pill-btn,
+body.ps-mounted .cf-follow-btn {
+  border-radius: var(--pk-radius-pill);
+  font-family: var(--pk-font-sans);
+  font-weight: 600;
+  transition: transform 0.15s var(--pk-spring), border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+body.ps-mounted .btn-primary {
+  background: var(--pk-cta-bg) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 6px 16px rgba(29, 112, 184, 0.26) !important;
+}
+
+body.ps-mounted .btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+body.ps-mounted .btn-ghost,
+body.ps-mounted .chip-btn,
+body.ps-mounted .pill-btn {
+  background: var(--pk-surface);
+  color: var(--pk-text);
+  border: 1px solid var(--pk-border);
+  box-shadow: var(--pk-highlight);
+}
+
+body.ps-mounted .chip-btn.active,
+body.ps-mounted .chip-btn[aria-selected="true"],
+body.ps-mounted .chip-btn[aria-pressed="true"] {
+  background: var(--pk-accent-soft) !important;
+  border-color: var(--pk-accent) !important;
+  color: var(--pk-accent) !important;
+}
+
+body.ps-mounted .btn:active,
+body.ps-mounted .chip-btn:active,
+body.ps-mounted .pill-btn:active {
+  transform: scale(0.96);
+}
+
+/* ── Unified Form Controls ── */
+body.ps-mounted input[type="text"],
+body.ps-mounted input[type="search"],
+body.ps-mounted input[type="email"],
+body.ps-mounted input[type="url"],
+body.ps-mounted input[type="date"],
+body.ps-mounted input[type="number"],
+body.ps-mounted textarea,
+body.ps-mounted select {
+  border-radius: 10px;
+  border: 1px solid var(--pk-border);
+  background: var(--pk-surface);
+  color: var(--pk-text);
+  font-family: var(--pk-font-sans);
+}
+
+body.ps-mounted input:focus-visible,
+body.ps-mounted textarea:focus-visible,
+body.ps-mounted select:focus-visible,
+body.ps-mounted button:focus-visible,
+body.ps-mounted a:focus-visible {
+  outline: 3px solid var(--pk-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ── Unified Tables ── */
+body.ps-mounted .ps-table-wrap table th,
+body.ps-mounted .legal-table th,
+body.ps-mounted .upgrade-table th {
+  font-family: var(--pk-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pk-text-muted);
+  background: var(--pk-surface-alt);
+  border-bottom: 1px solid var(--pk-border);
+  padding: 11px 14px;
+  text-align: left;
+}
+
+body.ps-mounted .ps-table-wrap table td,
+body.ps-mounted .legal-table td,
+body.ps-mounted .upgrade-table td {
+  border-bottom: 1px solid var(--pk-border);
+  padding: 11px 14px;
+  color: var(--pk-text);
+  vertical-align: top;
+}
+
+body.ps-mounted .ps-table-wrap table tr:last-child td,
+body.ps-mounted .legal-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ── Relocate Report-a-Bug FAB to bottom-right so it NEVER overlaps left-aligned content ── */
+body.ps-mounted .br-fab {
+  left: auto !important;
+  right: 16px !important;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+  background: var(--pk-bg-strong) !important;
+  color: var(--pk-text) !important;
+  border: 1px solid var(--pk-border) !important;
+  box-shadow: var(--pk-highlight), var(--pk-shadow) !important;
+  font-family: var(--pk-font-sans) !important;
+  font-weight: 600 !important;
+  opacity: 0.88;
+}
+
+body.ps-mounted .br-fab:hover,
+body.ps-mounted .br-fab:focus-visible {
+  opacity: 1;
+  border-color: var(--pk-accent) !important;
+  color: var(--pk-accent) !important;
+}
+
+/* Stack Back-to-Top pill cleanly above the relocated bottom-right bug FAB */
+body.ps-mounted .ps-top-btn {
+  bottom: 58px;
+}
+
+@media (max-width: 767px) {
+  body.ps-mounted .br-fab {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 14px !important;
+  }
+  body.ps-mounted .ps-top-btn {
+    bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
+  }
+}
