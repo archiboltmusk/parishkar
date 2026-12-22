@@ -1,12 +1,15 @@
 (function () {
-  const THEME_KEY = "pk_purulia_theme";
-  const saved = localStorage.getItem(THEME_KEY);
-  if (saved === "light") document.documentElement.classList.add("pk-light");
+  // Use Parishkar's own theme key & data-theme attribute (matches theme-init.js & kasa.css)
+  const root = document.documentElement;
+  if (!root.getAttribute("data-theme")) {
+    const saved = localStorage.getItem("theme") || localStorage.getItem("pk-theme") || "light";
+    root.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
+  }
 
   function syncThemeBtn(btn) {
-    const isLight = document.documentElement.classList.contains("pk-light");
-    btn.textContent = isLight ? "☾" : "☀";
-    btn.title = isLight ? "Switch to dark mode" : "Switch to light mode (sun-readable)";
+    const isDark = root.getAttribute("data-theme") === "dark";
+    btn.textContent = isDark ? "☀" : "☾";
+    btn.title = isDark ? "Switch to light mode" : "Switch to dark mode";
     btn.setAttribute("aria-label", btn.title);
   }
 
@@ -18,9 +21,10 @@
     btn.className = "pk-theme-btn no-print";
     syncThemeBtn(btn);
     btn.addEventListener("click", () => {
-      document.documentElement.classList.toggle("pk-light");
-      const isLight = document.documentElement.classList.contains("pk-light");
-      localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      localStorage.setItem("pk-theme", next);
       syncThemeBtn(btn);
     });
     actions.insertBefore(btn, actions.firstChild);
@@ -52,7 +56,6 @@
     renderBottomNav(nav);
     document.body.appendChild(nav);
 
-    // Keep mobile bottom nav labels synced when EN/বাংলা toggles live
     if (window.MutationObserver) {
       new MutationObserver(() => renderBottomNav(nav)).observe(document.documentElement, {
         attributes: true,

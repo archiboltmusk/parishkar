@@ -1,4 +1,168 @@
-/* Shared lightweight UI shell for Jago Purulia / Demands / MLALAD / RTI Vault / Digest */
+/* Parishkar-native visual unification layer for Jago Purulia, Demands, MLALAD, RTI Vault & Digest.
+   Matches kasa.css exactly: warm paper light (#f8f6f2) + civic crimson (#B91C1C) by default,
+   and deep ink (#0a0805) + #DD3333 when [data-theme="dark"] is active (via theme-init.js). */
+
+:root {
+  color-scheme: light;
+  --ink: #f8f6f2;
+  --ink-2: #f0ebe4;
+  --ink-3: #e8e1d8;
+  --cream: #1a1410;
+  --text-hi: rgba(10, 8, 5, 0.92);
+  --text-md: rgba(10, 8, 5, 0.68);
+  --text-lo: rgba(10, 8, 5, 0.58);
+  --amber: #B91C1C;
+  --amber-dim: rgba(185, 28, 28, 0.10);
+  --red: #b8322b;
+  --red-dim: rgba(184, 50, 43, 0.09);
+  --green: #2a6e44;
+  --green-dim: rgba(42, 110, 68, 0.10);
+  --border: rgba(26, 20, 16, 0.12);
+  --border-2: rgba(26, 20, 16, 0.24);
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --radius: 6px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #0a0805;
+  --ink-2: #0f0c07;
+  --ink-3: #15110a;
+  --cream: #f0e6d0;
+  --text-hi: rgba(240, 230, 208, 0.94);
+  --text-md: rgba(240, 230, 208, 0.72);
+  --text-lo: rgba(240, 230, 208, 0.58);
+  --amber: #DD3333;
+  --amber-dim: rgba(221, 51, 51, 0.14);
+  --red: #e8524a;
+  --red-dim: rgba(232, 82, 74, 0.14);
+  --green: #6db88a;
+  --green-dim: rgba(109, 184, 138, 0.14);
+  --border: rgba(221, 51, 51, 0.14);
+  --border-2: rgba(240, 230, 208, 0.22);
+}
+
+/* Override page background glow to match Parishkar's calm editorial paper/ink surface */
+body {
+  background: var(--ink) !important;
+  color: var(--text-hi) !important;
+}
+
+.topbar {
+  background: rgba(248, 246, 242, 0.92) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+[data-theme="dark"] .topbar {
+  background: rgba(10, 8, 5, 0.90) !important;
+}
+
+.brand-dot {
+  background: var(--amber) !important;
+  box-shadow: 0 0 0 3px var(--amber-dim) !important;
+}
+
+.btn-primary,
+.chip.active,
+.chip-btn.active,
+.pill-primary,
+.toast {
+  background: var(--amber) !important;
+  color: #ffffff !important;
+  border-color: var(--amber) !important;
+}
+.btn-primary:hover {
+  background: #991B1B !important;
+}
+[data-theme="dark"] .btn-primary:hover {
+  background: #EF4444 !important;
+}
+
+.btn-ghost,
+.pill-btn,
+.chip,
+.chip-btn,
+.pk-theme-btn {
+  background: transparent !important;
+  color: var(--cream) !important;
+  border-color: var(--border-2) !important;
+}
+.btn-ghost:hover,
+.pill-btn:hover,
+.chip:hover,
+.chip-btn:hover,
+.pk-theme-btn:hover {
+  border-color: var(--amber) !important;
+  background: var(--amber-dim) !important;
+}
+
+/* Crisp Parishkar card surfaces */
+.quick-tile,
+.gap-card,
+.audit-card,
+.village-card,
+.person-card,
+.panel,
+.myth-card,
+.skill-card,
+.club-card,
+.demand-card,
+.mla-card,
+.src-card,
+.rti-panel,
+.vault-card,
+.canvas-box,
+.signoff,
+.kpi-box,
+.signal-card,
+.tier-card,
+.meta-box,
+.rights-strip,
+.wbsedcl-strip,
+.filter-section {
+  background: var(--ink-2) !important;
+  border-color: var(--border) !important;
+  border-radius: 6px !important;
+}
+
+.router-result,
+.mplads-live {
+  background: var(--ink-2) !important;
+  border-color: var(--border-2) !important;
+  border-left: 3px solid var(--amber) !important;
+}
+
+.check-item,
+.unit-card,
+.stat-mini,
+.quiz-opt,
+.router-box,
+.dmeta,
+.mplads-kpi,
+.wb-bench,
+.works-list li,
+.rights-num {
+  background: var(--ink-3) !important;
+  border-color: var(--border) !important;
+}
+
+.ledger-search,
+.vault-input,
+.vault-select,
+.vault-textarea,
+.block-select,
+.mla-select,
+.rti-pre,
+.ledger-wrap {
+  background: var(--ink) !important;
+  color: var(--cream) !important;
+  border-color: var(--border-2) !important;
+}
+
+.alert-box {
+  background: var(--amber-dim) !important;
+  border-color: var(--amber) !important;
+}
 
 /* Bengali matra & outdoor readability polish */
 html[lang="bn"] body {
@@ -12,39 +176,6 @@ html[lang="bn"] h3 {
   letter-spacing: 0;
 }
 
-/* Sun-readable Light Mode override (toggled via purulia-ui.js) */
-html.pk-light {
-  color-scheme: light;
-  --ink: #faf7f2;
-  --ink-2: #ffffff;
-  --ink-3: #f2ece2;
-  --cream: #15120e;
-  --text-hi: #15120e;
-  --text-md: #3f3931;
-  --text-lo: #665e52;
-  --amber: #b45309;
-  --amber-dim: rgba(180, 83, 9, 0.11);
-  --red: #b91c1c;
-  --red-dim: rgba(185, 28, 28, 0.09);
-  --green: #15803d;
-  --green-dim: rgba(21, 128, 61, 0.1);
-  --border: rgba(21, 18, 14, 0.12);
-  --border-2: rgba(21, 18, 14, 0.24);
-}
-html.pk-light body {
-  background: var(--ink) !important;
-}
-html.pk-light .topbar {
-  background: rgba(250, 247, 242, 0.92);
-}
-html.pk-light .btn-primary,
-html.pk-light .chip.active,
-html.pk-light .chip-btn.active,
-html.pk-light .pill-primary,
-html.pk-light .toast {
-  color: #ffffff;
-}
-
 /* Theme toggle button injected into .topbar-actions */
 .pk-theme-btn {
   display: inline-flex;
@@ -54,18 +185,13 @@ html.pk-light .toast {
   height: 32px;
   border-radius: 999px;
   border: 1px solid var(--border-2);
-  background: rgba(245, 240, 230, 0.05);
-  color: var(--cream);
   font-size: 0.92rem;
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
 }
-.pk-theme-btn:hover {
-  border-color: var(--amber);
-}
 
-/* Fixed 4-tab mobile bottom nav (Namma Kasa app feel) */
+/* Fixed 4-tab mobile bottom nav */
 .pk-bottom-nav {
   position: fixed;
   left: 0;
@@ -74,14 +200,14 @@ html.pk-light .toast {
   z-index: 150;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: rgba(12, 10, 7, 0.94);
+  background: rgba(248, 246, 242, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--border-2);
   padding: 0.35rem 0.25rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
 }
-html.pk-light .pk-bottom-nav {
-  background: rgba(255, 255, 255, 0.96);
+[data-theme="dark"] .pk-bottom-nav {
+  background: rgba(10, 8, 5, 0.95);
 }
 .pk-bottom-nav a {
   display: flex;
@@ -90,53 +216,38 @@ html.pk-light .pk-bottom-nav {
   justify-content: center;
   gap: 0.16rem;
   padding: 0.38rem 0.2rem;
-  border-radius: 8px;
+  border-radius: 6px;
   color: var(--text-lo);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   text-decoration: none;
 }
-.pk-bottom-nav a .pk-ic {
-  font-size: 1.05rem;
-  line-height: 1;
-}
+.pk-bottom-nav a .pk-ic { font-size: 1.05rem; line-height: 1; }
 .pk-bottom-nav a.is-active {
   color: var(--amber);
   background: var(--amber-dim);
 }
 
-/* Space at bottom so mobile nav never hides content */
 @media (max-width: 859px) {
-  body {
-    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
-  }
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
 }
-
 @media (min-width: 860px) {
-  .pk-bottom-nav {
-    display: none;
-  }
-}
-
-@media print {
-  .pk-bottom-nav,
-  .pk-theme-btn {
-    display: none !important;
-  }
-  body {
-    padding-bottom: 0 !important;
-  }
+  .pk-bottom-nav { display: none; }
 }
 
 /* Lightweight loading skeleton shimmer */
 .pk-skel {
   height: 16px;
   border-radius: 6px;
-  background: linear-gradient(90deg, rgba(245, 240, 230, 0.06) 25%, rgba(245, 240, 230, 0.14) 50%, rgba(245, 240, 230, 0.06) 75%);
+  background: linear-gradient(90deg, rgba(26, 20, 16, 0.06) 25%, rgba(26, 20, 16, 0.13) 50%, rgba(26, 20, 16, 0.06) 75%);
   background-size: 200% 100%;
   animation: pk-shimmer 1.3s infinite linear;
   margin-bottom: 0.55rem;
+}
+[data-theme="dark"] .pk-skel {
+  background: linear-gradient(90deg, rgba(240, 230, 208, 0.06) 25%, rgba(240, 230, 208, 0.14) 50%, rgba(240, 230, 208, 0.06) 75%);
+  background-size: 200% 100%;
 }
 .pk-skel-lg { height: 28px; width: 62%; }
 .pk-skel-sm { width: 40%; }
@@ -146,4 +257,10 @@ html.pk-light .pk-bottom-nav {
 }
 @media (prefers-reduced-motion: reduce) {
   .pk-skel { animation: none; }
+}
+
+@media print {
+  .pk-bottom-nav,
+  .pk-theme-btn { display: none !important; }
+  body { padding-bottom: 0 !important; }
 }
