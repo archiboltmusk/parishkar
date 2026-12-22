@@ -28,6 +28,7 @@
   .od-api li{margin:.3rem 0;}
 </style>
 <script src="bug-report.js"></script>
+  <link rel="stylesheet" href="site-shell.css">
 </head>
 <body>
 <nav class="k-nav">
@@ -87,5 +88,6 @@
 <script>
   document.querySelectorAll('.od-base').forEach(el => { el.textContent = ((window.KASA_CONFIG || {}).SHARE_URL || location.origin).replace(/\/$/, ''); });
 </script>
+  <script src="site-shell.js" defer></script>
 </body>
 </html>

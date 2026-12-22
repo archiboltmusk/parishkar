@@ -1,0 +1,423 @@
+/* Unified Apple Liquid Glass App Shell for all Parishkar subpages.
+ * Provides consistent top navigation, theme toggle, grouped More drawer,
+ * and floating mobile bottom tab bar across every page.
+ */
+
+:root {
+  --ps-bg: rgba(248, 246, 242, 0.84);
+  --ps-bg-strong: rgba(250, 248, 244, 0.94);
+  --ps-surface: rgba(255, 255, 255, 0.72);
+  --ps-border: rgba(26, 20, 16, 0.12);
+  --ps-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.82), inset 0 -1px 0 rgba(26, 20, 16, 0.04);
+  --ps-shadow: 0 10px 30px rgba(26, 20, 16, 0.11), 0 2px 6px rgba(26, 20, 16, 0.06);
+  --ps-text: #1a1410;
+  --ps-text-muted: #5a4e44;
+  --ps-accent: #c81e1e;
+  --ps-accent-soft: rgba(200, 30, 30, 0.10);
+  --ps-cta-bg: linear-gradient(180deg, rgba(220, 38, 38, 0.94), rgba(185, 28, 28, 0.98));
+  --ps-blur: blur(18px) saturate(175%);
+  --ps-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ps-font: var(--serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif);
+}
+
+[data-theme="dark"] {
+  --ps-bg: rgba(18, 14, 10, 0.78);
+  --ps-bg-strong: rgba(22, 18, 13, 0.92);
+  --ps-surface: rgba(32, 26, 20, 0.72);
+  --ps-border: rgba(255, 255, 255, 0.14);
+  --ps-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+  --ps-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.28);
+  --ps-text: #f5f0e8;
+  --ps-text-muted: #b8aa9c;
+  --ps-accent: #ef4444;
+  --ps-accent-soft: rgba(239, 68, 68, 0.16);
+  --ps-cta-bg: linear-gradient(180deg, rgba(239, 68, 68, 0.92), rgba(185, 28, 28, 0.98));
+  --ps-blur: blur(20px) saturate(180%);
+}
+
+/* Hide legacy per-page navbars once the unified shell mounts */
+body.ps-mounted > nav.k-nav,
+body.ps-mounted > nav.nav,
+body.ps-mounted > .mobile-menu,
+body.ps-mounted > .mob-menu,
+body.ps-mounted > header.ad-header > a.ad-back {
+  display: none !important;
+}
+
+/* ── Sticky Top Liquid Glass Bar ── */
+.ps-nav {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px clamp(12px, 3vw, 28px);
+  background: var(--ps-bg-strong);
+  border-bottom: 1px solid var(--ps-border);
+  box-shadow: var(--ps-highlight);
+  color: var(--ps-text);
+  font-family: var(--ps-font);
+  transition: padding 0.25s var(--ps-spring), box-shadow 0.25s var(--ps-spring);
+}
+
+.ps-nav.ps-compact {
+  padding-top: 7px;
+  padding-bottom: 7px;
+  box-shadow: var(--ps-highlight), 0 6px 20px rgba(0, 0, 0, 0.10);
+}
+
+.ps-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ps-text);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.ps-brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--ps-cta-bg);
+  box-shadow: 0 0 0 3px var(--ps-accent-soft);
+}
+
+.ps-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ps-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ps-text-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.15s var(--ps-spring);
+}
+
+.ps-link:hover {
+  color: var(--ps-text);
+  background: var(--ps-surface);
+}
+
+.ps-link[aria-current="page"] {
+  color: var(--ps-accent);
+  background: var(--ps-accent-soft);
+}
+
+.ps-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ps-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ps-border);
+  background: var(--ps-surface);
+  box-shadow: var(--ps-highlight);
+  color: var(--ps-text);
+  font-family: var(--ps-font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s var(--ps-spring), border-color 0.16s ease;
+}
+
+.ps-icon-btn:hover {
+  border-color: var(--ps-accent);
+}
+
+.ps-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.ps-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--ps-cta-bg);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 16px rgba(185, 28, 28, 0.28);
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.16s var(--ps-spring), filter 0.16s ease;
+}
+
+.ps-cta:hover {
+  filter: brightness(1.06);
+}
+
+.ps-cta:active {
+  transform: scale(0.95);
+}
+
+/* Move page-lang.js switcher cleanly inside the shell */
+.ps-actions .pl-lang {
+  margin-right: 0 !important;
+}
+
+/* ── Slide-Out Grouped Liquid Glass Drawer ── */
+.ps-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(10, 8, 6, 0.44);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.ps-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ps-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  width: min(360px, 90vw);
+  background: var(--ps-bg-strong);
+  border-left: 1px solid var(--ps-border);
+  box-shadow: var(--ps-highlight), -14px 0 40px rgba(0, 0, 0, 0.28);
+  color: var(--ps-text);
+  font-family: var(--ps-font);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(102%);
+  transition: transform 0.3s var(--ps-spring);
+}
+
+.ps-drawer.is-open {
+  transform: translateX(0);
+}
+
+.ps-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ps-border);
+}
+
+.ps-drawer-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ps-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ps-group-label {
+  margin: 0 0 6px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ps-text-muted);
+}
+
+.ps-group-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.ps-drawer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--ps-text);
+  background: transparent;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ps-drawer-link:hover {
+  background: var(--ps-surface);
+}
+
+.ps-drawer-link[aria-current="page"] {
+  background: var(--ps-accent-soft);
+  color: var(--ps-accent);
+  font-weight: 700;
+}
+
+.ps-drawer-link-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.ps-drawer-link-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ps-drawer-link-sub {
+  font-size: 11.5px;
+  color: var(--ps-text-muted);
+}
+
+/* ── Floating Mobile Bottom Tab Bar ── */
+.ps-tabs {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .ps-links {
+    display: none;
+  }
+
+  .ps-cta {
+    display: none;
+  }
+
+  body.ps-mounted {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
+  .ps-tabs {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 95;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px;
+    border-radius: 999px;
+    background: var(--ps-bg);
+    border: 1px solid var(--ps-border);
+    box-shadow: var(--ps-highlight), var(--ps-shadow);
+    font-family: var(--ps-font);
+  }
+
+  .ps-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 2px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ps-text-muted);
+    text-decoration: none;
+    font-family: var(--ps-font);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.1;
+    cursor: pointer;
+    transition: transform 0.16s var(--ps-spring), color 0.16s ease, background 0.16s ease;
+  }
+
+  .ps-tab:active {
+    transform: scale(0.93);
+  }
+
+  .ps-tab[aria-current="page"] {
+    color: var(--ps-accent);
+    background: var(--ps-accent-soft);
+  }
+
+  .ps-tab-icon {
+    font-size: 17px;
+    line-height: 1;
+  }
+
+  .ps-tab-report {
+    background: var(--ps-cta-bg);
+    color: #ffffff !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 16px rgba(185, 28, 28, 0.34);
+    transform: translateY(-4px);
+  }
+
+  .ps-tab-report:active {
+    transform: translateY(-4px) scale(0.93);
+  }
+}
+
+/* ── Backdrop Blur (GPU-guarded) ── */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ps-nav,
+  .ps-drawer,
+  .ps-tabs {
+    -webkit-backdrop-filter: var(--ps-blur);
+    backdrop-filter: var(--ps-blur);
+  }
+}
+
+/* ── Accessibility ── */
+@media (prefers-reduced-transparency: reduce) {
+  .ps-nav,
+  .ps-drawer,
+  .ps-tabs {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: var(--ps-bg-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-nav,
+  .ps-drawer,
+  .ps-backdrop,
+  .ps-tab,
+  .ps-link,
+  .ps-icon-btn,
+  .ps-cta {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .ps-nav,
+  .ps-tabs,
+  .ps-drawer,
+  .ps-backdrop {
+    display: none !important;
+  }
+}
