@@ -5,22 +5,22 @@
 
 :root {
   color-scheme: light;
-  --ink: #f6f6f4;
+  --ink: #f3f2f1;
   --ink-2: #ffffff;
-  --ink-3: #f0f0ed;
-  --cream: #0a0a0a;
-  --text-hi: #0a0a0a;
-  --text-md: #3f3f46;
-  --text-lo: #686870;
-  --amber: #a16207;
-  --amber-dim: rgba(234, 179, 8, 0.16);
-  --gold: #eab308;
+  --ink-3: #e9e8e6;
+  --cream: #0b0c0c;
+  --text-hi: #0b0c0c;
+  --text-md: #383f43;
+  --text-lo: #505a5f;
+  --amber: #1d70b8;
+  --amber-dim: rgba(29, 112, 184, 0.10);
+  --gold: #ffdd00;
   --red: #b91c1c;
   --red-dim: rgba(185, 28, 28, 0.09);
-  --green: #15803d;
-  --green-dim: rgba(21, 128, 61, 0.09);
-  --border: rgba(10, 10, 10, 0.10);
-  --border-2: rgba(10, 10, 10, 0.18);
+  --green: #00703c;
+  --green-dim: rgba(0, 112, 60, 0.10);
+  --border: rgba(11, 12, 12, 0.12);
+  --border-2: rgba(11, 12, 12, 0.22);
   --lg-surface: #ffffff;
   --lg-nav: rgba(255, 255, 255, 0.90);
   --lg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -35,16 +35,16 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --ink: #0a0a0a;
-  --ink-2: #121212;
-  --ink-3: #191919;
+  --ink: #08090a;
+  --ink-2: #111214;
+  --ink-3: #181a1e;
   --cream: #fafafa;
   --text-hi: #fafafa;
-  --text-md: #c4c4c8;
-  --text-lo: #8a8a92;
-  --amber: #facc15;
-  --amber-dim: rgba(250, 204, 21, 0.14);
-  --gold: #fde047;
+  --text-md: #c9ced6;
+  --text-lo: #8a929e;
+  --amber: #60a5fa;
+  --amber-dim: rgba(96, 165, 250, 0.14);
+  --gold: #ffdd00;
   --red: #ef4444;
   --red-dim: rgba(239, 68, 68, 0.13);
   --green: #22c55e;
@@ -82,10 +82,10 @@ body {
 .chip-btn.active,
 .pill-primary,
 .toast {
-  background: #facc15 !important;
-  color: #0a0a0a !important;
-  border-color: #eab308 !important;
-  box-shadow: 0 4px 14px rgba(234, 179, 8, 0.28) !important;
+  background: #1d70b8 !important;
+  color: #ffffff !important;
+  border-color: #1d70b8 !important;
+  box-shadow: 0 4px 14px rgba(29, 112, 184, 0.24) !important;
   border-radius: 999px !important;
   transition: transform 0.2s var(--lg-spring), background 0.15s ease !important;
 }
@@ -94,17 +94,22 @@ body {
 [data-theme="dark"] .chip-btn.active,
 [data-theme="dark"] .pill-primary,
 [data-theme="dark"] .toast {
-  background: #facc15 !important;
-  color: #0a0a0a !important;
-  border-color: #facc15 !important;
-  box-shadow: 0 4px 16px rgba(250, 204, 21, 0.24) !important;
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.28) !important;
 }
 .btn-primary:hover {
   transform: translateY(-1px);
-  background: #eab308 !important;
+  background: #003078 !important;
 }
 [data-theme="dark"] .btn-primary:hover {
-  background: #fde047 !important;
+  background: #3b82f6 !important;
+}
+/* Accessible GOV.UK focus ring */
+:focus-visible {
+  outline: 3px solid #ffdd00 !important;
+  outline-offset: 2px !important;
 }
 
 .btn-ghost,
@@ -186,14 +191,14 @@ body {
   min-height: 118px;
 }
 .quick-tile:nth-child(1) {
-  background: #facc15 !important;
-  border-color: #eab308 !important;
-  color: #0a0a0a !important;
+  background: #1d70b8 !important;
+  border-color: #1d70b8 !important;
+  color: #ffffff !important;
 }
 [data-theme="dark"] .quick-tile:nth-child(1) {
-  background: #facc15 !important;
-  border-color: #facc15 !important;
-  color: #0a0a0a !important;
+  background: #1d4ed8 !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
 }
 .quick-tile:nth-child(1) .qt-k,
 .quick-tile:nth-child(1) strong,

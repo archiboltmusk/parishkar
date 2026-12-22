@@ -11,24 +11,24 @@
   --glass-border-outer: rgba(10, 10, 10, 0.12);
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --glass-shadow: 0 4px 16px rgba(10, 10, 10, 0.08), 0 1px 3px rgba(10, 10, 10, 0.05);
-  --glass-lens-bg: rgba(234, 179, 8, 0.16);
+  --glass-lens-bg: rgba(29, 112, 184, 0.12);
   --glass-blur: blur(18px) saturate(160%);
-  --glass-cta-bg: #facc15;
-  --glass-cta-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --glass-cta-bg: #1d70b8;
+  --glass-cta-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.25);
   --glass-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="dark"] {
-  --glass-bg: rgba(18, 18, 18, 0.88);
-  --glass-bg-strong: rgba(10, 10, 10, 0.94);
+  --glass-bg: rgba(17, 18, 20, 0.88);
+  --glass-bg-strong: rgba(8, 9, 10, 0.94);
   --glass-border: rgba(255, 255, 255, 0.10);
   --glass-border-outer: rgba(255, 255, 255, 0.14);
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   --glass-shadow: 0 10px 28px rgba(0, 0, 0, 0.50);
-  --glass-lens-bg: rgba(250, 204, 21, 0.18);
+  --glass-lens-bg: rgba(96, 165, 250, 0.18);
   --glass-blur: blur(18px) saturate(160%);
-  --glass-cta-bg: #facc15;
-  --glass-cta-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --glass-cta-bg: #2563eb;
+  --glass-cta-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 /* ── Top Navigation Bar + Scroll Compression ── */
@@ -305,14 +305,14 @@ body[data-app-layout] .k-map-pill {
 .k-view-btn.k-view-active,
 .k-nearby-btn[aria-pressed="true"],
 .k-filter-toggle[aria-expanded="true"] {
-  background: #facc15 !important;
-  color: #0a0a0a !important;
-  border-color: #eab308 !important;
+  background: #1d70b8 !important;
+  color: #ffffff !important;
+  border-color: #1d70b8 !important;
 }
 .k-nav-cta {
-  background: #facc15 !important;
-  color: #0a0a0a !important;
-  box-shadow: 0 4px 16px rgba(250, 204, 21, 0.28) !important;
+  background: #1d70b8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(29, 112, 184, 0.28) !important;
   border-radius: 999px !important;
 }
 .k-map-pill {
