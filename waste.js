@@ -80,10 +80,74 @@ const NGT_TOWNS = { Asansol: 'paschim-bardhaman', Dhupgiri: 'jalpaiguri', Haring
     .eq('category', 'dumpsite').eq('is_duplicate', false).order('created_at', { ascending: false }).limit(500);
   if (error){ list.innerHTML = '<li>Could not load the dumping grounds. Please try again later.</li>'; return; }
   const rows = (data || []).filter(inPlace);
+
+  // Live KPI summary strip
+  const countOpen = rows.filter(r => r.status === 'open' || !r.status).length;
+  const countClaimed = rows.filter(r => r.status === 'claimed').length;
+  const countFixed = rows.filter(r => r.status === 'resolved').length;
+  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+  setText('ws-kpi-total', rows.length);
+  setText('ws-kpi-open', countOpen);
+  setText('ws-kpi-fixed', countFixed);
+  setText('ws-kpi-legacy', isPurulia ? '3' : '—');
+
+  // Status filter counts
+  const counts = { all: rows.length, open: countOpen, claimed: countClaimed, resolved: countFixed };
+  const labels = { all: 'All', open: 'Unresolved', claimed: 'Verifying', resolved: 'Verified cleared' };
+  document.querySelectorAll('#ws-filters .ws-chip').forEach(btn => {
+    const st = btn.getAttribute('data-status');
+    if (st && labels[st]) btn.textContent = `${labels[st]} (${counts[st] || 0})`;
+  });
+
   const where = r => r.landmark || (r.ward_no ? `Ward ${r.ward_no}` : r.block_name ? `${r.block_name} block` : NAME);
   const seen = r => { const n = 1 + (r.upvotes || 0); return `${n} ${n === 1 ? 'person' : 'people'} reported it`; };
-  list.innerHTML = rows.length
-    ? rows.map(r => `<li><a href="kasa.html?report=${encodeURIComponent(r.id)}">${esc(where(r))}</a> · ${esc(seen(r))} · first reported ${esc(fmt(r.created_at))}${r.status === 'resolved' ? ' · cleared' : ''}</li>`).join('')
-    : '<li>No dumping ground reported yet. Be the first: stand where the trucks unload and report it.</li>';
+  const badge = r => {
+    if (r.status === 'resolved') return '<span class="ws-badge ws-badge-resolved">Verified cleared</span>';
+    if (r.status === 'claimed') return '<span class="ws-badge ws-badge-claimed">Verifying</span>';
+    return '<span class="ws-badge ws-badge-open">Unresolved</span>';
+  };
+
+  let activeStatus = 'all';
+  let query = '';
+
+  function render() {
+    const q = query.trim().toLowerCase();
+    const filtered = rows.filter(r => {
+      const st = r.status || 'open';
+      if (activeStatus !== 'all' && st !== activeStatus) return false;
+      if (!q) return true;
+      const hay = `${r.landmark || ''} ${r.ward_no ? 'ward ' + r.ward_no : ''} ${r.block_name || ''} ${r.id || ''}`.toLowerCase();
+      return hay.includes(q);
+    });
+    if (!rows.length) {
+      list.innerHTML = '<li>No dumping ground reported yet. Be the first: stand where the trucks unload and report it.</li>';
+      return;
+    }
+    if (!filtered.length) {
+      list.innerHTML = '<li>No reported dumping grounds match this filter. Try switching status or clearing the search.</li>';
+      return;
+    }
+    list.innerHTML = filtered.map(r => (
+      `<li>` +
+        `<span class="ws-dumps-meta">${badge(r)}<strong>${esc(where(r))}</strong> · ${esc(seen(r))} · first reported ${esc(fmt(r.created_at))}</span>` +
+        `<span class="ws-dumps-links"><a href="kasa.html?report=${encodeURIComponent(r.id)}">Map →</a><a href="case.html?id=${encodeURIComponent(r.id)}">Track Case →</a></span>` +
+      `</li>`
+    )).join('');
+  }
+
+  document.querySelectorAll('#ws-filters .ws-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeStatus = btn.getAttribute('data-status') || 'all';
+      document.querySelectorAll('#ws-filters .ws-chip').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      render();
+    });
+  });
+
+  const searchEl = document.getElementById('ws-search');
+  if (searchEl) {
+    searchEl.addEventListener('input', () => { query = searchEl.value; render(); });
+  }
+
+  render();
 
 })();
