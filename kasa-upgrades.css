@@ -1,0 +1,188 @@
+/* Non-invasive Namma Kasa enhancements for kasa.html (Civic Blue Liquid Glass) */
+
+/* +1 Me Too civic confirmation pill */
+.ku-metoo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--glass-bg, rgba(255, 255, 255, 0.78));
+  color: var(--cream, #0f172a);
+  border: 1px solid var(--border2, rgba(15, 23, 42, 0.16));
+  cursor: pointer;
+  margin-top: 0.45rem;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease;
+}
+.ku-metoo-btn:hover {
+  border-color: var(--amber, #0066cc);
+  transform: translateY(-1px);
+}
+.ku-metoo-btn.is-on {
+  background: linear-gradient(180deg, #0a7aff, #0066cc);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* Sheet action bar (PNG card + +1 + Call BDO) */
+.ku-sheet-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.85rem 0;
+  padding: 0.7rem;
+  border-radius: 14px;
+  background: var(--ink3, rgba(241, 245, 249, 0.85));
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.1));
+}
+.ku-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.46rem 0.82rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--border2, rgba(15, 23, 42, 0.16));
+  background: var(--ink2, #fff);
+  color: var(--cream, #0f172a);
+  text-decoration: none;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ku-btn:hover { transform: translateY(-1px); border-color: var(--amber, #0066cc); text-decoration: none; }
+.ku-btn-primary {
+  background: linear-gradient(180deg, #0a7aff, #0066cc);
+  color: #ffffff;
+  border-color: transparent;
+}
+.ku-btn-primary.is-on {
+  background: linear-gradient(180deg, #16a34a, #15803d);
+}
+
+/* Before / After draggable swipe slider */
+.ku-compare {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border2, rgba(15, 23, 42, 0.16));
+  margin: 0.85rem 0;
+  background: #0b0e14;
+  user-select: none;
+}
+.ku-compare img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.ku-compare-after {
+  clip-path: inset(0 0 0 var(--ku-split, 50%));
+}
+.ku-compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ku-split, 50%);
+  width: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+.ku-compare-knob {
+  position: absolute;
+  top: 50%;
+  left: var(--ku-split, 50%);
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+.ku-compare input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+}
+.ku-compare-lbl {
+  position: absolute;
+  top: 8px;
+  padding: 0.18rem 0.48rem;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(11, 14, 20, 0.72);
+  color: #ffffff;
+  pointer-events: none;
+}
+.ku-lbl-b { left: 8px; }
+.ku-lbl-a { right: 8px; }
+
+/* Floating mobile Report + FAB */
+.ku-fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.78rem 1.15rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #0a7aff, #0066cc);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 10px 28px rgba(0, 102, 204, 0.38);
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ku-fab:hover { transform: translateY(-2px) scale(1.02); }
+@media (min-width: 900px) {
+  .ku-fab { bottom: 24px; right: 24px; }
+}
+
+.ku-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0066cc;
+  color: #ffffff;
+  padding: 0.56rem 1rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1000;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.ku-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ku-fab, .ku-btn, .ku-metoo-btn { transition: none !important; }
+}
