@@ -112,6 +112,48 @@ body {
   outline-offset: 2px !important;
 }
 
+/* Unified Section Sub-Nav Tabs (Money / Action pillars) */
+.pk-subnav {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--lg-surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.pk-subnav::-webkit-scrollbar { display: none; }
+.pk-subnav a {
+  flex: 0 0 auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--cream);
+  border: 1px solid var(--border-2);
+  background: transparent;
+  white-space: nowrap;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.pk-subnav a:hover {
+  border-color: var(--amber);
+  background: var(--amber-dim);
+}
+.pk-subnav a.is-active {
+  background: #1d70b8;
+  border-color: #1d70b8;
+  color: #ffffff;
+}
+[data-theme="dark"] .pk-subnav a.is-active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
 .btn-ghost,
 .pill-btn,
 .chip,

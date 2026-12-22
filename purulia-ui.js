@@ -64,8 +64,49 @@
     }
   }
 
+  function getSubNav(path, isBn) {
+    const groups = [
+      {
+        match: ["mlalad.html", "money.html", "mp.html", "offices.html", "rti.html", "rti-letter.html", "rti-vault.html"],
+        items: [
+          { href: "mlalad.html", label: isBn ? "বিধায়ক তহবিল" : "MLA Funds" },
+          { href: "mp.html", label: isBn ? "সাংসদ / MPLADS" : "MP / MPLADS" },
+          { href: "offices.html", label: isBn ? "দপ্তর ও ফোন" : "Offices" },
+          { href: "rti-vault.html", label: isBn ? "আরটিআই ভল্ট" : "RTI Vault" }
+        ]
+      },
+      {
+        match: ["demands.html", "jago.html", "purulia-digest.html", "digest.html"],
+        items: [
+          { href: "demands.html", label: isBn ? "১২ দফা দাবি" : "12 Demands" },
+          { href: "jago.html", label: isBn ? "বাস্তব ঘাটতি" : "Reality Gaps" },
+          { href: "purulia-digest.html", label: isBn ? "সাপ্তাহিক কার্ড" : "Weekly Card" }
+        ]
+      }
+    ];
+    return groups.find((g) => g.match.includes(path)) || null;
+  }
+
+  function injectSubNav() {
+    if (document.querySelector(".pk-subnav")) return;
+    const path = (location.pathname.split("/").pop() || "").toLowerCase();
+    const isBn = (document.documentElement.lang || localStorage.getItem("jago_lang") || "en") === "bn";
+    const group = getSubNav(path, isBn);
+    const header = document.querySelector("header, .topbar");
+    if (!group || !header) return;
+    const nav = document.createElement("nav");
+    nav.className = "pk-subnav no-print";
+    nav.setAttribute("aria-label", "Section tabs");
+    nav.innerHTML = group.items.map((it) => {
+      const act = it.href === path ? ' class="is-active" aria-current="page"' : "";
+      return `<a href="${it.href}"${act}>${it.label}</a>`;
+    }).join("");
+    header.insertAdjacentElement("afterend", nav);
+  }
+
   function init() {
     injectThemeToggle();
+    injectSubNav();
     injectBottomNav();
   }
 
