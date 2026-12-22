@@ -27,35 +27,19 @@ const MAP_ZOOM = CITY.mapZoom || 13;
 // Light basemap by default (Namma Kasa look). "Daylight map" (menu) switches back to the dark one.
 let daylightMap = false;
 try { daylightMap = localStorage.getItem('kasa_daylight') !== '0'; } catch (e) {}
-const MAP_STYLE = 'https://tiles.openfreemap.org/styles/' + (daylightMap ? 'positron' : 'dark');
-// Ligne-claire paper for the light basemap: cream paper, flat water, road casings in ink with sand
-// fills, no hillshade. Runs on the OpenFreeMap positron style; dark style is left alone.
-const INK = '#1a1410';
-// Label halo and label ink: cream on the light basemap, the old dark halo on the dark one.
-const HALO = daylightMap ? '#F7F2E8' : '#0a0805';
-const TXT_GREEN = daylightMap ? '#1f4d33' : '#6db88a';
-const TXT_DISTRICT = daylightMap ? '#3a3129' : '#9ca3af';
-const TXT_STATE = daylightMap ? INK : '#e8d9b8';
-// Full-strength labels on the light basemap; the dim opacity was lost on pale fills.
+// Crisp Namma Kasa–grade CARTO GL vector basemap (free, no API key), with OpenFreeMap fallback.
+const MAP_STYLE = 'https://basemaps.cartocdn.com/gl/' + (daylightMap ? 'positron-gl-style' : 'dark-matter-gl-style') + '/style.json';
+const MAP_FALLBACK_STYLE = 'https://tiles.openfreemap.org/styles/' + (daylightMap ? 'positron' : 'dark');
+// Preserve CARTO's crisp native streets, parks, water, and typography untouched.
+const INK = '#0a0a0a';
+const HALO = daylightMap ? '#FFFFFF' : '#0a0a0a';
+const TXT_GREEN = daylightMap ? '#15803d' : '#22c55e';
+const TXT_DISTRICT = daylightMap ? '#3f3f46' : '#a1a1aa';
+const TXT_STATE = daylightMap ? '#0a0a0a' : '#fafafa';
 const LABEL_OP = v => (daylightMap ? 1 : v);
-const HALO_W = daylightMap ? 2.5 : 1.5;
+const HALO_W = daylightMap ? 2 : 1.5;
 function inkStyle(prev, next) {
-  if (!daylightMap) return next;
-  const layers = next.layers.filter(l => !(l.source === 'ne2_shaded' || l.type === 'hillshade'));
-  for (const l of layers) {
-    const id = l.id;
-    if (id === 'background') l.paint = { ...l.paint, 'background-color': '#EEECE7' };
-    else if (/^(water|waterway|water_)/.test(id) && l.type === 'fill') l.paint = { ...l.paint, 'fill-color': '#A9CFCB' };
-    else if (/^(landuse|landcover|park|building)/.test(id) && l.type === 'fill') l.paint = { ...l.paint, 'fill-color': '#E4E1DA' };
-    else if (/^highway_.*casing$/.test(id) || /^tunnel_.*casing$/.test(id)) l.paint = { ...l.paint, 'line-color': INK };
-    else if (/^highway_(minor|major_inner|motorway_inner|path|major_subtle)/.test(id)) l.paint = { ...l.paint, 'line-color': '#F3EAD6' };
-    // Basemap names: Latin script first (name:latin, then name_en), ink on a cream halo, so they read on the paper.
-    if (l.type === 'symbol' && l.layout?.['text-field']) {
-      l.layout = { ...l.layout, 'text-field': ['coalesce', ['get', 'name:latin'], ['get', 'name_en'], ['get', 'name']] };
-      l.paint = { ...l.paint, 'text-color': '#3a322a', 'text-halo-color': '#F7F2E8', 'text-halo-width': HALO_W };
-    }
-  }
-  return { ...next, layers };
+  return next;
 }
 const PAGE_URL = location.origin + location.pathname;
 // Links people share. With SHARE_URL set (the Cloudflare worker, worker.js), /r/<id> shows the
@@ -1384,9 +1368,16 @@ function syncLegacyDumpsites(){
 
 function initMainMapNow(){
   mainMap = new maplibregl.Map({
-    container: 'k-map', style: MAP_STYLE, transformStyle: inkStyle, center: MAP_CENTER, zoom: MAP_ZOOM,
+    container: 'k-map', style: MAP_STYLE, center: MAP_CENTER, zoom: MAP_ZOOM,
     minZoom: 3.5, maxZoom: 19,
     attributionControl: { compact: true }, cooperativeGestures: false
+  });
+  let _usedFallback = false;
+  mainMap.on('error', (ev) => {
+    if (!_usedFallback && ev && ev.error && /style\.json|cartocdn/i.test(String(ev.error.message || ev.error.url || ''))) {
+      _usedFallback = true;
+      try { mainMap.setStyle(MAP_FALLBACK_STYLE); } catch (_) {}
+    }
   });
   // Safari doesn't always grow the map canvas when its box changes size (late CSS, fonts, toolbar).
   const resizeMap = () => mainMap && mainMap.resize();
