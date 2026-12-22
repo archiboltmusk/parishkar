@@ -7,6 +7,8 @@
   let activeRoute = "road";
   let activePplTab = "mp";
   let liveData = null;
+  let ledgerFilter = "all";
+  let ledgerQuery = "";
   let activeGap = null;
   let quizIndex = 0;
   let quizScore = 0;
@@ -706,6 +708,36 @@
     const pendingWorks = (liveData.pc35 && liveData.pc35.recommended) || [];
     const doneWorks = (liveData.pc35 && liveData.pc35.completed) || [];
 
+    // Compute live WB Lok Sabha benchmark across all seats in places/wb_mplads.json
+    const wbRows = Object.entries(liveData.mplads.pc || {})
+      .map(([id, row]) => {
+        const a = Number(row.allocated || 0);
+        const s = Number(row.spent || 0);
+        const pct = a > 0 ? (s / a) * 100 : 0;
+        const info = (liveData.leaders.pc && liveData.leaders.pc[id]) || {};
+        return { id, name: info.name || `PC-${id}`, person: info.person || "", pct, a, s };
+      })
+      .filter((r) => r.a > 0)
+      .sort((x, y) => y.pct - x.pct);
+    const wbAvgPct = wbRows.length ? wbRows.reduce((acc, r) => acc + r.pct, 0) / wbRows.length : 0;
+    const purRank = wbRows.findIndex((r) => r.id === "35") + 1;
+    const topWb = wbRows[0] || { name: "—", pct: 0 };
+
+    const allWorks = [
+      ...doneWorks.map((w) => ({ ...w, _status: "done", _paid: Number(w.rs || 0) })),
+      ...pendingWorks.map((w) => {
+        const paid = Number(w.paid || 0);
+        return { ...w, _status: paid > 0 ? "part" : "wait", _paid: paid };
+      })
+    ];
+
+    const filteredWorks = allWorks.filter((w) => {
+      const okSt = ledgerFilter === "all" || w._status === ledgerFilter;
+      const q = ledgerQuery.trim().toLowerCase();
+      const okQ = !q || `${w.w || ""} ${w.at || ""} ${w.on || ""}`.toLowerCase().includes(q);
+      return okSt && okQ;
+    });
+
     mBox.innerHTML = `
       <div class="mplads-head">
         <div>
@@ -723,25 +755,80 @@
         <div class="mplads-kpi"><strong class="accent-green">${fmtCr(spent)}</strong><span>${lang === "en" ? `Actually Spent (${mRec.worksCompleted || 0} done)` : `আসল খরচ (${mRec.worksCompleted || 0}টি সম্পন্ন)`}</span></div>
         <div class="mplads-kpi"><strong class="accent-red">${fmtCr(unspent)}</strong><span>${lang === "en" ? `Unspent (${(100 - spentPct).toFixed(1)}%)` : `অব্যয়িত (${(100 - spentPct).toFixed(1)}%)`}</span></div>
       </div>
-      <div class="mplads-bar-wrap">
-        <div class="mplads-bar-lbl">
-          <span>${lang === "en" ? "Spent (green) vs. Recommended-not-paid (amber) vs. Unrecommended" : "খরচ (সবুজ) · সুপারিশকৃত বাকি (কমলা) · বাকি"}</span>
-          <span>${spentPct.toFixed(1)}%</span>
+      <div class="wb-bench">
+        <div class="wb-bench-head">
+          <span>${lang === "en" ? "Purulia vs. All West Bengal MPs" : "পুরুলিয়া বনাম পশ্চিমবঙ্গের সব সাংসদ"}</span>
+          <span>${lang === "en" ? `Rank #${purRank} of ${wbRows.length} WB seats` : `র‍্যাঙ্ক #${purRank} / ${wbRows.length} আসন`}</span>
         </div>
-        <div class="mplads-bar">
-          <div class="mplads-seg-spent" style="width:${spentPct.toFixed(2)}%"></div>
-          <div class="mplads-seg-rec" style="width:${recOnlyPct.toFixed(2)}%"></div>
+        <div class="bench-row">
+          <span>Purulia (PC-35)</span>
+          <div class="bench-track"><div class="bench-fill bench-pur" style="width:${Math.min(100, spentPct).toFixed(1)}%"></div></div>
+          <strong class="accent-red">${spentPct.toFixed(1)}%</strong>
+        </div>
+        <div class="bench-row">
+          <span>${lang === "en" ? "WB MP Average" : "পশ্চিমবঙ্গ গড়"}</span>
+          <div class="bench-track"><div class="bench-fill bench-avg" style="width:${Math.min(100, wbAvgPct).toFixed(1)}%"></div></div>
+          <strong class="accent-amber">${wbAvgPct.toFixed(1)}%</strong>
+        </div>
+        <div class="bench-row">
+          <span>${lang === "en" ? `Top: ${topWb.name}` : `শীর্ষ: ${topWb.name}`}</span>
+          <div class="bench-track"><div class="bench-fill bench-top" style="width:${Math.min(100, topWb.pct).toFixed(1)}%"></div></div>
+          <strong class="accent-green">${topWb.pct.toFixed(1)}%</strong>
         </div>
       </div>
-      <details class="mplads-details">
-        <summary>${lang === "en" ? `Inspect Pending (${pendingWorks.length}) & Completed (${doneWorks.length}) MPLADS Works` : `বাকি (${pendingWorks.length}) ও সম্পন্ন (${doneWorks.length}) MPLADS কাজ দেখুন`}</summary>
-        <ul class="works-list">
-          ${pendingWorks.slice(0, 18).map((w) => `<li><strong>${w.w}</strong>${fmtLakhs(w.rs)} · ${lang === "en" ? "Paid" : "প্রদত্ত"}: ${fmtLakhs(w.paid || 0)} · ${w.on || ""}</li>`).join("")}
-          ${doneWorks.slice(0, 6).map((w) => `<li><strong>✓ ${w.w}</strong>${fmtLakhs(w.rs)} · ${lang === "en" ? "Completed" : "সম্পন্ন"} ${w.on || ""}</li>`).join("")}
-        </ul>
+      <details class="mplads-details" open>
+        <summary>${lang === "en" ? `Searchable Works Ledger (${filteredWorks.length} of ${allWorks.length} works)` : `খোঁজযোগ্য কাজের তালিকা (${filteredWorks.length} / ${allWorks.length}টি কাজ)`}</summary>
+        <div class="ledger-controls">
+          <input type="search" id="ledgerSearch" class="ledger-search" value="${ledgerQuery.replace(/"/g, "&quot;")}" placeholder="${lang === "en" ? "Search solar, road, water, farming, date…" : "সোলার, রাস্তা, জল বা তারিখ লিখুন…"}" />
+          <button type="button" class="chip-btn ${ledgerFilter === "all" ? "active" : ""}" data-lf="all">${lang === "en" ? `All (${allWorks.length})` : `সব (${allWorks.length})`}</button>
+          <button type="button" class="chip-btn ${ledgerFilter === "wait" ? "active" : ""}" data-lf="wait">${lang === "en" ? "Unpaid" : "বাকি"}</button>
+          <button type="button" class="chip-btn ${ledgerFilter === "part" ? "active" : ""}" data-lf="part">${lang === "en" ? "Partial" : "আংশিক"}</button>
+          <button type="button" class="chip-btn ${ledgerFilter === "done" ? "active" : ""}" data-lf="done">${lang === "en" ? "Completed" : "সম্পন্ন"}</button>
+        </div>
+        <div class="ledger-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>${lang === "en" ? "Work" : "কাজ"}</th>
+                <th>${lang === "en" ? "Budget" : "বাজেট"}</th>
+                <th>${lang === "en" ? "Paid" : "প্রদত্ত"}</th>
+                <th>${lang === "en" ? "Status" : "অবস্থা"}</th>
+                <th>${lang === "en" ? "Date" : "তারিখ"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filteredWorks.map((w) => `
+                <tr>
+                  <td><strong>${w.w || "—"}</strong></td>
+                  <td>${fmtLakhs(w.rs)}</td>
+                  <td>${fmtLakhs(w._paid)}</td>
+                  <td><span class="ledger-status ${w._status === "done" ? "st-done" : w._status === "part" ? "st-part" : "st-wait"}">${w._status === "done" ? (lang === "en" ? "Done" : "সম্পন্ন") : w._status === "part" ? (lang === "en" ? "Partial" : "আংশিক") : (lang === "en" ? "Unpaid" : "বাকি")}</span></td>
+                  <td>${w.on || "—"}</td>
+                </tr>
+              `).join("") || `<tr><td colspan="5">${lang === "en" ? "No works match your search." : "কোনো কাজ পাওয়া যায়নি।"}</td></tr>`}
+            </tbody>
+          </table>
+        </div>
       </details>
-      <p class="footnote">${lang === "en" ? `Source: <a href="${liveData.mplads.source}" target="_blank" rel="noopener noreferrer">${liveData.mplads.source}</a> · Showing first 18 pending &amp; 6 completed works.` : `উৎস: <a href="${liveData.mplads.source}" target="_blank" rel="noopener noreferrer">${liveData.mplads.source}</a>`}</p>
+      <p class="footnote">${lang === "en" ? `Source: <a href="${liveData.mplads.source}" target="_blank" rel="noopener noreferrer">${liveData.mplads.source}</a> · Computed live from all ${wbRows.length} WB constituencies in <code>places/wb_mplads.json</code>.` : `উৎস: <a href="${liveData.mplads.source}" target="_blank" rel="noopener noreferrer">${liveData.mplads.source}</a> · পশ্চিমবঙ্গের ${wbRows.length}টি আসনের লাইভ ডেটা থেকে হিসাব করা।`}</p>
     `;
+
+    const lSearch = $("ledgerSearch");
+    if (lSearch) {
+      lSearch.addEventListener("input", (e) => {
+        ledgerQuery = e.target.value;
+        const pos = e.target.selectionStart;
+        renderPeopleAndMplads();
+        const next = $("ledgerSearch");
+        if (next) { next.focus(); try { next.setSelectionRange(pos, pos); } catch (_) {} }
+      });
+    }
+    mBox.querySelectorAll("[data-lf]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ledgerFilter = btn.dataset.lf;
+        renderPeopleAndMplads();
+      });
+    });
 
     // Tabs
     document.querySelectorAll("[data-ppl-tab]").forEach((btn) => {
@@ -782,6 +869,12 @@
         </article>
       `;
     } else if (activePplTab === "mla") {
+      const note = document.createElement("div");
+      note.className = "mlalad-note";
+      note.innerHTML = lang === "en"
+        ? `<strong>About MLA (MLALAD) fund data:</strong> <a href="https://github.com/Empowered-Indian/empowered-indian" target="_blank" rel="noopener noreferrer">Empowered Indian</a> (open-source AGPL-3.0) currently tracks Lok Sabha/Rajya Sabha MPLADS and is expanding into state MLALDS. West Bengal does not yet publish machine-readable MLA work ledgers on a single open portal — use <a href="rti.html">RTI Helper</a> to request any Purulia MLA’s 5-year MLALAD spend log.`
+        : `<strong>বিধায়ক তহবিল (MLALAD) প্রসঙ্গে:</strong> <a href="https://github.com/Empowered-Indian/empowered-indian" target="_blank" rel="noopener noreferrer">Empowered Indian</a> বর্তমানে সাংসদ তহবিল (MPLADS) ট্র্যাক করে এবং রাজ্য MLALDS-এ সম্প্রসারণ করছে। পশ্চিমবঙ্গের MLALAD-এর জন্য <a href="rti.html">RTI সহায়ক</a> দিয়ে ৫ বছরের খরচের হিসাব চাইতে পারেন।`;
+      grid.appendChild(note);
       ["238", "239", "240", "241", "242", "243", "244", "245", "246"].forEach((acId) => {
         const mla = liveData.leaders.ac[acId];
         if (!mla) return;
