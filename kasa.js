@@ -134,7 +134,7 @@ const ISSUE_GROUPS = [
 ];
 const ISSUES = Object.fromEntries(ISSUE_GROUPS.flatMap(([g, , list]) =>
   list.map(([key, icon, cat, kw]) => [key, { icon, cat, kw, group: g }])));
-const COLORS = { minor: '#f4a6a6', severe: '#DD3333', critical: '#7a2428', claimed: '#8f7ae6', resolved: '#6db88a', pending: '#9a8f7c' };
+const COLORS = { minor: '#facc15', severe: '#f59e0b', critical: '#dc2626', claimed: '#8b5cf6', resolved: '#16a34a', pending: '#71717a' };
 
 /* Issue types. `chain` picks who is responsible; `review` means a moderator
    approves it before it is public (enforced on the server). */
@@ -1434,18 +1434,21 @@ function initMainMapNow(){
       if (window.KasaLayers) KasaLayers.mount(mainMap, { district: savedDistrict });
       mainMap.addSource('reports', { type: 'geojson', data: reportGeoJSON(), cluster: true, clusterMaxZoom: 15, clusterRadius: 42 });
       mainMap.addLayer({ id: 'clusters', type: 'circle', source: 'reports', filter: ['has', 'point_count'], paint: {
-        'circle-color': ['step', ['get', 'point_count'], '#DD3333', 20, '#7a2428'], 'circle-stroke-color': INK, 'circle-stroke-width': 1.5, 'circle-opacity': 1,
-        'circle-radius': ['step', ['get', 'point_count'], 16, 10, 21, 30, 27]
+        'circle-color': ['step', ['get', 'point_count'], '#eab308', 10, '#d97706', 25, '#b91c1c'],
+        'circle-stroke-color': daylightMap ? '#ffffff' : '#0a0a0a',
+        'circle-stroke-width': 2.5,
+        'circle-opacity': 0.96,
+        'circle-radius': ['step', ['get', 'point_count'], 19, 10, 25, 30, 32]
       }});
       mainMap.addLayer({ id: 'cluster-count', type: 'symbol', source: 'reports', filter: ['has', 'point_count'],
-        layout: { 'text-field': '{point_count_abbreviated}', 'text-font': ['Noto Sans Regular'], 'text-size': 12 },
-        paint: { 'text-color': '#ffffff' } });
+        layout: { 'text-field': '{point_count_abbreviated}', 'text-font': ['Noto Sans Regular'], 'text-size': 13 },
+        paint: { 'text-color': ['step', ['get', 'point_count'], '#0a0a0a', 10, '#ffffff', 25, '#ffffff'] } });
       mainMap.addLayer({ id: 'report-halo', type: 'circle', source: 'reports', filter: ['all', ['!', ['has', 'point_count']], ['==', ['get', 'halo'], 1]], paint: {
-        'circle-color': COLORS.critical, 'circle-opacity': .18, 'circle-radius': ['*', ['get', 'radius'], 2.3]
+        'circle-color': COLORS.critical, 'circle-opacity': .22, 'circle-radius': ['*', ['get', 'radius'], 2.5]
       }});
       mainMap.addLayer({ id: 'report-points', type: 'circle', source: 'reports', filter: ['!', ['has', 'point_count']], paint: {
-        'circle-color': ['get', 'color'], 'circle-radius': ['get', 'radius'],
-        'circle-stroke-color': '#0a0805', 'circle-stroke-width': 2
+        'circle-color': ['get', 'color'], 'circle-radius': ['+', ['get', 'radius'], 1],
+        'circle-stroke-color': daylightMap ? '#ffffff' : '#0a0a0a', 'circle-stroke-width': 2.2
       }});
 
       intelligence?.draw();
@@ -1470,7 +1473,7 @@ function addBlockLayers(){
   mainMap.addSource('blocks', { type: 'geojson', data: state.blockGeo });
   const below = mainMap.getLayer('wards-fill') ? 'wards-fill' : 'clusters';
   mainMap.addLayer({ id: 'blocks-line', type: 'line', source: 'blocks',
-    paint: { 'line-color': '#6db88a', 'line-opacity': .35, 'line-width': 1, 'line-dasharray': [3, 2] } }, below);
+    paint: { 'line-color': daylightMap ? '#a16207' : '#facc15', 'line-opacity': .55, 'line-width': 1.4, 'line-dasharray': [3, 2] } }, below);
   mainMap.addLayer({ id: 'blocks-label', type: 'symbol', source: 'blocks', minzoom: WB_LOCAL_ZOOM, maxzoom: 12,
     layout: { 'text-field': ['get', 'block'], 'text-size': 11, 'text-font': ['Noto Sans Regular'] },
     paint: { 'text-color': TXT_GREEN, 'text-opacity': LABEL_OP(.7), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, below);

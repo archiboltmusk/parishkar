@@ -140,6 +140,17 @@
 .ku-lbl-b { left: 8px; }
 .ku-lbl-a { right: 8px; }
 
+/* Ensure map container never collapses and controls look crisp */
+#k-map {
+  min-height: 62vh;
+}
+.maplibregl-ctrl-group {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--border2, rgba(255, 255, 255, 0.14)) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24) !important;
+}
+
 /* Native bottom-right Report CTA styled crisp & high-contrast Signal Yellow (no duplicate FAB) */
 .k-map-report-btn {
   background: #facc15 !important;
