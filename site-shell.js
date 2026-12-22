@@ -321,13 +321,66 @@
       if (e.key === 'Escape' && drawer.classList.contains('is-open')) setDrawer(false);
     });
 
-    // Scroll compression
+    // Floating Back-to-Top button
+    var topBtn = document.createElement('button');
+    topBtn.type = 'button';
+    topBtn.className = 'ps-top-btn';
+    topBtn.setAttribute('aria-label', 'Back to top');
+    topBtn.title = 'Back to top';
+    topBtn.textContent = '↑';
+    topBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.body.appendChild(topBtn);
+
+    // Offline indicator pill
+    var offPill = document.createElement('div');
+    offPill.className = 'ps-offline-pill';
+    offPill.setAttribute('role', 'status');
+    offPill.textContent = 'Offline — showing cached page';
+    document.body.appendChild(offPill);
+    function syncOnline() {
+      offPill.classList.toggle('is-visible', navigator.onLine === false);
+    }
+    window.addEventListener('online', syncOnline);
+    window.addEventListener('offline', syncOnline);
+    syncOnline();
+
+    // Dynamic sticky scroll-padding-top for anchor jumps (#tl-rti, #ws-rti, #mu-rti)
+    document.documentElement.classList.add('ps-has-shell');
+    function syncStickyOffset() {
+      var h = nav.offsetHeight + (hubBar ? hubBar.offsetHeight : 0) + 12;
+      document.documentElement.style.setProperty('--ps-sticky-offset', h + 'px');
+    }
+    syncStickyOffset();
+    window.addEventListener('resize', syncStickyOffset, { passive: true });
+
+    // Wrap raw tables in responsive horizontal scroll containers
+    var tables = document.querySelectorAll('table');
+    for (var ti = 0; ti < tables.length; ti++) {
+      var tbl = tables[ti];
+      if (!tbl.closest('.ps-table-wrap, .table-wrap, .dt-wrap')) {
+        var wrap = document.createElement('div');
+        wrap.className = 'ps-table-wrap';
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+      }
+    }
+
+    // Scroll compression + Back-to-top visibility
     var compact = false;
+    var showTop = false;
     window.addEventListener('scroll', function () {
-      var shouldCompact = window.scrollY > 24;
+      var y = window.scrollY;
+      var shouldCompact = y > 24;
       if (shouldCompact !== compact) {
         compact = shouldCompact;
         nav.classList.toggle('ps-compact', compact);
+      }
+      var shouldShowTop = y > 480;
+      if (shouldShowTop !== showTop) {
+        showTop = shouldShowTop;
+        topBtn.classList.toggle('is-visible', showTop);
       }
     }, { passive: true });
   }

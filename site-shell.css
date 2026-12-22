@@ -38,13 +38,135 @@
   --ps-blur: blur(20px) saturate(180%);
 }
 
-/* Hide legacy per-page navbars once the unified shell mounts */
+/* Hide legacy per-page navbars and redundant top back-links once the unified shell mounts */
 body.ps-mounted > nav.k-nav,
 body.ps-mounted > nav.nav,
 body.ps-mounted > .mobile-menu,
 body.ps-mounted > .mob-menu,
-body.ps-mounted > header.ad-header > a.ad-back {
+body.ps-mounted > header.ad-header > a.ad-back,
+body.ps-mounted .legal-back,
+body.ps-mounted .mp-back {
   display: none !important;
+}
+
+/* Prevent anchor jumps (#tl-rti, #ws-rti, #mu-rti) from hiding behind sticky chrome */
+html.ps-has-shell {
+  scroll-padding-top: var(--ps-sticky-offset, 112px);
+}
+
+/* Smooth page-content entry */
+@keyframes psFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body.ps-mounted main,
+body.ps-mounted .wrap,
+body.ps-mounted .of-wrap,
+body.ps-mounted .an-wrap,
+body.ps-mounted .mp {
+  animation: psFadeIn 0.28s var(--ps-spring) both;
+}
+
+/* Responsive horizontal scroll wrapper for tables on mobile */
+.ps-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 14px;
+  border: 1px solid var(--ps-border);
+  background: var(--ps-surface);
+  box-shadow: var(--ps-highlight);
+  margin: 1rem 0 1.4rem;
+}
+
+.ps-table-wrap > table {
+  margin: 0 !important;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Subtle Liquid Glass card polish across legacy subpages */
+body.ps-mounted .of-card,
+body.ps-mounted .card {
+  border-radius: 16px;
+  border-color: var(--ps-border);
+  background: var(--ps-surface);
+  box-shadow: var(--ps-highlight), 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition: transform 0.18s var(--ps-spring), border-color 0.18s ease;
+}
+
+/* Floating Back-to-Top Liquid Glass pill */
+.ps-top-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  z-index: 88;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--ps-border);
+  background: var(--ps-bg-strong);
+  box-shadow: var(--ps-highlight), var(--ps-shadow);
+  color: var(--ps-text);
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.22s var(--ps-spring), border-color 0.16s ease;
+}
+
+.ps-top-btn.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ps-top-btn:hover {
+  border-color: var(--ps-accent);
+  color: var(--ps-accent);
+}
+
+/* Offline notice pill */
+.ps-offline-pill {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 98;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--ps-bg-strong);
+  border: 1px solid var(--ps-accent);
+  box-shadow: var(--ps-highlight), var(--ps-shadow);
+  color: var(--ps-text);
+  font-family: var(--ps-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.ps-offline-pill.is-visible {
+  display: inline-flex;
+}
+
+/* Accessible keyboard focus rings */
+.ps-nav :focus-visible,
+.ps-hub-bar :focus-visible,
+.ps-drawer :focus-visible,
+.ps-tabs :focus-visible,
+.ps-action-strip :focus-visible,
+.ps-top-btn:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
 }
 
 /* ── Sticky Top Liquid Glass Bar ── */
@@ -511,6 +633,15 @@ body.ps-mounted > header.ad-header > a.ad-back {
     top: 52px;
   }
 
+  .ps-top-btn {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    right: 14px;
+  }
+
+  .ps-offline-pill {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+
   body.ps-mounted {
     padding-bottom: calc(84px + env(safe-area-inset-bottom));
   }
@@ -582,7 +713,9 @@ body.ps-mounted > header.ad-header > a.ad-back {
   .ps-nav,
   .ps-hub-bar,
   .ps-drawer,
-  .ps-tabs {
+  .ps-tabs,
+  .ps-top-btn,
+  .ps-offline-pill {
     -webkit-backdrop-filter: var(--ps-blur);
     backdrop-filter: var(--ps-blur);
   }
@@ -593,7 +726,9 @@ body.ps-mounted > header.ad-header > a.ad-back {
   .ps-nav,
   .ps-hub-bar,
   .ps-drawer,
-  .ps-tabs {
+  .ps-tabs,
+  .ps-top-btn,
+  .ps-offline-pill {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     background: var(--ps-bg-strong);
@@ -621,6 +756,8 @@ body.ps-mounted > header.ad-header > a.ad-back {
   .ps-nav,
   .ps-hub-bar,
   .ps-action-strip,
+  .ps-top-btn,
+  .ps-offline-pill,
   .ps-tabs,
   .ps-drawer,
   .ps-backdrop {
