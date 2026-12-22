@@ -90,6 +90,23 @@
           </a>
         </nav>
 
+        <!-- Live Purulia Accountability Pulse -->
+        <section class="jago-pulse" id="jagoPulse" aria-label="Live Purulia civic report accountability stats" style="margin:1.5rem 0 1.25rem;padding:16px 18px;border-radius:16px;border:1px solid var(--ps-border, rgba(15,23,42,0.12));background:var(--ps-surface, rgba(255,255,255,0.78));box-shadow:var(--ps-highlight, none);">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ps-accent, #1D70B8);">● Live Public Record · Purulia Accountability Pulse</span>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;font-weight:600;">
+              <a href="case.html" style="color:var(--ps-accent, #1D70B8);text-decoration:none;">Track by Case ID →</a>
+              <a href="analytics.html" style="color:var(--ps-accent, #1D70B8);text-decoration:none;">Full Public Dashboard →</a>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;">
+            <div><strong id="jp-total" style="display:block;font-size:1.65rem;line-height:1.1;color:var(--ps-text, inherit);">—</strong><span style="font-size:11.5px;color:var(--ps-text-muted, #64748b);">Live Reports Filed</span></div>
+            <div><strong id="jp-overdue" style="display:block;font-size:1.65rem;line-height:1.1;color:var(--pk-bad, #B91C1C);">—</strong><span style="font-size:11.5px;color:var(--ps-text-muted, #64748b);">Unresolved / Overdue</span></div>
+            <div><strong id="jp-fixed" style="display:block;font-size:1.65rem;line-height:1.1;color:var(--pk-ok, #15803D);">—</strong><span style="font-size:11.5px;color:var(--ps-text-muted, #64748b);">Verified Fixed</span></div>
+            <div><strong id="jp-rate" style="display:block;font-size:1.65rem;line-height:1.1;color:var(--ps-accent, #1D70B8);">—</strong><span style="font-size:11.5px;color:var(--ps-text-muted, #64748b);">Verified Fix Rate</span></div>
+          </div>
+        </section>
+
         <div class="signal-strip" aria-label="Key Purulia reference indicators">
           <article class="signal-card">
             <span class="signal-num accent-red">715</span>
@@ -506,9 +523,38 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="config.js"></script>
   <script src="jago-data.js"></script>
   <script src="jago.js"></script>
   <script src="purulia-ui.js"></script>
   <script src="site-shell.js" defer></script>
+  <script>
+    (function () {
+      var cfg = window.KASA_CONFIG;
+      if (!cfg || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return;
+      fetch(cfg.SUPABASE_URL + '/rest/v1/kasa_public_reports?select=status,resolution_method,resolved_at,sla_days,created_at', {
+        headers: { apikey: cfg.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + cfg.SUPABASE_ANON_KEY }
+      }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
+        if (!Array.isArray(rows)) return;
+        var total = rows.length;
+        var now = Date.now();
+        var open = 0, overdue = 0, fixed = 0;
+        rows.forEach(function (x) {
+          if (x.status === 'resolved') {
+            if ((x.resolution_method === 'community' || x.resolution_method === 'photo_check') && x.resolved_at) fixed++;
+          } else {
+            open++;
+            var days = Math.floor(Math.max(0, now - Date.parse(x.created_at)) / 86400000);
+            if (days > Number(x.sla_days || 7)) overdue++;
+          }
+        });
+        var set = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = val; };
+        set('jp-total', String(total));
+        set('jp-overdue', open + ' (' + overdue + ' overdue)');
+        set('jp-fixed', String(fixed));
+        set('jp-rate', total ? Math.round((fixed / total) * 100) + '%' : '0%');
+      }).catch(function () {});
+    })();
+  </script>
 </body>
 </html>

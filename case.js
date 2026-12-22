@@ -54,15 +54,60 @@
   const COLS = 'id,created_at,lat,lng,ward_no,category,severity,status,description,landmark,photo_url,upvotes,seen_on_site,resolved_at,resolved_photo_url,resolution_method,sla_days,gps_verified,claim_photo_url,reply_count,area_kind,block_name,local_body,waste_type';
   const stateWord = st => t(st === 'resolved' ? 'cf_st_resolved_s' : st === 'claimed' ? 'cf_st_claimed_s' : 'cf_st_open_s');
   if (!id || !isId(id)){
-    const f = followed(), ids = Object.keys(f).filter(isId);
+    const f = followed();
+    let watched = [];
+    try { watched = JSON.parse(localStorage.getItem('kasa_watched_reports') || '[]') || []; } catch (e) {}
+    const ids = [...new Set([...Object.keys(f), ...watched.map(String)].filter(isId))];
     document.title = `${t('cf_follow_title')} — Parishkar`;
     $('cf-no').textContent = t('cf_reporter_mode');
     $('cf-title').textContent = t('cf_follow_title');
     $('cf-counter').hidden = true;
     $('cf-state').hidden = true;
     $('cf-map').textContent = t('cf_find_map');
+
+    const lookupHtml = `
+      <form class="cf-lookup" id="cf-lookup-form" novalidate>
+        <label for="cf-lookup-input">Track any report by Case ID (full UUID or 8-character prefix)</label>
+        <input id="cf-lookup-input" type="text" placeholder="e.g. a1b2c3d4 or full report ID" autocomplete="off" spellcheck="false" />
+        <button type="submit">Track case →</button>
+        <p class="cf-lookup-msg" id="cf-lookup-msg" role="alert"></p>
+      </form>`;
+
+    const bindLookup = () => {
+      const form = $('cf-lookup-form');
+      if (!form) return;
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const msg = $('cf-lookup-msg');
+        const raw = ($('cf-lookup-input').value || '').trim().replace(/^#/, '');
+        if (!raw || !/^[0-9a-f-]{4,64}$/i.test(raw)){
+          msg.textContent = 'Enter at least 4 hex characters from a Case ID (for example: a1b2c3d4).';
+          return;
+        }
+        msg.textContent = 'Searching public record…';
+        const q = raw.toLowerCase();
+        let foundId = null;
+        for (const view of ['kasa_public_reports', 'kasa_public_place_reports']){
+          if (q.length >= 32){
+            const { data } = await sb.from(view).select('id').eq('id', raw).limit(1);
+            if (data && data.length){ foundId = data[0].id; break; }
+          } else {
+            const { data } = await sb.from(view).select('id').order('created_at', { ascending: false }).limit(500);
+            const hit = (data || []).find(x => String(x.id).toLowerCase().startsWith(q));
+            if (hit){ foundId = hit.id; break; }
+          }
+        }
+        if (foundId){
+          location.href = `case.html?id=${encodeURIComponent(foundId)}`;
+          return;
+        }
+        msg.textContent = `No public report matched "${raw}". Double-check the ID or open the map to find it.`;
+      });
+    };
+
     if (!ids.length){
-      main.innerHTML = guide(esc(t('cf_follow_empty')) + ' ' + link('kasa.html', t('cf_open_map')));
+      main.innerHTML = lookupHtml + guide(esc(t('cf_follow_empty')) + ' ' + link('kasa.html', t('cf_open_map')));
+      bindLookup();
       return;
     }
     $('cf-where').textContent = t('cf_follow_count', { n: ids.length });
@@ -74,14 +119,15 @@
     const { data: evs } = await sb.from('kasa_public_events').select('report_id,created_at').in('report_id', ids);
     const byId = new Map(rows.map(x => [String(x.id), x]));
     const when = k => byId.get(k) ? Date.parse(byId.get(k).created_at) : 0;
-    main.innerHTML = `<ul class="cf-follow">${ids.sort((a, b) => when(b) - when(a)).map(k => {
+    main.innerHTML = lookupHtml + `<ul class="cf-follow">${ids.sort((a, b) => when(b) - when(a)).map(k => {
       const x = byId.get(k);
       const stop = `<button type="button" class="cf-unfollow" data-id="${esc(k)}">${esc(t('cf_unfollow'))}</button>`;
       if (!x) return `<li><b>${esc(t('cf_report_no', { n: short(k) }))}</b> <span class="cf-none">${esc(t('cf_gone_short'))}</span> ${stop}</li>`;
       const st = x.status === 'pending_verification' ? 'claimed' : x.status;
       const end = st === 'resolved' && x.resolved_at ? new Date(x.resolved_at) : new Date();
       const d = Math.floor(Math.max(0, end - new Date(x.created_at)) / 86400000);
-      const fresh = (evs || []).filter(e => String(e.report_id) === k && new Date(e.created_at) > new Date(f[k].seen || 0)).length;
+      const seenAt = (f[k] && f[k].seen) || 0;
+      const fresh = (evs || []).filter(e => String(e.report_id) === k && new Date(e.created_at) > new Date(seenAt)).length;
       const where = [x.landmark, x.ward_no ? t('cf_ward', { n: x.ward_no }) : '', x.block_name].filter(Boolean).join(', ');
       return `<li${d > Number(x.sla_days || 7) && st !== 'resolved' ? ' class="cf-over"' : ''}>
         <a class="cf-follow-days" href="case.html?id=${esc(k)}"><b>${d}</b><small>${esc(t(st === 'resolved' ? 'cf_days_fix' : 'cf_days_open'))}</small></a>
@@ -89,6 +135,7 @@
           <div class="cf-none">${esc(where)}${fresh ? ` · <b>${esc(t('cf_fresh', { n: fresh }))}</b>` : ''}</div></div>
         ${stop}</li>`;
     }).join('')}</ul>`;
+    bindLookup();
     const moveUrl = `${location.origin}${location.pathname}?follow=${ids.join(',')}`;
     main.insertAdjacentHTML('beforeend', `<p class="cf-move">${esc(t('cf_move'))}
       <button type="button" class="cf-follow-btn" id="cf-move">${esc(t('cf_copy'))}</button></p>`);
@@ -98,7 +145,12 @@
     });
     main.addEventListener('click', e => {
       const b = e.target.closest('.cf-unfollow'); if (!b) return;
-      const g = followed(); delete g[b.dataset.id]; saveFollowed(g); b.closest('li').remove();
+      const g = followed(); delete g[b.dataset.id]; saveFollowed(g);
+      try {
+        const w = (JSON.parse(localStorage.getItem('kasa_watched_reports') || '[]') || []).filter(x => String(x) !== b.dataset.id);
+        localStorage.setItem('kasa_watched_reports', JSON.stringify(w));
+      } catch (err) {}
+      b.closest('li').remove();
     });
     return;
   }
@@ -230,13 +282,26 @@
       <div class="cf-panel-body"><h2>${esc(title)}</h2>${body}</div>
     </section>`;
   const panels = {};
+  const loading = `<p class="cf-none">${esc(t('cf_loading'))}</p>`;
+  const reportHref = `kasa.html?report=${encodeURIComponent(r.id)}`;
+  const openDaysNow = Math.floor(Math.max(0, (status === 'resolved' && r.resolved_at ? new Date(r.resolved_at) : new Date()) - new Date(r.created_at)) / 86400000);
+  const overdueBanner = status !== 'resolved' && openDaysNow > sla ? `
+    <aside class="cf-escalate-banner" role="region" aria-label="Overdue escalation actions">
+      <div>
+        <strong>Overdue by ${openDaysNow - sla} ${openDaysNow - sla === 1 ? 'day' : 'days'} (target: ${sla} days)</strong>
+        <span>Statutory next steps are open: draft an RTI application, log an official portal docket, or follow the escalation ladder.</span>
+      </div>
+      <div class="cf-action-row">
+        <a class="cf-pill cf-pill-pri" href="rti-letter.html">Draft RTI letter →</a>
+        <a class="cf-pill" href="${esc(reportHref)}">Log official docket →</a>
+        <a class="cf-pill cf-pill-warn" href="escalate.html">Escalation ladder →</a>
+      </div>
+    </aside>` : '';
   const draw = () => {
-    main.innerHTML = ['report', 'record', 'who', 'tender', 'money', 'now'].map((k, i) => panels[k] ? panel(i + 1, 'cf-' + k, panels[k][0], panels[k][1]) : '').join('');
+    main.innerHTML = overdueBanner + ['report', 'record', 'who', 'tender', 'money', 'now'].map((k, i) => panels[k] ? panel(i + 1, 'cf-' + k, panels[k][0], panels[k][1]) : '').join('');
     const s = document.querySelector('.cf-slider');
     if (s) s.querySelector('input').addEventListener('input', e => s.style.setProperty('--cut', e.target.value + '%'));
   };
-  const loading = `<p class="cf-none">${esc(t('cf_loading'))}</p>`;
-  const reportHref = `kasa.html?report=${encodeURIComponent(r.id)}`;
 
   /* 1. The report */
   const reportBody = () => `
@@ -354,6 +419,18 @@
   /* 6. Where it stands */
   const nowParts = [];
   nowParts.push(`<p class="cf-big">${esc(STATE[status] || STATE.open)}${status === 'resolved' && r.resolved_at ? `, ${esc(fmt(r.resolved_at))}` : ''}.</p>`);
+  if (status === 'claimed' || status === 'resolved'){
+    nowParts.push(`
+      <div class="cf-feedback-bar">
+        <strong>Citizen verification &amp; appeal</strong>
+        <p>Was this problem actually fixed on the spot? Parishkar counts a fix as verified only when neighbours confirm it—and flags fake cleanups publicly.</p>
+        <div class="cf-action-row">
+          <a class="cf-pill cf-pill-pri" href="${esc(reportHref)}">✓ Confirm fixed on the spot</a>
+          <a class="cf-pill cf-pill-warn" href="${esc(reportHref)}">✕ Not fixed — Reopen / Dispute</a>
+          <a class="cf-pill" href="escalate.html">Appeal &amp; escalation ladder →</a>
+        </div>
+      </div>`);
+  }
   (replies || []).forEach(x => nowParts.push(`<blockquote>“${esc(x.body)}” <small>${esc(x.responder_name)}, ${esc(x.responder_role)}, ${esc(fmt(x.created_at))}${x.verified_note ? ' · ✓ ' + esc(x.verified_note) : ''}</small></blockquote>`));
   const today = new Date(new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }));
   const days = d => Math.round((new Date(d) - today) / 86400000);
