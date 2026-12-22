@@ -1283,20 +1283,60 @@ function reportGeoJSON(){
   };
 }
 
+function supportsWebGL2(){
+  try {
+    const c = document.createElement('canvas');
+    return !!(window.WebGL2RenderingContext && c.getContext('webgl2'));
+  } catch (_) {
+    return false;
+  }
+}
+
+function showMapFallback(reason){
+  const el = document.getElementById('k-map');
+  document.getElementById('k-splash')?.classList.add('k-splash-out');
+  if (el){
+    el.classList.remove('k-map-loading');
+    el.innerHTML = `
+      <div class="k-map-fallback" role="status">
+        <p class="k-map-fallback-title">Interactive map unavailable on this browser</p>
+        <p class="k-map-fallback-sub">Switched automatically to the accessible list view so you can browse, search, and report issues on any device.</p>
+        <div class="k-map-fallback-actions">
+          <button type="button" class="k-btn k-btn-primary" data-fallback-list>Open report list</button>
+          <button type="button" class="k-btn k-btn-secondary" data-fallback-report>Report an issue</button>
+        </div>
+      </div>`;
+    el.querySelector('[data-fallback-list]')?.addEventListener('click', () => setView('list'));
+    el.querySelector('[data-fallback-report]')?.addEventListener('click', () => openReportModal());
+  }
+  if (reason) console.warn('Parishkar: map fallback active (' + reason + ')');
+  try { setView('list'); } catch (_) {}
+}
+
 /* The map library loads in parallel (async script), so buttons, list and reports don't wait for it. */
 function mapLibrary(){
-  if (window.maplibregl) return Promise.resolve();
+  if (window.maplibregl) return Promise.resolve(true);
   const tag = document.getElementById('k-maplibre');
   return new Promise(resolve => {
-    if (!tag){ console.error('Parishkar: map library missing'); return; }
-    tag.addEventListener('load', () => resolve());
-    tag.addEventListener('error', () => console.error('Parishkar: map library failed to load'));
-    if (window.maplibregl) resolve();
+    if (!tag){ console.error('Parishkar: map library missing'); resolve(false); return; }
+    tag.addEventListener('load', () => resolve(!!window.maplibregl));
+    tag.addEventListener('error', () => { console.error('Parishkar: map library failed to load'); resolve(false); });
+    if (window.maplibregl) resolve(true);
   });
 }
 
 function initMainMap(){
-  return mapLibrary().then(initMainMapNow);
+  if (!supportsWebGL2()){
+    showMapFallback('no_webgl2');
+    return Promise.resolve();
+  }
+  return mapLibrary().then(ok => {
+    if (!ok || !window.maplibregl){
+      showMapFallback('library_load_failed');
+      return;
+    }
+    return initMainMapNow();
+  });
 }
 
 // The map tile source (OpenFreeMap) has no key and no usage cap, but it's still one host:
@@ -1367,11 +1407,17 @@ function syncLegacyDumpsites(){
 }
 
 function initMainMapNow(){
-  mainMap = new maplibregl.Map({
-    container: 'k-map', style: MAP_STYLE, center: MAP_CENTER, zoom: MAP_ZOOM,
-    minZoom: 3.5, maxZoom: 19,
-    attributionControl: { compact: true }, cooperativeGestures: false
-  });
+  try {
+    mainMap = new maplibregl.Map({
+      container: 'k-map', style: MAP_STYLE, center: MAP_CENTER, zoom: MAP_ZOOM,
+      minZoom: 3.5, maxZoom: 19,
+      attributionControl: { compact: true }, cooperativeGestures: false
+    });
+  } catch (e) {
+    mainMap = null;
+    showMapFallback('webgl_init_error');
+    return Promise.resolve();
+  }
   let _usedFallback = false;
   mainMap.on('error', (ev) => {
     if (!_usedFallback && ev && ev.error && /style\.json|cartocdn/i.test(String(ev.error.message || ev.error.url || ''))) {
@@ -4148,11 +4194,13 @@ function openReport(prefill){
     document.getElementById('k-landmark').value = prefill.landmark || '';
   }
   useGPS();
+  const fileInput = document.getElementById('k-photo-file');
+  if (fileInput) fileInput.value = '';
   goToStep(1);
   openModal('k-modal');
-  // One screen, camera first: open it right away so "Report" really does mean
-  // "camera opens" with no extra tap. The button stays for a retake.
-  captureReportPhoto();
+  // Auto-open live camera only on mobile devices with camera support;
+  // desktop and restricted browsers stay on the modal so file upload works immediately.
+  if (isPhone() && cameraSupported()) captureReportPhoto();
 }
 
 function goToStep(n){
@@ -4225,6 +4273,38 @@ async function captureReportPhoto(){
   if (!draft) return;
   if (pos) setLocation(pos.lat, pos.lng, pos.accuracy);
   else useGPS();
+}
+
+/* Desktop & gallery upload fallback: preserves AI-marker check, compression, and EXIF GPS extraction. */
+async function handleReportFilePhoto(file){
+  if (!file || !draft) return;
+  const note = document.getElementById('k-photo-note');
+  try {
+    const meta = await readPhotoMeta(file);
+    if (meta.ai_marker){
+      note.hidden = false;
+      note.textContent = t('ev_photo_ai');
+      return;
+    }
+    const blob = await compressImage(file);
+    if (!draft) return;
+    draft.photoBlob = blob;
+    draft.photoMeta = { ...meta, capture: 'file' };
+    const preview = document.getElementById('k-photo-preview');
+    const old = preview.querySelector('img');
+    if (old) URL.revokeObjectURL(old.src);
+    preview.innerHTML = `<img src="${URL.createObjectURL(blob)}" alt="">`;
+    renderExtraPhotos();
+    note.hidden = true;
+    note.textContent = '';
+    if (meta.lat != null && meta.lng != null && draft.lat == null){
+      setLocation(meta.lat, meta.lng, 50);
+    }
+    updateSubmitState();
+  } catch (e) {
+    note.hidden = false;
+    note.textContent = t('err_photo_read');
+  }
 }
 
 /* Up to 2 more photos, from the same in-page camera. They're attached right after the
@@ -4784,12 +4864,19 @@ async function openSchoolFix(code){
     document.getElementById('k-sf-submit').disabled = false;
     // Like food-delivery apps: a pin fixed in the middle; move the map until it sits on the gate.
     const wrap = document.getElementById('k-sf-mapwrap');
-    wrap.hidden = false;
-    if (window.maplibregl){
-      if (sf.map) sf.map.remove();
-      sf.map = new maplibregl.Map({ container: 'k-sf-map', style: MAP_STYLE, center: [pos.lng, pos.lat], zoom: 18, attributionControl: false });
-      sf.map.on('load', () => boostRoadLabels(sf.map));
-      watchMapStyleLoad(sf.map);
+    if (window.maplibregl && supportsWebGL2()){
+      try {
+        wrap.hidden = false;
+        if (sf.map) sf.map.remove();
+        sf.map = new maplibregl.Map({ container: 'k-sf-map', style: MAP_STYLE, center: [pos.lng, pos.lat], zoom: 18, attributionControl: false });
+        sf.map.on('load', () => boostRoadLabels(sf.map));
+        watchMapStyleLoad(sf.map);
+      } catch (_) {
+        sf.map = null;
+        wrap.hidden = true;
+      }
+    } else {
+      wrap.hidden = true;
     }
   } catch (e){
     if (sf) setEvStatus(status, 'bad', t(e && e.code === 1 ? 'ev_loc_denied' : 'ev_loc_fail'));
@@ -6761,6 +6848,7 @@ function wireUI(){
   });
 
   document.getElementById('k-photo-btn').addEventListener('click', captureReportPhoto);
+  document.getElementById('k-photo-file')?.addEventListener('change', e => handleReportFilePhoto(e.target.files?.[0]));
   document.getElementById('k-issue-search').addEventListener('input', renderIssues);
   document.getElementById('k-photo-more').addEventListener('click', captureExtraPhoto);
   document.getElementById('k-photo-extras').addEventListener('click', e => {

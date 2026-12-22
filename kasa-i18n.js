@@ -59,6 +59,8 @@ window.KASA_I18N = {
     trust_5: 'Every photo, confirmation and dispute stays on the public record. Moderators can remove abusive content, but nobody can mark a report fixed on their own.',
 
     step1_camera: 'Open the camera and take a photo',
+    step1_upload: '📁 Upload photo from device',
+    skip_main: 'Skip to main content',
     cam_permission_denied: 'Allow the camera to file a report. Parishkar Bengal only accepts photos taken with the camera on this page. You can turn it on in your browser settings.',
     cam_report_unavailable: "This browser can't open the camera. Open this page in Chrome or Safari on your phone to file a report.",
     cam_ev_denied: 'Allow the camera to send this photo. Cleanup photos must be taken with the camera on this page. You can turn it on in your browser settings.',
@@ -391,6 +393,8 @@ window.KASA_I18N = {
     trust_5: 'প্রতিটি ছবি, নিশ্চিতকরণ ও আপত্তি প্রকাশ্য রেকর্ডে থাকে। মডারেটর আপত্তিকর বিষয় সরাতে পারেন, কিন্তু কেউ একা কোনো রিপোর্টকে সমাধান বলে চিহ্নিত করতে পারেন না।',
 
     step1_camera: 'ক্যামেরা খুলে ছবি তুলুন',
+    step1_upload: '📁 ডিভাইস থেকে ছবি আপলোড করুন',
+    skip_main: 'মূল বিষয়বস্তুতে যান',
     cam_permission_denied: 'রিপোর্ট করতে ক্যামেরার অনুমতি দিন। পরিষ্কার বাংলা শুধু এই পেজের ক্যামেরায় তোলা ছবি নেয়। ব্রাউজারের সেটিংসে চালু করতে পারেন।',
     cam_report_unavailable: 'এই ব্রাউজারে ক্যামেরা খোলা যাচ্ছে না। রিপোর্ট করতে ফোনের Chrome বা Safari-তে এই পেজটি খুলুন।',
     cam_ev_denied: 'এই ছবি পাঠাতে ক্যামেরার অনুমতি দিন। সাফাইয়ের ছবি এই পেজের ক্যামেরা দিয়েই তুলতে হবে। ব্রাউজারের সেটিংসে চালু করতে পারেন।',
@@ -712,6 +716,8 @@ window.KASA_I18N = {
     trust_5: 'हर फ़ोटो, पुष्टि और आपत्ति सार्वजनिक रिकॉर्ड में रहती है। मॉडरेटर आपत्तिजनक सामग्री हटा सकते हैं, पर कोई अकेले किसी रिपोर्ट को ठीक नहीं बता सकता।',
 
     step1_camera: 'कैमरा खोलें और फ़ोटो लें',
+    step1_upload: '📁 डिवाइस से फ़ोटो अपलोड करें',
+    skip_main: 'मुख्य सामग्री पर जाएं',
     cam_permission_denied: 'रिपोर्ट करने के लिए कैमरे की अनुमति दें। परिष्कार बंगाल केवल इसी पेज के कैमरे से ली गई फ़ोटो लेता है। ब्राउज़र की सेटिंग में इसे चालू कर सकते हैं।',
     cam_report_unavailable: 'इस ब्राउज़र में कैमरा नहीं खुल रहा। रिपोर्ट करने के लिए यह पेज फ़ोन के Chrome या Safari में खोलें।',
     cam_ev_denied: 'यह फ़ोटो भेजने के लिए कैमरे की अनुमति दें। सफ़ाई की फ़ोटो इसी पेज के कैमरे से लेनी होगी। ब्राउज़र की सेटिंग में इसे चालू कर सकते हैं।',

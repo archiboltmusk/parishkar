@@ -11,6 +11,7 @@
   var I18N = {
     en: {
       brand: 'Parishkar',
+      skip_main: 'Skip to main content',
       nav_map: 'Map', nav_wards: 'Wards', nav_analytics: 'Analytics', nav_communities: 'Communities', nav_track: 'Track',
       cta_report: 'Report →', tab_report: 'Report', btn_more: 'More', drawer_title: 'Parishkar Hubs',
       offline: 'Offline — showing cached page',
@@ -29,6 +30,7 @@
     },
     bn: {
       brand: 'পরিষ্কার',
+      skip_main: 'মূল বিষয়বস্তুতে যান',
       nav_map: 'মানচিত্র', nav_wards: 'ওয়ার্ড', nav_analytics: 'পরিসংখ্যান', nav_communities: 'স্বেচ্ছাসেবক', nav_track: 'ট্র্যাক',
       cta_report: 'রিপোর্ট →', tab_report: 'রিপোর্ট', btn_more: 'আরও', drawer_title: 'পরিষ্কার মেনু',
       offline: 'অফলাইন — সংরক্ষিত পাতা দেখাচ্ছে',
@@ -47,6 +49,7 @@
     },
     hi: {
       brand: 'परिष्कार',
+      skip_main: 'मुख्य सामग्री पर जाएं',
       nav_map: 'नक्शा', nav_wards: 'वार्ड', nav_analytics: 'आंकड़े', nav_communities: 'समुदाय', nav_track: 'ट्रैक',
       cta_report: 'रिपोर्ट →', tab_report: 'रिपोर्ट', btn_more: 'और', drawer_title: 'परिष्कार मेन्यू',
       offline: 'ऑफ़लाइन — सहेजा गया पेज दिख रहा है',
@@ -287,6 +290,19 @@
 
     if (hubBar) document.body.prepend(hubBar);
     document.body.prepend(nav);
+
+    // 0. GIGW 3.0 / WCAG 2.1 AA Skip-to-Main-Content bypass link
+    var mainTarget = document.querySelector('main, #main-content, .wrap, .of-wrap, .an-wrap, .mp');
+    if (mainTarget) {
+      if (!mainTarget.id) mainTarget.id = 'ps-main-content';
+      if (!mainTarget.hasAttribute('tabindex')) mainTarget.setAttribute('tabindex', '-1');
+      var skipLink = document.createElement('a');
+      skipLink.className = 'ps-skip-link';
+      skipLink.href = '#' + mainTarget.id;
+      skipLink.setAttribute('data-ps-i18n', 'skip_main');
+      skipLink.textContent = tr('skip_main');
+      document.body.prepend(skipLink);
+    }
 
     if (hubBar) {
       var activePill = hubBar.querySelector('.ps-hub-tab[aria-current="page"]');

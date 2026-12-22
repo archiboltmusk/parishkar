@@ -61,6 +61,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
 <script defer src="digest-sheet.js"></script>
 </head>
 <body data-app-layout>
+<a class="k-skip-link" href="#k-main-content" data-i18n="skip_main">Skip to main content</a>
 <script src="bug-report.js"></script>
 
 <div class="k-offline" id="k-offline" hidden>
@@ -115,7 +116,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
 </nav>
 
 
-<section class="k-map-section" aria-label="Report map">
+<section class="k-map-section" id="k-main-content" tabindex="-1" aria-label="Report map">
   <div id="k-map" role="application" aria-label="Map of reports"></div>
   <div class="k-list" id="k-list" hidden>
     <div class="k-list-head">
@@ -467,6 +468,8 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
         <span class="k-photo-icon" aria-hidden="true">📷</span>
         <span class="k-photo-text" data-i18n="step1_camera">Open the camera and take a photo</span>
       </button>
+      <label class="k-btn k-btn-secondary k-photo-upload-btn" for="k-photo-file" id="k-photo-file-btn" data-i18n="step1_upload">📁 Upload photo from device</label>
+      <input type="file" id="k-photo-file" accept="image/*" hidden>
       <div class="k-photo-preview" id="k-photo-preview"></div>
       <div class="k-photo-extras" id="k-photo-extras"></div>
       <button type="button" class="k-btn k-btn-secondary k-photo-more" id="k-photo-more" hidden data-i18n="photo_more">📷 Add another photo</button>
@@ -568,7 +571,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
         <div class="k-ev-status" id="k-ev-photo-status" data-i18n="ev_photo_hint">Use the camera — the photo must be taken now, at the spot.</div>
         <button type="button" class="k-btn k-btn-secondary k-btn-sm" id="k-ev-cam-btn" data-i18n="ev_photo_btn">📷 Open camera</button>
         <label class="k-ev-fallback" for="k-ev-photo" id="k-ev-file-btn" hidden data-i18n="cam_fallback">Camera not working? Choose a photo</label>
-        <input type="file" id="k-ev-photo" accept="image/*" capture="environment" hidden>
+        <input type="file" id="k-ev-photo" accept="image/*" hidden>
         <div class="k-photo-preview" id="k-ev-preview"></div>
       </div>
     </div>
