@@ -24,6 +24,7 @@
 
       <nav class="topnav" aria-label="Primary">
         <a href="#gaps" data-i18n="navGaps">The 6 Gaps</a>
+        <a href="#audit" data-i18n="navAudit">Audit &amp; Tech</a>
         <a href="#money" data-i18n="navMoney">Funds &amp; Votes</a>
         <a href="#youth" data-i18n="navYouth">Youth &amp; Skills</a>
         <a href="#clubs" data-i18n="navClubs">Start a Club</a>
@@ -97,6 +98,68 @@
         </div>
 
         <div class="gap-grid" id="gapGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Full Reality Audit & Technological Upgrades -->
+    <section class="section" id="audit">
+      <div class="container">
+        <p class="eyebrow" data-i18n="auditEyebrow">FULL REALITY AUDIT &amp; UPGRADES</p>
+        <h2 class="section-title" data-i18n="auditTitle">Everything Purulia Is Missing — And How Tech Can Upgrade It</h2>
+        <p class="section-sub" data-i18n="auditSub">
+          From single-track jobs and brain drain to overpriced low-quality food, unreliable power/Wi-Fi, mall gossip drift, and teen addictions — here is the full honest map paired with practical tech upgrades we can actually build here.
+        </p>
+
+        <div class="audit-tabs" role="tablist" aria-label="Audit and upgrades view">
+          <button type="button" class="chip-btn active" role="tab" aria-selected="true" id="tabMissing" data-audit-tab="missing" data-i18n="tabMissing">Full Missing List (6 Areas)</button>
+          <button type="button" class="chip-btn" role="tab" aria-selected="false" id="tabUpgrades" data-audit-tab="upgrades" data-i18n="tabUpgrades">9 Tech Upgrades</button>
+        </div>
+
+        <div id="auditMissingPanel" class="audit-grid" aria-live="polite"></div>
+
+        <div id="auditUpgradesPanel" class="upgrade-wrap" hidden>
+          <div class="upgrade-table-wrap">
+            <table class="upgrade-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thProblem">Problem</th>
+                  <th data-i18n="thUpgrade">Technological Upgrade</th>
+                  <th data-i18n="thBuilder">Who Can Build It</th>
+                  <th data-i18n="thLevel">Start Effort</th>
+                </tr>
+              </thead>
+              <tbody id="upgradeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Consumer Rights Quick Strip -->
+        <div class="rights-strip" aria-label="Consumer rights and complaint helplines">
+          <div class="rights-item">
+            <span class="rights-num accent-amber">1915</span>
+            <div>
+              <strong data-i18n="r1Title">National Consumer Helpline</strong>
+              <p data-i18n="r1Desc">Overcharging (Rapido/shops), bad Blinkit stock, missing bills, poor service.</p>
+            </div>
+          </div>
+          <div class="rights-item">
+            <span class="rights-num accent-green">FSSAI</span>
+            <div>
+              <strong data-i18n="r2Title">Food Hygiene &amp; Quality</strong>
+              <p data-i18n="r2Desc">Report unhygienic kitchens or spoiled/overpriced biryani via FoSCoS / Food Safety Connect.</p>
+            </div>
+          </div>
+          <div class="rights-item">
+            <span class="rights-num accent-red">1930</span>
+            <div>
+              <strong data-i18n="r3Title">Cyber &amp; UPI Scam Helpline</strong>
+              <p data-i18n="r3Desc">Call immediately if scammed online or via fake links, then file on cybercrime.gov.in.</p>
+            </div>
+          </div>
+          <div class="rights-item rights-cta">
+            <a class="btn btn-small btn-primary" href="helplines.html" data-i18n="rAllBtn">All Official Helplines →</a>
+          </div>
+        </div>
       </div>
     </section>
 

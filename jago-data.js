@@ -3,6 +3,7 @@ window.JAGO_DATA = {
     en: {
       brand: "JAGO PURULIA",
       navGaps: "The 6 Gaps",
+      navAudit: "Audit & Tech",
       navMoney: "Funds & Votes",
       navYouth: "Youth & Skills",
       navClubs: "Start a Club",
@@ -68,11 +69,28 @@ window.JAGO_DATA = {
       openParishkar: "Open on Parishkar ↗",
       allFilter: "All",
       tapDetail: "Tap to compare & take action →",
-      copied: "Copied! Paste it into any WhatsApp group."
+      copied: "Copied! Paste it into any WhatsApp group.",
+      auditEyebrow: "FULL REALITY AUDIT & UPGRADES",
+      auditTitle: "Everything Purulia Is Missing — And How Tech Can Upgrade It",
+      auditSub: "From single-track jobs and brain drain to overpriced low-quality food, unreliable power/Wi-Fi, mall gossip drift, and teen addictions — here is the full honest map paired with practical tech upgrades we can actually build here.",
+      tabMissing: "Full Missing List (6 Areas)",
+      tabUpgrades: "9 Tech Upgrades",
+      thProblem: "Problem",
+      thUpgrade: "Technological Upgrade",
+      thBuilder: "Who Can Build It",
+      thLevel: "Start Effort",
+      r1Title: "National Consumer Helpline",
+      r1Desc: "Overcharging (Rapido/shops), bad Blinkit stock, missing bills, poor service.",
+      r2Title: "Food Hygiene & Quality",
+      r2Desc: "Report unhygienic kitchens or spoiled/overpriced biryani via FoSCoS / Food Safety Connect.",
+      r3Title: "Cyber & UPI Scam Helpline",
+      r3Desc: "Call immediately if scammed online or via fake links, then file on cybercrime.gov.in.",
+      rAllBtn: "All Official Helplines →"
     },
     bn: {
       brand: "জাগো পুরুলিয়া",
       navGaps: "৬টি ঘাটতি",
+      navAudit: "অডিট ও প্রযুক্তি",
       navMoney: "তহবিল ও ভোট",
       navYouth: "যুব ও দক্ষতা",
       navClubs: "ক্লাব শুরু করুন",
@@ -138,7 +156,23 @@ window.JAGO_DATA = {
       openParishkar: "পরিষ্কার-এ খুলুন ↗",
       allFilter: "সব",
       tapDetail: "তুলনা দেখুন ও পদক্ষেপ নিন →",
-      copied: "কপি হয়েছে! যে কোনো WhatsApp গ্রুপে পেস্ট করুন।"
+      copied: "কপি হয়েছে! যে কোনো WhatsApp গ্রুপে পেস্ট করুন।",
+      auditEyebrow: "সম্পূর্ণ বাস্তব অডিট ও আপগ্রেড",
+      auditTitle: "পুরুলিয়ায় যা যা নেই — এবং প্রযুক্তি কীভাবে তা বদলাতে পারে",
+      auditSub: "একমুখী কাজ ও মেধা-পাচার থেকে শুরু করে বেশি দামে খারাপ খাবার, অনিয়মিত বিদ্যুৎ/ওয়াইফাই, মলে আড্ডা ও কিশোরদের আসক্তি—সব বাস্তব সমস্যা এবং এখানেই তৈরিযোগ্য প্রযুক্তিগত সমাধান।",
+      tabMissing: "সম্পূর্ণ ঘাটতির তালিকা (৬টি ক্ষেত্র)",
+      tabUpgrades: "৯টি প্রযুক্তিগত আপগ্রেড",
+      thProblem: "সমস্যা",
+      thUpgrade: "প্রযুক্তিগত আপগ্রেড",
+      thBuilder: "কারা শুরু করতে পারে",
+      thLevel: "শুরুর পরিশ্রম",
+      r1Title: "জাতীয় ভোক্তা হেল্পলাইন",
+      r1Desc: "বেশি ভাড়া/দাম (Rapido/দোকান), খারাপ Blinkit পণ্য, বিল না দেওয়া বা নিম্নমানের পরিষেবা।",
+      r2Title: "খাবারের মান ও পরিচ্ছন্নতা",
+      r2Desc: "অপরিষ্কার রান্নাঘর বা খারাপ মানের বিরিয়ানি/খাবারের বিরুদ্ধে FoSCoS / Food Safety Connect-এ অভিযোগ করুন।",
+      r3Title: "সাইবার ও UPI প্রতারণা হেল্পলাইন",
+      r3Desc: "অনলাইন বা ভুয়া লিংকে টাকা গেলে সঙ্গে সঙ্গে কল করুন, তারপর cybercrime.gov.in-এ রিপোর্ট করুন।",
+      rAllBtn: "সব সরকারি হেল্পলাইন →"
     }
   },
 
@@ -518,5 +552,163 @@ window.JAGO_DATA = {
     { en: "Join or start a Sunday walk, run, or study circle", bn: "রবিবারের হাঁটা, দৌড় বা পড়াশোনার গ্রুপে যোগ দেব বা শুরু করব" },
     { en: "Plant or water at least 1 native shade tree this season", bn: "এই মৌসুমে অন্তত ১টি দেশীয় ছায়াগাছ লাগাব বা জল দেব" },
     { en: "Share one factual awareness link with a younger student", bn: "একজন জুনিয়র ছাত্রকে একটি তথ্যভিত্তিক সচেতনতামূলক লিংক পাঠাব" }
+  ],
+
+  auditAreas: [
+    {
+      tag: { en: "01 · ECONOMY", bn: "০১ · অর্থনীতি" },
+      title: { en: "Single-Track Jobs & Low Income", bn: "একমুখী কাজ ও কম আয়" },
+      points: {
+        en: [
+          "<strong>Narrow local work:</strong> mostly farming, kirana/garment shops, restaurants, gig delivery, driving (toto/bus), daily labor, or migrating out.",
+          "<strong>Recruitment freeze:</strong> stalled teacher/public hiring removed stability without private-sector replacement.",
+          "<strong>Surviving, not building:</strong> incomes barely cover daily living, leaving little to build a proper house or save.",
+          "<strong>No startup/agency base:</strong> almost no tech, CAD, design, or agri-brand firms pulling outside income into Purulia."
+        ],
+        bn: [
+          "<strong>সীমিত কাজ:</strong> মূলত চাষ, কিরানা/গার্মেন্ট দোকান, রেস্তোরাঁ, গিগ ডেলিভারি, টোটো/বাস চালানো, মজুরি বা বাইরে চলে যাওয়া।",
+          "<strong>নিয়োগ বন্ধ:</strong> শিক্ষক ও সরকারি নিয়োগ থমকে যাওয়ায় স্থায়িত্বের পথ বন্ধ, বিকল্প বেসরকারি চাকরি নেই।",
+          "<strong>টিঁকে থাকার লড়াই:</strong> আয় এত কম যে ঠিকমতো বাড়ি বানানো বা সঞ্চয় করা কঠিন।",
+          "<strong>স্টার্টআপ শূন্য:</strong> বাইরে থেকে আয় আনার মতো টেক, ডিজাইন বা অ্যাগ্রি-ব্র্যান্ড কোম্পানি নেই।"
+        ]
+      }
+    },
+    {
+      tag: { en: "02 · EDUCATION", bn: "০২ · শিক্ষা" },
+      title: { en: "Low Standards & Brain Drain", bn: "নিম্নমানের শিক্ষা ও মেধা-পাচার" },
+      points: {
+        en: [
+          "<strong>Weak school & college delivery:</strong> outdated methods, limited labs, low English/digital readiness.",
+          "<strong>Talent exodus:</strong> scientists, doctors, engineers, and researchers leave and rarely return.",
+          "<strong>No mentorship pipeline:</strong> students aren't exposed to latest data, AI, or global careers because no one guides them."
+        ],
+        bn: [
+          "<strong>দুর্বল স্কুল-কলেজ:</strong> পুরোনো পদ্ধতি, কম ল্যাব সুবিধা এবং ইংরেজি ও ডিজিটাল দক্ষতার অভাব।",
+          "<strong>মেধা-পাচার:</strong> বিজ্ঞানী, ডাক্তার, ইঞ্জিনিয়ার ও গবেষকরা শহর ছেড়ে চলে যান, ফিরে আসার কারণ নেই।",
+          "<strong>মেন্টরের অভাব:</strong> নতুন ডেটা, AI বা আধুনিক ক্যারিয়ার শেখানোর কেউ পাশে নেই।"
+        ]
+      }
+    },
+    {
+      tag: { en: "03 · INFRASTRUCTURE", bn: "০৩ · পরিকাঠামো" },
+      title: { en: "Power, Wi-Fi & Basic Gaps", bn: "বিদ্যুৎ, ওয়াইফাই ও মৌলিক ঘাটতি" },
+      points: {
+        en: [
+          "<strong>Unreliable electricity:</strong> power cuts and voltage drops hurt work, clinics, and cold storage.",
+          "<strong>Limited Wi-Fi / fiber:</strong> high-speed internet reaches only pockets of town, locking villages out of remote work.",
+          "<strong>Civic deficits:</strong> dust/air pollution, zero waste processing, drainage issues, and weak rural tap water."
+        ],
+        bn: [
+          "<strong>অনিয়মিত বিদ্যুৎ:</strong> লোডশেডিং ও ভোল্টেজ সমস্যা কাজ, ক্লিনিক ও কোল্ড স্টোরেজ ক্ষতিগ্রস্ত করে।",
+          "<strong>সীমিত ওয়াইফাই:</strong> দ্রুত ইন্টারনেট শহরের কিছু অংশেই সীমাবদ্ধ, গ্রাম রিমোট কাজ থেকে বঞ্চিত।",
+          "<strong>নাগরিক ঘাটতি:</strong> ধুলো-দূষণ, বর্জ্য প্রক্রিয়াকরণ শূন্য, ড্রেন ও গ্রামীণ পানীয় জলের সমস্যা।"
+        ]
+      }
+    },
+    {
+      tag: { en: "04 · MARKET TRUST", bn: "০৪ · বাজার ও আস্থা" },
+      title: { en: "High Prices, Low Quality & Distrust", bn: "বেশি দাম, নিম্নমান ও অবিশ্বাস" },
+      points: {
+        en: [
+          "<strong>Overpriced low quality:</strong> expensive biryani/restaurants with poor standards; bad-quality Blinkit/quick-commerce stock.",
+          "<strong>Informal overcharging:</strong> Rapido riders and local services charging extra beyond standard fares.",
+          "<strong>Low-trust economy:</strong> people assume everyone is trying to scam them — hurting honest local businesses too."
+        ],
+        bn: [
+          "<strong>বেশি দামে খারাপ মান:</strong> চড়া দামে নিম্নমানের বিরিয়ানি/খাবার এবং খারাপ মানের Blinkit পণ্য।",
+          "<strong>বাড়তি ভাড়া:</strong> Rapido বা স্থানীয় পরিষেবায় নির্ধারিত হারের বেশি টাকা দাবি।",
+          "<strong>অবিশ্বাসের বাজার:</strong> সবাই মনে করে অন্যরা ঠকাচ্ছে—ফলে সৎ ব্যবসাও ক্ষতিগ্রস্ত হয়।"
+        ]
+      }
+    },
+    {
+      tag: { en: "05 · CULTURE", bn: "০৫ · সংস্কৃতি" },
+      title: { en: "Evening Drift & Gossip Mindset", bn: "সময় নষ্ট ও গসিপের সংস্কৃতি" },
+      points: {
+        en: [
+          "<strong>No productive third places:</strong> evenings wasted roaming Big Bazaar / mall / IT Park areas gossiping.",
+          "<strong>Tracking others, not self-growth:</strong> time goes into gossiping about others instead of learning latest data or skills.",
+          "<strong>Fitness misjudged:</strong> gym-goers are dismissed as “influencers” or “money people” instead of disciplined role models."
+        ],
+        bn: [
+          "<strong>ভালো আড্ডার জায়গার অভাব:</strong> সন্ধ্যায় বিগ বাজার/মল/আইটি পার্ক এলাকায় ঘুরে ও গসিপ করে সময় নষ্ট।",
+          "<strong>নিজের উন্নতি নয়:</strong> নতুন তথ্য বা দক্ষতা শেখার বদলে কে কী করছে তা নিয়েই আলোচনা।",
+          "<strong>ফিটনেসকে ভুল বোঝা:</strong> জিম করা মানুষদের “ইনফ্লুয়েন্সার” বা “বড়লোক” ভাবা হয়।"
+        ]
+      }
+    },
+    {
+      tag: { en: "06 · YOUTH HEALTH", bn: "০৬ · যুব স্বাস্থ্য" },
+      title: { en: "Addictions & Attention Leak", bn: "আসক্তি ও মনোযোগ নষ্ট" },
+      points: {
+        en: [
+          "<strong>Cigarettes & alcohol:</strong> teenagers spending scarce money and formative years on harmful habits.",
+          "<strong>Digital drift:</strong> hours on mobile gaming and short reels with zero compounding career return.",
+          "<strong>Missing positive status:</strong> no visible sports, run clubs, or builder culture making discipline cool."
+        ],
+        bn: [
+          "<strong>সিগারেট ও মদ:</strong> কিশোররা কষ্টার্জিত টাকা ও গুরুত্বপূর্ণ বয়স নষ্ট করছে ক্ষতিকর অভ্যাসে।",
+          "<strong>ডিজিটাল আসক্তি:</strong> ঘণ্টার পর ঘণ্টা গেম ও রিলস—ক্যারিয়ারে কোনো লাভ নেই।",
+          "<strong>ইতিবাচক আদর্শের অভাব:</strong> খেলাধুলা, রান ক্লাব বা বিল্ডার সংস্কৃতি না থাকায় শৃঙ্খলার কদর নেই।"
+        ]
+      }
+    }
+  ],
+
+  techUpgrades: [
+    {
+      problem: { en: "Overpriced food, bad Blinkit stock & Rapido extra fare", bn: "বেশি দামে খাবার, খারাপ Blinkit পণ্য ও Rapido বাড়তি ভাড়া" },
+      upgrade: { en: "<strong>Transparent Rate & Quality Tracker</strong> — photo-proof ratings, hygiene logs & published standard town fares.", bn: "<strong>স্বচ্ছ দাম ও মান ট্র্যাকার</strong> — ছবিসহ রেটিং, হাইজিন লগ ও শহরের নির্ধারিত ভাড়ার তালিকা।" },
+      builder: { en: "Parishkar / local devs", bn: "পরিষ্কার / স্থানীয় ডেভ" },
+      effort: { cls: "effort-low", en: "Low · Weeks", bn: "সহজ · কয়েক সপ্তাহ" }
+    },
+    {
+      problem: { en: "Students with no mentors & outdated learning", bn: "মেন্টরহীন ছাত্র ও পুরোনো শিক্ষা" },
+      upgrade: { en: "<strong>Purulia Alumni Mentorship & Open Roadmap</strong> — monthly 45-min AMAs by doctors, engineers & scientists + bilingual skill paths.", bn: "<strong>অ্যালামনাই মেন্টরশিপ ও রোডম্যাপ</strong> — ডাক্তার, ইঞ্জিনিয়ার ও বিজ্ঞানীদের মাসিক সেশন + বাংলা/ইংরেজি গাইড।" },
+      builder: { en: "Alumni + Discord/web", bn: "প্রাক্তনী + ওয়েব" },
+      effort: { cls: "effort-low", en: "Low · Free", bn: "সহজ · ফ্রি" }
+    },
+    {
+      problem: { en: "Poor Wi-Fi & unreliable electricity", bn: "দুর্বল ওয়াইফাই ও অনিয়মিত বিদ্যুৎ" },
+      upgrade: { en: "<strong>Solar + Fiber Micro-Coworking Hubs</strong> — 10–15 desk quiet rooms with dual ISP + solar inverter backup for remote workers & students.", bn: "<strong>সোলার + ফাইবার মাইক্রো-কোওয়ার্কিং</strong> — ১০–১৫টি ডেস্ক, ডুয়াল ইন্টারনেট ও সোলার ব্যাকআপসহ শান্ত রুম।" },
+      builder: { en: "Small local entrepreneur", bn: "স্থানীয় উদ্যোক্তা" },
+      effort: { cls: "effort-med", en: "Medium · ₹2–5L", bn: "মাঝারি · ₹২–৫ লক্ষ" }
+    },
+    {
+      problem: { en: "No startup or remote job density", bn: "স্টার্টআপ বা রিমোট কাজের অভাব" },
+      upgrade: { en: "<strong>Remote-First Skill Agencies</strong> — 5–10 person teams delivering web dev, CAD, video, design, or medical billing to metro/global clients.", bn: "<strong>রিমোট-ফার্স্ট এজেন্সি</strong> — ৫–১০ জনের দল দিয়ে বাইরে ওয়েব, CAD, ভিডিও বা ডিজাইন পরিষেবা বিক্রি।" },
+      builder: { en: "Builders circle / grads", bn: "বিল্ডার্স সার্কেল" },
+      effort: { cls: "effort-med", en: "Medium · Skill", bn: "মাঝারি · দক্ষতা" }
+    },
+    {
+      problem: { en: "Power cuts, dust & blind civic data", bn: "লোডশেডিং, ধুলো ও তথ্যের অভাব" },
+      upgrade: { en: "<strong>Public Outage & Low-Cost Air-Sensor Map</strong> — crowd-logged power/voltage cuts + DIY ESP32 PM2.5 sensors feeding Parishkar.", bn: "<strong>বিদ্যুৎ ও কম খরচের বায়ুমান ম্যাপ</strong> — ক্রাউড-লগড পাওয়ার কাট + DIY PM2.5 সেন্সর পরিষ্কার-এ যুক্ত।" },
+      builder: { en: "Engg students + Parishkar", bn: "ইঞ্জিনিয়ারিং ছাত্র" },
+      effort: { cls: "effort-med", en: "Medium · Hardware", bn: "মাঝারি · হার্ডওয়্যার" }
+    },
+    {
+      problem: { en: "Farming stuck at low margins", bn: "কম আয়ে আটকে থাকা চাষ" },
+      upgrade: { en: "<strong>Direct-to-Buyer & Bengali Agri-Data</strong> — WhatsApp/web catalogs for lac & organic produce + weather/mandi alerts.", bn: "<strong>সরাসরি বিক্রি ও বাংলা কৃষি-তথ্য</strong> — লাক্ষা ও জৈব ফসলের অনলাইন ক্যাটালগ + বাজারদর ও আবহাওয়া অ্যালার্ট।" },
+      builder: { en: "SHGs + agri-tech youth", bn: "SHG + যুব সমাজ" },
+      effort: { cls: "effort-med", en: "Medium · Pilot", bn: "মাঝারি · পাইলট" }
+    },
+    {
+      problem: { en: "Mall / IT Park evening gossip drift", bn: "মল/আইটি পার্কে আড্ডা ও সময় নষ্ট" },
+      upgrade: { en: "<strong>Live Purulia Community Calendar</strong> — one link listing Sunday runs, laptop sprints, book clubs & sports meetups.", bn: "<strong>লাইভ কমিউনিটি ক্যালেন্ডার</strong> — রবিবারের দৌড়, ল্যাপটপ স্প্রিন্ট ও বুক ক্লাবের একক তালিকা।" },
+      builder: { en: "Add to jago.html", bn: "jago.html-এ যুক্ত" },
+      effort: { cls: "effort-low", en: "Low · Days", bn: "সহজ · কয়েক দিন" }
+    },
+    {
+      problem: { en: "Teen smoking/alcohol & gym stigma", bn: "কিশোরদের নেশা ও জিম নিয়ে ভুল ধারণা" },
+      upgrade: { en: "<strong>Local Fitness & Streak Leaderboard</strong> — free Strava/WhatsApp club badges that make running, lifting & discipline respected.", bn: "<strong>স্থানীয় ফিটনেস লিডারবোর্ড</strong> — Strava/WhatsApp চ্যালেঞ্জ যা দৌড়, জিম ও শৃঙ্খলাকে গর্বের বিষয় বানাবে।" },
+      builder: { en: "Run club + local gyms", bn: "রান ক্লাব + জিম" },
+      effort: { cls: "effort-low", en: "Low · Free", bn: "সহজ · ফ্রি" }
+    },
+    {
+      problem: { en: "Consumer scams & low rights literacy", bn: "ভোক্তা প্রতারণা ও অধিকার অজ্ঞতা" },
+      upgrade: { en: "<strong>One-Tap Bengali Rights Cards</strong> — instant guides for 1915 Consumer Helpline, FSSAI hygiene complaints, 1930 cyber fraud & RTI.", bn: "<strong>ওয়ান-ট্যাপ বাংলা অধিকার কার্ড</strong> — ১৯১৫ ভোক্তা হেল্পলাইন, FSSAI অভিযোগ, ১৯৩০ সাইবার ও RTI গাইড।" },
+      builder: { en: "Parishkar / jago.html", bn: "পরিষ্কার / jago.html" },
+      effort: { cls: "effort-low", en: "Live now", bn: "চালু আছে" }
+    }
   ]
 };

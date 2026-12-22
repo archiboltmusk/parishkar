@@ -2,6 +2,7 @@
   const DATA = window.JAGO_DATA;
   let lang = localStorage.getItem("jago_lang") || "en";
   let activeCategory = "all";
+  let activeAuditTab = "missing";
   let activeGap = null;
   let quizIndex = 0;
   let quizScore = 0;
@@ -363,10 +364,51 @@
     $("pledgeCount").textContent = `${pledgeState.length} / ${DATA.pledges.length}`;
   }
 
+  function renderAudit() {
+    const missingPanel = $("auditMissingPanel");
+    const upgradesPanel = $("auditUpgradesPanel");
+    if (!missingPanel || !upgradesPanel) return;
+
+    document.querySelectorAll("[data-audit-tab]").forEach((btn) => {
+      const isActive = btn.dataset.auditTab === activeAuditTab;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", isActive ? "true" : "false");
+    });
+
+    missingPanel.hidden = activeAuditTab !== "missing";
+    upgradesPanel.hidden = activeAuditTab !== "upgrades";
+
+    missingPanel.innerHTML = "";
+    DATA.auditAreas.forEach((area) => {
+      const card = document.createElement("article");
+      card.className = "audit-card";
+      card.innerHTML = `
+        <span class="tag">${area.tag[lang]}</span>
+        <h3>${area.title[lang]}</h3>
+        <ul class="audit-list">${area.points[lang].map((p) => `<li>${p}</li>`).join("")}</ul>
+      `;
+      missingPanel.appendChild(card);
+    });
+
+    const tbody = $("upgradeTableBody");
+    tbody.innerHTML = "";
+    DATA.techUpgrades.forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${row.problem[lang]}</strong></td>
+        <td>${row.upgrade[lang]}</td>
+        <td>${row.builder[lang]}</td>
+        <td><span class="effort-pill ${row.effort.cls}">${row.effort[lang]}</span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
   function renderAll() {
     applyStaticI18n();
     renderFilters();
     renderGaps();
+    renderAudit();
     renderBudget();
     renderVoterChecklist();
     renderYouth();
@@ -383,6 +425,12 @@
   });
 
   $("budgetSlider").addEventListener("input", renderBudget);
+  document.querySelectorAll("[data-audit-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeAuditTab = btn.dataset.auditTab;
+      renderAudit();
+    });
+  });
   document.querySelectorAll("[data-budget]").forEach((btn) => {
     btn.addEventListener("click", () => {
       $("budgetSlider").value = btn.dataset.budget;
