@@ -45,8 +45,8 @@ html[data-theme="dark"] .k-splash .ld-label{color:#facc15;}
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="kasa-icon-192.png">
 
-<!-- async, not defer: the page runs without waiting for the 800 KB map library; kasa.js waits for it only to draw the map. -->
-<script async fetchpriority="low" id="k-maplibre" type="module" src="maplibre-global.mjs"></script>
+<!-- Load map library promptly so Safari never sits on a blank map canvas. -->
+<script async fetchpriority="high" id="k-maplibre" type="module" src="maplibre-global.mjs"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/idb-keyval@6.2.1/dist/umd.js" integrity="sha384-oM43ZjLL5cj/w3ORvbvwAubendEp51/buLZ9CGEMjp5ExAxNxAC7N7GJ2X2Oreb9" crossorigin="anonymous"></script>
 <script defer src="config.js"></script>

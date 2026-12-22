@@ -247,17 +247,8 @@
   }
 
   function injectFab() {
-    if (document.querySelector(".ku-fab")) return;
-    const fab = document.createElement("button");
-    fab.type = "button";
-    fab.className = "ku-fab";
-    fab.setAttribute("aria-label", "Report a civic problem");
-    fab.innerHTML = `<span aria-hidden="true">＋</span><span>Report</span>`;
-    fab.addEventListener("click", () => {
-      const trigger = document.querySelector('[data-action="report"]');
-      if (trigger) trigger.click();
-    });
-    document.body.appendChild(fab);
+    // kasa.html already has its own native bottom-right Report button (.k-map-report-btn).
+    // Do NOT inject a second overlapping FAB.
   }
 
   function init() {
