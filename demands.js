@@ -144,7 +144,7 @@
       t("eyebrow"),
       `Addressed To: ${t("metaToVal")}`,
       `Jurisdiction: ${t("metaJurisVal")}`,
-      `URL: https://parishkarbengal.vercel.app/demands.html`,
+      `URL: https://archiboltmusk.github.io/parishkar/demands.html`,
       "============================================================",
       ""
     ].join("\n");
@@ -172,7 +172,7 @@
   $("printBtn").addEventListener("click", () => window.print());
   $("downloadTxtBtn").addEventListener("click", downloadMemoTxt);
   $("copyAllBtn").addEventListener("click", () => {
-    const sum = `${t("title")}\n\n` + DATA.demands.map((d) => `• ${d.id}: ${d.title[lang]} (${d.ownerLabel[lang]} · ${d.priorityLabel[lang]})`).join("\n") + `\n\nhttps://parishkarbengal.vercel.app/demands.html`;
+    const sum = `${t("title")}\n\n` + DATA.demands.map((d) => `• ${d.id}: ${d.title[lang]} (${d.ownerLabel[lang]} · ${d.priorityLabel[lang]})`).join("\n") + `\n\nhttps://archiboltmusk.github.io/parishkar/demands.html`;
     copyText(sum);
   });
 

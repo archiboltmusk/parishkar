@@ -33,7 +33,7 @@
         `• *পৌর বর্জ্য প্রক্রিয়াকরণ:* 0 টন (NGT তথ্য)`,
         `• *${meetup}*`,
         ``,
-        `তথ্য, দাবিনামা ও RTI: https://parishkarbengal.vercel.app/jago.html`
+        `তথ্য, দাবিনামা ও RTI: https://archiboltmusk.github.io/parishkar/jago.html`
       ].join("\n");
     }
     return [
@@ -45,7 +45,7 @@
       `• *Municipal Waste Processed:* 0 T/day (NGT data)`,
       `• *${meetup}*`,
       ``,
-      `Live data, demands & RTI: https://parishkarbengal.vercel.app/jago.html`
+      `Live data, demands & RTI: https://archiboltmusk.github.io/parishkar/jago.html`
     ].join("\n");
   }
 
@@ -115,7 +115,7 @@
     // Footer
     ctx.fillStyle = "#988f80";
     ctx.font = "600 24px 'JetBrains Mono', monospace";
-    ctx.fillText("parishkarbengal.vercel.app/jago.html  |  demands.html", 68, 1014);
+    ctx.fillText("archiboltmusk.github.io/parishkar/jago.html  |  demands.html", 68, 1014);
 
     $("captionPre").textContent = buildCaption();
   }

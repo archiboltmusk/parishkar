@@ -504,7 +504,7 @@
       </div>
     `;
     $("copyRouteBtn").addEventListener("click", () => {
-      copyText(`${cur.label[lang]}\n• ${cur.office[lang]}\n• ${cur.contact[lang]}\n• ${cur.deadline[lang]}\nhttps://parishkarbengal.vercel.app/jago.html#router`);
+      copyText(`${cur.label[lang]}\n• ${cur.office[lang]}\n• ${cur.contact[lang]}\n• ${cur.deadline[lang]}\nhttps://archiboltmusk.github.io/parishkar/jago.html#router`);
     });
 
     tiers.innerHTML = "";
@@ -621,7 +621,7 @@
     // Footer
     ctx.fillStyle = "#988f80";
     ctx.font = "600 24px 'JetBrains Mono', monospace";
-    ctx.fillText("parishkarbengal.vercel.app/jago.html", 72, 1018);
+    ctx.fillText("archiboltmusk.github.io/parishkar/jago.html", 72, 1018);
 
     const a = document.createElement("a");
     a.download = `jago-purulia-${gap.id}-${lang}.png`;
