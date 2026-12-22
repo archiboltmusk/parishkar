@@ -5,6 +5,8 @@
   let activeAuditTab = "missing";
   let activeBlock = "all";
   let activeRoute = "road";
+  let activePplTab = "mp";
+  let liveData = null;
   let activeGap = null;
   let quizIndex = 0;
   let quizScore = 0;
@@ -649,12 +651,232 @@
     window.speechSynthesis.speak(u);
   }
 
+  function fmtCr(rupees) {
+    return "₹" + (Number(rupees || 0) / 1e7).toFixed(2) + (lang === "en" ? " Cr" : " কোটি");
+  }
+
+  function fmtLakhs(rupees) {
+    const n = Number(rupees || 0);
+    if (n >= 1e7) return fmtCr(n);
+    if (n >= 1e5) return "₹" + (n / 1e5).toFixed(2) + (lang === "en" ? " L" : " লক্ষ");
+    return "₹" + n.toLocaleString("en-IN");
+  }
+
+  async function loadLiveRecords() {
+    if (liveData) {
+      renderPeopleAndMplads();
+      return;
+    }
+    try {
+      const [mplads, pc35, leaders, affidavits, officials] = await Promise.all([
+        fetch("places/wb_mplads.json").then((r) => r.json()),
+        fetch("places/mplads/pc-35.json").then((r) => r.json()),
+        fetch("places/wb_leaders.json").then((r) => r.json()),
+        fetch("places/wb_affidavits.json").then((r) => r.json()),
+        fetch("places/wb_officials.json").then((r) => r.json())
+      ]);
+      liveData = { mplads, pc35, leaders, affidavits, officials };
+      renderPeopleAndMplads();
+    } catch (err) {
+      const box = $("mpladsLive");
+      if (box) {
+        box.innerHTML = `<p class="panel-desc">${lang === "en"
+          ? 'Could not load live JSON locally — view live records on <a href="mp.html">MP Tracker</a>, <a href="offices.html">Offices</a>, and <a href="money.html">Money</a>.'
+          : 'লাইভ ফাইল লোড হয়নি — দেখুন <a href="mp.html">MP ট্র্যাকার</a>, <a href="offices.html">অফিস</a> ও <a href="money.html">তহবিল</a>।'}</p>`;
+      }
+    }
+  }
+
+  function renderPeopleAndMplads() {
+    const mBox = $("mpladsLive");
+    const grid = $("peopleGrid");
+    if (!mBox || !grid || !liveData) return;
+
+    const mp = liveData.leaders.pc["35"] || {};
+    const mRec = liveData.mplads.pc["35"] || {};
+    const affMp = (liveData.affidavits.pc && liveData.affidavits.pc["35"]) || {};
+    const offPur = (liveData.officials.districts && liveData.officials.districts.purulia) || {};
+    const alloc = Number(mRec.allocated || 0);
+    const rec = Number(mRec.recommended || 0);
+    const spent = Number(mRec.spent || 0);
+    const unspent = Math.max(0, alloc - spent);
+    const spentPct = alloc ? (spent / alloc) * 100 : 0;
+    const recOnlyPct = alloc ? Math.max(0, ((rec - spent) / alloc) * 100) : 0;
+
+    const pendingWorks = (liveData.pc35 && liveData.pc35.recommended) || [];
+    const doneWorks = (liveData.pc35 && liveData.pc35.completed) || [];
+
+    mBox.innerHTML = `
+      <div class="mplads-head">
+        <div>
+          <span class="tag">${lang === "en" ? `LIVE MPLADS · PURULIA PC-35 · CHECKED ${liveData.mplads.checked}` : `লাইভ MPLADS · পুরুলিয়া PC-35 · তারিখ ${liveData.mplads.checked}`}</span>
+          <h3>${mp.person || "Purulia MP"} (${mp.party || ""}) — ${spentPct.toFixed(1)}% ${lang === "en" ? "Spent" : "খরচ"}</h3>
+        </div>
+        <div class="panel-actions" style="margin-top:0">
+          <a class="btn btn-primary btn-small" href="${mRec.url || "mp.html"}" target="_blank" rel="noopener noreferrer">${lang === "en" ? "Official MPLADS Page ↗" : "সরকারি MPLADS পেজ ↗"}</a>
+          <a class="btn btn-ghost btn-small" href="rti.html">${lang === "en" ? "Ask via RTI →" : "RTI-এ প্রশ্ন করুন →"}</a>
+        </div>
+      </div>
+      <div class="mplads-kpis">
+        <div class="mplads-kpi"><strong>${fmtCr(alloc)}</strong><span>${lang === "en" ? "Allocated so far" : "মোট বরাদ্দ"}</span></div>
+        <div class="mplads-kpi"><strong class="accent-amber">${fmtCr(rec)}</strong><span>${lang === "en" ? `Recommended (${mRec.worksRecommended || 0} works)` : `সুপারিশকৃত (${mRec.worksRecommended || 0}টি কাজ)`}</span></div>
+        <div class="mplads-kpi"><strong class="accent-green">${fmtCr(spent)}</strong><span>${lang === "en" ? `Actually Spent (${mRec.worksCompleted || 0} done)` : `আসল খরচ (${mRec.worksCompleted || 0}টি সম্পন্ন)`}</span></div>
+        <div class="mplads-kpi"><strong class="accent-red">${fmtCr(unspent)}</strong><span>${lang === "en" ? `Unspent (${(100 - spentPct).toFixed(1)}%)` : `অব্যয়িত (${(100 - spentPct).toFixed(1)}%)`}</span></div>
+      </div>
+      <div class="mplads-bar-wrap">
+        <div class="mplads-bar-lbl">
+          <span>${lang === "en" ? "Spent (green) vs. Recommended-not-paid (amber) vs. Unrecommended" : "খরচ (সবুজ) · সুপারিশকৃত বাকি (কমলা) · বাকি"}</span>
+          <span>${spentPct.toFixed(1)}%</span>
+        </div>
+        <div class="mplads-bar">
+          <div class="mplads-seg-spent" style="width:${spentPct.toFixed(2)}%"></div>
+          <div class="mplads-seg-rec" style="width:${recOnlyPct.toFixed(2)}%"></div>
+        </div>
+      </div>
+      <details class="mplads-details">
+        <summary>${lang === "en" ? `Inspect Pending (${pendingWorks.length}) & Completed (${doneWorks.length}) MPLADS Works` : `বাকি (${pendingWorks.length}) ও সম্পন্ন (${doneWorks.length}) MPLADS কাজ দেখুন`}</summary>
+        <ul class="works-list">
+          ${pendingWorks.slice(0, 18).map((w) => `<li><strong>${w.w}</strong>${fmtLakhs(w.rs)} · ${lang === "en" ? "Paid" : "প্রদত্ত"}: ${fmtLakhs(w.paid || 0)} · ${w.on || ""}</li>`).join("")}
+          ${doneWorks.slice(0, 6).map((w) => `<li><strong>✓ ${w.w}</strong>${fmtLakhs(w.rs)} · ${lang === "en" ? "Completed" : "সম্পন্ন"} ${w.on || ""}</li>`).join("")}
+        </ul>
+      </details>
+      <p class="footnote">${lang === "en" ? `Source: <a href="${liveData.mplads.source}" target="_blank" rel="noopener noreferrer">${liveData.mplads.source}</a> · Showing first 18 pending &amp; 6 completed works.` : `উৎস: <a href="${liveData.mplads.source}" target="_blank" rel="noopener noreferrer">${liveData.mplads.source}</a>`}</p>
+    `;
+
+    // Tabs
+    document.querySelectorAll("[data-ppl-tab]").forEach((btn) => {
+      const isAct = btn.dataset.pplTab === activePplTab;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-selected", isAct ? "true" : "false");
+    });
+
+    grid.innerHTML = "";
+    if (activePplTab === "mp") {
+      grid.innerHTML = `
+        <article class="person-card">
+          <span class="tag">LOK SABHA · PC-35 · ${mp.party || ""}</span>
+          <h3>${mp.person || "—"}</h3>
+          <div class="person-role">${lang === "en" ? "Member of Parliament, Purulia" : "সাংসদ, পুরুলিয়া"}</div>
+          <div class="person-meta">
+            <span>${lang === "en" ? "Education" : "শিক্ষা"}: ${affMp.edu || "—"}</span>
+            <span>${lang === "en" ? "Declared Assets" : "ঘোষিত সম্পত্তি"}: ${affMp.assets ? fmtLakhs(affMp.assets) : "—"}</span>
+            <span>${lang === "en" ? "Pending Criminal Cases" : "ফৌজদারি মামলা"}: ${affMp.cases ?? "—"}</span>
+            <span>${lang === "en" ? "MPLADS Unspent" : "অব্যয়িত MPLADS"}: <strong class="accent-red">${fmtCr(unspent)}</strong></span>
+          </div>
+          <div class="person-actions">
+            ${affMp.url ? `<a class="btn btn-ghost btn-small" href="${affMp.url}" target="_blank" rel="noopener noreferrer">MyNeta Affidavit ↗</a>` : ""}
+            <a class="btn btn-primary btn-small" href="mp.html">${lang === "en" ? "Full MP Record →" : "সম্পূর্ণ MP রেকর্ড →"}</a>
+          </div>
+        </article>
+        <article class="person-card">
+          <span class="tag">${lang === "en" ? "HOW TO CONTACT" : "যোগাযোগের পথ"}</span>
+          <h3>${lang === "en" ? "Parliament & District Office" : "সংসদ ও জেলা অফিস"}</h3>
+          <div class="person-role">${lang === "en" ? "Use official written grievance, Sansad portal, or RTI — keep acknowledgement receipt." : "লিখিত অভিযোগ, সংসদ পোর্টাল বা RTI ব্যবহার করুন ও রসিদ রাখুন।"}</div>
+          <div class="person-meta">
+            <a href="https://sansad.in/ls/members" target="_blank" rel="noopener noreferrer">sansad.in/ls/members ↗</a>
+            <a href="${mRec.url || "https://empoweredindian.in/mplads"}" target="_blank" rel="noopener noreferrer">empoweredindian.in/mplads ↗</a>
+          </div>
+          <div class="person-actions">
+            <a class="btn btn-ghost btn-small" href="noticeboard.html">${lang === "en" ? "Post Public Demand →" : "জনদাবি তুলুন →"}</a>
+          </div>
+        </article>
+      `;
+    } else if (activePplTab === "mla") {
+      ["238", "239", "240", "241", "242", "243", "244", "245", "246"].forEach((acId) => {
+        const mla = liveData.leaders.ac[acId];
+        if (!mla) return;
+        const aff = (liveData.affidavits.ac && liveData.affidavits.ac[acId]) || {};
+        const card = document.createElement("article");
+        card.className = "person-card";
+        card.innerHTML = `
+          <span class="tag">AC-${acId} · ${mla.name} · ${mla.party}</span>
+          <h3>${mla.person}</h3>
+          <div class="person-role">${lang === "en" ? "MLA, West Bengal Vidhan Sabha" : "বিধায়ক, পশ্চিমবঙ্গ বিধানসভা"}</div>
+          <div class="person-meta">
+            ${aff.edu ? `<span>${lang === "en" ? "Education" : "শিক্ষা"}: ${aff.edu}</span>` : ""}
+            ${aff.cases !== undefined ? `<span>${lang === "en" ? "Declared Cases" : "ঘোষিত মামলা"}: ${aff.cases}</span>` : ""}
+            ${aff.assets ? `<span>${lang === "en" ? "Assets" : "সম্পত্তি"}: ${fmtLakhs(aff.assets)}</span>` : ""}
+          </div>
+          <div class="person-actions">
+            ${aff.url ? `<a class="btn btn-ghost btn-small" href="${aff.url}" target="_blank" rel="noopener noreferrer">MyNeta ↗</a>` : ""}
+            <a class="btn btn-ghost btn-small" href="rti.html">${lang === "en" ? "RTI →" : "RTI →"}</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    } else if (activePplTab === "bdo") {
+      if (offPur.dm) {
+        const dm = offPur.dm;
+        const dmCard = document.createElement("article");
+        dmCard.className = "person-card";
+        dmCard.style.borderColor = "rgba(240, 161, 58, 0.5)";
+        dmCard.innerHTML = `
+          <span class="tag">${lang === "en" ? "DISTRICT MAGISTRATE · TOP OFFICER" : "জেলাশাসক (DM)"}</span>
+          <h3>${dm.name}</h3>
+          <div class="person-role">${dm.role || "District Magistrate, Purulia"}</div>
+          <div class="person-meta">
+            <span>📞 <a href="tel:${dm.phone}">${dm.phone}</a></span>
+            <span>✉️ <a href="mailto:${dm.email}">${dm.email}</a></span>
+            <span>${lang === "en" ? "Checked" : "যাচাই"}: ${liveData.officials.checked}</span>
+          </div>
+          <div class="person-actions">
+            <a class="btn btn-primary btn-small" href="tel:${dm.phone}">${lang === "en" ? "Call DM Office" : "কল করুন"}</a>
+            <a class="btn btn-ghost btn-small" href="${offPur.source || "https://purulia.gov.in/whos-who/"}" target="_blank" rel="noopener noreferrer">purulia.gov.in ↗</a>
+          </div>
+        `;
+        grid.appendChild(dmCard);
+      }
+      const bdos = offPur.bdo || {};
+      Object.keys(bdos).sort().forEach((blk) => {
+        const b = bdos[blk];
+        const card = document.createElement("article");
+        card.className = "person-card";
+        card.innerHTML = `
+          <span class="tag">BDO · ${blk.toUpperCase()}</span>
+          <h3>${b.name}</h3>
+          <div class="person-role">${lang === "en" ? `Block Development Officer, ${blk}` : `ব্লক উন্নয়ন আধিকারিক, ${blk}`}</div>
+          <div class="person-meta">
+            <span>📞 <a href="tel:${b.phone}">${b.phone}</a></span>
+            <span>✉️ <a href="mailto:${b.email}">${b.email}</a></span>
+          </div>
+          <div class="person-actions">
+            <a class="btn btn-ghost btn-small" href="tel:${b.phone}">${lang === "en" ? "Call" : "কল"}</a>
+            <a class="btn btn-ghost btn-small" href="mailto:${b.email}">${lang === "en" ? "Email" : "ইমেইল"}</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    } else {
+      grid.innerHTML = `
+        <article class="person-card">
+          <span class="tag">${lang === "en" ? "URBAN WARDS" : "শহরের ওয়ার্ড"}</span>
+          <h3>${lang === "en" ? "Purulia, Raghunathpur & Jhalda Municipalities" : "পুরুলিয়া, রঘুনাথপুর ও ঝালদা পুরসভা"}</h3>
+          <div class="person-role">${lang === "en" ? "Daily garbage pickup, drains, street lights, local lanes & municipal water taps." : "দৈনিক বর্জ্য সংগ্রহ, ড্রেন, আলো, পাড়ার রাস্তা ও পানীয় জল।"}</div>
+          <div class="person-actions">
+            <a class="btn btn-primary btn-small" href="municipality.html?d=purulia">${lang === "en" ? "Open Municipality Page →" : "পুরসভা পেজ খুলুন →"}</a>
+            <a class="btn btn-ghost btn-small" href="ward.html">${lang === "en" ? "Ward View →" : "ওয়ার্ড দেখুন →"}</a>
+          </div>
+        </article>
+        <article class="person-card">
+          <span class="tag">${lang === "en" ? "RURAL GRAM PANCHAYATS" : "গ্রামীণ পঞ্চায়েত"}</span>
+          <h3>${lang === "en" ? "Find Your Block, GP & Open Reports" : "নিজের ব্লক, পঞ্চায়েত ও অভিযোগ দেখুন"}</h3>
+          <div class="person-role">${lang === "en" ? "For missing taps, village lanes, MGNREGA work & solar lights — log GPS proof directly on the map." : "জল, গ্রামের রাস্তা, ১০০ দিনের কাজ ও আলোর জন্য ম্যাপে GPS ছবিসহ রিপোর্ট করুন।"}</div>
+          <div class="person-actions">
+            <a class="btn btn-primary btn-small" href="kasa.html">${lang === "en" ? "Open Live Map →" : "লাইভ ম্যাপ খুলুন →"}</a>
+            <a class="btn btn-ghost btn-small" href="offices.html">${lang === "en" ? "All Offices →" : "সব অফিস →"}</a>
+          </div>
+        </article>
+      `;
+    }
+  }
+
   function renderAll() {
     applyStaticI18n();
     renderFilters();
     renderGaps();
     renderAudit();
     renderVillages();
+    if (liveData) renderPeopleAndMplads();
     renderRouter();
     renderMyths();
     renderSkills();
@@ -687,6 +909,12 @@
   }
 
   $("budgetSlider").addEventListener("input", renderBudget);
+  document.querySelectorAll("[data-ppl-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activePplTab = btn.dataset.pplTab;
+      renderPeopleAndMplads();
+    });
+  });
   const blockSel = $("blockFilter");
   if (blockSel) {
     blockSel.addEventListener("change", (e) => {
@@ -726,4 +954,5 @@
   });
 
   renderAll();
+  loadLiveRecords();
 })();

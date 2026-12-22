@@ -928,6 +928,168 @@ button, input {
   border-color: var(--amber);
 }
 
+/* Live People & MPLADS */
+.mplads-live {
+  margin-top: 1.5rem;
+  border-color: rgba(229, 72, 77, 0.35);
+  background: linear-gradient(135deg, rgba(229, 72, 77, 0.06), var(--ink-2));
+}
+
+.mplads-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.mplads-head h3 {
+  margin: 0.3rem 0 0;
+  font-size: 1.25rem;
+  color: var(--cream);
+}
+
+.mplads-kpis {
+  margin-top: 1.15rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.7rem;
+}
+
+.mplads-kpi {
+  background: var(--ink-3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 0.95rem;
+}
+
+.mplads-kpi strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.38rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.mplads-kpi span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-lo);
+  margin-top: 0.25rem;
+}
+
+.mplads-bar-wrap {
+  margin-top: 1rem;
+}
+
+.mplads-bar-lbl {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-md);
+  margin-bottom: 0.4rem;
+}
+
+.mplads-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(245, 240, 230, 0.1);
+  overflow: hidden;
+  display: flex;
+}
+
+.mplads-seg-spent { background: var(--green); height: 100%; }
+.mplads-seg-rec { background: var(--amber); height: 100%; }
+
+.mplads-details {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.85rem;
+}
+
+.mplads-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--amber);
+}
+
+.works-list {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.55rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.works-list li {
+  background: var(--ink-3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-md);
+}
+
+.works-list li strong {
+  color: var(--cream);
+  display: block;
+}
+
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 0.95rem;
+}
+
+.person-card {
+  background: var(--ink-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.person-card h3 {
+  margin: 0;
+  font-size: 1.06rem;
+  color: var(--cream);
+}
+
+.person-role {
+  font-size: 0.84rem;
+  color: var(--text-md);
+}
+
+.person-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-lo);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.person-meta a {
+  color: var(--amber);
+  word-break: break-all;
+}
+
+.person-actions {
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
 /* Panels & Two-column */
 .two-col {
   margin-top: 2rem;

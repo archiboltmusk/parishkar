@@ -24,12 +24,12 @@
 
       <nav class="topnav" aria-label="Primary">
         <a href="#gaps" data-i18n="navGaps">Gaps</a>
-        <a href="#audit" data-i18n="navAudit">Audit</a>
         <a href="#villages" data-i18n="navVillages">Villages</a>
+        <a href="#people" data-i18n="navPeople">People &amp; Money</a>
         <a href="#router" data-i18n="navRouter">Who Fixes It</a>
         <a href="#myths" data-i18n="navMyths">Myths</a>
         <a href="#skills" data-i18n="navSkills">Free Skills</a>
-        <a href="#money" data-i18n="navMoney">Funds</a>
+        <a href="#clubs" data-i18n="navClubs">Clubs</a>
       </nav>
 
       <div class="topbar-actions">
@@ -195,6 +195,32 @@
             <a class="effort-pill effort-high" href="mailto:cm.prl.circle@gmail.com">cm.prl.circle@gmail.com</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Live Purulia People Directory & MPLADS Tracker -->
+    <section class="section" id="people">
+      <div class="container">
+        <p class="eyebrow" data-i18n="pplEyebrow">LIVE OFFICIAL RECORDS · AUTO-SYNCED FROM PARISHKAR</p>
+        <h2 class="section-title" data-i18n="pplTitle">Who Gets Paid, Who Controls the Money &amp; How To Contact Them</h2>
+        <p class="section-sub" data-i18n="pplSub">
+          Pulled live from Parishkar’s public data files (<code>purulia.gov.in</code>, <code>empoweredindian.in/mplads</code>, <code>myneta.info</code>). Every rupee, phone number, email, and affidavit has its official source and checked date.
+        </p>
+
+        <!-- Live MPLADS Tracker Card -->
+        <div class="panel mplads-live" id="mpladsLive" aria-live="polite">
+          <p class="panel-desc" data-i18n="loadingLive">Loading live Purulia MPLADS &amp; official records…</p>
+        </div>
+
+        <!-- Tabs for the 4 tiers -->
+        <div class="audit-tabs" role="tablist" aria-label="Purulia officials and representatives">
+          <button type="button" class="chip-btn active" role="tab" aria-selected="true" data-ppl-tab="mp" data-i18n="tabMp">MP (Lok Sabha)</button>
+          <button type="button" class="chip-btn" role="tab" aria-selected="false" data-ppl-tab="mla" data-i18n="tabMla">9 MLAs (Vidhan Sabha)</button>
+          <button type="button" class="chip-btn" role="tab" aria-selected="false" data-ppl-tab="bdo" data-i18n="tabBdo">DM &amp; BDOs (Phone &amp; Email)</button>
+          <button type="button" class="chip-btn" role="tab" aria-selected="false" data-ppl-tab="local" data-i18n="tabLocal">Municipality &amp; GP</button>
+        </div>
+
+        <div id="peopleGrid" class="people-grid" aria-live="polite"></div>
       </div>
     </section>
 
