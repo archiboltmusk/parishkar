@@ -15,7 +15,7 @@
   :root{--red:#C62828;--ink:#1d1a17;--mute:#6b645c;--line:#e4ddd3;--panel:#f6f2ec;--ok:#2e7d32;}
   :root[data-theme="dark"]{--ink:#f0e6d0;--mute:#b3a898;--line:#3a332b;--panel:#1b1714;}
   @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#f0e6d0;--mute:#b3a898;--line:#3a332b;--panel:#1b1714;}}
-  body{margin:0;background:#fff;color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;}
+  body{margin:0;background:var(--pk-bg,#f8f7f4);color:var(--pk-text,var(--ink));font-family:var(--pk-font-sans,"Plus Jakarta Sans",system-ui,sans-serif);}
   @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{background:#0a0805;}}
   :root[data-theme="dark"] body{background:#0a0805;}
   .mp{max-width:620px;margin:0 auto;padding:1.4rem 16px 4rem;}
@@ -29,10 +29,10 @@
   .mp-chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:.4rem .75rem;font-size:.88rem;}
   .mp-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.9rem;font-size:.92rem;}
   .mp-links a,.mp-src a,.mp-more{color:var(--red);text-decoration:none;}
-  .mp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;background:var(--panel);border-radius:6px;padding:1rem .5rem;text-align:center;}
+  .mp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;background:var(--pk-surface,var(--panel));border:1px solid var(--pk-border,var(--line));border-radius:16px;box-shadow:var(--pk-highlight,none);padding:1rem .5rem;text-align:center;}
   .mp-stat b{display:block;font-family:"Plus Jakarta Sans",serif;font-size:1.9rem;color:var(--red);line-height:1;}
   .mp-stat span{display:block;margin-top:.4rem;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);}
-  .mp-box{background:var(--panel);border-radius:6px;padding:1rem;}
+  .mp-box{background:var(--pk-surface,var(--panel));border:1px solid var(--pk-border,var(--line));border-radius:16px;box-shadow:var(--pk-highlight,none);padding:1rem;}
   .mp-row{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.92rem;}
   .mp-row:last-child{border-bottom:0;}
   .mp-row small{display:block;color:var(--mute);font-family:"JetBrains Mono",monospace;font-size:11px;margin-top:.15rem;}

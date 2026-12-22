@@ -492,6 +492,26 @@
       }
     }
 
+    // Universal GIGW 3.0 / DPDP Act 2023 Accountability Footer (when page has no <footer>)
+    if (!document.querySelector('footer')) {
+      var foot = document.createElement('footer');
+      foot.className = 'ps-footer';
+      foot.setAttribute('aria-label', 'Site governance and accountability');
+      foot.innerHTML =
+        '<div class="ps-footer-inner">' +
+          '<span class="ps-footer-meta"><strong>Parishkar</strong> · Last reviewed: <time datetime="2026-12-23">23 December 2026</time></span>' +
+          '<nav class="ps-footer-links" aria-label="Governance links">' +
+            '<a href="methodology.html">How it works</a>' +
+            '<a href="open-data.html">Open Data</a>' +
+            '<a href="escalate.html">Escalate</a>' +
+            '<a href="grievance.html">Grievance Officer</a>' +
+            '<a href="privacy.html">DPDP Privacy</a>' +
+            '<a href="rules.html#lifecycle-policies">CAP / CRP / CMAP</a>' +
+          '</nav>' +
+        '</div>';
+      document.body.appendChild(foot);
+    }
+
     // Apply initial language state
     applyShellLang(getLang());
 

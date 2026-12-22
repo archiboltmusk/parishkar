@@ -2,7 +2,7 @@
    - keeps the page usable offline (reports queue and upload later)
    - shows "new report near you" alerts and opens the report when tapped */
 
-const VERSION = 'kasa-v2-237';
+const VERSION = 'kasa-v2-238';
 const SHELL = ['kasa.html', 'tokens.css', 'page-kit.css', 'site-shell.css', 'site-shell.js', 'theme-init.js', 'kasa.css', 'nav-minimal.css', 'liquid-glass.css', 'liquid-glass.js', 'kasa-upgrades.css', 'kasa-upgrades.js', 'kasa.js?v=map194', 'kasa-intelligence.css', 'kasa-intelligence.mjs', 'kasa-intelligence-feeds.mjs', 'live-intelligence-fallback.mjs', 'internet-speed-core.mjs', 'digest-sheet.css', 'digest-sheet.js', 'kasa-i18n.js', 'translate-fix.js', 'kasa-photo-meta.js', 'boundary-live.js', 'map-layers.js', 'money-metrics.js', 'config.js', 'bug-report.js', 'source-fix.js', 'city.js', 'places.js', 'purulia_wards.geojson', 'purulia_blocks.geojson', 'purulia_towns.geojson', 'purulia_gps.geojson', 'version.js', 'maplibre-global.mjs',
   'purulia-ui.css', 'purulia-ui.js',
   'events.html', 'events.css', 'events-data.js', 'events.js',

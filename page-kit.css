@@ -240,3 +240,50 @@ body.ps-mounted .ps-top-btn {
     right: 14px;
   }
 }
+
+/* ── Universal GIGW 3.0 Accountability Footer ── */
+.ps-footer {
+  margin-top: 3rem;
+  border-top: 1px solid var(--pk-border);
+  background: var(--pk-surface);
+  color: var(--pk-text-muted);
+  font-family: var(--pk-font-sans);
+  font-size: 12.5px;
+}
+
+.ps-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px clamp(14px, 3vw, 28px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.ps-footer-meta strong {
+  color: var(--pk-text);
+}
+
+.ps-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.ps-footer-links a {
+  color: var(--pk-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ps-footer-links a:hover {
+  text-decoration: underline;
+}
+
+@media print {
+  .ps-footer {
+    display: none !important;
+  }
+}
