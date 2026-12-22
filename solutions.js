@@ -2,6 +2,8 @@
 // Add a row only when its page exists. No figures here: facts stay on their own pages.
 (function () {
   var INDEX = [
+    { title: 'Public RTI Reply Vault (Signed Purulia Replies)', words: 'rti vault reply proof pdf beup mlalad mplads water air waste purulia', href: 'rti-vault.html', text: 'Browse verified public RTI replies for Purulia or submit a signed reply link into the moderation queue.' },
+    { title: 'Weekly Purulia WhatsApp Digest PNG Card', words: 'weekly digest sunday whatsapp png card share briefing purulia mplads aqi', href: 'purulia-digest.html', text: 'Auto-generate a ready-to-forward 1080x1080 PNG Purulia briefing card and bilingual WhatsApp caption.' },
     { title: 'WB MLALAD (BEUP) Tracker for Purulia MLAs + RTI Generator', words: 'mlalad beup mla fund bidhayak elaka unnayan prakalpa purulia rti spent unspent cag', href: 'mlalad.html', text: 'Track all 9 Purulia MLAs’ statutory ₹1 Cr/yr BEUP entitlement, official sources, and generate a 1-click RTI letter for actual spend ledgers.' },
     { title: 'Purulia Citizen Charter & Demands (for Govt Officials)', words: 'demands charter memorandum government dm bdo mp mla municipality kpi budget purulia pdf print', href: 'demands.html', text: 'Formal 12-point bilingual Charter of Demands with exact technical deliverables, KPIs, funding paths, and print-ready PDF memorandum.' },
     { title: 'Jago Purulia: awareness, standards & local action', words: 'jago purulia awareness standards startup jobs youth students gaming run club civic literacy vote mplads budget', href: 'jago.html', text: 'Compare Purulia against leading cities, understand public funds and voting, reclaim youth time, and start local clubs.' },

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Purulia WhatsApp Digest Generator — Parishkar</title>
+  <meta name="description" content="Auto-generate a crisp 1080x1080 PNG Weekly Purulia Accountability Digest card and WhatsApp caption directly from live Parishkar data." />
+  <link rel="canonical" href="https://archiboltmusk.github.io/parishkar/purulia-digest.html" />
+  <meta name="theme-color" content="#0a0805" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="mlalad.css" />
+  <style>
+    .digest-layout { display: grid; grid-template-columns: 1fr; gap: 1.4rem; margin: 1.4rem 0 2.5rem; align-items: start; }
+    @media (min-width: 880px) { .digest-layout { grid-template-columns: 1.05fr 0.95fr; } }
+    .canvas-box { background: var(--ink-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
+    .canvas-box canvas { width: 100%; height: auto; display: block; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="jago.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>WEEKLY PURULIA DIGEST</span>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="jago.html">Jago Purulia</a>
+        <a href="mlalad.html">WB MLALAD</a>
+        <a href="demands.html">Demands</a>
+        <a href="rti-vault.html">RTI Vault</a>
+        <a href="index.html">Parishkar</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn" id="langToggle"><span id="langLabel">বাংলা</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">SUNDAY 8 AM · WHATSAPP-FIRST DISTRIBUTION</p>
+      <h1 class="title">Weekly Purulia Briefing Card</h1>
+      <p class="sub">Purulia doesn’t open websites every day — it opens WhatsApp. This tool pulls live MPLADS &amp; civic numbers from Parishkar and builds a ready-to-forward <strong>1080×1080 PNG Status card</strong> + bilingual caption in one click.</p>
+    </section>
+
+    <section class="digest-layout">
+      <div class="canvas-box">
+        <canvas id="digestCanvas" width="1080" height="1080" aria-label="Weekly Purulia digest card preview"></canvas>
+      </div>
+
+      <div class="rti-panel" style="margin-bottom:0">
+        <span class="tag">LIVE AUTO-GENERATED</span>
+        <h2 class="sec-title" style="margin-top:0.4rem">Share This Sunday</h2>
+        <div class="rti-select-row">
+          <label for="meetupNote">Sunday Meetup / Focus Line</label>
+          <input id="meetupNote" class="mla-select" style="width:100%" value="Sunday 6:00 AM · Saheb Bandh / Subhash Park Run & Walk (Free)" />
+        </div>
+        <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.55rem">
+          <button type="button" class="btn btn-primary btn-sm" id="dlPngBtn">Download 1080×1080 PNG</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="copyCaptionBtn">Copy WhatsApp Caption</button>
+        </div>
+        <pre id="captionPre" class="rti-pre" style="margin-top:1rem"></pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="purulia-digest.js"></script>
+</body>
+</html>

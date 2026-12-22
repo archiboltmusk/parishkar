@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public RTI Reply Vault — Purulia — Parishkar</title>
+  <meta name="description" content="A shared, moderator-verified public vault of signed RTI replies for Purulia — BEUP/MLALAD, MPLADS, drinking water, air pollution, waste, roads, and schools." />
+  <link rel="canonical" href="https://archiboltmusk.github.io/parishkar/rti-vault.html" />
+  <meta name="theme-color" content="#0a0805" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="mlalad.css" />
+  <style>
+    .vault-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.2rem; }
+    .vault-input, .vault-select, .vault-textarea {
+      background: var(--ink); color: var(--cream); border: 1px solid var(--border-2);
+      border-radius: 7px; padding: 0.56rem 0.8rem; font-size: 0.88rem; width: 100%;
+    }
+    .vault-input:focus, .vault-select:focus, .vault-textarea:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+    .vault-search { flex: 1; min-width: 220px; width: auto; }
+    .vault-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; margin-top: 1rem; }
+    .vault-field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.82rem; color: var(--text-md); }
+    .vault-field-full { grid-column: 1 / -1; }
+    .vault-empty {
+      background: var(--ink-2); border: 1px dashed var(--border-2); border-radius: var(--radius);
+      padding: 1.6rem; color: var(--text-md); font-size: 0.92rem;
+    }
+    .vault-card {
+      background: var(--ink-2); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .vault-card h3 { margin: 0; font-size: 1.05rem; color: var(--cream); }
+    .vault-card p { margin: 0; font-size: 0.86rem; color: var(--text-md); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="jago.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>RTI REPLY VAULT</span>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="jago.html">Jago Purulia</a>
+        <a href="mlalad.html">WB MLALAD</a>
+        <a href="demands.html">Demands</a>
+        <a href="purulia-digest.html">Weekly Digest</a>
+        <a href="rti.html">RTI Helper</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn" id="langToggle"><span id="langLabel">বাংলা</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">CROWDSOURCED PROOF · ONE RTI HELPS 10,000 CITIZENS</p>
+      <h1 class="title">Purulia Public RTI Reply Vault</h1>
+      <p class="sub">
+        When one person receives a signed RTI reply on <strong>BEUP/MLALAD spending, fluoride water tests, factory pollution, or teacher vacancies</strong>, uploading the proof link here makes it public for the whole district — turning hidden files into permanent accountability.
+      </p>
+
+      <div class="alert-box">
+        <strong>Moderation &amp; Legal Rule</strong>
+        <p>Only <code>https://</code> links to genuine signed RTI replies, PDFs, or clear document scans are approved. No unverified allegations, no personal phone/home addresses. Submissions enter a <code>pending</code> review queue first.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="vault-controls">
+        <input type="search" id="vaultSearch" class="vault-input vault-search" placeholder="Search block, AC, BEUP, water, road, office…" />
+        <select id="vaultCategory" class="vault-select" style="width:auto;min-width:190px">
+          <option value="all">All Categories</option>
+          <option value="BEUP / MLALAD">BEUP / MLALAD</option>
+          <option value="MPLADS">MPLADS</option>
+          <option value="PHE / Water">PHE / Water</option>
+          <option value="WBPCB / Air">WBPCB / Air</option>
+          <option value="Waste / Municipality">Waste / Municipality</option>
+          <option value="Roads / Power">Roads / Power</option>
+          <option value="Schools / Health">Schools / Health</option>
+        </select>
+      </div>
+
+      <div id="vaultList" class="mla-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="submit">
+      <div class="rti-panel">
+        <span class="tag">SUBMIT AN RTI REPLY</span>
+        <h2 class="sec-title" style="margin-top:0.4rem">Add a Signed Government Reply</h2>
+        <p class="sec-sub" style="margin-bottom:0.4rem">Upload your PDF/photo to Google Drive (anyone with link can view) or Internet Archive, then paste the <code>https://</code> proof link below.</p>
+
+        <form id="vaultForm">
+          <div class="vault-form-grid">
+            <label class="vault-field">Category
+              <select id="fCat" class="vault-select" required>
+                <option value="BEUP / MLALAD">BEUP / MLALAD</option>
+                <option value="MPLADS">MPLADS</option>
+                <option value="PHE / Water">PHE / Water</option>
+                <option value="WBPCB / Air">WBPCB / Air</option>
+                <option value="Waste / Municipality">Waste / Municipality</option>
+                <option value="Roads / Power">Roads / Power</option>
+                <option value="Schools / Health">Schools / Health</option>
+              </select>
+            </label>
+            <label class="vault-field">Block / AC / Ward
+              <input id="fBlock" class="vault-input" required placeholder="e.g., Purulia AC-242 / Baghmundi" />
+            </label>
+            <label class="vault-field">Title
+              <input id="fTitle" class="vault-input" required placeholder="e.g., BEUP 2021–26 spend reply" />
+            </label>
+            <label class="vault-field">Office That Replied
+              <input id="fOffice" class="vault-input" required placeholder="e.g., DPO Purulia / PHE Div" />
+            </label>
+            <label class="vault-field">Reply Date
+              <input id="fDate" type="date" class="vault-input" required />
+            </label>
+            <label class="vault-field">Proof URL (https://)
+              <input id="fUrl" type="url" class="vault-input" required placeholder="https://drive.google.com/…" />
+            </label>
+            <label class="vault-field">Amount Sanctioned (₹, optional)
+              <input id="fSanctioned" type="number" min="0" class="vault-input" placeholder="e.g., 50000000" />
+            </label>
+            <label class="vault-field">Amount Spent (₹, optional)
+              <input id="fSpent" type="number" min="0" class="vault-input" placeholder="e.g., 12000000" />
+            </label>
+            <label class="vault-field vault-field-full">Key Findings Summary (facts only)
+              <textarea id="fSummary" rows="3" class="vault-textarea" required placeholder="State exact numbers or reply status concisely…"></textarea>
+            </label>
+          </div>
+          <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center">
+            <button type="submit" class="btn btn-primary btn-sm">Submit to Review Queue</button>
+            <a class="btn btn-ghost btn-sm" href="mlalad.html">Need a BEUP RTI letter first? →</a>
+          </div>
+          <p id="formStatus" class="footnote" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Part of <a href="index.html">Parishkar Bengal</a> · Schema: <code>supabase/migrations/20261222180600_rti_replies.sql</code>.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script src="rti-vault.js"></script>
+</body>
+</html>
