@@ -81,17 +81,17 @@
     c.height = 1080;
     const ctx = c.getContext("2d");
 
-    ctx.fillStyle = "#0b0e14";
+    ctx.fillStyle = "#09090b";
     ctx.fillRect(0, 0, 1080, 1080);
 
-    // Subtle Civic Blue accent bar
+    // Deep Signal Crimson top accent bar
     const g = ctx.createLinearGradient(0, 0, 1080, 0);
-    g.addColorStop(0, "#0a7aff");
-    g.addColorStop(1, "#38bdf8");
+    g.addColorStop(0, "#f43f5e");
+    g.addColorStop(1, "#9f1239");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 1080, 16);
 
-    ctx.fillStyle = "#4da3ff";
+    ctx.fillStyle = "#f43f5e";
     ctx.font = "700 26px 'JetBrains Mono', monospace";
     ctx.fillText("PARISHKAR BENGAL · PUBLIC CIVIC REPORT", 72, 96);
 
@@ -138,7 +138,7 @@
       btn.tabIndex = 0;
       const isOn = set.has(id);
       btn.className = "ku-metoo-btn" + (isOn ? " is-on" : "");
-      btn.textContent = isOn ? "✓ +1 Confirmed" : "+1 Me Too";
+      btn.textContent = isOn ? "✓ Noted (device)" : "+1 Note locally";
       const toggle = (e) => {
         e.stopPropagation();
         e.preventDefault();
@@ -148,8 +148,8 @@
         saveMeToo(cur);
         const nowOn = cur.has(id);
         btn.classList.toggle("is-on", nowOn);
-        btn.textContent = nowOn ? "✓ +1 Confirmed" : "+1 Me Too";
-        showToast(nowOn ? "Added your +1 confirmation!" : "Confirmation removed");
+        btn.textContent = nowOn ? "✓ Noted (device)" : "+1 Note locally";
+        showToast(nowOn ? "Saved locally on this device" : "Removed local note");
       };
       btn.addEventListener("click", toggle);
       btn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") toggle(e); });
@@ -275,6 +275,13 @@
         }
       }).observe(sheetModal, { attributes: true, attributeFilter: ["aria-hidden"], childList: true, subtree: true });
     }
+    // Loophole guard: if map canvas hasn't rendered after 6s, guide user to List view gracefully.
+    setTimeout(() => {
+      const m = document.getElementById("k-map");
+      if (m && !m.querySelector("canvas")) {
+        showToast("Map is slow to load — tap List view or check connection.");
+      }
+    }, 6000);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

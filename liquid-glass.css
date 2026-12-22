@@ -5,30 +5,30 @@
  */
 
 :root {
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-bg-strong: rgba(248, 250, 252, 0.84);
-  --glass-border: rgba(255, 255, 255, 0.82);
-  --glass-border-outer: rgba(17, 24, 39, 0.10);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.90), inset 0 -1px 0 rgba(17, 24, 39, 0.04);
-  --glass-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --glass-lens-bg: rgba(0, 102, 204, 0.10);
-  --glass-blur: blur(22px) saturate(185%);
-  --glass-cta-bg: linear-gradient(180deg, rgba(10, 122, 255, 0.94), rgba(0, 102, 204, 0.98));
-  --glass-cta-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  --glass-bg: rgba(255, 255, 255, 0.80);
+  --glass-bg-strong: rgba(244, 244, 245, 0.90);
+  --glass-border: rgba(255, 255, 255, 0.88);
+  --glass-border-outer: rgba(9, 9, 11, 0.14);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(9, 9, 11, 0.05);
+  --glass-shadow: 0 10px 30px rgba(9, 9, 11, 0.10), 0 2px 6px rgba(9, 9, 11, 0.05);
+  --glass-lens-bg: rgba(190, 18, 60, 0.10);
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-cta-bg: linear-gradient(180deg, #e11d48, #9f1239);
+  --glass-cta-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --glass-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="dark"] {
-  --glass-bg: rgba(20, 26, 38, 0.68);
-  --glass-bg-strong: rgba(15, 20, 30, 0.82);
-  --glass-border: rgba(255, 255, 255, 0.14);
-  --glass-border-outer: rgba(255, 255, 255, 0.12);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
-  --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), 0 2px 8px rgba(0, 0, 0, 0.28);
-  --glass-lens-bg: rgba(77, 163, 255, 0.18);
-  --glass-blur: blur(24px) saturate(190%);
-  --glass-cta-bg: linear-gradient(180deg, rgba(77, 163, 255, 0.92), rgba(0, 113, 227, 0.98));
-  --glass-cta-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.30);
+  --glass-bg: rgba(17, 17, 20, 0.78);
+  --glass-bg-strong: rgba(9, 9, 11, 0.90);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-outer: rgba(244, 63, 94, 0.24);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.56), 0 2px 8px rgba(0, 0, 0, 0.36);
+  --glass-lens-bg: rgba(244, 63, 94, 0.18);
+  --glass-blur: blur(24px) saturate(185%);
+  --glass-cta-bg: linear-gradient(180deg, #f43f5e, #be123c);
+  --glass-cta-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 /* ── Top Navigation Bar + Scroll Compression ── */
@@ -311,7 +311,7 @@ body[data-app-layout] .k-map-pill {
 }
 .k-nav-cta {
   background: var(--glass-cta-bg) !important;
-  box-shadow: var(--glass-cta-highlight), 0 6px 18px rgba(0, 102, 204, 0.28) !important;
+  box-shadow: var(--glass-cta-highlight), 0 6px 20px rgba(190, 18, 60, 0.36) !important;
   border-radius: 999px !important;
 }
 .k-map-pill {

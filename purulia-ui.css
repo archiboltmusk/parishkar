@@ -1,34 +1,34 @@
-/* Apple Liquid Glass + Color Psychology Design System for Parishkar / Jago Purulia
-   - Primary (Trust & Action): Civic Blue (#0066CC light / #4DA3FF dark) — calm authority, zero panic
-   - Semantic Success: Emerald (#15803D light / #34D399 dark) — completed, verified, safe
-   - Semantic Alert: Crimson (#DC2626 light / #F87171 dark) — reserved ONLY for real emergencies
-   - Semantic Caution: Amber (#B45309 light / #FBBF24 dark) — pending, partial, deadlines
-   - Material: Apple Liquid Glass (translucent frost, specular top rim, soft layered shadows, squircle radii) */
+/* Modern Deep Gravity Palette + Apple Liquid Glass for Parishkar / Jago Purulia
+   Communicates the real urgency of Purulia's crisis (AQI 715, 0T waste, 8% MPLADS spent)
+   without outdated muddy browns or soft SaaS blues:
+   - Light: Crisp Stone (#F4F4F5) + Deep Charcoal (#09090B) + Deep Crimson (#BE123C)
+   - Dark:  Deep Obsidian (#09090B) + Carbon Glass (#111114) + Signal Crimson (#F43F5E)
+   - Success: Deep Emerald (#047857 / #10B981) · Caution: Deep Amber (#B45309 / #F59E0B) */
 
 :root {
   color-scheme: light;
-  --ink: #f2f4f8;
-  --ink-2: rgba(255, 255, 255, 0.78);
-  --ink-3: rgba(241, 245, 249, 0.85);
-  --cream: #0f172a;
-  --text-hi: #0f172a;
-  --text-md: #334155;
-  --text-lo: #64748b;
-  --amber: #0066cc;
-  --amber-dim: rgba(0, 102, 204, 0.10);
-  --red: #dc2626;
-  --red-dim: rgba(220, 38, 38, 0.09);
-  --green: #15803d;
-  --green-dim: rgba(21, 128, 61, 0.10);
+  --ink: #f4f4f5;
+  --ink-2: rgba(255, 255, 255, 0.84);
+  --ink-3: rgba(228, 228, 231, 0.78);
+  --cream: #09090b;
+  --text-hi: #09090b;
+  --text-md: #27272a;
+  --text-lo: #52525b;
+  --amber: #be123c;
+  --amber-dim: rgba(190, 18, 60, 0.10);
+  --red: #b91c1c;
+  --red-dim: rgba(185, 28, 28, 0.10);
+  --green: #047857;
+  --green-dim: rgba(4, 120, 87, 0.10);
   --warn: #b45309;
-  --border: rgba(15, 23, 42, 0.09);
-  --border-2: rgba(15, 23, 42, 0.16);
-  --lg-surface: rgba(255, 255, 255, 0.72);
-  --lg-nav: rgba(248, 250, 252, 0.78);
-  --lg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
-  --lg-shadow: 0 8px 28px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
-  --lg-shadow-hover: 0 14px 36px rgba(15, 23, 42, 0.10), 0 2px 8px rgba(0, 102, 204, 0.08);
-  --lg-blur: blur(22px) saturate(185%);
+  --border: rgba(9, 9, 11, 0.11);
+  --border-2: rgba(9, 9, 11, 0.20);
+  --lg-surface: rgba(255, 255, 255, 0.78);
+  --lg-nav: rgba(244, 244, 245, 0.84);
+  --lg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(9, 9, 11, 0.05);
+  --lg-shadow: 0 8px 28px rgba(9, 9, 11, 0.07), 0 1px 3px rgba(9, 9, 11, 0.04);
+  --lg-shadow-hover: 0 14px 36px rgba(9, 9, 11, 0.13), 0 2px 10px rgba(190, 18, 60, 0.14);
+  --lg-blur: blur(22px) saturate(180%);
   --lg-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -37,35 +37,34 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --ink: #0b0e14;
-  --ink-2: rgba(22, 28, 40, 0.72);
-  --ink-3: rgba(30, 39, 56, 0.78);
-  --cream: #f1f5f9;
-  --text-hi: #f1f5f9;
-  --text-md: #cbd5e1;
-  --text-lo: #94a3b8;
-  --amber: #4da3ff;
-  --amber-dim: rgba(77, 163, 255, 0.16);
-  --red: #f87171;
-  --red-dim: rgba(248, 113, 113, 0.14);
-  --green: #34d399;
-  --green-dim: rgba(52, 211, 153, 0.14);
-  --warn: #fbbf24;
+  --ink: #09090b;
+  --ink-2: rgba(17, 17, 20, 0.78);
+  --ink-3: rgba(24, 24, 27, 0.86);
+  --cream: #fafafa;
+  --text-hi: #fafafa;
+  --text-md: #d4d4d8;
+  --text-lo: #a1a1aa;
+  --amber: #f43f5e;
+  --amber-dim: rgba(244, 63, 94, 0.16);
+  --red: #ef4444;
+  --red-dim: rgba(239, 68, 68, 0.15);
+  --green: #10b981;
+  --green-dim: rgba(16, 185, 129, 0.15);
+  --warn: #f59e0b;
   --border: rgba(255, 255, 255, 0.10);
   --border-2: rgba(255, 255, 255, 0.18);
-  --lg-surface: rgba(22, 28, 40, 0.66);
-  --lg-nav: rgba(13, 17, 25, 0.78);
-  --lg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.28);
-  --lg-shadow: 0 12px 34px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.22);
-  --lg-shadow-hover: 0 18px 42px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(77, 163, 255, 0.28);
+  --lg-surface: rgba(17, 17, 20, 0.74);
+  --lg-nav: rgba(9, 9, 11, 0.84);
+  --lg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  --lg-shadow: 0 12px 34px rgba(0, 0, 0, 0.50), 0 2px 6px rgba(0, 0, 0, 0.28);
+  --lg-shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(244, 63, 94, 0.35);
 }
 
-/* Soft ambient light mesh behind translucent Liquid Glass surfaces */
+/* Deep subtle atmospheric mesh behind translucent Liquid Glass panels */
 body {
   background:
-    radial-gradient(ellipse 75% 50% at 15% -5%, rgba(0, 102, 204, 0.11), transparent 60%),
-    radial-gradient(ellipse 65% 45% at 88% 8%, rgba(21, 128, 61, 0.08), transparent 58%),
-    radial-gradient(ellipse 60% 45% at 50% 95%, rgba(99, 102, 241, 0.06), transparent 60%),
+    radial-gradient(ellipse 75% 46% at 15% -6%, rgba(190, 18, 60, 0.11), transparent 60%),
+    radial-gradient(ellipse 65% 42% at 90% 10%, rgba(15, 23, 42, 0.08), transparent 58%),
     var(--ink) !important;
   background-attachment: fixed !important;
   color: var(--text-hi) !important;
@@ -73,13 +72,11 @@ body {
 
 [data-theme="dark"] body {
   background:
-    radial-gradient(ellipse 70% 48% at 15% -5%, rgba(56, 139, 253, 0.16), transparent 60%),
-    radial-gradient(ellipse 60% 42% at 88% 8%, rgba(52, 211, 153, 0.09), transparent 58%),
-    radial-gradient(ellipse 60% 45% at 50% 95%, rgba(99, 102, 241, 0.10), transparent 60%),
+    radial-gradient(ellipse 70% 48% at 15% -6%, rgba(225, 29, 72, 0.18), transparent 60%),
+    radial-gradient(ellipse 60% 42% at 90% 12%, rgba(180, 83, 9, 0.10), transparent 58%),
     var(--ink) !important;
 }
 
-/* Floating Liquid Glass topbar */
 .topbar {
   background: var(--lg-nav) !important;
   backdrop-filter: var(--lg-blur) !important;
@@ -89,20 +86,19 @@ body {
 }
 
 .brand-dot {
-  background: linear-gradient(135deg, #38bdf8, var(--amber)) !important;
+  background: linear-gradient(135deg, #f43f5e, #9f1239) !important;
   box-shadow: 0 0 0 4px var(--amber-dim) !important;
 }
 
-/* Primary Liquid Glass pill buttons */
 .btn-primary,
 .chip.active,
 .chip-btn.active,
 .pill-primary,
 .toast {
-  background: linear-gradient(180deg, #0a7aff, #0066cc) !important;
+  background: linear-gradient(180deg, #e11d48, #9f1239) !important;
   color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.25) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 6px 18px rgba(0, 102, 204, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 20px rgba(190, 18, 60, 0.30) !important;
   border-radius: 999px !important;
   transition: transform 0.22s var(--lg-spring), box-shadow 0.22s var(--lg-spring) !important;
 }
@@ -110,11 +106,11 @@ body {
 [data-theme="dark"] .chip.active,
 [data-theme="dark"] .chip-btn.active,
 [data-theme="dark"] .pill-primary {
-  background: linear-gradient(180deg, #4da3ff, #0071e3) !important;
+  background: linear-gradient(180deg, #f43f5e, #be123c) !important;
 }
 .btn-primary:hover {
   transform: translateY(-1px) scale(1.01);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 10px 24px rgba(0, 102, 204, 0.32) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 10px 26px rgba(190, 18, 60, 0.42) !important;
 }
 
 .btn-ghost,
@@ -183,7 +179,7 @@ body {
 .skill-card:hover {
   transform: translateY(-3px) !important;
   box-shadow: var(--lg-rim), var(--lg-shadow-hover) !important;
-  border-color: rgba(0, 102, 204, 0.35) !important;
+  border-color: rgba(190, 18, 60, 0.40) !important;
 }
 
 .signal-strip,
@@ -231,7 +227,7 @@ body {
 
 .alert-box {
   background: var(--amber-dim) !important;
-  border: 1px solid rgba(0, 102, 204, 0.28) !important;
+  border: 1px solid rgba(190, 18, 60, 0.30) !important;
   border-radius: 14px !important;
 }
 
