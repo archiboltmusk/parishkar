@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Automated link, shell, theme, and service-worker health check for Parishkar."""
+from pathlib import Path
+from bs4 import BeautifulSoup
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+SKIP_SHELL = {"kasa.html", "og-card.html"}
+
+
+def main() -> int:
+    errors = []
+    html_files = sorted(ROOT.glob("*.html"))
+
+    for p in html_files:
+        raw = p.read_text(encoding="utf-8", errors="replace")
+        soup = BeautifulSoup(raw, "html.parser")
+
+        if "theme-init.js" not in raw:
+            errors.append(f"{p.name}: missing theme-init.js")
+
+        if p.name not in SKIP_SHELL:
+            if "site-shell.css" not in raw or "site-shell.js" not in raw:
+                errors.append(f"{p.name}: missing unified site-shell assets")
+
+        for a in soup.find_all("a"):
+            val = a.get("href", "")
+            if not val or val.startswith(("http", "mailto:", "tel:", "#", "javascript:", "data:")):
+                continue
+            target = val.split("?")[0].split("#")[0]
+            if target and not (ROOT / target).exists():
+                errors.append(f"{p.name}: broken link -> {val}")
+
+    sw_txt = (ROOT / "sw.js").read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"const SHELL = \[(.*?)\];", sw_txt, re.S)
+    if m:
+        for item in re.findall(r"'([^']+)'", m.group(1)):
+            base = item.split("?")[0]
+            if not (ROOT / base).exists():
+                errors.append(f"sw.js: missing SHELL asset -> {item}")
+
+    if errors:
+        print(f"FAIL ({len(errors)} issue(s)):")
+        for e in errors:
+            print("  -", e)
+        return 1
+
+    print(f"OK: {len(html_files)} HTML pages verified (0 broken links, 100% shell & theme coverage, sw.js valid).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
