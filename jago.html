@@ -23,13 +23,13 @@
       </a>
 
       <nav class="topnav" aria-label="Primary">
-        <a href="#gaps" data-i18n="navGaps">The 6 Gaps</a>
-        <a href="#audit" data-i18n="navAudit">Audit &amp; Tech</a>
+        <a href="#gaps" data-i18n="navGaps">Gaps</a>
+        <a href="#audit" data-i18n="navAudit">Audit</a>
         <a href="#villages" data-i18n="navVillages">Villages</a>
-        <a href="#money" data-i18n="navMoney">Funds &amp; Votes</a>
-        <a href="#youth" data-i18n="navYouth">Youth &amp; Skills</a>
-        <a href="#clubs" data-i18n="navClubs">Start a Club</a>
-        <a href="#quiz" data-i18n="navQuiz">Quiz</a>
+        <a href="#router" data-i18n="navRouter">Who Fixes It</a>
+        <a href="#myths" data-i18n="navMyths">Myths</a>
+        <a href="#skills" data-i18n="navSkills">Free Skills</a>
+        <a href="#money" data-i18n="navMoney">Funds</a>
       </nav>
 
       <div class="topbar-actions">
@@ -58,7 +58,8 @@
 
         <div class="hero-cta">
           <a href="#gaps" class="btn btn-primary" data-i18n="heroCtaPrimary">Explore the 6 Gaps</a>
-          <a href="#quiz" class="btn btn-ghost" data-i18n="heroCtaSecondary">2-Min Reality Quiz</a>
+          <a href="#router" class="btn btn-ghost" data-i18n="heroCtaRouter">Who Fixes My Problem?</a>
+          <button type="button" class="btn btn-ghost" id="listenHeroBtn" data-i18n="listenBtn">🔊 Listen</button>
         </div>
 
         <div class="signal-strip" aria-label="Key Purulia reference indicators">
@@ -194,6 +195,46 @@
             <a class="effort-pill effort-high" href="mailto:cm.prl.circle@gmail.com">cm.prl.circle@gmail.com</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Interactive "Who Fixes This?" Router -->
+    <section class="section" id="router">
+      <div class="container">
+        <p class="eyebrow" data-i18n="routerEyebrow">STOP BLAMING THE WRONG OFFICE</p>
+        <h2 class="section-title" data-i18n="routerTitle">Who Fixes What? (10-Second Action Router)</h2>
+        <p class="section-sub" data-i18n="routerSub">
+          Most anger gets wasted on the wrong person. Pick a real Purulia problem below to see the exact responsible office, helpline/portal, deadline, and next escalation step.
+        </p>
+
+        <div class="router-chips" id="routerChips" role="group" aria-label="Choose a problem"></div>
+        <div class="panel router-result" id="routerResult" aria-live="polite"></div>
+
+        <div class="tier-grid" id="tierGrid"></div>
+      </div>
+    </section>
+
+    <!-- Myth vs Fact -->
+    <section class="section section-alt" id="myths">
+      <div class="container">
+        <p class="eyebrow" data-i18n="mythEyebrow">BREAK THE MINDSET TRAP</p>
+        <h2 class="section-title" data-i18n="mythTitle">Myths Holding Purulia Back vs. Facts</h2>
+        <p class="section-sub" data-i18n="mythSub">
+          Bad ideas spread faster than good data. Here are six common myths that keep Purulia stuck — and the plain truth.
+        </p>
+        <div class="myth-grid" id="mythGrid"></div>
+      </div>
+    </section>
+
+    <!-- Free Skill & Earning Roadmap -->
+    <section class="section" id="skills">
+      <div class="container">
+        <p class="eyebrow" data-i18n="skillsEyebrow">QUIT SCROLLING · START HERE TOMORROW</p>
+        <h2 class="section-title" data-i18n="skillsTitle">Free Skill Roadmaps (Zero Tuition Needed)</h2>
+        <p class="section-sub" data-i18n="skillsSub">
+          You don’t need a ₹2 lakh coaching center in Kolkata to build a real career. Start with these trusted, zero-cost learning tracks from Purulia.
+        </p>
+        <div class="skill-grid" id="skillGrid"></div>
       </div>
     </section>
 
@@ -392,6 +433,7 @@
 
       <div class="dialog-actions">
         <button type="button" class="btn btn-primary btn-small" id="copyGapBtn" data-i18n="copyWhatsapp">Copy for WhatsApp</button>
+        <button type="button" class="btn btn-ghost btn-small" id="downloadPosterBtn" data-i18n="downloadPoster">Download PNG Poster</button>
         <a id="dialogLink" class="btn btn-ghost btn-small" href="index.html" data-i18n="openParishkar">Open on Parishkar ↗</a>
       </div>
     </div>

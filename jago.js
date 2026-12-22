@@ -4,6 +4,7 @@
   let activeCategory = "all";
   let activeAuditTab = "missing";
   let activeBlock = "all";
+  let activeRoute = "road";
   let activeGap = null;
   let quizIndex = 0;
   let quizScore = 0;
@@ -451,12 +452,212 @@
     });
   }
 
+  function renderRouter() {
+    const chips = $("routerChips");
+    const result = $("routerResult");
+    const tiers = $("tierGrid");
+    if (!chips || !result || !tiers) return;
+
+    chips.innerHTML = "";
+    DATA.routes.forEach((r) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip-btn" + (r.id === activeRoute ? " active" : "");
+      btn.textContent = r.label[lang];
+      btn.setAttribute("aria-pressed", r.id === activeRoute ? "true" : "false");
+      btn.addEventListener("click", () => {
+        activeRoute = r.id;
+        renderRouter();
+      });
+      chips.appendChild(btn);
+    });
+
+    const cur = DATA.routes.find((r) => r.id === activeRoute) || DATA.routes[0];
+    result.innerHTML = `
+      <div class="router-result-top">
+        <div>
+          <span class="tag">${lang === "en" ? "ACTION PLAN" : "সমাধানের পথ"}</span>
+          <h3>${cur.label[lang]}</h3>
+        </div>
+        <div class="panel-actions" style="margin-top:0">
+          <button type="button" class="btn btn-primary btn-small" id="copyRouteBtn">${t("copyWhatsapp")}</button>
+          <a class="btn btn-ghost btn-small" href="${cur.href}">${t("openParishkar")}</a>
+        </div>
+      </div>
+      <div class="router-grid">
+        <div class="router-box">
+          <span>${lang === "en" ? "Responsible Office" : "দায়িত্বপ্রাপ্ত অফিস"}</span>
+          <strong>${cur.office[lang]}</strong>
+        </div>
+        <div class="router-box">
+          <span>${lang === "en" ? "How To Report" : "কীভাবে জানাবেন"}</span>
+          <strong>${cur.contact[lang]}</strong>
+        </div>
+        <div class="router-box">
+          <span>${lang === "en" ? "Deadline / Escalation" : "সময়সীমা / পরের ধাপ"}</span>
+          <strong>${cur.deadline[lang]}</strong>
+        </div>
+      </div>
+    `;
+    $("copyRouteBtn").addEventListener("click", () => {
+      copyText(`${cur.label[lang]}\n• ${cur.office[lang]}\n• ${cur.contact[lang]}\n• ${cur.deadline[lang]}\nhttps://parishkarbengal.vercel.app/jago.html#router`);
+    });
+
+    tiers.innerHTML = "";
+    DATA.tiers.forEach((tr) => {
+      const card = document.createElement("div");
+      card.className = "tier-card";
+      card.innerHTML = `<h4>${tr.h[lang]}</h4><p>${tr.p[lang]}</p>`;
+      tiers.appendChild(card);
+    });
+  }
+
+  function renderMyths() {
+    const grid = $("mythGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    DATA.myths.forEach((m) => {
+      const card = document.createElement("article");
+      card.className = "myth-card";
+      card.innerHTML = `
+        <div class="myth-line is-myth"><span class="myth-lbl">${lang === "en" ? "MYTH" : "ভুল ধারণা"}</span>${m.myth[lang]}</div>
+        <div class="myth-line is-fact"><span class="myth-lbl">${lang === "en" ? "FACT" : "আসল সত্য"}</span>${m.fact[lang]}</div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function renderSkills() {
+    const grid = $("skillGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    DATA.skills.forEach((sk) => {
+      const card = document.createElement("article");
+      card.className = "skill-card";
+      card.innerHTML = `
+        <div><span class="tag">${sk.tag[lang]}</span></div>
+        <h3>${sk.title[lang]}</h3>
+        <p>${sk.desc[lang]}</p>
+        <div class="skill-links">
+          ${sk.links.map((l) => `<a class="skill-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.name}</a>`).join("")}
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = text.split(" ");
+    let line = "";
+    let curY = y;
+    for (let i = 0; i < words.length; i++) {
+      const test = line + words[i] + " ";
+      if (ctx.measureText(test).width > maxWidth && i > 0) {
+        ctx.fillText(line.trim(), x, curY);
+        line = words[i] + " ";
+        curY += lineHeight;
+      } else {
+        line = test;
+      }
+    }
+    ctx.fillText(line.trim(), x, curY);
+    return curY + lineHeight;
+  }
+
+  function downloadGapPoster(gap) {
+    const c = document.createElement("canvas");
+    c.width = 1080;
+    c.height = 1080;
+    const ctx = c.getContext("2d");
+
+    ctx.fillStyle = "#0a0805";
+    ctx.fillRect(0, 0, 1080, 1080);
+
+    // Subtle amber top accent bar
+    ctx.fillStyle = "#f0a13a";
+    ctx.fillRect(0, 0, 1080, 14);
+
+    // Brand
+    ctx.fillStyle = "#f0a13a";
+    ctx.font = "700 28px 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif";
+    ctx.fillText(lang === "en" ? "JAGO PURULIA · REALITY MIRROR" : "জাগো পুরুলিয়া · বাস্তব তুলনা", 72, 92);
+
+    // Tag
+    ctx.fillStyle = "#c7beb0";
+    ctx.font = "600 22px 'JetBrains Mono', monospace";
+    ctx.fillText(gap.tag[lang], 72, 142);
+
+    // Title
+    ctx.fillStyle = "#f5f0e6";
+    ctx.font = "800 48px 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif";
+    let y = wrapCanvasText(ctx, gap.title[lang], 72, 224, 936, 62);
+
+    // Today box
+    y += 28;
+    ctx.fillStyle = "rgba(229, 72, 77, 0.16)";
+    ctx.fillRect(72, y, 936, 210);
+    ctx.fillStyle = "#e5484d";
+    ctx.font = "700 22px 'JetBrains Mono', monospace";
+    ctx.fillText(t("lblToday").toUpperCase(), 104, y + 48);
+    ctx.fillStyle = "#f5f0e6";
+    ctx.font = "500 29px 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif";
+    wrapCanvasText(ctx, gap.now[lang], 104, y + 96, 872, 40);
+
+    // World box
+    y += 240;
+    ctx.fillStyle = "rgba(48, 164, 108, 0.16)";
+    ctx.fillRect(72, y, 936, 210);
+    ctx.fillStyle = "#30a46c";
+    ctx.font = "700 22px 'JetBrains Mono', monospace";
+    ctx.fillText(t("lblWorld").toUpperCase(), 104, y + 48);
+    ctx.fillStyle = "#f5f0e6";
+    ctx.font = "500 29px 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif";
+    wrapCanvasText(ctx, gap.world[lang], 104, y + 96, 872, 40);
+
+    // Footer
+    ctx.fillStyle = "#988f80";
+    ctx.font = "600 24px 'JetBrains Mono', monospace";
+    ctx.fillText("parishkarbengal.vercel.app/jago.html", 72, 1018);
+
+    const a = document.createElement("a");
+    a.download = `jago-purulia-${gap.id}-${lang}.png`;
+    a.href = c.toDataURL("image/png");
+    a.click();
+    toast(lang === "en" ? "PNG poster downloaded!" : "PNG পোস্টার ডাউনলোড হয়েছে!");
+  }
+
+  function toggleHeroAudio() {
+    const btn = $("listenHeroBtn");
+    if (!btn) return;
+    if (!("speechSynthesis" in window)) {
+      toast(lang === "en" ? "Audio read-aloud not supported on this browser." : "এই ব্রাউজারে অডিও পড়া সমর্থিত নয়।");
+      return;
+    }
+    if (window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      btn.textContent = t("listenBtn");
+      return;
+    }
+    const text = lang === "en"
+      ? "Jago Purulia. Other cities are building futures. We deserve to know what we are missing. Explore the 6 gaps, see who fixes your problem, understand public funds, and pick one thing to improve this week."
+      : "জাগো পুরুলিয়া। অন্য শহরগুলো ভবিষ্যৎ গড়ছে। আমরা কী হারাচ্ছি, তা জানা আমাদের অধিকার। ৬টি ঘাটতি দেখুন, কার দায়িত্ব কী বুঝুন, টাকার হিসাব জানুন, আর এই সপ্তাহেই একটি কাজ শুরু করুন।";
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === "bn" ? "bn-IN" : "en-IN";
+    u.rate = 0.96;
+    u.onend = () => { btn.textContent = t("listenBtn"); };
+    btn.textContent = t("stopListenBtn");
+    window.speechSynthesis.speak(u);
+  }
+
   function renderAll() {
     applyStaticI18n();
     renderFilters();
     renderGaps();
     renderAudit();
     renderVillages();
+    renderRouter();
+    renderMyths();
+    renderSkills();
     renderBudget();
     renderVoterChecklist();
     renderYouth();
@@ -467,10 +668,23 @@
 
   // Events
   $("langToggle").addEventListener("click", () => {
+    if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+    }
     lang = lang === "en" ? "bn" : "en";
     localStorage.setItem("jago_lang", lang);
     renderAll();
   });
+
+  const listenBtn = $("listenHeroBtn");
+  if (listenBtn) listenBtn.addEventListener("click", toggleHeroAudio);
+
+  const posterBtn = $("downloadPosterBtn");
+  if (posterBtn) {
+    posterBtn.addEventListener("click", () => {
+      if (activeGap) downloadGapPoster(activeGap);
+    });
+  }
 
   $("budgetSlider").addEventListener("input", renderBudget);
   const blockSel = $("blockFilter");

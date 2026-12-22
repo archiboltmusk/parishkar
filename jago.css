@@ -742,6 +742,192 @@ button, input {
   border-color: var(--amber);
 }
 
+/* Action Router & Gov Tiers */
+.router-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+  margin-top: 1.4rem;
+}
+
+.router-result {
+  margin-top: 1rem;
+  border-color: rgba(240, 161, 58, 0.4);
+  background: linear-gradient(135deg, rgba(240, 161, 58, 0.06), var(--ink-2));
+}
+
+.router-result-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.router-result h3 {
+  margin: 0.3rem 0 0;
+  font-size: 1.2rem;
+  color: var(--cream);
+}
+
+.router-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.router-box {
+  background: var(--ink-3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 0.95rem;
+}
+
+.router-box span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+  margin-bottom: 0.25rem;
+}
+
+.router-box strong {
+  font-size: 0.92rem;
+  color: var(--cream);
+}
+
+.tier-grid {
+  margin-top: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 0.75rem;
+}
+
+.tier-card {
+  background: var(--ink-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.95rem 1rem;
+}
+
+.tier-card h4 {
+  margin: 0 0 0.3rem;
+  font-size: 0.92rem;
+  color: var(--amber);
+}
+
+.tier-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-md);
+}
+
+/* Myths vs Facts */
+.myth-grid {
+  margin-top: 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.myth-card {
+  background: var(--ink-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.myth-line {
+  padding: 0.65rem 0.8rem;
+  border-radius: 7px;
+  font-size: 0.88rem;
+}
+
+.myth-line.is-myth {
+  background: var(--red-dim);
+  border-left: 3px solid var(--red);
+  color: var(--text-hi);
+}
+
+.myth-line.is-fact {
+  background: var(--green-dim);
+  border-left: 3px solid var(--green);
+  color: var(--text-hi);
+}
+
+.myth-lbl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.is-myth .myth-lbl { color: var(--red); }
+.is-fact .myth-lbl { color: var(--green); }
+
+/* Free Skills */
+.skill-grid {
+  margin-top: 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 1rem;
+}
+
+.skill-card {
+  background: var(--ink-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.skill-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--cream);
+}
+
+.skill-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-md);
+}
+
+.skill-links {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-link {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--amber);
+  background: var(--amber-dim);
+  padding: 0.28rem 0.58rem;
+  border-radius: 5px;
+  border: 1px solid rgba(240, 161, 58, 0.3);
+}
+
+.skill-link:hover {
+  text-decoration: none;
+  border-color: var(--amber);
+}
+
 /* Panels & Two-column */
 .two-col {
   margin-top: 2rem;

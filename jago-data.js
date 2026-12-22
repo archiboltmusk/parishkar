@@ -2,10 +2,13 @@ window.JAGO_DATA = {
   ui: {
     en: {
       brand: "JAGO PURULIA",
-      navGaps: "The 6 Gaps",
-      navAudit: "Audit & Tech",
+      navGaps: "Gaps",
+      navAudit: "Audit",
       navVillages: "Villages",
-      navMoney: "Funds & Votes",
+      navRouter: "Who Fixes It",
+      navMyths: "Myths",
+      navSkills: "Free Skills",
+      navMoney: "Funds",
       navYouth: "Youth & Skills",
       navClubs: "Start a Club",
       navQuiz: "Quiz",
@@ -14,7 +17,10 @@ window.JAGO_DATA = {
       heroTitle: 'Other cities are building futures.<br /><em>We deserve to know what we’re missing.</em>',
       heroSub: "This site exists for one reason: to stop accepting stagnation, dirty air, broken services, and blind voting as “just how Purulia is.” Compare the standard, follow the money, and pick one thing to change this week.",
       heroCtaPrimary: "Explore the 6 Gaps",
-      heroCtaSecondary: "2-Min Reality Quiz",
+      heroCtaRouter: "Who Fixes My Problem?",
+      listenBtn: "🔊 Listen",
+      stopListenBtn: "⏹ Stop Audio",
+      downloadPoster: "Download PNG Poster",
       sig1Label: "Peak recorded AQI",
       sig1Src: "Severe threshold is 401 · WBPCB data study (Jan 2022)",
       sig2Label: "Daily municipal waste processed",
@@ -94,14 +100,26 @@ window.JAGO_DATA = {
       allBlocks: "All blocks & areas",
       elTitle: "Village Electricity / Hazard Complaints (WBSEDCL)",
       elDesc: "For power cuts, voltage drops, billing issues, or fallen live wires in Purulia villages — keep your 12-digit Consumer ID ready.",
-      vilAction: "Report / Track →"
+      vilAction: "Report / Track →",
+      routerEyebrow: "STOP BLAMING THE WRONG OFFICE",
+      routerTitle: "Who Fixes What? (10-Second Action Router)",
+      routerSub: "Most anger gets wasted on the wrong person. Pick a real Purulia problem below to see the exact responsible office, helpline/portal, deadline, and next escalation step.",
+      mythEyebrow: "BREAK THE MINDSET TRAP",
+      mythTitle: "Myths Holding Purulia Back vs. Facts",
+      mythSub: "Bad ideas spread faster than good data. Here are six common myths that keep Purulia stuck — and the plain truth.",
+      skillsEyebrow: "QUIT SCROLLING · START HERE TOMORROW",
+      skillsTitle: "Free Skill Roadmaps (Zero Tuition Needed)",
+      skillsSub: "You don’t need a ₹2 lakh coaching center in Kolkata to build a real career. Start with these trusted, zero-cost learning tracks from Purulia."
     },
     bn: {
       brand: "জাগো পুরুলিয়া",
-      navGaps: "৬টি ঘাটতি",
-      navAudit: "অডিট ও প্রযুক্তি",
-      navVillages: "গ্রামসমূহ",
-      navMoney: "তহবিল ও ভোট",
+      navGaps: "ঘাটতি",
+      navAudit: "অডিট",
+      navVillages: "গ্রাম",
+      navRouter: "কার দায়িত্ব",
+      navMyths: "মিথ বনাম সত্য",
+      navSkills: "ফ্রি দক্ষতা",
+      navMoney: "তহবিল",
       navYouth: "যুব ও দক্ষতা",
       navClubs: "ক্লাব শুরু করুন",
       navQuiz: "কুইজ",
@@ -110,7 +128,10 @@ window.JAGO_DATA = {
       heroTitle: 'অন্য শহরগুলো ভবিষ্যৎ গড়ছে।<br /><em>আমরা কী হারাচ্ছি, তা জানা আমাদের অধিকার।</em>',
       heroSub: "একটাই উদ্দেশ্যে এই সাইট: স্থবিরতা, দূষিত বাতাস, ভাঙা পরিষেবা আর অন্ধ ভোটদানকে “পুরুলিয়া এমনই” বলে মেনে নেওয়া বন্ধ করা। মানদণ্ড দেখুন, টাকার হিসাব বুঝুন, আর এই সপ্তাহেই একটি কাজ শুরু করুন।",
       heroCtaPrimary: "৬টি ঘাটতি দেখুন",
-      heroCtaSecondary: "২ মিনিটের কুইজ",
+      heroCtaRouter: "আমার সমস্যার সমাধান কোথায়?",
+      listenBtn: "🔊 শুনুন",
+      stopListenBtn: "⏹ বন্ধ করুন",
+      downloadPoster: "PNG পোস্টার ডাউনলোড",
       sig1Label: "সর্বোচ্চ নথিভুক্ত AQI",
       sig1Src: "‘মারাত্মক’ সীমা ৪০১ · WBPCB তথ্যভিত্তিক গবেষণা (জানু ২০২২)",
       sig2Label: "দৈনিক প্রক্রিয়াজাত পৌর বর্জ্য",
@@ -190,7 +211,16 @@ window.JAGO_DATA = {
       allBlocks: "সব ব্লক ও এলাকা",
       elTitle: "গ্রামের বিদ্যুৎ / বিপজ্জনক তারের অভিযোগ (WBSEDCL)",
       elDesc: "লোডশেডিং, ভোল্টেজ সমস্যা, বিল বা ছিঁড়ে পড়া তারের জন্য—১২ সংখ্যার Consumer ID হাতের কাছে রাখুন।",
-      vilAction: "রিপোর্ট / ট্র্যাক →"
+      vilAction: "রিপোর্ট / ট্র্যাক →",
+      routerEyebrow: "ভুল অফিসে রাগ ঝাড়া বন্ধ করুন",
+      routerTitle: "কার দায়িত্ব কী? (১০ সেকেন্ডে সঠিক দপ্তর)",
+      routerSub: "বেশিরভাগ ক্ষোভ ভুল জায়গায় যায়। নিচে আপনার সমস্যা বেছে নিন—কোন অফিস দায়ী, হেল্পলাইন কী, আর সমাধান না হলে পরের ধাপ কী দেখুন।",
+      mythEyebrow: "মানসিকতার ফাঁদ ভাঙুন",
+      mythTitle: "পুরুলিয়াকে আটকে রাখা মিথ বনাম আসল সত্য",
+      mythSub: "ভুল ধারণা তথ্যের চেয়ে দ্রুত ছড়ায়। এখানে ৬টি সাধারণ মিথ ও তার সোজা সত্য।",
+      skillsEyebrow: "স্ক্রোলিং ছাড়ুন · কাল থেকেই শুরু",
+      skillsTitle: "ফ্রি দক্ষতা রোডম্যাপ (টিউশন ফি শূন্য)",
+      skillsSub: "ভালো ক্যারিয়ার গড়তে কলকাতার ₹২ লক্ষের কোচিং লাগে না। পুরুলিয়ায় বসেই এই বিশ্বস্ত ও বিনামূল্যের কোর্সগুলো দিয়ে শুরু করুন।"
     }
   },
 
@@ -873,6 +903,163 @@ window.JAGO_DATA = {
         { name: "BSNL Portal", url: "https://portal.bsnl.co.in/" }
       ],
       href: "data.html"
+    }
+  ],
+
+  routes: [
+    {
+      id: "road",
+      label: { en: "Broken road / streetlight", bn: "ভাঙা রাস্তা / আলো" },
+      office: { en: "Town: Municipality / Ward Councillor · Village: Gram Panchayat / BDO", bn: "শহর: পুরসভা / কাউন্সিলর · গ্রাম: গ্রাম পঞ্চায়েত / BDO" },
+      contact: { en: "Log GPS photo on Parishkar (kasa.html) + written note to Councillor / Pradhan", bn: "পরিষ্কার-এ GPS ছবিসহ রিপোর্ট (kasa.html) + কাউন্সিলর / প্রধানকে লিখিত আবেদন" },
+      deadline: { en: "30-day RTI if no action · Escalate to DM / SDO", bn: "কাজ না হলে ৩০ দিনের RTI · DM / SDO-তে অভিযোগ" },
+      href: "kasa.html"
+    },
+    {
+      id: "power",
+      label: { en: "Power cut / voltage / live wire", bn: "লোডশেডিং / তার" },
+      office: { en: "WBSEDCL local Customer Care / Regional Office (Purulia)", bn: "WBSEDCL স্থানীয় অফিস / আঞ্চলিক অফিস (পুরুলিয়া)" },
+      contact: { en: "Call 19121 or 1912 · Fallen wire photo on WhatsApp 89007 93100", bn: "কল ১৯১২১ বা ১৯১২ · বিপজ্জনক তারের ছবি WhatsApp: ৮৯০০৭ ৯৩১০০" },
+      deadline: { en: "Keep docket ID · Escalate: cm.prl.circle@gmail.com", bn: "ডকেট নম্বর রাখুন · না হলে: cm.prl.circle@gmail.com" },
+      href: "helplines.html"
+    },
+    {
+      id: "water",
+      label: { en: "Fluoride / broken tap / water", bn: "ফ্লুরাইড / জল সংকট" },
+      office: { en: "PHE Department (West Bengal) + Gram Panchayat / BDO", bn: "PHE দপ্তর + গ্রাম পঞ্চায়েত / BDO" },
+      contact: { en: "Check JJM water data + submit GPS report + demand water testing", bn: "JJM তথ্য দেখুন + GPS রিপোর্ট + জলের গুণমান পরীক্ষার দাবি" },
+      deadline: { en: "File RTI for scheme status & fluoride test logs (30 days)", bn: "স্কিম ও ফ্লুরাইড টেস্ট রিপোর্টের জন্য RTI (৩০ দিন)" },
+      href: "data.html"
+    },
+    {
+      id: "waste",
+      label: { en: "Garbage / blocked drain / burning", bn: "আবর্জনা / ড্রেন" },
+      office: { en: "Municipality Sanitary Dept (Town) / GP Swachh Unit (Village)", bn: "পুরসভার স্যানিটেশন বিভাগ / গ্রাম পঞ্চায়েত" },
+      contact: { en: "Live photo on Parishkar + check Waste Tracker (waste.html)", bn: "পরিষ্কার-এ লাইভ ছবি + বর্জ্য ট্র্যাকার (waste.html)" },
+      deadline: { en: "No improvement → formal RTI + District Magistrate escalation", bn: "সমাধান না হলে RTI + জেলাশাসককে জানান" },
+      href: "waste.html"
+    },
+    {
+      id: "teacher",
+      label: { en: "Missing school teacher / dropout", bn: "শিক্ষক সংকট" },
+      office: { en: "District Inspector of Schools (DI) / Block Education Office (SI)", bn: "জেলা স্কুল পরিদর্শক (DI) / অবর বিদ্যালয় পরিদর্শক (SI)" },
+      contact: { en: "Check school report on schools.html + parent-signed written memo", bn: "schools.html-এ স্কুলের তথ্য + অভিভাবকদের স্বাক্ষরিত আবেদন" },
+      deadline: { en: "Escalate to State Education Dept / RTI for vacancy data", bn: "রাজ্য শিক্ষা দপ্তর / শূন্যপদের জন্য RTI" },
+      href: "schools.html"
+    },
+    {
+      id: "food",
+      label: { en: "Bad biryani / Blinkit / overcharge", bn: "খারাপ খাবার / বাড়তি দাম" },
+      office: { en: "Consumer Affairs (NCH) + FSSAI Food Safety", bn: "ভোক্তা সুরক্ষা (NCH) + FSSAI খাদ্য সুরক্ষা" },
+      contact: { en: "Call 1915 (overcharge, Rapido extra fare, bad stock) · Save bill/photo", bn: "কল ১৯১৫ (বাড়তি ভাড়া, খারাপ পণ্য, বিল) · বিল/ছবি রাখুন" },
+      deadline: { en: "Food hygiene → FoSCoS / Food Safety Connect complaint", bn: "খাবারের মান → FoSCoS / Food Safety Connect-এ অভিযোগ" },
+      href: "helplines.html#consumer"
+    },
+    {
+      id: "scam",
+      label: { en: "Fake job / UPI / cyber fraud", bn: "ভুয়া চাকরি / প্রতারণা" },
+      office: { en: "Cyber Crime Police / District Anti-Trafficking Unit", bn: "সাইবার ক্রাইম পুলিশ / জেলা পাচার-প্রতিরোধ শাখা" },
+      contact: { en: "Call 1930 immediately + report on cybercrime.gov.in (free legal aid: 15100)", bn: "তাৎক্ষণিক ১৯৩০ কল + cybercrime.gov.in (বিনামূল্যে আইনি সহায়তা: ১৫১০০)" },
+      deadline: { en: "First 2 hours matter most to freeze stolen money", bn: "প্রথম ২ ঘণ্টা সবচেয়ে জরুরি টাকা আটকাতে" },
+      href: "helplines.html#cyber"
+    },
+    {
+      id: "pollution",
+      label: { en: "Factory dust / smoke / silicosis", bn: "কারখানার ধুলো / সিলিকোসিস" },
+      office: { en: "West Bengal Pollution Control Board (WBPCB) + District Health", bn: "WBPCB (দূষণ নিয়ন্ত্রণ পর্ষদ) + জেলা স্বাস্থ্য দপ্তর" },
+      contact: { en: "Document timestamped photos/AQI + mass-signed BDO memo", bn: "তারিখসহ ছবি/AQI রাখুন + BDO-তে গণ-স্বাক্ষরিত স্মারকলিপি" },
+      deadline: { en: "Escalate to NGT / seek legal aid via NALSA 15100", bn: "NGT-তে আবেদন / বিনামূল্যে আইনি সহায়তা ১৫১০০" },
+      href: "rti.html"
+    }
+  ],
+
+  tiers: [
+    { h: { en: "MP (Lok Sabha)", bn: "সাংসদ (MP)" }, p: { en: "Central laws, national highways, railways & ₹5 Cr/yr MPLADS works.", bn: "কেন্দ্রীয় আইন, জাতীয় সড়ক, রেল ও বছরে ₹৫ কোটি MPLADS।" } },
+    { h: { en: "MLA (Vidhan Sabha)", bn: "বিধায়ক (MLA)" }, p: { en: "State laws, state funds, hospitals, colleges & holding state depts accountable.", bn: "রাজ্য আইন, তহবিল, হাসপাতাল, কলেজ ও রাজ্য দপ্তরের জবাবদিহিতা।" } },
+    { h: { en: "DM / SDO / BDO", bn: "DM / SDO / BDO" }, p: { en: "Executes schemes, disaster relief, water/irrigation, schools & block offices.", bn: "প্রকল্প বাস্তবায়ন, ত্রাণ, জল/সেচ, স্কুল ও ব্লক দপ্তর পরিচালনা।" } },
+    { h: { en: "Municipality / GP", bn: "পুরসভা / পঞ্চায়েত" }, p: { en: "Daily waste pickup, ward drains, street lights, local lanes & water taps.", bn: "দৈনিক বর্জ্য, ড্রেন, স্ট্রিটলাইট, পাড়ার রাস্তা ও পানীয় জল।" } }
+  ],
+
+  myths: [
+    {
+      myth: { en: "“Politicians pay for roads & schemes from their own pocket.”", bn: "“নেতারা নিজের পকেট থেকে রাস্তা বা প্রকল্পের টাকা দেন।”" },
+      fact: { en: "Every rupee is public tax money & statutory budget. You are not begging — you are auditing your own money.", bn: "প্রতিটি টাকা আপনার করের ও সরকারি বাজেটের। আপনি ভিক্ষা করছেন না—নিজের টাকার হিসাব চাইছেন।" }
+    },
+    {
+      myth: { en: "“It’s just dry Purulia dust — nothing can be done.”", bn: "“পুরুলিয়ায় ধুলো থাকবেই—কিছু করার নেই।”" },
+      fact: { en: "AQI spikes of 715 & industrial fly ash come from emissions, open burning & missing green cover — all solvable engineering problems.", bn: "AQI ৭১৫ ও ছাই-দূষণ কারখানা, খোলা বর্জ্য পোড়ানো ও গাছের অভাবে হয়—এসব সমাধানযোগ্য।" }
+    },
+    {
+      myth: { en: "“Gym-goers and runners are just rich kids or show-offs.”", bn: "“যারা জিম বা দৌড়ায়, তারা শুধু বড়লোক বা দেখায়।”" },
+      fact: { en: "Daily fitness is the cheapest health insurance in India — cutting diabetes, heart risk, anxiety & future hospital bills.", bn: "নিয়মিত ব্যায়াম সবচেয়ে সস্তা স্বাস্থ্যবিমা—এটি ভবিষ্যতের বড় হাসপাতালের খরচ বাঁচায়।" }
+    },
+    {
+      myth: { en: "“You must move to Bengaluru or Kolkata to earn well.”", bn: "“ভালো আয় করতে হলে বেঙ্গালুরু বা কলকাতা যেতেই হবে।”" },
+      fact: { en: "Laptop + fiber + one real skill lets you earn metro/global income while living cheaply in Purulia.", bn: "ল্যাপটপ + ফাইবার + ১টি বাস্তব দক্ষতা থাকলে পুরুলিয়ায় থেকেই ভালো আয় সম্ভব।" }
+    },
+    {
+      myth: { en: "“One ordinary resident can’t change anything.”", bn: "“একজন সাধারণ মানুষ একা কিছু বদলাতে পারবে না।”" },
+      fact: { en: "Every RTI, verified Parishkar photo, Jitujuri SHG pilot, or 5-person Sunday run club started with one person refusing to wait.", bn: "প্রতিটি RTI, জিতুজুড়ির SHG পাইলট বা ৫ জনের রান ক্লাব একজন মানুষের উদ্যোগেই শুরু হয়েছে।" }
+    },
+    {
+      myth: { en: "“Gaming & reels 5 hours/day is harmless stress relief.”", bn: "“দিনে ৫ ঘণ্টা গেম ও রিলস দেখলে কিছু হয় না।”" },
+      fact: { en: "That’s 1,825 hours/year — more than enough time lost to build an entire career or degree from scratch.", bn: "এতে বছরে ১,৮২৫ ঘণ্টা নষ্ট হয়—যা দিয়ে পুরো একটি নতুন ক্যারিয়ার গড়া যেত।" }
+    }
+  ],
+
+  skills: [
+    {
+      tag: { en: "TECH & CODE", bn: "টেক ও কোডিং" },
+      title: { en: "Web & App Development", bn: "ওয়েব ও অ্যাপ ডেভেলপমেন্ট" },
+      desc: { en: "Highest-leverage remote skill. Build real sites, tools & freelance projects for clients anywhere.", bn: "রিমোট কাজের সবচেয়ে শক্তিশালী দক্ষতা। যেকোনো ক্লায়েন্টের জন্য ওয়েবসাইট ও অ্যাপ বানান।" },
+      links: [
+        { name: "freeCodeCamp ↗", url: "https://www.freecodecamp.org/" },
+        { name: "CS50 (Harvard) ↗", url: "https://cs50.harvard.edu/x/" }
+      ]
+    },
+    {
+      tag: { en: "INDIA GOVT", bn: "ভারত সরকার" },
+      title: { en: "Engineering, Science & AI", bn: "ইঞ্জিনিয়ারিং, বিজ্ঞান ও AI" },
+      desc: { en: "IIT-taught free courses in programming, data science, electrical, civil & AI with optional exam certificates.", bn: "IIT-র অধ্যাপকদের ফ্রি কোর্স—প্রোগ্রামিং, ডেটা সায়েন্স, ইঞ্জিনিয়ারিং ও AI।" },
+      links: [
+        { name: "NPTEL ↗", url: "https://nptel.ac.in/" },
+        { name: "SWAYAM ↗", url: "https://swayam.gov.in/" }
+      ]
+    },
+    {
+      tag: { en: "FUNDAMENTALS", bn: "ভিত্তি ও পরীক্ষা" },
+      title: { en: "Math, Science & Spoken English", bn: "গণিত, বিজ্ঞান ও ইংরেজি" },
+      desc: { en: "Fix weak school foundations for free in plain lessons — essential for NEET, JEE, WBCS & remote interviews.", bn: "দুর্বল ভিত্তি ফ্রি-তে মজবুত করুন—NEET, JEE, WBCS ও রিমোট ইন্টারভিউয়ের জন্য জরুরি।" },
+      links: [
+        { name: "Khan Academy ↗", url: "https://www.khanacademy.org/" },
+        { name: "BBC Learning English ↗", url: "https://www.bbc.co.uk/learningenglish/" }
+      ]
+    },
+    {
+      tag: { en: "SKILLS & TRADES", bn: "দক্ষতা ও কর্ম" },
+      title: { en: "Job-Ready Vocational Tracks", bn: "চাকরিমুখী বৃত্তিমূলক কোর্স" },
+      desc: { en: "Official Indian government skill programs covering digital marketing, healthcare support, solar & repairs.", bn: "ডিজিটাল মার্কেটিং, স্বাস্থ্যসেবা, সোলার ও কারিগরি কাজের সরকারি প্রশিক্ষণ।" },
+      links: [
+        { name: "Skill India Digital ↗", url: "https://www.skillindiadigital.gov.in/" }
+      ]
+    },
+    {
+      tag: { en: "DESIGN & MEDIA", bn: "ডিজাইন ও মিডিয়া" },
+      title: { en: "UI/UX, Video & Storytelling", bn: "UI/UX, ভিডিও ও স্টোরিটেলিং" },
+      desc: { en: "Turn cameras & laptops into high-value careers — document Purulia tourism, heritage, agri-tech & brands.", bn: "ক্যামেরা ও ল্যাপটপ দিয়ে উচ্চমানের কাজ—পুরুলিয়ার পর্যটন, সংস্কৃতি ও ব্র্যান্ড তৈরি করুন।" },
+      links: [
+        { name: "Figma Learn ↗", url: "https://help.figma.com/hc/en-us/categories/360002051613" },
+        { name: "DaVinci Resolve ↗", url: "https://www.blackmagicdesign.com/products/davinciresolve" }
+      ]
+    },
+    {
+      tag: { en: "AGRIBUSINESS", bn: "কৃষি-ব্যবসা" },
+      title: { en: "Direct Selling & Value-Add Farming", bn: "সরাসরি বিক্রি ও আধুনিক চাষ" },
+      desc: { en: "Learn soil testing, drip irrigation, lac/organic branding & mandi price tracking instead of middleman sales.", bn: "মাটি পরীক্ষা, ড্রিপ সেচ, লাক্ষা/জৈব ব্র্যান্ডিং ও বাজারদর ট্র্যাকিং শিখুন।" },
+      links: [
+        { name: "eNAM Portal ↗", url: "https://www.enam.gov.in/" },
+        { name: "PMKSY ↗", url: "https://pmksy.gov.in/" }
+      ]
     }
   ]
 };
