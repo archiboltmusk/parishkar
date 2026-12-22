@@ -1,81 +1,120 @@
-/* Parishkar-native visual unification layer for Jago Purulia, Demands, MLALAD, RTI Vault & Digest.
-   Matches kasa.css exactly: warm paper light (#f8f6f2) + civic crimson (#B91C1C) by default,
-   and deep ink (#0a0805) + #DD3333 when [data-theme="dark"] is active (via theme-init.js). */
+/* Apple Liquid Glass + Color Psychology Design System for Parishkar / Jago Purulia
+   - Primary (Trust & Action): Civic Blue (#0066CC light / #4DA3FF dark) — calm authority, zero panic
+   - Semantic Success: Emerald (#15803D light / #34D399 dark) — completed, verified, safe
+   - Semantic Alert: Crimson (#DC2626 light / #F87171 dark) — reserved ONLY for real emergencies
+   - Semantic Caution: Amber (#B45309 light / #FBBF24 dark) — pending, partial, deadlines
+   - Material: Apple Liquid Glass (translucent frost, specular top rim, soft layered shadows, squircle radii) */
 
 :root {
   color-scheme: light;
-  --ink: #f8f6f2;
-  --ink-2: #f0ebe4;
-  --ink-3: #e8e1d8;
-  --cream: #1a1410;
-  --text-hi: rgba(10, 8, 5, 0.92);
-  --text-md: rgba(10, 8, 5, 0.68);
-  --text-lo: rgba(10, 8, 5, 0.58);
-  --amber: #B91C1C;
-  --amber-dim: rgba(185, 28, 28, 0.10);
-  --red: #b8322b;
-  --red-dim: rgba(184, 50, 43, 0.09);
-  --green: #2a6e44;
-  --green-dim: rgba(42, 110, 68, 0.10);
-  --border: rgba(26, 20, 16, 0.12);
-  --border-2: rgba(26, 20, 16, 0.24);
-  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --ink: #f2f4f8;
+  --ink-2: rgba(255, 255, 255, 0.78);
+  --ink-3: rgba(241, 245, 249, 0.85);
+  --cream: #0f172a;
+  --text-hi: #0f172a;
+  --text-md: #334155;
+  --text-lo: #64748b;
+  --amber: #0066cc;
+  --amber-dim: rgba(0, 102, 204, 0.10);
+  --red: #dc2626;
+  --red-dim: rgba(220, 38, 38, 0.09);
+  --green: #15803d;
+  --green-dim: rgba(21, 128, 61, 0.10);
+  --warn: #b45309;
+  --border: rgba(15, 23, 42, 0.09);
+  --border-2: rgba(15, 23, 42, 0.16);
+  --lg-surface: rgba(255, 255, 255, 0.72);
+  --lg-nav: rgba(248, 250, 252, 0.78);
+  --lg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+  --lg-shadow: 0 8px 28px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --lg-shadow-hover: 0 14px 36px rgba(15, 23, 42, 0.10), 0 2px 8px rgba(0, 102, 204, 0.08);
+  --lg-blur: blur(22px) saturate(185%);
+  --lg-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --radius: 6px;
+  --radius: 16px;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --ink: #0a0805;
-  --ink-2: #0f0c07;
-  --ink-3: #15110a;
-  --cream: #f0e6d0;
-  --text-hi: rgba(240, 230, 208, 0.94);
-  --text-md: rgba(240, 230, 208, 0.72);
-  --text-lo: rgba(240, 230, 208, 0.58);
-  --amber: #DD3333;
-  --amber-dim: rgba(221, 51, 51, 0.14);
-  --red: #e8524a;
-  --red-dim: rgba(232, 82, 74, 0.14);
-  --green: #6db88a;
-  --green-dim: rgba(109, 184, 138, 0.14);
-  --border: rgba(221, 51, 51, 0.14);
-  --border-2: rgba(240, 230, 208, 0.22);
+  --ink: #0b0e14;
+  --ink-2: rgba(22, 28, 40, 0.72);
+  --ink-3: rgba(30, 39, 56, 0.78);
+  --cream: #f1f5f9;
+  --text-hi: #f1f5f9;
+  --text-md: #cbd5e1;
+  --text-lo: #94a3b8;
+  --amber: #4da3ff;
+  --amber-dim: rgba(77, 163, 255, 0.16);
+  --red: #f87171;
+  --red-dim: rgba(248, 113, 113, 0.14);
+  --green: #34d399;
+  --green-dim: rgba(52, 211, 153, 0.14);
+  --warn: #fbbf24;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-2: rgba(255, 255, 255, 0.18);
+  --lg-surface: rgba(22, 28, 40, 0.66);
+  --lg-nav: rgba(13, 17, 25, 0.78);
+  --lg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+  --lg-shadow: 0 12px 34px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.22);
+  --lg-shadow-hover: 0 18px 42px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(77, 163, 255, 0.28);
 }
 
-/* Override page background glow to match Parishkar's calm editorial paper/ink surface */
+/* Soft ambient light mesh behind translucent Liquid Glass surfaces */
 body {
-  background: var(--ink) !important;
+  background:
+    radial-gradient(ellipse 75% 50% at 15% -5%, rgba(0, 102, 204, 0.11), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 88% 8%, rgba(21, 128, 61, 0.08), transparent 58%),
+    radial-gradient(ellipse 60% 45% at 50% 95%, rgba(99, 102, 241, 0.06), transparent 60%),
+    var(--ink) !important;
+  background-attachment: fixed !important;
   color: var(--text-hi) !important;
 }
 
-.topbar {
-  background: rgba(248, 246, 242, 0.92) !important;
-  border-bottom: 1px solid var(--border) !important;
+[data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse 70% 48% at 15% -5%, rgba(56, 139, 253, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 42% at 88% 8%, rgba(52, 211, 153, 0.09), transparent 58%),
+    radial-gradient(ellipse 60% 45% at 50% 95%, rgba(99, 102, 241, 0.10), transparent 60%),
+    var(--ink) !important;
 }
-[data-theme="dark"] .topbar {
-  background: rgba(10, 8, 5, 0.90) !important;
+
+/* Floating Liquid Glass topbar */
+.topbar {
+  background: var(--lg-nav) !important;
+  backdrop-filter: var(--lg-blur) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: var(--lg-rim) !important;
 }
 
 .brand-dot {
-  background: var(--amber) !important;
-  box-shadow: 0 0 0 3px var(--amber-dim) !important;
+  background: linear-gradient(135deg, #38bdf8, var(--amber)) !important;
+  box-shadow: 0 0 0 4px var(--amber-dim) !important;
 }
 
+/* Primary Liquid Glass pill buttons */
 .btn-primary,
 .chip.active,
 .chip-btn.active,
 .pill-primary,
 .toast {
-  background: var(--amber) !important;
+  background: linear-gradient(180deg, #0a7aff, #0066cc) !important;
   color: #ffffff !important;
-  border-color: var(--amber) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 6px 18px rgba(0, 102, 204, 0.24) !important;
+  border-radius: 999px !important;
+  transition: transform 0.22s var(--lg-spring), box-shadow 0.22s var(--lg-spring) !important;
+}
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .chip.active,
+[data-theme="dark"] .chip-btn.active,
+[data-theme="dark"] .pill-primary {
+  background: linear-gradient(180deg, #4da3ff, #0071e3) !important;
 }
 .btn-primary:hover {
-  background: #991B1B !important;
-}
-[data-theme="dark"] .btn-primary:hover {
-  background: #EF4444 !important;
+  transform: translateY(-1px) scale(1.01);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 10px 24px rgba(0, 102, 204, 0.32) !important;
 }
 
 .btn-ghost,
@@ -83,9 +122,14 @@ body {
 .chip,
 .chip-btn,
 .pk-theme-btn {
-  background: transparent !important;
+  background: var(--lg-surface) !important;
+  backdrop-filter: blur(14px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
   color: var(--cream) !important;
-  border-color: var(--border-2) !important;
+  border: 1px solid var(--border-2) !important;
+  box-shadow: var(--lg-rim) !important;
+  border-radius: 999px !important;
+  transition: transform 0.2s var(--lg-spring), border-color 0.2s ease, background 0.2s ease !important;
 }
 .btn-ghost:hover,
 .pill-btn:hover,
@@ -94,9 +138,10 @@ body {
 .pk-theme-btn:hover {
   border-color: var(--amber) !important;
   background: var(--amber-dim) !important;
+  transform: translateY(-1px);
 }
 
-/* Crisp Parishkar card surfaces */
+/* Liquid Glass Cards — specular rim, soft elevation, squircle corners */
 .quick-tile,
 .gap-card,
 .audit-card,
@@ -119,17 +164,39 @@ body {
 .meta-box,
 .rights-strip,
 .wbsedcl-strip,
-.filter-section {
-  background: var(--ink-2) !important;
-  border-color: var(--border) !important;
-  border-radius: 6px !important;
+.filter-section,
+.gap-dialog {
+  background: var(--lg-surface) !important;
+  backdrop-filter: var(--lg-blur) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  border: 1px solid var(--border-2) !important;
+  box-shadow: var(--lg-rim), var(--lg-shadow) !important;
+  border-radius: 16px !important;
+  transition: transform 0.25s var(--lg-spring), box-shadow 0.25s var(--lg-spring), border-color 0.2s ease !important;
+}
+
+.quick-tile:hover,
+.gap-card:hover,
+.person-card:hover,
+.mla-card:hover,
+.club-card:hover,
+.skill-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: var(--lg-rim), var(--lg-shadow-hover) !important;
+  border-color: rgba(0, 102, 204, 0.35) !important;
+}
+
+.signal-strip,
+.kpi-strip {
+  background: transparent !important;
+  border: none !important;
+  gap: 0.7rem !important;
+  overflow: visible !important;
 }
 
 .router-result,
 .mplads-live {
-  background: var(--ink-2) !important;
-  border-color: var(--border-2) !important;
-  border-left: 3px solid var(--amber) !important;
+  border-left: 4px solid var(--amber) !important;
 }
 
 .check-item,
@@ -143,7 +210,8 @@ body {
 .works-list li,
 .rights-num {
   background: var(--ink-3) !important;
-  border-color: var(--border) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
 }
 
 .ledger-search,
@@ -153,100 +221,105 @@ body {
 .block-select,
 .mla-select,
 .rti-pre,
-.ledger-wrap {
-  background: var(--ink) !important;
+.ledger-wrap,
+.upgrade-table-wrap {
+  background: var(--ink-2) !important;
   color: var(--cream) !important;
-  border-color: var(--border-2) !important;
+  border: 1px solid var(--border-2) !important;
+  border-radius: 12px !important;
 }
 
 .alert-box {
   background: var(--amber-dim) !important;
-  border-color: var(--amber) !important;
+  border: 1px solid rgba(0, 102, 204, 0.28) !important;
+  border-radius: 14px !important;
 }
 
-/* Bengali matra & outdoor readability polish */
-html[lang="bn"] body {
-  line-height: 1.66;
-  letter-spacing: 0;
-}
-html[lang="bn"] h1,
-html[lang="bn"] h2,
-html[lang="bn"] h3 {
-  line-height: 1.28;
-  letter-spacing: 0;
+.section-alt {
+  background: transparent !important;
+  border-top: 1px solid var(--border) !important;
+  border-bottom: 1px solid var(--border) !important;
 }
 
-/* Theme toggle button injected into .topbar-actions */
+/* Crisp typography & Bengali polish */
+html[lang="bn"] body { line-height: 1.66; letter-spacing: 0; }
+html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3 { line-height: 1.28; letter-spacing: 0; }
+
+/* Theme toggle button */
 .pk-theme-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  border: 1px solid var(--border-2);
-  font-size: 0.92rem;
+  width: 34px;
+  height: 34px;
+  font-size: 0.94rem;
   cursor: pointer;
   padding: 0;
   flex-shrink: 0;
 }
 
-/* Fixed 4-tab mobile bottom nav */
+/* Floating Apple-style Liquid Glass Mobile Tab Capsule */
 .pk-bottom-nav {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(420px, calc(100vw - 24px));
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   z-index: 150;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: rgba(248, 246, 242, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid var(--border-2);
-  padding: 0.35rem 0.25rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+  gap: 0.2rem;
+  background: var(--lg-nav);
+  backdrop-filter: blur(26px) saturate(200%);
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  border: 1px solid var(--border-2);
+  box-shadow: var(--lg-rim), 0 12px 34px rgba(15, 23, 42, 0.16);
+  border-radius: 999px;
+  padding: 0.34rem;
 }
 [data-theme="dark"] .pk-bottom-nav {
-  background: rgba(10, 8, 5, 0.95);
+  box-shadow: var(--lg-rim), 0 16px 40px rgba(0, 0, 0, 0.55);
 }
 .pk-bottom-nav a {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.16rem;
-  padding: 0.38rem 0.2rem;
-  border-radius: 6px;
+  gap: 0.14rem;
+  padding: 0.42rem 0.2rem;
+  border-radius: 999px;
   color: var(--text-lo);
   font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   text-decoration: none;
+  transition: background 0.22s var(--lg-spring), color 0.18s ease;
 }
-.pk-bottom-nav a .pk-ic { font-size: 1.05rem; line-height: 1; }
+.pk-bottom-nav a .pk-ic { font-size: 1.04rem; line-height: 1; }
 .pk-bottom-nav a.is-active {
   color: var(--amber);
   background: var(--amber-dim);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 @media (max-width: 859px) {
-  body { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (min-width: 860px) {
   .pk-bottom-nav { display: none; }
 }
 
-/* Lightweight loading skeleton shimmer */
+/* Shimmer skeletons */
 .pk-skel {
   height: 16px;
-  border-radius: 6px;
-  background: linear-gradient(90deg, rgba(26, 20, 16, 0.06) 25%, rgba(26, 20, 16, 0.13) 50%, rgba(26, 20, 16, 0.06) 75%);
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.05) 25%, rgba(15, 23, 42, 0.11) 50%, rgba(15, 23, 42, 0.05) 75%);
   background-size: 200% 100%;
   animation: pk-shimmer 1.3s infinite linear;
   margin-bottom: 0.55rem;
 }
 [data-theme="dark"] .pk-skel {
-  background: linear-gradient(90deg, rgba(240, 230, 208, 0.06) 25%, rgba(240, 230, 208, 0.14) 50%, rgba(240, 230, 208, 0.06) 75%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.06) 25%, rgba(255, 255, 255, 0.14) 50%, rgba(255, 255, 255, 0.06) 75%);
   background-size: 200% 100%;
 }
 .pk-skel-lg { height: 28px; width: 62%; }
@@ -255,12 +328,22 @@ html[lang="bn"] h3 {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+/* Reduced transparency & motion accessibility guards */
+@media (prefers-reduced-transparency: reduce) {
+  .topbar, .pk-bottom-nav, .quick-tile, .gap-card, .panel, .demand-card, .mla-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--ink) !important;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .pk-skel { animation: none; }
+  * { transition-duration: 0.01ms !important; }
 }
 
 @media print {
-  .pk-bottom-nav,
-  .pk-theme-btn { display: none !important; }
-  body { padding-bottom: 0 !important; }
+  body { background: #fff !important; padding-bottom: 0 !important; }
+  .pk-bottom-nav, .pk-theme-btn { display: none !important; }
+  .quick-tile, .gap-card, .panel, .demand-card, .mla-card { box-shadow: none !important; backdrop-filter: none !important; background: #fff !important; }
 }
