@@ -134,15 +134,15 @@
 
     var strip = document.createElement('div');
     strip.className = 'lg-chip-strip';
-    strip.setAttribute('role', 'tablist');
-    strip.setAttribute('aria-label', 'Quick map filters');
+    strip.setAttribute('role', 'group');
+    strip.setAttribute('aria-label', 'Map layers and civic pages');
 
     function syncActive() {
       var val = select.value;
-      strip.querySelectorAll('.lg-chip').forEach(function (btn) {
+      strip.querySelectorAll('button.lg-chip').forEach(function (btn) {
         var active = btn.getAttribute('data-layer') === val;
         btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
     }
 
@@ -150,7 +150,6 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'lg-chip';
-      btn.setAttribute('role', 'tab');
       btn.setAttribute('data-layer', d.value);
       btn.textContent = d.label;
       btn.addEventListener('click', function () {
@@ -159,6 +158,24 @@
         syncActive();
       });
       strip.appendChild(btn);
+    });
+
+    /* Hub 1 Civic Layer quick links */
+    var sep = document.createElement('span');
+    sep.className = 'lg-chip-sep';
+    sep.setAttribute('aria-hidden', 'true');
+    strip.appendChild(sep);
+
+    [
+      { label: 'Public Toilets', href: 'toilets.html' },
+      { label: 'Waste', href: 'waste.html' },
+      { label: 'Add Town', href: 'add-town.html' }
+    ].forEach(function (link) {
+      var a = document.createElement('a');
+      a.className = 'lg-chip lg-chip-link';
+      a.href = link.href;
+      a.textContent = link.label + ' ↗';
+      strip.appendChild(a);
     });
 
     nav.insertAdjacentElement('afterend', strip);

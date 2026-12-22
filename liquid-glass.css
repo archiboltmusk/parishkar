@@ -106,7 +106,7 @@ body[data-app-layout] .k-map-pill {
 .k-map-report-btn {
   background: var(--glass-cta-bg) !important;
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
-  box-shadow: var(--glass-cta-highlight), 0 10px 24px rgba(185, 28, 28, 0.34) !important;
+  box-shadow: var(--glass-cta-highlight), 0 10px 24px rgba(29, 112, 184, 0.32) !important;
   border-radius: 999px !important;
   transition: transform 0.16s var(--glass-spring), filter 0.16s ease;
 }
@@ -157,8 +157,28 @@ body[data-app-layout] .k-map-pill {
 .lg-chip.is-active {
   background: var(--glass-cta-bg);
   border-color: rgba(255, 255, 255, 0.25);
-  box-shadow: var(--glass-cta-highlight), 0 6px 16px rgba(185, 28, 28, 0.26);
+  box-shadow: var(--glass-cta-highlight), 0 6px 16px rgba(29, 112, 184, 0.28);
   color: #ffffff;
+}
+
+.lg-chip-sep {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 18px;
+  background: var(--glass-border-outer);
+  margin: 0 2px;
+}
+
+.lg-chip-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--pk-accent, #1D70B8);
+}
+
+.lg-chip-link:hover {
+  border-color: var(--pk-accent, #1D70B8);
+  background: var(--pk-accent-soft, rgba(29, 112, 184, 0.10));
 }
 
 /* ── Floating Liquid Glass Bottom Tab Capsule (.pk-tabs) ── */
@@ -456,13 +476,26 @@ body[data-app-layout] .k-nav-more {
   color: #F8FAFC !important;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32) !important;
 }
+body[data-app-layout] .k-map-topbar .k-track-shortcut {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  body[data-app-layout] .k-map-topbar .k-track-shortcut {
+    display: none !important;
+  }
+}
 body[data-app-layout] .k-nav-more:hover,
-body[data-app-layout] .k-map-topbar .k-filter-toggle:hover {
+body[data-app-layout] .k-map-topbar .k-filter-toggle:hover,
+body[data-app-layout] .k-map-topbar .k-track-shortcut:hover {
   border-color: #1D70B8 !important;
   color: #1D70B8 !important;
 }
 [data-theme="dark"] body[data-app-layout] .k-nav-more:hover,
-[data-theme="dark"] body[data-app-layout] .k-map-topbar .k-filter-toggle:hover {
+[data-theme="dark"] body[data-app-layout] .k-map-topbar .k-filter-toggle:hover,
+[data-theme="dark"] body[data-app-layout] .k-map-topbar .k-track-shortcut:hover {
   border-color: #60A5FA !important;
   color: #60A5FA !important;
 }
