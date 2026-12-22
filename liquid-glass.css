@@ -344,3 +344,86 @@ body[data-app-layout] .k-map-pill {
   }
   .k-map-topbar::-webkit-scrollbar { display: none; }
 }
+
+/* ── Unified Civic Navy + Liquid Glass Polish (WCAG AA/AAA Contrast & Chrome Harmony) ── */
+body[data-app-layout] .k-place-pick {
+  margin-left: 4px !important;
+  margin-right: auto !important;
+  color: #1D70B8 !important;
+  font-size: 14px !important;
+  padding: 4px 6px !important;
+  border-radius: 999px !important;
+}
+[data-theme="dark"] body[data-app-layout] .k-place-pick,
+body[data-app-layout].dark .k-place-pick {
+  color: #60A5FA !important;
+}
+
+/* Fix unreadable pale-yellow numbers inside frosted white .k-map-pill */
+body[data-app-layout] .k-map-pill {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  color: #0F172A !important;
+}
+body[data-app-layout] .k-map-pill .k-pill-num,
+body[data-app-layout] .k-map-pill .k-pill-num:first-of-type {
+  color: #1D70B8 !important;
+  background: transparent !important;
+  font-weight: 800 !important;
+}
+body[data-app-layout] .k-map-pill .k-pill-label {
+  color: #334155 !important;
+  font-weight: 600 !important;
+}
+body[data-app-layout] .k-pill-fixed .k-pill-num,
+body[data-app-layout] .k-pill-fixed .k-pill-label {
+  color: #166534 !important;
+}
+[data-theme="dark"] body[data-app-layout] .k-map-pill {
+  background: rgba(18, 22, 30, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #F8FAFC !important;
+}
+[data-theme="dark"] body[data-app-layout] .k-map-pill .k-pill-num,
+[data-theme="dark"] body[data-app-layout] .k-map-pill .k-pill-num:first-of-type {
+  color: #60A5FA !important;
+}
+[data-theme="dark"] body[data-app-layout] .k-map-pill .k-pill-label {
+  color: #CBD5E1 !important;
+}
+
+/* Replace harsh 2px black comic borders on map search, Filters, and MORE button */
+body[data-app-layout] .k-map-topbar .k-find-input,
+body[data-app-layout] .k-map-topbar .k-filter-toggle,
+body[data-app-layout] .k-map-topbar .k-nearby-btn,
+body[data-app-layout] .k-nav-more {
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.90) !important;
+  color: #0F172A !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+}
+[data-theme="dark"] body[data-app-layout] .k-map-topbar .k-find-input,
+[data-theme="dark"] body[data-app-layout] .k-map-topbar .k-filter-toggle,
+[data-theme="dark"] body[data-app-layout] .k-map-topbar .k-nearby-btn,
+[data-theme="dark"] body[data-app-layout] .k-nav-more {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background: rgba(24, 28, 36, 0.88) !important;
+  color: #F8FAFC !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32) !important;
+}
+body[data-app-layout] .k-nav-more:hover,
+body[data-app-layout] .k-map-topbar .k-filter-toggle:hover {
+  border-color: #1D70B8 !important;
+  color: #1D70B8 !important;
+}
+[data-theme="dark"] body[data-app-layout] .k-nav-more:hover,
+[data-theme="dark"] body[data-app-layout] .k-map-topbar .k-filter-toggle:hover {
+  border-color: #60A5FA !important;
+  color: #60A5FA !important;
+}
