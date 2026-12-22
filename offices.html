@@ -7,25 +7,51 @@
 <title>Offices and open reports — Parishkar</title>
 <meta name="description" content="Open civic reports grouped by the office that owns them: how many, how long open, and which reports. Counts and dates only.">
 <link rel="canonical" href="https://archiboltmusk.github.io/parishkar/offices.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23DD3333' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23DD3333' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23DD3333'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1D70B8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%231D70B8' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%231D70B8' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%231D70B8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kasa.css">
 <style>
   .of-wrap{max-width:1100px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;}
-  .of-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.1;}
-  .of-sub{margin:.8rem 0 2rem;max-width:680px;line-height:1.6;color:var(--text-md);}
-  .of-card{border:1px solid var(--border);border-radius:6px;padding:1.2rem 1.3rem;margin-bottom:1rem;}
-  .of-card h2{font-size:1.1rem;margin:0 0 .3rem;}
-  .of-line{font-size:.92rem;line-height:1.6;color:var(--text-md);}
-  .of-nums{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.6rem 0;font-family:var(--mono);font-size:.85rem;}
-  .of-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0;}
-  .of-chips span{font-size:.8rem;border:1px solid var(--border);border-radius:999px;padding:.1rem .6rem;}
-  .of-links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.6rem;font-size:.9rem;}
-  .of-card details{margin-top:.6rem;}
-  .of-card summary{cursor:pointer;font-size:.9rem;}
-  .of-card ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.9rem;line-height:1.7;}
-  .of-empty{color:var(--text-md);}
-  .of-rules{margin-top:2rem;font-size:.9rem;line-height:1.6;color:var(--text-md);}
-  @media(max-width:600px){.of-wrap{padding:2rem 1rem 4rem;}}
+  .of-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;}
+  .of-sub{margin:.8rem 0 1.4rem;max-width:680px;line-height:1.6;color:var(--text-md);}
+  .of-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1px;background:var(--pk-border,var(--border));border:1px solid var(--pk-border,var(--border));border-radius:16px;overflow:hidden;margin-bottom:1.4rem;}
+  .of-kpi-tile{background:var(--pk-surface,var(--ink));padding:1.2rem 1.25rem;}
+  .of-kpi-n{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:700;color:var(--cream);line-height:1.05;font-variant-numeric:tabular-nums;}
+  .of-kpi-n.is-warn{color:#DC2626;}
+  :root[data-theme="dark"] .of-kpi-n.is-warn{color:#F87171;}
+  .of-kpi-l{margin-top:.45rem;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-md);}
+  .of-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:1.25rem;padding:.75rem .9rem;background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;}
+  .of-search{flex:1 1 220px;min-width:180px;background:var(--pk-surface-2,var(--ink));color:var(--text-hi);border:1px solid var(--pk-border,var(--border));border-radius:999px;padding:.5rem .95rem;font:inherit;font-size:.88rem;}
+  .of-search:focus-visible,.of-select:focus-visible,.of-pill:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
+  .of-pills{display:flex;flex-wrap:wrap;gap:.4rem;}
+  .of-pill{background:var(--pk-surface-2,transparent);color:var(--text-hi);border:1px solid var(--pk-border,var(--border));border-radius:999px;padding:.45rem .9rem;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;}
+  .of-pill[aria-pressed="true"]{background:var(--amber);color:#ffffff;border-color:transparent;}
+  .of-select{background:var(--pk-surface-2,var(--ink));color:var(--text-hi);border:1px solid var(--pk-border,var(--border));border-radius:999px;padding:.45rem .85rem;font:inherit;font-size:.82rem;font-weight:500;cursor:pointer;}
+  .of-card{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.25rem 1.35rem;margin-bottom:1rem;}
+  .of-card-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;}
+  .of-card h2{font-size:1.15rem;margin:0;color:var(--cream);}
+  .of-badge{font-family:var(--mono);font-size:11px;font-weight:600;border-radius:999px;padding:.2rem .65rem;background:rgba(29,112,184,.12);color:var(--amber);}
+  .of-badge.is-overdue{background:rgba(220,38,38,.12);color:#DC2626;}
+  :root[data-theme="dark"] .of-badge.is-overdue{background:rgba(248,113,113,.16);color:#F87171;}
+  .of-line{font-size:.9rem;line-height:1.55;color:var(--text-md);margin-top:.25rem;}
+  .of-nums{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.65rem 0;font-family:var(--mono);font-size:.82rem;color:var(--text-hi);}
+  .of-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0;}
+  .of-chips span{font-size:.78rem;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface-2,transparent);border-radius:999px;padding:.15rem .65rem;color:var(--text-md);}
+  .of-links{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin-top:.75rem;font-size:.84rem;}
+  .of-btn{background:var(--amber);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.4rem .85rem;font:inherit;font-size:.82rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;}
+  .of-btn-sec{background:var(--pk-surface-2,transparent);color:var(--text-hi);border-color:var(--pk-border,var(--border));}
+  .of-btn-sec:hover{border-color:var(--amber);color:var(--amber);}
+  .of-card details{margin-top:.75rem;border-top:1px solid var(--pk-border,var(--border));padding-top:.6rem;}
+  .of-card summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--amber);}
+  .of-card ul{margin:.45rem 0 0;padding-left:1.1rem;font-size:.88rem;line-height:1.7;}
+  .of-card ul a{color:var(--amber);}
+  .of-empty{color:var(--text-md);padding:.75rem 0;}
+  .of-rules{margin-top:2rem;padding:1.1rem 1.25rem;background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;font-size:.88rem;line-height:1.6;color:var(--text-md);}
+  .of-footer{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1rem 1.25rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .of-footer a{color:var(--amber);text-decoration:none;}
+  .of-footer a:hover{text-decoration:underline;}
+  @media(max-width:600px){.of-wrap{padding:2rem 1rem 4rem;}.of-kpi{grid-template-columns:1fr 1fr;}}
+  [hidden]{display:none!important;}
 </style>
 <script src="bug-report.js"></script>
   <link rel="stylesheet" href="site-shell.css">
@@ -47,9 +73,40 @@
 <main class="of-wrap">
   <h1 class="of-title">Who owns the open reports</h1>
   <p class="of-sub">Open reports from the public record, grouped by the office that owns them. Counts and dates only. Owners are set by the rules at the bottom of this page; an office with no contact on file says so.</p>
+
+  <div class="of-kpi" id="of-kpi" hidden aria-label="Office accountability summary">
+    <div class="of-kpi-tile"><div class="of-kpi-n" id="of-kpi-offices">—</div><div class="of-kpi-l">Offices with Open Cases</div></div>
+    <div class="of-kpi-tile"><div class="of-kpi-n" id="of-kpi-open">—</div><div class="of-kpi-l">Total Open Reports</div></div>
+    <div class="of-kpi-tile"><div class="of-kpi-n is-warn" id="of-kpi-overdue">—</div><div class="of-kpi-l">Past SLA Deadline</div></div>
+    <div class="of-kpi-tile"><div class="of-kpi-n" id="of-kpi-oldest">—</div><div class="of-kpi-l">Longest Open (Days)</div></div>
+  </div>
+
+  <div class="of-bar" id="of-bar" hidden>
+    <input type="search" class="of-search" id="of-search" placeholder="Search office or category…" aria-label="Search office or category">
+    <div class="of-pills" role="group" aria-label="Filter offices">
+      <button type="button" class="of-pill" data-filter="all" aria-pressed="true">All offices</button>
+      <button type="button" class="of-pill" data-filter="overdue" aria-pressed="false">Past deadline</button>
+    </div>
+    <select class="of-select" id="of-sort" aria-label="Sort offices">
+      <option value="open">Sort: Most open</option>
+      <option value="overdue">Sort: Most overdue</option>
+      <option value="oldest">Sort: Oldest open</option>
+    </select>
+  </div>
+
   <p id="of-status" class="of-empty">Loading…</p>
   <section id="of-list" aria-live="polite"></section>
   <p class="of-rules">Owner rules: a town ward goes to the municipality. A village dry tap or broken hand pump goes to PHE (Civil). A road goes to PWD, National highway or Zilla Parishad by its OpenStreetMap road tag (IN:SH, IN:NH, IN:MDR/ODR/VR). Any other village report goes to the block BDO. Contacts and their sources: DDMP Purulia 2023-24 (pp.34, 198, 199). State grievance portal: not verified yet.</p>
+
+  <div class="of-footer">
+    <a href="kasa.html">Report map</a>
+    <a href="ward.html">Ward Scorecards</a>
+    <a href="municipality.html">Municipality</a>
+    <a href="case.html">Track Case</a>
+    <a href="escalate.html">Escalate</a>
+    <a href="rti.html">RTI Tracker</a>
+    <a href="methodology.html">How it works</a>
+  </div>
 </main>
 
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
