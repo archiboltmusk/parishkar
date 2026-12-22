@@ -1236,6 +1236,7 @@ end $$;
 -- ── Public read models (no user ids, no IPs, pseudonymous actors) ───────
 -- Dropped first so a re-run works after later migrations added columns;
 -- privileges are granted again below.
+drop view if exists public.kasa_overdue_reports_view;
 drop view if exists public.kasa_public_reports;
 create view public.kasa_public_reports as
 select r.id, r.created_at, r.lat, r.lng, r.ward_no, r.category, r.severity, r.status,

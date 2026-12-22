@@ -374,6 +374,7 @@ end $function$;
 -- Every report, with its place. Not readable directly; the two views below split it.
 -- Dropped first so a re-run can rebuild it after 20261002090000_kasa_india.sql added district and state.
 drop view if exists public.kasa_public_place_reports;
+drop view if exists public.kasa_overdue_reports_view;
 drop view if exists public.kasa_public_reports;
 drop view if exists kasa_private.public_reports_all;
 create or replace view kasa_private.public_reports_all as

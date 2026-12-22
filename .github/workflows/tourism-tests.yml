@@ -1,10 +1,8 @@
 name: Tourism page
 on:
-  pull_request:
-    paths: ['partner*', 'case-work.js', 'data-freshness.js', 'kasa.js', 'place-facts.js', 'tests/browser/partner.spec.mjs', 'tests/browser/viewport.spec.mjs', 'tests/data-freshness.test.cjs', 'tourism*', 'tests/tourism.test.cjs', 'tests/browser/tourism.spec.mjs', '.github/workflows/tourism-tests.yml']
-  push:
-    branches: [main]
-    paths: ['partner*', 'case-work.js', 'data-freshness.js', 'kasa.js', 'place-facts.js', 'tests/browser/partner.spec.mjs', 'tests/browser/viewport.spec.mjs', 'tests/data-freshness.test.cjs', 'tourism*', 'tests/tourism.test.cjs', 'tests/browser/tourism.spec.mjs', '.github/workflows/tourism-tests.yml']
+  # tourism.html is archived under _archive/off-topic/ per PRUNING_PLAN.md.
+  # Keep manual dispatch so it stops failing every push to main.
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
