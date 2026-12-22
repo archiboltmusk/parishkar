@@ -38,19 +38,29 @@
   --ps-blur: blur(20px) saturate(180%);
 }
 
-/* Hide legacy per-page navbars and redundant top back-links once the unified shell mounts */
+/* Hide legacy per-page navbars, custom cursors, and redundant top back-links once the unified shell mounts */
+body.ps-mounted > nav:not(.ps-nav),
 body.ps-mounted > nav.k-nav,
 body.ps-mounted > nav.nav,
 body.ps-mounted > header.topbar,
 body.ps-mounted > a.skip-link,
+body.ps-mounted > #cur,
+body.ps-mounted > #curR,
 body.ps-mounted > .mobile-menu,
 body.ps-mounted > .mob-menu,
 body.ps-mounted > header.ad-header > a.ad-back,
+body.ps-mounted .ps-legacy-back,
 body.ps-mounted .legal-back,
 body.ps-mounted .mp-back,
 body.ps-mounted .pk-bottom-nav,
 body.ps-mounted .pk-subnav {
   display: none !important;
+}
+
+/* Remove legacy fixed-nav top padding on editorial pages once sticky shell is mounted */
+body.ps-mounted .page-hd {
+  padding-top: 3.5rem !important;
+  padding-bottom: 3rem !important;
 }
 
 /* Prevent anchor jumps (#tl-rti, #ws-rti, #mu-rti) from hiding behind sticky chrome & prevent 375px horizontal overflow */
@@ -924,4 +934,116 @@ body.ps-mounted select {
   background: var(--ps-surface) !important;
   color: var(--ps-text) !important;
   font-family: var(--ps-font) !important;
+}
+
+/* ── Record.html & Open-Data.html Liquid Glass Unification ── */
+body.ps-mounted .rc-in {
+  border-radius: 10px !important;
+  border: 1px solid var(--ps-border) !important;
+  background: var(--ps-surface) !important;
+  color: var(--ps-text) !important;
+  font-family: var(--ps-font) !important;
+}
+
+body.ps-mounted .rc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px !important;
+  font-family: var(--ps-font) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 8px 16px !important;
+  border: 1px solid var(--ps-border) !important;
+  background: var(--ps-surface) !important;
+  color: var(--ps-text) !important;
+  text-decoration: none !important;
+  box-shadow: var(--ps-highlight) !important;
+  cursor: pointer;
+}
+
+body.ps-mounted .rc-btn.pri {
+  background: var(--ps-cta-bg) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 6px 16px rgba(29, 112, 184, 0.28) !important;
+}
+
+.rc-empty-box {
+  padding: 24px 20px;
+  border-radius: 14px;
+  border: 1px dashed var(--ps-border);
+  background: var(--ps-surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rc-empty-title {
+  font-family: var(--ps-font);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ps-text);
+}
+
+.rc-empty-sub {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ps-text-muted);
+  max-width: 60ch;
+}
+
+.rc-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.od-api {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.od-api-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--ps-border);
+  background: var(--ps-surface);
+  box-shadow: var(--ps-highlight);
+}
+
+.od-copy-btn {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ps-border);
+  background: var(--ps-bg-strong);
+  color: var(--ps-text);
+  font-family: var(--ps-font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.od-copy-btn:hover {
+  border-color: var(--ps-accent);
+  color: var(--ps-accent);
+}
+
+/* Keep Report-a-bug FAB tucked cleanly at bottom-left on desktop so it never overlaps hero text */
+body.ps-mounted:has(#waFloat:not(.wa-show)) .br-fab {
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
 }

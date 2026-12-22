@@ -120,7 +120,9 @@
         return `<li><a href="${href}"><b>${esc(r.title)}</b><small>${r.type && r.type !== 'harm' ? tag(r.type === 'entity' ? words(r.kind) : 'case') : ''}
           ${r.status ? tag(words(r.status)) : ''}${r.remedy_stage ? tag('remedy: ' + words(r.remedy_stage)) : ''}
           ${esc([r.local_body, r.block, r.district].filter(Boolean).join(', '))}${r.updated ? ` · updated ${fmt(r.updated)}` : ''}</small></a></li>`;
-      }).join('') : `<li class="an-empty">${q ? 'Nothing matches.' : 'No records are published yet. Each one goes up only after its documents are checked; send one below.'}</li>`;
+      }).join('') : (q
+        ? '<li class="an-empty">Nothing matches that search.</li>'
+        : `<li class="rc-empty-box"><div class="rc-empty-title">No public records are published yet</div><p class="rc-empty-sub">Every record goes live only after a moderator verifies its official source document, page number, and right-of-reply status.</p><div class="rc-empty-actions"><a class="rc-btn pri" href="#send">Submit a public document ↓</a><a class="rc-btn" href="kasa.html">Browse live photo reports →</a></div></li>`);
     };
     $('rc-filter').addEventListener('submit', e => { e.preventDefault(); list().catch(err => { $('rc-list').innerHTML = `<li class="an-empty">${esc(err.message)}</li>`; }); });
     await list();

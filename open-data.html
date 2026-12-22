@@ -48,9 +48,9 @@
   <h2>Reports: Open311 feed</h2>
   <p>The public reports are available read-only in the <a href="https://wiki.open311.org/GeoReport_v2/" target="_blank" rel="noopener">Open311 GeoReport v2</a> format, so other civic apps, newsrooms and offices can pull them without scraping. JSON only. New reports can't be sent this way: a report needs a live camera photo and real GPS, which only the report map checks.</p>
   <ul class="od-api">
-    <li>Problem types: <code><span class="od-base"></span>/open311/v2/services.json</code></li>
-    <li>Reports: <code><span class="od-base"></span>/open311/v2/requests.json</code>, with <code>start_date</code>, <code>end_date</code>, <code>status=open|closed</code>, <code>service_code</code> (comma-separated). Without dates: the last 90 days, up to 1000.</li>
-    <li>One report: <code><span class="od-base"></span>/open311/v2/requests/&lt;id&gt;.json</code></li>
+    <li class="od-api-row"><span>Problem types: <a class="od-endpoint" data-path="/open311/v2/services.json" target="_blank" rel="noopener"><code><span class="od-base"></span>/open311/v2/services.json</code></a></span> <button type="button" class="od-copy-btn" data-copy-path="/open311/v2/services.json">Copy URL</button></li>
+    <li class="od-api-row"><span>Reports: <a class="od-endpoint" data-path="/open311/v2/requests.json" target="_blank" rel="noopener"><code><span class="od-base"></span>/open311/v2/requests.json</code></a>, with <code>start_date</code>, <code>end_date</code>, <code>status=open|closed</code>, <code>service_code</code> (comma-separated). Without dates: the last 90 days, up to 1000.</span> <button type="button" class="od-copy-btn" data-copy-path="/open311/v2/requests.json">Copy URL</button></li>
+    <li class="od-api-row"><span>One report: <code><span class="od-base"></span>/open311/v2/requests/&lt;id&gt;.json</code></span> <button type="button" class="od-copy-btn" data-copy-path="/open311/v2/requests/<id>.json">Copy URL</button></li>
   </ul>
   <p>The same numbers as tables, one CSV per table (UTF-8, CC BY 4.0, photos excluded), are on <a href="analytics.html">the numbers page</a>.</p>
 
@@ -101,7 +101,23 @@
 </main>
 <script src="config.js"></script>
 <script>
-  document.querySelectorAll('.od-base').forEach(el => { el.textContent = ((window.KASA_CONFIG || {}).SHARE_URL || location.origin).replace(/\/$/, ''); });
+  (function () {
+    const base = ((window.KASA_CONFIG || {}).SHARE_URL || location.origin).replace(/\/$/, '');
+    document.querySelectorAll('.od-base').forEach(el => { el.textContent = base; });
+    document.querySelectorAll('.od-endpoint[data-path]').forEach(a => { a.href = base + a.dataset.path; });
+    document.querySelectorAll('.od-copy-btn[data-copy-path]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const url = base + btn.dataset.copyPath;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => {
+            const orig = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(() => { btn.textContent = orig; }, 1600);
+          }).catch(() => {});
+        }
+      });
+    });
+  })();
 </script>
   <script src="site-shell.js" defer></script>
 </body>

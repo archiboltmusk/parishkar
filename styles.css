@@ -3,24 +3,24 @@
    Dark manuscript luxury · Mahua amber · Laterite earth
    ═══════════════════════════════════════════════ */
 :root{
-  --ink:#FAF7F2; --ink2:#F2EDE4; --ink3:#E9E2D6; --ink4:#DDD4C4;
-  --amber:#DD3333; --amber2:#B91C1C; --amber3:#991B1B; --amber4:#FCA5A5;
-  --crimson:#8B2525; --forest:#243D1C; --forest2:#1A2E14; --sky:#1E4A6A;
-  --green:#2F7A4A; --red:#B91C1C;
-  --cream:#1A1410; --cream2:#3A2F26; --cream3:#FAF5EC;
-  --ghost:rgba(26,20,16,.05); --ghost2:rgba(221,51,51,.07);
-  --cream-rgb:26,20,16; --panel-hover:#efe8dc;
-  --border:rgba(221,51,51,.2); --border2:rgba(26,20,16,.12); --border3:rgba(26,20,16,.1);
+  --ink:#F8FAFC; --ink2:#F1F5F9; --ink3:#E2E8F0; --ink4:#CBD5E1;
+  --amber:#1D70B8; --amber2:#144E81; --amber3:#0F3B63; --amber4:#93C5FD;
+  --crimson:#8B2525; --forest:#1E3A5F; --forest2:#0F172A; --sky:#1E4A6A;
+  --green:#15803D; --red:#B91C1C;
+  --cream:#0F172A; --cream2:#334155; --cream3:#F8FAFC;
+  --ghost:rgba(15,23,42,.04); --ghost2:rgba(29,112,184,.07);
+  --cream-rgb:15,23,42; --panel-hover:#E2E8F0;
+  --border:rgba(29,112,184,.22); --border2:rgba(15,23,42,.12); --border3:rgba(15,23,42,.1);
 }
 /* Dark is opt-in: theme-init.js sets data-theme="dark" when the visitor chose it */
 [data-theme="dark"]{
-  --cream-rgb:240,230,208; --panel-hover:#1E1508;
-  --ink:#0C0A05; --ink2:#181208; --ink3:#221A0C; --ink4:#2A200E;
-  --amber2:#EF4444;
-  --green:#4A8C5C; --red:#C0392B;
-  --cream:#F0E6D0; --cream2:#D8CAA8;
-  --border2:rgba(221,51,51,.09); --border3:rgba(var(--cream-rgb),.08);
-  --ghost:rgba(var(--cream-rgb),.05);
+  --cream-rgb:241,245,249; --panel-hover:#1E293B;
+  --ink:#0B1120; --ink2:#0F172A; --ink3:#1E293B; --ink4:#334155;
+  --amber:#60A5FA; --amber2:#3B82F6; --amber3:#2563EB; --amber4:#BFDBFE;
+  --green:#4ADE80; --red:#F87171;
+  --cream:#F1F5F9; --cream2:#CBD5E1;
+  --border:rgba(96,165,250,.28); --border2:rgba(241,245,249,.12); --border3:rgba(var(--cream-rgb),.1);
+  --ghost:rgba(var(--cream-rgb),.05); --ghost2:rgba(96,165,250,.1);
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
