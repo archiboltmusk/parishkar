@@ -2,7 +2,7 @@
    - keeps the page usable offline (reports queue and upload later)
    - shows "new report near you" alerts and opens the report when tapped */
 
-const VERSION = 'kasa-v2-209';
+const VERSION = 'kasa-v2-210';
 const SHELL = ['kasa.html', 'antivenom.html', 'antivenom.js', 'theme-init.js', 'kasa.css', 'nav-minimal.css', 'liquid-glass.css', 'liquid-glass.js', 'kasa-upgrades.css', 'kasa-upgrades.js', 'kasa.js?v=map193', 'kasa-intelligence.css', 'kasa-intelligence.mjs', 'kasa-intelligence-feeds.mjs', 'live-intelligence-fallback.mjs', 'internet-speed-core.mjs', 'digest-sheet.css', 'digest-sheet.js', 'kasa-i18n.js', 'translate-fix.js', 'kasa-photo-meta.js', 'boundary-live.js', 'map-layers.js', 'money-metrics.js', 'config.js', 'bug-report.js', 'source-fix.js', 'city.js', 'places.js', 'purulia_wards.geojson', 'purulia_blocks.geojson', 'purulia_towns.geojson', 'purulia_gps.geojson', 'version.js', 'maplibre-global.mjs',
   'purulia-ui.css', 'purulia-ui.js',
   'jago.html', 'jago.css', 'jago-data.js', 'jago.js', 'demands.html', 'demands.css', 'demands-data.js', 'demands.js', 'mlalad.html', 'mlalad.css', 'mlalad.js', 'rti-vault.html', 'rti-vault.js', 'purulia-digest.html', 'purulia-digest.js',
