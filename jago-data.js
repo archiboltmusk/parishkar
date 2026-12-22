@@ -4,6 +4,7 @@ window.JAGO_DATA = {
       brand: "JAGO PURULIA",
       navGaps: "The 6 Gaps",
       navAudit: "Audit & Tech",
+      navVillages: "Villages",
       navMoney: "Funds & Votes",
       navYouth: "Youth & Skills",
       navClubs: "Start a Club",
@@ -85,12 +86,21 @@ window.JAGO_DATA = {
       r2Desc: "Report unhygienic kitchens or spoiled/overpriced biryani via FoSCoS / Food Safety Connect.",
       r3Title: "Cyber & UPI Scam Helpline",
       r3Desc: "Call immediately if scammed online or via fake links, then file on cybercrime.gov.in.",
-      rAllBtn: "All Official Helplines →"
+      rAllBtn: "All Official Helplines →",
+      vilEyebrow: "SOURCED RURAL REALITY",
+      vilTitle: "What Purulia’s Villages Are Actually Facing",
+      vilSub: "Compiled from public government portals (PIB, eJalShakti, PMKSY, WBSEDCL), peer-reviewed health studies, UNICEF, and regional news investigations — filter by block to see reported issues near you.",
+      vilFilterLbl: "Filter by block / area",
+      allBlocks: "All blocks & areas",
+      elTitle: "Village Electricity / Hazard Complaints (WBSEDCL)",
+      elDesc: "For power cuts, voltage drops, billing issues, or fallen live wires in Purulia villages — keep your 12-digit Consumer ID ready.",
+      vilAction: "Report / Track →"
     },
     bn: {
       brand: "জাগো পুরুলিয়া",
       navGaps: "৬টি ঘাটতি",
       navAudit: "অডিট ও প্রযুক্তি",
+      navVillages: "গ্রামসমূহ",
       navMoney: "তহবিল ও ভোট",
       navYouth: "যুব ও দক্ষতা",
       navClubs: "ক্লাব শুরু করুন",
@@ -172,7 +182,15 @@ window.JAGO_DATA = {
       r2Desc: "অপরিষ্কার রান্নাঘর বা খারাপ মানের বিরিয়ানি/খাবারের বিরুদ্ধে FoSCoS / Food Safety Connect-এ অভিযোগ করুন।",
       r3Title: "সাইবার ও UPI প্রতারণা হেল্পলাইন",
       r3Desc: "অনলাইন বা ভুয়া লিংকে টাকা গেলে সঙ্গে সঙ্গে কল করুন, তারপর cybercrime.gov.in-এ রিপোর্ট করুন।",
-      rAllBtn: "সব সরকারি হেল্পলাইন →"
+      rAllBtn: "সব সরকারি হেল্পলাইন →",
+      vilEyebrow: "তথ্যভিত্তিক গ্রামীণ বাস্তবতা",
+      vilTitle: "পুরুলিয়ার গ্রামগুলো আসলে কোন সমস্যার মুখে",
+      vilSub: "সরকারি পোর্টাল (PIB, eJalShakti, PMKSY, WBSEDCL), স্বাস্থ্য গবেষণা, UNICEF ও সংবাদ প্রতিবেদন থেকে সংকলিত—ব্লক অনুযায়ী আপনার এলাকার সমস্যা দেখুন।",
+      vilFilterLbl: "ব্লক / এলাকা বেছে নিন",
+      allBlocks: "সব ব্লক ও এলাকা",
+      elTitle: "গ্রামের বিদ্যুৎ / বিপজ্জনক তারের অভিযোগ (WBSEDCL)",
+      elDesc: "লোডশেডিং, ভোল্টেজ সমস্যা, বিল বা ছিঁড়ে পড়া তারের জন্য—১২ সংখ্যার Consumer ID হাতের কাছে রাখুন।",
+      vilAction: "রিপোর্ট / ট্র্যাক →"
     }
   },
 
@@ -709,6 +727,152 @@ window.JAGO_DATA = {
       upgrade: { en: "<strong>One-Tap Bengali Rights Cards</strong> — instant guides for 1915 Consumer Helpline, FSSAI hygiene complaints, 1930 cyber fraud & RTI.", bn: "<strong>ওয়ান-ট্যাপ বাংলা অধিকার কার্ড</strong> — ১৯১৫ ভোক্তা হেল্পলাইন, FSSAI অভিযোগ, ১৯৩০ সাইবার ও RTI গাইড।" },
       builder: { en: "Parishkar / jago.html", bn: "পরিষ্কার / jago.html" },
       effort: { cls: "effort-low", en: "Live now", bn: "চালু আছে" }
+    }
+  ],
+
+  villageProblems: [
+    {
+      tag: { en: "WATER & HEALTH", bn: "জল ও স্বাস্থ্য" },
+      title: { en: "Fluoride Toxicity & Summer Water Crisis", bn: "ফ্লুরাইড দূষণ ও গ্রীষ্মকালীন জল সংকট" },
+      blocks: ["Purulia I", "Purulia II", "Arsha", "Jhalda", "Hura"],
+      detail: {
+        en: "Groundwater exceeding the 1.5 mg/L fluoride limit causes dental, skeletal, and joint fluorosis. Broken tubewells and summer droughts force women to walk long distances for safe drinking water.",
+        bn: "ভূগর্ভস্থ জলে ১.৫ mg/L-এর বেশি ফ্লুরাইড দাঁত ও হাড়ের রোগ (ফ্লুরোসিস) তৈরি করছে। নষ্ট টিউবওয়েল ও খরায় নিরাপদ জলের জন্য মহিলাদের বহুদূর হাঁটতে হয়।"
+      },
+      sources: [
+        { name: "eJalShakti", url: "https://ejalshakti.gov.in/" },
+        { name: "UN-IGRAC", url: "https://www.un-igrac.org/" },
+        { name: "PIB", url: "https://pib.gov.in/" }
+      ],
+      href: "data.html"
+    },
+    {
+      tag: { en: "FARMING & DROUGHT", bn: "চাষ ও খরা" },
+      title: { en: "Only ~11–16% Formal Irrigation Coverage", bn: "মাত্র ~১১–১৬% জমিতে সেচ ব্যবস্থা" },
+      blocks: ["Manbazar", "Jhalda", "Baghmundi", "Kashipur", "Bandwan"],
+      detail: {
+        en: "Red lateritic soil and fast runoff make farming a single-crop monsoon gamble. Prolonged dry spells followed by sudden downpours cause widespread crop failure across rural households.",
+        bn: "লাল কাঁকুরে মাটি ও জল ধারণক্ষমতা কম থাকায় চাষ পুরোপুরি বর্ষানির্ভর। দীর্ঘ খরা ও হঠাৎ অতিবৃষ্টিতে ব্যাপক ফসলহানি হয়।"
+      },
+      sources: [
+        { name: "PMKSY", url: "https://pmksy.gov.in/" },
+        { name: "101Reporters", url: "https://101reporters.com/" },
+        { name: "Forbes India", url: "https://www.forbesindia.com/" }
+      ],
+      href: "data.html"
+    },
+    {
+      tag: { en: "JOBS & MIGRATION", bn: "কাজ ও পরিযায়ী" },
+      title: { en: "MGNREGA Wage Freeze & Distress Migration", bn: "১০০ দিনের কাজের মজুরি বন্ধ ও পরিযায়ী শ্রম" },
+      blocks: ["District-wide"],
+      detail: {
+        en: "Delayed/frozen MGNREGA wages triggered union protests. Studies cite ~38% seasonal migration (brick kilns/construction in other states) and ~19% permanent distress migration, leaving elderly parents behind.",
+        bn: "MGNREGA-র মজুরি আটকে যাওয়ায় আন্দোলন হয়েছে। গবেষণায় প্রায় ~৩৮% মৌসুমি ও ~১৯% স্থায়ী পরিযায়ী শ্রমের উল্লেখ আছে—বৃদ্ধ বাবা-মা গ্রামে একা থাকেন।"
+      },
+      sources: [
+        { name: "GroundXero", url: "https://www.groundxero.in/" },
+        { name: "NewsClick", url: "https://www.newsclick.in/" },
+        { name: "Env. Journal", url: "https://environmentaljournal.in/" }
+      ],
+      href: "helplines.html"
+    },
+    {
+      tag: { en: "ROADS & POWER", bn: "রাস্তা ও বিদ্যুৎ" },
+      title: { en: "Unpaved Roads, Dark Streets & Poll Boycotts", bn: "কাঁচা রাস্তা, অন্ধকার গলি ও ভোট-বয়কটের হুমকি" },
+      blocks: ["Pooncha", "Jhalda", "Ayodhya Hills", "Kudagara"],
+      detail: {
+        en: "Missing pucca roads/bridges cut off tribal hamlets during rain. Erratic electricity, voltage drops, and lack of street lights have driven protests at BDO/GP offices and poll-boycott threats.",
+        bn: "পাকা রাস্তা ও সেতুর অভাবে বর্ষায় বহু গ্রাম বিচ্ছিন্ন হয়। অনিয়মিত বিদ্যুৎ ও আলোর অভাবে BDO/পঞ্চায়েতে বিক্ষোভ ও ভোট বয়কটের হুমকি উঠেছে।"
+      },
+      sources: [
+        { name: "The Statesman", url: "https://www.thestatesman.com/" },
+        { name: "TV9 Bangla", url: "https://www.tv9bangla.com/" },
+        { name: "ANI", url: "https://www.aninews.in/" }
+      ],
+      href: "kasa.html"
+    },
+    {
+      tag: { en: "HEALTHCARE", bn: "স্বাস্থ্যসেবা" },
+      title: { en: "Ambulance Delays in Hilly & Remote Hamlets", bn: "পাহাড়ি ও দুর্গম গ্রামে অ্যাম্বুলেন্স বিলম্ব" },
+      blocks: ["Ayodhya Hills", "Baghmundi", "Bandwan"],
+      detail: {
+        en: "Rugged dirt tracks slow emergency medical transport in Jungle Mahal and hilly pockets, alongside occasional local complaints over irregular service or extra fee demands.",
+        bn: "খারাপ রাস্তার কারণে জঙ্গলমহল ও পাহাড়ি এলাকায় জরুরি অ্যাম্বুলেন্স পৌঁছতে দেরি হয়; অনিয়মিত পরিষেবা ও বাড়তি ভাড়ার অভিযোগও উঠেছে।"
+      },
+      sources: [
+        { name: "Local Reports", url: "https://www.youtube.com/results?search_query=Purulia+ambulance+village+problem" }
+      ],
+      href: "kasa.html"
+    },
+    {
+      tag: { en: "SCHOOLS", bn: "স্কুল ও শিক্ষক" },
+      title: { en: "Severe Teacher Shortages & Dropouts", bn: "তীব্র শিক্ষক সংকট ও স্কুলছুট" },
+      blocks: ["Baghmundi", "Jhalda", "Ayodhya Hills"],
+      detail: {
+        en: "Mass transfers and vacancies left rural schools critically understaffed, sparking local bandhs/protests. In remote Jiling Sereng, homemakers even ran free classes in mud huts to prevent dropouts.",
+        bn: "বদলি ও শূন্যপদে বহু গ্রামীণ স্কুলে শিক্ষক নেই—এলাকায় বিক্ষোভ ও বনধ হয়েছে। দুর্গম জিলিং সেরেঙে গৃহবধূরা মাটির ঘরে বিনামূল্যে ক্লাস চালিয়েছেন।"
+      },
+      sources: [
+        { name: "ABP Live", url: "https://www.abplive.com/" },
+        { name: "India Today", url: "https://www.indiatoday.in/" }
+      ],
+      href: "schools.html"
+    },
+    {
+      tag: { en: "POLLUTION & HEALTH", bn: "দূষণ ও স্বাস্থ্য" },
+      title: { en: "Sponge Iron Dust, Fly Ash & Silicosis", bn: "স্পঞ্জ আয়রন ধুলো, ছাই ও সিলিকোসিস" },
+      blocks: ["Raghunathpur", "Neturia", "Santuri", "Para", "Balarampur", "Arsha"],
+      detail: {
+        en: "Coal-based sponge iron and ramming-mass units coat crops and ponds in dust, pushing local AQI past 200. Confirmed silicosis cases and worker deaths raise serious alarms over under-testing.",
+        bn: "স্পঞ্জ আয়রন ও র‍্যামিং মাস কারখানার ধুলো ও ছাই ফসল ও পুকুর নষ্ট করছে (AQI প্রায়ই ২০০+)। সিলিকোসিসে আক্রান্ত ও মৃত্যুর ঘটনা উদ্বেগ বাড়িয়েছে।"
+      },
+      sources: [
+        { name: "The Statesman", url: "https://www.thestatesman.com/" }
+      ],
+      href: "waste.html"
+    },
+    {
+      tag: { en: "WILDLIFE CONFLICT", bn: "হাতির হানা" },
+      title: { en: "Human–Elephant Conflict & Crop Loss", bn: "মানুষ–হাতি সংঘাত ও ফসল নষ্ট" },
+      blocks: ["Baghmundi", "Arsha", "Balarampur", "Jhalda"],
+      detail: {
+        en: "Fragmented forest corridors push wild herds into paddy, mustard, and potato fields. Delayed or inadequate compensation leaves already stressed farmers absorbing severe losses.",
+        bn: "বনাঞ্চল সংকুচিত হওয়ায় হাতির দল ধান, সরিষা ও আলুর খেতে হানা দিচ্ছে। ক্ষতিপূরণে দেরি ও অপ্রতুলতায় কৃষকরা আরও চাপে পড়ছেন।"
+      },
+      sources: [
+        { name: "Down To Earth", url: "https://www.downtoearth.org.in/" },
+        { name: "PubMed/NIH", url: "https://pubmed.ncbi.nlm.nih.gov/" }
+      ],
+      href: "kasa.html"
+    },
+    {
+      tag: { en: "CHILD & SOCIAL", bn: "শিশু ও সমাজ" },
+      title: { en: "Malnutrition, Child Marriage & Trafficking Risk", bn: "অপুষ্টি, বাল্যবিবাহ ও পাচারের ঝুঁকি" },
+      blocks: ["District-wide"],
+      detail: {
+        en: "High multidimensional poverty drives child stunting/wasting, maternal anemia, early marriages, and trafficking vulnerability. Local adolescent clubs (Kanyashree/Swapnadisha) actively push back.",
+        bn: "দারিদ্র্যের কারণে শিশুদের অপুষ্টি, রক্তাল্পতা, বাল্যবিবাহ ও পাচারের ঝুঁকি বেশি—যদিও কন্যাশ্রী ও স্থানীয় কিশোরী ক্লাবগুলো সক্রিয়ভাবে প্রতিরোধ করছে।"
+      },
+      sources: [
+        { name: "PubMed/NIH", url: "https://pubmed.ncbi.nlm.nih.gov/" },
+        { name: "UNICEF", url: "https://www.unicef.org/" },
+        { name: "VOA News", url: "https://www.voanews.com/" }
+      ],
+      href: "communities.html"
+    },
+    {
+      tag: { en: "CLIMATE & DIGITAL", bn: "জলবায়ু ও ডিজিটাল" },
+      title: { en: "Extreme Summer Heat & Weak Rural Internet", bn: "তীব্র গরম ও দুর্বল গ্রামীণ ইন্টারনেট" },
+      blocks: ["District-wide"],
+      detail: {
+        en: "Scorching malbhumi summers hurt outdoor labor and elderly residents. Limited fiber/BharatNet reach isolates village students from online education and remote careers.",
+        bn: "তীব্র গরমে শ্রমিক ও বৃদ্ধদের জীবন কঠিন হয়ে পড়ে। ফাইবার ও ভারতনেটের সীমিত প্রসারে গ্রামের ছাত্ররা অনলাইন শিক্ষা ও রিমোট কাজ থেকে পিছিয়ে থাকে।"
+      },
+      sources: [
+        { name: "Reddit r/kolkata", url: "https://www.reddit.com/r/kolkata/" },
+        { name: "BSNL Portal", url: "https://portal.bsnl.co.in/" }
+      ],
+      href: "data.html"
     }
   ]
 };

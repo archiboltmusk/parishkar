@@ -25,6 +25,7 @@
       <nav class="topnav" aria-label="Primary">
         <a href="#gaps" data-i18n="navGaps">The 6 Gaps</a>
         <a href="#audit" data-i18n="navAudit">Audit &amp; Tech</a>
+        <a href="#villages" data-i18n="navVillages">Villages</a>
         <a href="#money" data-i18n="navMoney">Funds &amp; Votes</a>
         <a href="#youth" data-i18n="navYouth">Youth &amp; Skills</a>
         <a href="#clubs" data-i18n="navClubs">Start a Club</a>
@@ -158,6 +159,39 @@
           </div>
           <div class="rights-item rights-cta">
             <a class="btn btn-small btn-primary" href="helplines.html" data-i18n="rAllBtn">All Official Helplines →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sourced Village Problems Map -->
+    <section class="section section-alt" id="villages">
+      <div class="container">
+        <div class="village-head">
+          <div>
+            <p class="eyebrow" data-i18n="vilEyebrow">SOURCED RURAL REALITY</p>
+            <h2 class="section-title" data-i18n="vilTitle">What Purulia’s Villages Are Actually Facing</h2>
+            <p class="section-sub" data-i18n="vilSub">
+              Compiled from public government portals (PIB, eJalShakti, PMKSY, WBSEDCL), peer-reviewed health studies, UNICEF, and regional news investigations — filter by block to see reported issues near you.
+            </p>
+          </div>
+          <div class="village-filter-wrap">
+            <label for="blockFilter" class="village-filter-lbl" data-i18n="vilFilterLbl">Filter by block / area</label>
+            <select id="blockFilter" class="block-select" aria-label="Filter village problems by block"></select>
+          </div>
+        </div>
+
+        <div class="village-grid" id="villageGrid" aria-live="polite"></div>
+
+        <div class="wbsedcl-strip" aria-label="Village electricity grievance contacts">
+          <div>
+            <strong data-i18n="elTitle">Village Electricity / Hazard Complaints (WBSEDCL)</strong>
+            <p data-i18n="elDesc">For power cuts, voltage drops, billing issues, or fallen live wires in Purulia villages — keep your 12-digit Consumer ID ready.</p>
+          </div>
+          <div class="wbsedcl-badges">
+            <span class="effort-pill effort-med">19121 / 1912</span>
+            <span class="effort-pill effort-low">WhatsApp: 89007 93100</span>
+            <a class="effort-pill effort-high" href="mailto:cm.prl.circle@gmail.com">cm.prl.circle@gmail.com</a>
           </div>
         </div>
       </div>

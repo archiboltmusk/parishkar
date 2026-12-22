@@ -3,6 +3,7 @@
   let lang = localStorage.getItem("jago_lang") || "en";
   let activeCategory = "all";
   let activeAuditTab = "missing";
+  let activeBlock = "all";
   let activeGap = null;
   let quizIndex = 0;
   let quizScore = 0;
@@ -404,11 +405,58 @@
     });
   }
 
+  function populateBlockFilter() {
+    const sel = $("blockFilter");
+    if (!sel) return;
+    const blockSet = new Set();
+    DATA.villageProblems.forEach((vp) => vp.blocks.forEach((b) => blockSet.add(b)));
+    const blocks = Array.from(blockSet).sort();
+
+    sel.innerHTML = `<option value="all">${t("allBlocks")}</option>`;
+    blocks.forEach((b) => {
+      const opt = document.createElement("option");
+      opt.value = b;
+      opt.textContent = b;
+      if (b === activeBlock) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+
+  function renderVillages() {
+    const grid = $("villageGrid");
+    if (!grid) return;
+    populateBlockFilter();
+    grid.innerHTML = "";
+
+    const items = activeBlock === "all"
+      ? DATA.villageProblems
+      : DATA.villageProblems.filter((vp) => vp.blocks.includes(activeBlock) || vp.blocks.includes("District-wide"));
+
+    items.forEach((vp) => {
+      const card = document.createElement("article");
+      card.className = "village-card";
+      const blocksHtml = vp.blocks.map((b) => `<span class="block-chip">${b}</span>`).join("");
+      const srcHtml = vp.sources.map((s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name} ↗</a>`).join("");
+      card.innerHTML = `
+        <div class="gap-card-top"><span class="tag">${vp.tag[lang]}</span></div>
+        <h3>${vp.title[lang]}</h3>
+        <div class="village-blocks">${blocksHtml}</div>
+        <p class="village-detail">${vp.detail[lang]}</p>
+        <div class="village-meta">
+          <div class="village-src">${srcHtml}</div>
+          <a href="${vp.href}">${t("vilAction")}</a>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
   function renderAll() {
     applyStaticI18n();
     renderFilters();
     renderGaps();
     renderAudit();
+    renderVillages();
     renderBudget();
     renderVoterChecklist();
     renderYouth();
@@ -425,6 +473,13 @@
   });
 
   $("budgetSlider").addEventListener("input", renderBudget);
+  const blockSel = $("blockFilter");
+  if (blockSel) {
+    blockSel.addEventListener("change", (e) => {
+      activeBlock = e.target.value;
+      renderVillages();
+    });
+  }
   document.querySelectorAll("[data-audit-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
       activeAuditTab = btn.dataset.auditTab;
