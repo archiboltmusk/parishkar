@@ -2,6 +2,7 @@
 // Add a row only when its page exists. No figures here: facts stay on their own pages.
 (function () {
   var INDEX = [
+    { title: 'Purulia Pulse — Runs, Builders, Cleanups & Events', words: 'events run club meetup builders cleanup rti workshop purulia pulse sunday 5k', href: 'events.html', text: 'Browse grouped community events with dropdown filters, custom SVG icons, RSVP, .ics calendar export, and host-your-own meetup.' },
     { title: 'Public RTI Reply Vault (Signed Purulia Replies)', words: 'rti vault reply proof pdf beup mlalad mplads water air waste purulia', href: 'rti-vault.html', text: 'Browse verified public RTI replies for Purulia or submit a signed reply link into the moderation queue.' },
     { title: 'Weekly Purulia WhatsApp Digest PNG Card', words: 'weekly digest sunday whatsapp png card share briefing purulia mplads aqi', href: 'purulia-digest.html', text: 'Auto-generate a ready-to-forward 1080x1080 PNG Purulia briefing card and bilingual WhatsApp caption.' },
     { title: 'WB MLALAD (BEUP) Tracker for Purulia MLAs + RTI Generator', words: 'mlalad beup mla fund bidhayak elaka unnayan prakalpa purulia rti spent unspent cag', href: 'mlalad.html', text: 'Track all 9 Purulia MLAs’ statutory ₹1 Cr/yr BEUP entitlement, official sources, and generate a 1-click RTI letter for actual spend ledgers.' },

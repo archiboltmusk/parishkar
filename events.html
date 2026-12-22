@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script src="theme-init.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Purulia Pulse — Runs, Builders, Cleanups &amp; Community Events</title>
+  <meta name="description" content="A dynamic, self-explanatory community events hub for Purulia: Sunday run clubs, builder sprints, ward cleanups, RTI literacy circles, and youth meetups. Zero fees. Show up and build the city." />
+  <link rel="canonical" href="https://archiboltmusk.github.io/parishkar/events.html" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Cpath d='M5 18h5l3-8 4 14 3-9 2 3h5' fill='none' stroke='%23f43f5e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="events.css" />
+  <style>
+    /* Critical first-paint splash with guaranteed inline fail-safe */
+    .ev-splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem;
+      background: #09090b; color: #fafafa;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+    }
+    html[data-theme="light"] .ev-splash { background: #f4f4f5; color: #09090b; }
+    .ev-splash.is-gone { opacity: 0; visibility: hidden; pointer-events: none; }
+    .ev-splash-svg { width: 78px; height: 78px; }
+    .ev-pulse-line {
+      stroke-dasharray: 140; stroke-dashoffset: 140;
+      animation: evDraw 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .ev-splash-txt {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.72rem; letter-spacing: 0.42em; text-transform: uppercase; opacity: 0.75;
+    }
+    @keyframes evDraw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .ev-pulse-line { animation: none; stroke-dashoffset: 0; } }
+  </style>
+</head>
+<body>
+  <!-- Animated SVG Loading Screen -->
+  <div class="ev-splash" id="evSplash" aria-hidden="true">
+    <svg class="ev-splash-svg" viewBox="0 0 80 80" fill="none">
+      <rect x="4" y="4" width="72" height="72" rx="22" stroke="currentColor" stroke-opacity="0.14" stroke-width="1.5" />
+      <circle cx="40" cy="40" r="24" stroke="#f43f5e" stroke-opacity="0.22" stroke-width="1.5" />
+      <path class="ev-pulse-line" d="M14 42h13l6-17 9 32 7-22 5 7h12" stroke="#f43f5e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span class="ev-splash-txt">Purulia Pulse</span>
+  </div>
+  <script>
+    setTimeout(function () {
+      var s = document.getElementById("evSplash");
+      if (s) s.classList.add("is-gone");
+    }, 1700);
+  </script>
+
+  <!-- Minimal Floating Navigation -->
+  <header class="ev-nav">
+    <div class="ev-nav-inner">
+      <a href="#top" class="ev-brand" aria-label="Purulia Pulse Home">
+        <svg class="ev-logo-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#f43f5e" fill-opacity="0.16" stroke="#f43f5e" stroke-opacity="0.45" />
+          <path d="M5 17h5l3-7 4 13 3-9 2 3h5" stroke="#f43f5e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span data-i18n="brand">PURULIA PULSE</span>
+      </a>
+
+      <nav class="ev-links" aria-label="Primary">
+        <a href="#events" data-i18n="navEvents">Events</a>
+        <a href="#philosophy" data-i18n="navPhil">Philosophy</a>
+        <a href="jago.html" data-i18n="navJago">Jago</a>
+        <a href="kasa.html" data-i18n="navMap">Map</a>
+        <a href="demands.html" data-i18n="navDemands">Demands</a>
+      </nav>
+
+      <div class="ev-nav-actions">
+        <button type="button" class="ev-icon-btn" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <button type="button" class="ev-pill-btn" id="langToggle"><span id="langLabel">বাংলা</span></button>
+        <button type="button" class="ev-cta-btn" id="openHostBtn" data-i18n="btnHost">+ Host</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Kinetic Hero -->
+    <section class="ev-hero">
+      <div class="ev-wrap">
+        <div class="ev-live-badge">
+          <span class="ev-dot-pulse" aria-hidden="true"></span>
+          <span data-i18n="heroBadge">ZERO FEES · OPEN TO ALL · PURULIA</span>
+        </div>
+
+        <h1 class="ev-h1" data-i18n="heroTitle">
+          Stop Waiting.<br />
+          <span>Show Up. Move Purulia.</span>
+        </h1>
+
+        <p class="ev-lead" data-i18n="heroSub">
+          Cities change when ordinary people meet every week — to run, build real skills, clean one corner, and read public numbers together. Pick an event below, tap <strong>I’m Going</strong>, and just show up.
+        </p>
+
+        <div class="ev-hero-btns">
+          <a href="#events" class="ev-btn ev-btn-primary" data-i18n="ctaBrowse">Browse Upcoming Events</a>
+          <button type="button" class="ev-btn ev-btn-ghost" id="heroHostBtn" data-i18n="ctaHost">Start Your Own Meetup</button>
+        </div>
+
+        <!-- Clean 3-Stat Pulse Strip -->
+        <div class="ev-stat-strip" id="statStrip" aria-label="Community stats"></div>
+      </div>
+    </section>
+
+    <!-- Structured Filter & Grouping Bar -->
+    <section class="ev-section" id="events">
+      <div class="ev-wrap">
+        <div class="ev-section-head">
+          <div>
+            <span class="ev-kicker" data-i18n="evKicker">WEEKLY &amp; MONTHLY LINEUP</span>
+            <h2 class="ev-h2" data-i18n="evTitle">Upcoming Sessions</h2>
+          </div>
+          <p class="ev-hint" data-i18n="evHint">Every event is self-explanatory — tap any card for exact route, checklist, calendar invite &amp; WhatsApp share.</p>
+        </div>
+
+        <!-- Category Icon Pills -->
+        <div class="ev-cat-row" id="catFilters" role="group" aria-label="Filter by category"></div>
+
+        <!-- Structured Dropdown Controls + Search -->
+        <div class="ev-controls">
+          <div class="ev-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+            </svg>
+            <input type="search" id="searchInput" class="ev-search" placeholder="Search run, coding, cleanup, RTI, spot…" aria-label="Search events" />
+          </div>
+
+          <label class="ev-select-wrap">
+            <span data-i18n="lblArea">Area</span>
+            <select id="areaSelect" class="ev-select" aria-label="Filter by area"></select>
+          </label>
+
+          <label class="ev-select-wrap">
+            <span data-i18n="lblLevel">Level</span>
+            <select id="levelSelect" class="ev-select" aria-label="Filter by level"></select>
+          </label>
+
+          <label class="ev-select-wrap">
+            <span data-i18n="lblSort">Sort</span>
+            <select id="sortSelect" class="ev-select" aria-label="Sort events">
+              <option value="soon" data-i18n="sortSoon">Soonest first</option>
+              <option value="popular" data-i18n="sortPop">Most RSVPs</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Grouped Event Output (This Week / Coming Up / Recurring) -->
+        <div id="eventsContainer" class="ev-groups" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Philosophy Section (Why We Meet) -->
+    <section class="ev-section ev-phil-sec" id="philosophy">
+      <div class="ev-wrap">
+        <span class="ev-kicker" data-i18n="philKicker">OUR PHILOSOPHY</span>
+        <h2 class="ev-h2" data-i18n="philTitle">Three Rules That Rebuild a City</h2>
+
+        <div class="ev-phil-grid">
+          <article class="ev-phil-card">
+            <span class="ev-phil-num">01</span>
+            <h3 data-i18n="p1t">Consistency Beats Hype</h3>
+            <p data-i18n="p1d">5 people showing up every Sunday at 6 AM beats 500 likes on a reel. Real culture is built in boring, repeatable mornings.</p>
+          </article>
+          <article class="ev-phil-card">
+            <span class="ev-phil-num">02</span>
+            <h3 data-i18n="p2t">Discipline Is Free</h3>
+            <p data-i18n="p2d">Running shoes, a notebook, a pair of gloves, and an RTI cost almost nothing. You don’t need permission or a politician’s banner to begin.</p>
+          </article>
+          <article class="ev-phil-card">
+            <span class="ev-phil-num">03</span>
+            <h3 data-i18n="p3t">Raise the Room</h3>
+            <p data-i18n="p3d">Replace mall gossip and doomscrolling with runners, coders, readers, and builders. When the room improves, nobody has to leave Purulia to grow.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ecosystem Strip -->
+    <section class="ev-section">
+      <div class="ev-wrap">
+        <div class="ev-eco-strip">
+          <a href="kasa.html" class="ev-eco-card">
+            <strong data-i18n="eco1t">Live Civic Map</strong>
+            <span data-i18n="eco1d">Report broken roads, garbage &amp; water with GPS</span>
+          </a>
+          <a href="mlalad.html" class="ev-eco-card">
+            <strong data-i18n="eco2t">MP &amp; MLA Funds</strong>
+            <span data-i18n="eco2d">Check MPLADS spend &amp; generate BEUP RTI</span>
+          </a>
+          <a href="demands.html" class="ev-eco-card">
+            <strong data-i18n="eco3t">Demands Charter</strong>
+            <span data-i18n="eco3d">Print the 12-point govt memorandum</span>
+          </a>
+          <a href="purulia-digest.html" class="ev-eco-card">
+            <strong data-i18n="eco4t">Sunday PNG Card</strong>
+            <span data-i18n="eco4d">Download &amp; forward to WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ev-footer">
+    <div class="ev-wrap ev-footer-inner">
+      <span data-i18n="footerBrand">PURULIA PULSE · Part of <a href="index.html">Parishkar Bengal</a></span>
+      <span class="ev-footer-note" data-i18n="footerNote">Open, non-partisan community calendar. RSVPs &amp; custom events save locally on your device.</span>
+    </div>
+  </footer>
+
+  <!-- Event Detail & RSVP Dialog -->
+  <dialog id="eventDialog" class="ev-dialog" aria-labelledby="dlgTitle">
+    <div class="ev-dlg-inner" id="dlgContent"></div>
+  </dialog>
+
+  <!-- Host Your Own Event Dialog -->
+  <dialog id="hostDialog" class="ev-dialog" aria-labelledby="hostTitle">
+    <div class="ev-dlg-inner">
+      <div class="ev-dlg-head">
+        <span class="ev-tag" data-i18n="hostTag">COMMUNITY LED</span>
+        <button type="button" class="ev-close" id="closeHost" aria-label="Close">✕</button>
+      </div>
+      <h3 id="hostTitle" class="ev-dlg-title" data-i18n="hostTitle">Launch a Local Meetup</h3>
+      <p class="ev-dlg-sub" data-i18n="hostSub">Start a run, coding sprint, cleanup, or book club. Saves directly to your board and gives you a ready WhatsApp invite.</p>
+
+      <form id="hostForm" class="ev-form">
+        <label class="ev-field">
+          <span data-i18n="fTitle">Event Title</span>
+          <input id="hfTitle" required placeholder="e.g., Sunday 5K Saheb Bandh Run" />
+        </label>
+        <div class="ev-form-2">
+          <label class="ev-field">
+            <span data-i18n="fCat">Category</span>
+            <select id="hfCat">
+              <option value="run">Run Club</option>
+              <option value="builders">Builders &amp; Tech</option>
+              <option value="cleanup">Clean &amp; Trees</option>
+              <option value="civic">Civic &amp; RTI</option>
+              <option value="youth">Youth &amp; Sports</option>
+            </select>
+          </label>
+          <label class="ev-field">
+            <span data-i18n="fArea">Area</span>
+            <input id="hfArea" required placeholder="e.g., Saheb Bandh" />
+          </label>
+        </div>
+        <div class="ev-form-2">
+          <label class="ev-field">
+            <span data-i18n="fDate">Date</span>
+            <input id="hfDate" type="date" required />
+          </label>
+          <label class="ev-field">
+            <span data-i18n="fTime">Time</span>
+            <input id="hfTime" required placeholder="e.g., 6:00 AM" />
+          </label>
+        </div>
+        <label class="ev-field">
+          <span data-i18n="fDesc">Short Description</span>
+          <textarea id="hfDesc" rows="2" required placeholder="Who is it for &amp; what happens?"></textarea>
+        </label>
+        <div class="ev-dlg-actions">
+          <button type="submit" class="ev-btn ev-btn-primary" data-i18n="btnPublish">Publish to Board</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="evToast" class="ev-toast" role="status" aria-live="polite"></div>
+
+  <script src="events-data.js"></script>
+  <script src="events.js"></script>
+</body>
+</html>
