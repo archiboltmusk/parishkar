@@ -670,14 +670,15 @@
       return;
     }
     try {
-      const [mplads, pc35, leaders, affidavits, officials] = await Promise.all([
+      const [mplads, pc35, leaders, affidavits, officials, bdoExtra] = await Promise.all([
         fetch("places/wb_mplads.json").then((r) => r.json()),
         fetch("places/mplads/pc-35.json").then((r) => r.json()),
         fetch("places/wb_leaders.json").then((r) => r.json()),
         fetch("places/wb_affidavits.json").then((r) => r.json()),
-        fetch("places/wb_officials.json").then((r) => r.json())
+        fetch("places/wb_officials.json").then((r) => r.json()),
+        fetch("places/purulia_bdo_extra.json").then((r) => r.json()).catch(() => ({ bdo: {} }))
       ]);
-      liveData = { mplads, pc35, leaders, affidavits, officials };
+      liveData = { mplads, pc35, leaders, affidavits, officials, bdoExtra };
       renderPeopleAndMplads();
     } catch (err) {
       const box = $("mpladsLive");
@@ -919,7 +920,7 @@
         `;
         grid.appendChild(dmCard);
       }
-      const bdos = offPur.bdo || {};
+      const bdos = { ...(liveData.bdoExtra && liveData.bdoExtra.bdo ? liveData.bdoExtra.bdo : {}), ...(offPur.bdo || {}) };
       Object.keys(bdos).sort().forEach((blk) => {
         const b = bdos[blk];
         const card = document.createElement("article");
@@ -929,12 +930,12 @@
           <h3>${b.name}</h3>
           <div class="person-role">${lang === "en" ? `Block Development Officer, ${blk}` : `ব্লক উন্নয়ন আধিকারিক, ${blk}`}</div>
           <div class="person-meta">
-            <span>📞 <a href="tel:${b.phone}">${b.phone}</a></span>
-            <span>✉️ <a href="mailto:${b.email}">${b.email}</a></span>
+            ${b.phone ? `<span>📞 <a href="tel:${b.phone}">${b.phone}</a></span>` : ""}
+            ${b.email ? `<span>✉️ <a href="mailto:${b.email}">${b.email}</a></span>` : ""}
           </div>
           <div class="person-actions">
-            <a class="btn btn-ghost btn-small" href="tel:${b.phone}">${lang === "en" ? "Call" : "কল"}</a>
-            <a class="btn btn-ghost btn-small" href="mailto:${b.email}">${lang === "en" ? "Email" : "ইমেইল"}</a>
+            ${b.phone ? `<a class="btn btn-ghost btn-small" href="tel:${b.phone}">${lang === "en" ? "Call" : "কল"}</a>` : ""}
+            ${b.email ? `<a class="btn btn-ghost btn-small" href="mailto:${b.email}">${lang === "en" ? "Email" : "ইমেইল"}</a>` : ""}
           </div>
         `;
         grid.appendChild(card);

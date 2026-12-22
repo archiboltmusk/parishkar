@@ -1,0 +1,18 @@
+{
+  "checked": "2026-12-22",
+  "source": "https://www.puruliazillaparishad.in",
+  "note": "Supplemental Purulia BDO directory covering blocks absent from places/wb_officials.json (source: puruliazillaparishad.in; Purulia I office landline via puruliaonline.in).",
+  "bdo": {
+    "Kashipur": { "name": "Smt. Saswati Das, WBCS (Exe)", "phone": "03251246238", "email": "" },
+    "Manbazar I": { "name": "Shri Monoj Kumar Pahari, WBCS (Exe)", "phone": "03253255209", "email": "" },
+    "Manbazar II": { "name": "Janab Golam Gosal Azam, WBCS (Exe)", "phone": "03253252286", "email": "" },
+    "Neturia": { "name": "Shri Ajoy Kr. Samanta, WBCS (Exe)", "phone": "03251264050", "email": "" },
+    "Para": { "name": "Shri Goutam Mondal, WBCS (Exe)", "phone": "03251266234", "email": "" },
+    "Puncha": { "name": "Shri Anindya Bhattacharyya, WBCS (Exe)", "phone": "03253259207", "email": "" },
+    "Purulia I": { "name": "Shri Aniruddha Ghosh, WBCS (Exe)", "phone": "03252222893", "email": "" },
+    "Purulia II": { "name": "Shri Bijoy Giri, WBCS (Exe)", "phone": "03252222790", "email": "" },
+    "Raghunathpur I": { "name": "Smt. Milan Debghoria, WBCS (Exe)", "phone": "03251255278", "email": "" },
+    "Raghunathpur II": { "name": "Shri Anamitra Som, WBCS (Exe)", "phone": "03251262393", "email": "" },
+    "Santuri": { "name": "Shri Ranjan Hait, WBCS (Exe)", "phone": "03251203090", "email": "" }
+  }
+}

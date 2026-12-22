@@ -22,6 +22,9 @@ create index if not exists idx_rti_replies_category on public.rti_replies (categ
 
 alter table public.rti_replies enable row level security;
 
+-- Table-level grants required for PostgREST / Supabase anon & authenticated roles (RLS still enforces row rules).
+grant select, insert on public.rti_replies to anon, authenticated;
+
 -- Public can ONLY read approved public records.
 drop policy if exists "Public can view approved RTI replies" on public.rti_replies;
 create policy "Public can view approved RTI replies"

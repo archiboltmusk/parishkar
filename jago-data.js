@@ -127,7 +127,7 @@ window.JAGO_DATA = {
       loadingLive: "Loading live Purulia MPLADS & official records…",
       tabMp: "MP (Lok Sabha)",
       tabMla: "9 MLAs (Vidhan Sabha)",
-      tabBdo: "DM & BDOs (Phone & Email)",
+      tabBdo: "DM & All 20 BDOs",
       tabLocal: "Municipality & GP"
     },
     bn: {
@@ -257,7 +257,7 @@ window.JAGO_DATA = {
       loadingLive: "পুরুলিয়ার লাইভ MPLADS ও সরকারি তথ্য লোড হচ্ছে…",
       tabMp: "সাংসদ (MP)",
       tabMla: "৯ জন বিধায়ক (MLA)",
-      tabBdo: "DM ও BDO (ফোন ও ইমেইল)",
+      tabBdo: "DM ও ২০ জন BDO",
       tabLocal: "পুরসভা ও পঞ্চায়েত"
     }
   },
