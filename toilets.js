@@ -55,10 +55,74 @@
     .eq('category', 'toilet').eq('is_duplicate', false).order('created_at', { ascending: false }).limit(500);
   if (error){ list.innerHTML = '<li>Could not load the reported toilets. Please try again later.</li>'; return; }
   const rows = (data || []).filter(inPlace);
+
+  // Live KPI summary strip
+  const countOpen = rows.filter(r => r.status === 'open' || !r.status).length;
+  const countClaimed = rows.filter(r => r.status === 'claimed').length;
+  const countFixed = rows.filter(r => r.status === 'resolved').length;
+  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+  setText('tl-kpi-total', rows.length);
+  setText('tl-kpi-open', countOpen);
+  setText('tl-kpi-claimed', countClaimed);
+  setText('tl-kpi-fixed', countFixed);
+
+  // Status filter counts
+  const counts = { all: rows.length, open: countOpen, claimed: countClaimed, resolved: countFixed };
+  const labels = { all: 'All', open: 'Unresolved', claimed: 'Verifying', resolved: 'Verified fixed' };
+  document.querySelectorAll('#tl-filters .tl-chip').forEach(btn => {
+    const st = btn.getAttribute('data-status');
+    if (st && labels[st]) btn.textContent = `${labels[st]} (${counts[st] || 0})`;
+  });
+
   const where = r => r.landmark || (r.ward_no ? `Ward ${r.ward_no}` : r.block_name ? `${r.block_name} block` : NAME);
   const seen = r => { const n = 1 + (r.upvotes || 0); return `${n} ${n === 1 ? 'person' : 'people'} reported it`; };
-  list.innerHTML = rows.length
-    ? rows.map(r => `<li><a href="kasa.html?report=${encodeURIComponent(r.id)}">${esc(where(r))}</a> · ${esc(seen(r))} · first reported ${esc(fmt(r.created_at))}${r.status === 'resolved' ? ' · fixed' : ''}</li>`).join('')
-    : '<li>No public toilet reported yet. Be the first: if one near you is locked, dry or unusable, report it.</li>';
+  const badge = r => {
+    if (r.status === 'resolved') return '<span class="tl-badge tl-badge-resolved">Verified fixed</span>';
+    if (r.status === 'claimed') return '<span class="tl-badge tl-badge-claimed">Verifying</span>';
+    return '<span class="tl-badge tl-badge-open">Unresolved</span>';
+  };
+
+  let activeStatus = 'all';
+  let query = '';
+
+  function render() {
+    const q = query.trim().toLowerCase();
+    const filtered = rows.filter(r => {
+      const st = r.status || 'open';
+      if (activeStatus !== 'all' && st !== activeStatus) return false;
+      if (!q) return true;
+      const hay = `${r.landmark || ''} ${r.ward_no ? 'ward ' + r.ward_no : ''} ${r.block_name || ''} ${r.id || ''}`.toLowerCase();
+      return hay.includes(q);
+    });
+    if (!rows.length) {
+      list.innerHTML = '<li>No public toilet reported yet. Be the first: if one near you is locked, dry or unusable, report it.</li>';
+      return;
+    }
+    if (!filtered.length) {
+      list.innerHTML = '<li>No reported toilets match this filter. Try switching status or clearing the search.</li>';
+      return;
+    }
+    list.innerHTML = filtered.map(r => (
+      `<li>` +
+        `<span class="ws-dumps-meta">${badge(r)}<strong>${esc(where(r))}</strong> · ${esc(seen(r))} · first reported ${esc(fmt(r.created_at))}</span>` +
+        `<span class="ws-dumps-links"><a href="kasa.html?report=${encodeURIComponent(r.id)}">Map →</a><a href="case.html?id=${encodeURIComponent(r.id)}">Track Case →</a></span>` +
+      `</li>`
+    )).join('');
+  }
+
+  document.querySelectorAll('#tl-filters .tl-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeStatus = btn.getAttribute('data-status') || 'all';
+      document.querySelectorAll('#tl-filters .tl-chip').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      render();
+    });
+  });
+
+  const searchEl = document.getElementById('tl-search');
+  if (searchEl) {
+    searchEl.addEventListener('input', () => { query = searchEl.value; render(); });
+  }
+
+  render();
 
 })();

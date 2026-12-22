@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://archiboltmusk.github.io/parishkar/toilets.html">
 <link rel="canonical" href="https://archiboltmusk.github.io/parishkar/toilets.html">
 <meta name="theme-color" content="#0a0805">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23DD3333' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23DD3333' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23DD3333'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%231D70B8' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%231D70B8' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%231D70B8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cnmikcyvyamplbldiivp.supabase.co" crossorigin>
@@ -37,17 +37,43 @@
   .an-footer{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
   .an-footer a{color:var(--amber);}
   @media(max-width:600px){.an-card{padding:1.1rem 1rem;}}
-  .ws-status{display:inline-block;margin-top:.6rem;font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:.2rem .5rem;border-radius:3px;border:1px solid rgba(221,51,51,.45);color:var(--amber);}
-  .ws-rti{margin-top:.8rem;white-space:pre-wrap;font-size:.86rem;line-height:1.6;background:rgba(var(--cream-rgb),.03);border:1px solid var(--border);border-radius:4px;padding:1rem;color:var(--text-hi);}
-  .ws-btn{margin-top:.8rem;background:var(--pk-cta-bg,var(--amber));color:#ffffff;border:0;border-radius:999px;padding:.6rem 1.15rem;font:inherit;font-weight:700;cursor:pointer;}
+  .tl-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1.4rem;}
+  @media(max-width:720px){.tl-kpi{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .tl-kpi-card{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.1rem 1.25rem;}
+  .tl-kpi-n{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;line-height:1.1;color:var(--pk-text,var(--cream));font-variant-numeric:tabular-nums;}
+  .tl-kpi-n.is-accent{color:var(--pk-accent,#1D70B8);}
+  .tl-kpi-n.is-green{color:#15803d;}
+  [data-theme="dark"] .tl-kpi-n.is-green{color:#4ade80;}
+  .tl-kpi-l{margin-top:.35rem;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--pk-text-muted,var(--text-md));}
+  .tl-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1rem;}
+  .tl-filters{display:flex;flex-wrap:wrap;gap:.45rem;}
+  .tl-chip{background:var(--pk-surface-alt,rgba(var(--cream-rgb),.04));color:var(--pk-text,var(--text-hi));border:1px solid var(--pk-border,var(--border));border-radius:999px;padding:.4rem .85rem;font-size:.84rem;font-weight:600;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease;}
+  .tl-chip:hover{border-color:var(--pk-accent,#1D70B8);color:var(--pk-accent,#1D70B8);}
+  .tl-chip[aria-pressed="true"]{background:var(--pk-accent,#1D70B8);border-color:var(--pk-accent,#1D70B8);color:#ffffff;}
+  .tl-search{margin-left:auto;min-width:210px;flex:1 1 210px;max-width:320px;padding:.46rem .85rem;border-radius:10px;border:1px solid var(--pk-border,var(--border));background:var(--pk-bg-strong,transparent);color:var(--pk-text,var(--text-hi));font:inherit;font-size:.88rem;}
+  .tl-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin-top:1.1rem;}
+  .tl-btn-sec{display:inline-flex;align-items:center;gap:.35rem;padding:.58rem 1.05rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface-alt,transparent);color:var(--pk-text,var(--text-hi)) !important;font-size:.88rem;font-weight:600;text-decoration:none;}
+  .tl-btn-sec:hover{border-color:var(--pk-accent,#1D70B8);color:var(--pk-accent,#1D70B8) !important;}
+  .tl-badge{display:inline-block;padding:.14rem .52rem;border-radius:999px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;margin-right:.45rem;}
+  .tl-badge-open{background:rgba(217,119,6,.14);color:#b45309;}
+  [data-theme="dark"] .tl-badge-open{background:rgba(245,158,11,.2);color:#fbbf24;}
+  .tl-badge-claimed{background:rgba(29,112,184,.14);color:#1D70B8;}
+  [data-theme="dark"] .tl-badge-claimed{background:rgba(96,165,250,.2);color:#93c5fd;}
+  .tl-badge-resolved{background:rgba(21,128,61,.14);color:#15803d;}
+  [data-theme="dark"] .tl-badge-resolved{background:rgba(74,222,128,.18);color:#4ade80;}
+  .ws-status{display:inline-block;margin-top:.6rem;font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:.2rem .5rem;border-radius:999px;border:1px solid var(--pk-accent,#1D70B8);color:var(--pk-accent,#1D70B8);}
+  .ws-rti{margin-top:.8rem;white-space:pre-wrap;font-size:.86rem;line-height:1.6;background:rgba(var(--cream-rgb),.03);border:1px solid var(--border);border-radius:10px;padding:1rem;color:var(--text-hi);}
+  .ws-btn{display:inline-flex;align-items:center;gap:.35rem;background:var(--pk-cta-bg,var(--amber));color:#ffffff;border:0;border-radius:999px;padding:.6rem 1.15rem;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;}
   .an-card a.ws-btn,.ws-src a.ws-btn,.ws-dumps a.ws-btn{color:#ffffff;}
   .ws-src{margin-top:.5rem;font-size:.8rem;color:var(--text-lo);}
-  .ws-src a,.an-card a{color:var(--amber);}
-  .ws-map{margin-top:1rem;height:340px;border-radius:6px;overflow:hidden;border:1px solid var(--border);}
-  .ws-dumps{list-style:none;margin-top:.8rem;}
-  .ws-dumps li{padding:.55rem 0;border-bottom:1px solid var(--border);color:var(--text-md);font-size:.9rem;}
-  .ws-dumps a{color:var(--amber);}
-  a.ws-btn{display:inline-block;text-decoration:none;}
+  .ws-src a,.an-card a{color:var(--pk-accent,var(--amber));}
+  .ws-map{margin-top:1rem;height:340px;border-radius:12px;overflow:hidden;border:1px solid var(--border);}
+  .ws-dumps{list-style:none;margin-top:.9rem;padding:0;}
+  .ws-dumps li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem 1rem;padding:.7rem 0;border-bottom:1px solid var(--border);color:var(--text-md);font-size:.9rem;}
+  .ws-dumps-meta{min-width:0;}
+  .ws-dumps-links{display:inline-flex;align-items:center;gap:.75rem;flex-shrink:0;font-size:.84rem;font-weight:600;}
+  .ws-dumps a{color:var(--pk-accent,var(--amber));text-decoration:none;}
+  .ws-dumps a:hover{text-decoration:underline;}
   .maplibregl-popup-content{background:var(--pk-bg-strong,#14100b);color:var(--pk-text,#f0e6d0);border:1px solid var(--pk-border,rgba(var(--cream-rgb),.15));border-radius:12px;}
   .maplibregl-popup-content a{color:var(--pk-accent,#1D70B8);}
   .maplibregl-popup-tip{display:none;}
@@ -77,13 +103,32 @@
     </div>
   </div>
 
+  <section class="tl-kpi" id="tl-kpi" aria-label="Public toilet report summary">
+    <div class="tl-kpi-card"><div class="tl-kpi-n" id="tl-kpi-total">—</div><div class="tl-kpi-l">Reported toilets</div></div>
+    <div class="tl-kpi-card"><div class="tl-kpi-n is-accent" id="tl-kpi-open">—</div><div class="tl-kpi-l">Unresolved</div></div>
+    <div class="tl-kpi-card"><div class="tl-kpi-n" id="tl-kpi-claimed">—</div><div class="tl-kpi-l">Verifying fix</div></div>
+    <div class="tl-kpi-card"><div class="tl-kpi-n is-green" id="tl-kpi-fixed">—</div><div class="tl-kpi-l">Verified fixed</div></div>
+  </section>
+
   <div class="an-grid">
     <section class="an-card an-span" id="tl-toilets">
       <h2>Reported by residents</h2>
       <p class="an-card-sub">Found a public toilet that's locked, dry, unclean or otherwise unusable? Report it as <strong>🚻 Public toilet</strong>: a live photo and your location, confirmed by others on the spot like every report. Once it's genuinely fixed, anyone can confirm that too.</p>
-      <p><a href="kasa.html?category=toilet">See the reported toilets on the report map →</a></p>
+      <div class="tl-toolbar">
+        <div class="tl-filters" id="tl-filters" role="group" aria-label="Filter reported toilets by status">
+          <button type="button" class="tl-chip" data-status="all" aria-pressed="true">All</button>
+          <button type="button" class="tl-chip" data-status="open" aria-pressed="false">Unresolved</button>
+          <button type="button" class="tl-chip" data-status="claimed" aria-pressed="false">Verifying</button>
+          <button type="button" class="tl-chip" data-status="resolved" aria-pressed="false">Verified fixed</button>
+        </div>
+        <input type="search" id="tl-search" class="tl-search" placeholder="Filter by ward, block or landmark…" aria-label="Filter reported toilets">
+      </div>
       <ul class="ws-dumps" id="tl-list"><li>Loading…</li></ul>
-      <a class="ws-btn" href="kasa.html?report=new&amp;category=toilet" id="tl-report">🚻 Report a public toilet</a>
+      <div class="tl-actions">
+        <a class="ws-btn" href="kasa.html?report=new&amp;category=toilet" id="tl-report">🚻 Report a broken or locked toilet</a>
+        <a class="tl-btn-sec" href="kasa.html?category=toilet">🗺️ Open toilet map layer</a>
+        <a class="tl-btn-sec" href="case.html">🔍 Track a Case ID</a>
+      </div>
     </section>
 
     <section class="an-card an-span" id="tl-rti">
@@ -119,6 +164,8 @@ Date:</div>
 
   <div class="an-footer">
     <a href="kasa.html">Report map</a>
+    <a href="case.html">Track Case</a>
+    <a href="escalate.html">Escalate</a>
     <a href="analytics.html">Analytics</a>
     <a href="waste.html">Where the waste goes</a>
     <a href="changelog.html">What's new</a>
