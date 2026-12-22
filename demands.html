@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purulia Citizen Charter &amp; Demands — Parishkar</title>
+  <meta name="description" content="A formal, non-partisan, point-by-point Charter of Demands for Purulia district — detailing exact baseline gaps, technical specifications, responsible offices, measurable KPIs, funding mechanisms, and timelines." />
+  <link rel="canonical" href="https://archiboltmusk.github.io/parishkar/demands.html" />
+  <meta name="theme-color" content="#0a0805" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demands.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a href="jago.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span data-i18n="brand">PURULIA DEMANDS CHARTER</span>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="jago.html" data-i18n="navJago">Jago Purulia</a>
+        <a href="jago.html#people" data-i18n="navPeople">MP / MLA / BDOs</a>
+        <a href="rti.html" data-i18n="navRti">RTI Helper</a>
+        <a href="kasa.html" data-i18n="navMap">Live Map</a>
+        <a href="index.html" data-i18n="navHome">Parishkar</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn" id="langToggle"><span id="langLabel">বাংলা</span></button>
+        <button type="button" class="pill-btn pill-primary" id="printBtn" data-i18n="btnPrint">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Memorandum Header -->
+    <section class="memo-head">
+      <p class="eyebrow" data-i18n="eyebrow">OFFICIAL-FORMAT CITIZEN MEMORANDUM · NON-PARTISAN</p>
+      <h1 class="memo-title" data-i18n="title">Charter of Demands for Purulia District</h1>
+      <p class="memo-sub" data-i18n="sub">
+        A point-by-point, evidence-backed list of what residents across Purulia’s towns and 20 blocks are asking from elected representatives and government departments — complete with exact deliverables, measurable KPIs, funding paths, and timelines.
+      </p>
+
+      <div class="memo-meta-grid">
+        <div class="meta-box">
+          <span data-i18n="metaToLbl">Addressed To</span>
+          <strong data-i18n="metaToVal">MP (PC-35), 9 MLAs, DM, SDOs, BDOs, Municipalities, Gram Panchayats, WBPCB &amp; WBSEDCL</strong>
+        </div>
+        <div class="meta-box">
+          <span data-i18n="metaJurisLbl">Jurisdiction</span>
+          <strong data-i18n="metaJurisVal">Purulia District, West Bengal (Urban Wards &amp; Rural Blocks)</strong>
+        </div>
+        <div class="meta-box">
+          <span data-i18n="metaTypeLbl">Document Basis</span>
+          <strong data-i18n="metaTypeVal">Public Data (NGT, WBPCB, PMKSY, JJM, MPLADS, purulia.gov.in)</strong>
+        </div>
+      </div>
+
+      <div class="memo-actions no-print">
+        <button type="button" class="btn btn-primary" id="downloadTxtBtn" data-i18n="btnDownloadTxt">Download Full Memorandum (.txt)</button>
+        <button type="button" class="btn btn-ghost" id="copyAllBtn" data-i18n="btnCopySummary">Copy Executive Summary</button>
+        <a class="btn btn-ghost" href="jago.html#people" data-i18n="btnContacts">View Official Contacts →</a>
+      </div>
+    </section>
+
+    <!-- KPI Summary Strip -->
+    <section class="kpi-strip" id="kpiStrip" aria-label="Charter summary metrics"></section>
+
+    <!-- Filters -->
+    <section class="filter-section no-print" aria-label="Filter demands">
+      <div class="filter-row">
+        <span class="filter-lbl" data-i18n="filterOwner">Department / Tier</span>
+        <div class="filter-chips" id="ownerFilters"></div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-lbl" data-i18n="filterTime">Target Timeline</span>
+        <div class="filter-chips" id="timeFilters"></div>
+      </div>
+    </section>
+
+    <!-- Demands List -->
+    <section class="demands-list" id="demandsList" aria-live="polite"></section>
+
+    <!-- Formal Print Signatory Block -->
+    <section class="signoff">
+      <h2 data-i18n="signTitle">Submission &amp; Acknowledgement Block (For Printed Memoranda)</h2>
+      <p data-i18n="signDesc">Citizens, youth clubs, SHGs, student groups, and village committees may print this charter, attach local photos/signatures, and submit to the BDO, Municipal Chairperson, DM Office, MLA, or MP Office.</p>
+      <div class="sign-grid">
+        <div class="sign-line"><span data-i18n="signSubmitted">Submitted By (Name / Group / Ward / Block)</span></div>
+        <div class="sign-line"><span data-i18n="signPhone">Contact Phone / Email</span></div>
+        <div class="sign-line"><span data-i18n="signDate">Date &amp; Receiving Office Stamp</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <p data-i18n="footerNote">
+        Published independently via <a href="index.html">Parishkar Bengal</a> · Non-partisan public interest charter · Pair with <a href="rti.html">RTI Helper</a> and <a href="kasa.html">GPS Reporting Map</a>.
+      </p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="demands-data.js"></script>
+  <script src="demands.js"></script>
+</body>
+</html>
