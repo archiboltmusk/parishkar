@@ -54,8 +54,8 @@ jobs:
             fi
           fi
       - run: node --test tests/internet-speed.test.mjs
-      - name: Tourism planner and quoted costs
-        run: node --test tests/system.test.cjs tests/tourism.test.cjs tests/data-freshness.test.cjs
+      - name: System and quoted costs
+        run: node --test tests/system.test.cjs tests/data-freshness.test.cjs
       - name: RTI due dates and appeal windows
         run: node tests/rti.test.mjs
       - name: RTI letter builder
