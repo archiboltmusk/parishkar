@@ -1,8 +1,5 @@
 name: Apply unified place system
 on:
-  push:
-    branches: [main]
-    paths: ['supabase/migrations/*_unified_place_system.sql', 'supabase/migrations/*_system_telemetry.sql', 'supabase/migrations/*_system_directory.sql', '.github/workflows/system-upgrade-deploy.yml']
   workflow_dispatch:
 permissions:
   contents: read

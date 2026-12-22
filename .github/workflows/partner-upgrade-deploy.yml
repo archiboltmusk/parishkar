@@ -1,10 +1,5 @@
 name: Apply partner evidence upgrade
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'supabase/migrations/20261115120000_partner_evidence_completion.sql'
-      - '.github/workflows/partner-upgrade-deploy.yml'
   workflow_dispatch:
 permissions:
   contents: read

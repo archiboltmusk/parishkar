@@ -1,7 +1,7 @@
 name: Place dependency and follow-up maintenance
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: read
