@@ -1,12 +1,14 @@
-/* Unified Apple Liquid Glass App Shell for all Parishkar subpages.
- * Provides consistent top navigation, theme toggle, grouped More drawer,
- * and floating mobile bottom tab bar across every page.
+/* Unified Apple Liquid Glass App Shell & Tabbed Hub System for Parishkar.
+ * Provides consistent top navigation, active-hub segmented pill bar,
+ * synced Light/Dark toggle, streamlined More drawer, floating mobile
+ * bottom tab bar, and loading/card polish across all subpages.
  */
 
 :root {
   --ps-bg: rgba(248, 246, 242, 0.84);
   --ps-bg-strong: rgba(250, 248, 244, 0.94);
   --ps-surface: rgba(255, 255, 255, 0.72);
+  --ps-surface-alt: rgba(26, 20, 16, 0.045);
   --ps-border: rgba(26, 20, 16, 0.12);
   --ps-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.82), inset 0 -1px 0 rgba(26, 20, 16, 0.04);
   --ps-shadow: 0 10px 30px rgba(26, 20, 16, 0.11), 0 2px 6px rgba(26, 20, 16, 0.06);
@@ -23,7 +25,8 @@
 [data-theme="dark"] {
   --ps-bg: rgba(18, 14, 10, 0.78);
   --ps-bg-strong: rgba(22, 18, 13, 0.92);
-  --ps-surface: rgba(32, 26, 20, 0.72);
+  --ps-surface: rgba(32, 26, 20, 0.76);
+  --ps-surface-alt: rgba(255, 255, 255, 0.06);
   --ps-border: rgba(255, 255, 255, 0.14);
   --ps-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.28);
   --ps-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.28);
@@ -179,9 +182,158 @@ body.ps-mounted > header.ad-header > a.ad-back {
   transform: scale(0.95);
 }
 
-/* Move page-lang.js switcher cleanly inside the shell */
 .ps-actions .pl-lang {
   margin-right: 0 !important;
+}
+
+/* ── Segmented Hub Sub-Navigation Strip ── */
+.ps-hub-bar {
+  position: sticky;
+  top: 54px;
+  z-index: 80;
+  background: var(--ps-bg);
+  border-bottom: 1px solid var(--ps-border);
+  font-family: var(--ps-font);
+}
+
+.ps-hub-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px clamp(12px, 3vw, 28px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ps-hub-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.ps-hub-kicker {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ps-text-muted);
+  padding-right: 8px;
+  margin-right: 2px;
+  border-right: 1px solid var(--ps-border);
+  white-space: nowrap;
+}
+
+.ps-hub-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ps-text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.15s var(--ps-spring);
+}
+
+.ps-hub-tab:hover {
+  color: var(--ps-text);
+  background: var(--ps-surface-alt);
+}
+
+.ps-hub-tab[aria-current="page"] {
+  background: var(--ps-surface);
+  color: var(--ps-accent);
+  border-color: var(--ps-border);
+  box-shadow: var(--ps-highlight), 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.ps-hub-tab:active {
+  transform: scale(0.96);
+}
+
+/* ── Contextual Action Bar (e.g. Case -> Escalate / RTI / Helplines) ── */
+.ps-action-strip {
+  max-width: 960px;
+  margin: 1.5rem auto 2.5rem;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-border);
+  box-shadow: var(--ps-highlight), var(--ps-shadow);
+  font-family: var(--ps-font);
+  color: var(--ps-text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ps-action-strip-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.ps-action-strip-sub {
+  font-size: 12px;
+  color: var(--ps-text-muted);
+  margin: 2px 0 0;
+}
+
+.ps-action-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ps-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--ps-border);
+  background: var(--ps-bg-strong);
+  color: var(--ps-text);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: border-color 0.16s ease, transform 0.15s var(--ps-spring);
+}
+
+.ps-action-pill:hover {
+  border-color: var(--ps-accent);
+  color: var(--ps-accent);
+}
+
+.ps-action-pill:active {
+  transform: scale(0.95);
+}
+
+/* ── Shimmer Loading Skeleton Polish ── */
+@keyframes psShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.mp-loading,
+.of-empty:empty {
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: linear-gradient(90deg, var(--ps-surface-alt) 25%, var(--ps-surface) 50%, var(--ps-surface-alt) 75%);
+  background-size: 200% 100%;
+  animation: psShimmer 1.6s ease-in-out infinite;
+  border: 1px solid var(--ps-border);
+  color: var(--ps-text-muted);
+  font-size: 14px;
 }
 
 /* ── Slide-Out Grouped Liquid Glass Drawer ── */
@@ -239,10 +391,54 @@ body.ps-mounted > header.ad-header > a.ad-back {
 .ps-drawer-body {
   flex: 1;
   overflow-y: auto;
-  padding: 12px 14px calc(24px + env(safe-area-inset-bottom));
+  padding: 14px 14px calc(24px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.ps-hub-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.ps-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  text-decoration: none;
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-border);
+  box-shadow: var(--ps-highlight);
+  color: var(--ps-text);
+  transition: transform 0.15s var(--ps-spring), border-color 0.15s ease;
+}
+
+.ps-hub-card:hover {
+  border-color: var(--ps-accent);
+}
+
+.ps-hub-card:active {
+  transform: scale(0.96);
+}
+
+.ps-hub-card-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.ps-hub-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.ps-hub-card-sub {
+  font-size: 11px;
+  color: var(--ps-text-muted);
+  line-height: 1.3;
 }
 
 .ps-group-label {
@@ -306,12 +502,13 @@ body.ps-mounted > header.ad-header > a.ad-back {
 }
 
 @media (max-width: 767px) {
-  .ps-links {
+  .ps-links,
+  .ps-cta {
     display: none;
   }
 
-  .ps-cta {
-    display: none;
+  .ps-hub-bar {
+    top: 52px;
   }
 
   body.ps-mounted {
@@ -383,6 +580,7 @@ body.ps-mounted > header.ad-header > a.ad-back {
 /* ── Backdrop Blur (GPU-guarded) ── */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .ps-nav,
+  .ps-hub-bar,
   .ps-drawer,
   .ps-tabs {
     -webkit-backdrop-filter: var(--ps-blur);
@@ -393,6 +591,7 @@ body.ps-mounted > header.ad-header > a.ad-back {
 /* ── Accessibility ── */
 @media (prefers-reduced-transparency: reduce) {
   .ps-nav,
+  .ps-hub-bar,
   .ps-drawer,
   .ps-tabs {
     -webkit-backdrop-filter: none !important;
@@ -403,18 +602,25 @@ body.ps-mounted > header.ad-header > a.ad-back {
 
 @media (prefers-reduced-motion: reduce) {
   .ps-nav,
+  .ps-hub-tab,
   .ps-drawer,
   .ps-backdrop,
   .ps-tab,
   .ps-link,
   .ps-icon-btn,
-  .ps-cta {
+  .ps-cta,
+  .ps-hub-card,
+  .ps-action-pill,
+  .mp-loading {
     transition: none !important;
+    animation: none !important;
   }
 }
 
 @media print {
   .ps-nav,
+  .ps-hub-bar,
+  .ps-action-strip,
   .ps-tabs,
   .ps-drawer,
   .ps-backdrop {
