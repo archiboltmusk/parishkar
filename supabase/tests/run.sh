@@ -10,7 +10,13 @@ for db in kasa_legacy kasa_fresh; do
   $P -d $db -f tests/supabase_stub.sql >/dev/null
   if [ $db = kasa_legacy ]; then $P -d $db -f tests/legacy_schema.sql >/dev/null; fi
   for pass in 1 2; do
-    for m in migrations/*.sql; do $P -d $db -f "$m" >/dev/null 2>&1; done
+    for m in migrations/*.sql; do
+      if ! err_out=$($P -d $db -f "$m" 2>&1); then
+        echo "Migration failed ($db pass $pass): $m" >&2
+        echo "$err_out" >&2
+        exit 1
+      fi
+    done
   done
   if [ $db = kasa_fresh ]; then
     # Fresh projects have no legacy rows; seed one so the suite's first lookup works.

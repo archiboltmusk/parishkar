@@ -103,15 +103,24 @@
     const status = $("formStatus");
     if (SUPABASE_ANON) {
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/rti_replies`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/kasa_submit_rti_reply`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             apikey: SUPABASE_ANON,
-            Authorization: `Bearer ${SUPABASE_ANON}`,
-            Prefer: "return=minimal"
+            Authorization: `Bearer ${SUPABASE_ANON}`
           },
-          body: JSON.stringify(row)
+          body: JSON.stringify({
+            p_category: row.category,
+            p_block_or_ac: row.block_or_ac,
+            p_title: row.title,
+            p_office_replied: row.office_replied,
+            p_reply_date: row.reply_date || null,
+            p_amount_sanctioned_inr: row.amount_sanctioned_inr,
+            p_amount_spent_inr: row.amount_spent_inr,
+            p_summary: row.summary,
+            p_proof_url: row.proof_url
+          })
         });
         if (res.ok) {
           status.textContent = "Submitted to moderation queue! It will appear publicly once verified.";
