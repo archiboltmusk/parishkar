@@ -1,0 +1,412 @@
+(function () {
+  const DATA = window.JAGO_DATA;
+  let lang = localStorage.getItem("jago_lang") || "en";
+  let activeCategory = "all";
+  let activeGap = null;
+  let quizIndex = 0;
+  let quizScore = 0;
+  let quizAnswered = false;
+  let voterState = JSON.parse(localStorage.getItem("jago_voter") || "[]");
+  let pledgeState = JSON.parse(localStorage.getItem("jago_pledge") || "[]");
+
+  const $ = (id) => document.getElementById(id);
+
+  function t(key) {
+    return (DATA.ui[lang] && DATA.ui[lang][key]) || DATA.ui.en[key] || key;
+  }
+
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => toast(t("copied")));
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      toast(t("copied"));
+    }
+  }
+
+  function applyStaticI18n() {
+    document.documentElement.lang = lang;
+    $("langLabel").textContent = lang === "en" ? "বাংলা" : "English";
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      const val = t(key);
+      if (val.includes("<")) {
+        el.innerHTML = val;
+      } else {
+        el.textContent = val;
+      }
+    });
+  }
+
+  function renderFilters() {
+    const bar = $("gapFilters");
+    bar.innerHTML = "";
+    DATA.categories.forEach((cat) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip-btn" + (activeCategory === cat.id ? " active" : "");
+      btn.textContent = cat[lang];
+      btn.setAttribute("aria-pressed", activeCategory === cat.id ? "true" : "false");
+      btn.addEventListener("click", () => {
+        activeCategory = cat.id;
+        renderFilters();
+        renderGaps();
+      });
+      bar.appendChild(btn);
+    });
+  }
+
+  function renderGaps() {
+    const grid = $("gapGrid");
+    grid.innerHTML = "";
+    const items = activeCategory === "all"
+      ? DATA.gaps
+      : DATA.gaps.filter((g) => g.category === activeCategory);
+
+    items.forEach((g) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gap-card";
+      btn.innerHTML = `
+        <div class="gap-card-top">
+          <span class="tag">${g.tag[lang]}</span>
+        </div>
+        <h3 class="gap-card-title">${g.title[lang]}</h3>
+        <p class="gap-card-contrast"><strong>${t("lblToday")}:</strong> ${g.now[lang]}</p>
+        <p class="gap-card-goal"><strong>${lang === "en" ? "Possible" : "সম্ভব"}:</strong> ${g.world[lang]}</p>
+        <span class="gap-card-cta">${t("tapDetail")}</span>
+      `;
+      btn.addEventListener("click", () => openGapDialog(g));
+      grid.appendChild(btn);
+    });
+  }
+
+  function openGapDialog(gap) {
+    activeGap = gap;
+    $("dialogTag").textContent = gap.tag[lang];
+    $("dialogTitle").textContent = gap.title[lang];
+    $("dialogNow").textContent = gap.now[lang];
+    $("dialogWorld").textContent = gap.world[lang];
+    $("dialogWhy").textContent = gap.why[lang];
+    $("dialogLink").href = gap.link;
+
+    const ol = $("dialogMoves");
+    ol.innerHTML = "";
+    gap.moves[lang].forEach((m) => {
+      const li = document.createElement("li");
+      li.textContent = m;
+      ol.appendChild(li);
+    });
+
+    const dlg = $("gapDialog");
+    if (typeof dlg.showModal === "function") {
+      dlg.showModal();
+    } else {
+      dlg.setAttribute("open", "");
+    }
+  }
+
+  function renderBudget() {
+    const cr = Number($("budgetSlider").value);
+    $("budgetValue").textContent = lang === "en" ? `₹${cr} Cr` : `₹${cr} কোটি`;
+
+    document.querySelectorAll("[data-budget]").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.budget) === cr);
+    });
+
+    const grid = $("budgetUnits");
+    grid.innerHTML = "";
+    DATA.budgetUnits.forEach((u) => {
+      const qty = Math.floor(cr / u.costCr);
+      const card = document.createElement("div");
+      card.className = "unit-card";
+      card.innerHTML = `
+        <div class="unit-num">${qty.toLocaleString("en-IN")}</div>
+        <div class="unit-name">${u[lang]}</div>
+        <div class="unit-note">${u.note[lang]}</div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function renderVoterChecklist() {
+    const list = $("voterChecklist");
+    list.innerHTML = "";
+    DATA.voterChecks.forEach((item, idx) => {
+      const checked = voterState.includes(idx);
+      const li = document.createElement("li");
+      li.className = "check-item" + (checked ? " checked" : "");
+      li.innerHTML = `
+        <input type="checkbox" id="voter-${idx}" ${checked ? "checked" : ""} />
+        <label for="voter-${idx}">${item[lang]}</label>
+      `;
+      li.querySelector("input").addEventListener("change", (e) => {
+        if (e.target.checked) {
+          if (!voterState.includes(idx)) voterState.push(idx);
+        } else {
+          voterState = voterState.filter((i) => i !== idx);
+        }
+        localStorage.setItem("jago_voter", JSON.stringify(voterState));
+        renderVoterChecklist();
+      });
+      list.appendChild(li);
+    });
+
+    const score = voterState.length;
+    const total = DATA.voterChecks.length;
+    $("voterScoreNum").textContent = `${score} / ${total}`;
+    $("voterProgress").style.width = `${Math.round((score / total) * 100)}%`;
+
+    let verdict = "";
+    if (score <= 2) {
+      verdict = lang === "en" ? "Low accountability — ask hard questions" : "জবাবদিহিতা কম — কঠিন প্রশ্ন করুন";
+    } else if (score <= 4) {
+      verdict = lang === "en" ? "Mixed record — verify with RTI" : "মিশ্র রেকর্ড — RTI করে যাচাই করুন";
+    } else {
+      verdict = lang === "en" ? "Strong citizen accountability" : "শক্তিশালী নাগরিক জবাবদিহিতা";
+    }
+    $("voterVerdict").textContent = verdict;
+  }
+
+  function renderYouth() {
+    const hrs = Number($("hoursSlider").value);
+    $("hoursValue").textContent = lang === "en" ? `${hrs} hrs / day` : `${hrs} ঘণ্টা / দিন`;
+    const yr = Math.round(hrs * 365);
+    const days = Math.round(yr / 24);
+    const half = Math.round(yr / 2);
+
+    $("hoursYear").textContent = yr.toLocaleString("en-IN");
+    $("daysYear").textContent = days.toLocaleString("en-IN");
+    $("redirectHours").textContent = half.toLocaleString("en-IN");
+
+    const box = $("youthRecommendation");
+    if (half < 365) {
+      box.innerHTML = lang === "en"
+        ? `<h3>90-Day Starter Blueprint (${half} hrs/yr)</h3>
+           <p>Enough focused time to break out of drifting and ship real proof of work:</p>
+           <ul>
+             <li>Learn spoken English + clear writing for remote interviews.</li>
+             <li>Finish one practical course (HTML/CSS/JS, Figma, Excel, or Video Editing).</li>
+             <li>Publish 3 small projects publicly — build proof, not just certificates.</li>
+           </ul>`
+        : `<h3>৯০ দিনের স্টার্টার প্ল্যান (${half} ঘণ্টা/বছর)</h3>
+           <p>লক্ষ্যহীন সময় থেকে বেরিয়ে বাস্তব কাজ তৈরির জন্য যথেষ্ট সময়:</p>
+           <ul>
+             <li>রিমোট ইন্টারভিউর জন্য স্পষ্ট ইংরেজি ও লেখা অনুশীলন করুন।</li>
+             <li>১টি ব্যবহারিক দক্ষতা শিখুন (HTML/CSS/JS, Figma, Excel বা ভিডিও এডিটিং)।</li>
+             <li>শুধু সার্টিফিকেট নয়—৩টি ছোট আসল প্রজেক্ট প্রকাশ করুন।</li>
+           </ul>`;
+    } else if (half < 900) {
+      box.innerHTML = lang === "en"
+        ? `<h3>Career-Flip Level (${half} hrs/yr)</h3>
+           <p>That’s more than enough time in one year to qualify for real remote income from Purulia:</p>
+           <ul>
+             <li>Become job-ready in full-stack web dev, UI/UX, data analytics, or digital marketing.</li>
+             <li>Crack NEET-PG / JEE / WBCS / SSC / GATE with disciplined mock reviews.</li>
+             <li>Launch a branded Purulia channel, homestay platform, or agri-product store.</li>
+           </ul>`
+        : `<h3>ক্যারিয়ার বদলের স্তর (${half} ঘণ্টা/বছর)</h3>
+           <p>এক বছরে পুরুলিয়ায় বসেই ভালো আয়ের যোগ্য হওয়ার জন্য যথেষ্ট:</p>
+           <ul>
+             <li>ওয়েব ডেভেলপমেন্ট, UI/UX, ডেটা অ্যানালিটিক্স বা ডিজিটাল মার্কেটিংয়ে দক্ষ হন।</li>
+             <li>নিয়মিত মক টেস্ট ও রিভিশনে বড় পরীক্ষার প্রস্তুতি নিন।</li>
+             <li>পুরুলিয়ার পর্যটন, হোমস্টে বা স্থানীয় পণ্যের নিজস্ব ব্র্যান্ড চালু করুন।</li>
+           </ul>`;
+    } else {
+      box.innerHTML = lang === "en"
+        ? `<h3>Founder &amp; Builder Level (${half} hrs/yr)</h3>
+           <p>Reclaiming this time puts you ahead of 99% of your peer group in 12 months:</p>
+           <ul>
+             <li>Master a rare technical skill AND land international/remote freelance clients.</li>
+             <li>Build an actual startup or agency employing 2–3 friends right here in Purulia.</li>
+             <li>Become the mentor younger students in your town didn’t have.</li>
+           </ul>`
+        : `<h3>ফাউন্ডার ও বিল্ডার স্তর (${half} ঘণ্টা/বছর)</h3>
+           <p>এই সময়টা কাজে লাগালে ১২ মাসেই আপনি ৯৯% মানুষের থেকে এগিয়ে থাকবেন:</p>
+           <ul>
+             <li>দুর্লভ টেকনিক্যাল দক্ষতা আয়ত্ত করে রিমোট/বিদেশি ক্লায়েন্ট পান।</li>
+             <li>পুরুলিয়াতেই ছোট স্টার্টআপ বা এজেন্সি খুলে ২–৩ জন বন্ধুর কর্মসংস্থান করুন।</li>
+             <li>শহরের জুনিয়র ছাত্রদের জন্য সেই মেন্টর হয়ে উঠুন যা আপনি পাননি।</li>
+           </ul>`;
+    }
+  }
+
+  function renderClubs() {
+    const grid = $("clubGrid");
+    grid.innerHTML = "";
+    DATA.clubs.forEach((c) => {
+      const card = document.createElement("article");
+      card.className = "club-card";
+      card.innerHTML = `
+        <span class="club-meta">${c.meta[lang]}</span>
+        <h3 class="club-title">${c.title[lang]}</h3>
+        <p class="club-desc">${c.desc[lang]}</p>
+        <ol class="club-steps">${c.steps[lang].map((s) => `<li>${s}</li>`).join("")}</ol>
+        <button type="button" class="btn btn-ghost btn-small">${lang === "en" ? "Copy WhatsApp Invite" : "WhatsApp ইনভাইট কপি করুন"}</button>
+      `;
+      card.querySelector("button").addEventListener("click", () => copyText(c.msg[lang]));
+      grid.appendChild(card);
+    });
+  }
+
+  function renderQuiz() {
+    const box = $("quizContainer");
+    if (quizIndex >= DATA.quiz.length) {
+      const pct = Math.round((quizScore / DATA.quiz.length) * 100);
+      box.innerHTML = `
+        <div class="quiz-meta">${lang === "en" ? "COMPLETE" : "সম্পূর্ণ"}</div>
+        <h3 class="quiz-q">${lang === "en" ? `You scored ${quizScore} / ${DATA.quiz.length} (${pct}%)` : `আপনার স্কোর ${quizScore} / ${DATA.quiz.length} (${pct}%)`}</h3>
+        <p class="panel-desc">${
+          quizScore >= 4
+            ? (lang === "en" ? "Sharp civic awareness. Now turn knowledge into one real action this week." : "চমৎকার সচেতনতা। এবার জ্ঞানকে এই সপ্তাহে একটি বাস্তব কাজে বদলে দিন।")
+            : (lang === "en" ? "Good start! Share this quiz with friends so more people know their rights and numbers." : "ভালো শুরু! বন্ধুদের সাথে কুইজটি শেয়ার করুন যাতে সবাই নিজের অধিকার জানে।")
+        }</p>
+        <div class="panel-actions">
+          <button type="button" class="btn btn-primary btn-small" id="retryQuiz">${lang === "en" ? "Retake Quiz" : "আবার কুইজ দিন"}</button>
+          <button type="button" class="btn btn-ghost btn-small" id="shareQuiz">${lang === "en" ? "Copy Score for WhatsApp" : "স্কোর WhatsApp-এ কপি করুন"}</button>
+        </div>
+      `;
+      $("retryQuiz").addEventListener("click", () => {
+        quizIndex = 0;
+        quizScore = 0;
+        quizAnswered = false;
+        renderQuiz();
+      });
+      $("shareQuiz").addEventListener("click", () => {
+        copyText(lang === "en"
+          ? `I scored ${quizScore}/${DATA.quiz.length} on the Jago Purulia Civic Awareness Quiz. How well do you know our rights, AQI & public funds?`
+          : `জাগো পুরুলিয়া নাগরিক সচেতনতা কুইজে আমার স্কোর ${quizScore}/${DATA.quiz.length}। আপনি কতটা জানেন?`);
+      });
+      return;
+    }
+
+    const q = DATA.quiz[quizIndex];
+    box.innerHTML = `
+      <div class="quiz-meta">${lang === "en" ? `Question ${quizIndex + 1} of ${DATA.quiz.length}` : `প্রশ্ন ${quizIndex + 1} / ${DATA.quiz.length}`}</div>
+      <h3 class="quiz-q">${q.q[lang]}</h3>
+      <div class="quiz-options" id="quizOpts"></div>
+      <div id="quizFeedback"></div>
+    `;
+
+    const optsDiv = $("quizOpts");
+    q.opts[lang].forEach((optText, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-opt";
+      btn.textContent = optText;
+      btn.addEventListener("click", () => {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        const isCorrect = i === q.ans;
+        if (isCorrect) quizScore++;
+        optsDiv.querySelectorAll("button").forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === q.ans) b.classList.add("correct");
+          else if (bi === i && !isCorrect) b.classList.add("wrong");
+        });
+        const fb = $("quizFeedback");
+        fb.innerHTML = `
+          <div class="quiz-explain">${q.explain[lang]}</div>
+          <div class="panel-actions">
+            <button type="button" class="btn btn-primary btn-small" id="nextQuizBtn">${
+              quizIndex === DATA.quiz.length - 1
+                ? (lang === "en" ? "See Score" : "স্কোর দেখুন")
+                : (lang === "en" ? "Next Question →" : "পরের প্রশ্ন →")
+            }</button>
+          </div>
+        `;
+        $("nextQuizBtn").addEventListener("click", () => {
+          quizIndex++;
+          quizAnswered = false;
+          renderQuiz();
+        });
+      });
+      optsDiv.appendChild(btn);
+    });
+  }
+
+  function renderPledges() {
+    const list = $("pledgeList");
+    list.innerHTML = "";
+    DATA.pledges.forEach((p, idx) => {
+      const checked = pledgeState.includes(idx);
+      const li = document.createElement("li");
+      li.className = "check-item" + (checked ? " checked" : "");
+      li.innerHTML = `
+        <input type="checkbox" id="pledge-${idx}" ${checked ? "checked" : ""} />
+        <label for="pledge-${idx}">${p[lang]}</label>
+      `;
+      li.querySelector("input").addEventListener("change", (e) => {
+        if (e.target.checked) {
+          if (!pledgeState.includes(idx)) pledgeState.push(idx);
+        } else {
+          pledgeState = pledgeState.filter((i) => i !== idx);
+        }
+        localStorage.setItem("jago_pledge", JSON.stringify(pledgeState));
+        renderPledges();
+      });
+      list.appendChild(li);
+    });
+    $("pledgeCount").textContent = `${pledgeState.length} / ${DATA.pledges.length}`;
+  }
+
+  function renderAll() {
+    applyStaticI18n();
+    renderFilters();
+    renderGaps();
+    renderBudget();
+    renderVoterChecklist();
+    renderYouth();
+    renderClubs();
+    renderQuiz();
+    renderPledges();
+  }
+
+  // Events
+  $("langToggle").addEventListener("click", () => {
+    lang = lang === "en" ? "bn" : "en";
+    localStorage.setItem("jago_lang", lang);
+    renderAll();
+  });
+
+  $("budgetSlider").addEventListener("input", renderBudget);
+  document.querySelectorAll("[data-budget]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $("budgetSlider").value = btn.dataset.budget;
+      renderBudget();
+    });
+  });
+
+  $("resetVoterBtn").addEventListener("click", () => {
+    voterState = [];
+    localStorage.setItem("jago_voter", "[]");
+    renderVoterChecklist();
+  });
+
+  $("hoursSlider").addEventListener("input", renderYouth);
+
+  $("closeDialog").addEventListener("click", () => $("gapDialog").close());
+  $("gapDialog").addEventListener("click", (e) => {
+    if (e.target === $("gapDialog")) $("gapDialog").close();
+  });
+  $("copyGapBtn").addEventListener("click", () => {
+    if (!activeGap) return;
+    const text = `${activeGap.title[lang]}\n\n${t("lblToday")}: ${activeGap.now[lang]}\n\n${t("lblWorld")}: ${activeGap.world[lang]}\n\n${t("lblMoves")}:\n${activeGap.moves[lang].map((m, i) => `${i + 1}. ${m}`).join("\n")}\n\n${activeGap.link}`;
+    copyText(text);
+  });
+
+  renderAll();
+})();

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jago Purulia — Reality, Standards &amp; Action — Parishkar</title>
+  <link rel="canonical" href="https://archiboltmusk.github.io/parishkar/jago.html" />
+  <meta name="description" content="A bilingual civic awareness platform for Purulia: compare where we stand against the world, understand public money and accountability, reclaim youth ambition, and launch local action." />
+  <meta name="theme-color" content="#0a0805" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="jago.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" aria-label="Jago Purulia home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text" data-i18n="brand">JAGO PURULIA</span>
+      </a>
+
+      <nav class="topnav" aria-label="Primary">
+        <a href="#gaps" data-i18n="navGaps">The 6 Gaps</a>
+        <a href="#money" data-i18n="navMoney">Funds &amp; Votes</a>
+        <a href="#youth" data-i18n="navYouth">Youth &amp; Skills</a>
+        <a href="#clubs" data-i18n="navClubs">Start a Club</a>
+        <a href="#quiz" data-i18n="navQuiz">Quiz</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn lang-btn" id="langToggle" aria-label="Switch language between English and Bengali">
+          <span id="langLabel">বাংলা</span>
+        </button>
+        <a class="pill-btn parishkar-link" href="index.html" data-i18n="navParishkar">
+          Parishkar ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container">
+        <p class="eyebrow" data-i18n="heroEyebrow">PURULIA · CIVIC AWARENESS &amp; STANDARDS</p>
+        <h1 class="hero-title" data-i18n="heroTitle">
+          Other cities are building futures.<br />
+          <em>We deserve to know what we’re missing.</em>
+        </h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          This site exists for one reason: to stop accepting stagnation, dirty air, broken services, and blind voting as “just how Purulia is.” Compare the standard, follow the money, and pick one thing to change this week.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#gaps" class="btn btn-primary" data-i18n="heroCtaPrimary">Explore the 6 Gaps</a>
+          <a href="#quiz" class="btn btn-ghost" data-i18n="heroCtaSecondary">2-Min Reality Quiz</a>
+        </div>
+
+        <div class="signal-strip" aria-label="Key Purulia reference indicators">
+          <article class="signal-card">
+            <span class="signal-num accent-red">715</span>
+            <span class="signal-label" data-i18n="sig1Label">Peak recorded AQI</span>
+            <span class="signal-src" data-i18n="sig1Src">Severe threshold is 401 · WBPCB data study (Jan 2022)</span>
+          </article>
+          <article class="signal-card">
+            <span class="signal-num accent-red">0 T</span>
+            <span class="signal-label" data-i18n="sig2Label">Daily municipal waste processed</span>
+            <span class="signal-src" data-i18n="sig2Src">Purulia (20 T/day) &amp; Raghunathpur (11 T/day) · NGT</span>
+          </article>
+          <article class="signal-card">
+            <span class="signal-num accent-amber">32.45%</span>
+            <span class="signal-label" data-i18n="sig3Label">Rural tap water coverage</span>
+            <span class="signal-src" data-i18n="sig3Src">Share of rural households with tap connection</span>
+          </article>
+          <article class="signal-card">
+            <span class="signal-num accent-green">₹25 Cr</span>
+            <span class="signal-label" data-i18n="sig4Label">1 MP’s 5-yr MPLADS entitlement</span>
+            <span class="signal-src" data-i18n="sig4Src">Statutory ₹5 Cr/year per Lok Sabha MP (Govt. of India)</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Gaps Explorer -->
+    <section class="section" id="gaps">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="gapsEyebrow">SIDE-BY-SIDE MIRROR</p>
+            <h2 class="section-title" data-i18n="gapsTitle">What Purulia Accepts vs. What’s Possible</h2>
+            <p class="section-sub" data-i18n="gapsSub">Tap any card to see the real contrast, why it matters, and three practical moves you can make this week.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter gaps by category" id="gapFilters"></div>
+        </div>
+
+        <div class="gap-grid" id="gapGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Follow the Money & Voter Scorecard -->
+    <section class="section section-alt" id="money">
+      <div class="container">
+        <p class="eyebrow" data-i18n="moneyEyebrow">NON-PARTISAN CIVIC LITERACY</p>
+        <h2 class="section-title" data-i18n="moneyTitle">Follow the Money. Vote With Your Eyes Open.</h2>
+        <p class="section-sub" data-i18n="moneySub">
+          Don’t vote out of habit, fear, or slogans. Understand how public money is supposed to work, and score any candidate of any party on measurable facts.
+        </p>
+
+        <div class="two-col">
+          <!-- Budget Visualizer -->
+          <div class="panel">
+            <h3 class="panel-title" data-i18n="budgetTitle">What Can Public Funds Actually Build?</h3>
+            <p class="panel-desc" data-i18n="budgetDesc">
+              An MP is entitled to <strong>₹5 Cr/year (₹25 Cr in 5 years)</strong> under MPLADS — separate from state, municipal, and panchayat budgets. Slide to explore illustrative ways public money converts into visible work.
+            </p>
+
+            <label class="slider-label" for="budgetSlider">
+              <span data-i18n="budgetSliderLabel">Public fund pool to inspect</span>
+              <span class="mono-val" id="budgetValue">₹25 Cr</span>
+            </label>
+            <input type="range" id="budgetSlider" min="5" max="50" step="5" value="25" />
+
+            <div class="budget-presets" role="group" aria-label="Quick fund amounts">
+              <button type="button" class="chip-btn" data-budget="5" data-i18n="preset1">1 yr MPLADS (₹5 Cr)</button>
+              <button type="button" class="chip-btn active" data-budget="25" data-i18n="preset2">5 yr MPLADS (₹25 Cr)</button>
+              <button type="button" class="chip-btn" data-budget="50" data-i18n="preset3">Larger District Pool (₹50 Cr)</button>
+            </div>
+
+            <div class="unit-grid" id="budgetUnits"></div>
+            <p class="footnote" data-i18n="budgetFootnote">
+              *Illustrative public-planning unit estimates (rounded for civic understanding, not an official tender). Check actual sanctioned works on official portals &amp; <a href="index.html">Parishkar</a>.
+            </p>
+          </div>
+
+          <!-- Voter Scorecard -->
+          <div class="panel">
+            <h3 class="panel-title" data-i18n="voterTitle">6-Point Voter Scorecard (Any Party)</h3>
+            <p class="panel-desc" data-i18n="voterDesc">
+              Before you trust any politician or local leader, check how many of these boxes they actually pass:
+            </p>
+
+            <ul class="check-list" id="voterChecklist"></ul>
+
+            <div class="score-box" id="voterScoreBox" aria-live="polite">
+              <div class="score-row">
+                <span class="score-big" id="voterScoreNum">0 / 6</span>
+                <span class="score-verdict" id="voterVerdict"></span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="voterProgress"></div>
+              </div>
+            </div>
+
+            <div class="panel-actions">
+              <a class="btn btn-small btn-primary" href="rti.html" data-i18n="voterRtiBtn">File / Track an RTI on Parishkar ↗</a>
+              <button type="button" class="btn btn-small btn-ghost" id="resetVoterBtn" data-i18n="resetBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Youth Focus & Ambition Calculator -->
+    <section class="section" id="youth">
+      <div class="container">
+        <p class="eyebrow" data-i18n="youthEyebrow">FOR STUDENTS &amp; YOUNG PEOPLE</p>
+        <h2 class="section-title" data-i18n="youthTitle">Stop Selling Your Best Years for Nothing</h2>
+        <p class="section-sub" data-i18n="youthSub">
+          Driving a toto or farming can be honest work — and tech, design, engineering, medicine, and high-value local business can live in Purulia too. The enemy isn’t humble work; it’s drifting without ambition.
+        </p>
+
+        <div class="panel youth-panel">
+          <div class="youth-input">
+            <label class="slider-label" for="hoursSlider">
+              <span data-i18n="hoursLabel">Daily hours on gaming, reels &amp; endless scrolling</span>
+              <span class="mono-val accent-amber" id="hoursValue">4 hrs / day</span>
+            </label>
+            <input type="range" id="hoursSlider" min="1" max="10" step="0.5" value="4" />
+
+            <div class="hours-stats">
+              <div class="stat-mini">
+                <span class="stat-mini-num" id="hoursYear">1,460</span>
+                <span class="stat-mini-lbl" data-i18n="hoursYearLbl">Hours / year</span>
+              </div>
+              <div class="stat-mini">
+                <span class="stat-mini-num" id="daysYear">61</span>
+                <span class="stat-mini-lbl" data-i18n="daysYearLbl">Full 24-hr days lost</span>
+              </div>
+              <div class="stat-mini">
+                <span class="stat-mini-num accent-green" id="redirectHours">730</span>
+                <span class="stat-mini-lbl" data-i18n="redirectLbl">If you redirect just 50%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="youth-output" id="youthRecommendation" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local Club & Movement Starter Kits -->
+    <section class="section section-alt" id="clubs">
+      <div class="container">
+        <p class="eyebrow" data-i18n="clubsEyebrow">BUILD THE CULTURE HERE</p>
+        <h2 class="section-title" data-i18n="clubsTitle">No Run Club? No Builder Circle? Start One This Sunday.</h2>
+        <p class="section-sub" data-i18n="clubsSub">
+          Cities don’t become ambitious because a politician signs a file. They change when 5 people show up every Sunday and make fitness, learning, and cleanliness normal. Copy a WhatsApp invite and launch one.
+        </p>
+
+        <div class="club-grid" id="clubGrid"></div>
+      </div>
+    </section>
+
+    <!-- Reality Check Quiz -->
+    <section class="section" id="quiz">
+      <div class="container">
+        <p class="eyebrow" data-i18n="quizEyebrow">2-MINUTE CHECK</p>
+        <h2 class="section-title" data-i18n="quizTitle">How Well Do You Know Your Rights &amp; City?</h2>
+        <p class="section-sub" data-i18n="quizSub">Five quick questions. No login, no tracking — just facts every citizen in Purulia should know.</p>
+
+        <div class="panel quiz-panel" id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- Personal Standard Pledge -->
+    <section class="section section-alt" id="pledge">
+      <div class="container">
+        <div class="pledge-wrap">
+          <div>
+            <p class="eyebrow" data-i18n="pledgeEyebrow">YOUR PERSONAL CHECKLIST</p>
+            <h2 class="section-title" data-i18n="pledgeTitle">Fix One Thing Before Waiting for Someone Else</h2>
+            <p class="section-sub" data-i18n="pledgeSub">Saved only in your browser. Tick what you commit to doing over the next 30 days.</p>
+          </div>
+          <div class="panel">
+            <ul class="check-list" id="pledgeList"></ul>
+            <div class="pledge-footer">
+              <span class="mono-val" id="pledgeCount">0 / 7</span>
+              <a href="kasa.html" class="btn btn-small btn-primary" data-i18n="reportIssueBtn">Report a Live Issue on Parishkar ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="brand-text" data-i18n="brand">JAGO PURULIA</strong>
+        <p class="footer-note" data-i18n="footerNote">
+          Independent, non-partisan civic awareness site for Purulia. No political party funding. For live GPS issue reporting, air readings, waste tracking, and RTI tools, use <a href="index.html">Parishkar Bengal</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="waste.html" data-i18n="footWaste">Waste Tracker</a>
+        <a href="rti.html" data-i18n="footRti">RTI Helper</a>
+        <a href="data.html" data-i18n="footData">District Data</a>
+        <a href="https://github.com/archiboltmusk/parishkar" target="_blank" rel="noopener noreferrer" data-i18n="footGithub">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Gap Detail Dialog -->
+  <dialog id="gapDialog" class="gap-dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <span class="tag" id="dialogTag"></span>
+        <button type="button" class="close-btn" id="closeDialog" aria-label="Close details">✕</button>
+      </div>
+      <h3 id="dialogTitle" class="dialog-title"></h3>
+
+      <div class="compare-grid">
+        <div class="compare-box box-now">
+          <span class="compare-lbl" data-i18n="lblToday">Purulia today</span>
+          <p id="dialogNow"></p>
+        </div>
+        <div class="compare-box box-world">
+          <span class="compare-lbl" data-i18n="lblWorld">What’s possible / World standard</span>
+          <p id="dialogWorld"></p>
+        </div>
+      </div>
+
+      <div class="dialog-why">
+        <h4 data-i18n="lblWhy">Why this affects your life</h4>
+        <p id="dialogWhy"></p>
+      </div>
+
+      <div class="dialog-moves">
+        <h4 data-i18n="lblMoves">3 moves you can make this week</h4>
+        <ol id="dialogMoves"></ol>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-primary btn-small" id="copyGapBtn" data-i18n="copyWhatsapp">Copy for WhatsApp</button>
+        <a id="dialogLink" class="btn btn-ghost btn-small" href="index.html" data-i18n="openParishkar">Open on Parishkar ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="jago-data.js"></script>
+  <script src="jago.js"></script>
+</body>
+</html>

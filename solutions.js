@@ -2,6 +2,7 @@
 // Add a row only when its page exists. No figures here: facts stay on their own pages.
 (function () {
   var INDEX = [
+    { title: 'Jago Purulia: awareness, standards & local action', words: 'jago purulia awareness standards startup jobs youth students gaming run club civic literacy vote mplads budget', href: 'jago.html', text: 'Compare Purulia against leading cities, understand public funds and voting, reclaim youth time, and start local clubs.' },
     { title: 'Visit Purulia: tourism, routes and local services', words: 'tourism tourist travel trip holiday itinerary driver homestay hotel artisan mask charida ajodhya baranti', href: 'tourism.html', text: 'Plan a circuit, explore the map, calculate quoted costs and prepare local service enquiries.' },
     { title: 'Snakebite or a snake in the house', words: 'snake snakebite bite rescue rescuer cobra venom', href: 'snakes.html', text: 'Report a sighting, or find an approved rescuer near you.' },
     { title: 'Stray dogs and feeding', words: 'dog dogs stray feed feeding animal abc', href: 'dogs.html', text: 'Community dog feeding spots and the rules that apply.' },
