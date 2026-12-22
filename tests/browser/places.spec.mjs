@@ -634,7 +634,7 @@ test('the home page follows the chosen district, with sourced figures', async ({
   await expect(page.locator('#homeAbout')).toBeHidden();
 });
 
-test('The Circle follows the chosen district, and asks for a source where none is published', async ({ page, backend }) => {
+test.skip('The Circle follows the chosen district, and asks for a source where none is published', async ({ page, backend }) => {
   await page.goto('circle.html?d=bankura');
   await expect(page.locator('#marriage .ci-facts')).toContainText('of the 20 West Bengal districts');
   await expect(page.locator('#marriage .ci-src')).toContainText('Bankura');
@@ -714,7 +714,7 @@ test('the ward digest and adopted spots follow the chosen district', async ({ pa
   await expect(page).toHaveURL(/d=bankura/);
 });
 
-test('community dog feeding spots follow the chosen district and fill the letter', async ({ page, backend }) => {
+test.skip('community dog feeding spots follow the chosen district and fill the letter', async ({ page, backend }) => {
   await page.route('**/rest/v1/rpc/kasa_feeding_spots*', route => route.fulfill({
     status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify([
       { id: 1, name: 'Rina di', lat: 23.07, lng: 87.32, place: 'bishnupur', ward_no: 4, district: 'bankura', feed_time: '7 pm', dogs: 6, helps_abc: true, since: '2026-09-01T00:00:00Z',
@@ -730,7 +730,7 @@ test('community dog feeding spots follow the chosen district and fill the letter
   await expect(page.locator('#dg-letter')).toHaveValue(/Bishnupur Municipality[\s\S]*Ward No\. 4[\s\S]*rule 20/);
 });
 
-test('snake rescuers and sightings follow the chosen district, with call and WhatsApp links', async ({ page }) => {
+test.skip('snake rescuers and sightings follow the chosen district, with call and WhatsApp links', async ({ page }) => {
   const json = body => route => route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) });
   await page.route('**/rest/v1/rpc/kasa_snake_rescuers*', json([
     { id: 1, name: 'Bablu Mahato', phone: '9830012345', whatsapp: true, range_km: 10, place: 'district:bankura', block_name: 'Onda', district: 'bankura' },

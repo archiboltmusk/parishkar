@@ -10,13 +10,26 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: keep-alive
+  cancel-in-progress: true
+
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
       - name: Ping the wards endpoint
         run: |
+          set -euo pipefail
           URL=$(grep -oE "https://[a-z0-9]+\.supabase\.co" config.js | head -1)
           KEY=$(grep -oE "eyJ[A-Za-z0-9._-]+" config.js | head -1)
-          curl -fsS "$URL/rest/v1/wards?select=ward_no&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -o /dev/null -w "%{http_code}\n"
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "::error::Could not extract Supabase URL or anon key from config.js"
+            exit 1
+          fi
+          curl -fsS --retry 3 --retry-delay 5 --max-time 20 \
+            "$URL/rest/v1/wards?select=ward_no&limit=1" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+            -o /dev/null -w "HTTP %{http_code}\n"

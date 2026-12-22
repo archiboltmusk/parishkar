@@ -1,12 +1,25 @@
 name: Browser smoke tests
 
-# Loads kasa.html in headless Chromium (desktop + phone size) with Supabase, map tiles and
-# CDN scripts stubbed: page load, map with reports, controls not overlapping, report form,
-# confirm flow. See tests/browser/.
+# Loads live Parishkar pages in headless Chromium (desktop + phone size) with Supabase,
+# map tiles and CDN scripts stubbed. See tests/browser/.
 on:
   pull_request:
+    paths:
+      - '*.html'
+      - '*.css'
+      - '*.js'
+      - '*.mjs'
+      - 'tests/browser/**'
+      - '.github/workflows/browser-tests.yml'
   push:
     branches: [main]
+    paths:
+      - '*.html'
+      - '*.css'
+      - '*.js'
+      - '*.mjs'
+      - 'tests/browser/**'
+      - '.github/workflows/browser-tests.yml'
   workflow_dispatch:
 
 permissions:
@@ -18,16 +31,12 @@ concurrency:
 
 jobs:
   smoke:
-    # Run shard 1 on PRs for fast feedback; run all 8 shards on main.
-    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
-    # Skip shards 2-8 on pull_request to keep PR waits short
-    # (shard 1 still runs as a critical-path smoke gate).
+        shard: [1, 2, 3, 4]
     defaults:
       run:
         working-directory: tests/browser
@@ -39,8 +48,19 @@ jobs:
           cache: npm
           cache-dependency-path: tests/browser/package-lock.json
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npx playwright test --shard=${{ matrix.shard }}/8
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('tests/browser/package-lock.json') }}
+      - name: Install Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Install Chromium system deps (cache hit)
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      - run: npx playwright test --shard=${{ matrix.shard }}/4
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

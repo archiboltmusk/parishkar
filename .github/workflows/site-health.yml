@@ -8,22 +8,33 @@ on:
       - 'site-shell.*'
       - 'sw.js'
       - 'tools/check-site-health.py'
+      - '.github/workflows/site-health.yml'
   pull_request:
     paths:
       - '*.html'
       - 'site-shell.*'
       - 'sw.js'
       - 'tools/check-site-health.py'
+      - '.github/workflows/site-health.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-health-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   health-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install BeautifulSoup4
-        run: pip install beautifulsoup4
+        run: pip install --quiet beautifulsoup4
       - name: Run Parishkar site health check
         run: python3 tools/check-site-health.py
