@@ -3851,6 +3851,18 @@ function openContact(spec){
     opts.push([wa, '💬 ' + t('ct_whatsapp')]); if (mail) opts.push([mail, '✉️ ' + t('ct_email')]);
   } else {
     const rep = REPS[key];
+    const profileUrl = key === 'mp'
+      ? 'mp.html?state=west-bengal&seat=purulia'
+      : key === 'mla'
+        ? 'mla.html?ac=242'
+        : '';
+    if (profileUrl && window.KasaSlideout && typeof window.KasaSlideout.open === 'function'){
+      window.KasaSlideout.open(profileUrl, {
+        mode: 'wide',
+        title: (rep && rep.name) || (key === 'mp' ? 'MP Profile' : 'MLA Profile')
+      });
+      return;
+    }
     title = rep.name;
     sub = t(rep.role) + ' · ' + rep.party;
     opts.push([tweet(key === 'mla' ? MLA_TWITTER_HANDLE : ''), '𝕏 ' + (key === 'mla' ? t('ct_x_tag', { h: MLA_TWITTER_HANDLE }) : t('ct_x'))]);
