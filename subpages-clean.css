@@ -1,0 +1,206 @@
+/* Parishkar unified clean editorial skin for subpages (loaded last).
+ * Matches NammaKasa's /analytics/bengaluru & Ward Leaderboard visual discipline:
+ *   - Cool off-white canvas (#f8fafc), pure white rounded cards (16px radius, 1px hairline border)
+ *   - Clean sans-serif bold headlines (Plus Jakarta Sans, tight tracking)
+ *   - Restrained palette: charcoal (#111827) / red (#DC2626) / resolved green (#16A34A)
+ *   - Full dark-mode support via html[data-theme="dark"]
+ */
+
+:root {
+  --nk-bg: #f8fafc;
+  --nk-surface: #ffffff;
+  --nk-surface-2: #f1f5f9;
+  --nk-border: #e5e7eb;
+  --nk-ink: #111827;
+  --nk-muted: #6b7280;
+  --nk-red: #dc2626;
+  --nk-red-hover: #b91c1c;
+  --nk-red-soft: rgba(220, 38, 38, 0.08);
+  --nk-green: #16a34a;
+  --pk-accent: #dc2626;
+}
+
+html[data-theme="dark"] {
+  --nk-bg: #09090b;
+  --nk-surface: #111114;
+  --nk-surface-2: #18181b;
+  --nk-border: rgba(255, 255, 255, 0.1);
+  --nk-ink: #f4f4f5;
+  --nk-muted: #a1a1aa;
+  --nk-red: #ef4444;
+  --nk-red-hover: #dc2626;
+  --nk-red-soft: rgba(239, 68, 68, 0.14);
+  --nk-green: #22c55e;
+  --pk-accent: #ef4444;
+}
+
+body {
+  background: var(--nk-bg) !important;
+  color: var(--nk-ink) !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Minimal top bar & red brand mark */
+.k-nav {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--nk-border) !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .k-nav {
+  background: rgba(9, 9, 11, 0.92) !important;
+}
+.k-mark {
+  background: var(--nk-red-soft) !important;
+  border-color: var(--nk-red) !important;
+}
+.k-mark::before,
+.k-mark::after {
+  background: var(--nk-red) !important;
+}
+.k-mark::before {
+  box-shadow: 0 0 0 2px var(--nk-surface) !important;
+}
+.k-nav-links a.k-nav-active,
+.k-nav-links a[aria-current="page"] {
+  background: var(--nk-red-soft) !important;
+  color: var(--nk-red) !important;
+  border-radius: 999px !important;
+}
+
+/* Editorial page containers & headings */
+.an-wrap,
+.cm-wrap {
+  padding-top: clamp(2rem, 4vw, 3.2rem) !important;
+}
+.an-title,
+.cm-title {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.08 !important;
+  color: var(--nk-ink) !important;
+}
+.an-title em,
+.cm-title em {
+  font-style: normal !important;
+  color: var(--nk-red) !important;
+}
+.an-sub,
+.cm-sub {
+  color: var(--nk-muted) !important;
+  font-size: 0.98rem !important;
+  line-height: 1.55 !important;
+}
+.an-meta a {
+  color: var(--nk-red) !important;
+}
+
+/* Primary & secondary pill buttons */
+.an-pill-btn,
+.cm-pill,
+.k-nav-cta {
+  background: var(--nk-red) !important;
+  color: #ffffff !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 10px rgba(220, 38, 38, 0.22) !important;
+  font-weight: 700 !important;
+}
+.an-pill-btn:hover,
+.cm-pill:hover,
+.k-nav-cta:hover {
+  background: var(--nk-red-hover) !important;
+  opacity: 1 !important;
+}
+.an-pill-btn.is-sec,
+.cm-pill.is-sec {
+  background: var(--nk-surface) !important;
+  color: var(--nk-ink) !important;
+  border: 1px solid var(--nk-border) !important;
+  box-shadow: none !important;
+}
+.an-pill-btn.is-sec:hover,
+.cm-pill.is-sec:hover {
+  border-color: var(--nk-red) !important;
+  color: var(--nk-red) !important;
+}
+.an-csv {
+  background: var(--nk-surface) !important;
+  border: 1px solid var(--nk-border) !important;
+  color: var(--nk-ink) !important;
+}
+.an-csv:hover {
+  border-color: var(--nk-red) !important;
+  color: var(--nk-red) !important;
+}
+
+/* Individual rounded KPI cards (replaces old 1px grid strip) */
+.an-tiles {
+  gap: 12px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+.an-tile {
+  background: var(--nk-surface) !important;
+  border: 1px solid var(--nk-border) !important;
+  border-radius: 16px !important;
+  padding: 1.25rem 1.35rem !important;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03) !important;
+}
+.an-tile-n {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--nk-ink) !important;
+}
+.an-tile-l {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  color: var(--nk-muted) !important;
+}
+.an-tile-s {
+  color: var(--nk-muted) !important;
+}
+
+/* Section cards, tables, and community cards */
+.an-card,
+.an-panel,
+.an-sec,
+.cm-card {
+  background: var(--nk-surface) !important;
+  border: 1px solid var(--nk-border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03) !important;
+}
+
+/* Clean tabular lists / Ward Leaderboard rows */
+.an-table th,
+.an-table td {
+  border-color: var(--nk-border) !important;
+  font-variant-numeric: tabular-nums;
+}
+.an-table tr:hover td {
+  background: var(--nk-surface-2) !important;
+}
+.an-table tbody tr:nth-child(-n+3) td:first-child {
+  color: var(--nk-red) !important;
+  font-weight: 800 !important;
+}
+
+/* Bar charts & accent progress fills */
+.an-bar-fill,
+.an-progress-fill {
+  background: var(--nk-red) !important;
+  border-radius: 999px !important;
+}
+.an-badge-ok,
+.an-fixed {
+  color: var(--nk-green) !important;
+}
