@@ -21,7 +21,7 @@
   --amber: #f59e0b;
   --amber-dim: rgba(245, 158, 11, 0.14);
   --spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --font: "Plus Jakarta Sans", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font: "Plus Jakarta Sans", "Noto Sans Bengali", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -206,7 +206,7 @@ button, input, select, textarea { font: inherit; }
   width: 100%; padding: 0.56rem 0.85rem 0.56rem 2.35rem; border-radius: 10px;
   background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 0.86rem;
 }
-.ev-search:focus, .ev-select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ev-search:focus-visible, .ev-select:focus-visible, .ev-btn:focus-visible, .ev-chip:focus-visible, .ev-card:focus-visible, .ev-eco-card:focus-visible, .ev-icon-btn:focus-visible, .ev-pill-btn:focus-visible, .ev-cta-btn:focus-visible, .ev-close:focus-visible, .ev-field input:focus-visible, .ev-field select:focus-visible, .ev-field textarea:focus-visible { outline: 3px solid #FFDD00; outline-offset: 2px; }
 
 .ev-select-wrap { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--subtle); font-family: var(--mono); }
 .ev-select-wrap span { white-space: nowrap; text-transform: uppercase; letter-spacing: 0.08em; }
@@ -229,7 +229,7 @@ button, input, select, textarea { font: inherit; }
 
 .ev-card {
   background: var(--surface); backdrop-filter: blur(20px);
-  border: 1px solid var(--border); border-radius: 18px;
+  border: 1px solid var(--border); border-radius: 16px;
   padding: 1.2rem; display: flex; flex-direction: column; gap: 0.78rem;
   cursor: pointer; text-align: left; color: inherit;
   transition: transform 0.24s var(--spring), border-color 0.18s ease, box-shadow 0.24s var(--spring);
@@ -277,7 +277,7 @@ html[data-theme="light"] .ev-card:hover { box-shadow: 0 16px 36px rgba(9, 9, 11,
 /* Philosophy */
 .ev-phil-sec { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 42%, transparent); }
 .ev-phil-grid { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-.ev-phil-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.4rem; }
+.ev-phil-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem; }
 .ev-phil-num { font-family: var(--mono); font-size: 0.78rem; font-weight: 800; color: var(--accent); letter-spacing: 0.14em; }
 .ev-phil-card h3 { margin: 0.5rem 0 0.45rem; font-size: 1.2rem; font-weight: 800; }
 .ev-phil-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
@@ -285,7 +285,7 @@ html[data-theme="light"] .ev-card:hover { box-shadow: 0 16px 36px rgba(9, 9, 11,
 /* Ecosystem */
 .ev-eco-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
 .ev-eco-card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
   padding: 1rem 1.15rem; display: flex; flex-direction: column; gap: 0.25rem; color: var(--text);
   transition: border-color 0.16s ease, transform 0.18s var(--spring);
 }
@@ -295,13 +295,14 @@ html[data-theme="light"] .ev-card:hover { box-shadow: 0 16px 36px rgba(9, 9, 11,
 
 /* Footer */
 .ev-footer { border-top: 1px solid var(--border); padding: 1.8rem 0 2.4rem; font-size: 0.84rem; color: var(--muted); }
-.ev-footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+.ev-footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; align-items: center; }
 .ev-footer-note { color: var(--subtle); font-size: 0.78rem; }
+.ev-footer-links { width: 100%; display: flex; flex-wrap: wrap; gap: 1rem; padding-top: 0.65rem; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* Dialogs */
 .ev-dialog {
   width: min(580px, 94vw); max-height: 90vh; padding: 0;
-  border-radius: 22px; border: 1px solid var(--border-hi);
+  border-radius: 16px; border: 1px solid var(--border-hi);
   background: var(--bg); color: var(--text); overflow: auto;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
 }
@@ -328,7 +329,7 @@ html[data-theme="light"] .ev-card:hover { box-shadow: 0 16px 36px rgba(9, 9, 11,
 
 .ev-toast {
   position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(20px);
-  background: var(--accent); color: #fff; font-weight: 800; font-size: 0.82rem;
+  background: #1d70b8; color: #ffffff; font-weight: 800; font-size: 0.82rem;
   padding: 0.58rem 1.05rem; border-radius: 999px; opacity: 0; pointer-events: none;
   transition: all 0.2s ease; z-index: 200;
 }
