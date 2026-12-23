@@ -1381,3 +1381,25 @@ body[data-app-layout] .maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-backg
 .k-pl-sec{margin:.85rem .15rem .35rem;font:700 .7rem/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#64748b;}
 .k-pl-badge{flex:0 0 auto;padding:.14rem .42rem;border-radius:999px;background:#f1f5f9;border:1px solid #e2e8f0;color:#475569;font:600 .66rem/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
 .k-pl-more-note{margin:.45rem 0 .2rem;text-align:center;font:500 .75rem/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#64748b;}
+
+/* ── Active filter chips, list skeletons, empty state & toast tones ── */
+.k-active-filters{position:absolute;top:4.1rem;left:.9rem;right:.9rem;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;pointer-events:none;}
+.k-active-filters > *{pointer-events:auto;}
+.k-active-filters[hidden]{display:none!important;}
+.k-af-chip{display:inline-flex;align-items:center;gap:.3rem;height:28px;padding:0 .65rem;border:1px solid #fecaca;border-radius:999px;background:#fef2f2;color:#b91c1c;font:600 .75rem/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,.08);transition:background-color .14s ease,border-color .14s ease;}
+.k-af-chip:hover{background:#fee2e2;border-color:#fca5a5;}
+.k-chip-clear{display:inline-flex;align-items:center;height:28px;padding:0 .65rem;border:1px solid #d1d5db;border-radius:999px;background:#ffffff;color:#334155;font:600 .75rem/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,.06);}
+.k-chip-clear:hover{border-color:#dc2626;color:#dc2626;}
+@keyframes k-shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
+.k-list-skel{display:grid;gap:.45rem;padding:.9rem;border:1px solid var(--border);border-radius:12px;margin-bottom:.6rem;background:#ffffff;}
+.k-list-skel i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#f1f5f9 25%,#e2e8f0 50%,#f1f5f9 75%);background-size:200% 100%;animation:k-shimmer 1.3s ease-in-out infinite;}
+.k-list-skel i:nth-child(1){width:45%;height:14px;}
+.k-list-skel i:nth-child(2){width:82%;}
+.k-list-skel i:nth-child(3){width:60%;}
+.k-list-empty-card{display:flex;flex-direction:column;align-items:center;gap:.45rem;padding:2rem 1.25rem;text-align:center;border:1px dashed var(--border2);border-radius:12px;background:#f8fafc;margin:.5rem 0;}
+.k-list-empty-card b{font:600 .98rem/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;}
+.k-list-empty-card small{font:400 .84rem/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#64748b;}
+body[data-app-layout] .k-toast{border-radius:12px!important;border:1px solid #e2e8f0!important;box-shadow:0 12px 30px rgba(15,23,42,.18)!important;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.86rem;font-weight:500;padding:.72rem 1.15rem;}
+body[data-app-layout] .k-toast.k-toast-ok{background:#0f172a;color:#ffffff;border-left:4px solid #22c55e!important;}
+body[data-app-layout] .k-toast.k-toast-warn{background:#0f172a;color:#ffffff;border-left:4px solid #f59e0b!important;}
+@media(max-width:900px){.k-active-filters{top:4.4rem;}}

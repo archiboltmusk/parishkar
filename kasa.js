@@ -1229,7 +1229,62 @@ function wardStats(place){
 /* ══════════════════════════════════════════════════════════
    RENDER — map, list, stats, leaderboard, ticker
    ══════════════════════════════════════════════════════════ */
+function clearAllFilters(){
+  if (state.filters){
+    state.filters.severity = '';
+    state.filters.status = '';
+    if ('category' in state.filters) state.filters.category = '';
+    if ('ward' in state.filters) state.filters.ward = null;
+  }
+  state.listQuery = '';
+  state.nearby = false;
+  const ids = ['k-filter-severity', 'k-filter-status', 'k-list-search'];
+  ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  const nb = document.getElementById('k-nearby-btn');
+  if (nb) nb.setAttribute('aria-pressed', 'false');
+  renderAll();
+}
+
+function renderFilterChips(){
+  const host = document.querySelector('.k-map-section');
+  if (!host) return;
+  let bar = document.getElementById('k-active-filters');
+  const chips = [];
+  if (state.filters?.severity) chips.push({ k: 'severity', label: 'Severity: ' + state.filters.severity });
+  if (state.filters?.status) chips.push({ k: 'status', label: 'Status: ' + state.filters.status });
+  if (state.filters?.category) chips.push({ k: 'category', label: 'Category: ' + (t('cat_' + state.filters.category) || state.filters.category) });
+  if (state.filters?.ward) chips.push({ k: 'ward', label: 'Ward ' + state.filters.ward });
+  if (state.nearby) chips.push({ k: 'nearby', label: 'Near me' });
+  if (state.listQuery) chips.push({ k: 'query', label: '“' + state.listQuery + '”' });
+  if (!chips.length){ if (bar) bar.hidden = true; return; }
+  if (!bar){
+    bar = document.createElement('div');
+    bar.id = 'k-active-filters';
+    bar.className = 'k-active-filters';
+    bar.setAttribute('aria-label', 'Active filters');
+    const top = host.querySelector('.k-map-topbar');
+    if (top) top.after(bar); else host.prepend(bar);
+  }
+  bar.innerHTML = chips.map(c => `<button type="button" class="k-af-chip" data-af-k="${c.k}">${esc(c.label)} <span aria-hidden="true">×</span></button>`).join('')
+    + '<button type="button" class="k-chip-clear" data-af-all>Clear all</button>';
+  bar.hidden = false;
+  bar.querySelectorAll('[data-af-k]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.afK;
+      if (k === 'severity'){ state.filters.severity = ''; const e = document.getElementById('k-filter-severity'); if (e) e.value = ''; }
+      else if (k === 'status'){ state.filters.status = ''; const e = document.getElementById('k-filter-status'); if (e) e.value = ''; }
+      else if (k === 'category'){ state.filters.category = ''; }
+      else if (k === 'ward'){ state.filters.ward = null; }
+      else if (k === 'nearby'){ state.nearby = false; const nb = document.getElementById('k-nearby-btn'); if (nb) nb.setAttribute('aria-pressed', 'false'); }
+      else if (k === 'query'){ state.listQuery = ''; const e = document.getElementById('k-list-search'); if (e) e.value = ''; }
+      renderAll();
+    });
+  });
+  bar.querySelector('[data-af-all]')?.addEventListener('click', () => clearAllFilters());
+}
+
 function renderAll(){
+  try { renderFilterChips(); } catch {}
   updateMap();
   renderList();
   updateStats();
@@ -2489,6 +2544,7 @@ function renderPlaceWardCard(el, n, slug){
 }
 
 function setView(view){
+  try { if (view === 'map' || view === 'list') localStorage.setItem('parishkar_view', view); } catch {}
   state.view = view;
   const url = new URL(location.href);
   if (view === 'list') url.searchParams.set('view', view);
@@ -2568,7 +2624,20 @@ function renderList(){
   const list = sortReports(filtered().filter(onMap).filter(r => matchesQuery(r, state.listQuery)));
   document.getElementById('k-list-count').textContent = t('list_count', { n: list.length });
   const box = document.getElementById('k-list-items');
-  if (!list.length){ box.innerHTML = `<div class="k-lb-empty">${esc(t('list_empty'))}</div>`; return; }
+  if (!state.reports.length && state.loading){
+    box.innerHTML = Array.from({ length: 4 }, () => '<div class="k-list-skel" aria-hidden="true"><i></i><i></i><i></i></div>').join('');
+    return;
+  }
+  if (!list.length){
+    const hasFilter = !!(state.listQuery || (state.filters && (state.filters.severity || state.filters.status || state.filters.category || state.filters.ward)) || state.nearby);
+    box.innerHTML = `<div class="k-list-empty-card">
+      <b>${esc(t('list_empty'))}</b>
+      <small>${hasFilter ? 'Try clearing one or more active filters to see reports.' : 'No reports have been filed in this view yet.'}</small>
+      ${hasFilter ? '<button type="button" class="k-chip-clear" data-reset-all-filters>Reset filters</button>' : ''}
+    </div>`;
+    box.querySelector('[data-reset-all-filters]')?.addEventListener('click', () => clearAllFilters());
+    return;
+  }
   // "By ward": one heading per town ward (villages by block), the ward with most unresolved first.
   let groupOf = null, heads = null;
   if (state.sort === 'ward'){
@@ -7352,6 +7421,7 @@ function wireUI(){
     renderAll();
   });
   document.getElementById('k-sort').addEventListener('change', e => {
+    try { localStorage.setItem('parishkar_sort', e.target.value); } catch {}
     state.sortPicked = true;
     state.sort = e.target.value;
     // Nearest needs a fix first; if the visitor says no, fall back to newest.
@@ -7884,9 +7954,16 @@ async function compressImage(file){
   return new Promise((resolve, reject) => canvas.toBlob(b => (b ? resolve(b) : reject(new Error('encode failed'))), 'image/jpeg', PHOTO_QUALITY));
 }
 
-function showToast(msg, ms = 3500){
+function showToast(msg, ms = 3500, tone){
   const el = document.getElementById('k-toast');
-  el.textContent = msg;
+  if (!el) return;
+  const s = String(msg || '');
+  const autoTone = tone || (/copied|saved|sent|confirmed|done|✓/i.test(s) ? 'ok'
+    : /offline|error|fail|could not|outside|permission|unavailable|location off/i.test(s) ? 'warn' : '');
+  el.classList.remove('k-toast-ok', 'k-toast-warn');
+  if (autoTone === 'ok') el.classList.add('k-toast-ok');
+  else if (autoTone === 'warn') el.classList.add('k-toast-warn');
+  el.textContent = s;
   el.classList.add('show');
   clearTimeout(showToast._timer);
   showToast._timer = setTimeout(() => el.classList.remove('show'), ms);
@@ -8220,6 +8297,7 @@ init();
         try {
           if (window.KasaPlaces){
             KasaPlaces.current = key;
+            try { localStorage.setItem('parishkar_last_place', JSON.stringify({ key, lng, lat, zoom })); } catch {}
             if (key !== 'bengal' && typeof KasaPlaces.remember === 'function') KasaPlaces.remember(key);
           }
         } catch {}
@@ -8279,4 +8357,36 @@ init();
       }
     }, true);
   }
+})();
+
+/* ── Desktop quick keyboard shortcuts (/, L, R) + restore saved prefs ── */
+(function(){
+  try {
+    const savedSort = localStorage.getItem('parishkar_sort');
+    const sortEl = document.getElementById('k-sort');
+    if (savedSort && sortEl && [...sortEl.options].some(o => o.value === savedSort)){
+      state.sort = savedSort;
+      sortEl.value = savedSort;
+    }
+    const savedView = localStorage.getItem('parishkar_view');
+    if (savedView === 'list' && typeof setView === 'function'){
+      setTimeout(() => setView('list'), 0);
+    }
+  } catch {}
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+    if (e.key === '/'){
+      const inp = state.view === 'list'
+        ? document.getElementById('k-list-search')
+        : (document.querySelector('.k-find-input') || document.getElementById('k-list-search'));
+      if (inp){ e.preventDefault(); inp.focus(); }
+    } else if (e.key === 'l' || e.key === 'L'){
+      if (typeof setView === 'function') setView(state.view === 'list' ? 'map' : 'list');
+    } else if (e.key === 'r' || e.key === 'R'){
+      if (typeof openReport === 'function' && window.innerWidth < 900) openReport();
+      else if (typeof showPhoneRequired === 'function') showPhoneRequired();
+    }
+  });
 })();
