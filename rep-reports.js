@@ -198,6 +198,22 @@
       sort: 'oldest'
     };
 
+    // Slim 1-row live-report summary on Overview tab (links straight to Reports tab)
+    var ovPane = document.getElementById('mp-pane-overview') || document.getElementById('mla-pane-overview');
+    if (ovPane && !document.getElementById('rr-ov-strip')) {
+      var strip = document.createElement('button');
+      strip.type = 'button';
+      strip.id = 'rr-ov-strip';
+      strip.className = 'rr-ov-strip';
+      strip.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0 0 12px;padding:10px 14px;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc;color:#0f172a;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;cursor:pointer;text-align:left;';
+      strip.innerHTML = '<span><strong style="color:#dc2626">' + openRows.length + ' open</strong> · <strong>' + fixedRows.length + ' cleared</strong> · ' + medianWait + 'd median wait</span><span style="color:#475569;white-space:nowrap">View reports →</span>';
+      strip.addEventListener('click', function () {
+        var rTab = document.querySelector('[data-mp-tab="reports"],[data-mla-tab="reports"]');
+        if (rTab) rTab.click();
+      });
+      ovPane.insertBefore(strip, ovPane.firstChild);
+    }
+
     container.innerHTML =
       '<div class="rr-kpi">' +
         '<div class="rr-open"><b>' + openRows.length.toLocaleString('en-IN') + '</b><span>Open</span></div>' +
