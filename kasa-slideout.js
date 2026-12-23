@@ -156,11 +156,13 @@
       var dClose = document.getElementById("k-drawer-close");
       if (dClose) dClose.click();
     }
-    var sheet = document.getElementById("k-sheet");
-    if (sheet && sheet.getAttribute("aria-hidden") === "false") {
-      var closeBtn = sheet.querySelector("[data-close]");
-      if (closeBtn) closeBtn.click();
-    }
+    ["k-sheet", "k-rep"].forEach(function (mid) {
+      var m = document.getElementById(mid);
+      if (m && m.getAttribute("aria-hidden") === "false") {
+        var closeBtn = m.querySelector("[data-close]");
+        if (closeBtn) closeBtn.click();
+      }
+    });
     var wc = document.getElementById("k-ward-card");
     if (wc) {
       wc.hidden = true;

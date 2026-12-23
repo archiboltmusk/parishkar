@@ -7584,6 +7584,7 @@ function setupSheetSwipe(){
 const MODAL_FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 const modalReturnFocus = new Map();
 function openModal(id){
+  if ((id === 'k-sheet' || id === 'k-rep') && window.KasaSlideout) window.KasaSlideout.close();
   const m = document.getElementById(id);
   if (!modalReturnFocus.has(id)) modalReturnFocus.set(id, document.activeElement);
   m.classList.add('open');
