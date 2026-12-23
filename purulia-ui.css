@@ -12,7 +12,7 @@
   --text-hi: #0b0c0c;
   --text-md: #383f43;
   --text-lo: #505a5f;
-  --amber: #1D4ED8;
+  --amber: #b91c1c;
   --amber-dim: rgba(29, 78, 216, 0.10);
   --gold: #ffdd00;
   --red: #b91c1c;
@@ -82,9 +82,9 @@ body {
 .chip-btn.active,
 .pill-primary,
 .toast {
-  background: #1D4ED8 !important;
+  background: #b91c1c !important;
   color: #ffffff !important;
-  border-color: #1D4ED8 !important;
+  border-color: #b91c1c !important;
   box-shadow: 0 4px 14px rgba(29, 78, 216, 0.24) !important;
   border-radius: 999px !important;
   transition: transform 0.2s var(--lg-spring), background 0.15s ease !important;
@@ -94,9 +94,9 @@ body {
 [data-theme="dark"] .chip-btn.active,
 [data-theme="dark"] .pill-primary,
 [data-theme="dark"] .toast {
-  background: #2563eb !important;
+  background: #dc2626 !important;
   color: #ffffff !important;
-  border-color: #3b82f6 !important;
+  border-color: #ef4444 !important;
   box-shadow: 0 4px 16px rgba(37, 99, 235, 0.28) !important;
 }
 .btn-primary:hover {
@@ -104,7 +104,7 @@ body {
   background: #003078 !important;
 }
 [data-theme="dark"] .btn-primary:hover {
-  background: #3b82f6 !important;
+  background: #ef4444 !important;
 }
 /* Accessible GOV.UK focus ring */
 :focus-visible {
@@ -144,13 +144,13 @@ body {
   background: var(--amber-dim);
 }
 .pk-subnav a.is-active {
-  background: #1D4ED8;
-  border-color: #1D4ED8;
+  background: #b91c1c;
+  border-color: #b91c1c;
   color: #ffffff;
 }
 [data-theme="dark"] .pk-subnav a.is-active {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: #dc2626;
+  border-color: #dc2626;
   color: #ffffff;
 }
 
@@ -233,13 +233,13 @@ body {
   min-height: 118px;
 }
 .quick-tile:nth-child(1) {
-  background: #1D4ED8 !important;
-  border-color: #1D4ED8 !important;
+  background: #b91c1c !important;
+  border-color: #b91c1c !important;
   color: #ffffff !important;
 }
 [data-theme="dark"] .quick-tile:nth-child(1) {
-  background: #1d4ed8 !important;
-  border-color: #3b82f6 !important;
+  background: #b91c1c !important;
+  border-color: #ef4444 !important;
   color: #ffffff !important;
 }
 .quick-tile:nth-child(1) .qt-k,
