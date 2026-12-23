@@ -254,24 +254,32 @@
     const rows = Array.isArray(allArea) ? allArea : open;
     card.hidden = !open.length && !rows.length;
     if (!open.length && !rows.length) return;
-    const buckets = [
-      ['Under 1 week', open.filter(r => age(r) < 7).length],
-      ['1–4 weeks', open.filter(r => age(r) >= 7 && age(r) < 30).length],
-      ['1–3 months', open.filter(r => age(r) >= 30 && age(r) < 90).length],
-      ['Over 3 months', open.filter(r => age(r) >= 90).length]
-    ];
-    bBox.innerHTML = buckets.map(([lbl, n]) =>
-      `<div class="wd-bcard"><div class="wd-bcard-n">${n}</div><div class="wd-bcard-l">${lbl}</div></div>`
-    ).join('');
+    const stackBar = (title, items) => {
+      const sum = Math.max(1, items.reduce((a, x) => a + x.n, 0));
+      const any = items.some(x => x.n > 0);
+      const segs = any
+        ? items.filter(x => x.n > 0).map(x => `<i style="width:${(100 * x.n / sum).toFixed(2)}%;background:${x.c}"></i>`).join('')
+        : '<i style="width:100%;background:#e2e8f0"></i>';
+      const leg = items.map(x => `<div class="nk-seg-item"><span class="nk-seg-top"><b class="nk-seg-dot" style="background:${x.c}"></b>${x.n}</span><span class="nk-seg-lbl">${x.l}</span></div>`).join('');
+      return `<div class="nk-seg-block"><div class="nk-seg-title">${title}</div><div class="nk-seg-bar">${segs}</div><div class="nk-seg-leg">${leg}</div></div>`;
+    };
     const sevCounts = { minor: 0, moderate: 0, severe: 0, critical: 0 };
     open.forEach(r => {
       const s = String(r.severity || 'minor').toLowerCase();
       sevCounts[s] = (sevCounts[s] || 0) + 1;
     });
-    sBox.innerHTML = Object.entries(sevCounts)
-      .filter(([, n]) => n > 0)
-      .map(([k, n]) => `<span class="wd-sev-pill">${esc(k[0].toUpperCase() + k.slice(1))}: ${n}</span>`)
-      .join('');
+    sBox.innerHTML = stackBar('By size', [
+      { l: 'Minor', n: sevCounts.minor || 0, c: '#f59e0b' },
+      { l: 'Moderate', n: sevCounts.moderate || 0, c: '#f97316' },
+      { l: 'Severe', n: sevCounts.severe || 0, c: '#ef4444' },
+      { l: 'Critical', n: sevCounts.critical || 0, c: '#7f1d1d' }
+    ]);
+    bBox.innerHTML = stackBar('How long open reports have waited', [
+      { l: 'Under a week', n: open.filter(r => age(r) < 7).length, c: '#cbd5e1' },
+      { l: '1–4 weeks', n: open.filter(r => age(r) >= 7 && age(r) < 30).length, c: '#f87171' },
+      { l: '1–3 months', n: open.filter(r => age(r) >= 30 && age(r) < 90).length, c: '#dc2626' },
+      { l: 'Over 3 months', n: open.filter(r => age(r) >= 90).length, c: '#7f1d1d' }
+    ]);
     if (wBox){
       const weeks = Array(12).fill(0);
       const now = Date.now();

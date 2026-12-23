@@ -508,3 +508,88 @@ html[data-theme="dark"] .k-nav {
   outline: 2px solid #dc2626 !important;
   outline-offset: 2px !important;
 }
+
+/* --- NammaKasa Ward detail polish: stacked bars, coral escalation CTA, crisp cards --- */
+.wd-buckets, .wd-sev-row {
+  display: block !important;
+  margin-top: 14px !important;
+}
+.nk-seg-block {
+  padding: 12px 0;
+}
+.nk-seg-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+.nk-seg-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 2px;
+  background: #f1f5f9;
+}
+.nk-seg-bar i {
+  display: block;
+  height: 100%;
+}
+.nk-seg-leg {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 9px;
+}
+.nk-seg-item {
+  display: grid;
+  gap: 2px;
+}
+.nk-seg-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+}
+.nk-seg-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex: none;
+}
+.nk-seg-lbl {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+#wd-letter-btn {
+  background: #fef2f2 !important;
+  border: 1px solid #fee2e2 !important;
+  color: #b91c1c !important;
+  font-weight: 700 !important;
+  border-radius: 999px !important;
+}
+#wd-letter-btn:hover {
+  background: #fee2e2 !important;
+  border-color: #fecaca !important;
+}
+#wd-share {
+  background: #111827 !important;
+  border: 1px solid #111827 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  border-radius: 999px !important;
+}
+#wd-share:hover {
+  background: #1f2937 !important;
+}
+.wd-rep, .wd-contract, .wd-rcard {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
