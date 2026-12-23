@@ -170,8 +170,73 @@
     sel.value = `${area.kind}:${area.id}`;
     history.replaceState(null, '', '?' + p);
     loadPriorities();
+    renderContractors(place);
+    buildLetter(place, open, late);
     render.summary = `${place}, Purulia: ${open.length} unresolved (${late.length} overdue), ${fixed.length} of ${mine.length} fixed. See every report, or report one:`;
   }
+
+  // NammaKasa-inspired contractor attribution: strictly verified records from radar-latest-report.json,
+  // never invented firms.
+  let radarCache = null;
+  async function loadRadarData(){
+    if (radarCache !== null) return radarCache;
+    try {
+      const r = await fetch('data/radar-latest-report.json');
+      radarCache = r.ok ? await r.json() : {};
+    } catch (e) { radarCache = {}; }
+    return radarCache;
+  }
+  async function renderContractors(place){
+    const box = $('wd-contract-body');
+    if (!box) return;
+    const data = await loadRadarData();
+    const items = (data && Array.isArray(data.tenders) ? data.tenders : [])
+      .filter(t => !t.is_demo && t.id && !String(t.id).startsWith('DEMO-'));
+    const needle = area.kind === 'ward' ? `ward ${area.id}` : area.id.toLowerCase();
+    const matches = items.filter(t => {
+      const hay = `${t.title || ''} ${t.department || ''} ${t.location || ''}`.toLowerCase();
+      return hay.includes(needle);
+    });
+    if (!matches.length){
+      box.innerHTML = `<p>No verified contractor or tender award record is published for ${esc(place)} yet. Request the active waste, road, or drain work order under Section 6(1) of the RTI Act, or check automated tender alerts on <a href="radar.html">Public-Audit Radar</a> · <a href="rti-letter.html">Draft RTI →</a></p>`;
+      return;
+    }
+    box.innerHTML = '<ul class="wd-contract-list">' + matches.slice(0, 8).map(t =>
+      `<li><strong>${esc(t.title || t.id)}</strong> · ${esc(t.winner || 'Award pending')} · Risk score: ${esc(t.risk_score != null ? t.risk_score + '/100' : '—')} · <a href="radar.html">Inspect →</a></li>`
+    ).join('') + '</ul>';
+  }
+
+  // NammaKasa-inspired 1-click escalation letter listing every open report in this ward/block.
+  function buildLetter(place, open, late){
+    const pre = $('wd-letter-pre'), btn = $('wd-letter-btn'), title = $('wd-letter-title');
+    if (!pre || !btn) return;
+    const recipient = area.kind === 'ward'
+      ? 'The Executive Officer / Chairperson,\nPurulia Municipality,\nPurulia, West Bengal'
+      : `The Block Development Officer (BDO),\n${place},\nPurulia, West Bengal`;
+    if (title) title.textContent = `Escalation letter — ${place} (${open.length} open)`;
+    btn.textContent = area.kind === 'ward' ? `✉ Write to EO / DM (${open.length})` : `✉ Write to BDO / DM (${open.length})`;
+    const today = new Date().toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' });
+    const sorted = [...open].sort((a, b) => overdue(b) - overdue(a) || Date.parse(a.created_at) - Date.parse(b.created_at));
+    const lines = sorted.map((r, i) => {
+      const wait = days(Math.floor(age(r)));
+      const tag = overdue(r) ? ' [OVERDUE]' : '';
+      const spot = r.landmark ? ` — ${r.landmark}` : '';
+      return `${i + 1}. ${cat(r.category)}${spot} (${wait} waiting${tag}) · ${location.origin}${location.pathname.replace(/[^/]*$/, '')}case.html?id=${encodeURIComponent(r.id)}`;
+    });
+    pre.textContent = open.length
+      ? `To,\n${recipient}\nCC: The District Magistrate, Purulia\n\nDate: ${today}\nSubject: Urgent status & resolution request for ${open.length} open civic report(s) in ${place} (${late.length} overdue)\n\nSir/Madam,\n\nThe following ${open.length} GPS-tagged civic issue(s) reported by residents in ${place} remain unresolved on the public record (listed overdue first):\n\n${lines.join('\n')}\n\nKindly share the current action status, assigned contractor/junior engineer, and expected completion date for each item. If work is already complete, please update the record with an on-site verification photo.\n\nSincerely,\nResident, ${place}\n(Public record via Parishkar Bengal)`
+      : `No open reports in ${place} right now — nothing to escalate.`;
+  }
+  const letterBtn = $('wd-letter-btn'), letterBox = $('wd-letter-box'), letterClose = $('wd-letter-close'), letterCopy = $('wd-letter-copy');
+  if (letterBtn && letterBox) letterBtn.addEventListener('click', () => { letterBox.hidden = !letterBox.hidden; });
+  if (letterClose && letterBox) letterClose.addEventListener('click', () => { letterBox.hidden = true; });
+  if (letterCopy) letterCopy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('wd-letter-pre').textContent || '');
+      set('wd-letter-msg', 'Copied to clipboard.');
+      setTimeout(() => set('wd-letter-msg', ''), 2500);
+    } catch (e) { set('wd-letter-msg', 'Select and copy the text above.'); }
+  });
 
   // What should be fixed first (idea from Decidim's participatory budgets): up to three problems,
   // one vote per signed-in phone (the report map's anonymous session), counts public.

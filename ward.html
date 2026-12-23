@@ -94,6 +94,19 @@
 .wd-prio-list label i{position:absolute;inset:0 auto 0 0;background:rgba(29,112,184,.14);z-index:-1;}
 .wd-prio-list small{opacity:.78;}
 #wd-prio-save{padding:.58rem 1.2rem;border-radius:999px;border:0;background:var(--pk-cta-bg,#1D70B8);color:#ffffff;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;}
+.wd-contract{margin:0 0 1.4rem;padding:1.25rem 1.5rem;border:1px solid var(--pk-border,var(--border));border-radius:16px;background:var(--pk-surface,rgba(var(--cream-rgb),.02));}
+.wd-contract h2{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--cream);margin:0 0 .35rem;}
+.wd-contract p{margin:0;font-size:.88rem;color:var(--text-md);line-height:1.55;}
+.wd-contract a{color:var(--pk-accent,#1D70B8);font-weight:600;}
+.wd-contract-list{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.45rem;}
+.wd-contract-list li{padding:.55rem .75rem;border:1px solid var(--pk-border,var(--border));border-radius:10px;font-size:.86rem;color:var(--text-hi);}
+.wd-letter-box{margin:0 0 1.4rem;padding:1.25rem 1.5rem;border:1px solid var(--pk-border,var(--border));border-radius:16px;background:var(--pk-surface,rgba(var(--cream-rgb),.02));}
+.wd-letter-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.7rem;}
+.wd-letter-head strong{font-family:var(--serif);font-size:1.08rem;color:var(--cream);}
+.wd-letter-pre{margin:0;white-space:pre-wrap;font-family:var(--mono);font-size:12px;line-height:1.55;color:var(--text-hi);padding:.85rem 1rem;border:1px solid var(--pk-border,var(--border));border-radius:10px;background:var(--pk-bg-strong,var(--ink2));max-height:280px;overflow:auto;}
+.wd-letter-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.75rem;align-items:center;}
+.wd-letter-actions button,.wd-letter-actions a{padding:.5rem 1rem;border-radius:999px;border:1px solid var(--pk-border,var(--border2));background:var(--pk-surface-alt,var(--ink2));color:var(--pk-text,var(--text-hi));font:inherit;font-size:.84rem;font-weight:600;text-decoration:none;cursor:pointer;}
+.wd-letter-actions .wd-copy-primary{background:var(--pk-cta-bg,#1D70B8);color:#ffffff;border-color:transparent;}
 </style>
 <script src="bug-report.js"></script>
   <link rel="stylesheet" href="site-shell.css">
@@ -126,8 +139,22 @@
     <a class="wd-report" id="wd-report" href="kasa.html?report=new">📷 Report a problem here</a>
     <a href="case.html">🔍 Track Case</a>
     <a href="escalate.html">⚡ Escalate overdue</a>
+    <button type="button" id="wd-letter-btn">✉ Write to EO / DM</button>
     <button type="button" id="wd-share" data-t="w7">Share this page</button>
   </div>
+
+  <section class="wd-letter-box" id="wd-letter-box" hidden aria-label="Ready escalation letter">
+    <div class="wd-letter-head">
+      <strong id="wd-letter-title">Escalation letter with open work list</strong>
+      <button type="button" id="wd-letter-close" aria-label="Close letter">Close</button>
+    </div>
+    <pre class="wd-letter-pre" id="wd-letter-pre"></pre>
+    <div class="wd-letter-actions">
+      <button type="button" class="wd-copy-primary" id="wd-letter-copy">Copy letter</button>
+      <a href="rti-letter.html">Draft Section 6(1) RTI →</a>
+      <small id="wd-letter-msg" aria-live="polite"></small>
+    </div>
+  </section>
 
   <section class="wd-rep" aria-label="Who answers here">
     <div>
@@ -140,6 +167,11 @@
       <div class="wd-rep-n" id="wd-replied">—</div>
       <div class="wd-rep-s" id="wd-replied-s">reports answered on the record</div>
     </div>
+  </section>
+
+  <section class="wd-contract" id="wd-contract" aria-label="Contractors and public tenders">
+    <h2>Contractors &amp; Public Tenders</h2>
+    <div id="wd-contract-body"><p>Checking public tender records…</p></div>
   </section>
 
   <div class="wd-empty" id="wd-empty" hidden></div>
