@@ -7460,7 +7460,18 @@ async function checkOutsideArea(lat, lng){
 function onLocated(lat, lng, accuracy){
   const b = state.rules.bbox;
   const other = window.KasaPlaces?.inWB(lat, lng) || inIndiaBox(lat, lng);
-  if (!other && b && (lat < b.min_lat || lat > b.max_lat || lng < b.min_lng || lng > b.max_lng)){ showToast(t('loc_outside')); return; }
+  if (!other && b && (lat < b.min_lat || lat > b.max_lat || lng < b.min_lng || lng > b.max_lng)){
+    const pill = document.getElementById('k-outside-pill');
+    if (pill && !outsideHidden){
+      document.getElementById('k-outside-msg').textContent = t('outside_msg', { place: CITY_NAME });
+      const fly = document.getElementById('k-outside-fly');
+      fly.textContent = t('outside_fly', { place: CITY_NAME });
+      fly.onclick = () => { userMovedMap = true; mainMap.flyTo({ center: MAP_CENTER, zoom: MAP_ZOOM, duration: 1200 }); pill.hidden = true; };
+      document.getElementById('k-outside-x').onclick = () => { outsideHidden = true; pill.hidden = true; };
+      pill.hidden = false;
+    } else showToast(t('loc_outside'));
+    return;
+  }
   checkOutsideArea(lat, lng);
   askStillThere(lat, lng, accuracy);
   // Where they are becomes their home place for next time (once the page has been renamed after it).
@@ -8059,7 +8070,7 @@ init();
       <div class="k-lb-right">
         <div class="k-lb-search-row">
           <input type="search" id="k-side-lb-search" class="k-lb-search" placeholder="Find your ward: name or number" value="${esc(lbFilterQuery)}" aria-label="Find your ward by name or number">
-          <button type="button" class="k-lb-near-btn" id="k-side-lb-near" title="Find nearest ward">Near me</button>
+          <button type="button" class="k-lb-near-btn" id="k-side-lb-near" title="Find nearest ward"><svg class="k-lb-near-ico" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3 3 10.5l7.5 3L13.5 21 21 3z"/></svg><span>Near me</span></button>
         </div>
         <div class="k-lb-toggles" role="group" aria-label="Leaderboard report filter">
           <button type="button" class="k-lb-pill${lbMode === 'all' ? ' is-active' : ''}" data-lb-mode="all" aria-pressed="${lbMode === 'all'}">All open reports</button>
@@ -8091,9 +8102,10 @@ init();
     const nearBtn = document.getElementById('k-side-lb-near');
     if (nearBtn){
       nearBtn.addEventListener('click', () => {
-        if (!navigator.geolocation) { nearBtn.textContent = 'Unavailable'; return; }
+        const nearLbl = nearBtn.querySelector('span') || nearBtn;
+        if (!navigator.geolocation) { nearLbl.textContent = 'Unavailable'; return; }
         nearBtn.disabled = true;
-        nearBtn.textContent = 'Locating…';
+        nearLbl.textContent = 'Locating…';
         navigator.geolocation.getCurrentPosition(pos => {
           const lat = pos.coords.latitude, lng = pos.coords.longitude;
           let found = typeof wardAt === 'function' ? wardAt(lat, lng) : null;
@@ -8109,10 +8121,10 @@ init();
             found = best;
           }
           nearBtn.disabled = false;
-          nearBtn.textContent = 'Near me';
+          nearLbl.textContent = 'Near me';
           if (found){ closeSide(); selectWard(found); }
-          else nearBtn.textContent = 'Not found';
-        }, () => { nearBtn.disabled = false; nearBtn.textContent = 'Location off'; }, { timeout: 8000 });
+          else nearLbl.textContent = 'Not found';
+        }, () => { nearBtn.disabled = false; nearLbl.textContent = 'Location off'; }, { timeout: 8000 });
       });
     }
     footEl.innerHTML = `<a class="k-side-cta" href="ward.html">Open full ward dashboard →</a>`;

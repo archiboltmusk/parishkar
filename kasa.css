@@ -1342,3 +1342,20 @@ body.k-sheet-open .k-ward-card{display:none!important;}
 .k-lb-near-btn:disabled{opacity:.65;cursor:wait;}
 
 .k-icon-btn[data-watch].on{color:#b45309;background:#fef3c7;border-color:#fde68a;}
+
+/* ── Map Locate/Zoom polish & Leaderboard Near me arrow ── */
+@keyframes k-loc-pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.9);}}
+body[data-app-layout] .maplibregl-ctrl-group{background:#ffffff!important;border:1px solid #e5e7eb!important;border-radius:10px!important;box-shadow:0 4px 14px rgba(15,23,42,.10)!important;overflow:hidden;}
+body[data-app-layout] .maplibregl-ctrl-group button{width:36px;height:36px;background:#ffffff!important;border-bottom:1px solid #f1f5f9!important;transition:background-color .14s ease;}
+body[data-app-layout] .maplibregl-ctrl-group button:hover{background:#f8fafc!important;}
+body[data-app-layout] .maplibregl-ctrl-group button span{filter:none;}
+body[data-app-layout] .maplibregl-ctrl-geolocate .maplibregl-ctrl-icon{background-color:#334155;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='7'/%3E%3Ccircle cx='12' cy='12' r='2' fill='black' stroke='none'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3'/%3E%3C/svg%3E") center/18px 18px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='7'/%3E%3Ccircle cx='12' cy='12' r='2' fill='black' stroke='none'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3'/%3E%3C/svg%3E") center/18px 18px no-repeat;background-image:none!important;transition:background-color .15s ease;}
+body[data-app-layout] .maplibregl-ctrl-geolocate:hover .maplibregl-ctrl-icon{background-color:#0f172a;}
+body[data-app-layout] .maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-waiting .maplibregl-ctrl-icon{background-color:#d97706;animation:k-loc-pulse 1.1s ease-in-out infinite;}
+body[data-app-layout] .maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-active .maplibregl-ctrl-icon,
+body[data-app-layout] .maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-active-error .maplibregl-ctrl-icon{background-color:#dc2626;}
+body[data-app-layout] .maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-background .maplibregl-ctrl-icon{background-color:#2563eb;}
+.k-lb-near-btn{display:inline-flex;align-items:center;gap:.35rem;}
+.k-lb-near-ico{color:#dc2626;flex:0 0 auto;transition:transform .14s ease;}
+.k-lb-near-btn:hover .k-lb-near-ico{transform:translate(1px,-1px);}
+.k-lb-near-btn:disabled .k-lb-near-ico{animation:k-loc-pulse 1.1s ease-in-out infinite;}
