@@ -186,15 +186,16 @@
 <main class="ac-wrap">
   <header class="ac-head">
     <div>
-      <div class="ac-kicker">West Bengal &amp; Purulia • Updated Dec 2026 • Primary Official Records</div>
-      <h1 class="ac-title">Sector Accountability <em>Gap Radar</em></h1>
-      <p class="ac-sub">A single policy score only measures what a government claims it stands for. Accountability requires three separate layers on every axis: what was <strong>promised</strong>, what was <strong>delivered</strong> in official audits and surveys, and whether any <strong>consequence</strong> followed a failure. Click any vertex to inspect the primary evidence ledger.</p>
+      <div class="ac-kicker" data-i18n="kicker">West Bengal &amp; Purulia • Updated Dec 2026 • Primary Official Records</div>
+      <h1 class="ac-title" id="ac-main-title">Sector Accountability <em>Gap Radar</em></h1>
+      <p class="ac-sub" data-i18n="sub">A single policy score only measures what a government claims it stands for. Accountability requires three separate layers on every axis: what was promised, what was delivered in official audits and surveys, and whether any consequence followed a failure. Click any vertex to inspect the primary evidence ledger.</p>
       <div class="ac-actions">
-        <a href="#ac-formula" class="ac-btn">Score Formula ↓</a>
-        <button type="button" class="ac-btn is-sec" id="download-csv-btn">⬇ Download Underlying CSV</button>
-        <a href="rti-letter.html" class="ac-btn is-sec">Draft Sector RTI →</a>
-        <a href="promises.html" class="ac-btn is-sec">Promise Tracker →</a>
-        <a href="data.html" class="ac-btn is-sec">Purulia Data →</a>
+        <a href="#ac-formula" class="ac-btn" data-i18n="btn_formula">Score Formula ↓</a>
+        <button type="button" class="ac-btn is-sec" id="download-csv-btn" data-i18n="btn_csv">⬇ Download Underlying CSV</button>
+        <button type="button" class="ac-btn is-sec" id="ac-lang-toggle" aria-label="Switch between English and Bengali">বাংলা</button>
+        <a href="rti-letter.html" class="ac-btn is-sec" data-i18n="btn_rti">Draft Sector RTI →</a>
+        <a href="promises.html" class="ac-btn is-sec" data-i18n="btn_promises">Promise Tracker →</a>
+        <a href="data.html" class="ac-btn is-sec" data-i18n="btn_data">Purulia Data →</a>
       </div>
     </div>
   </header>
@@ -202,48 +203,48 @@
   <section class="ac-tiles" aria-label="Headline accountability metrics">
     <div class="ac-tile">
       <div class="ac-tile-n" id="kpi-avg-score">–</div>
-      <div class="ac-tile-l">Avg Accountability Score</div>
-      <div class="ac-tile-s">Out of 10 across 8 sectors</div>
+      <div class="ac-tile-l" data-i18n="kpi_score">Avg Accountability Score</div>
+      <div class="ac-tile-s" data-i18n="kpi_score_s">Out of 10 across 8 sectors</div>
     </div>
     <div class="ac-tile">
       <div class="ac-tile-n" id="kpi-avg-gap">–</div>
-      <div class="ac-tile-l">Avg Promise–Delivery Gap</div>
-      <div class="ac-tile-s">Larger gap = higher rhetoric vs outcome</div>
+      <div class="ac-tile-l" data-i18n="kpi_gap">Avg Promise–Delivery Gap</div>
+      <div class="ac-tile-s" data-i18n="kpi_gap_s">Larger gap = higher rhetoric vs outcome</div>
     </div>
     <div class="ac-tile">
       <div class="ac-tile-n">₹1,35,686 Cr</div>
-      <div class="ac-tile-l">Pending CAG UCs (WB)</div>
-      <div class="ac-tile-s">3,76,251 certificates across 53 depts</div>
+      <div class="ac-tile-l" data-i18n="kpi_uc">Pending CAG UCs (WB)</div>
+      <div class="ac-tile-s" data-i18n="kpi_uc_s">3,76,251 certificates across 53 depts</div>
     </div>
     <div class="ac-tile">
       <div class="ac-tile-n">₹8,296.51 Cr</div>
-      <div class="ac-tile-l">Unspent in SNA Accounts</div>
+      <div class="ac-tile-l" data-i18n="kpi_sna">Unspent in SNA Accounts</div>
       <div class="ac-tile-s">CAG SFAR 2024–25 (PFMS)</div>
     </div>
     <div class="ac-tile">
       <div class="ac-tile-n">0 / 8</div>
-      <div class="ac-tile-l">Public Penalty Registers</div>
-      <div class="ac-tile-s">District consequence logs RTI pending</div>
+      <div class="ac-tile-l" data-i18n="kpi_pen">Public Penalty Registers</div>
+      <div class="ac-tile-s" data-i18n="kpi_pen_s">District consequence logs RTI pending</div>
     </div>
   </section>
 
   <div class="ac-grid">
     <section class="ac-card" aria-labelledby="radar-heading">
-      <h2 id="radar-heading">Gap Radar: Promise vs Delivery vs Audit</h2>
-      <p class="ac-card-sub">Switch layers below. Vertex dot color marks audit status: green = clean, amber = pending/mixed, red = CAG adverse finding. Click or press Enter on any vertex to open its ledger.</p>
+      <h2 id="radar-heading" data-i18n="radar_h">Gap Radar: Promise vs Delivery vs Audit</h2>
+      <p class="ac-card-sub" data-i18n="radar_sub">Switch layers below. Vertex dot color marks audit status: green = clean, amber = pending/mixed, red = CAG adverse finding. Click or press Enter on any vertex to open its ledger.</p>
 
       <div class="ac-toolbar">
         <div class="ac-tabs" role="group" aria-label="Radar view mode">
-          <button type="button" class="ac-tab" data-mode="gap" aria-pressed="true">Accountability Gap</button>
-          <button type="button" class="ac-tab" data-mode="score" aria-pressed="false">Accountability Score</button>
-          <button type="button" class="ac-tab" data-mode="delivery" aria-pressed="false">Delivery</button>
-          <button type="button" class="ac-tab" data-mode="promise" aria-pressed="false">Promise</button>
-          <button type="button" class="ac-tab" data-mode="consequence" aria-pressed="false">Consequence</button>
+          <button type="button" class="ac-tab" data-mode="gap" aria-pressed="true" data-i18n="tab_gap">Accountability Gap</button>
+          <button type="button" class="ac-tab" data-mode="score" aria-pressed="false" data-i18n="tab_score">Accountability Score</button>
+          <button type="button" class="ac-tab" data-mode="delivery" aria-pressed="false" data-i18n="tab_delivery">Delivery</button>
+          <button type="button" class="ac-tab" data-mode="promise" aria-pressed="false" data-i18n="tab_promise">Promise</button>
+          <button type="button" class="ac-tab" data-mode="consequence" aria-pressed="false" data-i18n="tab_conseq">Consequence</button>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;">
           <label class="ac-check">
             <input type="checkbox" id="toggle-need" checked>
-            <span>India's Need benchmark</span>
+            <span data-i18n="chk_need">India's Need benchmark</span>
           </label>
           <button type="button" class="ac-check" id="toggle-layout" aria-pressed="false">Stacked Bars</button>
         </div>
@@ -742,7 +743,74 @@
     });
   }
 
+  const UI_I18N = {
+    en: {
+      kicker: 'West Bengal & Purulia • Updated Dec 2026 • Primary Official Records',
+      titleHtml: 'Sector Accountability <em>Gap Radar</em>',
+      sub: 'A single policy score only measures what a government claims it stands for. Accountability requires three separate layers on every axis: what was promised, what was delivered in official audits and surveys, and whether any consequence followed a failure. Click any vertex to inspect the primary evidence ledger.',
+      btn_formula: 'Score Formula ↓', btn_csv: '⬇ Download Underlying CSV', btn_rti: 'Draft Sector RTI →', btn_promises: 'Promise Tracker →', btn_data: 'Purulia Data →',
+      kpi_score: 'Avg Accountability Score', kpi_score_s: 'Out of 10 across 8 sectors',
+      kpi_gap: 'Avg Promise–Delivery Gap', kpi_gap_s: 'Larger gap = higher rhetoric vs outcome',
+      kpi_uc: 'Pending CAG UCs (WB)', kpi_uc_s: '3,76,251 certificates across 53 depts',
+      kpi_sna: 'Unspent in SNA Accounts', kpi_pen: 'Public Penalty Registers', kpi_pen_s: 'District consequence logs RTI pending',
+      radar_h: 'Gap Radar: Promise vs Delivery vs Audit',
+      radar_sub: 'Switch layers below. Vertex dot color marks audit status: green = clean, amber = pending/mixed, red = CAG adverse finding. Click or press Enter on any vertex to open its ledger.',
+      tab_gap: 'Accountability Gap', tab_score: 'Accountability Score', tab_delivery: 'Delivery', tab_promise: 'Promise', tab_conseq: 'Consequence',
+      chk_need: "India's Need benchmark", toggleBtn: 'বাংলা'
+    },
+    bn: {
+      kicker: 'পশ্চিমবঙ্গ ও পুরুলিয়া • হালনাগাদ ডিসেম্বর ২০২৬ • সরকারি নথিভিত্তিক',
+      titleHtml: 'খাতভিত্তিক জবাবদিহি <em>ফাঁক রাডার</em>',
+      sub: 'একটি মাত্র নীতি-স্কোর শুধু সরকারের দাবি দেখায়। প্রকৃত জবাবদিহির জন্য প্রতিটি খাতে তিনটি স্তর জরুরি: কী প্রতিশ্রুতি দেওয়া হয়েছিল, সরকারি অডিট ও সমীক্ষায় কী বাস্তবায়িত হয়েছে, এবং ব্যর্থতার পর কোনো ব্যবস্থা নেওয়া হয়েছে কি না। প্রতিটি বিন্দুতে ক্লিক করে প্রামাণ্য নথি দেখুন।',
+      btn_formula: 'স্কোরের সূত্র ↓', btn_csv: '⬇ CSV ডেটা ডাউনলোড', btn_rti: 'খাতভিত্তিক RTI লিখুন →', btn_promises: 'প্রতিশ্রুতি ট্র্যাকার →', btn_data: 'পুরুলিয়া তথ্য →',
+      kpi_score: 'গড় জবাবদিহি স্কোর', kpi_score_s: '৮টি খাতে ১০-এর মধ্যে',
+      kpi_gap: 'গড় প্রতিশ্রুতি–বাস্তবায়ন ফাঁক', kpi_gap_s: 'বড় ফাঁক = কথার তুলনায় কাজ কম',
+      kpi_uc: 'বকেয়া CAG ইউসি (পশ্চিমবঙ্গ)', kpi_uc_s: '৫৩টি দপ্তরে ৩,৭৬,২৫১ শংসাপত্র',
+      kpi_sna: 'SNA খাতে অব্যবহৃত অর্থ', kpi_pen: 'প্রকাশ্য শাস্তি তালিকা', kpi_pen_s: 'জেলা স্তরের নথি RTI বিচারাধীন',
+      radar_h: 'ফাঁক রাডার: প্রতিশ্রুতি বনাম বাস্তবায়ন ও অডিট',
+      radar_sub: 'নিচ থেকে স্তর পরিবর্তন করুন। বিন্দুর রঙ অডিট অবস্থা বোঝায়: সবুজ = স্বচ্ছ, হলুদ = বিচারাধীন/মিশ্র, লাল = CAG বিরূপ মন্তব্য। নথি দেখতে যেকোনো বিন্দুতে ক্লিক করুন।',
+      tab_gap: 'জবাবদিহি ফাঁক', tab_score: 'জবাবদিহি স্কোর', tab_delivery: 'বাস্তবায়ন', tab_promise: 'প্রতিশ্রুতি', tab_conseq: 'ব্যবস্থা / ফলাফল',
+      chk_need: 'ভারতের প্রয়োজনের মানদণ্ড', toggleBtn: 'English'
+    }
+  };
+
+  let uiLang = 'en';
+  try { uiLang = localStorage.getItem('kasa_lang') === 'bn' ? 'bn' : 'en'; } catch (e) {}
+  const langToggleBtn = document.getElementById('ac-lang-toggle');
+
+  function applyAcLang(next) {
+    uiLang = next === 'bn' ? 'bn' : 'en';
+    const dict = UI_I18N[uiLang];
+    document.querySelectorAll('[data-i18n]').forEach((node) => {
+      const k = node.getAttribute('data-i18n');
+      if (dict[k]) node.textContent = dict[k];
+    });
+    const tEl = document.getElementById('ac-main-title');
+    if (tEl) tEl.innerHTML = dict.titleHtml;
+    if (langToggleBtn) langToggleBtn.textContent = dict.toggleBtn;
+    if (layoutBtn) {
+      layoutBtn.textContent = uiLang === 'bn'
+        ? (barsMode ? 'রাডার ভিউ' : 'বার চার্ট')
+        : (barsMode ? 'Radar View' : 'Stacked Bars');
+    }
+  }
+
+  if (langToggleBtn) {
+    langToggleBtn.addEventListener('click', () => {
+      const next = uiLang === 'bn' ? 'en' : 'bn';
+      try { localStorage.setItem('kasa_lang', next); } catch (e) {}
+      applyAcLang(next);
+      const shellBtn = document.querySelector('.ps-lang button[data-ps-lang="' + next + '"]');
+      if (shellBtn) shellBtn.click();
+    });
+  }
+
+  document.addEventListener('parishkar:lang', (e) => {
+    applyAcLang((e && e.detail) || 'en');
+  });
+
   selectSector(activeIndex);
+  applyAcLang(uiLang);
 })();
 </script>
 <script src="site-shell.js" defer></script>

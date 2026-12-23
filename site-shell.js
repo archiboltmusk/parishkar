@@ -24,7 +24,7 @@
       t_groups: 'Groups', t_demands: 'Public Demands', t_adopt: 'Adopt a Spot', t_digest: 'Weekly Digest', t_calendar: 'Civic Calendar',
       t_allreports: 'All Reports', t_toilets: 'Public Toilets', t_waste: 'Waste', t_schools: 'Schools', t_addtown: 'Add Your Town',
       t_mod: 'Moderation', t_partner: 'Partner Queue',
-      t_blueprint: 'Blueprint', t_how: 'How It Works', t_rules: 'Rules', t_grievance: 'Grievance', t_privacy: 'Privacy', t_terms: 'Terms', t_changelog: 'Changelog',
+      t_blueprint: 'Blueprint', t_how: 'How It Works', t_faq: 'Help & FAQ', t_rules: 'Rules', t_grievance: 'Grievance', t_privacy: 'Privacy', t_terms: 'Terms', t_changelog: 'Changelog',
       case_title: 'Still unresolved past the fix date?', case_sub: 'Take official next steps using this case record.',
       grp_layers: 'Civic Layers', grp_about: 'About & Governance'
     },
@@ -43,7 +43,7 @@
       t_groups: 'দলসমূহ', t_demands: 'নাগরিক দাবি', t_adopt: 'এলাকা দত্তক', t_digest: 'সাপ্তাহিক সারাংশ', t_calendar: 'নাগরিক ক্যালেন্ডার',
       t_allreports: 'সব রিপোর্ট', t_toilets: 'পাবলিক টয়লেট', t_waste: 'বর্জ্য ব্যবস্থাপনা', t_schools: 'বিদ্যালয়', t_addtown: 'শহর যোগ করুন',
       t_mod: 'মডারেশন', t_partner: 'অফিসার কিউ',
-      t_blueprint: 'পরিকল্পনা', t_how: 'কীভাবে কাজ করে', t_rules: 'নিয়মাবলি', t_grievance: 'অভিযোগ আধিকারিক', t_privacy: 'গোপনীয়তা', t_terms: 'শর্তাবলি', t_changelog: 'পরিবর্তন তালিকা',
+      t_blueprint: 'পরিকল্পনা', t_how: 'কীভাবে কাজ করে', t_faq: 'সহায়তা ও FAQ', t_rules: 'নিয়মাবলি', t_grievance: 'অভিযোগ আধিকারিক', t_privacy: 'গোপনীয়তা', t_terms: 'শর্তাবলি', t_changelog: 'পরিবর্তন তালিকা',
       case_title: 'নির্ধারিত তারিখের পরেও সমাধান হয়নি?', case_sub: 'এই নথি ব্যবহার করে পরবর্তী সরকারি পদক্ষেপ নিন।',
       grp_layers: 'নাগরিক পরিষেবা', grp_about: 'পরিচিতি ও নিয়ম'
     },
@@ -62,7 +62,7 @@
       t_groups: 'समूह', t_demands: 'जन मांगें', t_adopt: 'स्थान गोद लें', t_digest: 'साप्ताहिक सार', t_calendar: 'नागरिक कैलेंडर',
       t_allreports: 'सभी रिपोर्ट', t_toilets: 'सार्वजनिक शौचालय', t_waste: 'कचरा प्रबंधन', t_schools: 'स्कूल', t_addtown: 'शहर जोड़ें',
       t_mod: 'मॉडरेशन', t_partner: 'अधिकारी कतार',
-      t_blueprint: 'ब्लूप्रिंट', t_how: 'कैसे काम करता है', t_rules: 'नियम', t_grievance: 'शिकायत अधिकारी', t_privacy: 'गोपनीयता', t_terms: 'शर्तें', t_changelog: 'बदलाव लॉग',
+      t_blueprint: 'ब्लूप्रिंट', t_how: 'कैसे काम करता है', t_faq: 'सहायता और FAQ', t_rules: 'नियम', t_grievance: 'शिकायत अधिकारी', t_privacy: 'गोपनीयता', t_terms: 'शर्तें', t_changelog: 'बदलाव लॉग',
       case_title: 'तय तारीख के बाद भी समाधान नहीं हुआ?', case_sub: 'इस रिकॉर्ड के साथ अगला आधिकारिक कदम उठाएं।',
       grp_layers: 'नागरिक सेवाएं', grp_about: 'परिचय और नियम'
     }
@@ -161,6 +161,7 @@
         { href: 'index.html', k: 't_overview' },
         { href: 'blueprint.html', k: 't_blueprint' },
         { href: 'methodology.html', k: 't_how' },
+        { href: 'faq.html', k: 't_faq' },
         { href: 'rules.html', k: 't_rules' },
         { href: 'grievance.html', k: 't_grievance' },
         { href: 'privacy.html', k: 't_privacy' },
@@ -206,6 +207,7 @@
       items: [
         { href: 'index.html', k: 't_overview', sub: 'About Parishkar' },
         { href: 'methodology.html', k: 't_how', sub: 'Verification & SLA rules' },
+        { href: 'faq.html', k: 't_faq', sub: 'GPS, photos, SLA & appeals' },
         { href: 'rules.html', k: 't_rules', sub: 'Community rules, Privacy & Terms' },
         { href: 'changelog.html', k: 't_changelog', sub: 'Release & feature history' }
       ]
@@ -338,6 +340,7 @@
         var next = b.getAttribute('data-ps-lang');
         try { localStorage.setItem('kasa_lang', next); } catch (err) {}
         applyShellLang(next);
+        document.dispatchEvent(new CustomEvent('parishkar:lang', { detail: next }));
       });
       actions.prepend(langBox);
     }

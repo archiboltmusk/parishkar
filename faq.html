@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help &amp; FAQ — Parishkar</title>
+<meta name="description" content="Bilingual (English &amp; Bengali) help guide for Parishkar: fixing GPS in in-app browsers, camera vs desktop photo uploads, offline queueing, SLA timelines, appeals, and RTI escalation.">
+<meta property="og:title" content="Help &amp; FAQ — Parishkar">
+<meta property="og:description" content="Troubleshooting GPS, photo verification, offline reports, 21-day CPGRAMS timelines, and RTI appeals on Parishkar.">
+<meta name="theme-color" content="#1D70B8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%231D70B8' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%231D70B8' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%231D70B8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kasa.css">
+<style>
+  .fq-wrap{max-width:980px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;}
+  .fq-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem;}
+  .fq-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3.1rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--cream);}
+  .fq-sub{margin:.85rem 0 1.4rem;max-width:720px;line-height:1.65;color:var(--text-md);font-size:.98rem;}
+  .fq-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1.5rem;padding:.75rem 1rem;background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;}
+  .fq-search{flex:1 1 240px;min-width:180px;background:var(--pk-surface-2,var(--ink));color:var(--text-hi);border:1px solid var(--pk-border,var(--border));border-radius:999px;padding:.52rem 1rem;font:inherit;font-size:.9rem;}
+  .fq-lang-group{display:inline-flex;gap:.3rem;padding:.22rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface-2,transparent);}
+  .fq-lang-btn{background:transparent;border:0;border-radius:999px;padding:.38rem .85rem;font:inherit;font-size:.82rem;font-weight:700;color:var(--text-md);cursor:pointer;}
+  .fq-lang-btn[aria-pressed="true"]{background:var(--amber);color:#ffffff;}
+  .fq-search:focus-visible,.fq-lang-btn:focus-visible,.fq-item summary:focus-visible,.fq-btn:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
+
+  .fq-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;margin-bottom:1.6rem;}
+  .fq-qcard{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.05rem 1.15rem;text-decoration:none;color:var(--text-hi);transition:border-color .15s;}
+  .fq-qcard:hover{border-color:var(--amber);}
+  .fq-qcard strong{display:block;font-size:.95rem;color:var(--cream);margin-bottom:.25rem;}
+  .fq-qcard span{font-size:.83rem;color:var(--text-md);line-height:1.5;}
+
+  .fq-sec-title{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--amber);margin:1.8rem 0 .7rem;}
+  .fq-list{display:grid;gap:.7rem;}
+  .fq-item{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:0;overflow:hidden;}
+  .fq-item summary{list-style:none;cursor:pointer;padding:1.05rem 1.25rem;font-weight:700;font-size:.98rem;color:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+  .fq-item summary::-webkit-details-marker{display:none;}
+  .fq-item summary::after{content:'+';font-family:var(--mono);font-size:1.15rem;color:var(--amber);flex-shrink:0;}
+  .fq-item[open] summary::after{content:'−';}
+  .fq-body{padding:0 1.25rem 1.15rem;color:var(--text-md);font-size:.92rem;line-height:1.68;border-top:1px solid var(--pk-border,var(--border));padding-top:.9rem;}
+  .fq-body p{margin:0 0 .65rem;}
+  .fq-body p:last-child{margin-bottom:0;}
+  .fq-body ul{margin:.4rem 0 .65rem;padding-left:1.2rem;}
+  .fq-body li{margin-bottom:.35rem;}
+  .fq-body a{color:var(--amber);font-weight:600;}
+
+  .fq-sla-table{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.85rem;}
+  .fq-sla-table th,.fq-sla-table td{padding:.55rem .7rem;text-align:left;border-bottom:1px solid var(--pk-border,var(--border));}
+  .fq-sla-table th{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-lo);}
+
+  .fq-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;}
+  .fq-btn{background:var(--amber);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.52rem 1.05rem;font:inherit;font-size:.85rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;}
+  .fq-btn.is-sec{background:var(--pk-surface,transparent);color:var(--text-hi);border-color:var(--pk-border,var(--border));}
+  .fq-btn.is-sec:hover{border-color:var(--amber);color:var(--amber);}
+
+  .fq-gov{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--pk-border,var(--border));font-size:.84rem;line-height:1.6;color:var(--text-md);}
+  .fq-gov a{color:var(--amber);}
+  .fq-footer{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1rem 1.25rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .fq-footer a{color:var(--amber);text-decoration:none;}
+  .fq-footer a:hover{text-decoration:underline;}
+  [hidden]{display:none!important;}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+</head>
+<body>
+
+<nav class="k-nav">
+  <a href="index.html" class="k-nav-logo k-wordmark" aria-label="Parishkar home"><span class="k-mark" aria-hidden="true"></span><span class="k-wordmark-first">Parishkar</span></a>
+  <div class="k-nav-links">
+    <a href="index.html">Home</a>
+    <a href="kasa.html">Map</a>
+    <a href="offices.html">Offices</a>
+  </div>
+  <div class="k-nav-right">
+    <a href="kasa.html#report" class="k-nav-cta">Report →</a>
+  </div>
+</nav>
+
+<main class="fq-wrap">
+  <div class="fq-kicker" data-en="Help &amp; Troubleshooting • Bilingual Guide" data-bn="সহায়তা ও সমস্যার সমাধান • দ্বিভাষিক নির্দেশিকা">Help &amp; Troubleshooting • Bilingual Guide</div>
+  <h1 class="fq-title" data-en="Help &amp; Frequently Asked Questions" data-bn="সহায়তা ও সাধারণ প্রশ্নোত্তর (FAQ)">Help &amp; Frequently Asked Questions</h1>
+  <p class="fq-sub" data-en="Practical answers for filing civic reports in Purulia and West Bengal: fixing GPS in WhatsApp/Facebook browsers, camera vs desktop photo uploads, offline queueing, fix deadlines, and what to do if an office ignores your case." data-bn="পুরুলিয়া ও পশ্চিমবঙ্গে নাগরিক সমস্যা জানানোর ব্যবহারিক নির্দেশিকা: হোয়াটসঅ্যাপ/ফেসবুক ব্রাউজারে GPS ঠিক করা, মোবাইল ক্যামেরা বনাম ডেস্কটপ ছবি আপলোড, অফলাইন কিউ, সমাধানের সময়সীমা এবং দপ্তর ব্যবস্থা না নিলে করণীয়।">Practical answers for filing civic reports in Purulia and West Bengal: fixing GPS in WhatsApp/Facebook browsers, camera vs desktop photo uploads, offline queueing, fix deadlines, and what to do if an office ignores your case.</p>
+
+  <div class="fq-bar">
+    <input type="search" id="fq-search" class="fq-search" placeholder="Filter questions (e.g. GPS, desktop, offline, 21 days, RTI)…" aria-label="Filter FAQ questions">
+    <div class="fq-lang-group" role="group" aria-label="FAQ language">
+      <button type="button" class="fq-lang-btn" data-fq-lang="en" aria-pressed="true">English</button>
+      <button type="button" class="fq-lang-btn" data-fq-lang="bn" aria-pressed="false">বাংলা</button>
+    </div>
+  </div>
+
+  <div class="fq-quick">
+    <a class="fq-qcard" href="kasa.html#report">
+      <strong data-en="Report a Problem →" data-bn="সমস্যা জানান →">Report a Problem →</strong>
+      <span data-en="Open the live map or list fallback and file a timestamped photo report." data-bn="লাইভ মানচিত্র বা তালিকা খুলে তারিখ-সহ ছবির রিপোর্ট জমা দিন।">Open the live map or list fallback and file a timestamped photo report.</span>
+    </a>
+    <a class="fq-qcard" href="case.html">
+      <strong data-en="Track Your Case →" data-bn="আপনার কেস ট্র্যাক করুন →">Track Your Case →</strong>
+      <span data-en="Check live SLA countdowns, assigned office, and escalation eligibility." data-bn="সমাধানের সময়সীমা, দায়িত্বপ্রাপ্ত দপ্তর এবং পরবর্তী পদক্ষেপ দেখুন।">Check live SLA countdowns, assigned office, and escalation eligibility.</span>
+    </a>
+    <a class="fq-qcard" href="offices.html#rti-pio-directory">
+      <strong data-en="PIO &amp; SLA Directory →" data-bn="PIO ও SLA তালিকা →">PIO &amp; SLA Directory →</strong>
+      <span data-en="See which office, SPIO, and First Appellate Authority owns each sector." data-bn="প্রতিটি খাতের দায়িত্বপ্রাপ্ত দপ্তর, SPIO ও আপিল কর্তৃপক্ষ দেখুন।">See which office, SPIO, and First Appellate Authority owns each sector.</span>
+    </a>
+    <a class="fq-qcard" href="rti-letter.html">
+      <strong data-en="Draft a Section 6(1) RTI →" data-bn="RTI চিঠি তৈরি করুন →">Draft a Section 6(1) RTI →</strong>
+      <span data-en="Generate a ready-to-file RTI letter when a deadline passes unanswered." data-bn="নির্ধারিত সময় পেরিয়ে গেলে তথ্য অধিকার আইনে (RTI) চিঠি তৈরি করুন।">Generate a ready-to-file RTI letter when a deadline passes unanswered.</span>
+    </a>
+  </div>
+
+  <h2 class="fq-sec-title" data-en="1. GPS, Camera &amp; Reporting Blockers" data-bn="১. GPS, ক্যামেরা ও রিপোর্ট জমা দেওয়ার সমস্যা">1. GPS, Camera &amp; Reporting Blockers</h2>
+  <div class="fq-list">
+    <details class="fq-item" open data-tags="gps location whatsapp facebook instagram in-app browser webview">
+      <summary data-en="Why does GPS fail when I open Parishkar from WhatsApp, Facebook, or Instagram?" data-bn="হোয়াটসঅ্যাপ, ফেসবুক বা ইনস্টাগ্রাম থেকে খুললে GPS কাজ করে না কেন?">Why does GPS fail when I open Parishkar from WhatsApp, Facebook, or Instagram?</summary>
+      <div class="fq-body">
+        <p data-en="In-app browsers (WebViews) inside WhatsApp, Facebook, and Instagram often block precise GPS and live camera access for security reasons." data-bn="হোয়াটসঅ্যাপ, ফেসবুক বা ইনস্টাগ্রামের ভেতরের ব্রাউজার (WebView) নিরাপত্তার কারণে অনেক সময় সঠিক GPS এবং লাইভ ক্যামেরা বন্ধ করে রাখে।">In-app browsers (WebViews) inside WhatsApp, Facebook, and Instagram often block precise GPS and live camera access for security reasons.</p>
+        <ul>
+          <li data-en="Tap the top-right menu (⋮ or ⋯) and choose &ldquo;Open in Chrome&rdquo; or &ldquo;Open in Safari&rdquo; — or use the one-tap external browser link shown on the report screen." data-bn="উপরের ডানদিকের মেনু (⋮ বা ⋯) থেকে “Open in Chrome” বা “Open in Safari” নির্বাচন করুন, অথবা রিপোর্ট স্ক্রিনে থাকা এক-ট্যাপ লিংক ব্যবহার করুন।">Tap the top-right menu (⋮ or ⋯) and choose &ldquo;Open in Chrome&rdquo; or &ldquo;Open in Safari&rdquo; — or use the one-tap external browser link shown on the report screen.</li>
+          <li data-en="Turn on Location / GPS in your phone settings and allow location permission when Chrome or Safari prompts you." data-bn="ফোনের সেটিংস থেকে Location / GPS চালু করুন এবং Chrome বা Safari অনুমতি চাইলে Allow করুন।">Turn on Location / GPS in your phone settings and allow location permission when Chrome or Safari prompts you.</li>
+          <li data-en="Stand near the open sky for 5–10 seconds if GPS accuracy is worse than 50 metres." data-bn="GPS-এর ত্রুটি ৫০ মিটারের বেশি হলে ৫–১০ সেকেন্ড খোলা জায়গায় দাঁড়ান।">Stand near the open sky for 5–10 seconds if GPS accuracy is worse than 50 metres.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="fq-item" data-tags="desktop upload photo camera exif verification mobile">
+      <summary data-en="Can I upload an existing photo from a laptop or desktop instead of taking a live phone photo?" data-bn="মোবাইল ক্যামেরা ছাড়া কি ল্যাপটপ বা ডেস্কটপ থেকে তোলা ছবি আপলোড করা যাবে?">Can I upload an existing photo from a laptop or desktop instead of taking a live phone photo?</summary>
+      <div class="fq-body">
+        <p data-en="Yes. While a live phone camera photo taken on-site gives the strongest verification (live GPS + live capture timestamp), desktop and existing-photo uploads are supported on the report page." data-bn="হ্যাঁ। ঘটনাস্থল থেকে সরাসরি মোবাইলে তোলা ছবি সবচেয়ে শক্তিশালী প্রমাণ (লাইভ GPS ও সময়-সহ), তবে রিপোর্ট পাতায় ডেস্কটপ বা আগে তোলা ছবিও আপলোড করা যায়।">Yes. While a live phone camera photo taken on-site gives the strongest verification (live GPS + live capture timestamp), desktop and existing-photo uploads are supported on the report page.</p>
+        <p data-en="When you upload an existing photo, Parishkar reads its EXIF timestamp and GPS metadata (if present) and marks the verification level transparently on the public record so offices and auditors can distinguish live on-site captures from uploaded files." data-bn="আগে তোলা ছবি আপলোড করলে পরিষ্কার ছবিটির EXIF সময় ও লোকেশন তথ্য (যদি থাকে) যাচাই করে এবং সরকারি নথিতে স্পষ্টভাবে উল্লেখ করে যে এটি লাইভ ক্যামেরা নাকি আপলোড করা ফাইল।">When you upload an existing photo, Parishkar reads its EXIF timestamp and GPS metadata (if present) and marks the verification level transparently on the public record so offices and auditors can distinguish live on-site captures from uploaded files.</p>
+      </div>
+    </details>
+
+    <details class="fq-item" data-tags="offline queue internet network webgl2 map blank fallback">
+      <summary data-en="What happens if I have weak mobile data, no internet, or the 3D map does not load?" data-bn="ইন্টারনেট না থাকলে বা মানচিত্র (WebGL2) না খুললে কীভাবে রিপোর্ট করব?">What happens if I have weak mobile data, no internet, or the 3D map does not load?</summary>
+      <div class="fq-body">
+        <p data-en="Parishkar works offline-first using a Service Worker. If your signal drops while filing a report, your photo and coordinates are queued safely in your browser and automatically uploaded once your connection returns." data-bn="পরিষ্কার অফলাইন-ফার্স্ট প্রযুক্তিতে কাজ করে। রিপোর্ট করার সময় নেটওয়ার্ক চলে গেলে আপনার ছবি ও লোকেশন ব্রাউজারে নিরাপদে জমা থাকে এবং নেটওয়ার্ক ফিরলেই স্বয়ংক্রিয়ভাবে আপলোড হয়।">Parishkar works offline-first using a Service Worker. If your signal drops while filing a report, your photo and coordinates are queued safely in your browser and automatically uploaded once your connection returns.</p>
+        <p data-en="If your browser or older phone does not support WebGL2 for the interactive vector map, the Report button automatically opens the accessible report form and list view without requiring manual switching." data-bn="পুরনো ফোন বা ব্রাউজারে WebGL2 মানচিত্র না চললে, রিপোর্ট বোতাম স্বয়ংক্রিয়ভাবে সহজ ফর্ম ও তালিকা খুলে দেয়—আলাদা করে কিছু বদলাতে হয় না।">If your browser or older phone does not support WebGL2 for the interactive vector map, the Report button automatically opens the accessible report form and list view without requiring manual switching.</p>
+      </div>
+    </details>
+  </div>
+
+  <h2 class="fq-sec-title" data-en="2. Deadlines, Appeals &amp; Escalation" data-bn="২. সময়সীমা, আপিল ও ঊর্ধ্বতন অভিযোগ">2. Deadlines, Appeals &amp; Escalation</h2>
+  <div class="fq-list">
+    <details class="fq-item" data-tags="sla deadline 21 days cpgrams rti 30 days timeline">
+      <summary data-en="How long should an office take to fix a reported problem?" data-bn="একটি রিপোর্ট সমাধান করতে সরকারি দপ্তরের কতদিন সময় পাওয়া উচিত?">How long should an office take to fix a reported problem?</summary>
+      <div class="fq-body">
+        <p data-en="Every report on Parishkar is tagged with a benchmark fix deadline based on issue severity and statutory grievance norms:" data-bn="সমস্যার গুরুত্ব এবং সরকারি অভিযোগ নিষ্পত্তির নিয়ম অনুযায়ী প্রতিটি রিপোর্টে একটি নির্ধারিত সময়সীমা (SLA) যুক্ত থাকে:">Every report on Parishkar is tagged with a benchmark fix deadline based on issue severity and statutory grievance norms:</p>
+        <table class="fq-sla-table">
+          <thead>
+            <tr>
+              <th data-en="Stage / Channel" data-bn="ধাপ / মাধ্যম">Stage / Channel</th>
+              <th data-en="Benchmark Timeline" data-bn="নির্ধারিত সময়সীমা">Benchmark Timeline</th>
+              <th data-en="Applies To" data-bn="প্রযোজ্য ক্ষেত্র">Applies To</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-en="Urgent Civic Hazard" data-bn="জরুরি নাগরিক ঝুঁকি">Urgent Civic Hazard</td>
+              <td data-en="1–3 days" data-bn="১–৩ দিন">1–3 days</td>
+              <td data-en="Exposed live wire, burst main water pipe, blocked emergency drain" data-bn="খোলা বিদ্যুতের তার, প্রধান জলের পাইপ ফাটা, জরুরি নিকাশি বন্ধ">Exposed live wire, burst main water pipe, blocked emergency drain</td>
+            </tr>
+            <tr>
+              <td data-en="Routine Municipal / Block Service" data-bn="সাধারণ পৌর / ব্লক পরিষেবা">Routine Municipal / Block Service</td>
+              <td data-en="7–15 days" data-bn="৭–১৫ দিন">7–15 days</td>
+              <td data-en="Streetlight out, garbage pile, hand pump repair, pothole patching" data-bn="পথবাতি বিকল, আবর্জনা স্তূপ, নলকূপ মেরামতি, রাস্তার গর্ত">Streetlight out, garbage pile, hand pump repair, pothole patching</td>
+            </tr>
+            <tr>
+              <td data-en="CPGRAMS Public Grievance" data-bn="CPGRAMS সরকারি অভিযোগ">CPGRAMS Public Grievance</td>
+              <td data-en="21 days" data-bn="২১ দিন">21 days</td>
+              <td data-en="Standard national grievance disposal benchmark (DARPG)" data-bn="কেন্দ্রীয় অভিযোগ নিষ্পত্তির মানদণ্ড (DARPG)">Standard national grievance disposal benchmark (DARPG)</td>
+            </tr>
+            <tr>
+              <td data-en="RTI Act Section 6(1) Request" data-bn="RTI ধারা ৬(১) আবেদন">RTI Act Section 6(1) Request</td>
+              <td data-en="30 days (48 hrs life/liberty)" data-bn="৩০ দিন (জীবন-স্বাধীনতায় ৪৮ ঘণ্টা)">30 days (48 hrs life/liberty)</td>
+              <td data-en="Statutory reply deadline for SPIO / PIO; First Appeal under Sec 19(1) after 30 days" data-bn="SPIO / PIO-র আইনি উত্তর দেওয়ার সময়সীমা; ৩০ দিন পেরোলে ধারা ১৯(১)-এ প্রথম আপিল">Statutory reply deadline for SPIO / PIO; First Appeal under Sec 19(1) after 30 days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="fq-item" data-tags="dissatisfied ignored overdue appeal escalate rti first appellate">
+      <summary data-en="What can I do if my report is ignored or marked fixed without actual work?" data-bn="আমার রিপোর্ট উপেক্ষা করা হলে বা কাজ না করেই ‘সমাধান’ দেখানো হলে কী করব?">What can I do if my report is ignored or marked fixed without actual work?</summary>
+      <div class="fq-body">
+        <ul>
+          <li data-en="1. Re-verify with a follow-up photo: Open your case on Track Case and submit a timestamped counter-photo showing the problem still exists." data-bn="১. নতুন ছবি দিয়ে পুনঃযাচাই করুন: কেস ট্র্যাক পাতায় গিয়ে বর্তমান অবস্থার ছবি-সহ প্রমাণ জমা দিন।">1. Re-verify with a follow-up photo: Open your case on <a href="case.html">Track Case</a> and submit a timestamped counter-photo showing the problem still exists.</li>
+          <li data-en="2. Escalate to the supervising authority: Use the Escalate tool to route the overdue case record to the Municipality Executive Officer, BDO, SDO, or District Magistrate." data-bn="২. ঊর্ধ্বতন কর্তৃপক্ষকে জানান: ঊর্ধ্বতন অভিযোগ টুলের মাধ্যমে বকেয়া নথি পৌরসভা, BDO, SDO বা জেলাশাসকের দপ্তরে পাঠান।">2. Escalate to the supervising authority: Use the <a href="escalate.html">Escalate</a> tool to route the overdue case record to the Municipality Executive Officer, BDO, SDO, or District Magistrate.</li>
+          <li data-en="3. File a Section 6(1) RTI: Use Draft an RTI to request the work order, sanction amount, inspection note, and name of the responsible junior engineer. If unanswered in 30 days, file a First Appeal to the First Appellate Authority listed in the Offices PIO Directory." data-bn="৩. RTI দায়ের করুন: RTI চিঠি টুল ব্যবহার করে কাজের অর্ডার, বরাদ্দ অর্থ ও দায়িত্বপ্রাপ্ত আধিকারিকের তথ্য চান। ৩০ দিনে উত্তর না এলে দপ্তর তালিকায় থাকা ফার্স্ট অ্যাপিলেট অথরিটির কাছে প্রথম আপিল করুন।">3. File a Section 6(1) RTI: Use <a href="rti-letter.html">Draft an RTI</a> to request the work order, sanction amount, inspection note, and name of the responsible junior engineer. If unanswered in 30 days, file a First Appeal to the First Appellate Authority listed in the <a href="offices.html#rti-pio-directory">Offices PIO Directory</a>.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <h2 class="fq-sec-title" data-en="3. Privacy, Data &amp; Accessibility" data-bn="৩. গোপনীয়তা, তথ্য ও অ্যাক্সেসিবিলিটি">3. Privacy, Data &amp; Accessibility</h2>
+  <div class="fq-list">
+    <details class="fq-item" data-tags="privacy personal data dpdp phone number anonymous">
+      <summary data-en="Do I have to share my name or phone number to report a civic issue?" data-bn="সমস্যা জানানোর জন্য কি আমার নাম বা ফোন নম্বর দেওয়া বাধ্যতামূলক?">Do I have to share my name or phone number to report a civic issue?</summary>
+      <div class="fq-body">
+        <p data-en="No. Parishkar follows data minimization under the Digital Personal Data Protection (DPDP) Act, 2023. You can submit a civic report without creating an account or publishing your phone number. Avoid capturing private faces, license plates, or personal documents in your photo." data-bn="না। ডিজিটাল পার্সোনাল ডেটা প্রোটেকশন (DPDP) আইন ২০২৩ অনুসারে পরিষ্কার ন্যূনতম তথ্য সংগ্রহ করে। অ্যাকাউন্ট না খুলেই বা ফোন নম্বর প্রকাশ না করেই রিপোর্ট করা যায়। ছবিতে কোনো ব্যক্তির মুখ বা ব্যক্তিগত নথি না রাখার চেষ্টা করুন।">No. Parishkar follows data minimization under the Digital Personal Data Protection (DPDP) Act, 2023. You can submit a civic report without creating an account or publishing your phone number. Avoid capturing private faces, license plates, or personal documents in your photo.</p>
+        <p data-en="For data correction, erasure, or privacy concerns, contact our Grievance Officer (90-day statutory redressal commitment)." data-bn="তথ্য সংশোধন বা মুছে ফেলার জন্য আমাদের অভিযোগ আধিকারিকের (৯০ দিনের নিষ্পত্তি প্রতিশ্রুতি) সাথে যোগাযোগ করুন।">For data correction, erasure, or privacy concerns, contact our <a href="grievance.html">Grievance Officer</a> (90-day statutory redressal commitment).</p>
+      </div>
+    </details>
+
+    <details class="fq-item" data-tags="scores radar audit cag methodology sources">
+      <summary data-en="Where do the scores on the Sector Accountability Radar come from?" data-bn="খাতভিত্তিক জবাবদিহি রাডারের স্কোর কোথা থেকে নেওয়া হয়েছে?">Where do the scores on the Sector Accountability Radar come from?</summary>
+      <div class="fq-body">
+        <p data-en="Every figure on the Sector Accountability Gap Radar is backed by published official records — CAG State Finances Audit Report 2024–25, PRS West Bengal Budget Analysis 2026–27, NCRB Crime in India, MoE UDISE+ 2024–25, MoSPI PLFS 2023–24, and NFHS-5 — scored with an open 4-part formula (40% Delivery/Promise + 20% Grievance + 20% Audit + 20% Consequence). You can download the underlying CSV directly from that page." data-bn="খাতভিত্তিক জবাবদিহি রাডারের প্রতিটি তথ্য সরকারি নথি (CAG অডিট ২০২৪–২৫, PRS বাজেট বিশ্লেষণ ২০২৬–২৭, NCRB, UDISE+ ২০২৪–২৫, PLFS ২০২৩–২৪, NFHS-5) থেকে সংগৃহীত এবং উন্মুক্ত ৪-অংশের সূত্রে (৪০% ডেলিভারি/প্রতিশ্রুতি + ২০% অভিযোগ নিষ্পত্তি + ২০% অডিট + ২০% জবাবদিহি ব্যবস্থা) গণনা করা। ঐ পাতা থেকেই সম্পূর্ণ CSV ডাউনলোড করা যায়।">Every figure on the <a href="accountability.html">Sector Accountability Gap Radar</a> is backed by published official records — CAG State Finances Audit Report 2024–25, PRS West Bengal Budget Analysis 2026–27, NCRB Crime in India, MoE UDISE+ 2024–25, MoSPI PLFS 2023–24, and NFHS-5 — scored with an open 4-part formula (40% Delivery/Promise + 20% Grievance + 20% Audit + 20% Consequence). You can download the underlying CSV directly from that page.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="fq-actions">
+    <a class="fq-btn" href="kasa.html#report" data-en="Report an Issue →" data-bn="সমস্যা জানান →">Report an Issue →</a>
+    <a class="fq-btn is-sec" href="offices.html#rti-pio-directory" data-en="Offices &amp; PIO Directory" data-bn="দপ্তর ও PIO তালিকা">Offices &amp; PIO Directory</a>
+    <a class="fq-btn is-sec" href="accountability.html" data-en="Sector Accountability Radar" data-bn="খাতভিত্তিক জবাবদিহি রাডার">Sector Accountability Radar</a>
+    <a class="fq-btn is-sec" href="methodology.html" data-en="How It Works" data-bn="কীভাবে কাজ করে">How It Works</a>
+  </div>
+
+  <p class="fq-gov">
+    <strong>Last reviewed:</strong> <time datetime="2026-12-23">23 December 2026</time> ·
+    <strong>Standards:</strong> GIGW 3.0 &amp; WCAG 2.1 AA keyboard/contrast compliant ·
+    <strong>DPDP Grievance Redressal:</strong> <a href="grievance.html">Grievance Officer (90-day commitment)</a> ·
+    <strong>Lifecycle Policies:</strong> <a href="privacy.html">DPDP Privacy</a> · <a href="rules.html#lifecycle-policies">CAP / CRP / CMAP</a>
+  </p>
+
+  <div class="fq-footer">
+    <a href="kasa.html">Report map</a>
+    <a href="offices.html">Offices &amp; PIOs</a>
+    <a href="accountability.html">Sector Radar</a>
+    <a href="case.html">Track Case</a>
+    <a href="escalate.html">Escalate</a>
+    <a href="rti-letter.html">Draft RTI</a>
+    <a href="methodology.html">How it works</a>
+    <a href="grievance.html">Grievance Officer</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+</main>
+
+<script>
+(function () {
+  var langBtns = document.querySelectorAll('.fq-lang-btn');
+  var searchInput = document.getElementById('fq-search');
+  var items = document.querySelectorAll('.fq-item');
+
+  function getStoredLang() {
+    try {
+      var l = localStorage.getItem('kasa_lang') || 'en';
+      return l === 'bn' ? 'bn' : 'en';
+    } catch (e) { return 'en'; }
+  }
+
+  function applyFaqLang(lang) {
+    var useLang = lang === 'bn' ? 'bn' : 'en';
+    document.querySelectorAll('[data-en][data-bn]').forEach(function (el) {
+      el.textContent = useLang === 'bn' ? el.getAttribute('data-bn') : el.getAttribute('data-en');
+    });
+    if (searchInput) {
+      searchInput.placeholder = useLang === 'bn'
+        ? 'প্রশ্ন খুঁজুন (যেমন GPS, ডেস্কটপ, অফলাইন, ২১ দিন, RTI)…'
+        : 'Filter questions (e.g. GPS, desktop, offline, 21 days, RTI)…';
+    }
+    langBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-fq-lang') === useLang));
+    });
+  }
+
+  langBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('data-fq-lang');
+      try { localStorage.setItem('kasa_lang', next); } catch (e) {}
+      applyFaqLang(next);
+      var shellBtn = document.querySelector('.ps-lang button[data-ps-lang="' + next + '"]');
+      if (shellBtn) shellBtn.click();
+    });
+  });
+
+  document.addEventListener('parishkar:lang', function (e) {
+    applyFaqLang((e && e.detail) || getStoredLang());
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      var q = searchInput.value.trim().toLowerCase();
+      items.forEach(function (item) {
+        var hay = (item.textContent + ' ' + (item.getAttribute('data-tags') || '')).toLowerCase();
+        item.hidden = Boolean(q && hay.indexOf(q) === -1);
+      });
+    });
+  }
+
+  applyFaqLang(getStoredLang());
+})();
+</script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>
