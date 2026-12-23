@@ -7,7 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Parishkar — Admin</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23DD3333' stroke-width='1.5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1D70B8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%231D70B8' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%231D70B8' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%231D70B8'/%3E%3C/svg%3E">
 <script>
 // This page must never depend on a service worker (it's an internal tool, always used
 // online) and must never fail silently. Both run before anything else on the page.
@@ -33,24 +34,28 @@ if ('serviceWorker' in navigator) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="kasa.css">
 <style>
-.ad-reason{max-width:34rem;width:calc(100% - 2rem);background:var(--ink,#0a0805);color:var(--cream,#f2e9da);border:1px solid var(--border);border-radius:6px;padding:1.2rem;}
-.ad-reason::backdrop{background:rgba(0,0,0,.6);}
-.ad-reason textarea{width:100%;margin:.6rem 0;font:inherit;padding:.5rem;}
-.ad-reason-saved{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;}
-.ad-reason-saved span{display:inline-flex;border:1px solid var(--border);border-radius:4px;}
-.ad-reason-saved button{background:none;border:0;color:inherit;padding:.35rem .5rem;cursor:pointer;text-align:left;}
-.ad-reason menu{display:flex;justify-content:flex-end;gap:.6rem;padding:0;margin:.6rem 0 0;}
-.ad-reason menu .ad-btn{width:auto;min-height:0;padding:.6rem 1rem;}
+.ad-reason{max-width:34rem;width:calc(100% - 2rem);background:var(--ink2);color:var(--text-hi);border:1px solid var(--border);border-radius:16px;padding:1.4rem;}
+.ad-reason::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px);}
+.ad-reason textarea{width:100%;margin:.6rem 0;font:inherit;padding:.65rem .8rem;background:var(--ink);color:var(--text-hi);border:1px solid var(--border);border-radius:10px;min-height:84px;}
+.ad-reason textarea:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;border-color:#1d70b8;}
+.ad-reason-saved{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem;}
+.ad-reason-saved span{display:inline-flex;border:1px solid var(--border);border-radius:999px;background:var(--ink);}
+.ad-reason-saved button{background:none;border:0;color:inherit;padding:.35rem .65rem;cursor:pointer;text-align:left;border-radius:999px;}
+.ad-reason-saved button:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
+.ad-reason menu{display:flex;justify-content:flex-end;gap:.6rem;padding:0;margin:.8rem 0 0;}
+.ad-reason menu .ad-btn{width:auto;min-height:40px;padding:.55rem 1.2rem;}
 .ad-wrap{max-width:1200px;margin:0 auto;padding:2rem 1.6rem 4rem;}
 .ad-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-bottom:1.6rem;border-bottom:1px solid var(--border);margin-bottom:2.4rem;}
 .ad-sub{font-family:var(--mono);font-size:11px;color:var(--text-lo);letter-spacing:.14em;text-transform:uppercase;margin-top:.4rem;}
-.ad-refresh{padding:.6rem 1.1rem;background:var(--amber);color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-radius:3px;transition:all .2s;}
-.ad-refresh:hover{background:var(--amber2);}
+.ad-refresh{min-height:40px;padding:.55rem 1.2rem;background:#1d70b8;color:#ffffff;border:1px solid #1d70b8;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s;}
+.ad-refresh:hover{background:#155a96;border-color:#155a96;}
+.ad-refresh:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
 .ad-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.4rem;}
 @media(max-width:900px){.ad-grid{grid-template-columns:repeat(2,1fr);}}
-.ad-card{background:rgba(221,51,51,.03);border:1px solid var(--border);border-radius:4px;padding:1.4rem 1.2rem;}
+.ad-card{background:var(--glass-bg,rgba(var(--cream-rgb),.04));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;padding:1.4rem 1.2rem;}
 .ad-card-label{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-lo);margin-bottom:.6rem;}
 .ad-card-value{font-family:var(--serif);font-size:2rem;font-weight:700;color:var(--amber);line-height:1;letter-spacing:-.02em;}
 .ad-card-sub{font-family:var(--mono);font-size:11px;color:var(--text-md);margin-top:.5rem;}
@@ -58,70 +63,83 @@ if ('serviceWorker' in navigator) {
 .ad-section-title{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--cream);margin-bottom:1.2rem;letter-spacing:-.01em;}
 .ad-section-title::before{content:"— ";color:var(--amber);}
 .ad-table{width:100%;border-collapse:collapse;font-size:.92rem;}
-.ad-table th{text-align:left;padding:.8rem 1rem;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-lo);border-bottom:1px solid var(--border);font-weight:500;}
-.ad-table td{padding:.9rem 1rem;border-bottom:1px solid rgba(221,51,51,.08);color:var(--text-hi);}
-.ad-table tr:hover td{background:rgba(221,51,51,.03);}
+.ad-table th{text-align:left;padding:.8rem 1rem;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-lo);border-bottom:1px solid var(--border);font-weight:600;}
+.ad-table td{padding:.9rem 1rem;border-bottom:1px solid var(--border);color:var(--text-hi);}
+.ad-table tr:hover td{background:color-mix(in srgb,var(--amber) 6%,transparent);}
 .ad-table .num{font-family:var(--mono);text-align:right;}
-.ad-table .amber{color:var(--amber);font-weight:500;}
+.ad-table .amber{color:var(--amber);font-weight:600;}
 .ad-table .green{color:var(--green);}
 .ad-table .red{color:var(--red);}
+@media(max-width:720px){.ad-table{display:block;overflow-x:auto;}}
 .ad-bars{display:flex;flex-direction:column;gap:.6rem;}
 .ad-bar-row{display:grid;grid-template-columns:5rem 1fr 3rem;gap:1rem;align-items:center;font-family:var(--mono);font-size:11px;}
 .ad-bar-label{color:var(--text-md);letter-spacing:.08em;}
-.ad-bar-track{height:6px;background:rgba(221,51,51,.1);border-radius:3px;overflow:hidden;}
-.ad-bar-fill{height:100%;background:var(--amber);border-radius:3px;transition:width .8s cubic-bezier(.2,.7,.3,1);}
+.ad-bar-track{height:7px;background:color-mix(in srgb,var(--amber) 14%,transparent);border-radius:999px;overflow:hidden;}
+.ad-bar-fill{height:100%;background:var(--amber);border-radius:999px;transition:width .8s cubic-bezier(.2,.7,.3,1);}
 .ad-bar-value{color:var(--amber);text-align:right;}
 .ad-loading{padding:3rem 1rem;text-align:center;font-family:var(--mono);font-size:12px;color:var(--text-lo);letter-spacing:.14em;text-transform:uppercase;}
-.ad-empty{padding:2rem 1rem;text-align:center;color:var(--text-lo);font-size:.9rem;background:rgba(221,51,51,.02);border:1px dashed var(--border);border-radius:4px;}
-.ad-login{max-width:400px;margin:6rem auto;padding:2.4rem 2rem;background:var(--ink2);border:1px solid var(--border2);border-radius:6px;text-align:center;}
-.ad-login-sub{font-size:.88rem;color:var(--text-md);margin-bottom:1.6rem;line-height:1.6;}
-.ad-input{width:100%;padding:.9rem 1rem;background:rgba(var(--cream-rgb),.03);border:1px solid var(--border);color:var(--cream);font-family:var(--serif);font-size:1rem;outline:none;border-radius:4px;margin-bottom:1rem;}
-.ad-input:focus{border-color:var(--amber);}
-.ad-btn{-webkit-appearance:none;appearance:none;display:block;min-height:48px;border:0;width:100%;padding:1rem;background:#DD3333;background:var(--amber,#DD3333);color:#0a0805;color:var(--ink,#0a0805);-webkit-text-fill-color:currentColor;opacity:1;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;border-radius:4px;transition:all .2s;}
-.ad-btn:hover{background:var(--amber2);}
-.ad-error{color:var(--red);font-size:.82rem;margin-top:.8rem;}
+.ad-empty{padding:2rem 1rem;text-align:center;color:var(--text-lo);font-size:.9rem;background:var(--glass-bg,rgba(var(--cream-rgb),.04));border:1px dashed var(--border);border-radius:16px;}
+.ad-login{max-width:420px;margin:5rem auto;padding:2.4rem 2rem;background:var(--glass-bg,rgba(var(--cream-rgb),.04));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:16px;text-align:center;}
+.ad-login-sub{font-size:.9rem;color:var(--text-md);margin-bottom:1.6rem;line-height:1.6;}
+.ad-input{width:100%;min-height:44px;padding:.75rem 1rem;background:var(--ink);border:1px solid var(--border);color:var(--text-hi);font-family:var(--sans);font-size:1rem;outline:none;border-radius:10px;margin-bottom:1rem;transition:border-color .15s;}
+.ad-input:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;border-color:#1d70b8;}
+.ad-btn{-webkit-appearance:none;appearance:none;display:block;min-height:46px;border:1px solid #1d70b8;width:100%;padding:.85rem 1.4rem;background:#1d70b8;color:#ffffff;-webkit-text-fill-color:currentColor;opacity:1;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s;}
+.ad-btn:hover{background:#155a96;border-color:#155a96;}
+.ad-btn:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
+.ad-error{color:var(--red);font-size:.85rem;margin-top:.8rem;}
 .hidden{display:none!important;}
 .ad-sub-title{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin:1.6rem 0 .8rem;}
-.ad-item{background:rgba(221,51,51,.03);border:1px solid var(--border);border-radius:6px;padding:1.1rem;margin-bottom:1rem;}
+.ad-item{background:var(--glass-bg,rgba(var(--cream-rgb),.04));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;padding:1.25rem;margin-bottom:1rem;}
 .ad-item-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:flex-start;}
-.ad-item-title{font-family:var(--serif);font-size:1.05rem;color:var(--cream);}
+.ad-item-title{font-family:var(--serif);font-size:1.05rem;font-weight:600;color:var(--cream);}
 .ad-item-meta{font-family:var(--mono);font-size:11px;color:var(--text-lo);margin-top:.3rem;line-height:1.6;}
 .ad-trust{margin-top:.5rem;font-family:var(--mono);font-size:11px;color:var(--text-md);}
-.ad-trust summary{cursor:pointer;display:inline-block;padding:.15rem .5rem;border:1px solid currentColor;border-radius:3px;}
+.ad-trust summary{cursor:pointer;display:inline-block;padding:.15rem .6rem;border:1px solid currentColor;border-radius:999px;}
+.ad-trust summary:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
 .ad-trust ul{margin:.4rem 0 .2rem 1rem;padding:0;line-height:1.6;}
 .ad-trust b{display:inline-block;min-width:2.6em;}
-.ad-trust-hi summary{color:#7fbf7f;} .ad-trust-mid summary{color:#d4a72a;} .ad-trust-lo summary{color:#e07a5f;}
-.ad-actions{display:flex;gap:.4rem;flex-wrap:wrap;}
-.ad-actions button{padding:.5rem .8rem;border-radius:3px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;}
-#adEvidence button,#adEvidence summary.ad-ev{padding:.45rem .7rem;border-radius:3px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;border:1px solid var(--border);background:none;color:var(--cream);cursor:pointer;}
-#adEvidence input,#adEvidence select,#adEvidence textarea{background:var(--ink);color:var(--text-hi);border:1px solid var(--border);border-radius:3px;padding:.4rem;font:inherit;}
-.ad-ok{background:rgba(109,184,138,.15);color:var(--green);} .ad-bad{background:rgba(232,82,74,.15);color:var(--red);}
+.ad-trust-hi summary{color:var(--green);} .ad-trust-mid summary{color:var(--amber);} .ad-trust-lo summary{color:var(--red);}
+.ad-actions{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;}
+.ad-actions button{min-height:36px;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--border);background:var(--ink2);color:var(--text-hi);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;cursor:pointer;transition:border-color .15s,background .15s;}
+.ad-actions button:hover{border-color:var(--amber);}
+.ad-actions button:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
+.ad-actions input,.ad-actions select{min-height:40px;padding:.45rem .8rem;background:var(--ink);color:var(--text-hi);border:1px solid var(--border);border-radius:10px;font:inherit;}
+.ad-actions input:focus-visible,.ad-actions select:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;border-color:#1d70b8;}
+#adEvidence button,#adEvidence summary.ad-ev{padding:.45rem .8rem;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;border:1px solid var(--border);background:var(--ink2);color:var(--text-hi);cursor:pointer;}
+#adEvidence button:focus-visible,#adEvidence summary.ad-ev:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
+#adEvidence input,#adEvidence select,#adEvidence textarea{background:var(--ink);color:var(--text-hi);border:1px solid var(--border);border-radius:10px;padding:.45rem .7rem;font:inherit;}
+#adEvidence input:focus-visible,#adEvidence select:focus-visible,#adEvidence textarea:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;border-color:#1d70b8;}
+.ad-ok{background:color-mix(in srgb,var(--green) 14%,transparent)!important;border-color:color-mix(in srgb,var(--green) 45%,transparent)!important;color:var(--green)!important;}
+.ad-bad{background:color-mix(in srgb,var(--red) 14%,transparent)!important;border-color:color-mix(in srgb,var(--red) 45%,transparent)!important;color:var(--red)!important;}
 .ad-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;margin-top:.9rem;}
-.ad-photos figure{margin:0;} .ad-photos img{width:100%;height:130px;object-fit:cover;border-radius:4px;border:1px solid var(--border);}
+.ad-photos figure{margin:0;} .ad-photos img{width:100%;height:130px;object-fit:cover;border-radius:10px;border:1px solid var(--border);}
 .ad-photos figcaption{font-family:var(--mono);font-size:10px;line-height:1.5;color:var(--text-md);margin-top:.3rem;}
-.ad-photos figcaption button{margin-left:.4rem;}
+.ad-photos figcaption button{margin-left:.4rem;color:var(--red);font-family:var(--mono);font-size:10px;}
 .ad-held img{outline:2px solid var(--amber);outline-offset:1px;}
 .ad-photos figcaption [data-clear-vote]{color:var(--green);}
-.ad-photos figcaption button{color:var(--red);font-family:var(--mono);font-size:10px;}
 /* Moderation: count tiles, Waiting / Hidden / Kept tabs, thumb-sized buttons on phones */
-.ad-mod-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1rem;}
-.ad-mod-tile{border:1px solid var(--border);border-radius:6px;padding:.8rem .9rem;background:rgba(221,51,51,.03);}
+.ad-mod-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin-bottom:1.1rem;}
+.ad-mod-tile{border:1px solid var(--border);border-radius:16px;padding:.95rem 1rem;background:var(--glass-bg,rgba(var(--cream-rgb),.04));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
 .ad-mod-tile b{display:block;font-family:var(--serif);font-size:1.7rem;line-height:1;color:var(--cream);}
 .ad-mod-tile span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-md);}
 .ad-mod-tile.warn b{color:var(--amber);} .ad-mod-tile.bad b{color:var(--red);} .ad-mod-tile.good b{color:var(--green);}
-.ad-tabs{display:flex;gap:.3rem;margin-bottom:1rem;border-bottom:1px solid var(--border);}
-.ad-tabs button{padding:.6rem .9rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-md);border-bottom:2px solid transparent;}
-.ad-tabs button[aria-selected="true"]{color:var(--amber);border-bottom-color:var(--amber);}
+.ad-tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.1rem;}
+.ad-tabs button{min-height:38px;padding:.45rem 1rem;border-radius:999px;border:1px solid var(--border);background:var(--ink2);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-md);cursor:pointer;transition:background .15s,color .15s,border-color .15s;}
+.ad-tabs button:hover{border-color:var(--amber);color:var(--amber);}
+.ad-tabs button[aria-selected="true"]{background:#1d70b8;color:#ffffff;border-color:#1d70b8;}
+.ad-tabs button:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
 @media(max-width:640px){
   .ad-mod-tiles{grid-template-columns:repeat(2,1fr);}
   .ad-item .ad-actions{width:100%;}
-  .ad-item .ad-actions button{flex:1 1 45%;padding:.8rem .6rem;font-size:12px;}
+  .ad-item .ad-actions button{flex:1 1 45%;padding:.75rem .6rem;font-size:12px;}
   .ad-item .ad-actions select{flex:1 1 100%;}
 }
-.ad-form{display:grid;gap:.7rem;max-width:640px;}
+.ad-form{display:grid;gap:.75rem;max-width:640px;}
 .ad-form .ad-input{margin-bottom:0;}
 .ad-form textarea.ad-input{min-height:120px;resize:vertical;}
-.ad-note{font-size:.85rem;color:var(--text-md);line-height:1.6;margin-bottom:1rem;}
+.ad-note{font-size:.88rem;color:var(--text-md);line-height:1.6;margin-bottom:1rem;}
+.ad-note a{color:var(--amber);}
+.ad-note a:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;border-radius:4px;}
 </style>
   <link rel="stylesheet" href="site-shell.css">
 </head>
@@ -136,14 +154,14 @@ if ('serviceWorker' in navigator) {
   <div class="ad-login-sub">Sign in with your admin account.</div>
   <!-- A real form, so the keyboard's Go/Enter key signs in even if the button is off-screen. -->
   <form id="adLoginForm" novalidate>
-    <input type="email" id="adEmail" class="ad-input" placeholder="Email" autocomplete="username" inputmode="email" autocapitalize="off">
-    <input type="password" id="adPassword" class="ad-input" placeholder="Password" autocomplete="current-password" enterkeyhint="go">
+    <input type="email" id="adEmail" class="ad-input" placeholder="Email" aria-label="Admin email" autocomplete="username" inputmode="email" autocapitalize="off">
+    <input type="password" id="adPassword" class="ad-input" placeholder="Password" aria-label="Admin password" autocomplete="current-password" enterkeyhint="go">
     <button type="submit" class="ad-btn" id="adLoginBtn">Continue →</button>
   </form>
   <!-- Opened from a team invite link: choose a password, then straight into the dashboard. -->
   <form id="adSetPwForm" class="hidden" novalidate>
     <div class="ad-login-sub" id="adSetPwNote">Welcome to the team. Choose a password for next time.</div>
-    <input type="password" id="adNewPassword" class="ad-input" placeholder="New password (8 or more characters)" autocomplete="new-password" minlength="8">
+    <input type="password" id="adNewPassword" class="ad-input" placeholder="New password (8 or more characters)" aria-label="New password" autocomplete="new-password" minlength="8">
     <button type="submit" class="ad-btn" id="adSetPwBtn">Save password →</button>
   </form>
   <div class="ad-error" id="adError"></div>
@@ -160,8 +178,8 @@ if ('serviceWorker' in navigator) {
       <div class="ad-sub" id="adTimestamp">—</div>
     </div>
     <div>
-      <button class="ad-refresh" id="adRefreshBtn">↻ Refresh</button>
-      <button class="ad-refresh" id="adSignout" style="background:rgba(232,82,74,.15);color:var(--red);margin-left:.5rem;">Sign out</button>
+      <button type="button" class="ad-refresh" id="adRefreshBtn">↻ Refresh</button>
+      <button type="button" class="ad-refresh ad-bad" id="adSignout" style="margin-left:.5rem;">Sign out</button>
     </div>
   </header>
 
@@ -184,8 +202,8 @@ if ('serviceWorker' in navigator) {
     <h2 class="ad-section-title">Find a report</h2>
     <p class="ad-note">Pick one of the latest reports below, or paste any report's link or ID. You can then hide or restore it, add a note, remove extra photos, and (admins only) delete it for good, for example an exact repeat.</p>
     <div class="ad-form" style="display:flex;gap:.5rem;flex-wrap:wrap;">
-      <input class="ad-input" id="adFindInput" placeholder="Report link or ID" style="flex:1;min-width:220px;">
-      <button class="ad-btn" id="adFindBtn" type="button">Find</button>
+      <input class="ad-input" id="adFindInput" placeholder="Report link or ID" aria-label="Report link or ID" style="flex:1;min-width:220px;">
+      <button class="ad-btn" id="adFindBtn" type="button" style="width:auto;">Find</button>
     </div>
     <div id="adFindResult"></div>
     <div id="adLatest"><div class="ad-loading">Loading…</div></div>
@@ -195,11 +213,11 @@ if ('serviceWorker' in navigator) {
     <h2 class="ad-section-title">Publish an official response (right of reply)</h2>
     <p class="ad-note">Only publish responses whose sender you have confirmed — for example an email from an official address. The text is published unchanged next to the report and appears in its evidence trail. It does not change the report's status.</p>
     <form class="ad-form" id="adReplyForm">
-      <input class="ad-input" id="adReplyReport" placeholder="Report link or ID" required>
-      <input class="ad-input" id="adReplyName" placeholder="Name (e.g. Councillor's full name)" required maxlength="120">
-      <input class="ad-input" id="adReplyRole" placeholder="Position (e.g. Councillor, Ward 5)" required maxlength="160">
-      <textarea class="ad-input" id="adReplyBody" placeholder="Their response, exactly as sent" required minlength="10" maxlength="2000"></textarea>
-      <input class="ad-input" id="adReplyNote" placeholder="How you verified it (shown publicly), e.g. Email from the councillor's official address, 25 Sep" maxlength="200">
+      <input class="ad-input" id="adReplyReport" placeholder="Report link or ID" aria-label="Report link or ID" required>
+      <input class="ad-input" id="adReplyName" placeholder="Name (e.g. Councillor's full name)" aria-label="Official responder name" required maxlength="120">
+      <input class="ad-input" id="adReplyRole" placeholder="Position (e.g. Councillor, Ward 5)" aria-label="Official responder position" required maxlength="160">
+      <textarea class="ad-input" id="adReplyBody" placeholder="Their response, exactly as sent" aria-label="Official response text" required minlength="10" maxlength="2000"></textarea>
+      <input class="ad-input" id="adReplyNote" placeholder="How you verified it (shown publicly), e.g. Email from the councillor's official address, 25 Sep" aria-label="Verification note" maxlength="200">
       <button class="ad-btn" type="submit">Publish response</button>
       <div class="ad-error" id="adReplyMsg"></div>
     </form>
