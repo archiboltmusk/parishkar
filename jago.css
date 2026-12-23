@@ -1,23 +1,52 @@
 :root {
-  color-scheme: dark;
-  --ink: #0a0805;
-  --ink-2: #120f0b;
-  --ink-3: #1b1611;
-  --cream: #f5f0e6;
-  --text-hi: #f5f0e6;
-  --text-md: #c7beb0;
-  --text-lo: #988f80;
-  --amber: #f0a13a;
-  --amber-dim: rgba(240, 161, 58, 0.14);
-  --red: #e5484d;
-  --red-dim: rgba(229, 72, 77, 0.14);
-  --green: #30a46c;
-  --green-dim: rgba(48, 164, 108, 0.14);
-  --border: rgba(245, 240, 230, 0.12);
-  --border-2: rgba(245, 240, 230, 0.24);
-  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+  --ink: #f3f2f1;
+  --ink-2: rgba(255, 255, 255, 0.88);
+  --ink-3: #f8fafc;
+  --cream: #0b0c0c;
+  --text-hi: #0b0c0c;
+  --text-md: #383f43;
+  --text-lo: #505a5f;
+  --amber: #1d70b8;
+  --amber-dim: rgba(29, 112, 184, 0.11);
+  --accent-border: rgba(29, 112, 184, 0.35);
+  --accent-glow: rgba(29, 112, 184, 0.08);
+  --red: #b91c1c;
+  --red-dim: rgba(185, 28, 28, 0.1);
+  --green: #15803d;
+  --green-dim: rgba(21, 128, 61, 0.1);
+  --border: rgba(15, 23, 42, 0.12);
+  --border-2: rgba(15, 23, 42, 0.22);
+  --glass-tint: rgba(255, 255, 255, 0.72);
+  --topbar-bg: rgba(243, 242, 241, 0.86);
+  --track-bg: rgba(15, 23, 42, 0.1);
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --radius: 10px;
+  --radius: 16px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #08090a;
+  --ink-2: rgba(17, 18, 20, 0.88);
+  --ink-3: #181a1e;
+  --cream: #f8fafc;
+  --text-hi: #f8fafc;
+  --text-md: #cbd5e1;
+  --text-lo: #94a3b8;
+  --amber: #60a5fa;
+  --amber-dim: rgba(96, 165, 250, 0.14);
+  --accent-border: rgba(96, 165, 250, 0.38);
+  --accent-glow: rgba(29, 112, 184, 0.16);
+  --red: #f87171;
+  --red-dim: rgba(248, 113, 113, 0.14);
+  --green: #4ade80;
+  --green-dim: rgba(74, 222, 128, 0.14);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-2: rgba(255, 255, 255, 0.2);
+  --glass-tint: rgba(255, 255, 255, 0.05);
+  --topbar-bg: rgba(8, 9, 10, 0.86);
+  --track-bg: rgba(255, 255, 255, 0.12);
 }
 
 *, *::before, *::after {
@@ -36,7 +65,7 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(240, 161, 58, 0.12), transparent 65%),
+    radial-gradient(ellipse 80% 45% at 50% -10%, var(--accent-glow), transparent 65%),
     var(--ink);
   overflow-x: hidden;
 }
@@ -50,17 +79,23 @@ a:hover {
   text-decoration: underline;
 }
 
-button, input {
+button, input, select {
   font: inherit;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #FFDD00;
+  outline-offset: 2px;
 }
 
 .skip-link {
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--amber);
-  color: var(--ink);
+  background: #1d70b8;
+  color: #ffffff;
   padding: 0.7rem 1rem;
+  border-radius: 999px;
   font-weight: 700;
   z-index: 1000;
 }
@@ -81,9 +116,9 @@ button, input {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(10, 8, 5, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--topbar-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -154,9 +189,9 @@ button, input {
   align-items: center;
   gap: 0.3rem;
   border: 1px solid var(--border-2);
-  background: rgba(245, 240, 230, 0.04);
+  background: var(--glass-tint);
   color: var(--cream);
-  padding: 0.42rem 0.8rem;
+  padding: 0.42rem 0.85rem;
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 600;
@@ -166,13 +201,13 @@ button, input {
 }
 
 .pill-btn:hover {
-  background: rgba(245, 240, 230, 0.1);
   border-color: var(--amber);
+  color: var(--amber);
   text-decoration: none;
 }
 
 .lang-btn {
-  border-color: rgba(240, 161, 58, 0.45);
+  border-color: var(--accent-border);
   color: var(--amber);
 }
 
@@ -270,13 +305,13 @@ button, input {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  border-radius: 8px;
-  padding: 0.78rem 1.25rem;
-  font-size: 0.94rem;
+  border-radius: 999px;
+  padding: 0.72rem 1.3rem;
+  font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
 .btn:hover {
@@ -285,27 +320,29 @@ button, input {
 }
 
 .btn-small {
-  padding: 0.56rem 0.95rem;
+  padding: 0.52rem 1rem;
   font-size: 0.84rem;
 }
 
 .btn-primary {
-  background: var(--amber);
-  color: var(--ink);
+  background: #1d70b8;
+  color: #ffffff;
 }
 
 .btn-primary:hover {
-  background: #f6b257;
+  background: #155a96;
+  color: #ffffff;
 }
 
 .btn-ghost {
-  background: rgba(245, 240, 230, 0.04);
+  background: var(--glass-tint);
   border-color: var(--border-2);
   color: var(--cream);
 }
 
 .btn-ghost:hover {
-  border-color: var(--cream);
+  border-color: var(--amber);
+  color: var(--amber);
 }
 
 /* Signal Strip */
@@ -392,10 +429,10 @@ button, input {
 }
 
 .chip-btn {
-  background: rgba(245, 240, 230, 0.04);
+  background: var(--glass-tint);
   color: var(--text-md);
   border: 1px solid var(--border);
-  padding: 0.42rem 0.85rem;
+  padding: 0.44rem 0.9rem;
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 600;
@@ -404,14 +441,14 @@ button, input {
 }
 
 .chip-btn:hover {
-  color: var(--cream);
-  border-color: var(--border-2);
+  color: var(--amber);
+  border-color: var(--amber);
 }
 
 .chip-btn.active {
-  background: var(--amber);
-  color: var(--ink);
-  border-color: var(--amber);
+  background: #1d70b8;
+  color: #ffffff;
+  border-color: #1d70b8;
 }
 
 /* Gap Cards */
@@ -798,8 +835,8 @@ button, input {
 
 .router-result {
   margin-top: 1rem;
-  border-color: rgba(240, 161, 58, 0.4);
-  background: linear-gradient(135deg, rgba(240, 161, 58, 0.06), var(--ink-2));
+  border-color: var(--accent-border);
+  background: var(--ink-2);
 }
 
 .router-result-top {
@@ -1681,7 +1718,7 @@ input[type="range"] {
   max-height: 90vh;
   padding: 0;
   border: 1px solid var(--border-2);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--ink-2);
   color: var(--text-hi);
   overflow: auto;
@@ -1836,8 +1873,8 @@ input[type="range"] {
   bottom: 1.4rem;
   left: 50%;
   transform: translateX(-50%) translateY(24px);
-  background: var(--amber);
-  color: var(--ink);
+  background: #1d70b8;
+  color: #ffffff;
   font-weight: 700;
   font-size: 0.86rem;
   padding: 0.6rem 1.05rem;
