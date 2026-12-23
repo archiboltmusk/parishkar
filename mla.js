@@ -12,7 +12,21 @@
     return `${sign}₹${abs.toLocaleString('en-IN')}`;
   };
   const initials = name => String(name || 'ML').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  const partyClass = party => {
+    const p = String(party || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (p.includes('bjp')) return 'mp-party mp-party-bjp';
+    if (p.includes('aitc') || p.includes('tmc') || p.includes('trinamool')) return 'mp-party mp-party-aitc';
+    if (p.includes('inc') || p.includes('congress')) return 'mp-party mp-party-inc';
+    if (p.includes('cpi')) return 'mp-party mp-party-cpim';
+    return 'mp-party';
+  };
   const RANK = { cm: 'Chief Minister', cabinet: 'Cabinet Minister', mos_ic: 'MoS (Independent Charge)', mos: 'Minister of State' };
+  const MP_PHOTOS = { purulia: 'reps/mp-jyotirmay-singh-mahato.webp', jhargram: 'reps/mp-kalipada-soren.webp' };
+
+  const ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
+  const ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+  const ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>';
+  const ICON_PRINT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
 
   function tokens(s){
     const stop = new Set(['dr','smt','shri','sri','sk','md','mr','mrs','ms','adv','prof','chandra','kumar','kumari','ram','roy','ray','das','dey','mondal','mandal','singh','singha']);
@@ -23,7 +37,6 @@
     const a = new Set(tokens(leaderName));
     const b = tokens(nevaEn);
     if (!a.size || !b.length) return false;
-    // Flag only when zero core name tokens match and names are clearly different people
     if (b.some(w => a.has(w))) return false;
     const norm = s => s.toLowerCase().replace(/[^a-z]/g, '');
     const na = norm(leaderName), nb = norm(nevaEn);
@@ -53,7 +66,18 @@
     `<option value="${s.ac}">${s.ac}. ${esc(s.name)} — ${esc(s.person)}</option>`
   ).join('');
   sel.addEventListener('change', () => {
-    location.href = sel.value ? `mla.html?ac=${encodeURIComponent(sel.value)}` : 'mla.html';
+    const nextAc = sel.value;
+    if (!nextAc) {
+      renderDirectory();
+      if (history.replaceState) history.replaceState(null, '', 'mla.html');
+      return;
+    }
+    const nextHit = seats.find(s => String(s.ac) === nextAc);
+    if (nextHit) {
+      renderProfile(nextHit);
+      if (history.replaceState) history.replaceState(null, '', `mla.html?ac=${encodeURIComponent(nextAc)}`);
+      window.scrollTo(0, 0);
+    }
   });
 
   function renderProfile(s){
@@ -64,9 +88,10 @@
     document.title = `${s.person} — MLA, ${s.name} (AC ${s.ac}) — Parishkar`;
 
     const nv = s.neva || {};
+    const ini = esc(initials(s.person));
     const av = s.photo && s.photo.url
-      ? `<img class="mp-av" src="${esc(s.photo.url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
-      : `<div class="mp-av" aria-hidden="true">${esc(initials(s.person))}</div>`;
+      ? `<img class="mp-av" src="${esc(s.photo.url)}" alt="${esc(s.person)}" loading="lazy" referrerpolicy="no-referrer" onerror="var d=document.createElement('div');d.className='mp-av is-initials';d.setAttribute('aria-hidden','true');d.textContent='${ini}';this.replaceWith(d);">`
+      : `<div class="mp-av is-initials" aria-hidden="true">${ini}</div>`;
     const creditParts = [];
     if (s.photo && s.photo.url){
       if (s.photo.source === 'neva'){
@@ -82,7 +107,6 @@
       : '';
 
     const chips = [
-      `<span class="mp-chip">${esc(s.party)}</span>`,
       `<span class="mp-chip">AC ${s.ac}</span>`,
       s.district ? `<span class="mp-chip">${esc(s.district)} district</span>` : '',
       s.minister ? `<span class="mp-chip is-min">${esc(RANK[s.minister.rank] || 'Minister')}</span>` : '',
@@ -96,9 +120,9 @@
     const contactRows = [];
     if (nv.mobile) contactRows.push(`<div class="mp-row"><div>Mobile number</div><div class="mp-val"><a href="tel:+91${esc(nv.mobile)}" style="color:var(--accent);text-decoration:none;">+91 ${esc(nv.mobile)}</a></div></div>`);
     if (nv.officePhone) contactRows.push(`<div class="mp-row"><div>Office telephone</div><div class="mp-val"><a href="tel:${esc(nv.officePhone)}" style="color:var(--accent);text-decoration:none;">${esc(nv.officePhone)}</a></div></div>`);
-    if (nv.email) contactRows.push(`<div class="mp-row"><div>Email</div><div class="mp-val" style="white-space:normal;word-break:break-all;font-size:.9rem;"><a href="mailto:${esc(nv.email)}" style="color:var(--accent);text-decoration:none;">${esc(nv.email)}</a></div></div>`);
-    if (nv.permanentAddress) contactRows.push(`<div class="mp-row"><div>Permanent address</div><div class="mp-val" style="white-space:normal;max-width:60%;font-size:.88rem;font-weight:500;">${esc(nv.permanentAddress)}</div></div>`);
-    if (nv.localAddress) contactRows.push(`<div class="mp-row"><div>Local address</div><div class="mp-val" style="white-space:normal;max-width:60%;font-size:.88rem;font-weight:500;">${esc(nv.localAddress)}</div></div>`);
+    if (nv.email) contactRows.push(`<div class="mp-row"><div>Email</div><div class="mp-val" style="white-space:normal;word-break:break-all;font-size:.88rem;"><a href="mailto:${esc(nv.email)}" style="color:var(--accent);text-decoration:none;">${esc(nv.email)}</a></div></div>`);
+    if (nv.permanentAddress) contactRows.push(`<div class="mp-row"><div>Permanent address</div><div class="mp-val" style="white-space:normal;max-width:60%;font-size:.86rem;font-weight:500;">${esc(nv.permanentAddress)}</div></div>`);
+    if (nv.localAddress) contactRows.push(`<div class="mp-row"><div>Local address</div><div class="mp-val" style="white-space:normal;max-width:60%;font-size:.86rem;font-weight:500;">${esc(nv.localAddress)}</div></div>`);
     const contactHtml = contactRows.length ? `
       <h2 class="mp-h">Official contact details (WBLA / NeVA)</h2>
       <div class="mp-box">
@@ -116,7 +140,7 @@
     if (nv.fatherName) bioRows.push(`<div class="mp-row"><div>Father's name</div><div class="mp-val" style="white-space:normal;">${esc(nv.fatherName)}</div></div>`);
     if (nv.maritalStatus) bioRows.push(`<div class="mp-row"><div>Marital status</div><div class="mp-val">${esc(nv.maritalStatus)}</div></div>`);
     if (nv.spouse) bioRows.push(`<div class="mp-row"><div>Spouse</div><div class="mp-val" style="white-space:normal;">${esc(nv.spouse)}</div></div>`);
-    if (nv.children) bioRows.push(`<div class="mp-row"><div>Children</div><div class="mp-val" style="white-space:normal;">${esc(nv.children)}</div></div>`);
+    if (nv.children) bioRows.push(`<div class="mp-row"><div>Children</div><div class="mp-val" style="white-space:normal;">${esc(String(nv.children).replace(/\s*:\s*/g, ': '))}</div></div>`);
     if (nv.qualification) bioRows.push(`<div class="mp-row"><div>Highest qualification</div><div class="mp-val" style="white-space:normal;">${esc(nv.qualification)}</div></div>`);
     if (nv.category) bioRows.push(`<div class="mp-row"><div>Category</div><div class="mp-val">${esc(nv.category)}</div></div>`);
     if (nv.questions != null) bioRows.push(`<div class="mp-row"><div>Assembly questions</div><div class="mp-val">${esc(nv.questions)}</div></div>`);
@@ -130,6 +154,7 @@
       </div>` : '';
 
     const a = s.affidavit;
+    const hasMoney = a && (a.assets != null || a.liab != null);
     const netWorth = a && a.assets != null && a.liab != null ? a.assets - a.liab : null;
     const growth = a && a.prevAssets != null && a.assets != null && a.prevAssets > 0
       ? Math.round((a.assets - a.prevAssets) / a.prevAssets * 100) : null;
@@ -145,25 +170,37 @@
     const affHtml = a ? `
       <h2 class="mp-h">Sworn election affidavit (MyNeta / ADR)</h2>
       <div class="mp-stats">
-        <div class="mp-stat"><b>${esc(shortInr(a.assets))}</b><span>Declared assets</span></div>
-        <div class="mp-stat"><b>${esc(shortInr(a.liab))}</b><span>Liabilities</span></div>
-        <div class="mp-stat"><b>${a.cases != null ? a.cases : '—'}</b><span>Criminal cases</span></div>
+        <div class="mp-stat"><b>${a.assets != null ? esc(shortInr(a.assets)) : '—'}</b><span>Declared assets</span></div>
+        <div class="mp-stat"><b>${a.liab != null ? esc(shortInr(a.liab)) : '—'}</b><span>Liabilities</span></div>
+        <div class="mp-stat${a.cases > 0 ? ' is-warn' : ''}"><b>${a.cases != null ? a.cases : '—'}</b><span>Criminal cases</span></div>
       </div>
       <div class="mp-box" style="margin-top:.75rem;">
-        <div class="mp-row"><div>Net worth (assets − liabilities)</div><div class="mp-val">${esc(inr(netWorth))}</div></div>
+        ${hasMoney ? `<div class="mp-row"><div>Net worth (assets − liabilities)</div><div class="mp-val">${esc(inr(netWorth))}</div></div>` : `<div class="mp-row"><div>Declared assets &amp; liabilities</div><div class="mp-val" style="color:var(--mute);font-weight:500;font-size:.9rem;">Not parsed yet — see MyNeta</div></div>`}
         <div class="mp-row"><div>Education</div><div class="mp-val" style="white-space:normal;max-width:58%;">${esc(a.edu || '—')}</div></div>
         ${a.prevAssets != null ? `<div class="mp-row"><div>Previous election (${esc(a.prevElection || 'prior')})<small>${growth != null ? `${growth >= 0 ? '+' : ''}${growth}% asset change` : ''}</small></div><div class="mp-val">${esc(shortInr(a.prevAssets))}</div></div>` : ''}
-        <p class="mp-src">Source: <a href="${esc(a.url)}" target="_blank" rel="noopener">MyNeta / ADR candidate affidavit</a>${a.cmp ? ` · <a href="${esc(a.cmp)}" target="_blank" rel="noopener">Asset comparison</a>` : ''} · Checked ${esc(data.sources.affidavitsChecked || data.checked)}.</p>
+        <p class="mp-src">Source: <a href="${esc(a.url)}" target="_blank" rel="noopener">MyNeta / ADR candidate affidavit ↗</a>${a.cmp ? ` · <a href="${esc(a.cmp)}" target="_blank" rel="noopener">Asset comparison</a>` : ''} · Checked ${esc(data.sources.affidavitsChecked || data.checked)}.</p>
       </div>` : `
       <h2 class="mp-h">Sworn election affidavit</h2>
       <div class="mp-box"><p class="mp-src" style="margin:0;">No matching MyNeta affidavit on record yet for AC ${s.ac}.</p></div>`;
 
+    const mpPhoto = s.pcSlug && MP_PHOTOS[s.pcSlug];
+    const mpIni = esc(initials(s.mp || 'MP'));
+    const mpAv = mpPhoto
+      ? `<img class="mp-link-av" src="${esc(mpPhoto)}" alt="${esc(s.mp || '')}" onerror="var d=document.createElement('div');d.className='mp-link-av';d.textContent='${mpIni}';this.replaceWith(d);">`
+      : `<div class="mp-link-av" aria-hidden="true">${mpIni}</div>`;
+
     const mpHtml = s.pcName ? `
       <h2 class="mp-h">Lok Sabha MP for this constituency</h2>
       <div class="mp-box">
-        <div class="mp-row">
-          <div><strong>${esc(s.mp || 'Vacant')}</strong><small>${esc(s.pcName)} (PC ${s.pc})${s.mpParty ? ' · ' + esc(s.mpParty) : ''}</small></div>
-          <div class="mp-val"><a class="mp-btn mp-btn-sec" href="mp.html?state=west-bengal&amp;seat=${encodeURIComponent(s.pcSlug || '')}">View MP →</a></div>
+        <div class="mp-link-card">
+          <div class="mp-link-who">
+            ${mpAv}
+            <div>
+              <div style="font-weight:700;font-size:.98rem;">${esc(s.mp || 'Vacant')}</div>
+              <div style="font-size:.82rem;color:var(--mute);margin-top:.12rem;">${esc(s.pcName)} (PC ${s.pc})${s.mpParty ? ' · <span class="' + partyClass(s.mpParty) + '">' + esc(s.mpParty) + '</span>' : ''}</div>
+            </div>
+          </div>
+          <a class="mp-btn mp-btn-sec" href="mp.html?state=west-bengal&amp;seat=${encodeURIComponent(s.pcSlug || '')}">View MP →</a>
         </div>
       </div>` : '';
 
@@ -172,18 +209,22 @@
         ${av}
         <div>
           <h1 class="mp-name">${esc(s.person)}</h1>
-          <div class="mp-sub">MLA · ${esc(s.name)} (AC ${s.ac})${s.district ? ' · ' + esc(s.district) : ''}</div>
+          <div class="mp-sub">MLA · ${esc(s.name)} (AC ${s.ac}) · <span class="${partyClass(s.party)}">${esc(s.party)}</span></div>
           <div class="mp-chips">${chips}</div>
           ${creditHtml}
         </div>
       </section>
+      <div class="mp-actions-primary">
+        <button class="mp-btn" type="button" id="mla-share">${ICON_SHARE}<span>Share profile</span></button>
+        ${nv.mobile
+          ? `<a class="mp-btn mp-btn-sec" href="tel:+91${esc(nv.mobile)}">${ICON_PHONE}<span>Call MLA</span></a>`
+          : (nv.email ? `<a class="mp-btn mp-btn-sec" href="mailto:${esc(nv.email)}">${ICON_MAIL}<span>Email MLA</span></a>` : `<a class="mp-btn mp-btn-sec" href="rti-letter.html">Draft RTI →</a>`)}
+      </div>
       <div class="mp-actions">
-        ${nv.mobile ? `<a class="mp-btn" href="tel:+91${esc(nv.mobile)}">Call MLA</a>` : ''}
-        ${nv.email ? `<a class="mp-btn mp-btn-sec" href="mailto:${esc(nv.email)}">Email</a>` : ''}
+        ${nv.mobile && nv.email ? `<a class="mp-btn mp-btn-sec" href="mailto:${esc(nv.email)}">${ICON_MAIL}<span>Email</span></a>` : ''}
         ${nv.profileUrl ? `<a class="mp-btn mp-btn-sec" href="${esc(nv.profileUrl)}" target="_blank" rel="noopener">NeVA profile ↗</a>` : ''}
-        <button class="mp-btn mp-btn-sec" type="button" id="mla-share">Share</button>
-        <button class="mp-btn mp-btn-sec" type="button" onclick="window.print()">Print</button>
-        <a class="mp-btn mp-btn-sec" href="rti-letter.html">Draft RTI</a>
+        <button class="mp-btn mp-btn-sec" type="button" onclick="window.print()">${ICON_PRINT}<span>Print</span></button>
+        ${nv.mobile || nv.email ? `<a class="mp-btn mp-btn-sec" href="rti-letter.html">Draft RTI</a>` : ''}
         ${s.ac === 242 ? '<a class="mp-btn mp-btn-sec" href="ward.html">Purulia town wards →</a>' : ''}
       </div>
       ${diffWarn}
@@ -194,11 +235,15 @@
       ${mpHtml}`;
 
     $('mla-share').addEventListener('click', async () => {
+      const btn = $('mla-share');
       const url = location.href;
       const text = `${s.person} — MLA, ${s.name} (${s.party}), Parishkar Bengal`;
       if (navigator.share) { navigator.share({ title: text, text, url }).catch(() => {}); return; }
-      try { await navigator.clipboard.writeText(url); $('mla-share').textContent = 'Copied'; setTimeout(() => { $('mla-share').textContent = 'Share'; }, 1800); }
-      catch (_) { prompt('Copy link:', url); }
+      try {
+        await navigator.clipboard.writeText(url);
+        btn.innerHTML = `${ICON_SHARE}<span>Link copied</span>`;
+        setTimeout(() => { btn.innerHTML = `${ICON_SHARE}<span>Share profile</span>`; }, 1800);
+      } catch (_) { prompt('Copy link:', url); }
     });
   }
 
@@ -213,7 +258,13 @@
 
     body.innerHTML = `
       <h1 class="mp-name" style="margin-bottom:.25rem;">West Bengal MLAs (2026 Assembly)</h1>
-      <p class="mp-sub" style="margin-top:0;">${c.total || seats.length} seats · ${c.photo || 0} photos · ${c.contact || 0} official phone/email · ${c.affidavit || 0} affidavits · ${c.minister || 0} ministers. Updated ${esc(data.checked)}.</p>
+      <p class="mp-sub" style="margin-top:0;">Searchable, sourced directory for every assembly constituency. Updated ${esc(data.checked)}.</p>
+      <div class="mp-stats-4">
+        <div class="mp-stat is-accent"><b>${c.total || seats.length}</b><span>Seats</span></div>
+        <div class="mp-stat"><b>${c.photo || 0}</b><span>Photos</span></div>
+        <div class="mp-stat"><b>${c.contact || 0}</b><span>With contact</span></div>
+        <div class="mp-stat"><b>${c.minister || 0}</b><span>Ministers</span></div>
+      </div>
       <div class="mla-ctl">
         <input type="search" id="mla-q" placeholder="Search MLA, constituency, or district…" aria-label="Search MLAs">
         <select id="mla-party" aria-label="Filter by party"><option value="">All parties</option>${parties.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>
@@ -236,13 +287,14 @@
       });
       $('mla-count').textContent = `Showing ${list.length} of ${seats.length} MLAs`;
       $('mla-grid').innerHTML = list.map(s => {
+        const ini = esc(initials(s.person));
         const av = s.photo && s.photo.url
-          ? `<img class="mla-card-av" src="${esc(s.photo.url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
-          : `<div class="mla-card-av" aria-hidden="true">${esc(initials(s.person))}</div>`;
+          ? `<img class="mla-card-av" src="${esc(s.photo.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="var d=document.createElement('div');d.className='mla-card-av';d.setAttribute('aria-hidden','true');d.textContent='${ini}';this.replaceWith(d);">`
+          : `<div class="mla-card-av" aria-hidden="true">${ini}</div>`;
         const assets = s.affidavit && s.affidavit.assets != null ? ` · ${shortInr(s.affidavit.assets)}` : '';
         return `<a class="mla-card" href="mla.html?ac=${s.ac}">${av}<div>
           <div class="mla-card-n">${esc(s.person)}</div>
-          <div class="mla-card-s">${s.ac}. ${esc(s.name)} · ${esc(s.party)}${esc(assets)}</div>
+          <div class="mla-card-s">${s.ac}. ${esc(s.name)} · <span class="${partyClass(s.party)}">${esc(s.party)}</span>${esc(assets)}</div>
           ${s.minister ? `<span class="mla-badge">${esc(RANK[s.minister.rank] || 'Minister')}</span>` : ''}
         </div></a>`;
       }).join('');
