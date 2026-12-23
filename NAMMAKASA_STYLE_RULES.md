@@ -176,3 +176,17 @@ Reference audit conducted live on **Microsoft Edge** against `https://nammakasa.
 4. **Navigation & picker polish**
    - Individual profile pages (`mla.html?ac=...`) must display an explicit **`← All 294 MLAs`** back link top-left.
    - Style `SEAT` / `CONSTITUENCY` / filter `<select>` controls as rounded white pills with explicit `appearance: none` and a single non-repeating SVG caret.
+
+---
+
+## 10. Slide-Out Drawer Routing (`#k-slideout`)
+
+1. **One reusable left drawer host on `kasa.html`**
+   - Route high-frequency, map-linked pages through `kasa-slideout.js` (`#k-slideout`) instead of full page reloads:
+     - **Narrow (`390px`)**: `case.html`, `helplines.html`, `communities.html`, `demands.html`, `adopt.html`, `events.html`, `calendar.html`, `toilets.html`, `schools.html`, `waste.html`, `join.html`, `suggest-feature.html`.
+     - **Wide (`720px`)**: `ward.html`, `mp.html`, `mla.html`.
+   - Use a same-origin `<iframe>` inside `#k-slideout` with `Open full page ↗` and `×` close button (`Esc` closes) so CSS/JS stay isolated and every standalone HTML file continues working natively for SEO, WhatsApp shares, and printing.
+2. **Keep dense & legal pages standalone**
+   - Keep dashboards (`analytics.html`, `money.html`, `mlalad.html`, `municipality.html`, `works.html`, `radar.html`, `accountability.html`, `districts.html`, `data.html`, `open-data.html`), legal/docs (`terms.html`, `privacy.html`, `about.html`, `faq.html`, `rti*.html`, `grievance.html`, `escalate.html`), and internal pages (`admin.html`, `poster.html`, `og-card.html`) as standalone pages.
+3. **Zero overlap with map panels**
+   - Opening `#k-slideout` closes `#k-sheet` and hides `#k-ward-card` (`body.k-slideout-open .k-ward-card { display: none !important; }`). Add `data-no-slideout` to any specific link that must always trigger a full-page load.
