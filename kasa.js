@@ -431,8 +431,9 @@ async function init(){
     KasaPlaces.on((what, slug) => {
       if (what === 'geo'){ mapReady.then(() => addPlaceLayers(slug)); councillorsOf(slug); }
       // The counts, the "fixed" chip, the ticker, the join line, the representatives, the leaderboard and "Who's responsible" follow the place in view.
-      if (what === 'brand'){ updateStats(); renderFixed(); renderTicker(); renderReps(); renderLeaderboard(); renderChainSection(); }
+      if (what === 'brand'){ updateStats(); renderFixed(); renderTicker(); renderReps(); renderLeaderboard(); renderChainSection(); syncRailPlace(); }
     });
+    syncRailPlace();
     for (const slug of Object.keys(KasaPlaces.geo)) mapReady.then(() => addPlaceLayers(slug));
     // ?at=lat,lng,zoom (a shared area card) opens the map there with the card.
     const at = (new URLSearchParams(location.search).get('at') || '').split(',').map(Number);
@@ -1557,6 +1558,7 @@ function initMainMapNow(){
           hasSevere: ['+', ['case', ['==', ['get', 'sevRank'], 2], 1, 0]]
         }
       });
+      const clusterBaseRadius = ['step', ['get', 'point_count'], 18, 10, 24, 30, 30];
       mainMap.addLayer({ id: 'clusters', type: 'circle', source: 'reports', filter: ['has', 'point_count'], paint: {
         'circle-color': ['case',
           ['==', ['get', 'openCount'], 0], '#16a34a',
@@ -1564,10 +1566,11 @@ function initMainMapNow(){
           ['>', ['get', 'hasSevere'], 0], '#dc2626',
           '#d97706'
         ],
-        'circle-stroke-color': daylightMap ? '#ffffff' : '#0a0a0a',
-        'circle-stroke-width': 2.5,
+        'circle-stroke-color': daylightMap ? 'rgba(255,255,255,0.85)' : 'rgba(10,10,10,0.45)',
+        'circle-stroke-width': ['step', ['get', 'point_count'], 1.2, 10, 0],
         'circle-opacity': 0.96,
-        'circle-radius': ['step', ['get', 'point_count'], 18, 10, 24, 30, 30]
+        'circle-radius': clusterBaseRadius,
+        'circle-radius-transition': { duration: 140, delay: 0 }
       }});
       mainMap.addLayer({ id: 'cluster-count', type: 'symbol', source: 'reports', filter: ['has', 'point_count'],
         layout: { 'text-field': '{point_count_abbreviated}', 'text-font': ['Noto Sans Regular'], 'text-size': 13 },
@@ -1592,6 +1595,23 @@ function initMainMapNow(){
         mainMap.on('mouseenter', layer, () => { mainMap.getCanvas().style.cursor = 'pointer'; });
         mainMap.on('mouseleave', layer, () => { mainMap.getCanvas().style.cursor = ''; });
       }
+      let hoveredClusterId = null;
+      mainMap.on('mousemove', 'clusters', e => {
+        const id = e.features?.[0]?.properties?.cluster_id;
+        if (id == null || id === hoveredClusterId) return;
+        hoveredClusterId = id;
+        mainMap.setPaintProperty('clusters', 'circle-radius', [
+          'case',
+          ['==', ['get', 'cluster_id'], hoveredClusterId],
+          ['*', clusterBaseRadius, 1.08],
+          clusterBaseRadius
+        ]);
+      });
+      mainMap.on('mouseleave', 'clusters', () => {
+        if (hoveredClusterId === null) return;
+        hoveredClusterId = null;
+        mainMap.setPaintProperty('clusters', 'circle-radius', clusterBaseRadius);
+      });
       resolve();
     });
   });
@@ -2719,6 +2739,16 @@ function statusChip(r){
   if (r.status === 'claimed') return `<span class="k-chip k-chip-claimed">${esc(t('status_claimed'))}</span>`;
   if (isOverdue(r)) return `<span class="k-chip k-chip-${r.severity} k-chip-overdue" data-sla-id="${esc(r.id)}">${esc(t('sev_' + r.severity))} · ${esc(slaCountdown(r).text)}</span>`;
   return `<span class="k-chip k-chip-${r.severity}">${esc(t('sev_' + r.severity))} · ${esc(t('days_open', { n: daysSince(r.createdAt) }))}</span>`;
+}
+
+function syncRailPlace(){
+  const cur = window.KasaPlaces?.current || '';
+  const isPurulia = !cur || cur === 'purulia' || cur === 'district:purulia';
+  document.querySelectorAll('.k-nav-links [data-side="leaderboard"], .k-nav-links a[href="ward.html"]').forEach(el => {
+    el.classList.toggle('is-place-dim', !isPurulia);
+    el.setAttribute('data-place-badge', isPurulia ? '' : 'PRL');
+    el.title = isPurulia ? 'Ward Leaderboard' : 'Ward Leaderboard (Purulia data)';
+  });
 }
 
 function updateStats(){
@@ -7569,7 +7599,7 @@ function onLocated(lat, lng, accuracy){
   const b = state.rules.bbox;
   const other = window.KasaPlaces?.inWB(lat, lng) || inIndiaBox(lat, lng);
   if (!other && b && (lat < b.min_lat || lat > b.max_lat || lng < b.min_lng || lng > b.max_lng)){
-    const pill = document.getElementById('k-outside-pill');
+    const pill = document.getElementById('k-outside');
     if (pill && !outsideHidden){
       document.getElementById('k-outside-msg').textContent = t('outside_msg', { place: CITY_NAME });
       const fly = document.getElementById('k-outside-fly');

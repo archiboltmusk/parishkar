@@ -181,11 +181,14 @@ body[data-app-layout] .maplibregl-ctrl-attrib a{color:#374151!important;}
 .k-map-report-btn{position:absolute;bottom:.9rem;right:.9rem;z-index:5;display:flex;align-items:center;gap:.65rem;padding:1.1rem 1.6rem;background:var(--amber);color:var(--ink);font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;border-radius:4px;box-shadow:0 12px 32px rgba(250,204,21,.36);transition:color .2s,background-color .2s,border-color .2s,box-shadow .2s,opacity .2s,transform .2s;}
 .k-map-report-btn:hover{background:var(--amber2);box-shadow:0 14px 40px rgba(250,204,21,.44);transform:translateY(-1px);}
 /* "You're outside Purulia": floats above the bottom action bar; only after a fix the visitor already gave. */
-.k-outside{position:absolute;left:50%;transform:translateX(-50%);bottom:4.6rem;z-index:6;display:flex;align-items:center;gap:.5rem;max-width:calc(100% - 1.2rem);padding:.4rem .4rem .4rem .8rem;background:#fff;color:#111;border:2px solid #111;border-radius:999px;box-shadow:3px 3px 0 #111;font-family:var(--mono);font-size:12px;white-space:nowrap;animation:kFade .2s ease;}
+.k-outside{position:absolute;left:50%;transform:translateX(-50%);bottom:1.5rem;z-index:6;display:flex;align-items:center;gap:.55rem;max-width:calc(100% - 1.6rem);padding:.35rem .35rem .35rem .85rem;background:#fff;color:#0f172a;border:1px solid #e5e7eb;border-radius:999px;box-shadow:0 8px 24px rgba(15,23,42,.12);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;font-weight:500;white-space:nowrap;animation:kFade .2s ease;}
 .k-outside[hidden]{display:none;}
+.k-outside-ico{flex:0 0 auto;color:#64748b;}
 .k-outside-msg{overflow:hidden;text-overflow:ellipsis;}
-.k-outside-fly{min-height:44px;padding:0 .9rem;background:var(--amber);color:#fff;border:2px solid #111;border-radius:999px;box-shadow:2px 2px 0 #111;font:inherit;font-weight:700;letter-spacing:.04em;}
-.k-outside-x{min-width:44px;min-height:44px;background:none;border:0;color:#111;font-size:14px;}
+.k-outside-fly{min-height:36px;padding:0 .9rem;background:#dc2626;color:#fff;border:0;border-radius:999px;font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;letter-spacing:.02em;cursor:pointer;transition:background-color .14s ease;}
+.k-outside-fly:hover{background:#b91c1c;}
+.k-outside-x{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:34px;background:none;border:0;border-radius:999px;color:#64748b;cursor:pointer;transition:background-color .14s ease,color .14s ease;}
+.k-outside-x:hover{background:#f1f5f9;color:#0f172a;}
 @media(max-width:640px){.k-outside{bottom:6.4rem;}}
 @media(max-width:640px){
   .k-map-topbar{flex-direction:column-reverse;align-items:stretch;}
@@ -1410,3 +1413,8 @@ body[data-app-layout] .k-toast.k-toast-warn{background:#0f172a;color:#ffffff;bor
 
 .k-rail-news{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;color:#475569;text-decoration:none;transition:background-color .14s ease,color .14s ease;}
 .k-rail-news:hover,.k-rail-news:focus-visible{background:#f1f5f9;color:#dc2626;outline:none;}
+
+/* Adaptive left-rail state for Purulia-only tools when viewing another place */
+.k-nav-links .is-place-dim{position:relative;opacity:.58;transition:opacity .15s ease;}
+.k-nav-links .is-place-dim:hover,.k-nav-links .is-place-dim:focus-visible{opacity:1;}
+.k-nav-links .is-place-dim[data-place-badge]:not([data-place-badge=""])::after{content:attr(data-place-badge);position:absolute;top:2px;right:2px;padding:1px 4px;border-radius:999px;background:#f1f5f9;border:1px solid #cbd5e1;color:#475569;font:700 8px/1.15 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;letter-spacing:.04em;pointer-events:none;}
