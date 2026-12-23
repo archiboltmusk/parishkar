@@ -1412,3 +1412,26 @@ body[data-app-layout] #k-sort {
   background-position: right 0.8rem center !important;
   background-size: 9px 9px !important;
 }
+
+/* Neutral grey fallback thumbnail in List view + clean Evidence & follow-up pill */
+body[data-app-layout] .k-list-noimg {
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+}
+body[data-app-layout] #k-sheet button[data-case-record] {
+  background: #f8fafc !important;
+  color: #111827 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 0.42rem 0.72rem !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: border-color 0.15s ease, color 0.15s ease !important;
+}
+body[data-app-layout] #k-sheet button[data-case-record]:hover {
+  border-color: #2563eb !important;
+  color: #2563eb !important;
+}
