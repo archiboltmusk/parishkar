@@ -74,13 +74,13 @@ html[data-theme="dark"] body[data-app-layout] .k-map-section {
     left: 0 !important;
     bottom: 0 !important;
     right: auto !important;
-    width: 68px !important;
+    width: 78px !important;
     height: 100dvh !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: flex-start !important;
     gap: 10px !important;
-    padding: 14px 6px !important;
+    padding: 14px 4px !important;
     border-bottom: none !important;
     border-right: 1px solid rgba(17, 24, 39, 0.08) !important;
     z-index: 40 !important;
@@ -109,7 +109,7 @@ html[data-theme="dark"] body[data-app-layout] .k-map-section {
     margin-top: 8px !important;
   }
   body[data-app-layout] .k-nav-links a {
-    width: 56px !important;
+    width: 70px !important;
     padding: 7px 2px !important;
     border-radius: 10px !important;
     font-size: 9.5px !important;
@@ -163,8 +163,8 @@ html[data-theme="dark"] body[data-app-layout] .k-map-section {
     display: none !important;
   }
   body[data-app-layout] .k-map-section {
-    margin-left: 68px !important;
-    width: calc(100% - 68px) !important;
+    margin-left: 78px !important;
+    width: calc(100% - 78px) !important;
     height: 100dvh !important;
   }
 }
@@ -235,11 +235,11 @@ body[data-app-layout] .k-map-pill {
   z-index: 8 !important;
 }
 body[data-app-layout] .k-map-pill .k-pill-num,
-body[data-app-layout] .k-map-pill .k-pill-num:nth-of-type(n) {
+body[data-app-layout] .k-map-pill #k-pill-total {
   color: #111827 !important;
   font-weight: 700 !important;
 }
-body[data-app-layout] .k-map-pill .k-pill-num:first-of-type {
+body[data-app-layout] .k-map-pill #k-pill-active {
   color: #dc2626 !important;
   font-weight: 800 !important;
 }
@@ -247,9 +247,26 @@ body[data-app-layout] .k-map-pill .k-pill-label {
   color: #4b5563 !important;
   font-weight: 500 !important;
 }
+body[data-app-layout] .k-map-pill #k-fixed-chip-n,
 body[data-app-layout] .k-map-pill .k-pill-fixed .k-pill-num,
 body[data-app-layout] .k-map-pill .k-pill-fixed .k-pill-label {
   color: #166534 !important;
+}
+
+/* Unify brand mark (.k-mark) from clashing blue ring to crisp NammaKasa red */
+body[data-app-layout] .k-mark {
+  background: rgba(220, 38, 38, 0.1) !important;
+  border-color: #dc2626 !important;
+}
+body[data-app-layout] .k-mark::before,
+body[data-app-layout] .k-mark::after {
+  background: #dc2626 !important;
+}
+body[data-app-layout] .k-mark::before {
+  box-shadow: 0 0 0 2px #ffffff !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-mark::before {
+  box-shadow: 0 0 0 2px #09090b !important;
 }
 
 /* Soft borderless white MapLibre controls (drop heavy comic borders) */
