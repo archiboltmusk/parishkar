@@ -1435,3 +1435,89 @@ body[data-app-layout] #k-sheet button[data-case-record]:hover {
   border-color: #2563eb !important;
   color: #2563eb !important;
 }
+
+/* Reusable Phase 1 left slide-out drawer (#k-slideout: case.html, helplines.html, ward.html) */
+body[data-app-layout] .k-slideout {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 48px !important;
+  z-index: 950 !important;
+  width: 390px;
+  max-width: calc(100vw - 48px) !important;
+  height: 100dvh !important;
+  transform: none !important;
+  background: #ffffff !important;
+  border-right: 1px solid rgba(17, 24, 39, 0.12) !important;
+  box-shadow: 10px 0 32px rgba(17, 24, 39, 0.14) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+body[data-app-layout] .k-slideout[hidden] { display: none !important; }
+body[data-app-layout] .k-slideout[data-mode="wide"] { width: min(720px, calc(100vw - 48px)) !important; }
+body[data-app-layout] .k-slideout-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+body[data-app-layout] .k-slideout-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+body[data-app-layout] .k-slideout-tools { display: flex; align-items: center; gap: 0.5rem; }
+body[data-app-layout] .k-slideout-full {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.32rem 0.62rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+body[data-app-layout] .k-slideout-full:hover { border-color: #2563eb; color: #2563eb; }
+body[data-app-layout] .k-slideout-close {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+body[data-app-layout] .k-slideout-close:hover { background: #f1f5f9; color: #0f172a; }
+body[data-app-layout] .k-slideout-frame {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #ffffff;
+  overscroll-behavior: contain;
+}
+body.k-slideout-open .k-ward-card { display: none !important; }
+@media (min-width: 900px) {
+  body.k-slideout-open[data-slideout-mode="narrow"] .k-map-topbar,
+  body.k-slideout-open[data-slideout-mode="narrow"] .k-map-pill { left: 450px !important; }
+}
+@media (max-width: 640px) {
+  body[data-app-layout] .k-slideout,
+  body[data-app-layout] .k-slideout[data-mode="wide"] {
+    left: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+}
