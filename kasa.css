@@ -1407,3 +1407,6 @@ body[data-app-layout] .k-toast.k-toast-warn{background:#0f172a;color:#ffffff;bor
 @media(max-width:900px){.k-active-filters{top:4.4rem;}}
 
 .k-sd-pills a{display:inline-flex;align-items:center;gap:.35rem;}
+
+.k-rail-news{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;color:#475569;text-decoration:none;transition:background-color .14s ease,color .14s ease;}
+.k-rail-news:hover,.k-rail-news:focus-visible{background:#f1f5f9;color:#dc2626;outline:none;}
