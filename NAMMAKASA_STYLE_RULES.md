@@ -89,6 +89,10 @@ Reference audit conducted live on **Microsoft Edge** against `https://nammakasa.
 - [ ] Zero invented data, zero proprietary NammaKasa assets, and `admin.html` / `poster.html` untouched unless requested.
 - [ ] `python3 tools/check-site-health.py` passes (all **55 HTML pages**, 0 broken links).
 - [ ] `python3 -m unittest discover -s tests -p 'test_*.py'` passes (all **62 unit tests**, `skipped=1`).
+- [ ] Report drawer (`#k-sheet`) and ward card (`#k-ward-card`) are mutually exclusive (`body.k-sheet-open .k-ward-card { display: none !important }`).
+- [ ] Async `#k-sheet` DOM enhancers (`kasa-upgrades.js`) use a re-entry lock (`dataset.kuEnhancing`), debounce `MutationObserver`, and re-check after every `await`.
+- [ ] Hovering a ward shows `.k-ward-card.is-preview`; clicking pins `.k-ward-card.is-pinned` with smooth `fitBounds` focus; `Esc` unpins.
+- [ ] Pressing `/` outside text inputs focuses the active map/list search box.
 
 ---
 
@@ -110,3 +114,28 @@ Reference audit conducted live on **Microsoft Edge** against `https://nammakasa.
    - `Post on X` → X icon on dark charcoal; `Escalate` → diagonal `↗` on outlined white pill.
 6. **Active rail indicator**: Active left-rail icons sit inside a soft red rounded square (`#fef2f2` background, `#dc2626` stroke) rather than relying on text color alone.
 
+---
+
+## 7. Map Interaction, Search, Filtering & Smoothness Rules
+
+1. **Hover preview vs. pinned ward selection**
+   - Hovering a ward polygon (`mousemove` on `wards-fill`) shows a compact, non-interactive bottom-left preview card (`.k-ward-card.is-preview`, `pointer-events: none`) showing only the ward number/name, councillor, and open/reported counts—without fighting an already-pinned selection.
+   - Clicking a ward polygon pins the full ward card (`.k-ward-card.is-pinned`) with a bold active border (`var(--amber)`), `×` close button, action links, and a smooth `fitBounds` focus onto the ward polygon (`duration: 600`, `essential: true`).
+   - Always preserve `#k-ward-card` and `.k-ward-title` selectors for automated browser tests.
+2. **Strict mutual exclusion between report drawer and ward card**
+   - `#k-sheet` (report detail drawer) and `#k-ward-card` (bottom-left ward card) must **never** overlap or clip behind each other.
+   - Opening a report clears `hoveredWard` and `selectedWard`, hides `#k-ward-card`, and resets `wards-hover` / `wards-selected` map filters.
+   - Clicking a ward polygon closes `#k-sheet` if open.
+   - Backstop the JS logic with `body.k-sheet-open .k-ward-card { display: none !important; }` in `kasa.css`.
+3. **Async race-safe drawer enhancement**
+   - Any `MutationObserver`-triggered async enhancer on `#k-sheet` (such as `enhanceSheet()` in `kasa-upgrades.js`) must:
+     - Debounce observer callbacks with a single `clearTimeout` / `setTimeout` timer.
+     - Guard against re-entry with a synchronous flag (`dataset.kuEnhancing = "1"` cleared in `finally`).
+     - Re-check for existing injected nodes (`.ku-sheet-bar`) immediately after every `await` and prune any accidental duplicates.
+4. **Topbar search, filter pills & keyboard hygiene**
+   - Keep the topbar calm: white pill search input (`Search a place, ward or official`), compact dropdown pills (`All Severity` with colored dots; `All Status` with checkmarks), and a `Filters` icon popover with text-only rounded chips grouped by waste type and problem plus a live-count bottom button.
+   - Support `/` (when not focused in an input/textarea/select/contenteditable) to focus the visible search box, and `Esc` to close dropdowns, unpin a selected ward card, or dismiss the open sheet.
+5. **Smooth scrolling & motion discipline**
+   - Use `overscroll-behavior: contain` on drawers, popovers, and scrollable ward cards so wheel/trackpad scrolling inside a panel never drags or zooms the map underneath.
+   - Use short, subtle CSS transitions (`border-color .15s ease`, `box-shadow .15s ease`) on cards and `duration: 600–900` with `essential: true` on programmatic map camera moves (`fitBounds`).
+   - Do not add heavy blur/glow animations or unrequested floating buttons that duplicate native map CTAs.

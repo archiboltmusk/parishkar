@@ -7027,9 +7027,30 @@ function wireUI(){
     document.getElementById('k-social-dropdown').hidden = true;
   });
   document.addEventListener('keydown', e => {
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey){
+      const tag = (document.activeElement?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || document.activeElement?.isContentEditable) return;
+      const searchEl = document.querySelector('#k-place-search, .k-find-input, #k-list-search');
+      if (searchEl && searchEl.offsetParent !== null){
+        e.preventDefault();
+        searchEl.focus();
+      }
+      return;
+    }
     if (e.key !== 'Escape') return;
-    document.getElementById('k-social-toggle').setAttribute('aria-expanded', 'false');
-    document.getElementById('k-social-dropdown').hidden = true;
+    const socialBtn = document.getElementById('k-social-toggle');
+    const socialDd = document.getElementById('k-social-dropdown');
+    if (socialBtn && socialDd){
+      socialBtn.setAttribute('aria-expanded', 'false');
+      socialDd.hidden = true;
+    }
+    if (!document.body.classList.contains('k-sheet-open') && state.selectedWard != null){
+      state.selectedWard = null;
+      state.selectedPlace = null;
+      state.hoveredWard = null;
+      renderWardCard();
+      updateMap();
+    }
   });
   import('./kasa-intelligence.mjs').then(({ mountIntelligence }) => {
     intelligence = mountIntelligence({
