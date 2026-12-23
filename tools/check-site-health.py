@@ -49,7 +49,7 @@ def main() -> int:
         if bn_short_re.search(raw):
             errors.append(f"{p.name}: abbreviated 'বাং' toggle label (use 'বাংলা')")
         if legacy_blue_re.search(raw):
-            errors.append(f"{p.name}: legacy accent '#1D70B8' found (use '#1D4ED8')")
+            errors.append(f"{p.name}: legacy accent '#1D70B8' found (use '#DC2626')")
         if legacy_alias_re.search(raw):
             errors.append(f"{p.name}: deprecated CSS alias var(--cream/--amber/--ink*) found (use tokens.css)")
         font_links = font_sheet_re.findall(raw)
@@ -57,6 +57,30 @@ def main() -> int:
             errors.append(f"{p.name}: expected 1 Google Fonts stylesheet link, found {len(font_links)}")
         elif "Noto+Sans+Bengali" not in font_links[0] or "Noto+Sans+Devanagari" not in font_links[0]:
             errors.append(f"{p.name}: Google Fonts link missing Noto Sans Bengali/Devanagari")
+
+    slideout_js = ROOT / "kasa-slideout.js"
+    if slideout_js.exists():
+        sj = slideout_js.read_text(encoding="utf-8", errors="replace")
+        if 'endsWith("/kasa.html")' not in sj or "close();" not in sj:
+            errors.append("kasa-slideout.js: missing anti-nesting guard for kasa.html inside iframe")
+    else:
+        errors.append("kasa-slideout.js: file missing")
+
+    slideout_pages = (
+        "mp.html", "mla.html", "ward.html", "case.html", "helplines.html",
+        "communities.html", "demands.html", "adopt.html", "events.html",
+        "calendar.html", "toilets.html", "schools.html", "waste.html",
+        "join.html", "suggest-feature.html",
+    )
+    kasa_link_re = re.compile(r'<a\b([^>]*?href="kasa\.html[^"]*"[^>]*?)>', re.I)
+    for sp in slideout_pages:
+        sp_path = ROOT / sp
+        if not sp_path.exists():
+            continue
+        sp_raw = sp_path.read_text(encoding="utf-8", errors="replace")
+        for m in kasa_link_re.finditer(sp_raw):
+            if not re.search(r"\btarget\s*=", m.group(1), re.I):
+                errors.append(f"{sp}: kasa.html link missing target=\"_top\" inside slide-out iframe")
 
     if errors:
         print(f"FAIL ({len(errors)} issue(s)):")
