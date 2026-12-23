@@ -221,7 +221,7 @@
     const box = $('cm-areas');
     box.hidden = !hits.length;
     box.innerHTML = hits.slice(0, 30).map(a => `<button type="button" data-add="${esc(areaKey(a))}">${esc(areaLabel(a))}</button>`).join('');
-    $('cm-picked').innerHTML = state.areas.map(a => `<button type="button" data-drop="${esc(areaKey(a))}" aria-label="Remove">${esc(areaLabel(a))} ✕</button>`).join('');
+    $('cm-picked').innerHTML = state.areas.map(a => `<button type="button" data-drop="${esc(areaKey(a))}" aria-label="Remove">${esc(areaLabel(a))} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-left:2px"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`).join('');
   }
 
   function renderLinks(){
