@@ -805,3 +805,163 @@ body[data-app-layout] #k-sheet .k-card {
 body[data-app-layout] #k-sheet .k-card-overdue b {
   color: #dc2626 !important;
 }
+
+/* --- NammaKasa Vertical Connected Accountability Chain --- */
+body[data-app-layout] #k-sheet .k-acc {
+  margin-top: 16px !important;
+  padding-top: 14px !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+body[data-app-layout] #k-sheet .k-acc-label,
+body[data-app-layout] #k-sheet .k-acc-reps-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: #64748b !important;
+  text-align: center !important;
+  margin: 14px 0 10px !important;
+}
+body[data-app-layout] #k-sheet .k-tree-root {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  text-align: center !important;
+}
+body[data-app-layout] #k-sheet .k-tree-fork {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  margin-top: 10px !important;
+}
+body[data-app-layout] #k-sheet .k-tree-fork-one {
+  grid-template-columns: 1fr !important;
+}
+body[data-app-layout] #k-sheet .k-acc-vline {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 6px 0 !important;
+}
+body[data-app-layout] #k-sheet .k-acc-vline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1.5px;
+  background: #e2e8f0;
+  transform: translateX(-50%);
+  z-index: 0;
+}
+body[data-app-layout] #k-sheet .k-node {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 4px !important;
+  width: 100% !important;
+  max-width: 240px !important;
+  padding: 10px 12px !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+  cursor: pointer !important;
+}
+body[data-app-layout] #k-sheet .k-node:hover {
+  border-color: #dc2626 !important;
+}
+body[data-app-layout] #k-sheet .k-node-abbr {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 10px !important;
+  background: #dbeafe !important;
+  color: #1e40af !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+}
+body[data-app-layout] #k-sheet .k-node-elected .k-node-abbr {
+  background: #fef2f2 !important;
+  color: #dc2626 !important;
+}
+body[data-app-layout] #k-sheet .k-node-vacant .k-node-abbr {
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+}
+body[data-app-layout] #k-sheet .k-node-text b {
+  display: block;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+body[data-app-layout] #k-sheet .k-node-text small {
+  display: block;
+  font-size: 0.72rem !important;
+  color: #64748b !important;
+}
+body[data-app-layout] #k-sheet .k-acc-reps {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  margin-top: 6px !important;
+}
+body[data-app-layout] #k-sheet .k-rep-chip {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 4px !important;
+  padding: 10px 8px !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  cursor: pointer !important;
+}
+body[data-app-layout] #k-sheet .k-rep-chip:hover {
+  border-color: #dc2626 !important;
+}
+body[data-app-layout] #k-sheet .k-rep-chip b {
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+body[data-app-layout] #k-sheet .k-rep-chip small {
+  font-size: 0.68rem !important;
+  color: #64748b !important;
+}
+body[data-app-layout] #k-sheet .k-acc-more {
+  margin-top: 12px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  background: #f8fafc !important;
+}
+body[data-app-layout] #k-sheet .k-acc-more summary {
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  cursor: pointer !important;
+}
+body[data-app-layout] #k-sheet .k-respond {
+  margin-top: 12px !important;
+  display: flex !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  padding: 8px 12px !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+}

@@ -3106,14 +3106,14 @@ function renderAccountability(r){
           ${councillor ? `<div class="k-tree-branch">${councillor}</div>` : ''}
         </div>
         <div class="k-acc-hint">${esc(t('acc_tap'))}</div>
+        ${above.length ? `<div class="k-acc-reps-label">${esc(t('acc_escalate_chain'))}</div>
+        <div class="k-acc-above k-acc-vline">${above.map((role, i) => node(role, i + 1)).join('')}</div>` : ''}
+        ${chain.note ? `<div class="k-tree-note">${esc(t(chain.note))}</div>` : ''}
+        ${rural ? '' : `<div class="k-acc-reps-label">${esc(t('acc_reps'))}</div>`}
+        <div class="k-acc-reps">${reps}</div>
+        ${rural ? '' : `<a class="k-acc-money" href="municipality.html">${esc(t('wc_money'))}</a>`}
         <details class="k-acc-more">
-          <summary>${esc(t('acc_more'))}</summary>
-          ${above.length ? `<div class="k-acc-reps-label">${esc(t('acc_escalate_chain'))}</div>
-          <div class="k-acc-above">${above.map((role, i) => node(role, i + 1)).join('')}</div>` : ''}
-          ${chain.note ? `<div class="k-tree-note">${esc(t(chain.note))}</div>` : ''}
-          ${rural ? '' : `<div class="k-acc-reps-label">${esc(t('acc_reps'))}</div>`}
-          <div class="k-acc-reps">${reps}</div>
-          ${rural ? '' : `<a class="k-acc-money" href="municipality.html">${esc(t('wc_money'))}</a>`}
+          <summary>${esc(t('esc_title'))} &amp; RTI</summary>
           ${renderEscalate(r)}
         </details>
         ${r.pending ? '' : `<div id="k-dockets">${renderDocketsHTML(r)}</div>`}
