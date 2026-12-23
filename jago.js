@@ -84,18 +84,28 @@
       : DATA.gaps.filter((g) => g.category === activeCategory);
 
     items.forEach((g) => {
+      const sec = window.PARISHKAR_ACCOUNTABILITY_LEDGER && window.PARISHKAR_ACCOUNTABILITY_LEDGER.matchTopic(g.id + " " + g.category);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "gap-card";
       btn.innerHTML = `
         <div class="gap-card-top">
           <span class="tag">${g.tag[lang]}</span>
+          ${sec ? `<span class="tag" style="opacity:.9">${sec.statusBadge}</span>` : ""}
         </div>
         <h3 class="gap-card-title">${g.title[lang]}</h3>
         <p class="gap-card-contrast"><strong>${t("lblToday")}:</strong> ${g.now[lang]}</p>
         <p class="gap-card-goal"><strong>${lang === "en" ? "Possible" : "সম্ভব"}:</strong> ${g.world[lang]}</p>
+        ${sec ? `<div style="margin-top:.55rem;padding-top:.5rem;border-top:1px dashed rgba(128,128,128,.25);font-size:.76rem;color:var(--text-md);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem;">
+          <span><strong>${lang === "en" ? "Dept:" : "দপ্তর:"}</strong> ${sec.incumbent.split("+")[0].trim()}</span>
+          <span>Updated ${sec.updated} · <a href="accountability.html#${sec.id}" class="gap-audit-link" style="color:var(--amber);font-weight:600;text-decoration:none;">Audit Ledger →</a></span>
+        </div>` : ""}
         <span class="gap-card-cta">${t("tapDetail")}</span>
       `;
+      const auditLink = btn.querySelector(".gap-audit-link");
+      if (auditLink) {
+        auditLink.addEventListener("click", (e) => e.stopPropagation());
+      }
       btn.addEventListener("click", () => openGapDialog(g));
       grid.appendChild(btn);
     });

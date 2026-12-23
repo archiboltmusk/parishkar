@@ -1307,7 +1307,7 @@ function showMapFallback(reason){
         </div>
       </div>`;
     el.querySelector('[data-fallback-list]')?.addEventListener('click', () => setView('list'));
-    el.querySelector('[data-fallback-report]')?.addEventListener('click', () => openReportModal());
+    el.querySelector('[data-fallback-report]')?.addEventListener('click', () => openReport());
   }
   if (reason) console.warn('Parishkar: map fallback active (' + reason + ')');
   try { setView('list'); } catch (_) {}

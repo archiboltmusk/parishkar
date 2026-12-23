@@ -104,6 +104,7 @@
     }
 
     filtered.forEach((d) => {
+      const sec = window.PARISHKAR_ACCOUNTABILITY_LEDGER && window.PARISHKAR_ACCOUNTABILITY_LEDGER.matchTopic(d.id + " " + d.owner + " " + (d.title.en || ""));
       const pCls = d.priority === "p0" ? "badge-p0" : d.priority === "p1" ? "badge-p1" : "badge-p2";
       const card = document.createElement("article");
       card.className = "demand-card";
@@ -114,6 +115,7 @@
             <span class="badge badge-id">${d.id}</span>
             <span class="badge badge-owner">${d.ownerLabel[lang]}</span>
             <span class="badge ${pCls}">${d.priorityLabel[lang]}</span>
+            <span class="badge" style="border:1px solid rgba(217,119,6,.45);color:#b45309;background:rgba(217,119,6,.08)">${lang === "en" ? "Open · RTI Pending" : "খোলা · RTI বাকি"}</span>
           </div>
           <button type="button" class="btn btn-ghost btn-sm no-print">${t("lblCopyPoint")}</button>
         </div>
@@ -129,8 +131,11 @@
           <div class="dmeta"><span>${t("lblFund")}</span><strong>${d.fund[lang]}</strong></div>
         </div>
         <div class="demand-foot">
-          <div class="src-list">${d.sources.map((s) => `<span>• ${s}</span>`).join("")}</div>
-          <a href="rti.html" class="no-print" style="font-family:var(--font-mono);font-size:0.74rem">${lang === "en" ? "Track via RTI →" : "RTI-এ ট্র্যাক →"}</a>
+          <div class="src-list">${d.sources.map((s) => `<span>• ${s}</span>`).join("")}<span>• Updated: 2026-12-23</span></div>
+          <div class="no-print" style="display:flex;gap:0.75rem;align-items:center;font-family:var(--font-mono);font-size:0.74rem">
+            ${sec ? `<a href="accountability.html#${sec.id}">${lang === "en" ? "Audit Ledger →" : "অডিট লেজার →"}</a>` : ""}
+            <a href="rti.html">${lang === "en" ? "Track via RTI →" : "RTI-এ ট্র্যাক →"}</a>
+          </div>
         </div>
       `;
       card.querySelector("button").addEventListener("click", () => copyText(formatPoint(d)));
