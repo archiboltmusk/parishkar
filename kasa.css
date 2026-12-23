@@ -1299,3 +1299,5 @@ body.k-sheet-open .k-ward-card{display:none!important;}
 .k-lb-near-btn{flex:0 0 auto;height:36px;padding:0 .75rem;border:1px solid #d1d5db;border-radius:999px;background:#ffffff;color:#0f172a;font:600 .78rem/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;white-space:nowrap;}
 .k-lb-near-btn:hover,.k-lb-near-btn:focus-visible{border-color:#dc2626;color:#dc2626;outline:none;}
 .k-lb-near-btn:disabled{opacity:.65;cursor:wait;}
+
+.k-icon-btn[data-watch].on{color:#b45309;background:#fef3c7;border-color:#fde68a;}

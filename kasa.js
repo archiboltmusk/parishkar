@@ -3054,6 +3054,7 @@ function renderSheet(){
       <span class="k-sheet-state k-state-${headClass}">${esc(head)}</span>
     </div>
     <div class="k-sheet-tools">
+      ${!r.pending && r.status !== 'resolved' ? `<button type="button" class="k-icon-btn${watchedReports().has(r.id) ? ' on' : ''}" data-watch="${esc(r.id)}" aria-pressed="${watchedReports().has(r.id)}" aria-label="${esc(t(watchedReports().has(r.id) ? 'watch_off_btn' : 'watch_btn'))}" title="${esc(t(watchedReports().has(r.id) ? 'watch_off_btn' : 'watch_btn'))}" ${watchSupported() ? '' : 'hidden'}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>` : ''}
       ${r.pending ? '' : `<button type="button" class="k-icon-btn" data-share="${esc(r.id)}" aria-label="${esc(t('sheet_share'))}">${ICON_SHARE}</button>`}
       <button type="button" class="k-icon-btn" data-close aria-label="${esc(t('sheet_close'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>`;
@@ -3066,10 +3067,6 @@ function renderSheet(){
     ${renderGalleryHTML(r, seenByMe)}
     <div class="k-anon">${ICON_SHIELD} ${esc(t('sheet_anonymous'))}</div>
     <div class="k-allegation">⚖ ${esc(t('sheet_allegation'))} <a href="terms.html#allegations">${esc(t('sheet_terms'))}</a></div>
-    ${!r.pending && r.status !== 'resolved' ? `
-    <button type="button" class="k-watch-btn${watchedReports().has(r.id) ? ' on' : ''}" data-watch="${esc(r.id)}" ${watchSupported() ? '' : 'hidden'}>
-      ${esc(t(watchedReports().has(r.id) ? 'watch_off_btn' : 'watch_btn'))}
-    </button>` : ''}
 
     <div class="k-sheet-place">
       <div class="k-sheet-cat">${c.icon} ${esc(t('cat_' + r.category))}${r.wasteType ? ' · ' + esc(t('waste_' + r.wasteType)) : ''}${neighbourBadge(r)}</div>
@@ -3085,8 +3082,8 @@ function renderSheet(){
 
     <div class="k-cards">
       <div class="k-card"><b>${peopleSaw(r)}</b><span>${esc(t('stat_people'))}</span></div>
-      <div class="k-card${r.status !== 'resolved' && isOverdue(r) ? ' k-card-overdue' : ''}"><b>${r.status === 'resolved' && fixDays != null ? fixDays : days}</b><span>${esc(t(r.status === 'resolved' && fixDays != null ? 'stat_days_fix' : isOverdue(r) ? 'stat_days_overdue' : 'stat_days_open', { n: days }))}</span></div>
-      <div class="k-card k-card-wide"><b class="k-card-text">${esc(t('cat_' + r.category))}</b><span>${esc(t('stat_type'))}</span></div>
+      <div class="k-card${r.status !== 'resolved' && isOverdue(r) ? ' k-card-overdue' : ''}"><b>${r.status === 'resolved' && fixDays != null ? fixDays : days}</b><span>${esc(r.status === 'resolved' && fixDays != null ? t('stat_days_fix') : isOverdue(r) ? 'Days ignored' : 'Days open')}</span></div>
+      <div class="k-card"><b>${r.slaDays || 7}d</b><span>Fix target</span></div>
     </div>
     ${!r.pending && r.status !== 'resolved' ? `<div class="k-sla-clock" id="k-sla-clock"></div>` : ''}
 
@@ -6919,7 +6916,10 @@ function renderWatchButton(){
   if (!btn || !r) return;
   btn.hidden = !watchSupported() || r.pending || r.status === 'resolved';
   const on = watchedReports().has(r.id);
-  btn.textContent = t(on ? 'watch_off_btn' : 'watch_btn');
+  const label = t(on ? 'watch_off_btn' : 'watch_btn');
+  btn.setAttribute('aria-label', label);
+  btn.setAttribute('title', label);
+  btn.setAttribute('aria-pressed', String(on));
   btn.classList.toggle('on', on);
 }
 
