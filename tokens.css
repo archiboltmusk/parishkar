@@ -75,3 +75,29 @@
   --pk-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.28);
   --pk-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.28);
 }
+
+/* Indic Script Typography & Numeric Alignment (Bengali / Devanagari / Ol Chiki) */
+:lang(bn),
+:lang(hi) {
+  letter-spacing: 0 !important;
+  line-height: 1.65;
+}
+
+:lang(bn) button,
+:lang(bn) .sc-chip,
+:lang(bn) .rd-badge,
+:lang(hi) button,
+:lang(hi) .sc-chip,
+:lang(hi) .rd-badge {
+  font-size: max(12.5px, 1em);
+  line-height: 1.4;
+}
+
+.num,
+.kpi,
+td,
+.sc-mono,
+.rd-mono {
+  font-variant-numeric: tabular-nums;
+}
+

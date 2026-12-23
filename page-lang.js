@@ -5,7 +5,7 @@
    so URLs are never retyped. The choice is shared with the report app (localStorage kasa_lang). */
 (function(){
   const D = window.PAGE_I18N || {};
-  const NAMES = { en: 'EN', bn: 'বাং', hi: 'हिं' };
+  const NAMES = { en: 'EN', bn: 'বাংলা', hi: 'हिन्दी' };
   let lang = 'en';
   try { lang = localStorage.getItem('kasa_lang') || 'en'; } catch (e) {}
   const els = [...document.querySelectorAll('[data-t]')];

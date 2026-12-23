@@ -170,7 +170,7 @@
     return data;
   }
 
-  // English view leaves out headlines in Bengali script; বাং view keeps them.
+  // English view leaves out headlines in Bengali script; বাংলা view keeps them.
   function shownNews(){ return lang === 'en' ? state.news.filter(n => !/\p{Script=Bengali}/u.test(n.title || '')) : state.news; }
   function newsFor(who){
     const w = who.toLowerCase();

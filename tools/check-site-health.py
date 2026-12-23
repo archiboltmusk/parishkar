@@ -40,13 +40,19 @@ def main() -> int:
             if not (ROOT / base).exists():
                 errors.append(f"sw.js: missing SHELL asset -> {item}")
 
+    bn_short_re = re.compile(r"বাং(?![\u0980-\u09FF])")
+    for p in html_files:
+        raw = p.read_text(encoding="utf-8", errors="replace")
+        if bn_short_re.search(raw):
+            errors.append(f"{p.name}: abbreviated 'বাং' toggle label (use 'বাংলা')")
+
     if errors:
         print(f"FAIL ({len(errors)} issue(s)):")
         for e in errors:
             print("  -", e)
         return 1
 
-    print(f"OK: {len(html_files)} HTML pages verified (0 broken links, 100% shell & theme coverage, sw.js valid).")
+    print(f"OK: {len(html_files)} HTML pages verified (0 broken links, 100% shell & theme coverage, 0 abbreviated 'বাং' labels, sw.js valid).")
     return 0
 
 

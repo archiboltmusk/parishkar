@@ -366,7 +366,7 @@
       langBox.setAttribute('aria-label', 'Language');
       langBox.innerHTML =
         '<button type="button" data-ps-lang="en">EN</button>' +
-        '<button type="button" data-ps-lang="bn">বাং</button>' +
+        '<button type="button" data-ps-lang="bn">বাংলা</button>' +
         '<button type="button" data-ps-lang="hi">हिं</button>';
       langBox.addEventListener('click', function (e) {
         var b = e.target.closest('button[data-ps-lang]');
