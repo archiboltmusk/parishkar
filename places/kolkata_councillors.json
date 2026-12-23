@@ -1116,5 +1116,284 @@
     "whatsapp": "8335988888",
     "sourceUrl": "https://www.kmcgov.in/KMCPortal/jsp/KmcContact.jsp"
   },
-  "enriched": "2026-12-24"
+  "enriched": "2026-12-24",
+  "boroughContacts": {
+    "source": "KMC List of State Public Information Officers (RTI) — Ex. Engr. (Civil)",
+    "sourceUrl": "https://www.kmcgov.in/KMCPortal/jsp/StatepublicList.jsp",
+    "checked": "2026-12-24",
+    "boroughs": {
+      "I": {
+        "name": "Shri Avijit Bhowmick",
+        "role": "Ex. Engr. (Civil) / SPIO",
+        "phone": "9830127844",
+        "email": "eec_bri@kmcgov.in",
+        "office": "10, B.T. Road, Kolkata - 700002",
+        "wards": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "II": {
+        "name": "Shri Atanu Biswas",
+        "role": "Ex. Engr. (Civil) / SPIO",
+        "phone": "9830417621",
+        "email": "eec_brii@kmcgov.in",
+        "office": "79, Bidhan Sarani, Kolkata - 700006",
+        "wards": [
+          10,
+          11,
+          12,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "III": {
+        "name": "Shri Santanu Purakayastha",
+        "role": "Ex. Engr. (Civil) / SPIO",
+        "phone": "9883615213",
+        "email": "eec_briii@kmcgov.in",
+        "office": "109, Narkeldanga Main Road, Kolkata - 700011",
+        "wards": [
+          13,
+          14,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ]
+      },
+      "IV": {
+        "name": "Shri Debasis Chatterjee",
+        "role": "Ex. Engr. (Civil) / SPIO",
+        "phone": "9830221781",
+        "email": "eec_briv@kmcgov.in",
+        "office": "213B, C. R. Avenue, Kolkata - 700006",
+        "wards": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          38,
+          39
+        ]
+      },
+      "V": {
+        "name": "Shri Asish Modak",
+        "role": "Ex. Engr. (Civil) / SPIO",
+        "phone": "9331825239",
+        "email": "eec_brv@kmcgov.in",
+        "office": "22, Surya Sen Street, Kolkata - 700012",
+        "wards": [
+          36,
+          37,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          48,
+          49,
+          50
+        ]
+      },
+      "VI": {
+        "name": "Shri Raju Dutta",
+        "role": "Ex. Engr. (Civil) / SPIO",
+        "phone": "7003348081",
+        "email": "eec_brvi@kmcgov.in",
+        "office": "1, Hogg Street, Kolkata - 700087",
+        "wards": [
+          46,
+          47,
+          51,
+          52,
+          53,
+          54,
+          55,
+          60,
+          61,
+          62
+        ]
+      },
+      "VII": {
+        "name": "Shri Arijit Das",
+        "role": "Ex. Engr. (Civil) / SPIO",
+        "phone": "7980609114",
+        "email": "eec_brvii@kmcgov.in",
+        "office": "9/1A, A. J. C. Bose Road, Kolkata - 700017",
+        "wards": [
+          56,
+          57,
+          58,
+          59,
+          63,
+          64,
+          65,
+          66,
+          67
+        ]
+      },
+      "VIII": {
+        "name": "Smt. Papiya Chakraborty",
+        "role": "Ex. Engr. (Civil) / SPIO",
+        "phone": "8240673136",
+        "email": "eec_brviii@kmcgov.in",
+        "office": "172/5, Rash Behari Avenue, Kolkata - 700029",
+        "wards": [
+          68,
+          69,
+          70,
+          72,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          90
+        ]
+      },
+      "IX": {
+        "name": "Shri Surajit Marik",
+        "role": "Ex. Engr. (Civil) / SPIO",
+        "phone": "9831364463",
+        "email": "eec_brix@kmcgov.in",
+        "office": "1, Belvedere Road, Kolkata - 700027",
+        "wards": [
+          71,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          82
+        ]
+      },
+      "X": {
+        "name": "Shri Sowmendra Nath Chandra",
+        "role": "Ex. Engr. (Civil) / SPIO",
+        "phone": "9830039956",
+        "email": "eec_brx@kmcgov.in",
+        "office": "28, Prince Anwar Shah Road, Kolkata - 700033",
+        "wards": [
+          81,
+          89,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100
+        ]
+      },
+      "XI": {
+        "name": "Shri Samaresh Dutta",
+        "role": "Ex. Engr. (Civil) / SPIO",
+        "phone": "6289167359",
+        "email": "eec_brxi@kmcgov.in",
+        "office": "Baghajatin Mkt. Complex, Unit-II, Baghajatin Station Road, Kolkata - 700086",
+        "wards": [
+          103,
+          104,
+          110,
+          111,
+          112,
+          113,
+          114
+        ]
+      },
+      "XII": {
+        "name": "Shri Pinaki Bhattacharya",
+        "role": "Ex. Engr. (Civil) / SPIO",
+        "phone": "9831635931",
+        "email": "eec_brxii@kmcgov.in",
+        "office": "97 & 98, Garfa Main Road, Kolkata - 700075",
+        "wards": [
+          101,
+          102,
+          105,
+          106,
+          107,
+          108,
+          109
+        ]
+      },
+      "XIII": {
+        "name": "Nurul Kader",
+        "role": "Ex. Engr. (Civil) / SPIO",
+        "phone": "9830412134",
+        "email": "eec_brxiii@kmcgov.in",
+        "office": "516, D. H. Road, Kolkata - 700034",
+        "wards": [
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          122
+        ]
+      },
+      "XIV": {
+        "name": "Shri Jagannath Dey",
+        "role": "Ex. Engr. (Civil) / SPIO",
+        "phone": "8981881366",
+        "email": "eec_brxiv@kmcgov.in",
+        "office": "516, D. H. Road, Kolkata - 700034",
+        "wards": [
+          121,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132
+        ]
+      },
+      "XV": {
+        "name": "Shri Arup Kumar Mondal",
+        "role": "Ex. Engr. (Civil) / SPIO",
+        "phone": "9433658522",
+        "email": "eec_brxv@kmcgov.in",
+        "office": "E/3, Circular Garden Reach Road, Kolkata - 700024",
+        "wards": [
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141
+        ]
+      }
+    }
+  }
 }
