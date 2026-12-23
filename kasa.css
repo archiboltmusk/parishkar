@@ -1383,7 +1383,9 @@ body[data-app-layout] .maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-backg
 .k-pl-more-note{margin:.45rem 0 .2rem;text-align:center;font:500 .75rem/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#64748b;}
 
 /* ── Active filter chips, list skeletons, empty state & toast tones ── */
-.k-active-filters{position:absolute;top:4.1rem;left:.9rem;right:.9rem;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;pointer-events:none;}
+.k-active-filters{position:absolute;top:7.3rem;left:.9rem;right:.9rem;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:.35rem;pointer-events:none;}
+.k-map-section:has(#k-list:not([hidden])) .k-active-filters{top:4.1rem;}
+.k-map-section:has(.k-map-topbar.k-filters-open) .k-active-filters{display:none!important;}
 .k-active-filters > *{pointer-events:auto;}
 .k-active-filters[hidden]{display:none!important;}
 .k-af-chip{display:inline-flex;align-items:center;gap:.3rem;height:28px;padding:0 .65rem;border:1px solid #fecaca;border-radius:999px;background:#fef2f2;color:#b91c1c;font:600 .75rem/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,.08);transition:background-color .14s ease,border-color .14s ease;}

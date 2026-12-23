@@ -553,6 +553,8 @@ async function loadReportsInView(){
 }
 
 async function loadReports(){
+  state.loading = true;
+  if (state.view === 'list' && !state.reports.length) { try { renderList(); } catch {} }
   try {
     const [rows, fast, addrs] = await Promise.all([fetchRows(), sb.rpc('kasa_fast_claims').then(r => r.data, () => null),
                                                    sb.rpc('kasa_report_addresses').then(r => r.data, () => null)]);
@@ -566,6 +568,8 @@ async function loadReports(){
   } catch (e){
     console.error('Parishkar: reports load failed', e);
     if (!state.reports.length) showToast(t('err_load'));
+  } finally {
+    state.loading = false;
   }
 }
 
@@ -1233,11 +1237,12 @@ function clearAllFilters(){
   if (state.filters){
     state.filters.severity = '';
     state.filters.status = '';
-    if ('category' in state.filters) state.filters.category = '';
-    if ('ward' in state.filters) state.filters.ward = null;
+    state.filters.category = '';
+    state.filters.ward = null;
+    state.filters.place = null;
   }
   state.listQuery = '';
-  state.nearby = false;
+  state.nearbyOnly = false;
   const ids = ['k-filter-severity', 'k-filter-status', 'k-list-search'];
   ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   const nb = document.getElementById('k-nearby-btn');
@@ -1254,7 +1259,8 @@ function renderFilterChips(){
   if (state.filters?.status) chips.push({ k: 'status', label: 'Status: ' + state.filters.status });
   if (state.filters?.category) chips.push({ k: 'category', label: 'Category: ' + (t('cat_' + state.filters.category) || state.filters.category) });
   if (state.filters?.ward) chips.push({ k: 'ward', label: 'Ward ' + state.filters.ward });
-  if (state.nearby) chips.push({ k: 'nearby', label: 'Near me' });
+  if (state.filters?.place) chips.push({ k: 'place', label: String(state.filters.place) });
+  if (state.nearbyOnly) chips.push({ k: 'nearby', label: 'Near me' });
   if (state.listQuery) chips.push({ k: 'query', label: '“' + state.listQuery + '”' });
   if (!chips.length){ if (bar) bar.hidden = true; return; }
   if (!bar){
@@ -1275,7 +1281,8 @@ function renderFilterChips(){
       else if (k === 'status'){ state.filters.status = ''; const e = document.getElementById('k-filter-status'); if (e) e.value = ''; }
       else if (k === 'category'){ state.filters.category = ''; }
       else if (k === 'ward'){ state.filters.ward = null; }
-      else if (k === 'nearby'){ state.nearby = false; const nb = document.getElementById('k-nearby-btn'); if (nb) nb.setAttribute('aria-pressed', 'false'); }
+      else if (k === 'place'){ state.filters.place = null; }
+      else if (k === 'nearby'){ state.nearbyOnly = false; const nb = document.getElementById('k-nearby-btn'); if (nb) nb.setAttribute('aria-pressed', 'false'); }
       else if (k === 'query'){ state.listQuery = ''; const e = document.getElementById('k-list-search'); if (e) e.value = ''; }
       renderAll();
     });
@@ -2629,7 +2636,7 @@ function renderList(){
     return;
   }
   if (!list.length){
-    const hasFilter = !!(state.listQuery || (state.filters && (state.filters.severity || state.filters.status || state.filters.category || state.filters.ward)) || state.nearby);
+    const hasFilter = !!(state.listQuery || (state.filters && (state.filters.severity || state.filters.status || state.filters.category || state.filters.ward || state.filters.place)) || state.nearbyOnly);
     box.innerHTML = `<div class="k-list-empty-card">
       <b>${esc(t('list_empty'))}</b>
       <small>${hasFilter ? 'Try clearing one or more active filters to see reports.' : 'No reports have been filed in this view yet.'}</small>
@@ -8268,7 +8275,7 @@ init();
     bodyEl.innerHTML = `<div class="k-pl-search-wrap">
       <input type="search" id="k-pl-search" class="k-lb-search" placeholder="${totalCount ? `Search ${totalCount} towns & municipalities…` : 'Search towns & municipalities…'}" value="${esc(query || '')}" aria-label="Search towns and municipalities">
     </div>
-    ${filtPinned.length ? `<div class="k-pl-list">${filtPinned.map(it => rowHtml(it, cur === it.key || (it.key === 'purulia' && (!cur || cur === 'town')))).join('')}</div>` : ''}
+    ${filtPinned.length ? `<div class="k-pl-list">${filtPinned.map(it => rowHtml(it, cur === it.key || (it.key === 'purulia' && (!cur || cur === 'purulia' || cur === 'town')))).join('')}</div>` : ''}
     ${shownTowns.length ? `<div class="k-pl-sec">${q ? `Matches (${towns.length})` : `More municipalities (${totalCount})`}</div>
       <div class="k-pl-list">${shownTowns.map(it => rowHtml(it, cur === it.key)).join('')}</div>
       ${!q && towns.length > shownTowns.length ? `<div class="k-pl-more-note">Type above to search all ${towns.length} municipalities</div>` : ''}`
@@ -8296,9 +8303,8 @@ init();
         userMovedMap = true;
         try {
           if (window.KasaPlaces){
-            KasaPlaces.current = key;
-            try { localStorage.setItem('parishkar_last_place', JSON.stringify({ key, lng, lat, zoom })); } catch {}
-            if (key !== 'bengal' && typeof KasaPlaces.remember === 'function') KasaPlaces.remember(key);
+            if (typeof KasaPlaces.brand === 'function') KasaPlaces.brand(key === 'purulia' ? null : key, key === 'bengal' ? 'Bengal' : undefined);
+            if (typeof KasaPlaces.remember === 'function') KasaPlaces.remember(key);
           }
         } catch {}
         try { mainMap?.flyTo?.({ center: [lng, lat], zoom, duration: 900 }); } catch {}
@@ -8385,6 +8391,7 @@ init();
     } else if (e.key === 'l' || e.key === 'L'){
       if (typeof setView === 'function') setView(state.view === 'list' ? 'map' : 'list');
     } else if (e.key === 'r' || e.key === 'R'){
+      if (document.querySelector('.k-modal.open')) return;
       if (typeof openReport === 'function' && window.innerWidth < 900) openReport();
       else if (typeof showPhoneRequired === 'function') showPhoneRequired();
     }
