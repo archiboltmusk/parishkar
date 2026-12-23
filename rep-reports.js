@@ -61,6 +61,14 @@
       '.rr-spark-bar.is-now{background:var(--accent,#dc2626);}' +
       '.rr-spark-bar.is-zero{background:var(--soft,#f1f5f9);}' +
       '.rr-spark-meta{display:flex;justify-content:space-between;margin-top:.45rem;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--mute,#6b7280);}' +
+      '.rr-age-wrap{margin-top:.75rem;padding:.85rem 1rem .78rem;background:var(--panel,#ffffff);border:1px solid var(--line,#e5e7eb);border-radius:16px;}' +
+      '.rr-age-ttl{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute,#6b7280);margin-bottom:.5rem;}' +
+      '.rr-age-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--soft,#f1f5f9);gap:2px;}' +
+      '.rr-age-leg{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.55rem;font-size:.74rem;color:var(--mute,#6b7280);}' +
+      '.rr-age-leg b{display:flex;align-items:center;gap:4px;font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--text-main,#111827);}' +
+      '.rr-age-dot{width:7px;height:7px;border-radius:999px;display:inline-block;}' +
+      '.rr-ctl-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem;margin-top:.85rem;}' +
+      '.rr-ctl-grp{display:flex;flex-wrap:wrap;gap:.35rem;}' +
       '.rr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:.85rem;}' +
       '.rr-tile{position:relative;display:block;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--soft,#f1f5f9);border:1px solid var(--line,#e5e7eb);text-decoration:none;color:#fff;}' +
       '.rr-tile img{width:100%;height:100%;object-fit:cover;display:block;}' +
@@ -159,17 +167,36 @@
       return '<div class="' + cls + '" style="height:' + h + '%" title="' + v + ' report(s)"></div>';
     }).join('');
 
-    var shown = rows.slice(0, 12);
-    var tiles = shown.map(function (r) {
-      var p = safeUrl(r.photo_url);
-      var d = ageDays(r);
-      var fx = isResolved(r);
-      var inner = p
-        ? '<img src="' + esc(p) + '" alt="' + esc(r.landmark || r.category || 'Civic report') + '" loading="lazy">'
-        : '<div class="rr-tile-ph">' + esc(r.landmark || r.category || 'Report') + '</div>';
-      return '<a class="rr-tile" href="kasa.html?report=' + encodeURIComponent(r.id) + '" target="_top">' +
-        inner + '<span class="rr-age' + (fx ? ' is-fixed' : '') + '">' + (fx ? 'Fixed · ' : '') + d + 'd</span></a>';
+    // Stacked horizontal wait-time aging bar for open reports (<1w, 1-4w, 1-3m, 3m+)
+    var waitBins = [0, 0, 0, 0];
+    ages.forEach(function (d) {
+      if (d < 7) waitBins[0]++;
+      else if (d < 28) waitBins[1]++;
+      else if (d < 90) waitBins[2]++;
+      else waitBins[3]++;
+    });
+    var openTotal = Math.max(1, ages.length);
+    var waitMeta = [
+      { label: 'Under 1 wk', color: '#fca5a5' },
+      { label: '1–4 wks', color: '#ef4444' },
+      { label: '1–3 mos', color: '#b91c1c' },
+      { label: 'Over 3 mos', color: '#7f1d1d' }
+    ];
+    var waitSegs = waitBins.map(function (c, i) {
+      if (!c) return '';
+      return '<div style="flex:' + c + ';background:' + waitMeta[i].color + ';" title="' + waitMeta[i].label + ': ' + c + '"></div>';
     }).join('');
+    var waitLeg = waitBins.map(function (c, i) {
+      return '<div><b><span class="rr-age-dot" style="background:' + waitMeta[i].color + ';"></span>' + c + '</b><span>' + waitMeta[i].label + '</span></div>';
+    }).join('');
+    var agingHtml = ages.length
+      ? '<div class="rr-age-wrap"><div class="rr-age-ttl">How long open reports have waited</div><div class="rr-age-bar" role="img" aria-label="Open report wait time breakdown">' + waitSegs + '</div><div class="rr-age-leg">' + waitLeg + '</div></div>'
+      : '';
+
+    var state = {
+      status: openRows.length ? 'open' : 'all',
+      sort: 'oldest'
+    };
 
     container.innerHTML =
       '<div class="rr-kpi">' +
@@ -177,13 +204,80 @@
         '<div><b>' + fixedRows.length.toLocaleString('en-IN') + '</b><span>Cleared</span></div>' +
         '<div><b>' + medianWait + '</b><span>Median days wait</span></div>' +
       '</div>' +
+      agingHtml +
       '<div class="rr-spark-wrap">' +
         '<div class="rr-spark" role="img" aria-label="12-week report volume trend">' + bars + '</div>' +
         '<div class="rr-spark-meta"><span>12 weeks ago</span><span>This week (' + bins[11] + ')</span></div>' +
       '</div>' +
-      '<div class="rr-grid">' + tiles + '</div>' +
-      '<p class="mp-text" style="margin-top:.75rem;">Showing ' + shown.length + ' of ' + rows.length + ' live reports from Parishkar’s public database. ' +
-      '<a href="' + esc((opts && opts.mapHref) || 'kasa.html') + '" target="_top">View all on map →</a></p>';
+      '<div class="rr-ctl-row">' +
+        '<div class="rr-ctl-grp" role="group" aria-label="Filter reports by status">' +
+          '<button type="button" class="rr-pill" data-rr-status="all">All (' + rows.length + ')</button>' +
+          '<button type="button" class="rr-pill" data-rr-status="open">Unresolved (' + openRows.length + ')</button>' +
+          '<button type="button" class="rr-pill" data-rr-status="fixed">Resolved (' + fixedRows.length + ')</button>' +
+        '</div>' +
+        '<div class="rr-ctl-grp" role="group" aria-label="Sort reports">' +
+          '<button type="button" class="rr-pill" data-rr-sort="oldest">Oldest</button>' +
+          '<button type="button" class="rr-pill" data-rr-sort="newest">Newest</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="rr-grid" id="rr-grid-live"></div>' +
+      '<p class="mp-text" id="rr-grid-note" style="margin-top:.75rem;"></p>';
+
+    function paintGrid() {
+      var list = rows.filter(function (r) {
+        if (state.status === 'open') return !isResolved(r);
+        if (state.status === 'fixed') return isResolved(r);
+        return true;
+      }).slice();
+      list.sort(function (a, b) {
+        var ta = new Date(a.created_at).getTime() || 0;
+        var tb = new Date(b.created_at).getTime() || 0;
+        return state.sort === 'oldest' ? ta - tb : tb - ta;
+      });
+      var shown = list.slice(0, 12);
+      var gridEl = container.querySelector('#rr-grid-live');
+      var noteEl = container.querySelector('#rr-grid-note');
+      if (gridEl) {
+        gridEl.innerHTML = shown.length ? shown.map(function (r) {
+          var p = safeUrl(r.photo_url);
+          var d = ageDays(r);
+          var fx = isResolved(r);
+          var inner = p
+            ? '<img src="' + esc(p) + '" alt="' + esc(r.landmark || r.category || 'Civic report') + '" loading="lazy">'
+            : '<div class="rr-tile-ph">' + esc(r.landmark || r.category || 'Report') + '</div>';
+          return '<a class="rr-tile" href="kasa.html?report=' + encodeURIComponent(r.id) + '" target="_top">' +
+            inner + '<span class="rr-age' + (fx ? ' is-fixed' : '') + '">' + (fx ? 'Fixed · ' : '') + d + 'd</span></a>';
+        }).join('') : '<p class="mp-text" style="grid-column:1/-1;margin:.35rem 0;">No reports match this filter.</p>';
+      }
+      if (noteEl) {
+        noteEl.innerHTML = 'Showing ' + shown.length + ' of ' + list.length + ' live reports (sorted ' + state.sort + ' first). ' +
+          '<a href="' + esc((opts && opts.mapHref) || 'kasa.html') + '" target="_top">View all on map →</a>';
+      }
+      container.querySelectorAll('[data-rr-status]').forEach(function (b) {
+        var on = b.getAttribute('data-rr-status') === state.status;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      container.querySelectorAll('[data-rr-sort]').forEach(function (b) {
+        var on = b.getAttribute('data-rr-sort') === state.sort;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    container.querySelectorAll('[data-rr-status]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.status = b.getAttribute('data-rr-status');
+        paintGrid();
+      });
+    });
+    container.querySelectorAll('[data-rr-sort]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.sort = b.getAttribute('data-rr-sort');
+        paintGrid();
+      });
+    });
+    paintGrid();
   }
 
   function renderFromBanner(container, reportId, repName, xHandle) {

@@ -279,4 +279,25 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+
+  // Global '/' shortcut to focus search (#k-place-search), 'Esc' to blur
+  if (!window.__pkSlashShortcutBound) {
+    window.__pkSlashShortcutBound = true;
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var t = e.target;
+        var tag = t && t.tagName ? t.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select" || (t && t.isContentEditable)) return;
+        var inp = document.getElementById("k-place-search") || document.getElementById("k-list-search");
+        if (inp) {
+          e.preventDefault();
+          inp.focus();
+          if (inp.select) inp.select();
+        }
+      } else if (e.key === "Escape") {
+        var a = document.activeElement;
+        if (a && (a.id === "k-place-search" || a.id === "k-list-search")) a.blur();
+      }
+    });
+  }
 })();

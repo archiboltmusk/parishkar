@@ -172,7 +172,7 @@ Reference audit conducted live on **Microsoft Edge** against `https://nammakasa.
    - Never render 3 oversized empty `—` KPI boxes or a standalone `"Response rate: Not on record yet"` heading. Collapse unlinked metrics into a single calm sentence with a direct link to the live report map (`Open this area on the map →`).
 3. **Consistent avatar & monogram hierarchy**
    - Verified public photo → circular crop (`object-position: 50% 22%`).
-   - No photo yet (e.g., MP seat without a verified public image) → soft-blue rounded square monogram (`#dbeafe` background, `#2563eb` bold initials, `16px` radius).
+   - No photo yet (e.g., MP seat without a verified public image) → soft-red rounded square monogram (`#fee2e2` background, `#b91c1c` bold initials, `16px` radius).
 4. **Navigation & picker polish**
    - Individual profile pages (`mla.html?ac=...`) must display an explicit **`← All 294 MLAs`** back link top-left.
    - Style `SEAT` / `CONSTITUENCY` / filter `<select>` controls as rounded white pills with explicit `appearance: none` and a single non-repeating SVG caret.
@@ -190,3 +190,30 @@ Reference audit conducted live on **Microsoft Edge** against `https://nammakasa.
    - Keep dashboards (`analytics.html`, `money.html`, `mlalad.html`, `municipality.html`, `works.html`, `radar.html`, `accountability.html`, `districts.html`, `data.html`, `open-data.html`), legal/docs (`terms.html`, `privacy.html`, `about.html`, `faq.html`, `rti*.html`, `grievance.html`, `escalate.html`), and internal pages (`admin.html`, `poster.html`, `og-card.html`) as standalone pages.
 3. **Zero overlap with map panels**
    - Opening `#k-slideout` closes `#k-sheet` and hides `#k-ward-card` (`body.k-slideout-open .k-ward-card { display: none !important; }`). Add `data-no-slideout` to any specific link that must always trigger a full-page load.
+
+---
+
+## 11. Live Interactive Controls & Anti-Crowding Rules (Edge Audit)
+
+Verified against live `nammakasa.in` in Microsoft Edge (main map, MP slide-out, Ward Leaderboard, Changelog, language toggle, and `/analytics/bengaluru`):
+
+1. **Single-drawer mutual exclusion on desktop**
+   - Allow at most one active left side panel alongside the map (`Changelog`, `Ward leaderboard`, or `#k-slideout`). Never stack two left drawers simultaneously alongside an expanded rail — that clips the top search bar, stats pill, and bottom location pill.
+2. **Zero-blank-state search + keyboard shortcut**
+   - Empty-focus search dropdowns must display Top 5 `Most open reports` with right-aligned red counts plus a footer hint (`Press / to search · Esc to close`). Bind global `/` (outside editable fields) to focus the search input and `Esc` to dismiss.
+3. **Live-count filter CTA**
+   - Multi-facet chip filter popovers (`WASTE TYPE` + `PROBLEM` / category filters) must update the primary action button dynamically with the live matching report count (`Show X reports`).
+4. **Expandable accountability strip**
+   - Floating map stats pills (`Active | Reports`) may include a bottom-center collapse chevron expanding into clickable circular lead/official avatars with live open counts.
+5. **Default accountability sort & `Xd` age chips**
+   - Report photo grids default to **`Unresolved` + `Oldest`** to surface longest-ignored issues first, with a combined `SHOW` (`All` / `Unresolved` / `Resolved`) + `SORT` (`Oldest` / `Newest`) control and bottom-left `Xd` age chips on thumbnails.
+6. **Click-outside popover guard**
+   - Dismiss open dropdowns/popovers on outside click without clicking through to the underlying tab or control.
+7. **Compact sticky tab header + stacked aging bar**
+   - Collapse profile hero cards into a compact sticky bar on map/insights sub-tabs, and pair the 12-week volume sparkline with a stacked horizontal wait-time aging bar (`<1w`, `1–4w`, `1–3m`, `3m+`).
+8. **Analytics parity**
+   - Include sticky breadcrumbs, jump-link anchor pills, a live freshness indicator dot, resolution streak banner, 5-column KPI row, and a `7d | 30d | 90d | 6m | All` range switcher with period-over-period deltas.
+9. **View Transition language toggle**
+   - When toggling English / Bengali (`বাংলা`), trigger a radial `document.startViewTransition` sweep from the clicked control when supported, respecting `prefers-reduced-motion`.
+10. **Labeled static social links & popover ARIA**
+    - Avoid rotating unlabeled social icons on the left rail; keep labels explicit and sync `aria-expanded` on every dropdown/popover toggle.
