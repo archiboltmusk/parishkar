@@ -8139,25 +8139,63 @@ init();
     footEl.innerHTML = `<a class="k-side-cta" href="ward.html">Open full ward dashboard →</a>`;
   }
 
-  function renderPlaces(){
+  function geomCenter(geom){
+    if (!geom) return null;
+    if (geom.type === 'Point') return geom.coordinates;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    const walk = c => {
+      if (!Array.isArray(c)) return;
+      if (typeof c[0] === 'number' && typeof c[1] === 'number'){
+        if (c[0] < minX) minX = c[0]; if (c[0] > maxX) maxX = c[0];
+        if (c[1] < minY) minY = c[1]; if (c[1] > maxY) maxY = c[1];
+      } else c.forEach(walk);
+    };
+    walk(geom.coordinates);
+    return isFinite(minX) ? [(minX + maxX) / 2, (minY + maxY) / 2] : null;
+  }
+
+  function renderPlaces(query){
     drawer.classList.remove('k-side-wide');
     document.body.classList.remove('k-side-lb-open');
     titleEl.textContent = 'Choose your place';
-    subEl.textContent = 'Each place has its own map, wards and officials.';
+    const q = (query || '').trim().toLowerCase();
     const cur = (window.KasaPlaces && KasaPlaces.current) || 'purulia';
-    const items = [
+    const pinned = [
       { key: 'purulia', name: 'Purulia', sub: 'Purulia Municipality · 23 wards & 20 blocks', center: MAP_CENTER, zoom: MAP_ZOOM },
       { key: 'kolkata', name: 'Kolkata', sub: 'Kolkata Municipal Corporation · KMC wards', center: [88.3639, 22.5726], zoom: 11 },
       { key: 'bengal', name: 'All West Bengal', sub: 'Statewide districts & municipalities', center: [87.85, 23.85], zoom: 7 }
     ];
+    const townFeats = (townsGeo && Array.isArray(townsGeo.features)) ? townsGeo.features : [];
+    const totalCount = townFeats.length;
+    subEl.textContent = totalCount ? `${totalCount} municipalities & corporations across West Bengal.` : 'Each place has its own map, wards and officials.';
     const checkSvg = '<svg class="k-pl-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-    bodyEl.innerHTML = `<div class="k-pl-list">${items.map(it => {
-      const on = cur === it.key || (it.key === 'purulia' && (!cur || cur === 'town'));
-      return `<button type="button" class="k-pl-item${on ? ' is-active' : ''}" data-pl-key="${it.key}" data-pl-lng="${it.center[0]}" data-pl-lat="${it.center[1]}" data-pl-zoom="${it.zoom}">
-        <span class="k-pl-text"><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span>
-        ${on ? checkSvg : ''}
-      </button>`;
-    }).join('')}</div>
+    const rowHtml = (it, on) => `<button type="button" class="k-pl-item${on ? ' is-active' : ''}" data-pl-key="${esc(it.key)}" data-pl-lng="${it.center[0]}" data-pl-lat="${it.center[1]}" data-pl-zoom="${it.zoom}">
+      <span class="k-pl-text"><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span>
+      ${on ? checkSvg : (it.mapped ? '<span class="k-pl-badge">Wards</span>' : '')}
+    </button>`;
+    const filtPinned = q ? pinned.filter(it => (it.name + ' ' + it.sub).toLowerCase().includes(q)) : pinned;
+    const towns = townFeats
+      .map(f => {
+        const p = f.properties || {};
+        const c = geomCenter(f.geometry);
+        if (!c || !p.name || p.slug === 'purulia' || p.slug === 'kolkata') return null;
+        const dist = p.district ? p.district.replace(/-/g, ' ').replace(/\b\w/g, m => m.toUpperCase()) : '';
+        const wards = p.wards ? `${p.wards} wards` : (p.mapped ? `${p.mapped} mapped wards` : '');
+        const sub = [p.body || dist, wards].filter(Boolean).join(' · ');
+        return { key: p.slug || p.name.toLowerCase().replace(/\s+/g, '-'), name: p.name, sub, dist, center: c, zoom: 12.5, mapped: (p.mapped || 0) > 0 };
+      })
+      .filter(Boolean)
+      .filter(it => !q || (it.name + ' ' + it.sub + ' ' + it.dist).toLowerCase().includes(q))
+      .sort((a, b) => (b.mapped - a.mapped) || a.name.localeCompare(b.name));
+    const shownTowns = q ? towns : towns.slice(0, 12);
+    bodyEl.innerHTML = `<div class="k-pl-search-wrap">
+      <input type="search" id="k-pl-search" class="k-lb-search" placeholder="${totalCount ? `Search ${totalCount} towns & municipalities…` : 'Search towns & municipalities…'}" value="${esc(query || '')}" aria-label="Search towns and municipalities">
+    </div>
+    ${filtPinned.length ? `<div class="k-pl-list">${filtPinned.map(it => rowHtml(it, cur === it.key || (it.key === 'purulia' && (!cur || cur === 'town')))).join('')}</div>` : ''}
+    ${shownTowns.length ? `<div class="k-pl-sec">${q ? `Matches (${towns.length})` : `More municipalities (${totalCount})`}</div>
+      <div class="k-pl-list">${shownTowns.map(it => rowHtml(it, cur === it.key)).join('')}</div>
+      ${!q && towns.length > shownTowns.length ? `<div class="k-pl-more-note">Type above to search all ${towns.length} municipalities</div>` : ''}`
+      : (q && !filtPinned.length ? '<div class="k-pl-more-note">No matching towns found.</div>' : '')}
     <div class="k-pl-div"></div>
     <a class="k-pl-add" href="add-town.html">
       <b>Add your town or municipality →</b>
@@ -8165,6 +8203,15 @@ init();
     </a>`;
     const ver = window.PARISHKAR_VERSION && window.PARISHKAR_VERSION.version;
     footEl.innerHTML = `<a class="k-pl-ver" href="changelog.html#done">What's new${ver ? ' in v' + esc(ver) : ''}</a>`;
+    const sEl = document.getElementById('k-pl-search');
+    if (sEl){
+      sEl.addEventListener('input', e => {
+        const val = e.target.value, pos = e.target.selectionStart;
+        renderPlaces(val);
+        const next = document.getElementById('k-pl-search');
+        if (next){ next.focus(); try { next.setSelectionRange(pos, pos); } catch {} }
+      });
+    }
     bodyEl.querySelectorAll('[data-pl-key]').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.plKey;
@@ -8180,6 +8227,9 @@ init();
         closeSide();
       });
     });
+    if (!townsGeo && typeof loadTowns === 'function'){
+      loadTowns().then(() => { if (activeMode === 'places') renderPlaces(document.getElementById('k-pl-search')?.value || ''); }).catch(() => {});
+    }
   }
 
   function openSide(mode, trigger){

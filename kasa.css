@@ -1376,3 +1376,8 @@ body[data-app-layout] .maplibregl-ctrl-geolocate.maplibregl-ctrl-geolocate-backg
 .k-pl-add small{font:400 .77rem/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#64748b;}
 .k-pl-ver{display:block;width:100%;text-align:center;font:500 .76rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:#64748b;text-decoration:none;padding:.25rem 0;}
 .k-pl-ver:hover{color:#dc2626;text-decoration:underline;}
+
+.k-pl-search-wrap{margin-bottom:.65rem;}
+.k-pl-sec{margin:.85rem .15rem .35rem;font:700 .7rem/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#64748b;}
+.k-pl-badge{flex:0 0 auto;padding:.14rem .42rem;border-radius:999px;background:#f1f5f9;border:1px solid #e2e8f0;color:#475569;font:600 .66rem/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
+.k-pl-more-note{margin:.45rem 0 .2rem;text-align:center;font:500 .75rem/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#64748b;}
