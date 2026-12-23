@@ -127,8 +127,9 @@
     if (nv.mobile) contactRows.push(`<div class="mp-row"><div>Mobile number</div><div class="mp-val"><a href="tel:+91${esc(nv.mobile)}" style="color:var(--accent);text-decoration:none;">+91 ${esc(nv.mobile)}</a></div></div>`);
     if (nv.officePhone) contactRows.push(`<div class="mp-row"><div>Office telephone</div><div class="mp-val"><a href="tel:${esc(nv.officePhone)}" style="color:var(--accent);text-decoration:none;">${esc(nv.officePhone)}</a></div></div>`);
     if (nv.email) contactRows.push(`<div class="mp-row"><div>Email</div><div class="mp-val" style="white-space:normal;word-break:break-all;font-size:.88rem;"><a href="mailto:${esc(nv.email)}" style="color:var(--accent);text-decoration:none;">${esc(nv.email)}</a></div></div>`);
-    if (nv.permanentAddress) contactRows.push(`<div class="mp-row"><div>Permanent address</div><div class="mp-val" style="white-space:normal;max-width:60%;font-size:.86rem;font-weight:500;">${esc(nv.permanentAddress)}</div></div>`);
-    if (nv.localAddress) contactRows.push(`<div class="mp-row"><div>Local address</div><div class="mp-val" style="white-space:normal;max-width:60%;font-size:.86rem;font-weight:500;">${esc(nv.localAddress)}</div></div>`);
+    const fmtAddr = s => String(s || '').replace(/\s*Dist\.\s*-\s*/gi, ', Dist. ').replace(/\s*PIN\s*-\s*/gi, 'PIN ').replace(/,{2,}/g, ',').replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ').trim();
+    if (nv.permanentAddress) contactRows.push(`<div class="mp-row" style="align-items:flex-start;"><div>Permanent address</div><div class="mp-val" style="white-space:normal;max-width:64%;font-size:.84rem;font-weight:500;line-height:1.4;text-align:right;">${esc(fmtAddr(nv.permanentAddress))}</div></div>`);
+    if (nv.localAddress) contactRows.push(`<div class="mp-row" style="align-items:flex-start;"><div>Local address</div><div class="mp-val" style="white-space:normal;max-width:64%;font-size:.84rem;font-weight:500;line-height:1.4;text-align:right;">${esc(fmtAddr(nv.localAddress))}</div></div>`);
     const contactHtml = contactRows.length ? `
       <h2 class="mp-h">Official contact details (WBLA / NeVA)</h2>
       <div class="mp-box">
@@ -146,7 +147,18 @@
     if (nv.fatherName) bioRows.push(`<div class="mp-row"><div>Father's name</div><div class="mp-val" style="white-space:normal;">${esc(nv.fatherName)}</div></div>`);
     if (nv.maritalStatus) bioRows.push(`<div class="mp-row"><div>Marital status</div><div class="mp-val">${esc(nv.maritalStatus)}</div></div>`);
     if (nv.spouse) bioRows.push(`<div class="mp-row"><div>Spouse</div><div class="mp-val" style="white-space:normal;">${esc(nv.spouse)}</div></div>`);
-    if (nv.children) bioRows.push(`<div class="mp-row"><div>Children</div><div class="mp-val" style="white-space:normal;">${esc(String(nv.children).replace(/\s*:\s*/g, ': '))}</div></div>`);
+    const fmtChildren = s => {
+      const raw = String(s || '').trim();
+      const sm = raw.match(/son\(s\)\s*:\s*(\d+)/i);
+      const dm = raw.match(/daughter\(s\)\s*:\s*(\d+)/i);
+      if (!sm && !dm) return raw.replace(/\s*:\s*/g, ': ');
+      const parts = [];
+      const sn = sm ? Number(sm[1]) : 0, dn = dm ? Number(dm[1]) : 0;
+      if (sn > 0) parts.push(`${sn} son${sn === 1 ? '' : 's'}`);
+      if (dn > 0) parts.push(`${dn} daughter${dn === 1 ? '' : 's'}`);
+      return parts.length ? parts.join(', ') : 'None declared';
+    };
+    if (nv.children) bioRows.push(`<div class="mp-row"><div>Children</div><div class="mp-val" style="white-space:normal;">${esc(fmtChildren(nv.children))}</div></div>`);
     if (nv.qualification) bioRows.push(`<div class="mp-row"><div>Highest qualification</div><div class="mp-val" style="white-space:normal;">${esc(nv.qualification)}</div></div>`);
     if (nv.category) bioRows.push(`<div class="mp-row"><div>Category</div><div class="mp-val">${esc(nv.category)}</div></div>`);
     if (nv.questions != null) bioRows.push(`<div class="mp-row"><div>Assembly questions</div><div class="mp-val">${esc(nv.questions)}</div></div>`);

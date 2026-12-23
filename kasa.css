@@ -1405,3 +1405,5 @@ body[data-app-layout] .k-toast{border-radius:12px!important;border:1px solid #e2
 body[data-app-layout] .k-toast.k-toast-ok{background:#0f172a;color:#ffffff;border-left:4px solid #22c55e!important;}
 body[data-app-layout] .k-toast.k-toast-warn{background:#0f172a;color:#ffffff;border-left:4px solid #f59e0b!important;}
 @media(max-width:900px){.k-active-filters{top:4.4rem;}}
+
+.k-sd-pills a{display:inline-flex;align-items:center;gap:.35rem;}
