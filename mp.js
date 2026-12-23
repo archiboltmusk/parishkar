@@ -44,7 +44,7 @@
   var worksQuery = '';
   var mlaAcByName = {};
   var cachedReports = null;
-  var MP_PHOTOS = { 'west-bengal/purulia': 'reps/mp-jyotirmay-singh-mahato.webp', 'west-bengal/jhargram': 'reps/mp-kalipada-soren.webp' };
+  var MP_PHOTOS = { 'west-bengal/alipurduars': 'reps/mp-alipurduars.webp', 'west-bengal/asansol': 'reps/mp-asansol.webp', 'west-bengal/baharampur': 'reps/mp-baharampur.webp', 'west-bengal/balurghat': 'reps/mp-balurghat.webp', 'west-bengal/barasat': 'reps/mp-barasat.webp', 'west-bengal/barrackpore': 'reps/mp-barrackpore.webp', 'west-bengal/birbhum': 'reps/mp-birbhum.webp', 'west-bengal/bishnupur': 'reps/mp-bishnupur.webp', 'west-bengal/bongaon': 'reps/mp-bongaon.webp', 'west-bengal/darjeeling': 'reps/mp-darjeeling.webp', 'west-bengal/diamond-harbour': 'reps/mp-diamond-harbour.webp', 'west-bengal/dum-dum': 'reps/mp-dum-dum.webp', 'west-bengal/ghatal': 'reps/mp-ghatal.webp', 'west-bengal/hooghly': 'reps/mp-hooghly.webp', 'west-bengal/jadavpur': 'reps/mp-jadavpur.webp', 'west-bengal/jhargram': 'reps/mp-kalipada-soren.webp', 'west-bengal/kolkata-dakshin': 'reps/mp-kolkata-dakshin.webp', 'west-bengal/kolkata-uttar': 'reps/mp-kolkata-uttar.webp', 'west-bengal/krishnanagar': 'reps/mp-krishnanagar.webp', 'west-bengal/maldaha-dakshin': 'reps/mp-maldaha-dakshin.webp', 'west-bengal/medinipur': 'reps/mp-medinipur.webp', 'west-bengal/purulia': 'reps/mp-jyotirmay-singh-mahato.webp', 'west-bengal/sreerampur': 'reps/mp-sreerampur.webp' };
 
   function setTab(tab) {
     activeTab = tab;

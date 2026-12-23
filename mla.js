@@ -21,7 +21,7 @@
     return 'mp-party';
   };
   const RANK = { cm: 'Chief Minister', cabinet: 'Cabinet Minister', mos_ic: 'MoS (Independent Charge)', mos: 'Minister of State' };
-  const MP_PHOTOS = { purulia: 'reps/mp-jyotirmay-singh-mahato.webp', jhargram: 'reps/mp-kalipada-soren.webp' };
+  const MP_PHOTOS = { 'alipurduars': 'reps/mp-alipurduars.webp', 'asansol': 'reps/mp-asansol.webp', 'baharampur': 'reps/mp-baharampur.webp', 'balurghat': 'reps/mp-balurghat.webp', 'barasat': 'reps/mp-barasat.webp', 'barrackpore': 'reps/mp-barrackpore.webp', 'birbhum': 'reps/mp-birbhum.webp', 'bishnupur': 'reps/mp-bishnupur.webp', 'bongaon': 'reps/mp-bongaon.webp', 'darjeeling': 'reps/mp-darjeeling.webp', 'diamond-harbour': 'reps/mp-diamond-harbour.webp', 'dum-dum': 'reps/mp-dum-dum.webp', 'ghatal': 'reps/mp-ghatal.webp', 'hooghly': 'reps/mp-hooghly.webp', 'jadavpur': 'reps/mp-jadavpur.webp', 'jhargram': 'reps/mp-kalipada-soren.webp', 'kolkata-dakshin': 'reps/mp-kolkata-dakshin.webp', 'kolkata-uttar': 'reps/mp-kolkata-uttar.webp', 'krishnanagar': 'reps/mp-krishnanagar.webp', 'maldaha-dakshin': 'reps/mp-maldaha-dakshin.webp', 'medinipur': 'reps/mp-medinipur.webp', 'purulia': 'reps/mp-jyotirmay-singh-mahato.webp', 'sreerampur': 'reps/mp-sreerampur.webp' };
   const X_HANDLES = { 242: 'SudipKMukherjee' };
 
   const ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
