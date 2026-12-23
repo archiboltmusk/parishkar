@@ -1,5 +1,5 @@
 {
- "checked": "2026-10-16",
+ "checked": "2026-12-23",
  "sources": {
   "articles": "https://en.wikipedia.org",
   "photos": "https://commons.wikimedia.org"
@@ -213,6 +213,30 @@
    "article": "https://en.wikipedia.org/wiki/Agnimitra_Paul",
    "licence": "GODL-India",
    "author": ""
+  },
+  "112": {
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Madan_Mitra.jpg/330px-Madan_Mitra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "File:Madan_Mitra.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Madan_Mitra.jpg",
+   "article": "https://en.wikipedia.org/wiki/Madan_Mitra",
+   "licence": "CC BY-SA 4.0",
+   "author": "Mainakchatterjee.tech"
+  },
+  "158": {
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Firhad_Hakim.jpg/330px-Firhad_Hakim.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "File:Firhad_Hakim.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Firhad_Hakim.jpg",
+   "article": "https://en.wikipedia.org/wiki/Firhad_Hakim",
+   "licence": "CC BY-SA 4.0",
+   "author": "Mainakchatterjee.tech"
+  },
+  "171": {
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Arup_Roy_-_Howrah_2013-04-28_6724.JPG/330px-Arup_Roy_-_Howrah_2013-04-28_6724.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "File:Arup_Roy_-_Howrah_2013-04-28_6724.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Arup_Roy_-_Howrah_2013-04-28_6724.JPG",
+   "article": "https://en.wikipedia.org/wiki/Arup_Roy",
+   "licence": "CC BY 3.0",
+   "author": "Biswarup Ganguly"
   }
  },
  "pc": {
@@ -263,6 +287,14 @@
    "article": "https://en.wikipedia.org/wiki/June_Malia",
    "licence": "CC BY-SA 4.0",
    "author": ""
+  },
+  "4": {
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Raju_Bista%2C_Member_of_Parliament_%28Lok_Sabha%29_from_Darjeeling%2C_West_Bengal_meeting_with_the_President_of_India%2C_Smt._Droupadi_Murmu_at_Rashtrapati_Bhavan.jpg/330px-Raju_Bista%2C_Member_of_Parliament_%28Lok_Sabha%29_from_Darjeeling%2C_West_Bengal_meeting_with_the_President_of_India%2C_Smt._Droupadi_Murmu_at_Rashtrapati_Bhavan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "File:Raju_Bista,_Member_of_Parliament_(Lok_Sabha)_from_Darjeeling,_West_Bengal_meeting_with_the_President_of_India,_Smt._Droupadi_Murmu_at_Rashtrapati_Bhavan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Raju_Bista%2C_Member_of_Parliament_%28Lok_Sabha%29_from_Darjeeling%2C_West_Bengal_meeting_with_the_President_of_India%2C_Smt._Droupadi_Murmu_at_Rashtrapati_Bhavan.jpg",
+   "article": "https://en.wikipedia.org/wiki/Raju_Bista",
+   "licence": "GODL-India",
+   "author": "President Secretariat (Rashtrapati Bhavan)"
   }
  },
  "missing": {
@@ -366,7 +398,6 @@
    "108": "no lead image",
    "109": "no lead image",
    "110": "no lead image",
-   "112": "Commons file page not reachable",
    "113": "no lead image",
    "114": "no lead image",
    "115": "no lead image",
@@ -406,7 +437,6 @@
    "153": "no Wikipedia article with a West Bengal lead",
    "155": "no lead image",
    "157": "no lead image",
-   "158": "Commons file page not reachable",
    "159": "no Wikipedia article with a West Bengal lead",
    "161": "no Wikipedia article with a West Bengal lead",
    "162": "no Wikipedia article with a West Bengal lead",
@@ -417,7 +447,6 @@
    "168": "no lead image",
    "169": "no Wikipedia article with a West Bengal lead",
    "170": "no lead image",
-   "171": "Commons file page not reachable",
    "172": "no Wikipedia article with a West Bengal lead",
    "173": "no lead image",
    "174": "no Wikipedia article with a West Bengal lead",
@@ -540,7 +569,6 @@
    "1": "no Wikipedia article with a West Bengal lead",
    "2": "no lead image hosted on Wikimedia Commons",
    "3": "no lead image",
-   "4": "Commons file page not reachable",
    "5": "no Wikipedia article with a West Bengal lead",
    "6": "no Wikipedia article with a West Bengal lead",
    "7": "no lead image",
@@ -577,13 +605,13 @@
  },
  "counts": {
   "ac": {
-   "photo": 26,
-   "missing": 268,
+   "photo": 29,
+   "missing": 265,
    "total": 294
   },
   "pc": {
-   "photo": 6,
-   "missing": 36,
+   "photo": 7,
+   "missing": 35,
    "total": 42
   }
  }

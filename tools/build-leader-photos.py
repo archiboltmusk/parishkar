@@ -99,7 +99,7 @@ def photo_for(name, cache):
     src = urllib.parse.urlsplit(img.get('source') or '').path
     if '/wikipedia/commons/' not in src:
         return None, 'no lead image hosted on Wikimedia Commons' if src else 'no lead image'
-    file_name = urllib.parse.unquote(src.rsplit('/', 1)[-1])
+    file_name = re.sub(r'^\d+px-', '', urllib.parse.unquote(src.rsplit('/', 1)[-1]))
     if not file_name:
         return None, 'no lead image hosted on Wikimedia Commons'
     lic, author = commons_licence(file_name, cache)
