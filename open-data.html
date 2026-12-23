@@ -11,21 +11,42 @@
 <meta property="og:image" content="https://archiboltmusk.github.io/parishkar/og-bengal.jpg">
 <meta property="og:url" content="https://archiboltmusk.github.io/parishkar/open-data.html">
 <link rel="canonical" href="https://archiboltmusk.github.io/parishkar/open-data.html">
-<meta name="theme-color" content="#0a0805">
+<meta name="theme-color" content="#1D70B8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%231D70B8' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%231D70B8' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%231D70B8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="kasa.css">
 <style>
-  .od-wrap{max-width:980px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;color:var(--text-hi);}
-  .od-wrap h1{font-family:var(--serif);font-size:clamp(2rem,4.5vw,3.2rem);color:var(--cream);line-height:1.1;}
-  .od-wrap h1 em{color:var(--amber);}
-  .od-wrap h2{font-family:var(--serif);font-size:1.4rem;color:var(--cream);margin:2.4rem 0 .6rem;}
+  .od-wrap{max-width:1120px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;color:var(--text-hi);}
+  .od-wrap h1{font-family:var(--serif);font-size:clamp(2.2rem,4.5vw,3.4rem);color:var(--cream);line-height:1.06;letter-spacing:-.02em;margin:0;}
+  .od-wrap h1 em{color:var(--amber);font-style:italic;}
+  .od-sub{margin-top:.8rem;max-width:720px;line-height:1.6;color:var(--text-md);}
+  .od-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem;}
+  .od-btn{background:var(--amber);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.5rem 1.05rem;font:inherit;font-size:.84rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;transition:opacity .15s,border-color .15s;}
+  .od-btn:hover{opacity:.92;color:#ffffff;}
+  .od-btn.is-sec{background:var(--pk-surface,rgba(var(--cream-rgb),.04));color:var(--text-hi);border-color:var(--pk-border,var(--border));}
+  .od-btn.is-sec:hover{opacity:1;border-color:var(--amber);color:var(--amber);}
+  .od-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--pk-border,var(--border));border:1px solid var(--pk-border,var(--border));border-radius:16px;overflow:hidden;margin:1.6rem 0 1.4rem;}
+  .od-tile{background:var(--pk-surface,var(--ink));padding:1.25rem 1.3rem;}
+  .od-tile-n{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:700;color:var(--cream);line-height:1.1;}
+  .od-tile-l{margin-top:.45rem;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-md);}
+  .od-tile-s{margin-top:.25rem;font-size:.78rem;color:var(--text-lo);}
+  .od-card{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.45rem 1.55rem;margin-top:1.3rem;}
+  .od-card h2{font-family:var(--serif);font-size:1.38rem;color:var(--cream);margin:0 0 .55rem;}
   .od-wrap p,.od-wrap li{line-height:1.6;color:var(--text-md);}
   .od-wrap a{color:var(--amber);}
-  .od-wrap code{font-family:var(--mono);font-size:.85em;overflow-wrap:anywhere;}
+  .od-wrap code{font-family:var(--mono);font-size:.84em;overflow-wrap:anywhere;}
   .od-table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:.6rem;}
-  .od-table th,.od-table td{padding:.55rem .5rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;}
-  .od-table th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-lo);font-weight:500;}
+  .od-table th,.od-table td{padding:.65rem .55rem;border-bottom:1px solid var(--pk-border,var(--border));text-align:left;vertical-align:top;color:var(--text-hi);}
+  .od-table th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-md);font-weight:500;white-space:nowrap;}
   .od-scroll{overflow-x:auto;}
-  .od-api li{margin:.3rem 0;}
+  .od-api{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.65rem;}
+  .od-api-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem 1rem;padding:.8rem 1rem;background:var(--pk-surface-2,rgba(var(--cream-rgb),.03));border:1px solid var(--pk-border,var(--border));border-radius:12px;}
+  .od-copy-btn{flex-shrink:0;background:var(--amber);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.38rem .85rem;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;transition:opacity .15s;}
+  .od-copy-btn:hover{opacity:.9;}
+  .od-copy-btn:focus-visible,.od-btn:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
+  .od-footer{margin-top:2.8rem;padding-top:1.5rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .od-footer a{color:var(--amber);text-decoration:none;}
+  .od-footer a:hover{text-decoration:underline;}
+  @media(max-width:600px){.od-tiles{grid-template-columns:1fr 1fr;}.od-card{padding:1.1rem 1rem;}}
 </style>
 <script src="bug-report.js"></script>
   <link rel="stylesheet" href="site-shell.css">
@@ -43,61 +64,91 @@
 
 <main class="od-wrap">
   <h1>Open <em>data</em></h1>
-  <p>Everything on the map is built from the files below. Each one names its source; take it, check it against the source, and reuse it on the source's own terms. Reports are residents' allegations with a live photo and GPS, not verified facts.</p>
+  <p class="od-sub">Everything on the map is built from the files below. Each one names its source; take it, check it against the source, and reuse it on the source's own terms. Reports are residents' allegations with a live photo and GPS, not verified facts.</p>
+  <div class="od-actions">
+    <a href="#od-open311" class="od-btn">Open311 Endpoints ↓</a>
+    <a href="analytics.html" class="od-btn is-sec">Live Analytics →</a>
+    <a href="https://github.com/archiboltmusk/parishkar/tree/main/tools" target="_blank" rel="noopener" class="od-btn is-sec">GitHub Tools ↗</a>
+    <a href="kasa.html" class="od-btn is-sec">Report Map →</a>
+  </div>
 
-  <h2>Reports: Open311 feed</h2>
-  <p>The public reports are available read-only in the <a href="https://wiki.open311.org/GeoReport_v2/" target="_blank" rel="noopener">Open311 GeoReport v2</a> format, so other civic apps, newsrooms and offices can pull them without scraping. JSON only. New reports can't be sent this way: a report needs a live camera photo and real GPS, which only the report map checks.</p>
-  <ul class="od-api">
-    <li class="od-api-row"><span>Problem types: <a class="od-endpoint" data-path="/open311/v2/services.json" target="_blank" rel="noopener"><code><span class="od-base"></span>/open311/v2/services.json</code></a></span> <button type="button" class="od-copy-btn" data-copy-path="/open311/v2/services.json">Copy URL</button></li>
-    <li class="od-api-row"><span>Reports: <a class="od-endpoint" data-path="/open311/v2/requests.json" target="_blank" rel="noopener"><code><span class="od-base"></span>/open311/v2/requests.json</code></a>, with <code>start_date</code>, <code>end_date</code>, <code>status=open|closed</code>, <code>service_code</code> (comma-separated). Without dates: the last 90 days, up to 1000.</span> <button type="button" class="od-copy-btn" data-copy-path="/open311/v2/requests.json">Copy URL</button></li>
-    <li class="od-api-row"><span>One report: <code><span class="od-base"></span>/open311/v2/requests/&lt;id&gt;.json</code></span> <button type="button" class="od-copy-btn" data-copy-path="/open311/v2/requests/<id>.json">Copy URL</button></li>
-  </ul>
-  <p>The same numbers as tables, one CSV per table (UTF-8, CC BY 4.0, photos excluded), are on <a href="analytics.html">the numbers page</a>.</p>
+  <div class="od-tiles" aria-label="Open data summary">
+    <div class="od-tile"><div class="od-tile-n">Open311 v2</div><div class="od-tile-l">Public API</div><div class="od-tile-s">Read-only GeoReport JSON</div></div>
+    <div class="od-tile"><div class="od-tile-n">7 Codes</div><div class="od-tile-l">MoHUA MGR</div><div class="od-tile-s">Standardized SLA taxonomy</div></div>
+    <div class="od-tile"><div class="od-tile-n">14 Feeds</div><div class="od-tile-l">Static Catalog</div><div class="od-tile-s">GeoJSON boundaries &amp; JSON</div></div>
+    <div class="od-tile"><div class="od-tile-n">CC BY 4.0</div><div class="od-tile-l">Open Licence</div><div class="od-tile-s">UTF-8 CSV &amp; CC0 boundaries</div></div>
+  </div>
 
-  <h2>Standardized Taxonomy (MoHUA MGR ↔ Open311)</h2>
-  <p>Every report uses a fixed, coded category rather than free-text classification, mapped to India's Ministry of Housing and Urban Affairs (MoHUA) Municipal Grievance Redressal (MGR) domains so data can be compared cleanly across wards and urban local bodies:</p>
-  <div class="od-scroll"><table class="od-table">
-    <thead><tr><th>Open311 <code>service_code</code></th><th>MoHUA MGR Domain</th><th>Target SLA</th><th>Format &amp; Licence</th></tr></thead>
-    <tbody>
-      <tr><td><code>garbage</code></td><td>Solid Waste Management — Garbage / Unclean Spot</td><td>24–48 hours</td><td>JSON / CSV · CC BY 4.0</td></tr>
-      <tr><td><code>dumpsite</code></td><td>Solid Waste Management — Legacy / Bulk Dumpsite</td><td>7–15 days</td><td>JSON / CSV · CC BY 4.0</td></tr>
-      <tr><td><code>drain</code> / <code>waterlogging</code></td><td>Stormwater Drainage &amp; Sewerage</td><td>3–5 days</td><td>JSON / CSV · CC BY 4.0</td></tr>
-      <tr><td><code>road</code> / <code>pothole</code></td><td>Roads, Footpaths &amp; Public Works</td><td>7–15 days</td><td>JSON / CSV · CC BY 4.0</td></tr>
-      <tr><td><code>streetlight</code></td><td>Street Lighting &amp; Electrical</td><td>3–7 days</td><td>JSON / CSV · CC BY 4.0</td></tr>
-      <tr><td><code>water</code></td><td>Drinking Water Supply &amp; Hand Pumps (PHE)</td><td>3–7 days</td><td>JSON / CSV · CC BY 4.0</td></tr>
-      <tr><td><code>toilet</code></td><td>Public Sanitation &amp; Community Toilets</td><td>24–48 hours</td><td>JSON / CSV · CC BY 4.0</td></tr>
-    </tbody>
-  </table></div>
+  <section class="od-card" id="od-open311">
+    <h2>Reports: Open311 feed</h2>
+    <p>The public reports are available read-only in the <a href="https://wiki.open311.org/GeoReport_v2/" target="_blank" rel="noopener">Open311 GeoReport v2</a> format, so other civic apps, newsrooms and offices can pull them without scraping. JSON only. New reports can't be sent this way: a report needs a live camera photo and real GPS, which only the report map checks.</p>
+    <ul class="od-api">
+      <li class="od-api-row"><span>Problem types: <a class="od-endpoint" data-path="/open311/v2/services.json" target="_blank" rel="noopener"><code><span class="od-base"></span>/open311/v2/services.json</code></a></span> <button type="button" class="od-copy-btn" data-copy-path="/open311/v2/services.json">Copy URL</button></li>
+      <li class="od-api-row"><span>Reports: <a class="od-endpoint" data-path="/open311/v2/requests.json" target="_blank" rel="noopener"><code><span class="od-base"></span>/open311/v2/requests.json</code></a>, with <code>start_date</code>, <code>end_date</code>, <code>status=open|closed</code>, <code>service_code</code> (comma-separated). Without dates: the last 90 days, up to 1000.</span> <button type="button" class="od-copy-btn" data-copy-path="/open311/v2/requests.json">Copy URL</button></li>
+      <li class="od-api-row"><span>One report: <code><span class="od-base"></span>/open311/v2/requests/&lt;id&gt;.json</code></span> <button type="button" class="od-copy-btn" data-copy-path="/open311/v2/requests/<id>.json">Copy URL</button></li>
+    </ul>
+    <p>The same numbers as tables, one CSV per table (UTF-8, CC BY 4.0, photos excluded), are on <a href="analytics.html">the numbers page</a>.</p>
+  </section>
 
-  <h2>Maps and people</h2>
-  <div class="od-scroll"><table class="od-table">
-    <thead><tr><th>File</th><th>What it is</th><th>Source</th></tr></thead>
-    <tbody>
-      <tr><td><a href="places/wb_districts.geojson">wb_districts.geojson</a></td><td>West Bengal district outlines</td><td>Local Government Directory district boundaries (CC0), via india-geodata (<code>tools/build-districts.py</code>)</td></tr>
-      <tr><td><a href="places/wb_blocks.geojson">wb_blocks.geojson</a>, <a href="places/wb/index.json">wb/</a></td><td>Blocks and gram panchayats of every West Bengal district</td><td>West Bengal village boundaries, built by <code>tools/build-wb-local.py</code></td></tr>
-      <tr><td><a href="places/wb_towns.geojson">wb_towns.geojson</a></td><td>Municipalities and corporations, with 2022 ward counts</td><td>AMRUT GIS town limits, Wikipedia coordinates, State Election Commission 2022 (<code>tools/build-wb-towns.py</code>)</td></tr>
-      <tr><td><a href="places/councillors/asansol.json">councillors/</a></td><td>Ward councillors per town</td><td>State Election Commission results portal, portal.wbme.org (<code>tools/build-wb-councillors.py</code>)</td></tr>
-      <tr><td><a href="places/wb_assembly.geojson">wb_assembly.geojson</a>, <a href="places/wb_leaders.json">wb_leaders.json</a></td><td>294 assembly seats with each MLA and MP</td><td>Wikipedia election results (<code>tools/build-wb-leaders.py</code>)</td></tr>
-      <tr><td><a href="places/wb_ministers.json">wb_ministers.json</a></td><td>State ministers and departments</td><td>Wikipedia (<code>tools/build-wb-reps.py</code>)</td></tr>
-      <tr><td><a href="places/wb_mplads.json">wb_mplads.json</a>, <a href="places/mplads/pc-1.json">mplads/</a></td><td>MP local-area fund summaries and works lists</td><td>Official MPLADS portal figures as published by Empowered Indian (<code>tools/build-wb-reps.py</code>)</td></tr>
-      <tr><td><a href="places/wb_affidavits.json">wb_affidavits.json</a></td><td>Assets, liabilities, cases and education from election affidavits</td><td>ADR / MyNeta (<code>tools/build-wb-affidavits.py</code>)</td></tr>
-      <tr><td><a href="places/wb_record.json">wb_record.json</a></td><td>Each West Bengal MP's 18th Lok Sabha attendance, debates and questions</td><td>PRS Legislative Research MP Track (<code>tools/build-wb-record.py</code>)</td></tr>
-      <tr><td><a href="places/wb_officials.json">wb_officials.json</a></td><td>District Magistrates, Zilla Parishad ADMs and BDOs</td><td>Each district website's Who's Who (<code>tools/build-wb-officials.py</code>)</td></tr>
-      <tr><td><a href="places/in_states.geojson">in_states.geojson</a>, <a href="places/in/index.json">in/</a></td><td>All-India state, district and assembly-seat outlines with MLAs and MPs</td><td>Local Government Directory outlines (CC0), Wikipedia member lists (<code>tools/build-in-map.py</code>)</td></tr>
-      <tr><td><a href="places/in/towns.json">in/towns.json</a></td><td>Town ward maps outside West Bengal</td><td>Swachh Bharat Mission (Urban) GIS, DataMeet, INDIAN-SHAPEFILES (<code>tools/build-in-wards.py</code>)</td></tr>
-    </tbody>
-  </table></div>
+  <section class="od-card">
+    <h2>Standardized Taxonomy (MoHUA MGR ↔ Open311)</h2>
+    <p>Every report uses a fixed, coded category rather than free-text classification, mapped to India's Ministry of Housing and Urban Affairs (MoHUA) Municipal Grievance Redressal (MGR) domains so data can be compared cleanly across wards and urban local bodies:</p>
+    <div class="od-scroll"><table class="od-table">
+      <thead><tr><th>Open311 <code>service_code</code></th><th>MoHUA MGR Domain</th><th>Target SLA</th><th>Format &amp; Licence</th></tr></thead>
+      <tbody>
+        <tr><td><code>garbage</code></td><td>Solid Waste Management — Garbage / Unclean Spot</td><td>24–48 hours</td><td>JSON / CSV · CC BY 4.0</td></tr>
+        <tr><td><code>dumpsite</code></td><td>Solid Waste Management — Legacy / Bulk Dumpsite</td><td>7–15 days</td><td>JSON / CSV · CC BY 4.0</td></tr>
+        <tr><td><code>drain</code> / <code>waterlogging</code></td><td>Stormwater Drainage &amp; Sewerage</td><td>3–5 days</td><td>JSON / CSV · CC BY 4.0</td></tr>
+        <tr><td><code>road</code> / <code>pothole</code></td><td>Roads, Footpaths &amp; Public Works</td><td>7–15 days</td><td>JSON / CSV · CC BY 4.0</td></tr>
+        <tr><td><code>streetlight</code></td><td>Street Lighting &amp; Electrical</td><td>3–7 days</td><td>JSON / CSV · CC BY 4.0</td></tr>
+        <tr><td><code>water</code></td><td>Drinking Water Supply &amp; Hand Pumps (PHE)</td><td>3–7 days</td><td>JSON / CSV · CC BY 4.0</td></tr>
+        <tr><td><code>toilet</code></td><td>Public Sanitation &amp; Community Toilets</td><td>24–48 hours</td><td>JSON / CSV · CC BY 4.0</td></tr>
+      </tbody>
+    </table></div>
+  </section>
 
-  <h2>Places and money</h2>
-  <div class="od-scroll"><table class="od-table">
-    <thead><tr><th>File</th><th>What it is</th><th>Source</th></tr></thead>
-    <tbody>
-      <tr><td><a href="places/wb_district_facts.json">wb_district_facts.json</a></td><td>Per-district facts: population, health, tap water</td><td>Wikidata / Census 2011, NFHS-5 and 4, Jal Jeevan Mission, NITI Aayog (<code>tools/build-wb-district-facts.py</code>)</td></tr>
-      <tr><td><a href="places/money.json">money.json</a></td><td>State finances, MPLADS per state, audit figures</td><td>RBI Handbook of State Finances, Empowered Indian, CAG State Finances Audit Reports (<code>tools/build-money.py</code>)</td></tr>
-    </tbody>
-  </table></div>
+  <section class="od-card">
+    <h2>Maps and people</h2>
+    <div class="od-scroll"><table class="od-table">
+      <thead><tr><th>File</th><th>What it is</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td><a href="places/wb_districts.geojson">wb_districts.geojson</a></td><td>West Bengal district outlines</td><td>Local Government Directory district boundaries (CC0), via india-geodata (<code>tools/build-districts.py</code>)</td></tr>
+        <tr><td><a href="places/wb_blocks.geojson">wb_blocks.geojson</a>, <a href="places/wb/index.json">wb/</a></td><td>Blocks and gram panchayats of every West Bengal district</td><td>West Bengal village boundaries, built by <code>tools/build-wb-local.py</code></td></tr>
+        <tr><td><a href="places/wb_towns.geojson">wb_towns.geojson</a></td><td>Municipalities and corporations, with 2022 ward counts</td><td>AMRUT GIS town limits, Wikipedia coordinates, State Election Commission 2022 (<code>tools/build-wb-towns.py</code>)</td></tr>
+        <tr><td><a href="places/councillors/asansol.json">councillors/</a></td><td>Ward councillors per town</td><td>State Election Commission results portal, portal.wbme.org (<code>tools/build-wb-councillors.py</code>)</td></tr>
+        <tr><td><a href="places/wb_assembly.geojson">wb_assembly.geojson</a>, <a href="places/wb_leaders.json">wb_leaders.json</a></td><td>294 assembly seats with each MLA and MP</td><td>Wikipedia election results (<code>tools/build-wb-leaders.py</code>)</td></tr>
+        <tr><td><a href="places/wb_ministers.json">wb_ministers.json</a></td><td>State ministers and departments</td><td>Wikipedia (<code>tools/build-wb-reps.py</code>)</td></tr>
+        <tr><td><a href="places/wb_mplads.json">wb_mplads.json</a>, <a href="places/mplads/pc-1.json">mplads/</a></td><td>MP local-area fund summaries and works lists</td><td>Official MPLADS portal figures as published by Empowered Indian (<code>tools/build-wb-reps.py</code>)</td></tr>
+        <tr><td><a href="places/wb_affidavits.json">wb_affidavits.json</a></td><td>Assets, liabilities, cases and education from election affidavits</td><td>ADR / MyNeta (<code>tools/build-wb-affidavits.py</code>)</td></tr>
+        <tr><td><a href="places/wb_record.json">wb_record.json</a></td><td>Each West Bengal MP's 18th Lok Sabha attendance, debates and questions</td><td>PRS Legislative Research MP Track (<code>tools/build-wb-record.py</code>)</td></tr>
+        <tr><td><a href="places/wb_officials.json">wb_officials.json</a></td><td>District Magistrates, Zilla Parishad ADMs and BDOs</td><td>Each district website's Who's Who (<code>tools/build-wb-officials.py</code>)</td></tr>
+        <tr><td><a href="places/in_states.geojson">in_states.geojson</a>, <a href="places/in/index.json">in/</a></td><td>All-India state, district and assembly-seat outlines with MLAs and MPs</td><td>Local Government Directory outlines (CC0), Wikipedia member lists (<code>tools/build-in-map.py</code>)</td></tr>
+        <tr><td><a href="places/in/towns.json">in/towns.json</a></td><td>Town ward maps outside West Bengal</td><td>Swachh Bharat Mission (Urban) GIS, DataMeet, INDIAN-SHAPEFILES (<code>tools/build-in-wards.py</code>)</td></tr>
+      </tbody>
+    </table></div>
+  </section>
 
-  <p style="margin-top:2rem">Found a wrong figure? Every page has "Suggest a correction" at the foot. The scripts that build these files are in the <a href="https://github.com/archiboltmusk/parishkar/tree/main/tools" target="_blank" rel="noopener">tools folder</a>.</p>
+  <section class="od-card">
+    <h2>Places and money</h2>
+    <div class="od-scroll"><table class="od-table">
+      <thead><tr><th>File</th><th>What it is</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td><a href="places/wb_district_facts.json">wb_district_facts.json</a></td><td>Per-district facts: population, health, tap water</td><td>Wikidata / Census 2011, NFHS-5 and 4, Jal Jeevan Mission, NITI Aayog (<code>tools/build-wb-district-facts.py</code>)</td></tr>
+        <tr><td><a href="places/money.json">money.json</a></td><td>State finances, MPLADS per state, audit figures</td><td>RBI Handbook of State Finances, Empowered Indian, CAG State Finances Audit Reports (<code>tools/build-money.py</code>)</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:1.2rem">Found a wrong figure? Every page has "Suggest a correction" at the foot. The scripts that build these files are in the <a href="https://github.com/archiboltmusk/parishkar/tree/main/tools" target="_blank" rel="noopener">tools folder</a>.</p>
+  </section>
+
+  <div class="od-footer">
+    <a href="kasa.html">Report map</a>
+    <a href="analytics.html">Analytics</a>
+    <a href="districts.html">Districts</a>
+    <a href="record.html">The Record</a>
+    <a href="case.html">Track Case</a>
+    <a href="escalate.html">Escalate</a>
+    <a href="methodology.html">How it works</a>
+  </div>
 </main>
 <script src="config.js"></script>
 <script>
@@ -111,7 +162,7 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(() => {
             const orig = btn.textContent;
-            btn.textContent = 'Copied';
+            btn.textContent = 'Copied ✓';
             setTimeout(() => { btn.textContent = orig; }, 1600);
           }).catch(() => {});
         }
