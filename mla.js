@@ -14,6 +14,22 @@
   const initials = name => String(name || 'ML').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
   const RANK = { cm: 'Chief Minister', cabinet: 'Cabinet Minister', mos_ic: 'MoS (Independent Charge)', mos: 'Minister of State' };
 
+  function tokens(s){
+    const stop = new Set(['dr','smt','shri','sri','sk','md','mr','mrs','ms','adv','prof','chandra','kumar','kumari','ram','roy','ray','das','dey','mondal','mandal','singh','singha']);
+    return String(s || '').toLowerCase().replace(/[.-]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !stop.has(w));
+  }
+  function differsFromNeva(leaderName, nevaEn){
+    if (!leaderName || !nevaEn) return false;
+    const a = new Set(tokens(leaderName));
+    const b = tokens(nevaEn);
+    if (!a.size || !b.length) return false;
+    // Flag only when zero core name tokens match and names are clearly different people
+    if (b.some(w => a.has(w))) return false;
+    const norm = s => s.toLowerCase().replace(/[^a-z]/g, '');
+    const na = norm(leaderName), nb = norm(nevaEn);
+    return na.slice(0, 4) !== nb.slice(0, 4) && na.slice(-4) !== nb.slice(-4);
+  }
+
   let data;
   try {
     const r = await fetch('places/mla/west-bengal.json');
@@ -32,7 +48,6 @@
   msg.hidden = true;
   body.hidden = false;
 
-  // Populate quick-jump dropdown
   const picker = $('mla-picker'), sel = $('mla-seat-select');
   sel.innerHTML = '<option value="">All 294 MLAs…</option>' + seats.map(s =>
     `<option value="${s.ac}">${s.ac}. ${esc(s.name)} — ${esc(s.person)}</option>`
@@ -48,14 +63,19 @@
     $('mla-back').textContent = '← All 294 MLAs';
     document.title = `${s.person} — MLA, ${s.name} (AC ${s.ac}) — Parishkar`;
 
+    const nv = s.neva || {};
     const av = s.photo && s.photo.url
-      ? `<img class="mp-av" src="${esc(s.photo.url)}" alt="" loading="lazy">`
+      ? `<img class="mp-av" src="${esc(s.photo.url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
       : `<div class="mp-av" aria-hidden="true">${esc(initials(s.person))}</div>`;
     const creditParts = [];
     if (s.photo && s.photo.url){
-      if (s.photo.author) creditParts.push(s.photo.author);
-      if (s.photo.licence) creditParts.push(s.photo.licence);
-      if (s.photo.page) creditParts.push('Wikimedia Commons');
+      if (s.photo.source === 'neva'){
+        creditParts.push('Official portrait · WBLA / NeVA');
+      } else {
+        if (s.photo.author) creditParts.push(s.photo.author);
+        if (s.photo.licence) creditParts.push(s.photo.licence);
+        if (s.photo.page) creditParts.push('Wikimedia Commons');
+      }
     }
     const creditHtml = creditParts.length
       ? `<div class="mp-credit">${s.photo.page ? `<a href="${esc(s.photo.page)}" target="_blank" rel="noopener">Photo: ${esc(creditParts.join(' · '))}</a>` : `Photo: ${esc(creditParts.join(' · '))}`}</div>`
@@ -68,6 +88,42 @@
       s.minister ? `<span class="mp-chip is-min">${esc(RANK[s.minister.rank] || 'Minister')}</span>` : '',
       s.affidavit && s.affidavit.serious ? `<span class="mp-chip is-warn">Serious case declared (ADR)</span>` : ''
     ].filter(Boolean).join('');
+
+    const diffWarn = differsFromNeva(s.person, nv.nameEn)
+      ? `<div class="mp-box" style="margin-top:.85rem;border-color:rgba(180,83,9,.45);"><p class="mp-src" style="margin:0;color:var(--warn);"><strong>Note:</strong> Official WBLA NeVA currently lists <strong>${esc(nv.nameEn)}</strong> for AC ${s.ac} (checked ${esc(data.sources.nevaChecked || data.checked)}), while our May 2026 election winner list has <strong>${esc(s.person)}</strong>.</p></div>`
+      : '';
+
+    const contactRows = [];
+    if (nv.mobile) contactRows.push(`<div class="mp-row"><div>Mobile number</div><div class="mp-val"><a href="tel:+91${esc(nv.mobile)}" style="color:var(--accent);text-decoration:none;">+91 ${esc(nv.mobile)}</a></div></div>`);
+    if (nv.officePhone) contactRows.push(`<div class="mp-row"><div>Office telephone</div><div class="mp-val"><a href="tel:${esc(nv.officePhone)}" style="color:var(--accent);text-decoration:none;">${esc(nv.officePhone)}</a></div></div>`);
+    if (nv.email) contactRows.push(`<div class="mp-row"><div>Email</div><div class="mp-val" style="white-space:normal;word-break:break-all;font-size:.9rem;"><a href="mailto:${esc(nv.email)}" style="color:var(--accent);text-decoration:none;">${esc(nv.email)}</a></div></div>`);
+    if (nv.permanentAddress) contactRows.push(`<div class="mp-row"><div>Permanent address</div><div class="mp-val" style="white-space:normal;max-width:60%;font-size:.88rem;font-weight:500;">${esc(nv.permanentAddress)}</div></div>`);
+    if (nv.localAddress) contactRows.push(`<div class="mp-row"><div>Local address</div><div class="mp-val" style="white-space:normal;max-width:60%;font-size:.88rem;font-weight:500;">${esc(nv.localAddress)}</div></div>`);
+    const contactHtml = contactRows.length ? `
+      <h2 class="mp-h">Official contact details (WBLA / NeVA)</h2>
+      <div class="mp-box">
+        ${contactRows.join('')}
+        <p class="mp-src">Source: ${nv.profileUrl ? `<a href="${esc(nv.profileUrl)}" target="_blank" rel="noopener">Official WBLA NeVA member profile ↗</a>` : `<a href="https://wbla.neva.gov.in/" target="_blank" rel="noopener">West Bengal Legislative Assembly (NeVA)</a>`} · Checked ${esc(data.sources.nevaChecked || data.checked)}.</p>
+      </div>` : `
+      <h2 class="mp-h">Contact &amp; official directory</h2>
+      <div class="mp-box">
+        <p class="mp-src" style="margin:0;">No active WBLA NeVA directory entry found for AC ${s.ac}. Use the <a href="offices.html#rti-pio-directory">Offices &amp; PIO Directory</a> or file a <a href="rti-letter.html">Section 6(1) RTI</a>.</p>
+      </div>`;
+
+    const bioRows = [];
+    if (nv.nameBn) bioRows.push(`<div class="mp-row"><div>Name (Bengali)</div><div class="mp-val" style="white-space:normal;">${esc(nv.nameBn)}</div></div>`);
+    if (nv.dob) bioRows.push(`<div class="mp-row"><div>Date of birth</div><div class="mp-val">${esc(nv.dob)}</div></div>`);
+    if (nv.fatherName) bioRows.push(`<div class="mp-row"><div>Father's name</div><div class="mp-val" style="white-space:normal;">${esc(nv.fatherName)}</div></div>`);
+    if (nv.maritalStatus) bioRows.push(`<div class="mp-row"><div>Marital status</div><div class="mp-val">${esc(nv.maritalStatus)}</div></div>`);
+    if (nv.spouse) bioRows.push(`<div class="mp-row"><div>Spouse</div><div class="mp-val" style="white-space:normal;">${esc(nv.spouse)}</div></div>`);
+    if (nv.children) bioRows.push(`<div class="mp-row"><div>Children</div><div class="mp-val" style="white-space:normal;">${esc(nv.children)}</div></div>`);
+    if (nv.qualification) bioRows.push(`<div class="mp-row"><div>Highest qualification</div><div class="mp-val" style="white-space:normal;">${esc(nv.qualification)}</div></div>`);
+    const bioHtml = bioRows.length ? `
+      <h2 class="mp-h">Assembly profile (WBLA / NeVA)</h2>
+      <div class="mp-box">
+        ${bioRows.join('')}
+        ${nv.profileUrl ? `<p class="mp-src"><a href="${esc(nv.profileUrl)}" target="_blank" rel="noopener">View full legislative tabs (Questions, Notice, Assurances, Committee, Debates, Bills) on NeVA ↗</a></p>` : ''}
+      </div>` : '';
 
     const a = s.affidavit;
     const netWorth = a && a.assets != null && a.liab != null ? a.assets - a.liab : null;
@@ -118,24 +174,26 @@
         </div>
       </section>
       <div class="mp-actions">
-        <button class="mp-btn" type="button" id="mla-share">Share profile</button>
-        <button class="mp-btn mp-btn-sec" type="button" onclick="window.print()">Print dossier</button>
-        <a class="mp-btn mp-btn-sec" href="rti-letter.html">Draft RTI (Section 6)</a>
+        ${nv.mobile ? `<a class="mp-btn" href="tel:+91${esc(nv.mobile)}">Call MLA</a>` : ''}
+        ${nv.email ? `<a class="mp-btn mp-btn-sec" href="mailto:${esc(nv.email)}">Email</a>` : ''}
+        ${nv.profileUrl ? `<a class="mp-btn mp-btn-sec" href="${esc(nv.profileUrl)}" target="_blank" rel="noopener">NeVA profile ↗</a>` : ''}
+        <button class="mp-btn mp-btn-sec" type="button" id="mla-share">Share</button>
+        <button class="mp-btn mp-btn-sec" type="button" onclick="window.print()">Print</button>
+        <a class="mp-btn mp-btn-sec" href="rti-letter.html">Draft RTI</a>
         ${s.ac === 242 ? '<a class="mp-btn mp-btn-sec" href="ward.html">Purulia town wards →</a>' : ''}
       </div>
+      ${diffWarn}
+      ${contactHtml}
+      ${bioHtml}
       ${minHtml}
       ${affHtml}
-      ${mpHtml}
-      <h2 class="mp-h">Contact &amp; official directory status</h2>
-      <div class="mp-box">
-        <p class="mp-src" style="margin:0;">Official MLA phone/email and committee details are not yet published on <a href="https://wbla.neva.gov.in/" target="_blank" rel="noopener">WBLA NeVA</a> (the member directory currently redirects back to the homepage). Use the <a href="offices.html#rti-pio-directory">Offices &amp; PIO Directory</a> or file a <a href="rti-letter.html">Section 6(1) RTI</a> for official constituency office details or MLALAD fund expenditure.</p>
-      </div>`;
+      ${mpHtml}`;
 
     $('mla-share').addEventListener('click', async () => {
       const url = location.href;
       const text = `${s.person} — MLA, ${s.name} (${s.party}), Parishkar Bengal`;
       if (navigator.share) { navigator.share({ title: text, text, url }).catch(() => {}); return; }
-      try { await navigator.clipboard.writeText(url); $('mla-share').textContent = 'Copied ✓'; setTimeout(() => { $('mla-share').textContent = 'Share profile'; }, 1800); }
+      try { await navigator.clipboard.writeText(url); $('mla-share').textContent = 'Copied ✓'; setTimeout(() => { $('mla-share').textContent = 'Share'; }, 1800); }
       catch (_) { prompt('Copy link:', url); }
     });
   }
@@ -151,12 +209,12 @@
 
     body.innerHTML = `
       <h1 class="mp-name" style="margin-bottom:.25rem;">West Bengal MLAs (2026 Assembly)</h1>
-      <p class="mp-sub" style="margin-top:0;">${c.total || seats.length} seats · ${c.affidavit || 0} with sworn affidavits · ${c.minister || 0} ministers · ${c.photo || 0} with reusable portraits. Updated ${esc(data.checked)}.</p>
+      <p class="mp-sub" style="margin-top:0;">${c.total || seats.length} seats · ${c.photo || 0} photos · ${c.contact || 0} official phone/email · ${c.affidavit || 0} affidavits · ${c.minister || 0} ministers. Updated ${esc(data.checked)}.</p>
       <div class="mla-ctl">
         <input type="search" id="mla-q" placeholder="Search MLA, constituency, or district…" aria-label="Search MLAs">
         <select id="mla-party" aria-label="Filter by party"><option value="">All parties</option>${parties.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>
         <select id="mla-dist" aria-label="Filter by district"><option value="">All districts</option>${districts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('')}</select>
-        <select id="mla-flag" aria-label="Filter by role"><option value="">All MLAs</option><option value="min">Ministers only</option><option value="photo">With photo</option><option value="serious">Serious case (ADR)</option></select>
+        <select id="mla-flag" aria-label="Filter by role"><option value="">All MLAs</option><option value="min">Ministers only</option><option value="serious">Serious case (ADR)</option></select>
       </div>
       <div class="mp-src" id="mla-count" style="margin:0 0 .7rem;"></div>
       <div class="mla-grid" id="mla-grid"></div>`;
@@ -168,15 +226,14 @@
         if (pf && s.party !== pf) return false;
         if (df && s.district !== df) return false;
         if (ff === 'min' && !s.minister) return false;
-        if (ff === 'photo' && !(s.photo && s.photo.url)) return false;
         if (ff === 'serious' && !(s.affidavit && s.affidavit.serious)) return false;
         if (!term) return true;
-        return `${s.ac} ${s.name} ${s.person} ${s.party} ${s.district}`.toLowerCase().includes(term);
+        return `${s.ac} ${s.name} ${s.person} ${s.party} ${s.district} ${(s.neva && s.neva.nameBn) || ''}`.toLowerCase().includes(term);
       });
       $('mla-count').textContent = `Showing ${list.length} of ${seats.length} MLAs`;
       $('mla-grid').innerHTML = list.map(s => {
         const av = s.photo && s.photo.url
-          ? `<img class="mla-card-av" src="${esc(s.photo.url)}" alt="" loading="lazy">`
+          ? `<img class="mla-card-av" src="${esc(s.photo.url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
           : `<div class="mla-card-av" aria-hidden="true">${esc(initials(s.person))}</div>`;
         const assets = s.affidavit && s.affidavit.assets != null ? ` · ${shortInr(s.affidavit.assets)}` : '';
         return `<a class="mla-card" href="mla.html?ac=${s.ac}">${av}<div>
