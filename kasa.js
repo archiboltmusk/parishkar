@@ -6415,6 +6415,22 @@ function renderRepPhotos(all){
 }
 
 async function openRepProfile(key){
+  if (window.KasaSlideout && typeof window.KasaSlideout.open === 'function'){
+    const raw = String(key || '');
+    const mAc = raw.match(/^(?:ac|mla):(\d+)$/i);
+    if (mAc){
+      window.KasaSlideout.open('mla.html?ac=' + encodeURIComponent(mAc[1]), { mode: 'wide', title: 'MLA profile' });
+      return;
+    }
+    const mPc = raw.match(/^(?:pc|mp):(.+)$/i);
+    if (mPc){
+      const slug = mPc[1].trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      if (slug){
+        window.KasaSlideout.open('mp.html?state=west-bengal&seat=' + encodeURIComponent(slug), { mode: 'wide', title: 'MP profile' });
+        return;
+      }
+    }
+  }
   await loadWbReps();
   const rep = findRep(key);
   if (!rep) return;

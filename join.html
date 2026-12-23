@@ -71,7 +71,7 @@ if(sessionStorage.getItem("pgt")){
       <button class="lang-btn" data-lang="bn" onclick="setLang('bn')">বাংলা</button>
       <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिं</button>
     </div>
-    <a href="kasa.html" class="nav-cta">Report →</a>
+    <a href="kasa.html" class="nav-cta" target="_top">Report →</a>
     <button class="nav-cmd" onclick="document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true}))" aria-label="Open command palette" title="⌘K">⌘K</button>
     <div class="nav-mob">
       <button class="nav-toggle" id="navToggle" onclick="toggleMenu()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDropdown">
@@ -79,7 +79,7 @@ if(sessionStorage.getItem("pgt")){
       </button>
       <div class="nav-dropdown" id="navDropdown">
         <a href="index.html" class="nd-item">Home <span class="nd-arrow">→</span></a>
-        <a href="kasa.html" class="nd-item">Parishkar <span class="nd-arrow">→</span></a>
+        <a href="kasa.html" class="nd-item" target="_top">Parishkar <span class="nd-arrow">→</span></a>
         <a href="blueprint.html" class="nd-item">Blueprint <span class="nd-arrow">→</span></a>
         <a href="data.html" class="nd-item">Data <span class="nd-arrow">→</span></a>
         <a href="join.html" class="nd-item nd-active">Join <span class="nd-arrow">→</span></a>
@@ -278,7 +278,7 @@ if(sessionStorage.getItem("pgt")){
   </div>
   <div class="ft-mid">West Bengal, India · 23.33°N 86.37°E</div>
   <div class="ft-links">
-    <a href="kasa.html">Report a Problem</a>
+    <a href="kasa.html" target="_top">Report a Problem</a>
     <a href="blueprint.html">The Blueprint</a>
     <a href="demands.html">Demands</a>
     <a href="data.html">Ground Truth</a>

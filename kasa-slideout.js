@@ -102,6 +102,12 @@
         var loc = frame.contentWindow && frame.contentWindow.location;
         if (loc && loc.origin === location.origin) {
           var next = loc.pathname + loc.search + loc.hash;
+          var lowPath = (loc.pathname || "").toLowerCase();
+          if (lowPath.endsWith("/kasa.html") || lowPath.endsWith("/index.html") || lowPath === "/kasa.html" || lowPath === "/index.html") {
+            close();
+            if (location.href !== loc.href) location.href = next;
+            return;
+          }
           if (next && next !== "about:blank" && next !== openUrl) {
             openUrl = next;
             fullLink.href = next;
