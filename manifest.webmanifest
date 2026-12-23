@@ -5,8 +5,8 @@
   "start_url": "kasa.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0a0805",
-  "theme_color": "#0a0805",
+  "background_color": "#ffffff",
+  "theme_color": "#DC2626",
   "lang": "en",
   "icons": [
     {
