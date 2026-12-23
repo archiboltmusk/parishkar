@@ -7910,6 +7910,15 @@ init();
   function setSideActive(mode){
     window.KasaSide = { close: closeSide, open: openSide };
 
+  const mapRailLink = document.querySelector('.k-nav-links a[href="kasa.html"]');
+  if (mapRailLink){
+    mapRailLink.addEventListener('click', e => {
+      if (window.innerWidth >= 900){
+        e.preventDefault();
+        openSide('places', mapRailLink);
+      }
+    });
+  }
   document.querySelectorAll('.k-nav-links a[data-side]').forEach(a => {
       a.classList.toggle('k-side-active', a.dataset.side === mode);
     });
@@ -8130,6 +8139,49 @@ init();
     footEl.innerHTML = `<a class="k-side-cta" href="ward.html">Open full ward dashboard →</a>`;
   }
 
+  function renderPlaces(){
+    drawer.classList.remove('k-side-wide');
+    document.body.classList.remove('k-side-lb-open');
+    titleEl.textContent = 'Choose your place';
+    subEl.textContent = 'Each place has its own map, wards and officials.';
+    const cur = (window.KasaPlaces && KasaPlaces.current) || 'purulia';
+    const items = [
+      { key: 'purulia', name: 'Purulia', sub: 'Purulia Municipality · 23 wards & 20 blocks', center: MAP_CENTER, zoom: MAP_ZOOM },
+      { key: 'kolkata', name: 'Kolkata', sub: 'Kolkata Municipal Corporation · KMC wards', center: [88.3639, 22.5726], zoom: 11 },
+      { key: 'bengal', name: 'All West Bengal', sub: 'Statewide districts & municipalities', center: [87.85, 23.85], zoom: 7 }
+    ];
+    const checkSvg = '<svg class="k-pl-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    bodyEl.innerHTML = `<div class="k-pl-list">${items.map(it => {
+      const on = cur === it.key || (it.key === 'purulia' && (!cur || cur === 'town'));
+      return `<button type="button" class="k-pl-item${on ? ' is-active' : ''}" data-pl-key="${it.key}" data-pl-lng="${it.center[0]}" data-pl-lat="${it.center[1]}" data-pl-zoom="${it.zoom}">
+        <span class="k-pl-text"><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span>
+        ${on ? checkSvg : ''}
+      </button>`;
+    }).join('')}</div>
+    <div class="k-pl-div"></div>
+    <a class="k-pl-add" href="add-town.html">
+      <b>Add your town or municipality →</b>
+      <small>Not listed yet? Send a ward map and we'll add it after review.</small>
+    </a>`;
+    const ver = window.PARISHKAR_VERSION && window.PARISHKAR_VERSION.version;
+    footEl.innerHTML = `<a class="k-pl-ver" href="changelog.html#done">What's new${ver ? ' in v' + esc(ver) : ''}</a>`;
+    bodyEl.querySelectorAll('[data-pl-key]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.plKey;
+        const lng = parseFloat(btn.dataset.plLng), lat = parseFloat(btn.dataset.plLat), zoom = parseFloat(btn.dataset.plZoom);
+        userMovedMap = true;
+        try {
+          if (window.KasaPlaces){
+            KasaPlaces.current = key;
+            if (key !== 'bengal' && typeof KasaPlaces.remember === 'function') KasaPlaces.remember(key);
+          }
+        } catch {}
+        try { mainMap?.flyTo?.({ center: [lng, lat], zoom, duration: 900 }); } catch {}
+        closeSide();
+      });
+    });
+  }
+
   function openSide(mode, trigger){
     if (activeMode === mode) { closeSide(); return; }
     if (window.KasaSlideout) window.KasaSlideout.close();
@@ -8137,7 +8189,8 @@ init();
     if (dEl && dEl.classList.contains('open')) setDrawer(false);
     if (trigger) lastSideTrigger = trigger;
     activeMode = mode;
-    if (mode === 'communities') renderCommunities();
+    if (mode === 'places') renderPlaces();
+    else if (mode === 'communities') renderCommunities();
     else renderLeaderboard();
     drawer.hidden = false;
     document.body.classList.add('k-side-open');
