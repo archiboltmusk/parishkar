@@ -1534,12 +1534,32 @@ function addLocalLayers(){
     paint: { 'text-color': '#DD3333', 'text-opacity': LABEL_OP(.8), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, below);
 }
 
+function wardGeoWithCounts(){
+  if (!state.wardGeo) return null;
+  const counts = {};
+  for (const r of (state.reports || [])){
+    if (r.status === 'resolved' || r.place) continue;
+    const w = Number(r.ward);
+    if (w) counts[w] = (counts[w] || 0) + 1;
+  }
+  return {
+    type: 'FeatureCollection',
+    features: (state.wardGeo.features || []).map(f => ({
+      ...f,
+      properties: { ...f.properties, openCount: counts[Number(f.properties?.ward)] || 0 }
+    }))
+  };
+}
+
 function addWardLayers(){
   if (!mainMap || !state.wardGeo || mainMap.getSource('wards')) return;
-  mainMap.addSource('wards', { type: 'geojson', data: state.wardGeo });
-  mainMap.addLayer({ id: 'wards-fill', type: 'fill', source: 'wards', paint: { 'fill-color': '#ef4444', 'fill-opacity': .07 } }, 'clusters');
+  mainMap.addSource('wards', { type: 'geojson', data: wardGeoWithCounts() });
+  mainMap.addLayer({ id: 'wards-fill', type: 'fill', source: 'wards', paint: {
+    'fill-color': '#ef4444',
+    'fill-opacity': ['interpolate', ['linear'], ['coalesce', ['get', 'openCount'], 0], 0, 0.03, 1, 0.12, 3, 0.22, 6, 0.34, 12, 0.46]
+  } }, 'clusters');
   mainMap.addLayer({ id: 'wards-selected', type: 'fill', source: 'wards', filter: ['==', ['get', 'ward'], -1],
-    paint: { 'fill-color': '#dc2626', 'fill-opacity': .16 } }, 'clusters');
+    paint: { 'fill-color': '#dc2626', 'fill-opacity': .22 } }, 'clusters');
   mainMap.addLayer({ id: 'wards-line', type: 'line', source: 'wards', paint: { 'line-color': '#dc2626', 'line-opacity': .55, 'line-width': 1.1 } }, 'clusters');
   mainMap.on('click', 'wards-fill', e => {
     if (e.defaultPrevented) return;
@@ -2214,6 +2234,7 @@ function brandName(r){
 function updateMap(){
   if (!mainMap || !mainMap.getSource('reports')) return;
   mainMap.getSource('reports').setData(reportGeoJSON());
+  if (mainMap.getSource('wards') && state.wardGeo) mainMap.getSource('wards').setData(wardGeoWithCounts());
   const sel = p => ['==', ['get', 'ward'], (state.selectedPlace || null) === p ? state.selectedWard ?? -1 : -1];
   if (mainMap.getLayer('wards-selected')) mainMap.setFilter('wards-selected', sel(null));
   for (const slug of Object.keys(window.KasaPlaces?.geo || {})){
