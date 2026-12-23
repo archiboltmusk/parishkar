@@ -197,7 +197,7 @@
       const url = location.href;
       const text = `${s.person} — MLA, ${s.name} (${s.party}), Parishkar Bengal`;
       if (navigator.share) { navigator.share({ title: text, text, url }).catch(() => {}); return; }
-      try { await navigator.clipboard.writeText(url); $('mla-share').textContent = 'Copied ✓'; setTimeout(() => { $('mla-share').textContent = 'Share'; }, 1800); }
+      try { await navigator.clipboard.writeText(url); $('mla-share').textContent = 'Copied'; setTimeout(() => { $('mla-share').textContent = 'Share'; }, 1800); }
       catch (_) { prompt('Copy link:', url); }
     });
   }

@@ -138,7 +138,7 @@
       btn.tabIndex = 0;
       const isOn = set.has(id);
       btn.className = "ku-metoo-btn" + (isOn ? " is-on" : "");
-      btn.textContent = isOn ? "✓ Noted (device)" : "+1 Note locally";
+      btn.innerHTML = isOn ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M20 6 9 17l-5-5"/></svg> Noted (device)' : "+1 Note locally";
       const toggle = (e) => {
         e.stopPropagation();
         e.preventDefault();
@@ -148,7 +148,7 @@
         saveMeToo(cur);
         const nowOn = cur.has(id);
         btn.classList.toggle("is-on", nowOn);
-        btn.textContent = nowOn ? "✓ Noted (device)" : "+1 Note locally";
+        btn.innerHTML = nowOn ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M20 6 9 17l-5-5"/></svg> Noted (device)' : "+1 Note locally";
         showToast(nowOn ? "Saved locally on this device" : "Removed local note");
       };
       btn.addEventListener("click", toggle);
@@ -184,7 +184,7 @@
       meTooBtn.type = "button";
       const on = set.has(idAttr);
       meTooBtn.className = "ku-btn ku-btn-primary" + (on ? " is-on" : "");
-      meTooBtn.textContent = on ? "✓ Confirmed (+1)" : "+1 Me Too";
+      meTooBtn.innerHTML = on ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M20 6 9 17l-5-5"/></svg> Confirmed (+1)' : "+1 Me Too";
       meTooBtn.addEventListener("click", () => {
         const cur = loadMeToo();
         if (cur.has(idAttr)) cur.delete(idAttr);
@@ -192,7 +192,7 @@
         saveMeToo(cur);
         const nowOn = cur.has(idAttr);
         meTooBtn.classList.toggle("is-on", nowOn);
-        meTooBtn.textContent = nowOn ? "✓ Confirmed (+1)" : "+1 Me Too";
+        meTooBtn.innerHTML = nowOn ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M20 6 9 17l-5-5"/></svg> Confirmed (+1)' : "+1 Me Too";
         showToast(nowOn ? "Confirmed on this device!" : "Removed confirmation");
       });
       bar.appendChild(meTooBtn);

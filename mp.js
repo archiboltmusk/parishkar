@@ -33,7 +33,7 @@
       e.preventDefault();
       var url = location.href;
       if (navigator.share) navigator.share({ title: currentMpName, url: url }).catch(function () {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { share.textContent = 'Link copied ✓'; }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { share.textContent = 'Link copied'; }).catch(function () {});
     }
   });
 
