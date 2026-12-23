@@ -856,6 +856,8 @@ html[data-theme="dark"] body[data-app-layout] .k-side-drawer {
     top: 0 !important;
     bottom: 0 !important;
     left: 48px !important;
+    transform: none !important;
+    animation: none !important;
     width: 372px !important;
     max-width: calc(100vw - 48px) !important;
     height: 100dvh !important;
@@ -916,21 +918,36 @@ body[data-app-layout] #k-sheet a.k-dir:hover {
 }
 
 /* Clean sticky bottom bar: white outlined Flag button + green Verify Cleanup */
+body[data-app-layout] #k-sheet .k-sheet-body {
+  padding-bottom: 1.5rem !important;
+  overscroll-behavior: contain !important;
+}
 body[data-app-layout] #k-sheet .k-sheet-foot {
   background: #ffffff !important;
   border-top: 1px solid rgba(17, 24, 39, 0.08) !important;
+  padding: 0.75rem 1rem !important;
+}
+body[data-app-layout] #k-sheet .k-sheet-foot .k-sheet-actions,
+body[data-app-layout] #k-sheet .k-sheet-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
 }
 body[data-app-layout] #k-sheet .k-act-verify {
   background: #16a34a !important;
   border-color: #16a34a !important;
   color: #ffffff !important;
   border-radius: 10px !important;
+  white-space: nowrap !important;
+  padding: 0.65rem 0.9rem !important;
 }
 body[data-app-layout] #k-sheet .k-act-flag {
   background: #ffffff !important;
   border: 1px solid #d1d5db !important;
   color: #374151 !important;
   border-radius: 10px !important;
+  white-space: nowrap !important;
+  padding: 0.65rem 0.9rem !important;
 }
 body[data-app-layout] #k-sheet .k-act-flag:hover {
   border-color: #9ca3af !important;
@@ -1375,4 +1392,23 @@ body[data-app-layout] #k-sheet .nk-org-stack .k-node-vacant .k-node-text small {
 body[data-app-layout] #k-sheet .k-sheet-head {
   background: #ffffff !important;
   border-bottom: 1px solid #f1f5f9 !important;
+}
+
+/* List-view polish: white rounded search input + single non-repeating dropdown arrow */
+body[data-app-layout] .k-list-search {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1.5px solid #d1d5db !important;
+  border-radius: 999px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 13px !important;
+}
+body[data-app-layout] .k-list-search::placeholder {
+  color: #6b7280 !important;
+}
+body[data-app-layout] .k-filter-select,
+body[data-app-layout] #k-sort {
+  background-repeat: no-repeat !important;
+  background-position: right 0.8rem center !important;
+  background-size: 9px 9px !important;
 }

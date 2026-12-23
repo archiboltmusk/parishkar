@@ -6525,7 +6525,14 @@ function openDeepLink(){
     if (CATEGORIES[q.get('category')]) selectCategory(q.get('category'), false);
     return;
   }
-  if (id && state.byId.has(id)) return openSheet(id);
+  if (id && state.byId.has(String(id))){
+    const r = state.byId.get(String(id));
+    openSheet(String(id));
+    if (r && Number.isFinite(Number(r.lat)) && Number.isFinite(Number(r.lng))){
+      mapReady.then(() => mainMap.flyTo({ center: [Number(r.lng), Number(r.lat)], zoom: Math.max(mainMap.getZoom(), 15), duration: 700, essential: true }));
+    }
+    return;
+  }
   // kasa.html?rep=ac:12 — a leader's profile, as shared from it.
   if (/^(ac|pc|rs|min|mla|mp|chair):[\w .-]+$|^zp$/.test(q.get('rep') || '')) return openRepProfile(q.get('rep'));
   const at = (q.get('at') || '').split(',').map(Number);
