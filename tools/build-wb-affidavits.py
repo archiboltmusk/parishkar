@@ -15,7 +15,7 @@ Seats are matched to wb_leaders.json by constituency name; unmatched names are p
 counted in "gaps". Some MyNeta rows are written by obfuscated scripts; they are decoded here.
 Writes places/wb_affidavits.json.
 """
-import difflib, html, json, re, sys, time, unicodedata, urllib.request
+import difflib, html, json, re, subprocess, sys, time, unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'places' / 'wb_affidavits.json'
 SITE = 'https://myneta.info'
 ELECTIONS = {'ac': 'WestBengal2026', 'pc': 'LokSabha2024'}
-UA = {'User-Agent': 'Mozilla/5.0 (compatible; parishkar-bengal data refresh; +https://github.com)'}
+UA = 'Mozilla/5.0 (compatible; parishkar-bengal data refresh; +https://github.com)'
 # MyNeta constituency name -> wb_leaders.json name, where spelling differs beyond case/punctuation.
 ALIAS = {'ac': {'ARAMBAG': 'Arambagh', 'BAGDA': 'Bagdah', 'DABGRAM-FULBARI': 'Dabgram-Phulbari', 'HARISCHANDRAPUR': 'Harishchandrapur',
                 'INDUS': 'Indas', 'JOYNAGAR': 'Jaynagar', 'LABHPUR': 'Labpur', 'MAHISHADAL': 'Mahisadal', 'MONGALKOTE': 'Mangalkot',
@@ -34,14 +34,12 @@ ALIAS = {'ac': {'ARAMBAG': 'Arambagh', 'BAGDA': 'Bagdah', 'DABGRAM-FULBARI': 'Da
 
 def get(url, tries=4):
     for i in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
-                body = r.read().decode('utf-8', 'replace')
+        r = subprocess.run(['curl', '-sSfL', '--max-time', '90', '-A', UA, url], capture_output=True, text=True)
+        if r.returncode == 0:
             time.sleep(0.5)  # be polite to myneta.info
-            return body
-        except OSError as e:
-            print(f'retry {i + 1}: {url} ({e})', file=sys.stderr)
-            time.sleep(2 ** i)
+            return r.stdout
+        print(f'retry {i + 1}: {url} ({r.stderr.strip() or f"curl exit {r.returncode}"})', file=sys.stderr)
+        time.sleep(2 ** i)
     sys.exit('failed: ' + url)
 
 

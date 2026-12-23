@@ -15,14 +15,14 @@ A field with no matching source is null and listed in "gaps"; nothing is estimat
 Matching is by constituency name (accent and punctuation free); unmatched names are printed.
 Cache: tools/data/.mp-cache (delete to refetch).
 """
-import difflib, hashlib, html, http.client, json, re, sys, time, unicodedata, urllib.parse, urllib.request
+import difflib, hashlib, html, json, re, subprocess, sys, time, unicodedata, urllib.parse
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / 'tools' / 'data' / '.mp-cache'
 OUT = ROOT / 'places' / 'mp'
-UA = {'User-Agent': 'Mozilla/5.0 (compatible; parishkar data refresh; +https://github.com/archiboltmusk/Purulia)'}
+UA = 'Mozilla/5.0 (compatible; parishkar data refresh; +https://github.com/archiboltmusk/Purulia)'
 API = 'https://api.empoweredindian.in/api'
 MPLADS_SITE = 'https://empoweredindian.in/mplads'
 PRS = 'https://prsindia.org'
@@ -32,20 +32,18 @@ MYNETA_LS = 'LokSabha2024'
 
 
 def get(url, tries=4):
-    """Cached GET; retries with backoff. Returns text."""
+    """Cached GET via curl; retries with backoff. Returns text."""
     CACHE.mkdir(parents=True, exist_ok=True)
     f = CACHE / (hashlib.sha1(url.encode()).hexdigest() + '.txt')
     if f.exists(): return f.read_text()
     for i in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
-                body = r.read().decode('utf-8', 'replace')
-            f.write_text(body)
+        r = subprocess.run(['curl', '-sSfL', '--max-time', '90', '-A', UA, url], capture_output=True, text=True)
+        if r.returncode == 0:
+            f.write_text(r.stdout)
             time.sleep(0.3)
-            return body
-        except (OSError, http.client.HTTPException) as e:
-            print(f'retry {i + 1}: {url} ({e})', file=sys.stderr)
-            time.sleep(2 ** i)
+            return r.stdout
+        print(f'retry {i + 1}: {url} ({r.stderr.strip() or f"curl exit {r.returncode}"})', file=sys.stderr)
+        time.sleep(2 ** i)
     sys.exit('failed: ' + url)
 
 

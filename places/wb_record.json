@@ -4,18 +4,18 @@
   "national": {
    "attendance": 85,
    "bills": 0.4,
-   "debates": 21.5,
+   "debates": 21.7,
    "questions": 120
   },
   "state": {
    "attendance": 68,
    "bills": 0.1,
-   "debates": 12.6,
+   "debates": 12.8,
    "questions": 66
   },
-  "to": "2026-08-13"
+  "to": "2026-12-03"
  },
- "checked": "2026-10-08",
+ "checked": "2026-12-23",
  "missing": {
   "prs": [
    "Dum Dum"
@@ -24,7 +24,7 @@
  "pc": {
   "1": {
    "prs": {
-    "attendance": 51,
+    "attendance": 52,
     "bills": 0,
     "debates": 6,
     "questions": 34,
@@ -33,7 +33,7 @@
   },
   "10": {
    "prs": {
-    "attendance": 61,
+    "attendance": 62,
     "bills": 0,
     "debates": 14,
     "questions": 100,
@@ -42,7 +42,7 @@
   },
   "11": {
    "prs": {
-    "attendance": 81,
+    "attendance": 82,
     "bills": 0,
     "debates": 5,
     "questions": 70,
@@ -51,16 +51,16 @@
   },
   "12": {
    "prs": {
-    "attendance": 88,
+    "attendance": 89,
     "bills": 0,
-    "debates": 17,
+    "debates": 18,
     "questions": 74,
     "url": "https://prsindia.org/mptrack/18th-lok-sabha/mahua-moitra"
    }
   },
   "13": {
    "prs": {
-    "attendance": 81,
+    "attendance": 80,
     "bills": 0,
     "debates": 2,
     "questions": 106,
@@ -78,7 +78,7 @@
   },
   "15": {
    "prs": {
-    "attendance": 17,
+    "attendance": 18,
     "bills": 0,
     "debates": 2,
     "questions": 7,
@@ -89,7 +89,7 @@
    "prs": {
     "attendance": 62,
     "bills": 0,
-    "debates": 6,
+    "debates": 7,
     "questions": 26,
     "url": "https://prsindia.org/mptrack/18th-lok-sabha/kakoli-ghosh-dastidar"
    }
@@ -105,9 +105,9 @@
   },
   "19": {
    "prs": {
-    "attendance": 83,
+    "attendance": 86,
     "bills": 0,
-    "debates": 46,
+    "debates": 47,
     "questions": 96,
     "url": "https://prsindia.org/mptrack/18th-lok-sabha/pratima-mondal"
    }
@@ -125,14 +125,14 @@
    "prs": {
     "attendance": 79,
     "bills": 0,
-    "debates": 9,
+    "debates": 10,
     "questions": 74,
     "url": "https://prsindia.org/mptrack/18th-lok-sabha/bapi-haldar"
    }
   },
   "21": {
    "prs": {
-    "attendance": 28,
+    "attendance": 29,
     "bills": 0,
     "debates": 4,
     "questions": 69,
@@ -143,14 +143,14 @@
    "prs": {
     "attendance": 84,
     "bills": 0,
-    "debates": 12,
+    "debates": 13,
     "questions": 107,
     "url": "https://prsindia.org/mptrack/18th-lok-sabha/sayani-ghosh"
    }
   },
   "23": {
    "prs": {
-    "attendance": 28,
+    "attendance": 29,
     "bills": 0,
     "debates": 2,
     "questions": 135,
@@ -177,7 +177,7 @@
   },
   "26": {
    "prs": {
-    "attendance": 58,
+    "attendance": 60,
     "bills": 0,
     "debates": 8,
     "questions": 62,
@@ -186,7 +186,7 @@
   },
   "27": {
    "prs": {
-    "attendance": 75,
+    "attendance": 74,
     "bills": 0,
     "debates": 25,
     "questions": 72,
@@ -195,7 +195,7 @@
   },
   "28": {
    "prs": {
-    "attendance": 45,
+    "attendance": 46,
     "bills": 0,
     "debates": 5,
     "questions": 117,
@@ -204,7 +204,7 @@
   },
   "29": {
    "prs": {
-    "attendance": 65,
+    "attendance": 66,
     "bills": 0,
     "debates": 13,
     "questions": 27,
@@ -240,7 +240,7 @@
   },
   "32": {
    "prs": {
-    "attendance": 8,
+    "attendance": 9,
     "bills": 0,
     "debates": 0,
     "questions": 97,
@@ -249,7 +249,7 @@
   },
   "33": {
    "prs": {
-    "attendance": 81,
+    "attendance": 82,
     "bills": 0,
     "debates": 18,
     "questions": 44,
@@ -258,7 +258,7 @@
   },
   "34": {
    "prs": {
-    "attendance": 79,
+    "attendance": 80,
     "bills": 0,
     "debates": 31,
     "questions": 53,
@@ -267,7 +267,7 @@
   },
   "35": {
    "prs": {
-    "attendance": 71,
+    "attendance": 72,
     "bills": 0,
     "debates": 2,
     "questions": 43,
@@ -276,7 +276,7 @@
   },
   "36": {
    "prs": {
-    "attendance": 45,
+    "attendance": 46,
     "bills": 0,
     "debates": 2,
     "questions": 24,
@@ -321,7 +321,7 @@
   },
   "40": {
    "prs": {
-    "attendance": 64,
+    "attendance": 62,
     "bills": 0,
     "debates": 0,
     "questions": 6,
@@ -384,7 +384,7 @@
   },
   "9": {
    "prs": {
-    "attendance": 72,
+    "attendance": 73,
     "bills": 0,
     "debates": 13,
     "questions": 68,
