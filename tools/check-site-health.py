@@ -41,10 +41,16 @@ def main() -> int:
                 errors.append(f"sw.js: missing SHELL asset -> {item}")
 
     bn_short_re = re.compile(r"বাং(?![\u0980-\u09FF])")
+    font_sheet_re = re.compile(r'<link[^>]+href="https://fonts\.googleapis\.com/css2\?[^"]*"[^>]*>', re.I)
     for p in html_files:
         raw = p.read_text(encoding="utf-8", errors="replace")
         if bn_short_re.search(raw):
             errors.append(f"{p.name}: abbreviated 'বাং' toggle label (use 'বাংলা')")
+        font_links = font_sheet_re.findall(raw)
+        if len(font_links) != 1:
+            errors.append(f"{p.name}: expected 1 Google Fonts stylesheet link, found {len(font_links)}")
+        elif "Noto+Sans+Bengali" not in font_links[0] or "Noto+Sans+Devanagari" not in font_links[0]:
+            errors.append(f"{p.name}: Google Fonts link missing Noto Sans Bengali/Devanagari")
 
     if errors:
         print(f"FAIL ({len(errors)} issue(s)):")
@@ -52,7 +58,7 @@ def main() -> int:
             print("  -", e)
         return 1
 
-    print(f"OK: {len(html_files)} HTML pages verified (0 broken links, 100% shell & theme coverage, 0 abbreviated 'বাং' labels, sw.js valid).")
+    print(f"OK: {len(html_files)} HTML pages verified (0 broken links, 100% shell, theme & Indic font coverage, 0 abbreviated 'বাং' labels, sw.js valid).")
     return 0
 
 
