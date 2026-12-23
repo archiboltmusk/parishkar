@@ -170,8 +170,8 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
     }));
   } catch (e) {}
 
-  // Reports per day: 7, 30, 90, 180 days or all time (toggle on the card)
-  let days = [], range = 30;
+  // Reports per day or cumulative open backlog: 7, 30, 90, 180 days or all time
+  let days = [], range = 30, chartSeries = 'filed';
   const fmt = d => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
   function buildDays(n){
     days = [];
@@ -180,48 +180,80 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
       const earliest = all.length ? Math.min(...all.map(r => Date.parse(r.created_at)).filter(Number.isFinite)) : now - 29 * DAY;
       span = Math.max(7, Math.min(730, Math.floor((now - earliest) / DAY) + 1));
     }
-    for (let i = span - 1; i >= 0; i--){ const d = now - i * DAY; days.push({ key: dayKey(d), date: new Date(d), n: 0 }); }
+    for (let i = span - 1; i >= 0; i--){
+      const d = now - i * DAY;
+      const endOfDay = d + DAY - 1;
+      days.push({ key: dayKey(d), date: new Date(d), n: 0, backlog: 0, endMs: endOfDay });
+    }
     const byKey = Object.fromEntries(days.map(d => [d.key, d]));
     all.forEach(r => { const d = byKey[dayKey(r.created_at)]; if (d) d.n++; });
+    // Cumulative open backlog at end of each day from real created_at / resolved_at dates
+    const parsed = all.map(r => ({
+      c: Date.parse(r.created_at),
+      res: r.status === 'resolved' && r.resolved_at ? Date.parse(r.resolved_at) : Infinity
+    })).filter(x => Number.isFinite(x.c));
+    for (const d of days){
+      let count = 0;
+      for (const x of parsed){
+        if (x.c <= d.endMs && x.res > d.endMs) count++;
+      }
+      d.backlog = count;
+    }
+    const label = chartSeries === 'backlog' ? 'Open backlog' : 'Reports filed';
     document.getElementById('an-chart-sub').textContent = n === 0
-      ? `All time (${span} days), all categories.`
-      : `Last ${n} days, all categories.`;
-    document.getElementById('an-chart-table').innerHTML = `<table class="an-table"><thead><tr><th>Day</th><th class="n">Reports</th></tr></thead><tbody>${
-      days.map(d => `<tr><td>${fmt(d.date)}</td><td class="n">${d.n}</td></tr>`).join('')}</tbody></table>`;
+      ? `${label} — all time (${span} days), all categories.`
+      : `${label} — last ${n} days, all categories.`;
+    document.getElementById('an-chart-table').innerHTML = `<table class="an-table"><thead><tr><th>Day</th><th class="n">${chartSeries === 'backlog' ? 'Open backlog' : 'Reports'}</th></tr></thead><tbody>${
+      days.map(d => `<tr><td>${fmt(d.date)}</td><td class="n">${chartSeries === 'backlog' ? d.backlog : d.n}</td></tr>`).join('')}</tbody></table>`;
   }
 
   const chart = document.getElementById('an-chart');
   const tip = document.getElementById('an-tip');
   function drawChart(){
     chart.querySelector('svg')?.remove();
-    const W = chart.clientWidth, H = chart.clientHeight, padL = 28, padB = 22, padT = 6;
-    const max = Math.max(1, ...days.map(d => d.n));
+    const W = chart.clientWidth, H = chart.clientHeight, padL = 34, padB = 22, padT = 8;
+    const valOf = d => chartSeries === 'backlog' ? d.backlog : d.n;
+    const max = Math.max(1, ...days.map(valOf));
     const step = max <= 4 ? 1 : Math.ceil(max / 4);
     const top = Math.ceil(max / step) * step;
     const iw = W - padL, ih = H - padB - padT, slot = iw / days.length, bw = Math.max(2, slot - 2);
     const y = v => padT + ih - (v / top) * ih;
-    const barFill = getComputedStyle(document.documentElement).getPropertyValue('--pk-accent').trim() || '#1D4ED8';
+    const accent = chartSeries === 'backlog' ? '#dc2626' : (getComputedStyle(document.documentElement).getPropertyValue('--pk-accent').trim() || '#1D4ED8');
     let g = '';
     for (let v = 0; v <= top; v += step){
       g += `<line x1="${padL}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${rgbaCream(v ? .07 : .22)}" stroke-width="1"/>`
          + `<text x="${padL - 6}" y="${y(v) + 3.5}" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="${rgbaCream(.46)}">${v}</text>`;
     }
-    days.forEach((d, i) => {
-      const x = padL + i * slot + 1, h = ih * d.n / top, yt = padT + ih - h, r = Math.min(4, bw / 2, h);
-      if (d.n) g += `<path d="M${x},${padT + ih} V${yt + r} Q${x},${yt} ${x + r},${yt} H${x + bw - r} Q${x + bw},${yt} ${x + bw},${yt + r} V${padT + ih} Z" fill="${barFill}"/>`;
-      g += `<rect class="an-hit" data-i="${i}" x="${padL + i * slot}" y="${padT}" width="${slot}" height="${ih}" fill="transparent"/>`;
-    });
+    if (chartSeries === 'backlog'){
+      const pts = days.map((d, i) => `${(padL + i * slot + slot / 2).toFixed(1)},${y(d.backlog).toFixed(1)}`);
+      const x0 = (padL + slot / 2).toFixed(1), xN = (padL + (days.length - 1) * slot + slot / 2).toFixed(1);
+      g += `<path d="M${x0},${padT + ih} L${pts.join(' L')} L${xN},${padT + ih} Z" fill="rgba(220,38,38,0.12)"/>`;
+      g += `<polyline points="${pts.join(' ')}" fill="none" stroke="${accent}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      days.forEach((d, i) => {
+        g += `<rect class="an-hit" data-i="${i}" x="${padL + i * slot}" y="${padT}" width="${slot}" height="${ih}" fill="transparent"/>`;
+      });
+    } else {
+      days.forEach((d, i) => {
+        const x = padL + i * slot + 1, h = ih * d.n / top, yt = padT + ih - h, r = Math.min(4, bw / 2, h);
+        if (d.n) g += `<path d="M${x},${padT + ih} V${yt + r} Q${x},${yt} ${x + r},${yt} H${x + bw - r} Q${x + bw},${yt} ${x + bw},${yt + r} V${padT + ih} Z" fill="${accent}"/>`;
+        g += `<rect class="an-hit" data-i="${i}" x="${padL + i * slot}" y="${padT}" width="${slot}" height="${ih}" fill="transparent"/>`;
+      });
+    }
     [0, (days.length - 1) >> 1, days.length - 1].forEach(i => {
       g += `<text x="${padL + i * slot + slot / 2}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === days.length - 1 ? 'end' : 'middle'}" font-family="JetBrains Mono,monospace" font-size="10" fill="${rgbaCream(.46)}">${fmt(days[i].date)}</text>`;
     });
-    const ariaLbl = range === 0 ? `Reports filed per day across all ${days.length} days` : `Reports filed per day over the last ${range} days`;
+    const ariaLbl = chartSeries === 'backlog'
+      ? `Open backlog across ${days.length} days`
+      : (range === 0 ? `Reports filed per day across all ${days.length} days` : `Reports filed per day over the last ${range} days`);
     chart.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${ariaLbl}">${g}</svg>`);
     chart.querySelectorAll('.an-hit').forEach(el => {
       el.addEventListener('mouseenter', () => {
-        const d = days[+el.dataset.i];
-        tip.textContent = `${fmt(d.date)} · ${d.n} report${d.n === 1 ? '' : 's'}`;
+        const d = days[+el.dataset.i], v = valOf(d);
+        tip.textContent = chartSeries === 'backlog'
+          ? `${fmt(d.date)} · ${v} open`
+          : `${fmt(d.date)} · ${v} report${v === 1 ? '' : 's'}`;
         tip.style.left = (padL + (+el.dataset.i) * slot + slot / 2) + 'px';
-        tip.style.top = y(d.n) + 'px';
+        tip.style.top = y(v) + 'px';
         tip.style.opacity = 1;
       });
       el.addEventListener('mouseleave', () => { tip.style.opacity = 0; });
@@ -235,6 +267,93 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
     document.querySelectorAll('[data-range]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     buildDays(range); drawChart();
   }));
+  document.querySelectorAll('[data-series]').forEach(b => b.addEventListener('click', () => {
+    chartSeries = b.dataset.series;
+    document.querySelectorAll('[data-series]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    buildDays(range); drawChart();
+  }));
+
+  // Inline SVG Ward Choropleth Map (Purulia view)
+  const wmapBox = document.getElementById('an-ward-map');
+  const wmapCard = document.getElementById('an-ward-map-card');
+  if (wmapBox && wmapCard){
+    if (!isPurulia){
+      wmapCard.hidden = true;
+    } else {
+      let wmapMode = 'all', wardGeo = null;
+      const drawWmap = () => {
+        if (!wardGeo || !Array.isArray(wardGeo.features)) return;
+        const counts = new Map();
+        for (const r of open){
+          if (wmapMode === 'missed' && r.waste_type !== 'vehicle_missed') continue;
+          const w = Number(r.ward_no);
+          if (w) counts.set(w, (counts.get(w) || 0) + 1);
+        }
+        const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+        const rankByWard = new Map(sorted.map(([w], i) => [w, i + 1]));
+        const maxOpen = Math.max(1, sorted[0]?.[1] || 1);
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        const items = [];
+        for (const f of wardGeo.features){
+          const rawW = f.properties?.ward ?? f.properties?.ward_no ?? f.properties?.WARD;
+          const w = parseInt(String(rawW || '').replace(/\D/g, ''), 10);
+          const geom = f.geometry;
+          if (!geom || !w) continue;
+          const polys = geom.type === 'MultiPolygon' ? geom.coordinates : geom.type === 'Polygon' ? [geom.coordinates] : [];
+          if (!polys.length) continue;
+          let wx0 = Infinity, wy0 = Infinity, wx1 = -Infinity, wy1 = -Infinity;
+          const rings = [];
+          for (const poly of polys){
+            for (const ring of poly){
+              for (const [x, y] of ring){
+                if (x < minX) minX = x; if (x > maxX) maxX = x;
+                if (y < minY) minY = y; if (y > maxY) maxY = y;
+                if (x < wx0) wx0 = x; if (x > wx1) wx1 = x;
+                if (y < wy0) wy0 = y; if (y > wy1) wy1 = y;
+              }
+              rings.push(ring);
+            }
+          }
+          items.push({ w, rings, cx: (wx0 + wx1) / 2, cy: (wy0 + wy1) / 2 });
+        }
+        const W = 520, H = 340, PAD = 16;
+        const spanX = Math.max(1e-6, maxX - minX), spanY = Math.max(1e-6, maxY - minY);
+        const scale = Math.min((W - PAD * 2) / spanX, (H - PAD * 2) / spanY);
+        const offX = (W - spanX * scale) / 2, offY = (H - spanY * scale) / 2;
+        const px = x => (offX + (x - minX) * scale).toFixed(1);
+        const py = y => (H - offY - (y - minY) * scale).toFixed(1);
+        const colorFor = n => {
+          if (!n) return '#f1f5f9';
+          const r = n / maxOpen;
+          if (r >= 0.75) return '#991b1b';
+          if (r >= 0.5) return '#dc2626';
+          if (r >= 0.25) return '#f87171';
+          return '#fecaca';
+        };
+        const paths = items.map(it => {
+          const n = counts.get(it.w) || 0;
+          const d = it.rings.map(ring => ring.map(([x, y], i) => `${i ? 'L' : 'M'}${px(x)},${py(y)}`).join('') + 'Z').join(' ');
+          return `<a href="ward.html?ward=${it.w}"><title>Ward ${it.w}: ${n} open</title><path d="${d}" fill="${colorFor(n)}" stroke="#ffffff" stroke-width="1"/></a>`;
+        }).join('');
+        const pins = items.map(it => {
+          const rank = rankByWard.get(it.w), n = counts.get(it.w) || 0;
+          if (!rank || rank > 10 || !n) return '';
+          return `<a href="ward.html?ward=${it.w}"><title>Rank #${rank} · Ward ${it.w} (${n} open)</title><circle cx="${px(it.cx)}" cy="${py(it.cy)}" r="10.5" fill="#ffffff" stroke="#111827" stroke-width="1.4"/><text x="${px(it.cx)}" y="${py(it.cy)}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="800" fill="#111827">${rank}</text></a>`;
+        }).join('');
+        wmapBox.innerHTML = `<svg class="an-wmap-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Open reports by Purulia ward">${paths}${pins}</svg>`;
+      };
+      document.querySelectorAll('[data-wmap]').forEach(b => b.addEventListener('click', () => {
+        wmapMode = b.dataset.wmap;
+        document.querySelectorAll('[data-wmap]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        drawWmap();
+      }));
+      fetch('purulia_wards.geojson').then(r => r.ok ? r.json() : null).then(g => {
+        if (!g){ wmapBox.innerHTML = '<div class="an-empty">Ward map unavailable.</div>'; return; }
+        wardGeo = g;
+        drawWmap();
+      }).catch(() => { wmapBox.innerHTML = '<div class="an-empty">Ward map unavailable.</div>'; });
+    }
+  }
 
   const table = (head, rows, empty) => rows.length
     ? `<table class="an-table"><thead><tr>${head}</tr></thead><tbody>${rows.join('')}</tbody></table>`

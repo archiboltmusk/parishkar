@@ -73,6 +73,14 @@
   .an-streak-banner small{display:block;font-size:.8rem;color:var(--text-md,#475569);margin-top:.12rem;}
   .an-n-red{color:#dc2626 !important;}
   .an-n-green{color:#16a34a !important;}
+  .an-chart-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;}
+  .an-wmap-box{margin-top:1rem;background:var(--pk-surface-2,#f8fafc);border:1px solid var(--pk-border,var(--border));border-radius:12px;padding:.75rem;display:flex;justify-content:center;align-items:center;min-height:220px;}
+  .an-wmap-svg{display:block;width:100%;max-width:620px;height:auto;}
+  .an-wmap-svg a path{transition:opacity .15s;cursor:pointer;}
+  .an-wmap-svg a:hover path{opacity:.82;}
+  .an-wmap-legend{display:flex;align-items:center;gap:.5rem;margin-top:.75rem;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--text-md);}
+  .an-wmap-ramp{display:inline-flex;align-items:center;gap:2px;}
+  .an-wmap-ramp i{display:inline-block;width:18px;height:8px;border-radius:2px;}
   @media(min-width:900px){.an-actions{position:sticky;top:60px;z-index:15;padding:.45rem 0;background:linear-gradient(var(--pk-bg,#f8fafc) 75%,transparent);}}
   @media(max-width:600px){.an-tiles{grid-template-columns:1fr 1fr;}.an-tile{padding:1.2rem 1rem;}.an-card{padding:1.1rem 1rem;}.an-table{font-size:.84rem;}.an-table th,.an-table td{padding:.5rem .4rem;}}
 </style>
@@ -101,6 +109,7 @@
       <p class="an-sub">Live from the public record. A problem counts as fixed only when neighbours confirm it on the spot. Reports are residents' allegations, not verified facts.</p>
       <div class="an-actions" role="navigation" aria-label="Analytics sections">
         <a href="#an-activity-card" class="an-pill-btn">Overview</a>
+        <a href="#an-ward-map-card" class="an-pill-btn is-sec">Ward map</a>
         <a href="#an-speed-card" class="an-pill-btn is-sec">Cleanup speed</a>
         <a href="#an-stale-card" class="an-pill-btn is-sec">Backlog</a>
         <a href="#an-wards-card" class="an-pill-btn is-sec">By ward</a>
@@ -141,8 +150,11 @@
 
   <div class="an-grid">
     <section class="an-card an-span">
-      <h2>Reports filed per day</h2>
-      <div class="an-range" role="group" aria-label="Days to show"><button type="button" data-range="7" aria-pressed="false">7d</button><button type="button" data-range="30" aria-pressed="true">30d</button><button type="button" data-range="90" aria-pressed="false">90d</button><button type="button" data-range="180" aria-pressed="false">6m</button><button type="button" data-range="0" aria-pressed="false">All</button></div>
+      <h2>Reports over time</h2>
+      <div class="an-chart-controls">
+        <div class="an-range" role="group" aria-label="Series to show"><button type="button" data-series="filed" aria-pressed="true">Filed per day</button><button type="button" data-series="backlog" aria-pressed="false">Open backlog</button></div>
+        <div class="an-range" role="group" aria-label="Days to show"><button type="button" data-range="7" aria-pressed="false">7d</button><button type="button" data-range="30" aria-pressed="true">30d</button><button type="button" data-range="90" aria-pressed="false">90d</button><button type="button" data-range="180" aria-pressed="false">6m</button><button type="button" data-range="0" aria-pressed="false">All</button></div>
+      </div>
       <p class="an-card-sub" id="an-chart-sub"></p>
       <div class="an-chart" id="an-chart"><div class="an-tip" id="an-tip"></div></div>
       <details class="an-details"><summary>Show as a table</summary><div class="an-table-wrap" id="an-chart-table"></div></details>
@@ -177,6 +189,14 @@
       <h2>Waiting too long</h2>
       <p class="an-card-sub">Unresolved reports by how long they have waited. Each row includes the longer waits.</p>
       <div class="an-table-wrap" id="an-stale"></div>
+    </section>
+
+    <section class="an-card an-span" id="an-ward-map-card">
+      <h2>Open reports by ward</h2>
+      <div class="an-range" role="group" aria-label="Ward map filter"><button type="button" data-wmap="all" aria-pressed="true">All open reports</button><button type="button" data-wmap="missed" aria-pressed="false">Door-to-door missed</button></div>
+      <p class="an-card-sub">Wards numbered 1–10 are ranked by open count. Click any ward to open its scorecard.</p>
+      <div class="an-wmap-box" id="an-ward-map"><div class="pk-skel-stack" style="width:100%"><span class="pk-skel pk-skel-row"></span><span class="pk-skel pk-skel-row"></span></div></div>
+      <div class="an-wmap-legend"><span>Fewer</span><span class="an-wmap-ramp" aria-hidden="true"><i style="background:#f1f5f9"></i><i style="background:#fecaca"></i><i style="background:#f87171"></i><i style="background:#dc2626"></i><i style="background:#991b1b"></i></span><span>More</span></div>
     </section>
 
     <section class="an-card an-span" id="an-wards-card">
