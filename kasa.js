@@ -2196,36 +2196,72 @@ class PlaceFindControl {
     this._list = this._box.querySelector('.k-find-list');
     this._input.placeholder = t('map_find');
     this._input.setAttribute('aria-label', t('map_find'));
-    this._input.addEventListener('focus', () => loadFindIndex());
+    this._onOutside = e => { if (this._box && !this._box.contains(e.target)) this._hide(); };
+    document.addEventListener('pointerdown', this._onOutside);
+    this._input.addEventListener('focus', () => { loadFindIndex(); this._render(); });
     this._input.addEventListener('input', () => this._render());
     this._input.addEventListener('keydown', e => {
       if (e.key === 'Enter' && this._found?.length) this._go(this._found[0]);
-      if (e.key === 'Escape') { this._input.value = ''; this._render(); }
+      if (e.key === 'Escape') { this._input.value = ''; this._hide(); this._input.blur(); }
     });
     this._list.addEventListener('click', e => {
+      const wb = e.target.closest('button[data-ward]');
+      if (wb) {
+        const w = Number(wb.dataset.ward);
+        this._input.value = '';
+        this._hide();
+        selectWard(w);
+        return;
+      }
       const b = e.target.closest('button[data-i]');
       if (b) this._go(this._found[Number(b.dataset.i)]);
     });
     return this._box;
   }
-  onRemove(){ this._box.remove(); }
+  onRemove(){
+    if (this._onOutside) document.removeEventListener('pointerdown', this._onOutside);
+    this._box.remove();
+  }
+  _hide(){
+    this._list.hidden = true;
+    this._found = [];
+  }
+  _foot(){
+    return '<li class="k-find-foot"><span>Press <kbd>/</kbd> to search</span><span><kbd>Esc</kbd> to close</span></li>';
+  }
   async _render(){
     const q = this._input.value.trim().toLowerCase();
-    if (!q){ this._list.hidden = true; this._found = []; return; }
+    if (!q){
+      this._found = [];
+      const top = Object.values(wardStats())
+        .filter(s => s.open > 0)
+        .sort((a, b) => b.open - a.open || b.fake - a.fake || a.ward - b.ward)
+        .slice(0, 5);
+      const rows = top.length
+        ? top.map(s => {
+            const c = state.wards[s.ward]?.councillor_name;
+            const sub = c ? `<small class="k-find-sub">${esc(c)}</small>` : '';
+            return `<li><button type="button" class="k-find-ward-btn" data-ward="${s.ward}"><span class="k-find-ward-meta"><b>${esc(t('acc_ward', { n: s.ward }))}</b>${sub}</span><span class="k-find-open">${s.open}</span></button></li>`;
+          }).join('')
+        : `<li class="k-find-none">${esc(t('lb_all_clear'))}</li>`;
+      this._list.innerHTML = `<li class="k-find-head">Most open reports</li>${rows}${this._foot()}`;
+      this._list.hidden = false;
+      return;
+    }
     const seq = this._seq = (this._seq || 0) + 1;
     const index = await loadFindIndex();
     if (seq !== this._seq) return;
     this._found = index.filter(x => x.name.toLowerCase().includes(q)).slice(0, 12);
     const label = { town: 'map_find_town', district: 'map_find_district', block: 'map_find_block' };
-    this._list.innerHTML = this._found.length
+    const rows = this._found.length
       ? this._found.map((x, i) => `<li><button type="button" data-i="${i}"><b>${esc(x.name)}</b> <span>${esc(x.kind === 'block' ? x.district : t(label[x.kind]))}</span></button></li>`).join('')
       : `<li class="k-find-none">${esc(t('map_find_none'))}</li>`;
+    this._list.innerHTML = rows + this._foot();
     this._list.hidden = false;
   }
   async _go(x){
     this._input.value = '';
-    this._list.hidden = true;
-    this._found = [];
+    this._hide();
     const b = x.box || await KasaPlaces.boxOf(x.key);
     if (!b || !mainMap) return;
     userMovedMap = true;

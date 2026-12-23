@@ -288,7 +288,8 @@
         var t = e.target;
         var tag = t && t.tagName ? t.tagName.toLowerCase() : "";
         if (tag === "input" || tag === "textarea" || tag === "select" || (t && t.isContentEditable)) return;
-        var inp = document.getElementById("k-place-search") || document.getElementById("k-list-search");
+        var findInp = document.querySelector(".k-find-input");
+        var inp = (findInp && findInp.offsetParent !== null) ? findInp : (document.getElementById("k-place-search") || document.getElementById("k-list-search"));
         if (inp) {
           e.preventDefault();
           inp.focus();
@@ -296,7 +297,7 @@
         }
       } else if (e.key === "Escape") {
         var a = document.activeElement;
-        if (a && (a.id === "k-place-search" || a.id === "k-list-search")) a.blur();
+        if (a && (a.id === "k-place-search" || a.id === "k-list-search" || a.classList.contains("k-find-input"))) a.blur();
       }
     });
   }
