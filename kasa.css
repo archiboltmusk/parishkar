@@ -1220,3 +1220,36 @@ body.k-sheet-open .k-ward-card{display:none!important;}
 .k-ward-card.is-preview .k-ward-title{font-size:1.05rem;}
 .k-ward-card.is-preview .k-ward-nums{margin-top:.4rem;font-size:11px;}
 .k-ward-card.is-pinned,body[data-app-layout] .k-ward-card.is-pinned{border-color:var(--amber,#dc2626)!important;}
+
+/* NammaKasa-inspired colored dot indicators on severity/status pills + live-count filter CTA */
+#k-filter-bar{overscroll-behavior:contain;}
+#k-filter-severity[data-sev="minor"],#k-filter-severity[data-sev="severe"],#k-filter-severity[data-sev="critical"],
+#k-filter-status[data-status="open"],#k-filter-status[data-status="claimed"],#k-filter-status[data-status="resolved"]{
+  padding-left:1.75rem!important;
+  background-repeat:no-repeat!important;
+  background-position:.7rem center!important;
+  background-size:9px 9px!important;
+}
+#k-filter-severity[data-sev="minor"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%23f59e0b'/%3E%3C/svg%3E")!important;}
+#k-filter-severity[data-sev="severe"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%23ef4444'/%3E%3C/svg%3E")!important;}
+#k-filter-severity[data-sev="critical"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%23991b1b'/%3E%3C/svg%3E")!important;}
+#k-filter-status[data-status="open"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%23dc2626'/%3E%3C/svg%3E")!important;}
+#k-filter-status[data-status="claimed"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%23f59e0b'/%3E%3C/svg%3E")!important;}
+#k-filter-status[data-status="resolved"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%2316a34a'/%3E%3C/svg%3E")!important;}
+.k-filter-apply{
+  display:none;
+  width:100%;
+  margin-top:.35rem;
+  padding:.65rem 1rem;
+  border:0;
+  border-radius:10px;
+  background:#0f172a;
+  color:#ffffff;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background .15s ease,opacity .15s ease;
+}
+.k-map-topbar.k-filters-open .k-filter-apply{display:block;}
+.k-filter-apply:hover:not(:disabled){background:#1e293b;}
+.k-filter-apply.is-empty,.k-filter-apply:disabled{background:#9ca3af;color:#f9fafb;cursor:not-allowed;}

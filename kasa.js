@@ -1247,6 +1247,17 @@ function renderFilterCount(){
   const el = document.getElementById('k-filter-count');
   el.textContent = n;
   el.hidden = !n;
+  const sevEl = document.getElementById('k-filter-severity');
+  if (sevEl) sevEl.dataset.sev = f.severity || '';
+  const stEl = document.getElementById('k-filter-status');
+  if (stEl) stEl.dataset.status = f.status || '';
+  const applyEl = document.getElementById('k-filter-apply');
+  if (applyEl){
+    const count = filtered().length;
+    applyEl.textContent = count === 0 ? 'No reports match' : `Show ${count} ${count === 1 ? 'report' : 'reports'}`;
+    applyEl.classList.toggle('is-empty', count === 0);
+    applyEl.disabled = count === 0;
+  }
 }
 
 /* Everything that isn't the map (intro, stats, wards, representatives, footer) lives in this drawer. */
@@ -7070,7 +7081,17 @@ function wireUI(){
     const bar = document.querySelector('.k-map-topbar');
     const open = bar.classList.toggle('k-filters-open');
     e.currentTarget.setAttribute('aria-expanded', String(open));
+    renderFilterCount();
   });
+  const filterApplyBtn = document.getElementById('k-filter-apply');
+  if (filterApplyBtn){
+    filterApplyBtn.addEventListener('click', () => {
+      const bar = document.querySelector('.k-map-topbar');
+      if (bar) bar.classList.remove('k-filters-open');
+      const tog = document.getElementById('k-filter-toggle');
+      if (tog) tog.setAttribute('aria-expanded', 'false');
+    });
+  }
   document.getElementById('k-nearby-btn').addEventListener('click', () => {
     if (state.nearbyOnly) {
       state.nearbyOnly = false;
