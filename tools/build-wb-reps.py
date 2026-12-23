@@ -100,7 +100,9 @@ json.dump({'checked': date.today().isoformat(), 'source': 'https://empoweredindi
 
 # ── Ministers ──
 raw = get('https://en.wikipedia.org/w/index.php?action=raw&title=' + urllib.parse.quote(MIN_PAGE.replace(' ', '_')))
-table = raw[raw.index('== Council of Ministers =='):]
+m_hdr = re.search(r'^==\s*(?:List of Ministers|Council of Ministers)\s*==', raw, re.M)
+if not m_hdr: sys.exit('ministers heading not found')
+table = raw[m_hdr.start():]
 table = table[:table.index('\n|}')]
 ac_by_name = {norm(v['person']): k for k, v in leaders['ac'].items()}
 ministers, rank, ports = [], 'cm', []

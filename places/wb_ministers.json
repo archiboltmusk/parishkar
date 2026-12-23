@@ -1,5 +1,5 @@
 {
-"checked": "2026-09-30",
+"checked": "2026-12-23",
 "source": "https://en.wikipedia.org/wiki/Suvendu_Adhikari_ministry",
 "ministers": [
 {
@@ -119,8 +119,8 @@
 "name": "Jagannath Chattopadhyay",
 "rank": "cabinet",
 "portfolios": [
-"Higher Education and Technical Education",
-"Training & Skill Development"
+"Higher Education",
+"Technical Education, Training & Skill Development"
 ],
 "ac": 285
 },
@@ -162,7 +162,7 @@
 "rank": "cabinet",
 "portfolios": [
 "Public Health Engineering",
-"Public Works"
+"Public Works Department (PWD)"
 ],
 "ac": 282
 },
@@ -241,7 +241,7 @@
 "name": "Nadiar Chand Bouri",
 "rank": "mos",
 "portfolios": [
-"Public Works",
+"Public Works Department (PWD)",
 "Backward Classes Welfare"
 ],
 "ac": 245
@@ -277,7 +277,7 @@
 "rank": "mos",
 "portfolios": [
 "Parliamentary Affairs",
-"Urban Development"
+"Urban Development and Municipal Affairs"
 ],
 "ac": 170
 },
