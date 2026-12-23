@@ -7,35 +7,145 @@
 <title>Poster — Parishkar</title>
 <meta name="description" content="A printable A4 poster for a ward or block of Purulia, with a QR code that opens the report camera and the area's public page.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23DD3333' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23DD3333' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23DD3333'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1D70B8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%231D70B8' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%231D70B8' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%231D70B8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <script src="bug-report.js"></script>
 <style>
   @page{size:A4;margin:0;}
+  :root{
+    --p-bg:#f4f7fb;
+    --p-surface:rgba(255,255,255,.82);
+    --p-solid:#ffffff;
+    --p-ink:#0b0c0c;
+    --p-muted:#505a5f;
+    --p-border:rgba(11,12,12,.14);
+    --p-accent:#1D70B8;
+    --p-sans:'Plus Jakarta Sans','Noto Sans Bengali','Noto Sans Devanagari',system-ui,-apple-system,sans-serif;
+    --p-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --p-bg:#0b1120;
+      --p-surface:rgba(15,23,42,.78);
+      --p-solid:#111827;
+      --p-ink:#f1f5f9;
+      --p-muted:#94a3b8;
+      --p-border:rgba(255,255,255,.14);
+      --p-accent:#60A5FA;
+    }
+  }
+  :root[data-theme="dark"]{
+    --p-bg:#0b1120;
+    --p-surface:rgba(15,23,42,.78);
+    --p-solid:#111827;
+    --p-ink:#f1f5f9;
+    --p-muted:#94a3b8;
+    --p-border:rgba(255,255,255,.14);
+    --p-accent:#60A5FA;
+  }
   *{box-sizing:border-box;}
-  body{margin:0;background:#e8e2d6;font-family:'Noto Sans Bengali','Noto Sans',system-ui,sans-serif;color:#111;}
-  .bar{max-width:210mm;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;}
-  .bar select,.bar button{font:inherit;padding:6px 10px;}
-  .sheet{width:210mm;min-height:297mm;margin:0 auto 24px;background:#fff;padding:16mm 14mm;display:flex;flex-direction:column;gap:8mm;}
-  h1{font-size:30pt;line-height:1.2;margin:0;}
-  .en{font-size:15pt;color:#333;margin:0;}
-  .place{font-size:20pt;font-weight:700;border-left:6px solid #1D70B8;padding-left:10px;}
+  body{margin:0;background:var(--p-bg);font-family:var(--p-sans);color:#111;}
+  .bar{
+    max-width:210mm;
+    margin:16px auto;
+    padding:12px 16px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    font-size:14px;
+    color:var(--p-ink);
+    background:var(--p-surface);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--p-border);
+    border-radius:16px;
+  }
+  .bar label{font-weight:600;color:var(--p-ink);}
+  .bar select{
+    font:inherit;
+    min-height:44px;
+    padding:8px 12px;
+    border-radius:10px;
+    border:1px solid var(--p-border);
+    background:var(--p-solid);
+    color:var(--p-ink);
+  }
+  .bar select:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;border-color:#1D70B8;}
+  .bar button{
+    font:600 14px/1 var(--p-sans);
+    min-height:44px;
+    padding:0 20px;
+    border-radius:999px;
+    border:1px solid #1D70B8;
+    background:#1D70B8;
+    color:#ffffff;
+    cursor:pointer;
+    transition:background .15s,border-color .15s;
+  }
+  .bar button:hover{background:#155a96;border-color:#155a96;}
+  .bar button:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
+  .bar a{
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    padding:0 16px;
+    border-radius:999px;
+    border:1px solid var(--p-border);
+    background:var(--p-solid);
+    color:var(--p-accent);
+    font-weight:600;
+    text-decoration:none;
+    margin-left:auto;
+  }
+  .bar a:hover{border-color:var(--p-accent);}
+  .bar a:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
+  .sheet{
+    width:210mm;
+    min-height:297mm;
+    margin:0 auto 28px;
+    background:#ffffff;
+    color:#111111;
+    padding:16mm 14mm;
+    display:flex;
+    flex-direction:column;
+    gap:8mm;
+    border-radius:12px;
+    box-shadow:0 12px 32px rgba(11,12,12,.14);
+  }
+  h1{font-size:30pt;line-height:1.2;margin:0;color:#111111;letter-spacing:-.02em;}
+  .en{font-size:15pt;color:#333333;margin:0;}
+  .place{font-size:20pt;font-weight:700;border-left:6px solid #1D70B8;padding-left:10px;color:#111111;}
   .qrs{display:grid;grid-template-columns:1fr 1fr;gap:10mm;}
-  .qr{text-align:center;border:2px solid #111;border-radius:6px;padding:6mm;min-width:0;overflow-wrap:anywhere;}
+  .qr{text-align:center;border:2px solid #111111;border-radius:10px;padding:6mm;min-width:0;overflow-wrap:anywhere;background:#ffffff;}
   .qr svg{width:100%;height:auto;}
-  .qr b{display:block;font-size:15pt;margin-top:3mm;}
-  .qr small{font-size:10pt;color:#444;word-break:break-all;}
-  ol{font-size:14pt;margin:0;padding-left:1.4em;line-height:1.6;}
-  .foot{margin-top:auto;font-size:10pt;color:#444;border-top:1px solid #ccc;padding-top:4mm;}
-  @media print{body{background:#fff;}.bar,[class^="br-"]{display:none !important;}.sheet{margin:0;}}
-  @media(max-width:220mm){.sheet{width:100%;min-height:auto;padding:16px;}.qrs{grid-template-columns:1fr;}}
+  .qr b{display:block;font-size:15pt;margin-top:3mm;color:#111111;}
+  .qr small{font-family:var(--p-mono);font-size:9.5pt;color:#444444;word-break:break-all;}
+  ol{font-size:14pt;margin:0;padding-left:1.4em;line-height:1.6;color:#111111;}
+  .foot{margin-top:auto;font-size:10pt;color:#444444;border-top:1px solid #cccccc;padding-top:4mm;}
+  @media print{
+    body{background:#ffffff !important;}
+    .bar,.ps-hub-bar,.ps-topbar,nav,[class^="br-"]{display:none !important;}
+    .sheet{margin:0;border-radius:0;box-shadow:none;}
+  }
+  @media(max-width:220mm){
+    .bar{margin:12px;}
+    .sheet{width:auto;margin:0 12px 24px;min-height:auto;padding:20px;}
+    .qrs{grid-template-columns:1fr;}
+  }
 </style>
   <link rel="stylesheet" href="site-shell.css">
 </head>
 <body>
 <div class="bar">
-  <label>Area <select id="pa"></select></label>
-  <button type="button" onclick="print()">Print</button>
-  <a href="ward.html" id="pb">← Back</a>
+  <label for="pa">Area</label>
+  <select id="pa"></select>
+  <button type="button" onclick="print()">Print poster</button>
+  <a href="ward.html" id="pb">← Back to area</a>
 </div>
 <main class="sheet">
   <h1>Garbage, broken road, blocked drain, dead streetlight?<br>Take a photo and report it.</h1>
