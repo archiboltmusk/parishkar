@@ -517,7 +517,7 @@
         <p>Was this problem actually fixed on the spot? Parishkar counts a fix as verified only when neighbours confirm it—and flags fake cleanups publicly.</p>
         <div class="cf-action-row">
           <a class="cf-pill cf-pill-pri" href="${esc(reportHref)}">✓ Confirm fixed on the spot</a>
-          <a class="cf-pill cf-pill-warn" href="${esc(reportHref)}">✕ Not fixed — Reopen / Dispute</a>
+          <a class="cf-pill cf-pill-warn" href="${esc(reportHref)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> Not fixed — Reopen / Dispute</a>
           <a class="cf-pill" href="escalate.html">Appeal &amp; escalation ladder →</a>
         </div>
       </div>`);

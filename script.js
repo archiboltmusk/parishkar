@@ -165,7 +165,7 @@ function shareSection(id){
   popup.setAttribute('role','dialog');
   popup.setAttribute('aria-label','Share this note');
   popup.innerHTML=
-    '<button class="sp-close" aria-label="Close">✕</button>'+
+    '<button class="sp-close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'+
     '<div class="sp-title">Share this note</div>'+
     '<div class="sp-msg">'+escHtml(msg)+'</div>'+
     '<div class="sp-btns">'+
@@ -369,7 +369,7 @@ document.addEventListener('click',function(e){
   var close=document.createElement('button');
   close.className='wa-close';
   close.setAttribute('aria-label','Dismiss share button');
-  close.textContent='✕';
+  close.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
   btn.appendChild(close);
   close.addEventListener('click',function(e){
     e.preventDefault();

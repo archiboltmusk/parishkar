@@ -1056,7 +1056,7 @@ body[data-app-layout] #k-sheet .k-node-abbr {
   width: 38px !important;
   height: 38px !important;
   border-radius: 10px !important;
-  background: #dbeafe !important;
+  background: #fee2e2 !important;
   color: #1e40af !important;
   font-size: 0.72rem !important;
   font-weight: 800 !important;
@@ -1151,7 +1151,7 @@ body[data-app-layout] #k-sheet .k-directions-btn {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  color: #2563eb !important;
+  color: #dc2626 !important;
   font-size: 0.8rem !important;
   font-weight: 600 !important;
   text-transform: none !important;
@@ -1432,8 +1432,8 @@ body[data-app-layout] #k-sheet button[data-case-record] {
   transition: border-color 0.15s ease, color 0.15s ease !important;
 }
 body[data-app-layout] #k-sheet button[data-case-record]:hover {
-  border-color: #2563eb !important;
-  color: #2563eb !important;
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
 }
 
 /* Reusable Phase 1 left slide-out drawer (#k-slideout: case.html, helplines.html, ward.html) */
@@ -1487,7 +1487,7 @@ body[data-app-layout] .k-slideout-full {
   text-decoration: none;
   white-space: nowrap;
 }
-body[data-app-layout] .k-slideout-full:hover { border-color: #2563eb; color: #2563eb; }
+body[data-app-layout] .k-slideout-full:hover { border-color: #dc2626; color: #dc2626; }
 body[data-app-layout] .k-slideout-close {
   width: 30px;
   height: 30px;

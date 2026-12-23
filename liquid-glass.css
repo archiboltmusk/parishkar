@@ -106,7 +106,7 @@ body[data-app-layout] .k-map-pill {
 .k-map-report-btn {
   background: var(--glass-cta-bg) !important;
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
-  box-shadow: var(--glass-cta-highlight), 0 10px 24px rgba(29, 78, 216, 0.32) !important;
+  box-shadow: var(--glass-cta-highlight), 0 10px 24px rgba(220,38,38, 0.32) !important;
   border-radius: 999px !important;
   transition: transform 0.16s var(--glass-spring), filter 0.16s ease;
 }
@@ -157,7 +157,7 @@ body[data-app-layout] .k-map-pill {
 .lg-chip.is-active {
   background: var(--glass-cta-bg);
   border-color: rgba(255, 255, 255, 0.25);
-  box-shadow: var(--glass-cta-highlight), 0 6px 16px rgba(29, 78, 216, 0.28);
+  box-shadow: var(--glass-cta-highlight), 0 6px 16px rgba(220,38,38, 0.28);
   color: #ffffff;
 }
 
@@ -173,12 +173,12 @@ body[data-app-layout] .k-map-pill {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-  color: var(--pk-accent, #1D4ED8);
+  color: var(--pk-accent, #dc2626);
 }
 
 .lg-chip-link:hover {
-  border-color: var(--pk-accent, #1D4ED8);
-  background: var(--pk-accent-soft, rgba(29, 78, 216, 0.10));
+  border-color: var(--pk-accent, #dc2626);
+  background: var(--pk-accent-soft, rgba(220,38,38, 0.10));
 }
 
 /* ── Floating Liquid Glass Bottom Tab Capsule (.pk-tabs) ── */
@@ -369,14 +369,14 @@ body[data-app-layout] .k-map-pill {
 .k-view-btn.k-view-active,
 .k-nearby-btn[aria-pressed="true"],
 .k-filter-toggle[aria-expanded="true"] {
-  background: #1D4ED8 !important;
+  background: #dc2626 !important;
   color: #ffffff !important;
-  border-color: #1D4ED8 !important;
+  border-color: #dc2626 !important;
 }
 .k-nav-cta {
-  background: #1D4ED8 !important;
+  background: #dc2626 !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 16px rgba(29, 78, 216, 0.28) !important;
+  box-shadow: 0 4px 16px rgba(220,38,38, 0.28) !important;
   border-radius: 999px !important;
 }
 .k-map-pill {
@@ -408,14 +408,14 @@ body[data-app-layout] .k-map-pill {
 body[data-app-layout] .k-place-pick {
   margin-left: 4px !important;
   margin-right: auto !important;
-  color: #1D4ED8 !important;
+  color: #dc2626 !important;
   font-size: 14px !important;
   padding: 4px 6px !important;
   border-radius: 999px !important;
 }
 [data-theme="dark"] body[data-app-layout] .k-place-pick,
 body[data-app-layout].dark .k-place-pick {
-  color: #60A5FA !important;
+  color: #ef4444 !important;
 }
 
 /* Fix unreadable pale-yellow numbers inside frosted white .k-map-pill */
@@ -427,7 +427,7 @@ body[data-app-layout] .k-map-pill {
 }
 body[data-app-layout] .k-map-pill .k-pill-num,
 body[data-app-layout] .k-map-pill .k-pill-num:first-of-type {
-  color: #1D4ED8 !important;
+  color: #dc2626 !important;
   background: transparent !important;
   font-weight: 800 !important;
 }
@@ -446,7 +446,7 @@ body[data-app-layout] .k-pill-fixed .k-pill-label {
 }
 [data-theme="dark"] body[data-app-layout] .k-map-pill .k-pill-num,
 [data-theme="dark"] body[data-app-layout] .k-map-pill .k-pill-num:first-of-type {
-  color: #60A5FA !important;
+  color: #ef4444 !important;
 }
 [data-theme="dark"] body[data-app-layout] .k-map-pill .k-pill-label {
   color: #CBD5E1 !important;
@@ -490,12 +490,12 @@ body[data-app-layout] .k-map-topbar .k-track-shortcut {
 body[data-app-layout] .k-nav-more:hover,
 body[data-app-layout] .k-map-topbar .k-filter-toggle:hover,
 body[data-app-layout] .k-map-topbar .k-track-shortcut:hover {
-  border-color: #1D4ED8 !important;
-  color: #1D4ED8 !important;
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
 }
 [data-theme="dark"] body[data-app-layout] .k-nav-more:hover,
 [data-theme="dark"] body[data-app-layout] .k-map-topbar .k-filter-toggle:hover,
 [data-theme="dark"] body[data-app-layout] .k-map-topbar .k-track-shortcut:hover {
-  border-color: #60A5FA !important;
-  color: #60A5FA !important;
+  border-color: #ef4444 !important;
+  color: #ef4444 !important;
 }

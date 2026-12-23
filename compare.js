@@ -38,7 +38,7 @@
     const opts = cur => Object.entries(DS).sort((a, b) => a[1].name.localeCompare(b[1].name))
       .map(([s, d]) => `<option value="${esc(s)}"${s === cur ? ' selected' : ''}>${esc(d.name)}</option>`).join('');
     const head = picked.map((s, i) => `<th><select data-i="${i}" aria-label="District ${i + 1}">${opts(s)}</select>
-      ${picked.length > 1 ? `<button type="button" class="cp-x" data-drop="${i}" aria-label="Remove ${esc(DS[s].name)}">✕</button>` : ''}</th>`).join('');
+      ${picked.length > 1 ? `<button type="button" class="cp-x" data-drop="${i}" aria-label="Remove ${esc(DS[s].name)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>` : ''}</th>`).join('');
     const body = rows.map(r => {
       const vals = picked.map(r.val);
       const nums = vals.filter(v => typeof v === 'number');

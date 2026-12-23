@@ -1862,7 +1862,7 @@ function renderIndiaCard(el){
     else if (!I.seats) reps += row(t('in_mps', { n: I.mps }), link(inIndexCache?.sources.mp || '', t('in_mp_list', { s: sname })));
   }
   el.innerHTML = `
-    <button type="button" class="k-ward-close" data-area-close aria-label="${esc(t('sheet_close'))}">✕</button>
+    <button type="button" class="k-ward-close" data-area-close aria-label="${esc(t('sheet_close'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <div class="k-area-crumbs">${[crumb('state', S), crumb('district', district), crumb('town', town), crumb('ward', ward), crumb('ac', ac)].filter(Boolean).join('<span aria-hidden="true">›</span>')}</div>
     <div class="k-ward-title">${esc(areaName(f))}</div>
     <div class="k-ward-sub">${esc(sub)}</div>
@@ -2077,7 +2077,7 @@ function renderWbCard(el){
   const none = (role, r, extra) => missing.includes(r) ? `<div class="k-area-row"><span class="k-area-role">${esc(role)}</span><span class="k-area-who"><span class="k-area-none">${esc(t('ar_not_on_record'))}</span>${sb ? ` <button type="button" class="k-area-addname" data-area-add="${r}">${esc(t('ar_add_name_btn'))}</button>` : ''}</span>${extra ? `<span class="k-area-extra">${esc(extra)}</span>` : ''}</div>` : '';
   const roleName = r => ({ pradhan: t('ar_head_gp'), sabhapati: t('ar_head_block'), sabhadhipati: t('ar_head_district'), bdo: t('ar_bdo_short'), dm: t('ar_dm'), zp: t('ar_zp') })[r];
   el.innerHTML = `
-    <button type="button" class="k-ward-close" data-area-close aria-label="${esc(t('sheet_close'))}">✕</button>
+    <button type="button" class="k-ward-close" data-area-close aria-label="${esc(t('sheet_close'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <div class="k-area-crumbs">${(town ? [crumb('district', district), crumb('town', town)] : [crumb('district', district), crumb('block', block), crumb('gp', gp)]).filter(Boolean).join('<span aria-hidden="true">›</span>')}</div>
     <div class="k-ward-title">${esc(areaName(f))}</div>
     <div class="k-ward-sub">${esc(sub)}</div>
@@ -2339,7 +2339,7 @@ function renderWardCard(){
   const w = state.wards[n] || {};
   const filteredToWard = state.filters.ward === n && !state.filters.place;
   el.innerHTML = `
-    <button type="button" class="k-ward-close" data-ward-close aria-label="${esc(t('sheet_close'))}">✕</button>
+    <button type="button" class="k-ward-close" data-ward-close aria-label="${esc(t('sheet_close'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <div class="k-ward-title">${esc(t('acc_ward', { n }))}</div>
     <div class="k-ward-sub">${w.councillor_name ? esc(w.councillor_name) : esc(t('lb_vacant'))}</div>
     <div class="k-ward-nums">
@@ -2394,7 +2394,7 @@ function renderPlaceWardCard(el, n, slug){
   const s = wardStats(slug)[n] || { open: 0, resolved: 0, fake: 0, avgFixDays: null };
   const filteredToWard = state.filters.ward === n && state.filters.place === slug;
   el.innerHTML = `
-    <button type="button" class="k-ward-close" data-ward-close aria-label="${esc(t('sheet_close'))}">✕</button>
+    <button type="button" class="k-ward-close" data-ward-close aria-label="${esc(t('sheet_close'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <div class="k-ward-title">${esc(p.name)} · ${esc(t('acc_ward', { n }))}</div>
     <div class="k-ward-sub">${c ? esc(c.councillor) + (c.party ? ' · ' + esc(c.party) : '') : esc(t('pw_councillor_unknown'))}</div>
     ${c ? `<div class="k-ward-note">${esc(t('pw_councillor_src', { when: c.elected || c.src.elected }))} <a href="${esc(c.src.sourceUrl)}" target="_blank" rel="noopener">${esc(t('pw_source'))}</a></div>` : ''}
@@ -2934,7 +2934,7 @@ function renderSheet(){
     </div>
     <div class="k-sheet-tools">
       ${r.pending ? '' : `<button type="button" class="k-icon-btn" data-share="${esc(r.id)}" aria-label="${esc(t('sheet_share'))}">${ICON_SHARE}</button>`}
-      <button type="button" class="k-icon-btn" data-close aria-label="${esc(t('sheet_close'))}">✕</button>
+      <button type="button" class="k-icon-btn" data-close aria-label="${esc(t('sheet_close'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>`;
 
   const w = state.wards[r.ward] || {};
@@ -4462,7 +4462,7 @@ async function captureExtraPhoto(){
 function renderExtraPhotos(){
   const box = document.getElementById('k-photo-extras');
   const extras = draft?.extraPhotos || [];
-  box.innerHTML = extras.map((x, i) => `<span class="k-photo-extra"><img src="${x.url}" alt=""><button type="button" data-extra-remove="${i}" aria-label="${esc(t('photo_remove'))}">✕</button></span>`).join('');
+  box.innerHTML = extras.map((x, i) => `<span class="k-photo-extra"><img src="${x.url}" alt=""><button type="button" data-extra-remove="${i}" aria-label="${esc(t('photo_remove'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>`).join('');
   const more = document.getElementById('k-photo-more');
   more.hidden = !draft?.photoBlob || extras.length >= MAX_EXTRA_PHOTOS;
   more.textContent = t('photo_more', { n: extras.length + 2 });
@@ -7456,7 +7456,7 @@ function renderLightbox(box){
   const nav = box._srcs.length > 1 ? `
     <button type="button" class="k-lightbox-nav k-lightbox-prev" aria-label="${esc(t('sheet_prev'))}">‹</button>
     <button type="button" class="k-lightbox-nav k-lightbox-next" aria-label="${esc(t('sheet_next'))}">›</button>` : '';
-  box.innerHTML = `<img src="${esc(box._srcs[box._index])}" alt="${esc(box._alt || '')}">${nav}<button type="button" class="k-lightbox-close" aria-label="${esc(t('sheet_close'))}">✕</button>`;
+  box.innerHTML = `<img src="${esc(box._srcs[box._index])}" alt="${esc(box._alt || '')}">${nav}<button type="button" class="k-lightbox-close" aria-label="${esc(t('sheet_close'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`;
   box.querySelector('.k-lightbox-prev')?.addEventListener('click', e => { e.stopPropagation(); stepLightbox(box, -1); });
   box.querySelector('.k-lightbox-next')?.addEventListener('click', e => { e.stopPropagation(); stepLightbox(box, 1); });
 }
