@@ -1,0 +1,5147 @@
+{
+  "source": "State Urban Development Agency (SUDA), West Bengal — ULB Officials Directory",
+  "sourceUrl": "https://sudawb.org/ULB-FOEO",
+  "checked": "2026-12-24",
+  "count": 128,
+  "ulbs": {
+    "alipurduar": {
+      "ulb": "Alipurduar Municipality",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Smt. Smreeta Subba, WBCS(EXE.)",
+          "phone": "9434739791"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Bapi Dhar, WBCS(Exe)",
+          "phone": "9046176909"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Anup Das, WBA&AS",
+          "phone": "95932 88296"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr S K Barma",
+          "phone": "8972584081"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sri Sumay Chakraborty",
+          "phone": "7908352910"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Smt. Pravati Mondal",
+          "phone": "8945994225"
+        }
+      ],
+      "updated": "09-12-2026 03:03:10 PM"
+    },
+    "arambagh": {
+      "ulb": "Arambagh",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Samar Dutta (Admin)",
+          "phone": "6297862425"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "BIMAN KANTI KAR(Re-employment)",
+          "phone": "9836278855"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "AMIT KUMAR GHOSAL",
+          "phone": "7003303423"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Goutam Dey",
+          "phone": "9732694846"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "JYOTSHNA RUIDAS",
+          "phone": "8016472140"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "SOURAV POREY",
+          "phone": "9830801379"
+        }
+      ],
+      "updated": "07-09-2026 01:59:53 PM"
+    },
+    "asansol": {
+      "ulb": "Asansol Municipal Corporation",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Dileep Mishra, IAS",
+          "phone": "9083254849"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Dileep Mishra, IAS",
+          "phone": "9083254849"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Ahamad Kamal Faridi - WBA & AS",
+          "phone": "09083254831"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Dipak Ganguly",
+          "phone": "9083254814"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Susanta Sham",
+          "phone": "7908434169"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Bishwanath Gupta, Rajdeep Sinha, Joyabrata Roy",
+          "phone": "9851149264,7864999842"
+        }
+      ],
+      "updated": "30-09-2026 03:03:37 PM"
+    },
+    "ashoknagar-kalyangarh": {
+      "ulb": "Ashokenagar-Kalyangarh",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "BHAGIRATH HALDER , Administrator",
+          "phone": "9933004701"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "JAYETA KHATUA , WBCS (Exe.)",
+          "phone": "8145284817"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SWAPAN KUMAR BACHHAR",
+          "phone": "8918787450"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Akash Dutta",
+          "phone": "7980120548"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Shekhar Biswas",
+          "phone": "9614923151"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "AMITAVA CHAKRABORTY",
+          "phone": "9800000773"
+        }
+      ],
+      "updated": "29-11-2026 11:22:33 AM"
+    },
+    "baduria": {
+      "ulb": "Baduria",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Goutam Singha",
+          "phone": "9732682168"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Tilak Ganguly",
+          "phone": "9433444730"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Payel Das",
+          "phone": "9339004021"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Anil Chandra Das",
+          "phone": "9593244063"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Ramprosad Biswas",
+          "phone": "8918509103"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Abhishek Chakrabartty",
+          "phone": "9735166172"
+        }
+      ],
+      "updated": "07-12-2026 10:16:25 AM"
+    },
+    "baidyabati": {
+      "ulb": "Baidyabati",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri SAMIRAN BHATTACHARYYA (Administrator)",
+          "phone": "9147093234"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Ratna Chakraborty, WBCS(Exe)",
+          "phone": "9433422159"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Jb.MD. Imran Khan",
+          "phone": "8981360958"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Sri Parthasarathi Bhattacharya",
+          "phone": "9830552404"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sri Krishnendu Kundu",
+          "phone": "6289775244"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sri Sumon Sarkar",
+          "phone": "8420566165"
+        }
+      ],
+      "updated": "06-11-2026 05:17:57 PM"
+    },
+    "bally": {
+      "ulb": "Bally",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Shantanu Das, WBCS(Exe.)",
+          "phone": "9830571856"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Suman Kumar Mondal, WBCS(Exe)",
+          "phone": "7980333269"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Nurshid Alam",
+          "phone": "7980181406"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Firoz Mondal",
+          "phone": "9735886304"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "PRADIP KUMAR ROUT",
+          "phone": "9330097788"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "KOUSHIK HORE",
+          "phone": "9830344518"
+        }
+      ],
+      "updated": "23-11-2026 12:19:44 PM"
+    },
+    "balurghat": {
+      "ulb": "Balurghat",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Shri Surajit Saha",
+          "phone": "9002615151"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Shri Shubhajit Mandal, WBCS(Exe.)",
+          "phone": "9547602426"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Md. Shamim Akhter",
+          "phone": "9749592206"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Amartya Bandyopadhay",
+          "phone": "8900050645"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Shri Amitabha Chanda (SI-In-Charge)",
+          "phone": "9474443827"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Shri Ramkrishna Sikdar",
+          "phone": "9475373805"
+        }
+      ],
+      "updated": "30-11-2026 06:47:09 PM"
+    },
+    "bankura": {
+      "ulb": "Bankura Municipality",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Administrator Prolay Mondal, WBCS ( Exe. )",
+          "phone": "9475900018"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Shri Soumen Biswas",
+          "phone": "9775185398"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Shri Soumya Kanti Supakar",
+          "phone": "9614464869"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Soumya Khatua",
+          "phone": "6297564157"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Manas Kumar Patra",
+          "phone": "9749140761"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Saphee kamal",
+          "phone": "9748125751"
+        }
+      ],
+      "updated": "20-11-2026 09:50:38 AM"
+    },
+    "bansberia": {
+      "ulb": "Bansberia",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Avijit Saha (WBSC, EXE) SDO (Sadar) Admin",
+          "phone": "9831195649"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Bisnupada Roy (WBSC, EXE)",
+          "phone": "9064626739"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Subhasree Chowdhury",
+          "phone": "9874125759"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. N. C. Bhowmick( Assistant Health Officer )",
+          "phone": "9874469713"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Amit Bhattacharya( SWM CONSULTANT )",
+          "phone": "9477748229"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Rajesh Panda",
+          "phone": "8910594748"
+        }
+      ],
+      "updated": "17-11-2026 02:10:21 PM"
+    },
+    "baranagar": {
+      "ulb": "Baranagar",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Smt. Aparna Moulik(Chairperson)",
+          "phone": "033-2577-6595,033-2577-0012"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "SRI Suprim Das, WBCS(Exe.)",
+          "phone": "9147416672"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Tarun Kanti Das,WBA&AS",
+          "phone": "9147416673"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr Joydip Majumder",
+          "phone": "9830016010"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Arnab Dutta",
+          "phone": "9903006960"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Kaushik Bhattacharya",
+          "phone": "9748992436"
+        }
+      ],
+      "updated": "08-12-2026 12:54:50 PM"
+    },
+    "barasat": {
+      "ulb": "Barasat",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Raja Bhowmik(Administrator)",
+          "phone": "8100428724"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Anirban Das",
+          "phone": "8336935993"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Sanatan Bandyopadhyay",
+          "phone": "9831689791"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Soumyadipta Banerjee",
+          "phone": "9051780082"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "ANIBRATA DE",
+          "phone": "9830186798"
+        }
+      ],
+      "updated": "01-12-2026 12:54:56 PM"
+    },
+    "bardhaman": {
+      "ulb": "Burdwan",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "PARESH CHANDRA SARKAR(Chairman)",
+          "phone": "9434572545 / 8001193114"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Bimalendu Nath WBCS (Exe)",
+          "phone": "9732065007"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SUDIP MITRA",
+          "phone": "7890244261 / 8001193117"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Debabrata Roy",
+          "phone": "9474778520"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Tushar Kanti Mukherjee",
+          "phone": "7797719315"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "ARITRA KESH",
+          "phone": "9749908104"
+        }
+      ],
+      "updated": "08-12-2026 12:58:57 PM"
+    },
+    "barrackpore": {
+      "ulb": "Barrackpore",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Shri Suryabhan Achchhelal Yadav, IAS (admin)",
+          "phone": "9695686107"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Subhasis Ghosh, WBCS(Exe)",
+          "phone": "9800825953"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sandip Roy",
+          "phone": "9073158990"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Prasanta Kumar Das",
+          "phone": "9331221058"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sudip Sarkar",
+          "phone": "9830748285"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Debabrata Dutta",
+          "phone": "9836255871"
+        }
+      ],
+      "updated": "07-09-2026 12:33:29 PM"
+    },
+    "baruipur": {
+      "ulb": "Baruipur",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Haripada Purkait(Re-employment)",
+          "phone": "9432312241"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Pradip Kumar Das",
+          "phone": "9875643639"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Shaon Nur",
+          "phone": "8910892348"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sudipta Halder (SWM NODAL)",
+          "phone": "9477059984"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Arunava Guha",
+          "phone": "7003350774"
+        }
+      ],
+      "updated": "07-12-2026 05:29:44 PM"
+    },
+    "basirhat": {
+      "ulb": "Basirhat",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Naziruddin Sarkar, W.B.C.S. (Exe), Administrator",
+          "phone": "9332701551"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Rajiv Pande, W.B.C.S. (Exe.)",
+          "phone": "6294358884"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Gurupada Mandi, WBA&AS",
+          "phone": "7029644347"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Agniva Sarkar",
+          "phone": "8768018007"
+        }
+      ],
+      "updated": "30-10-2026 10:58:28 AM"
+    },
+    "beldanga": {
+      "ulb": "Beldanga",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Satyajit Kumar (admin)",
+          "phone": "9434770024"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "CHANDRA SHEKHAR CHATTOPADHYAY(Re-employment)",
+          "phone": "9474725859"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SOUMEN SAHA (WBA & AS)",
+          "phone": "82968 33432"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Mainak Sen",
+          "phone": "7478150971"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Amitava De",
+          "phone": "9434315403"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Dipankar Chattopadhyay",
+          "phone": "9477125303"
+        }
+      ],
+      "updated": "07-09-2026 02:01:15 PM"
+    },
+    "berhampore": {
+      "ulb": "Berhampore",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "SAMIRAN BARIK, WBCS(Exe.)Admin",
+          "phone": "9434770006"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "PURNENDU SANYAL(Regular WBCS EXE)",
+          "phone": "8016222066"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SHANTANU MRIDHA",
+          "phone": "7584054477"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "ANWESHA ROY",
+          "phone": "8131043460"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "NIRMALENDU MONDAL (SAE & NODAL CONSERVANCY)",
+          "phone": "9475070600"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "SATYAJIT SINGHA",
+          "phone": "8617609078"
+        }
+      ],
+      "updated": "07-12-2026 05:25:39 PM"
+    },
+    "bhadreswar": {
+      "ulb": "Bhadreswar",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Ashutosh Kumar, IAS (Admin)",
+          "phone": "033 2683 5324"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Amitdeb Mondal WBCS(Exe.)",
+          "phone": "8617386045"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Sumanta Kumar Bose",
+          "phone": "6289576166"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Ankita Roy",
+          "phone": "8585058450"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sri Debasish Ghosh",
+          "phone": "8240737108"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sri Sumanta Kundu",
+          "phone": "9804726707"
+        }
+      ],
+      "updated": "17-11-2026 05:11:50 PM"
+    },
+    "bhatpara": {
+      "ulb": "Bhatpara",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Subrata Kumar Biswas, WBCS(Exe) ADMINISTRATOR",
+          "phone": "9832112847"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Subrata Kumar Biswas, WBCS(Exe)",
+          "phone": "9875397417"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sanjib Mondal",
+          "phone": "8620890703"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "P K Sharma",
+          "phone": "8420506287"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Pradip Kumar Mandi",
+          "phone": "8240382221"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sumit Ghosh",
+          "phone": "7003352167"
+        }
+      ],
+      "updated": "25-11-2026 02:38:55 PM"
+    },
+    "bidhannagar": {
+      "ulb": "Bidhannagar",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Shri. Ravi Agarwal,IAS",
+          "phone": "6292215054"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Shri. Ravi Agarwal,IAS",
+          "phone": "6292215054"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Shri.Prabhas Chandra Biswas, WBA&AS",
+          "phone": "9433072310"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr.Jayesh Kumar Mehta",
+          "phone": "9433004858"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "SATADAL MALLICK",
+          "phone": "8910082263"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "SANJOY SARKER",
+          "phone": "9830634678"
+        }
+      ],
+      "updated": "28-10-2026 11:13:23 AM"
+    },
+    "birnagar": {
+      "ulb": "Birnagar",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Sitangshu Sekhar Shit (Administrator)",
+          "phone": "9064719593"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Sabyasachi Chattopadhyay(Re-employment)",
+          "phone": "9836123693"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Nishikanta Das",
+          "phone": "9339049079"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sanjay Mallick",
+          "phone": "7001776843"
+        }
+      ],
+      "updated": "14-09-2026 11:21:25 AM"
+    },
+    "bishnupur": {
+      "ulb": "Bishnupur",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Jishnu De, WBCS(Exe.)",
+          "phone": "9883562795"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "SRI TARASANKAR GHOSH(Re-employment)",
+          "phone": "86375 84701"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Arindam Das",
+          "phone": "8240285871"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Dibyendu Manna",
+          "phone": "7063278985"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sri Tuhinsubhra Kundu",
+          "phone": "9836274234"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sri Nabakumar Ghosh",
+          "phone": "7407929630"
+        }
+      ],
+      "updated": "30-09-2026 05:32:44 PM"
+    },
+    "bolpur": {
+      "ulb": "Bolpur",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Arunalok Ghosh(DMDC)",
+          "phone": "9836393054"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Bikash Naskar, WBCS(Exe)",
+          "phone": "9932988743"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SRI NIHAR RANJAN MONDAL",
+          "phone": "9434247840"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. ABDUR RAHAMAN (Medical officer)",
+          "phone": "8250598802"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "SUDIP BHATTACHARYA",
+          "phone": "8250150074"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "SILPA SAHA",
+          "phone": "9474860128"
+        }
+      ],
+      "updated": "08-09-2026 01:36:15 PM"
+    },
+    "bongaon": {
+      "ulb": "Bongaon",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri. Dilip Kumar Mozumder (Chairman)",
+          "phone": "9434300719"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Smt Madhumita Ghosh, WBCS(Exe)",
+          "phone": "8697461689"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sujit Mondal",
+          "phone": "8697185010"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Pallabi Hazra",
+          "phone": "8942824236"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "ABHIJIT SARKAR",
+          "phone": "9831791418"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Prosun krishna Biswas",
+          "phone": "9775063350"
+        }
+      ],
+      "updated": "08-12-2026 12:56:53 PM"
+    },
+    "budge-budge": {
+      "ulb": "Budge Budge",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Shri Gautam Dasgupta (Chairman)",
+          "phone": "9830220417"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Smt. Lucy Talukder(Re-employment)",
+          "phone": "9830381819"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Srhi Abhishek De",
+          "phone": "8100284241"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Shri Bibhas Bhattacharya",
+          "phone": "9051115367"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Shri Saradindu Chatterjee",
+          "phone": "8697555932"
+        }
+      ],
+      "updated": "08-12-2026 12:57:45 PM"
+    },
+    "buniadpur": {
+      "ulb": "Buniadpur",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Subhajit Kundu, WBCS(Exe)",
+          "phone": "8373069006"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Shribas Biswas WBCS (Exe)",
+          "phone": "7585031623"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sourav Das",
+          "phone": "8910687940"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Souradeep Ghosh",
+          "phone": "9749182813"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "SOURADEEP GHOSH",
+          "phone": "9749182813"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Subhajit Nayek",
+          "phone": "8637879656"
+        }
+      ],
+      "updated": "29-10-2026 12:51:49 PM"
+    },
+    "chakdaha": {
+      "ulb": "Chakdah",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Nilanjan Tarafdar (Admin)",
+          "phone": "9433012135"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Sanju Guha Majumdar, WBCS (Exe)",
+          "phone": "9477723627"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Tapash Kumar Mondal",
+          "phone": "8013456946"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "SOUVIK BISWAS",
+          "phone": "7319428809"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Suprakash Biswas",
+          "phone": "9748024121"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Somsurya Debnath",
+          "phone": "7059681655"
+        }
+      ],
+      "updated": "01-12-2026 03:53:16 PM"
+    },
+    "champdani": {
+      "ulb": "Champdany",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sinjini Sengupta, WBCS(Exe.)",
+          "phone": "9582003716"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Subhobrata Chakraborty, WBCS(Exe.)",
+          "phone": "9874430353"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Swapnil Kumar Seal",
+          "phone": "8777242082"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sutirtha Basu",
+          "phone": "8617298220"
+        }
+      ],
+      "updated": "23-11-2026 03:54:09 PM"
+    },
+    "chandannagar": {
+      "ulb": "Chandannagar",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "SHRI ANUJ PRATAO SINGH, IAS (ADMINISTRATOR)"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Amitendu Pal WBCS (Exe)(Commissioner)",
+          "phone": "9434525791"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SANDIP DUTTA",
+          "phone": "8250620325"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Sandip Ghosh",
+          "phone": "9830562590"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Partha Pratim Biswas",
+          "phone": "9433107613"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Krishna Kanta Adhikary",
+          "phone": "8420684352"
+        }
+      ],
+      "updated": "01-12-2026 01:58:47 PM"
+    },
+    "chandrakona": {
+      "ulb": "Chandrakona",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "PRATIMA PATRA",
+          "phone": "8972371494"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Vivekananda Adhikari(Re-employment)",
+          "phone": "9734029674 / 8250207962"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SYED NABEEL HUSSAIN",
+          "phone": "9681566508"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Jayanta Nayak",
+          "phone": "6296499128"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Soumya Chattopadhyay",
+          "phone": "8967548644"
+        }
+      ],
+      "updated": "07-09-2026 02:03:18 PM"
+    },
+    "chinsurah": {
+      "ulb": "Hoogly Chinsurah",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Basudeb Sarkar (Admininistrator)",
+          "phone": "9477179159"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Suprateem Acharya, WBCS(Exe)",
+          "phone": "8013666473"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SARFARAZ ALAM",
+          "phone": "7449730879"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Saikat Dholey",
+          "phone": "9038648942"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sudipto Banerjee",
+          "phone": "9830949028"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Rupam Kumar Mitra",
+          "phone": "9432426411"
+        }
+      ],
+      "updated": "28-10-2026 12:29:42 PM"
+    },
+    "contai": {
+      "ulb": "Contai",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Rohit Tyagi IAS, (admin)",
+          "phone": "8373063008"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Shri Debottam Sarkar, WBCS(Exe.)",
+          "phone": "8918583437"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Shri Debidas Mukherjee",
+          "phone": "7365884400"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Dr. Shuvadip Mishra",
+          "phone": "70012 69102"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Debashis Pradhan",
+          "phone": "8250343016"
+        }
+      ],
+      "updated": "26-11-2026 04:02:18 PM"
+    },
+    "cooch-behar": {
+      "ulb": "Cooch Behar",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri GOBINDA NANADI (admin)",
+          "phone": "9434101770"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "MANIK KUMAR PANDIT(Re-employment)",
+          "phone": "8100428687"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "BANDANA PASWAN",
+          "phone": "7583993305"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Sristi BHATTACHARYA",
+          "phone": "+919874767490"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sourabh Chakraborty",
+          "phone": "9434144795"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Debojit Dey",
+          "phone": "9749696695"
+        }
+      ],
+      "updated": "07-09-2026 02:03:41 PM"
+    },
+    "coopers-camp": {
+      "ulb": "Coopers Camp NAA",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Mohd. Suboor Khan, IAS (Admin)",
+          "phone": "8373050622"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Shri Subhankar Biswas,(Re-employment)",
+          "phone": "9332554424"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Shri Tamal Prasad Murmu",
+          "phone": "9332554425"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Debdutta Roy",
+          "phone": "7501847350"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Shri Bivash Bhowmick",
+          "phone": "9933690277"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Meghnad Ghosh",
+          "phone": "7602444411"
+        }
+      ],
+      "updated": "07-09-2026 02:05:19 PM"
+    },
+    "dainhat": {
+      "ulb": "DAINHAT",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Smt. Reena Ghosh(Admin)",
+          "phone": "9564989394"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Saswata Basu Chowdhuri(Re-employment)",
+          "phone": "7980811310"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Sadhan Das",
+          "phone": "9733750480"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Suvajit Banerjee",
+          "phone": "9647240010"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Partha Sarathi Kundu",
+          "phone": "9475245040"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Bijit Chakraborty",
+          "phone": "9748556680"
+        }
+      ],
+      "updated": "07-09-2026 02:05:45 PM"
+    },
+    "dalkhola": {
+      "ulb": "Dalkhola",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Tanay Dey(Chairman)",
+          "phone": "9932321995"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Biman Chandra Das WBCS (Exe)",
+          "phone": "8972855577"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Arghya Adak WBA & AS",
+          "phone": "7003756096"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Subhadip Nandy",
+          "phone": "7908511948"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Safiul Khan",
+          "phone": "8768017888"
+        }
+      ],
+      "updated": "10-12-2026 02:11:53 PM"
+    },
+    "dankuni": {
+      "ulb": "Dankuni",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "NABADIPTA MANDAL (Admin)",
+          "phone": "9147093884"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Amarjyoti Sarkar WBCS (Exe)",
+          "phone": "9836108207"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "ANIRBAN DHARA",
+          "phone": "9433368428"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Moshiur Rahaman Mirdha",
+          "phone": "6295725551"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "BITTU BAGUI",
+          "phone": "9681751574"
+        }
+      ],
+      "updated": "30-11-2026 08:58:57 PM"
+    },
+    "darjeeling": {
+      "ulb": "Darjeeling",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Dipen Thakuri",
+          "phone": "9832337148"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Dawa Sherpa WBCS (Exe.)",
+          "phone": "7872907081"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Dhiraj Tamang",
+          "phone": "9832399146"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Naushad Siddiqui",
+          "phone": "9593600648"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Arjun chettri",
+          "phone": "9832058107"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Neha prasad",
+          "phone": "9933544649"
+        }
+      ],
+      "updated": "06-11-2026 03:58:30 PM"
+    },
+    "dhulian": {
+      "ulb": "DHULIYAN MUNICIPALITY",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "ANOWAR SADAT",
+          "phone": "7001580657"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "SHRIMANTA MALIK",
+          "phone": "6290296452"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "MANIK KUMAR BISWAS",
+          "phone": "9434638134"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "DR. RUNA LAILA",
+          "phone": "9891011191"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "ABUL HASNAT",
+          "phone": "9733822439"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "MD SARFARAZ HOQUE",
+          "phone": "9563191425"
+        }
+      ],
+      "updated": "18-11-2026 12:56:46 PM"
+    },
+    "dhupguri": {
+      "ulb": "Dhupguri",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "SHRADDHA SUBBA (SDO)",
+          "phone": "9046227924"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "AMIT RAY(Re-employment)",
+          "phone": "8100428700"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "ASHWINI KUMAR SAH",
+          "phone": "8927443287"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Anjan Kumar Roy",
+          "phone": "9434808527"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Biswajit Mandal",
+          "phone": "9681189546"
+        }
+      ],
+      "updated": "07-09-2026 02:06:25 PM"
+    },
+    "diamond-harbour": {
+      "ulb": "Diamond Harbour",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Shri Anirban Chakraborty, WBCS (Exe). (Admin)",
+          "phone": "9434755222"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Shri Satyajit Biswas, WBCS (Exe)",
+          "phone": "9732654565"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Shri Subendu Kunti, WBA&AS",
+          "phone": "9088631889"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Alif Islam",
+          "phone": "8777257461"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Santanu Naskar",
+          "phone": "9775094145"
+        }
+      ],
+      "updated": "13-11-2026 04:45:38 PM"
+    },
+    "dinhata": {
+      "ulb": "Dinhata",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Smt Aparna Dey Nandi",
+          "phone": "8972211529"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Snehasis Mandal(Re-employment)",
+          "phone": "80174 37777"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Prithiraj Chakraborty",
+          "phone": "7278106973"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Shibom Chakraborty",
+          "phone": "9749981653"
+        }
+      ],
+      "updated": "07-12-2026 05:30:41 PM"
+    },
+    "domkal": {
+      "ulb": "Domkal",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Deepesh Gaur (IAS)",
+          "phone": "9434770009"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Jayanta Debabrata Choudhury",
+          "phone": "8240596959"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Santu Mistry",
+          "phone": "7001850778"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sujan Roy",
+          "phone": "9830236563"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Toyhid Alam Biswas",
+          "phone": "7797242705"
+        }
+      ],
+      "updated": "02-11-2026 04:40:02 PM"
+    },
+    "dubrajpur": {
+      "ulb": "DUBRAJPUR MUNICIPALITY",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "TAPAS KUMAR PAL, WBCS(Exe)",
+          "phone": "9735325858"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "RANJIT KUMAR CHOUDHURY",
+          "phone": "9830383606"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "DR DIBYENDU SINHA",
+          "phone": "7098925494"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "SUBHADEEP ROY",
+          "phone": "9474767009"
+        }
+      ],
+      "updated": "07-09-2026 01:48:10 PM"
+    },
+    "dum-dum": {
+      "ulb": "Dum Dum",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Ankit Agrawal, Administrator",
+          "phone": "8942862618"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Utpal Dasmohiri , WBCS(Exe)",
+          "phone": "7980799580"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Pradip Kumar Sarkar",
+          "phone": "9593197987"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Subham Nirala",
+          "phone": "7439358799"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sri Sudipto Ghosh",
+          "phone": "7501199714"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sri Venkata Ravi Kumar",
+          "phone": "9830981483"
+        }
+      ],
+      "updated": "07-09-2026 01:48:40 PM"
+    },
+    "durgapur": {
+      "ulb": "Durgapur MC",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Ponnambalam S. IAS (Administrator)",
+          "phone": "8479990000"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Abul Kalam Azad Islam, WBCS(EXE.)",
+          "phone": "7407596555"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri SARAJIT BISWAS",
+          "phone": "9775131161"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "DEBABRATA SAHANA",
+          "phone": "08509299901"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "SANJIV KUMAR SAH",
+          "phone": "09892494554"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "SUMANTA PATAR",
+          "phone": "08759499382"
+        }
+      ],
+      "updated": "25-08-2026 03:10:37 PM"
+    },
+    "egra": {
+      "ulb": "Egra",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri. Swapan Kumar Nayak",
+          "phone": "9434021508"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri. Sitangshu Sett(Re-employment)",
+          "phone": "9831058670"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri. Partha Mandal",
+          "phone": "9732654985"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sri. Manas Nayak",
+          "phone": "9609170092"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sri. Animesh Giri",
+          "phone": "9474779513"
+        }
+      ],
+      "updated": "07-09-2026 02:07:27 PM"
+    },
+    "english-bazar": {
+      "ulb": "Englishbazar",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Amlan Bhaduri",
+          "phone": "9434355444"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Anirban Majumder, WBCS(Exe)",
+          "phone": "9830561060"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Somnath Das",
+          "phone": "9932771837"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Smt. Sudeshna Das",
+          "phone": "9733031812"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sri Koushik Das",
+          "phone": "7001880840"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sri Sourav Das",
+          "phone": "9800089887"
+        }
+      ],
+      "updated": "17-11-2026 11:54:09 AM"
+    },
+    "falakata": {
+      "ulb": "Falakata",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Mathias Lepcha, WBCS(Exe.) ,Administrator",
+          "phone": "9046176913"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Arnab Mukhopadhyay, WBCS(Exe)",
+          "phone": "9932394804"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sandip Kumar Ghosh",
+          "phone": "7278175338"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Prasanta Chatterjee",
+          "phone": "8777675166"
+        }
+      ],
+      "updated": "14-09-2026 12:19:42 PM"
+    },
+    "gangarampur": {
+      "ulb": "Gangarampur",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Mustaque Ahamed, WBCS(Exe) (admin)",
+          "phone": "7003794580"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Mustaque Ahamed, WBCS(Exe)",
+          "phone": "7003794580"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Arunabha Bhattacharya",
+          "phone": "9433337787"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr.Pushpa Chandra Basak",
+          "phone": "8250745252"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Subhajyoti Chowdhury",
+          "phone": "9635045872"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Jitt Datta",
+          "phone": "8250733031"
+        }
+      ],
+      "updated": "30-09-2026 02:34:41 PM"
+    },
+    "garulia": {
+      "ulb": "Garulia",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Snehashis Dutta",
+          "phone": "8768300692"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Snehashis Dutta",
+          "phone": "8768300692"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Ravi Kumar Shaw",
+          "phone": "91236 37033"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Manju Maddali",
+          "phone": "98306 50375"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sukanta Biswas",
+          "phone": "98041 90390"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Subhojit Ghosh",
+          "phone": "9875699891"
+        }
+      ],
+      "updated": "18-12-2026 08:38:15 PM"
+    },
+    "gayeshpur": {
+      "ulb": "Gayeshpur",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sougata Patra (Administrator)",
+          "phone": "70039 60319"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Rabindranath Barai(Re-employment)",
+          "phone": "9733141014"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Jay Shankar Chakraborty",
+          "phone": "94748 58136"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Portia Saha",
+          "phone": "94331 58787"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Suvendu Roy",
+          "phone": "70014 68402"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Souvik Gayen",
+          "phone": "8584076572"
+        }
+      ],
+      "updated": "14-09-2026 11:50:39 AM"
+    },
+    "ghatal": {
+      "ulb": "Ghatal",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "TUHIN KANTI BERA",
+          "phone": "8926607986"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "ASOKE MANDAL(Re-employment)",
+          "phone": "7908625578"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "RAHUL PODDAR",
+          "phone": "8961272706"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "SANDIP BANDOPADHYAY",
+          "phone": "9434086310"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "ASIM ADAK",
+          "phone": "9002940213"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "SAIKAT SAMANTA",
+          "phone": "8961963301"
+        }
+      ],
+      "updated": "07-09-2026 02:09:50 PM"
+    },
+    "gobardanga": {
+      "ulb": "Gobardanga",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Swapan Kumar Deb(admin)",
+          "phone": "9874771726"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Suranjan Dawn(Re-employment)",
+          "phone": "8777343830"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Nizamul Ahmed",
+          "phone": "8777451106"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "N C Kar",
+          "phone": "9733639888"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sangita Sinha Das",
+          "phone": "6289004071"
+        }
+      ],
+      "updated": "07-09-2026 02:10:35 PM"
+    },
+    "guskara": {
+      "ulb": "Guskara",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "KUSAL MUKHERJEE",
+          "phone": "9474988478"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "SEBANTI BISWAS , WBCS(Exe)",
+          "phone": "8910409284"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "PRADYUT GHOSH",
+          "phone": "6290584783"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "DR. ANKAN BANERJEE",
+          "phone": "8350044859"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "CHANDAN KUMAR JASH",
+          "phone": "9474647115"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "SULAGNA BHUNIYA",
+          "phone": "7407295118"
+        }
+      ],
+      "updated": "28-10-2026 02:41:47 PM"
+    },
+    "habra": {
+      "ulb": "Habra",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Narayan Chandra Saha",
+          "phone": "9474152871"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Milan Tirtha Samanta, WBCS(Exe.)",
+          "phone": "9732640740"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Uttam Sarkar",
+          "phone": "8910973515"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Manas Das",
+          "phone": "9434401039"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Suman Chakraborty",
+          "phone": "8016365843"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sayantani Das",
+          "phone": "9051547646"
+        }
+      ],
+      "updated": "15-09-2026 03:58:37 PM"
+    },
+    "haldia": {
+      "ulb": "Haldia",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Ms Surbhi Singla (Administrator)",
+          "phone": "8373063007"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sanjoy Sikder, WBCS(Exe)",
+          "phone": "7908521200"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Dipankar Roy",
+          "phone": "8420152456"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sandip Bhowmik",
+          "phone": "8768918998"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Arup Kumar Maity",
+          "phone": "9593442502"
+        }
+      ],
+      "updated": "02-12-2026 03:49:51 PM"
+    },
+    "haldibari": {
+      "ulb": "Haldibari",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Lopsang Tamang, WBCS(Exe.)",
+          "phone": "9046268014"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "RANJIT DAS(Re-employment)",
+          "phone": "7003403778"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "RENJI LAMA",
+          "phone": "9832324836"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "MD SHAMSEAGAAJ",
+          "phone": "9681577812"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "BHINIT PRADHAN",
+          "phone": "9007781285"
+        }
+      ],
+      "updated": "08-10-2026 01:56:54 PM"
+    },
+    "halisahar": {
+      "ulb": "HALISAHAR MUNICIPALITY",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Bishakh Bhattacharyya, WBCS(EXE.) (Administrator)",
+          "phone": "9064360481"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Bishakh Bhattacharyya, WBCS(EXE.)",
+          "phone": "9064360481"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SRI RANJIT DAS",
+          "phone": "8670532084"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "DR. ANJAN BARIK",
+          "phone": "9883371956"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "SRI AYON MODAK",
+          "phone": "7679697102"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "SRI SANKHYAPRIYA ROY",
+          "phone": "9007096676"
+        }
+      ],
+      "updated": "14-09-2026 11:03:30 AM"
+    },
+    "haringhata": {
+      "ulb": "Haringhata",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Smt Rina Das (Administrator)",
+          "phone": "9830574494"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Shri Tapash Biswas(Re-employment)",
+          "phone": "7407194032"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Danish Maqsood",
+          "phone": "8100167267"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Nirmal Kanti Roy",
+          "phone": "9475275100"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Kaustav Chatterjee",
+          "phone": "8240738372"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Abhik Mitra",
+          "phone": "9874305895"
+        }
+      ],
+      "updated": "02-12-2026 02:57:54 PM"
+    },
+    "howrah": {
+      "ulb": "Howrah Municipal Corporation",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Dr. Sujoy Chakravarty",
+          "phone": "(033) 2638-3211"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Smt Tejharshi Rana, WBCS(EXE.)",
+          "phone": "6289812528"
+        }
+      ],
+      "updated": "31-07-2026 02:08:02 PM"
+    },
+    "islampur": {
+      "ulb": "Islampur",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Kanaia Lal Agarwal",
+          "phone": "9434145062"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Jayanta Ray, WBCS(Exe)",
+          "phone": "9064978114"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Bijendra Sharma",
+          "phone": "9832440453"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Bablu Nath",
+          "phone": "7001259743"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Amit Kumar",
+          "phone": "9735342609"
+        }
+      ],
+      "updated": "30-11-2026 12:02:23 PM"
+    },
+    "jalpaiguri": {
+      "ulb": "Jalpaiguri",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Mihir Karmakar, WBCS(Exe) Amdin",
+          "phone": "8509414083"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Shankhadip Das",
+          "phone": "7001033978"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "VIVEKANANDA MARAUDER",
+          "phone": "9474591483"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "SANJIT SARKAR",
+          "phone": "7864067063"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "phone": "7777777777"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Subha Dasgupta",
+          "phone": "9007509085"
+        }
+      ],
+      "updated": "07-12-2026 05:35:18 PM"
+    },
+    "jangipur": {
+      "ulb": "Jangipur",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Santosh Chowdhury",
+          "phone": "7001384797"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Sambal Jha, WBCS(Exe.)",
+          "phone": "9475593306"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "MD ARSHAD",
+          "phone": "8001192262"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Dibyendu Mandal",
+          "phone": "9749301067"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Abdur Rakib Sofi",
+          "phone": "9674214959"
+        }
+      ],
+      "updated": "16-12-2026 03:47:54 PM"
+    },
+    "jaynagar-majilpur": {
+      "ulb": "Joynagar-Mazilpur",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "SUKUMAR HALDER",
+          "phone": "9932059006"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "GOUTAM KUMAR SANTRA(Re-employment)",
+          "phone": "9433002144"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "PRAHALLAD BAIDYA",
+          "phone": "9062708770"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "DR SUBODH CHANDRA HALDER",
+          "phone": "9733949402"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "PALASH KANTI MONDAL",
+          "phone": "8230843184"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "DITIPRIYA CHAKRABORTY ROY",
+          "phone": "7550868455"
+        }
+      ],
+      "updated": "07-09-2026 02:13:31 PM"
+    },
+    "jhalda": {
+      "ulb": "Jhalda",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "SRI. Bijay Kanta Kandu",
+          "phone": "7001007304"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SRI. Sourav Sen",
+          "phone": "7685878832"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sri. Tapan Mahato",
+          "phone": "6295695522"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sri. Somnath Kumar",
+          "phone": "9800616010"
+        }
+      ],
+      "updated": "05-11-2026 04:06:27 PM"
+    },
+    "jhargram": {
+      "ulb": "Jhargram",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Smt. Anindita Roy Choudhury, WBCS (Exe.), Administrator",
+          "phone": "83486 91722"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Md Shakeel Ahmad(Re-employment)",
+          "phone": "7003883121"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Subhajit Biswas",
+          "phone": "9477934893"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Sourav Kabiraj",
+          "phone": "6296692721"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Uttal Upadhaya, Looking after as S.I in Charge",
+          "phone": "9800032658"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sri Abhijit Ghosh",
+          "phone": "7384378560"
+        }
+      ],
+      "updated": "07-09-2026 02:13:09 PM"
+    },
+    "jiaganj-azimganj": {
+      "ulb": "Jiaganj Azimganj",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri BIPLAB SARKAR",
+          "phone": "7047220408"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "VASWAR JYOTI ROY(Re-employment)",
+          "phone": "9051706279"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Ranjan Karmakar",
+          "phone": "8017053116"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "SAYAN DEY",
+          "phone": "7585038383"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "RABINDRA CHAND KHOAS",
+          "phone": "9933315877"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "PRALOY MANDAL",
+          "phone": "7001413538"
+        }
+      ],
+      "updated": "07-09-2026 02:13:21 PM"
+    },
+    "kalimpong": {
+      "ulb": "Kalimpong",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Soumyo Ghosh (ADMIN)",
+          "phone": "9073936857"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Rasmidipta Biswas, WBCS(Exe)",
+          "phone": "6294885399"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Tensang Tamang",
+          "phone": "9330414505"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Sangay Dorjee Zimba",
+          "phone": "9434886668"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Rupendra Thapa",
+          "phone": "62913 17494"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sagar Sharma",
+          "phone": "9800470456"
+        }
+      ],
+      "updated": "31-10-2026 10:07:16 AM"
+    },
+    "kaliyaganj": {
+      "ulb": "Kaliyaganj",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Kartick Chandra Paul",
+          "phone": "9434743351"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Madan Mandal, WBCS (Exe.)",
+          "phone": "8918820818"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Chandan Sarkar",
+          "phone": "9474078083"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Sreejan Roy",
+          "phone": "8670532825"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Surajit Koiry",
+          "phone": "7029402420"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Abhishek Sengupta",
+          "phone": "8918925895"
+        }
+      ],
+      "updated": "01-12-2026 01:10:38 PM"
+    },
+    "kalna": {
+      "ulb": "Kalna",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Rina Banerjee",
+          "phone": "7602740797"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Md. Nur Alam(Re-employment)",
+          "phone": "9382467099"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Rittick Das",
+          "phone": "9874587267"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Gourab Garai",
+          "phone": "6296020329"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Surat Ali Mallick",
+          "phone": "9382937154"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Rajib Biswas",
+          "phone": "9735851928"
+        }
+      ],
+      "updated": "07-09-2026 02:13:41 PM"
+    },
+    "kalyani": {
+      "ulb": "Kalyani",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Dr. Nilimesh Roychowdhury",
+          "phone": "9830570457"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Dhubankur Thakur, WBCS (Exe.)",
+          "phone": "9062949782"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sisir Kanti Naskar",
+          "phone": "9330932170"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "DIPANKAR DAS",
+          "phone": "7980860003"
+        }
+      ],
+      "updated": "08-10-2026 12:48:12 PM"
+    },
+    "kamarhati": {
+      "ulb": "Kamarhati",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Dipyaman Majumdar, WBCS(Exe)(Admin)",
+          "phone": "9831242437"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "SRI Nabakumar Das",
+          "phone": "9933828623"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SRI MADHUSUDAN DAS",
+          "phone": "7980541564"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Siddhartha Nath",
+          "phone": "9330037026"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Partha Sarathi Bhattacharyya,Samit Talukder",
+          "phone": "9231507954,9433388543"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Krishnendu Datta",
+          "phone": "9433121919"
+        }
+      ],
+      "updated": "02-11-2026 12:29:08 PM"
+    },
+    "kanchrapara": {
+      "ulb": "Kanchrapara",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Dipak Kumar Ghosh, WBCS(Exe)",
+          "phone": "8910927044"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Dipak Kumar Ghosh, WBCS(Exe)",
+          "phone": "8910927044"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Shri Sumangal Adhikary",
+          "phone": "8016225097"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr Goutam Kumar Saha",
+          "phone": "9830543373"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Prakash Singh",
+          "phone": "9477046160"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Biplab Nayak",
+          "phone": "8240075767"
+        }
+      ],
+      "updated": "18-12-2026 11:56:01 AM"
+    },
+    "kandi": {
+      "ulb": "Kandi",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Madhusree ( IAS) Administrator",
+          "phone": "9434770008"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Badri Bishal Mondal(Re-employment)",
+          "phone": "9748375486"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Biswarup Basak",
+          "phone": "9734833882"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Trinanjan Mukherjee",
+          "phone": "8436333272"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "DEBPRAKASH GUHA",
+          "phone": "9732100100"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "ARNAB GHOSH",
+          "phone": "9732828424"
+        }
+      ],
+      "updated": "30-11-2026 02:58:01 PM"
+    },
+    "katwa": {
+      "ulb": "Katwa",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Smt.Reena Ghosh, WBCS(Exe.) (Administrator)",
+          "phone": "9564989394"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "CHANCHAL KANTI MONDAL(Re-employment)",
+          "phone": "9051520040"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "BIKASH SAMADDER",
+          "phone": "9830115649"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "MUSTAK RAHAMAN MALLICK",
+          "phone": "9064005066"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "MALOY KANTI GHOSH",
+          "phone": "9333089359/7001544729"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "SABYASACHI DAS",
+          "phone": "9547019858"
+        }
+      ],
+      "updated": "02-12-2026 04:35:39 PM"
+    },
+    "kharagpur": {
+      "ulb": "Kharagpur",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Smt. Kalyani Ghosh",
+          "phone": "9434416870"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Smt. Anisha Jash",
+          "phone": "8597888549"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Asit Kumar Duary",
+          "phone": "6294356262"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Sutanuka Santra",
+          "phone": "9734405001"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sri Pradip Das",
+          "phone": "8637007509"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sri Krishanu Dey",
+          "phone": "9932379825"
+        }
+      ],
+      "updated": "31-10-2026 11:44:08 AM"
+    },
+    "kharar": {
+      "ulb": "Kharar",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sannyasi Charan Dolui",
+          "phone": "8926306112"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Vacant since 19/09/2026"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Bablu Kr Dera",
+          "phone": "9734519656"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Bivash Mondal",
+          "phone": "9609164329"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Samiran Das",
+          "phone": "9735720764"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Gurupada Paul",
+          "phone": "8926205671"
+        }
+      ],
+      "updated": "01-12-2026 12:57:12 PM"
+    },
+    "khardaha": {
+      "ulb": "KHARDAH MUNICIPALITY",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "SMT. NILU SARKAR",
+          "phone": "9062346779"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Dibyendu Sarkar, WBCS(Exe)",
+          "phone": "8240886280"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SRI DEBAPRATIM BASUTHAKUR, W.B.A & A.S",
+          "phone": "9434188694"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "DR. ASIT BARAN CHANDA",
+          "phone": "7980625354"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "SRI SOMNATH PATRO",
+          "phone": "7003111872"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "SRI KAUSHIK KUMAR RAY",
+          "phone": "9830506694"
+        }
+      ],
+      "updated": "07-09-2026 01:51:17 PM"
+    },
+    "khirpai": {
+      "ulb": "Khirpai",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "BIKASH DAS",
+          "phone": "9641123702"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "ARUN KUMAR ROY(Re-employment)",
+          "phone": "9434128488"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Babulal Gayen",
+          "phone": "9830116609"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "DR SUMAN ROY",
+          "phone": "9231898619"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "MANOJIT DAS",
+          "phone": "9932602481"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "HIMADRI GHOSH",
+          "phone": "8942029487"
+        }
+      ],
+      "updated": "15-12-2026 02:25:23 PM"
+    },
+    "kolkata": {
+      "ulb": "Kolkata Municipal Corporation",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Smt. Smita Pandey, IAS, Municipal Commissioner & Administrator, KMC",
+          "phone": "8100502604"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Utpal Mistry, Director Genaral, SWM Cell",
+          "phone": "9830018733"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Sudip Basu (WBA & AS), C.M.F & A",
+          "phone": "9433450590"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Smt. Ranita Sengupta, CMHO",
+          "phone": "9830260964"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sri Utpal Mistry, Director Genaral, SWM Cell"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sri Subhasis Roy Chaudhury, Chief Manager (IT)",
+          "phone": "9830418953"
+        }
+      ],
+      "updated": "04-11-2026 02:20:47 PM"
+    },
+    "konnagar": {
+      "ulb": "Konnagar",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Md. Wasiullah(admin)",
+          "phone": "9147093235"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Shiladitya Bhattacharya, WBCS(Exe)",
+          "phone": "8777023676"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sulagno Mukherjee",
+          "phone": "9123391209"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Souradipta Ghosh",
+          "phone": "8100057323"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Tanajit Das",
+          "phone": "9088131182"
+        }
+      ],
+      "updated": "16-09-2026 05:39:30 PM"
+    },
+    "krishnanagar": {
+      "ulb": "Krishnanagar Municipality",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Smt. Mouli Sanyal (Admin)",
+          "phone": "8373050620"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Shri. Goutam Mondal, WBCS(Exe.)",
+          "phone": "9735477371"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Shri. Indubrata Ghosh",
+          "phone": "8240953124"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Shri. Shyamal Kumar Ghosh",
+          "phone": "9932754430"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Shri. Sayan Paul",
+          "phone": "9475588102"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Shri. Suman Bhowmick",
+          "phone": "9749830330"
+        }
+      ],
+      "updated": "14-09-2026 11:31:50 AM"
+    },
+    "kurseong": {
+      "ulb": "Kurseong",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Priya Yadav IAS",
+          "phone": "9434045440"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Thandup Bhutia(Re-employment)",
+          "phone": "8918005395"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Norden Lama",
+          "phone": "8759188090"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Shri Ramesh Subba",
+          "phone": "7797831687"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Smt Sambhawna Pradhan",
+          "phone": "8906368697"
+        }
+      ],
+      "updated": "07-09-2026 02:15:55 PM"
+    },
+    "madhyamgram": {
+      "ulb": "Madhyamgram",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "NEMAI GHOSH",
+          "phone": "9830059677"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Rajendra Nath Mahata(Re-employment)",
+          "phone": "7003233354"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Saroj Kumar Dey",
+          "phone": "7432857011"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Sandip Kirtania",
+          "phone": "9831814495"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sudip Biswas",
+          "phone": "9434365154"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Souvik Sarakar",
+          "phone": "9748352784"
+        }
+      ],
+      "updated": "15-09-2026 04:01:43 PM"
+    },
+    "maheshtala": {
+      "ulb": "Maheshtala",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Dulal Chandra Das",
+          "phone": "9123375597"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Sanjoy Biswas, WBCS(Exe)",
+          "phone": "7029297168"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Smt Sheuli Dhara",
+          "phone": "6291621908"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Sajal Kumar Sur (Secretary acting as HO)",
+          "phone": "9433184415"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sri Tapan Neogi and Sri Dibyendu Nandi",
+          "phone": "9434590581 and 8918953521"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "SUBHANKAR SAHA",
+          "phone": "9830076505"
+        }
+      ],
+      "updated": "18-11-2026 10:40:20 AM"
+    },
+    "malbazar": {
+      "ulb": "Mal",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Utkarsh Khandal IAS"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Arun Kumar Biswas, WBCS(exe)",
+          "phone": "8617301115"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "MITHUN DAS",
+          "phone": "9804194619"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Biswanath Maity",
+          "phone": "7478308312"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sabyasachi Bandyopadhyay",
+          "phone": "8967991962"
+        }
+      ],
+      "updated": "02-11-2026 04:29:29 PM"
+    },
+    "mathabhanga": {
+      "ulb": "Mathabhanga",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Subhajit Mandal (admin)",
+          "phone": "9046268013"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Swapan Kumar Patra(Re-employment)",
+          "phone": "7319555516"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Anuragh Tamang",
+          "phone": "9593367637"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Narit Dutta",
+          "phone": "9851503403"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Pankaj Kr Roy",
+          "phone": "8597317607"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Aniruddhya Basu",
+          "phone": "7063297482"
+        }
+      ],
+      "updated": "16-12-2026 11:46:44 AM"
+    },
+    "maynaguri": {
+      "ulb": "Maynaguri Municipality",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri. MANOJ ROY",
+          "phone": "9593182770"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri. SAROJ KUMAR GUPTA(Re-employment)",
+          "phone": "9871103300"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SRI. PARTHA ROY CHOWDHURY",
+          "phone": "9432245512"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "SONU DAS",
+          "phone": "7001917515"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "PIARUL ISLAM",
+          "phone": "9735335137"
+        }
+      ],
+      "updated": "07-09-2026 02:17:01 PM"
+    },
+    "mekliganj": {
+      "ulb": "Mekhliganj",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "PROVAT PATNI",
+          "phone": "8918327245"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "MANIKANCHAN CHATTOPADHYAY(Re-employment)",
+          "phone": "7980336518"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "NISCHAL SUBBA",
+          "phone": "9679424455"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Chandan Sarkar",
+          "phone": "9064450225"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Soumen Ghosh",
+          "phone": "8167068037"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Pratip Hazra",
+          "phone": "8597802279"
+        }
+      ],
+      "updated": "07-09-2026 02:17:11 PM"
+    },
+    "memari": {
+      "ulb": "Memari",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Smt. Suchetana Das (admin)",
+          "phone": "9434050276"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Debraj Bandyopadhyay(Re-employment)",
+          "phone": "9433525111"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Shambhu Nath Mishra",
+          "phone": "9674326874"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Tanbi Azmi",
+          "phone": "7908560173"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Maharshi Sengupta",
+          "phone": "8240277306"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Soumik Jash",
+          "phone": "9475221919"
+        }
+      ],
+      "updated": "28-10-2026 12:45:10 PM"
+    },
+    "midnapore": {
+      "ulb": "Midnapore",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Soumen Khan",
+          "phone": "9434209385"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Kartik Chandra Roy WBCS (Exe.)",
+          "phone": "8293359478"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Robin Mondal",
+          "phone": "7596845633"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "SAIBAL GIRI",
+          "phone": "9932737149"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "BAPPADITYA BHOWMIK",
+          "phone": "9609226992"
+        }
+      ],
+      "updated": "07-09-2026 02:14:56 PM"
+    },
+    "mirik": {
+      "ulb": "Mirik",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "SANGAY PEMA BHUTIA (Admin)",
+          "phone": "9832383667"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "AJAY KUMAR MANNA(Re-employment)",
+          "phone": "9433099850"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "DIPASREE MITRA",
+          "phone": "9831111379"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Md. Sohidullah",
+          "phone": "8918392393"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Mahendra Pradhan",
+          "phone": "9593810040"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Samir Tamang",
+          "phone": "7430022669"
+        }
+      ],
+      "updated": "28-10-2026 02:27:09 PM"
+    },
+    "murshidabad": {
+      "ulb": "Murshidabad",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Puja Meena (IAS) (SDO - Lalbagh)",
+          "phone": "9434770010"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Fatema Kausar",
+          "phone": "8777684871"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sofiuddin Biswas",
+          "phone": "9002694722"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Ankur Biswas",
+          "phone": "9126328943"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Satyajit Chatterjee",
+          "phone": "8918017841"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Krishna Kant Goswami",
+          "phone": "8250011902"
+        }
+      ],
+      "updated": "25-11-2026 05:15:48 PM"
+    },
+    "nabadwip": {
+      "ulb": "Nabadwip",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Prosenjit Kundu, WBCS(Exe.)",
+          "phone": "7811989191"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sanjib Kumar Raha(Re-employment)",
+          "phone": "9830595048"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "HIRANMOY ADAK",
+          "phone": "7001562465"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sayandeep Podder",
+          "phone": "7003682782"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "AMITABHA PAUL",
+          "phone": "9732217322"
+        }
+      ],
+      "updated": "14-09-2026 11:05:52 AM"
+    },
+    "naihati": {
+      "ulb": "Naihati",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Mr. Rajiv Pande (admin)",
+          "phone": "9476258685"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Shri Kamalesh Halder",
+          "phone": "9064459212"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Shri Kishore Kumar Swarnakar",
+          "phone": "9083954823"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Smt Debolina Chakraborty",
+          "phone": "8017758540"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Shri Subhajit Biswas",
+          "phone": "8016573883"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Shri Chinmoy Chakraborty",
+          "phone": "9051422389"
+        }
+      ],
+      "updated": "04-11-2026 02:06:51 PM"
+    },
+    "nalhati": {
+      "ulb": "Nalhati",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Rathod Ashwin Babusing",
+          "phone": "7044042626"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sandip Ghosh, WBCS(Exe)",
+          "phone": "9474402451"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Partha Pramanick",
+          "phone": "9062716025"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Md Maniruzzaman Mondal",
+          "phone": "9933574433"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Abhijit Chakraborty",
+          "phone": "9933612381"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Antara Choudhury",
+          "phone": "7908801004"
+        }
+      ],
+      "updated": "07-09-2026 01:52:06 PM"
+    },
+    "new-barrackpore": {
+      "ulb": "New Barrackpore",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Prabir Saha",
+          "phone": "9804319989"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "RAJANI KANTA GHOSH(Re-employment)",
+          "phone": "9143760993"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Kausik Saha",
+          "phone": "8436089733"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "DR. PRAPTI MITRA",
+          "phone": "9874411599"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "DHIRAJ NANDY",
+          "phone": "9143038114"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "MRS. MANTU MAJI",
+          "phone": "7980465571"
+        }
+      ],
+      "updated": "07-09-2026 02:19:16 PM"
+    },
+    "north-barrackpore": {
+      "ulb": "North Barrackpore Municipality",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Shri Sandip Bhattacharyya (admin)",
+          "phone": "8617883386"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Pronay Das, WBCS(Exe)",
+          "phone": "9230734816"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Tushar Kanti Sarkar",
+          "phone": "9230734817"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Sri Deepshekhar Samajpaty",
+          "phone": "8820936889"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sri Sanjib Nandi",
+          "phone": "6289172866"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sri Sukhendu Das",
+          "phone": "9231839851"
+        }
+      ],
+      "updated": "04-11-2026 01:31:46 PM"
+    },
+    "north-dum-dum": {
+      "ulb": "North Dum Dum",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "SRI.MILAN DEBGHORIA, WBCS(EXE) , ADMINISTRATOR",
+          "phone": "9474145208"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "SRI.SUBHASIS MAJUMDAR,WBCS(EXE)",
+          "phone": "8100443488"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SRI.PARASAR BISWAS",
+          "phone": "9123369528"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "DR.SAYAN CHAKRABORTY",
+          "phone": "9674552893"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "SRI.AMIT MUKHERJEE",
+          "phone": "8509120213"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "SRI.RANAR CHAKRABORTY",
+          "phone": "9830112727"
+        }
+      ],
+      "updated": "15-12-2026 01:44:37 PM"
+    },
+    "old-malda": {
+      "ulb": "Old Malda",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Bibhuti Bhushan Ghosh",
+          "phone": "9434149857"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Atul Krishna Adhikari(Re-employment)",
+          "phone": "9933946628"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "MR. AMIT KUMIR",
+          "phone": "6296386974"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Om Prakash Saha",
+          "phone": "9734164022"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Saheb Manna",
+          "phone": "9564525864"
+        }
+      ],
+      "updated": "07-09-2026 02:19:57 PM"
+    },
+    "panihati": {
+      "ulb": "Panihati",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Dipyaman Majumdar, WBCS(Exe)",
+          "phone": "9831242437"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Arabinda Manna",
+          "phone": "8334888660"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Anirban Roy",
+          "phone": "9830715161"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sri Debasish Chakraborty",
+          "phone": "7980085424"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sri Prasun Sarkar",
+          "phone": "9007970882"
+        }
+      ],
+      "updated": "07-09-2026 01:52:50 PM"
+    },
+    "panskura": {
+      "ulb": "Panskura",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Debdatta Chakraborty (DYO)",
+          "phone": "7001775234"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Ibrahim Pervez",
+          "phone": "9231932391"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Santanu Roy",
+          "phone": "9563524660"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Hirak Ranjan Bera",
+          "phone": "9474001540"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Saikat Das",
+          "phone": "9002070127"
+        }
+      ],
+      "updated": "04-11-2026 01:31:25 PM"
+    },
+    "pujali": {
+      "ulb": "Pujali",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Tamil Oviya S, IAS (admin)",
+          "phone": "6293709069"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Abhijit Halder,WBCS (Exe.)",
+          "phone": "8910806916"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Kunal Sarkar",
+          "phone": "9681159596"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sk Siddikul Islam",
+          "phone": "9073774564"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Chandan Ghorai",
+          "phone": "7003297959"
+        }
+      ],
+      "updated": "19-11-2026 03:35:02 PM"
+    },
+    "purulia": {
+      "ulb": "Purulia",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sudarshan Chowdhury Administrator",
+          "phone": "8373068640"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "TAPAS KUMAR MANDAL, WBCS(Exe)",
+          "phone": "9046003654"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Arnab Ghosh Dastidar",
+          "phone": "9046003655"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Sumit Bakshi",
+          "phone": "9434304184"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Arjun Mahato",
+          "phone": "7363061373"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Bappa Banerjee",
+          "phone": "9475604503"
+        }
+      ],
+      "updated": "07-09-2026 01:53:14 PM"
+    },
+    "raghunathpur": {
+      "ulb": "RAGHUNATHPUR MUNICIPALITY",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "TARANI BAURI",
+          "phone": "9635210235"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Sandipta Sundar Bhattacharya, WBCS(Exe)",
+          "phone": "6207724933"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "PINAKI PAUL",
+          "phone": "9732750158"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "PARTHA DUTTA (Health Staff)",
+          "phone": "9932415637"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "RUMPA BERA",
+          "phone": "8597523099"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "SANKHA TAH",
+          "phone": "8016985474"
+        }
+      ],
+      "updated": "07-09-2026 01:53:26 PM"
+    },
+    "raiganj": {
+      "ulb": "Raiganj",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "TANMAY BANERJEE",
+          "phone": "9434072444"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Chhewang Tamang, WBCS(Exe)",
+          "phone": "93320 03662"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Chanchal Kumar Saha",
+          "phone": "9434518277"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Alap Maity",
+          "phone": "8240102142"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Kaushik Guha",
+          "phone": "7384326155"
+        }
+      ],
+      "updated": "30-11-2026 03:05:36 PM"
+    },
+    "rajpur-sonarpur": {
+      "ulb": "Rajpur Sonarpur",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Dr. Pallab Kumar Das",
+          "phone": "9433703027"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Manojit Naskar",
+          "phone": "9831223463"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Dibyendu Talukdar",
+          "phone": "8017226678"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Debaroon Bhattacharya",
+          "phone": "9674183813"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Santu Mondal",
+          "phone": "9804436530"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Dipanjan Mukherjee",
+          "phone": "8617729712"
+        }
+      ],
+      "updated": "30-10-2026 05:42:01 PM"
+    },
+    "ramjibanpur": {
+      "ulb": "Ramjibanpur",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "KALYAN TEWARI",
+          "phone": "9775219754"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "SHRI MRITYUNJAY GHOSH(Re-employment)",
+          "phone": "9933094475"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SAMIR KUMAR BERA",
+          "phone": "6297370229"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "AYAN KUMAR GHOSH",
+          "phone": "7003100049"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "MONI SANKAR NANDI",
+          "phone": "6295726967"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "MANAS PALUI",
+          "phone": "8697656343"
+        }
+      ],
+      "updated": "07-09-2026 02:20:21 PM"
+    },
+    "rampurhat": {
+      "ulb": "Rampurhat",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Soumen Bhakat",
+          "phone": "9932964491 / 9153663787(Whatsup)"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Tribhuwan Nath, WBCS(Exe)",
+          "phone": "7596917130"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Raj Kumar Das, WBA&AS",
+          "phone": "8420332955"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Shibaji Dutta",
+          "phone": "9232039928"
+        }
+      ],
+      "updated": "27-11-2026 11:01:12 AM"
+    },
+    "ranaghat": {
+      "ulb": "Ranaghat",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Mohd. Suboor Khan (Admin)",
+          "phone": "8373050622"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Salil Chakraborty(Re-employment)",
+          "phone": "8902622446"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Shimul Ranjan Kundu",
+          "phone": "9051253719"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Abhiroop Mukhopadhyay",
+          "phone": "6297818170"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Raja Ghosh",
+          "phone": "8918791161"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Priyanka Barik",
+          "phone": "9903811787"
+        }
+      ],
+      "updated": "07-09-2026 02:20:31 PM"
+    },
+    "rishra": {
+      "ulb": "Rishra",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Bijoy Giri, WBCS( Exe)",
+          "phone": "9674354675"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Bijoy Giri, WBCS(Exe)",
+          "phone": "9674354675"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Anup Kumar Goswami",
+          "phone": "8420417661"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Anupam Sanki ( As In charge)",
+          "phone": "8240310595"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Sourav Das",
+          "phone": "8967165466"
+        }
+      ],
+      "updated": "01-12-2026 12:58:34 PM"
+    },
+    "sainthia": {
+      "ulb": "Sainthia",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Shri Suresh Chandra Rano(admin)",
+          "phone": "7044042609"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Anirban Mondal, WBCS(Exe)",
+          "phone": "7044042586"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "ANSHUMAN MONDAL",
+          "phone": "9474868336"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "KALYAN BANERJEE",
+          "phone": "9153429250"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "TARAK NATH DAS",
+          "phone": "9547728855"
+        }
+      ],
+      "updated": "07-09-2026 01:54:38 PM"
+    },
+    "santipur": {
+      "ulb": "Santipur",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "SUBRATA GHOSH",
+          "phone": "9153747647"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri Sougata kumar Saha, WBCS(Exe)",
+          "phone": "9593560375"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Akash Ranjan Jordar",
+          "phone": "9434571048"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "SUBHAJIT Bhanja",
+          "phone": "9547393308"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Shovon Bhattacharjee",
+          "phone": "9874014274"
+        }
+      ],
+      "updated": "30-11-2026 12:54:44 PM"
+    },
+    "serampore": {
+      "ulb": "Serampore",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Sri Ravi Meena",
+          "phone": "9147093231"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sudip Datta, WBCS(Exe)",
+          "phone": "7908265681"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Shyamal Kumar Das",
+          "phone": "+91 98319 88549"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "A Hossain",
+          "phone": "9903712458"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Anuj Banerjee",
+          "phone": "9474401441"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Ishita Roy",
+          "phone": "7980117012"
+        }
+      ],
+      "updated": "14-09-2026 02:02:50 PM"
+    },
+    "siliguri": {
+      "ulb": "Siliguri",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Smt. R Vimala, IAS (admin)",
+          "phone": "9635536542"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Vandavasi Teja Deepak (I.A.S)",
+          "phone": "9239678224"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Ratika Subba",
+          "phone": "7908317366"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Rekha Keshan Khandelwal",
+          "phone": "9475829017"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Rajat Dey Choudhury",
+          "phone": "9434327624"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Chiranjay Ghosh",
+          "phone": "9832479363"
+        }
+      ],
+      "updated": "02-12-2026 03:54:17 PM"
+    },
+    "sonamukhi": {
+      "ulb": "Sonamukhi",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Patil Binay Sunil (Admin)",
+          "phone": "9434081001"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Saibal Misra(Re-employment)",
+          "phone": "6295871008"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Dhananjoy Mandal",
+          "phone": "6295871009"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Soumyadip Ghorai",
+          "phone": "62940 06035"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Sudipta Ganguly",
+          "phone": "9749545499"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Deep Banerjee",
+          "phone": "7908879325"
+        }
+      ],
+      "updated": "16-09-2026 02:08:36 PM"
+    },
+    "south-dum-dum": {
+      "ulb": "South Dum Dum",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Kasturi Chowdhury",
+          "phone": "9433863434"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Subhajit Jana",
+          "phone": "6297116220"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Babita Chattopadhyay Chowdhury",
+          "phone": "9836796005"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Tapas Chandra",
+          "phone": "9830182587"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Debashis Dutta",
+          "phone": "9836552891"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Debashis Chakrabarti",
+          "phone": "9830136752"
+        }
+      ],
+      "updated": "04-11-2026 01:07:05 PM"
+    },
+    "suri": {
+      "ulb": "Suri",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Shri Deb Dulal Biswas (Admin)",
+          "phone": "7044042584"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Niladri Sarkar, WBCS(Exe)",
+          "phone": "9832251084"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "SHRI SAMARENDRANATH MANNA",
+          "phone": "9748220605"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "SUBRATA CHAKRABORTY",
+          "phone": "9474370736"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "DILRUBA YEASMIN",
+          "phone": "9800671101"
+        }
+      ],
+      "updated": "30-11-2026 11:55:36 AM"
+    },
+    "taherpur": {
+      "ulb": "Taherpur",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Uttamananda Das",
+          "phone": "9333164572"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Md. Abrar Alam(Re-employment)",
+          "phone": "9933572887"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Gopal Chandra Pal",
+          "phone": "9476183112"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Ayan Roy",
+          "phone": "9378203153"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Surajit Dey",
+          "phone": "8013821343"
+        }
+      ],
+      "updated": "07-09-2026 02:21:10 PM"
+    },
+    "taki": {
+      "ulb": "Taki",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Somenath Mukherjee",
+          "phone": "9732572736"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Biswanath Nandy(Re-employment)",
+          "phone": "8777045695"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Indrajit Basu",
+          "phone": "8420849925"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Debashis Biswas",
+          "phone": "9153069810"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Chhandita Bhowmick",
+          "phone": "9836703654"
+        }
+      ],
+      "updated": "01-12-2026 12:40:41 PM"
+    },
+    "tamluk": {
+      "ulb": "Tamralipta Municipality",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Shri Pradipta Biswas(Administrator), WBCS (Exe)",
+          "phone": "8373063006"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Shri Debasis Kumar Barman , WBCS(Exe.)",
+          "phone": "9933348912"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri Ram Chandra Mondal",
+          "phone": "9831850497"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Santanu Roy",
+          "phone": "9563524660"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Soumendu Acharjya",
+          "phone": "8981055465"
+        }
+      ],
+      "updated": "22-12-2026 04:12:02 PM"
+    },
+    "tarakeswar": {
+      "ulb": "Tarakeshwar",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "SRI ASISH KUMAR ROY",
+          "phone": "8617804235"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "UJJAYAINI MANDAL",
+          "phone": "9804739307"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "DEBAJAN CHAKRABORTY",
+          "phone": "8101527099"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "MOHAN KISHOR CHATTOPADHYAY",
+          "phone": "9153048092"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "TANUJA SAMANTA",
+          "phone": "6290907812"
+        }
+      ],
+      "updated": "28-10-2026 11:48:33 AM"
+    },
+    "titagarh": {
+      "ulb": "Titagarh",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Shri Suryabhan Achchhelal Yadav, IAS (admin)",
+          "phone": "9695686107"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sanjay Senapati, WBCS(Exe)",
+          "phone": "9433484568"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Md. Shoaib Jawaid, WBA&AS",
+          "phone": "7059054408"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Suman Adak",
+          "phone": "8145833652"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Kamal Roy",
+          "phone": "7003520156"
+        }
+      ],
+      "updated": "14-09-2026 02:18:49 PM"
+    },
+    "tufanganj": {
+      "ulb": "Tufanganj",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Rakhi Paul (Administrator)",
+          "phone": "9046268010"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Shri. Sukumar Saha(Re-employment)",
+          "phone": "9434317668"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri. Madhusudan Shit",
+          "phone": "8582974178"
+        },
+        {
+          "role": "ho",
+          "label": "Health Officer",
+          "name": "Dr. Sadhan Chandra Sen",
+          "phone": "9434338416"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Debajyoti Bhowmik",
+          "phone": "9002855987"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Gopal Chandra Paul",
+          "phone": "9932016121"
+        }
+      ],
+      "updated": "07-09-2026 02:21:31 PM"
+    },
+    "uluberia": {
+      "ulb": "Uluberia",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Shri Shoham Teberiwal, WBCS(Exe)",
+          "phone": "9830693168"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Mr Sanjoy Guchhait WBCS(Exe)",
+          "phone": "7602047602"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Uttam Mondal",
+          "phone": "6289896275"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Soumitra Sautey",
+          "phone": "7003706639"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Priyanka Pal",
+          "phone": "8373049143"
+        }
+      ],
+      "updated": "17-11-2026 11:44:33 AM"
+    },
+    "uttarpara-kotrung": {
+      "ulb": "Uttarpara Kotrung",
+      "sourceUrl": "https://sudawb.org/ULB-FOEO",
+      "officers": [
+        {
+          "role": "head",
+          "label": "Mayor / Chairman / Admin",
+          "name": "Smt Sudeshna De (Admin)",
+          "phone": "6291863664"
+        },
+        {
+          "role": "eo",
+          "label": "Executive Officer",
+          "name": "Sri. Sayantan Sen WBCS(Exe)",
+          "phone": "9874146671"
+        },
+        {
+          "role": "fo",
+          "label": "Finance Officer",
+          "name": "Sri. Koushik Samaddar",
+          "phone": "9830566408"
+        },
+        {
+          "role": "si",
+          "label": "Sanitary Inspector",
+          "name": "Shatabdi Das",
+          "phone": "80174 49092"
+        },
+        {
+          "role": "itc",
+          "label": "IT Coordinator",
+          "name": "Riya Samanta",
+          "phone": "9126999974"
+        }
+      ],
+      "updated": "04-11-2026 01:27:26 PM"
+    }
+  }
+}

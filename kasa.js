@@ -2183,54 +2183,182 @@ function renderAreaCard(){
     if (records.open && !content.childElementCount) intelligence?.evidence(a.india ? null : a.areas?.district?.properties?.slug, content);
   });
   const activeTown = !a.india && a.level === 'town' ? a.areas?.town?.properties : null;
-  if (activeTown && activeTown.wards !== 0){
-    const cDet = document.createElement('details');
-    cDet.className = 'k-area-more k-area-councillors';
-    const cSum = document.createElement('summary');
-    cSum.textContent = activeTown.wards ? `Ward councillors (${activeTown.wards})` : 'Ward councillors';
-    const cBody = document.createElement('div');
-    cBody.className = 'k-counc-wrap';
-    cBody.innerHTML = '<div class="k-counc-empty">Loading ward councillors…</div>';
-    cDet.append(cSum, cBody);
-    records.before(cDet);
+  if (activeTown){
     const slug = activeTown.slug;
-    const renderInto = data => {
-      if (!cDet.isConnected) return;
-      if (!data || !data.wards || !Object.keys(data.wards).length){
-        const st = TOWN_BOARD_STATUS[slug];
-        cSum.textContent = st ? 'Municipal board status' : 'Ward councillors';
-        cBody.innerHTML = st
-          ? `<div class="k-counc-note">${esc(st.msg)} · <a href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.label)}</a></div>`
-          : '<div class="k-counc-empty">No ward councillor list on record yet from the State Election Commission portal.</div>';
-        return;
+    const dSlug = a.areas?.district?.properties?.slug || '';
+    const execDet = document.createElement('details');
+    execDet.className = 'k-area-more k-area-exec';
+    const execSum = document.createElement('summary');
+    execSum.textContent = 'Municipal officials & helplines';
+    const execBody = document.createElement('div');
+    execBody.className = 'k-ulb-exec';
+    execBody.innerHTML = '<div class="k-counc-empty">Loading official contacts…</div>';
+    execDet.append(execSum, execBody);
+    records.before(execDet);
+    Promise.all([loadUlbExecutives(), loadTownCouncillors(slug)]).then(([execData, cData]) => {
+      if (!execDet.isConnected) return;
+      const ulb = execData?.ulbs?.[slug] || null;
+      const hl = cData?.helplines || null;
+      const parts = [];
+      if (hl){
+        const hlItems = [
+          hl.tollFree && `<a href="tel:${esc(hl.tollFree.replace(/[^\d+]/g, ''))}">Toll-free: ${esc(hl.tollFree)}</a>`,
+          hl.controlRoom && `<a href="tel:${esc(hl.controlRoom.replace(/[^\d+]/g, ''))}">Control: ${esc(hl.controlRoom)}</a>`,
+          hl.officePhone && `<a href="tel:${esc(hl.officePhone.replace(/[^\d+]/g, ''))}">Office: ${esc(hl.officePhone)}</a>`,
+          hl.whatsapp && `<a href="https://wa.me/91${esc(hl.whatsapp.replace(/\D/g, '').slice(-10))}" target="_blank" rel="noopener">WhatsApp: ${esc(hl.whatsapp)}</a>`,
+          hl.email && `<a href="mailto:${esc(hl.email)}">${esc(hl.email)}</a>`
+        ].filter(Boolean);
+        if (hlItems.length || hl.hq){
+          parts.push(`<div class="k-ulb-helplines">${hl.hq ? `<div class="k-ulb-hq">${esc(hl.hq)}</div>` : ''}${hlItems.length ? `<div class="k-ulb-hl-row">${hlItems.join('')}</div>` : ''}</div>`);
+        }
       }
-      const entries = Object.entries(data.wards).sort((x, y) => Number(x[0]) - Number(y[0]));
-      cSum.textContent = `Ward councillors (${entries.length}${activeTown.wards && entries.length < activeTown.wards ? '/' + activeTown.wards : ''})`;
-      const note = data.board?.dissolved
-        ? `<div class="k-counc-note">Board dissolved (${esc(data.board.dissolved)}) · showing last elected councillors${data.board.sourceUrl ? ` · <a href="${esc(data.board.sourceUrl)}" target="_blank" rel="noopener">Source</a>` : ''}</div>`
-        : '';
-      const rowsHtml = entries.map(([wNo, info]) => {
-        const name = esc(info?.councillor || 'Not on record');
-        const party = info?.party ? `<span class="k-area-party-pill">${esc(info.party)}</span>` : '';
-        const res = info?.result ? `<span class="k-counc-date">${esc(info.result)}</span>` : '';
-        return `<div class="k-counc-row" data-counc-q="${esc((wNo + ' ' + (info?.councillor || '') + ' ' + (info?.party || '')).toLowerCase())}">
-          <span class="k-counc-ward">W${esc(wNo)}</span>
-          <span class="k-counc-main"><b>${name}</b><span class="k-counc-meta">${party}${res}</span></span>
-        </div>`;
-      }).join('');
-      const src = data.sourceUrl
-        ? `<div class="k-counc-src">Source: <a href="${esc(data.sourceUrl)}" target="_blank" rel="noopener">${esc(data.source || 'West Bengal SEC')}</a>${data.checked ? ` · checked ${esc(data.checked)}` : ''}</div>`
-        : '';
-      cBody.innerHTML = `${note}<input type="search" class="k-counc-search" placeholder="Find ward # or councillor name" aria-label="Filter ward councillors" autocomplete="off"><div class="k-counc-list">${rowsHtml}</div>${src}`;
-      const inp = cBody.querySelector('.k-counc-search');
-      inp?.addEventListener('input', () => {
-        const q = inp.value.trim().toLowerCase().replace(/^ward\s*/, '');
-        cBody.querySelectorAll('.k-counc-row').forEach(r => {
-          r.hidden = !!q && !r.dataset.councQ.includes(q);
+      if (ulb?.officers?.length){
+        parts.push(ulb.officers.map(o => {
+          const tel = o.phone ? o.phone.split('/')[0].replace(/[^\d+]/g, '') : '';
+          return `<div class="k-ulb-row"><span class="k-ulb-role">${esc(o.label)}</span><span class="k-ulb-who">${esc(o.name || 'Not listed')}${o.phone ? ` · <a href="tel:${esc(tel)}">${esc(o.phone)}</a>` : ''}</span></div>`;
+        }).join(''));
+        if (ulb.sourceUrl){
+          parts.push(`<div class="k-counc-src">Source: <a href="${esc(ulb.sourceUrl)}" target="_blank" rel="noopener">SUDA West Bengal</a>${ulb.updated ? ` · updated ${esc(ulb.updated)}` : ''}</div>`);
+        }
+      }
+      if (!parts.length){
+        execDet.hidden = true;
+      } else {
+        execSum.textContent = `Municipal officials & helplines${ulb?.officers?.length ? ` (${ulb.officers.length})` : ''}`;
+        execBody.innerHTML = parts.join('');
+      }
+    });
+    if (activeTown.wards !== 0){
+      const cDet = document.createElement('details');
+      cDet.className = 'k-area-more k-area-councillors';
+      const cSum = document.createElement('summary');
+      cSum.textContent = activeTown.wards ? `Ward councillors (${activeTown.wards})` : 'Ward councillors';
+      const cBody = document.createElement('div');
+      cBody.className = 'k-counc-wrap';
+      cBody.innerHTML = '<div class="k-counc-empty">Loading ward councillors…</div>';
+      cDet.append(cSum, cBody);
+      records.before(cDet);
+      const initialsOf = nm => (String(nm || '').replace(/^(smt|sri|shri|md|dr)\.?\s+/i, '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase()) || '?';
+      const partyTone = pt => {
+        const x = String(pt || '').toLowerCase();
+        if (x.includes('trinamool') || x.includes('aitc')) return 'is-tmc';
+        if (x.includes('bjp')) return 'is-bjp';
+        if (x.includes('cpi') || x.includes('forward') || x.includes('rsp') || x.includes('left')) return 'is-left';
+        if (x.includes('congress') || x === 'inc') return 'is-inc';
+        return 'is-ind';
+      };
+      const renderInto = data => {
+        if (!cDet.isConnected) return;
+        if (!data || !data.wards || !Object.keys(data.wards).length){
+          const st = TOWN_BOARD_STATUS[slug];
+          cSum.textContent = st ? 'Municipal board status' : 'Ward councillors';
+          cBody.innerHTML = st
+            ? `<div class="k-counc-note">${esc(st.msg)} · <a href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.label)}</a></div>`
+            : '<div class="k-counc-empty">No ward councillor list on record yet from the State Election Commission portal.</div>';
+          return;
+        }
+        const entries = Object.entries(data.wards).sort((x, y) => Number(x[0]) - Number(y[0]));
+        cSum.textContent = `Ward councillors (${entries.length}${activeTown.wards && entries.length < activeTown.wards ? '/' + activeTown.wards : ''})`;
+        const note = data.board?.dissolved
+          ? `<div class="k-counc-note">Board dissolved (${esc(data.board.dissolved)}) · showing last elected councillors${data.board.sourceUrl ? ` · <a href="${esc(data.board.sourceUrl)}" target="_blank" rel="noopener">Source</a>` : ''}</div>`
+          : '';
+        const rowsHtml = entries.map(([wNo, info]) => {
+          const rawName = info?.councillor || 'Not on record';
+          const name = esc(rawName);
+          const init = esc(initialsOf(rawName));
+          const tone = partyTone(info?.party);
+          const avatar = info?.photo
+            ? `<span class="k-counc-avatar ${tone}"><img src="${esc(info.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span>${init}</span></span>`
+            : `<span class="k-counc-avatar ${tone}"><span>${init}</span></span>`;
+          const roleBadge = info?.role ? `<span class="k-counc-role">${esc(info.role)}</span>` : '';
+          const party = info?.party ? `<span class="k-area-party-pill">${esc(info.party)}</span>` : '';
+          const res = info?.updated ? `<span class="k-counc-date">verified ${esc(info.updated)}</span>` : info?.result ? `<span class="k-counc-date">${esc(info.result)}</span>` : '';
+          const primaryPhone = info?.phone ? String(info.phone).split('/')[0].trim() : '';
+          const telHref = primaryPhone ? primaryPhone.replace(/[^\d+]/g, '') : '';
+          const actions = primaryPhone
+            ? `<span class="k-counc-actions"><a class="k-counc-call" href="tel:${esc(telHref)}" aria-label="Call Ward ${esc(wNo)} councillor">Call</a><button type="button" class="k-counc-copy" data-copy-phone="${esc(primaryPhone)}" title="Copy ${esc(primaryPhone)}" aria-label="Copy phone number">Copy</button></span>`
+            : `<span class="k-counc-unpub">Not published</span>`;
+          const officeLine = info?.office
+            ? `<details class="k-counc-office"><summary>Ward office</summary><div>${esc(info.office)}</div></details>`
+            : '';
+          const rowSrc = info?.sourceUrl
+            ? `<a class="k-counc-rowsrc" href="${esc(info.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a>`
+            : '';
+          const q = esc((wNo + ' ' + rawName + ' ' + (info?.party || '') + ' ' + (info?.role || '') + ' ' + (info?.phone || '')).toLowerCase());
+          return `<div class="k-counc-row" data-counc-q="${q}">
+            ${avatar}
+            <span class="k-counc-main">
+              <span class="k-counc-top"><span class="k-counc-ward">W${esc(wNo)}</span><b>${name}</b>${roleBadge}</span>
+              <span class="k-counc-meta">${party}${res}${rowSrc}</span>
+              <span class="k-counc-foot">${actions}</span>
+              ${officeLine}
+            </span>
+          </div>`;
+        }).join('');
+        const src = data.sourceUrl
+          ? `<div class="k-counc-src">Source: <a href="${esc(data.sourceUrl)}" target="_blank" rel="noopener">${esc(data.source || 'West Bengal SEC')}</a>${data.checked ? ` · checked ${esc(data.checked)}` : ''}${data.enriched ? ` · enriched ${esc(data.enriched)}` : ''}</div>`
+          : '';
+        const suggestHtml = sb && dSlug ? `
+          <details class="k-counc-suggest">
+            <summary>Suggest missing phone / office / role</summary>
+            <form class="k-counc-form">
+              <div class="k-counc-form-row">
+                <input name="ward" type="number" min="1" max="200" required placeholder="Ward #">
+                <select name="role" aria-label="Role">
+                  <option value="councillor">Councillor</option>
+                  <option value="chairman">Chairman</option>
+                  <option value="vice_chairman">Vice Chairman</option>
+                  <option value="cic">CIC</option>
+                </select>
+              </div>
+              <input name="phone" type="tel" maxlength="24" placeholder="Official phone number">
+              <input name="office" maxlength="240" placeholder="Ward office address">
+              <input name="src" type="url" required maxlength="300" placeholder="Official source link (https://…)">
+              <button type="submit" class="k-ward-filter">Submit for review</button>
+            </form>
+          </details>` : '';
+        cBody.innerHTML = `${note}<input type="search" class="k-counc-search" placeholder="Find ward #, name, role or phone" aria-label="Filter ward councillors" autocomplete="off"><div class="k-counc-list">${rowsHtml}</div>${src}${suggestHtml}`;
+        const inp = cBody.querySelector('.k-counc-search');
+        inp?.addEventListener('input', () => {
+          const q = inp.value.trim().toLowerCase().replace(/^ward\s*/, '');
+          cBody.querySelectorAll('.k-counc-row').forEach(r => {
+            r.hidden = !!q && !r.dataset.councQ.includes(q);
+          });
         });
-      });
-    };
-    loadTownCouncillors(slug).then(renderInto);
+        cBody.querySelectorAll('[data-copy-phone]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ph = btn.dataset.copyPhone;
+            navigator.clipboard?.writeText(ph).then(() => {
+              btn.textContent = 'Copied';
+              setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+            }).catch(() => {});
+          });
+        });
+        const form = cBody.querySelector('.k-counc-form');
+        form?.addEventListener('submit', async ev => {
+          ev.preventDefault();
+          const btn = form.querySelector('button[type="submit"]');
+          btn.disabled = true;
+          const { error } = await sb.rpc('kasa_submit_councillor_detail', {
+            p_district: dSlug,
+            p_town_slug: slug,
+            p_ward_no: Number(form.ward.value),
+            p_role: form.role.value,
+            p_phone: form.phone.value || null,
+            p_office: form.office.value || null,
+            p_source_url: form.src.value,
+            p_lat: a.lat,
+            p_lng: a.lng
+          });
+          btn.disabled = false;
+          if (error) return showToast(errorText(rpcError(error)));
+          form.reset();
+          cBody.querySelector('.k-counc-suggest').open = false;
+          showToast('Submitted for moderator review. Thank you.');
+        });
+      };
+      loadTownCouncillors(slug).then(renderInto);
+    }
   }
   el.hidden = false;
   const f = areaFeature();
@@ -2638,6 +2766,14 @@ const TOWN_BOARD_STATUS = {
   haldia: { msg: 'Last elected in August 2017 (29 wards); did not go to the 2022 general municipal polls.', url: 'https://timesofindia.indiatimes.com/city/kolkata/tmc-sweeps-bengal-civic-polls-bjp-emerges-as-main-challenger/articleshow/60102162.cms', label: 'Times of India' },
   raiganj: { msg: 'Last elected in 2017 (27 wards, term ended July 2022); currently run by a Board of Administrators.', url: 'https://www.millenniumpost.in/bengal/raiganj-municipality-elections-may-be-held-in-december-574460', label: 'Millennium Post' }
 };
+
+let ulbExecutivesPromise = null;
+function loadUlbExecutives(){
+  if (!ulbExecutivesPromise){
+    ulbExecutivesPromise = fetch('places/wb_ulb_executives.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  }
+  return ulbExecutivesPromise;
+}
 
 function loadTownCouncillors(slug){
   if (!slug) return Promise.resolve(null);

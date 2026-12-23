@@ -2073,3 +2073,261 @@ body[data-app-layout] .k-reset-ctrl[hidden] { display: none !important; }
     text-shadow: none;
   }
 }
+
+/* === ULB Executive & Helplines + Upgraded Councillor Rows === */
+.k-ulb-exec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.k-ulb-helplines {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.035);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.k-ulb-hq {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #475569;
+}
+.k-ulb-hl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.k-ulb-hl-row a {
+  font-size: 11px;
+  font-weight: 600;
+  color: #dc2626;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.k-ulb-hl-row a:hover { text-decoration: underline; }
+.k-ulb-row {
+  display: grid;
+  grid-template-columns: minmax(96px, 120px) 1fr;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 11.5px;
+  line-height: 1.35;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+.k-ulb-row:last-of-type { border-bottom: 0; }
+.k-ulb-role {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.k-ulb-who { color: #0f172a; font-weight: 500; min-width: 0; word-break: break-word; }
+.k-ulb-who a { color: #dc2626; text-decoration: none; font-weight: 600; }
+.k-ulb-who a:hover { text-decoration: underline; }
+
+.k-counc-row {
+  align-items: flex-start !important;
+  gap: 10px !important;
+}
+.k-counc-avatar {
+  position: relative;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: #e2e8f0;
+  color: #334155;
+  border: 1.5px solid rgba(15, 23, 42, 0.08);
+  margin-top: 1px;
+}
+.k-counc-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  z-index: 1;
+}
+.k-counc-avatar.is-tmc { background: #dcfce7; color: #166534; border-color: rgba(22, 101, 52, 0.22); }
+.k-counc-avatar.is-bjp { background: #ffedd5; color: #9a3412; border-color: rgba(154, 52, 18, 0.22); }
+.k-counc-avatar.is-left { background: #fee2e2; color: #991b1b; border-color: rgba(153, 27, 27, 0.22); }
+.k-counc-avatar.is-inc { background: #dbeafe; color: #1e40af; border-color: rgba(30, 64, 175, 0.22); }
+.k-counc-avatar.is-ind { background: #e2e8f0; color: #334155; border-color: rgba(51, 65, 85, 0.2); }
+
+.k-counc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+.k-counc-role {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(220, 38, 38, 0.1);
+  color: #b91c1c;
+}
+.k-counc-rowsrc {
+  font-size: 10px;
+  font-weight: 600;
+  color: #dc2626;
+  text-decoration: none;
+  margin-left: auto;
+}
+.k-counc-rowsrc:hover { text-decoration: underline; }
+.k-counc-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+.k-counc-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.k-counc-call,
+.k-counc-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  line-height: 1.4;
+  cursor: pointer;
+  text-decoration: none;
+}
+.k-counc-call {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #dc2626;
+}
+.k-counc-call:hover { background: #b91c1c; }
+.k-counc-copy {
+  background: rgba(15, 23, 42, 0.05);
+  color: #334155;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+}
+.k-counc-copy:hover { background: rgba(15, 23, 42, 0.1); }
+.k-counc-unpub {
+  font-size: 10px;
+  color: #64748b;
+  font-style: italic;
+}
+.k-counc-office {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #475569;
+}
+.k-counc-office summary {
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #475569;
+  user-select: none;
+}
+.k-counc-office > div {
+  margin-top: 3px;
+  line-height: 1.35;
+  padding-left: 8px;
+  border-left: 2px solid rgba(15, 23, 42, 0.12);
+}
+
+.k-counc-suggest {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+.k-counc-suggest summary {
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  color: #dc2626;
+  user-select: none;
+}
+.k-counc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.k-counc-form-row {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 6px;
+}
+.k-counc-form input,
+.k-counc-form select {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 11.5px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: #ffffff;
+  color: #0f172a;
+}
+.k-counc-form input:focus,
+.k-counc-form select:focus {
+  outline: none;
+  border-color: #dc2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.14);
+}
+.k-counc-form button[type="submit"] {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+/* Dark theme overrides */
+html[data-theme="dark"] .k-ulb-helplines {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+html[data-theme="dark"] .k-ulb-hq { color: #a1a1aa; }
+html[data-theme="dark"] .k-ulb-row { border-bottom-color: rgba(255, 255, 255, 0.08); }
+html[data-theme="dark"] .k-ulb-role { color: #a1a1aa; }
+html[data-theme="dark"] .k-ulb-who { color: #f4f4f5; }
+html[data-theme="dark"] .k-counc-avatar { border-color: rgba(255, 255, 255, 0.14); }
+html[data-theme="dark"] .k-counc-avatar.is-tmc { background: rgba(22, 163, 74, 0.24); color: #86efac; }
+html[data-theme="dark"] .k-counc-avatar.is-bjp { background: rgba(234, 88, 12, 0.24); color: #fdba74; }
+html[data-theme="dark"] .k-counc-avatar.is-left { background: rgba(220, 38, 38, 0.24); color: #fca5a5; }
+html[data-theme="dark"] .k-counc-avatar.is-inc { background: rgba(37, 99, 235, 0.24); color: #93c5fd; }
+html[data-theme="dark"] .k-counc-avatar.is-ind { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+html[data-theme="dark"] .k-counc-role { background: rgba(248, 113, 113, 0.18); color: #fca5a5; }
+html[data-theme="dark"] .k-counc-copy {
+  background: rgba(255, 255, 255, 0.07);
+  color: #e4e4e7;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+html[data-theme="dark"] .k-counc-copy:hover { background: rgba(255, 255, 255, 0.13); }
+html[data-theme="dark"] .k-counc-unpub { color: #a1a1aa; }
+html[data-theme="dark"] .k-counc-office,
+html[data-theme="dark"] .k-counc-office summary { color: #a1a1aa; }
+html[data-theme="dark"] .k-counc-office > div { border-left-color: rgba(255, 255, 255, 0.16); }
+html[data-theme="dark"] .k-counc-suggest { border-top-color: rgba(255, 255, 255, 0.1); }
+html[data-theme="dark"] .k-counc-form input,
+html[data-theme="dark"] .k-counc-form select {
+  background: #18181b;
+  color: #f4f4f5;
+  border-color: rgba(255, 255, 255, 0.18);
+}
