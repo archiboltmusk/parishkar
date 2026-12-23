@@ -53,6 +53,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
 <link rel="stylesheet" href="nav-minimal.css">
 <link rel="stylesheet" href="liquid-glass.css">
 <link rel="stylesheet" href="kasa-upgrades.css">
+<link rel="stylesheet" href="kasa-clean.css">
 <script defer src="liquid-glass.js"></script>
 <script defer src="kasa-upgrades.js"></script>
 <script defer src="digest-sheet.js"></script>
@@ -74,9 +75,9 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
 </div>
 
 <nav class="k-nav">
-  <a href="kasa.html" class="k-nav-logo k-wordmark" aria-label="Parishkar Bengal">
+  <a href="kasa.html" class="k-nav-logo k-wordmark" aria-label="Parishkar Purulia">
     <span class="k-mark" aria-hidden="true"></span>
-    <span class="k-wordmark-first">Parishkar</span>&nbsp;<span class="k-wordmark-second">Bengal</span>
+    <span class="k-wordmark-first">Parishkar</span>&nbsp;<span class="k-wordmark-second">Purulia</span>
   </a>
   <button type="button" class="k-place-pick" id="k-place-pick" aria-haspopup="dialog" aria-label="Choose a place">▾</button>
 <dialog class="k-place-dialog" id="k-place-dialog" aria-labelledby="k-place-title">
@@ -468,7 +469,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
         <span class="k-photo-icon" aria-hidden="true">📷</span>
         <span class="k-photo-text" data-i18n="step1_camera">Open the camera and take a photo</span>
       </button>
-      <label class="k-btn k-btn-secondary k-photo-upload-btn" for="k-photo-file" id="k-photo-file-btn" data-i18n="step1_upload">📁 Upload photo from device</label>
+      <label class="k-btn k-btn-secondary k-photo-upload-btn" for="k-photo-file" id="k-photo-file-btn" data-i18n="step1_upload">Upload existing photo (unverified fallback)</label>
       <input type="file" id="k-photo-file" accept="image/*" hidden>
       <div class="k-photo-preview" id="k-photo-preview"></div>
       <div class="k-photo-extras" id="k-photo-extras"></div>
@@ -482,7 +483,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
       <a class="k-btn k-btn-primary" id="k-iab-report" href="#" data-i18n="iab_open" hidden>Open in browser</a>
       <button type="button" class="k-btn k-btn-secondary" id="k-iab-report-copy" data-iab-copy data-i18n="iab_copy" hidden>Copy link</button>
       <div class="k-field-note" data-i18n="boundary_note" hidden>Ward boundaries on this map are approximate. Check the ward before you submit.</div>
-      <div class="k-field" hidden>
+      <div class="k-field">
         <label for="k-landmark" data-i18n="step3_landmark">Nearest landmark</label>
         <input type="text" id="k-landmark" class="k-input" maxlength="140" data-i18n-placeholder="step3_landmark_ph" placeholder="e.g. near Ramakrishna medical shop, RT Street">
       </div>
@@ -630,14 +631,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
     <button type="button" class="k-btn k-btn-primary" id="k-ad-submit" disabled data-i18n="ad_submit">🤝 We look after this spot</button>
     <div class="k-privacy" data-i18n="ad_note">Only the name you type is public, never your account. You can let the spot go any time from the Adopted spots page.</div>
   </div>
-</div>
-
-</div>
-
-</div>
-
-</div>
-
 </div>
 
 <!-- Record a public work's site board (defect liability period) -->
