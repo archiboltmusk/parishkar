@@ -7,10 +7,10 @@
   --text-hi: #0b0c0c;
   --text-md: #383f43;
   --text-lo: #505a5f;
-  --amber: #1d70b8;
-  --amber-dim: rgba(29, 112, 184, 0.11);
-  --accent-border: rgba(29, 112, 184, 0.35);
-  --accent-glow: rgba(29, 112, 184, 0.08);
+  --amber: #1D4ED8;
+  --amber-dim: rgba(29, 78, 216, 0.11);
+  --accent-border: rgba(29, 78, 216, 0.35);
+  --accent-glow: rgba(29, 78, 216, 0.08);
   --red: #b91c1c;
   --red-dim: rgba(185, 28, 28, 0.1);
   --green: #15803d;
@@ -37,7 +37,7 @@
   --amber: #60a5fa;
   --amber-dim: rgba(96, 165, 250, 0.14);
   --accent-border: rgba(96, 165, 250, 0.38);
-  --accent-glow: rgba(29, 112, 184, 0.16);
+  --accent-glow: rgba(29, 78, 216, 0.16);
   --red: #f87171;
   --red-dim: rgba(248, 113, 113, 0.14);
   --green: #4ade80;
@@ -92,7 +92,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   position: absolute;
   left: -9999px;
   top: 0;
-  background: #1d70b8;
+  background: #1D4ED8;
   color: #ffffff;
   padding: 0.7rem 1rem;
   border-radius: 999px;
@@ -325,7 +325,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .btn-primary {
-  background: #1d70b8;
+  background: #1D4ED8;
   color: #ffffff;
 }
 
@@ -446,9 +446,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .chip-btn.active {
-  background: #1d70b8;
+  background: #1D4ED8;
   color: #ffffff;
-  border-color: #1d70b8;
+  border-color: #1D4ED8;
 }
 
 /* Gap Cards */
@@ -1873,7 +1873,7 @@ input[type="range"] {
   bottom: 1.4rem;
   left: 50%;
   transform: translateX(-50%) translateY(24px);
-  background: #1d70b8;
+  background: #1D4ED8;
   color: #ffffff;
   font-weight: 700;
   font-size: 0.86rem;

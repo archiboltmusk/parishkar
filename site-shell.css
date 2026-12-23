@@ -22,7 +22,7 @@
   --ps-cta-bg: var(--pk-cta-bg);
   --ps-blur: var(--pk-blur);
   --ps-spring: var(--pk-spring);
-  --ps-font: var(--serif, var(--pk-font-sans));
+  --ps-font: var(--pk-font-sans);
 }
 
 [data-theme="dark"] {
@@ -336,8 +336,8 @@ body.ps-mounted .card {
   padding: 0 14px;
   border-radius: 999px;
   background: var(--ps-cta-bg);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 16px rgba(29, 112, 184, 0.30);
+  border: 1px solid transparent;
+  box-shadow: var(--pk-shadow-sm);
   color: #ffffff !important;
   text-decoration: none;
   font-size: 13px;
@@ -749,12 +749,12 @@ body.ps-mounted .card {
   .ps-tab-report {
     background: var(--ps-cta-bg);
     color: #ffffff !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 6px 16px rgba(29, 112, 184, 0.34);
-    transform: translateY(-4px);
+    box-shadow: var(--pk-shadow);
+    transform: translateY(-2px);
   }
 
   .ps-tab-report:active {
-    transform: translateY(-4px) scale(0.93);
+    transform: translateY(-2px) scale(0.93);
   }
 }
 
@@ -915,8 +915,8 @@ body.ps-mounted .cm-register {
   border-radius: 999px !important;
   background: var(--ps-cta-bg) !important;
   color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 8px 20px rgba(29, 112, 184, 0.28) !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--pk-shadow-sm) !important;
   font-family: var(--ps-font) !important;
   font-weight: 700 !important;
   letter-spacing: 0 !important;
@@ -925,10 +925,10 @@ body.ps-mounted .cm-register {
 body.ps-mounted .cm-card,
 body.ps-mounted .an-card,
 body.ps-mounted .wd-card {
-  border-radius: 16px !important;
+  border-radius: 14px !important;
   background: var(--ps-surface) !important;
   border: 1px solid var(--ps-border) !important;
-  box-shadow: var(--ps-highlight), 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+  box-shadow: var(--pk-shadow-sm) !important;
 }
 
 body.ps-mounted select {
@@ -969,8 +969,8 @@ body.ps-mounted .rc-btn {
 body.ps-mounted .rc-btn.pri {
   background: var(--ps-cta-bg) !important;
   color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 6px 16px rgba(29, 112, 184, 0.28) !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--pk-shadow-sm) !important;
 }
 
 .rc-empty-box {

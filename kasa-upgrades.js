@@ -86,7 +86,7 @@
 
     // GOV.UK Civic Blue top accent bar
     const g = ctx.createLinearGradient(0, 0, 1080, 0);
-    g.addColorStop(0, "#1d70b8");
+    g.addColorStop(0, "#1D4ED8");
     g.addColorStop(1, "#60a5fa");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 1080, 16);

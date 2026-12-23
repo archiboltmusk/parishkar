@@ -22,9 +22,9 @@
   transform: translateY(-1px);
 }
 .ku-metoo-btn.is-on {
-  background: #1d70b8;
+  background: #1D4ED8;
   color: #ffffff;
-  border-color: #1d70b8;
+  border-color: #1D4ED8;
 }
 
 /* Sheet action bar (PNG card + +1 + Call BDO) */
@@ -55,9 +55,9 @@
 }
 .ku-btn:hover { transform: translateY(-1px); border-color: var(--amber, #0066cc); text-decoration: none; }
 .ku-btn-primary {
-  background: #1d70b8;
+  background: #1D4ED8;
   color: #ffffff;
-  border-color: #1d70b8;
+  border-color: #1D4ED8;
 }
 .ku-btn-primary.is-on {
   background: #15803d;
@@ -153,10 +153,10 @@
 
 /* Native bottom-right Report CTA styled crisp Civic Blue (no duplicate FAB) */
 .k-map-report-btn {
-  background: #1d70b8 !important;
+  background: #1D4ED8 !important;
   color: #ffffff !important;
   border: 1px solid #003078 !important;
-  box-shadow: 0 8px 24px rgba(29, 112, 184, 0.30) !important;
+  box-shadow: 0 8px 24px rgba(29, 78, 216, 0.30) !important;
   border-radius: 999px !important;
   font-weight: 800 !important;
 }
@@ -173,26 +173,26 @@
   border-radius: 999px !important;
 }
 .k-nav-cta {
-  background: #1d70b8 !important;
+  background: #1D4ED8 !important;
   color: #ffffff !important;
   border-color: #003078 !important;
   font-weight: 800 !important;
 }
 .k-mark {
-  background: #1d70b8 !important;
-  box-shadow: 0 0 0 4px rgba(29, 112, 184, 0.18) !important;
+  background: #1D4ED8 !important;
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.18) !important;
 }
 .k-wordmark-second {
   color: #60a5fa !important;
 }
 html[data-theme="light"] .k-wordmark-second {
-  color: #1d70b8 !important;
+  color: #1D4ED8 !important;
 }
 .k-bell {
   color: #60a5fa !important;
 }
 html[data-theme="light"] .k-bell {
-  color: #1d70b8 !important;
+  color: #1D4ED8 !important;
 }
 
 .ku-toast {
@@ -200,7 +200,7 @@ html[data-theme="light"] .k-bell {
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background: #1d70b8;
+  background: #1D4ED8;
   color: #ffffff;
   color: #ffffff;
   padding: 0.56rem 1rem;
@@ -291,8 +291,8 @@ html[data-theme="light"] .k-bell {
   margin: 10px 0 6px;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1.5px solid #1D70B8;
-  background: rgba(29, 112, 184, 0.10);
+  border: 1.5px solid #1D4ED8;
+  background: rgba(29, 78, 216, 0.10);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -339,8 +339,8 @@ html[data-theme="light"] .k-bell {
   cursor: pointer;
 }
 .k-mine-tab.is-active {
-  background: #1D70B8;
-  border-color: #1D70B8;
+  background: #1D4ED8;
+  border-color: #1D4ED8;
   color: #ffffff;
 }
 .k-mine-tab span {

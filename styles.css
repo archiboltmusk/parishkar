@@ -4,13 +4,13 @@
    ═══════════════════════════════════════════════ */
 :root{
   --ink:#F8FAFC; --ink2:#F1F5F9; --ink3:#E2E8F0; --ink4:#CBD5E1;
-  --amber:#1D70B8; --amber2:#144E81; --amber3:#0F3B63; --amber4:#93C5FD;
+  --amber:#1D4ED8; --amber2:#144E81; --amber3:#0F3B63; --amber4:#93C5FD;
   --crimson:#8B2525; --forest:#1E3A5F; --forest2:#0F172A; --sky:#1E4A6A;
   --green:#15803D; --red:#B91C1C;
   --cream:#0F172A; --cream2:#334155; --cream3:#F8FAFC;
-  --ghost:rgba(15,23,42,.04); --ghost2:rgba(29,112,184,.07);
+  --ghost:rgba(15,23,42,.04); --ghost2:rgba(29, 78, 216,.07);
   --cream-rgb:15,23,42; --panel-hover:#E2E8F0;
-  --border:rgba(29,112,184,.22); --border2:rgba(15,23,42,.12); --border3:rgba(15,23,42,.1);
+  --border:rgba(29, 78, 216,.22); --border2:rgba(15,23,42,.12); --border3:rgba(15,23,42,.1);
 }
 /* Dark is opt-in: theme-init.js sets data-theme="dark" when the visitor chose it */
 [data-theme="dark"]{

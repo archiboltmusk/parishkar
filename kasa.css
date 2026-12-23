@@ -9,7 +9,7 @@
   --serif:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
   --civic:'Noto Sans Bengali','Noto Sans Devanagari','Noto Sans Ol Chiki','JetBrains Mono',sans-serif;
 
-  /* Option B: Monochrome + GOV.UK Civic Navy (#1D70B8 light / #60A5FA dark) */
+  /* Option B: Monochrome + GOV.UK Civic Navy (#1D4ED8 light / #60A5FA dark) */
   --ink:#f3f2f1; --ink2:#ffffff; --ink3:#e9e8e6; --ink4:#dcdbd8;
   --cream-rgb:11,12,12; --panel-hover:#eae9e7;
   --cream:#0b0c0c;
@@ -18,7 +18,7 @@
   --text-hi:rgba(11,12,12,.96);
   --text-md:rgba(11,12,12,.72);
   --text-lo:rgba(11,12,12,.58);
-  --amber:#1d70b8; --amber2:#003078;
+  --amber:#1D4ED8; --amber2:#003078;
   --green:#00703c; --red:#b91c1c; --orange:#b45309; --violet:#6d28d9;
 }
 
@@ -32,7 +32,7 @@
   --text-hi:rgba(11,12,12,.96);
   --text-md:rgba(11,12,12,.72);
   --text-lo:rgba(11,12,12,.58);
-  --amber:#1d70b8; --amber2:#003078;
+  --amber:#1D4ED8; --amber2:#003078;
   --green:#00703c; --red:#b91c1c; --orange:#b45309; --violet:#6d28d9;
 }
 [data-theme="dark"]{

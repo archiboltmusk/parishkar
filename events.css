@@ -14,7 +14,7 @@
   --border: rgba(255, 255, 255, 0.09);
   --border-hi: rgba(255, 255, 255, 0.18);
   --accent: #60a5fa;
-  --accent-deep: #1d70b8;
+  --accent-deep: #1D4ED8;
   --accent-dim: rgba(96, 165, 250, 0.14);
   --green: #22c55e;
   --green-dim: rgba(34, 197, 94, 0.14);
@@ -35,9 +35,9 @@ html[data-theme="light"] {
   --subtle: #505a5f;
   --border: rgba(11, 12, 12, 0.12);
   --border-hi: rgba(11, 12, 12, 0.22);
-  --accent: #1d70b8;
+  --accent: #1D4ED8;
   --accent-deep: #003078;
-  --accent-dim: rgba(29, 112, 184, 0.10);
+  --accent-dim: rgba(29, 78, 216, 0.10);
   --green: #00703c;
   --green-dim: rgba(0, 112, 60, 0.10);
   --amber: #b45309;
@@ -100,9 +100,9 @@ button, input, select, textarea { font: inherit; }
 }
 .ev-cta-btn {
   padding: 0.44rem 0.92rem; border-radius: 999px;
-  background: #1d70b8;
+  background: #1D4ED8;
   color: #ffffff; border: none; font-size: 0.8rem; font-weight: 800; cursor: pointer;
-  box-shadow: 0 4px 14px rgba(29, 112, 184, 0.28);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.28);
 }
 .ev-cta-btn:hover { transform: translateY(-1px); }
 
@@ -141,9 +141,9 @@ button, input, select, textarea { font: inherit; }
 }
 .ev-btn:hover { transform: translateY(-1px); text-decoration: none; }
 .ev-btn-primary {
-  background: #1d70b8;
+  background: #1D4ED8;
   color: #ffffff;
-  box-shadow: 0 6px 20px rgba(29, 112, 184, 0.28);
+  box-shadow: 0 6px 20px rgba(29, 78, 216, 0.28);
 }
 .ev-btn-ghost { background: var(--surface); border-color: var(--border-hi); color: var(--text); }
 .ev-btn-ghost:hover { border-color: var(--accent); }
@@ -186,8 +186,8 @@ button, input, select, textarea { font: inherit; }
 .ev-chip svg { width: 15px; height: 15px; flex-shrink: 0; }
 .ev-chip:hover { color: var(--text); border-color: var(--border-hi); }
 .ev-chip.active {
-  background: #1d70b8; color: #ffffff; border-color: #1d70b8;
-  box-shadow: 0 4px 14px rgba(29, 112, 184, 0.28);
+  background: #1D4ED8; color: #ffffff; border-color: #1D4ED8;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.28);
 }
 
 /* Structured Dropdown Controls */
@@ -329,7 +329,7 @@ html[data-theme="light"] .ev-card:hover { box-shadow: 0 16px 36px rgba(9, 9, 11,
 
 .ev-toast {
   position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(20px);
-  background: #1d70b8; color: #ffffff; font-weight: 800; font-size: 0.82rem;
+  background: #1D4ED8; color: #ffffff; font-weight: 800; font-size: 0.82rem;
   padding: 0.58rem 1.05rem; border-radius: 999px; opacity: 0; pointer-events: none;
   transition: all 0.2s ease; z-index: 200;
 }

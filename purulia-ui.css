@@ -12,8 +12,8 @@
   --text-hi: #0b0c0c;
   --text-md: #383f43;
   --text-lo: #505a5f;
-  --amber: #1d70b8;
-  --amber-dim: rgba(29, 112, 184, 0.10);
+  --amber: #1D4ED8;
+  --amber-dim: rgba(29, 78, 216, 0.10);
   --gold: #ffdd00;
   --red: #b91c1c;
   --red-dim: rgba(185, 28, 28, 0.09);
@@ -82,10 +82,10 @@ body {
 .chip-btn.active,
 .pill-primary,
 .toast {
-  background: #1d70b8 !important;
+  background: #1D4ED8 !important;
   color: #ffffff !important;
-  border-color: #1d70b8 !important;
-  box-shadow: 0 4px 14px rgba(29, 112, 184, 0.24) !important;
+  border-color: #1D4ED8 !important;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.24) !important;
   border-radius: 999px !important;
   transition: transform 0.2s var(--lg-spring), background 0.15s ease !important;
 }
@@ -144,8 +144,8 @@ body {
   background: var(--amber-dim);
 }
 .pk-subnav a.is-active {
-  background: #1d70b8;
-  border-color: #1d70b8;
+  background: #1D4ED8;
+  border-color: #1D4ED8;
   color: #ffffff;
 }
 [data-theme="dark"] .pk-subnav a.is-active {
@@ -233,8 +233,8 @@ body {
   min-height: 118px;
 }
 .quick-tile:nth-child(1) {
-  background: #1d70b8 !important;
-  border-color: #1d70b8 !important;
+  background: #1D4ED8 !important;
+  border-color: #1D4ED8 !important;
   color: #ffffff !important;
 }
 [data-theme="dark"] .quick-tile:nth-child(1) {

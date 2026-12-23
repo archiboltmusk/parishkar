@@ -7,8 +7,8 @@
   --text-hi: #0f172a;
   --text-md: #334155;
   --text-lo: #64748b;
-  --amber: #1d70b8;
-  --amber-dim: rgba(29, 112, 184, 0.12);
+  --amber: #1D4ED8;
+  --amber-dim: rgba(29, 78, 216, 0.12);
   --red: #b91c1c;
   --red-dim: rgba(185, 28, 28, 0.10);
   --green: #15803d;
@@ -133,9 +133,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #FFDD00; outline-offs
 }
 .pill-btn:hover { border-color: var(--amber); }
 .pill-primary {
-  background: #1d70b8;
+  background: #1D4ED8;
   color: #ffffff;
-  border-color: #1d70b8;
+  border-color: #1D4ED8;
 }
 .pill-primary:hover { opacity: 0.92; }
 
@@ -221,7 +221,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #FFDD00; outline-offs
   transition: opacity 0.15s ease, border-color 0.15s ease;
 }
 .btn:hover { text-decoration: none; }
-.btn-primary { background: #1d70b8; color: #ffffff; border-color: #1d70b8; }
+.btn-primary { background: #1D4ED8; color: #ffffff; border-color: #1D4ED8; }
 .btn-primary:hover { opacity: 0.92; }
 .btn-ghost {
   background: var(--glass-bg);
@@ -314,9 +314,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #FFDD00; outline-offs
 }
 .chip:hover { color: var(--cream); border-color: var(--border-2); }
 .chip.active {
-  background: #1d70b8;
+  background: #1D4ED8;
   color: #ffffff;
-  border-color: #1d70b8;
+  border-color: #1D4ED8;
 }
 
 /* Demand Cards */
@@ -498,7 +498,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #FFDD00; outline-offs
   bottom: 1.4rem;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background: #1d70b8;
+  background: #1D4ED8;
   color: #ffffff;
   font-weight: 700;
   font-size: 0.84rem;
@@ -521,7 +521,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #FFDD00; outline-offs
     --text-hi: #111111;
     --text-md: #333333;
     --text-lo: #555555;
-    --amber: #1d70b8;
+    --amber: #1D4ED8;
     --amber-dim: #eff6ff;
     --red: #9b1c1c;
     --red-dim: #fef2f2;

@@ -121,7 +121,7 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
     const top = Math.ceil(max / step) * step;
     const iw = W - padL, ih = H - padB - padT, slot = iw / days.length, bw = Math.max(2, slot - 2);
     const y = v => padT + ih - (v / top) * ih;
-    const barFill = getComputedStyle(document.documentElement).getPropertyValue('--pk-accent').trim() || '#1D70B8';
+    const barFill = getComputedStyle(document.documentElement).getPropertyValue('--pk-accent').trim() || '#1D4ED8';
     let g = '';
     for (let v = 0; v <= top; v += step){
       g += `<line x1="${padL}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${rgbaCream(v ? .07 : .22)}" stroke-width="1"/>`
