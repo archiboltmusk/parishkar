@@ -85,19 +85,25 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
       ).join('')}</ul>`;
     });
 
-  const [rep, wardRes] = await Promise.all([
-    sb.from('kasa_public_reports').select(COLUMNS).order('created_at', { ascending: false }).limit(5000),
-    sb.from('wards').select('ward_no,councillor_name').order('ward_no'),
-  ]);
-  if (rep.error){
-    set('an-updated', 'Could not load live data.');
+  let rep, wardRes;
+  try {
+    [rep, wardRes] = await Promise.all([
+      sb.from('kasa_public_reports').select(COLUMNS).order('created_at', { ascending: false }).limit(5000),
+      sb.from('wards').select('ward_no,councillor_name').order('ward_no'),
+    ]);
+  } catch (err){
+    rep = { error: err || new Error('Network error') };
+    wardRes = { data: [] };
+  }
+  if (!rep || rep.error){
+    set('an-updated', 'Offline or database unreachable — showing cached snapshot if available.');
     const ch = document.getElementById('an-chart');
     if (ch){
       ch.style.height = 'auto';
-      ch.innerHTML = `<div style="border:1px solid var(--pk-border,var(--border2));border-radius:14px;padding:1.4rem;text-align:center;background:var(--pk-surface-2,rgba(var(--cream-rgb),.03));">
-        <p style="font-weight:700;color:var(--cream);margin-bottom:.35rem;">Could not load live analytics data</p>
-        <p style="font-size:.88rem;color:var(--text-md);margin-bottom:1rem;">The public database did not respond in time. Please check your connection and try again.</p>
-        <button type="button" id="an-retry-btn" class="an-pill-btn" style="cursor:pointer;">Retry</button>
+      ch.innerHTML = `<div style="border:1px solid #e2e8f0;border-radius:14px;padding:1.4rem;text-align:center;background:#ffffff;">
+        <p style="font-weight:700;color:#0f172a;margin:0 0 .35rem;">Could not load live analytics data</p>
+        <p style="font-size:.88rem;color:#64748b;margin:0 0 1rem;">The public database did not respond. Please check your connection and try again.</p>
+        <button type="button" id="an-retry-btn" class="an-pill-btn" style="cursor:pointer;background:#111827;color:#ffffff;border-color:#111827;">Retry</button>
       </div>`;
       document.getElementById('an-retry-btn')?.addEventListener('click', () => location.reload());
     }
