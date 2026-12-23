@@ -2794,16 +2794,21 @@ function renderPillTray(){
       <span class="k-pill-tray-cnt">${s.open}</span>
     </button>`;
   }).join('');
-  tray.innerHTML = allBtn + wardBtns;
+  const verified = scopedPrimaries().filter(r => r.status === 'resolved' && r.resolution !== 'legacy_unverified').length;
+  const place = (typeof CITY_NAME === 'string' && CITY_NAME) ? CITY_NAME.toUpperCase() : 'AREA';
+  const fixedNote = verified > 0 ? `<div class="k-pill-tray-foot"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ${verified} ${esc(t('fixed_chip') || 'fixed')}</div>` : '';
+  tray.innerHTML = `<div class="k-pill-tray-head">${esc(place)} WARDS</div><div class="k-pill-tray-row">${allBtn + wardBtns}</div>${fixedNote}`;
 }
 
 (function bindPillExpand(){
   const btn = document.getElementById('k-pill-expand');
   const tray = document.getElementById('k-pill-tray');
   if (!btn || !tray) return;
+  const pill = btn.closest('.k-map-pill');
   const setOpen = open => {
     btn.setAttribute('aria-expanded', String(open));
     tray.hidden = !open;
+    if (pill) pill.classList.toggle('is-expanded', open);
     if (open) renderPillTray();
   };
   btn.addEventListener('click', e => {
