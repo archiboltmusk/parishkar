@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Daily automated fetch, ingest, anomaly-score, and manifest builder for Parishkar Radar.
+"""Daily automated fetch, ingest, multi-module scoring, and manifest builder for Parishkar Radar.
 
 Reads:
-  - data/radar-sources.json (explicit public non-CAPTCHA HTML/JSON/CSV URLs)
-  - data/radar-inbox/ (optional manually saved HTML/JSON/CSV exports from CAPTCHA portals)
+  - data/radar-sources.json (explicit public non-CAPTCHA HTML/JSON URLs)
+  - data/radar-inbox/ (optional saved HTML/JSON/CSV exports from CAPTCHA portals)
 
-Follows Parishkar's strict source policy:
-  - Single polite GET per configured URL (via tender_parse.fetch).
-  - Refuses CAPTCHAs and non-200 responses cleanly (logged in fetch_log, never bypassed).
-  - Never invents data or attaches accusatory labels.
-  - Preserves previous verified records if a source fails temporarily.
+Runs all accountability engines automatically every day:
+  1. radar_ingest.py          (normalization, dedup, SHA-256 fingerprints)
+  2. radar_anomaly.py         (0-100 factual scores, NLP specs, entity graph, outliers)
+  3. radar_affidavit_diff.py  (party-blind Form 26 diffs & conflict-of-interest timelines)
+  4. radar_timing.py          (new entities, pre-announcement events, last-hour corrigendums)
+  5. radar_accountability.py  (evidence-tier gating, quorum, coercion records, Right-of-Reply)
+  6. radar_safety.py          (SHA-256 snapshot manifest for mirroring)
 
 Writes:
   - data/radar-latest-report.json
@@ -26,20 +28,37 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 try:
+    import radar_accountability as rac
+    import radar_affidavit_diff as rad
     import radar_anomaly as ra
     import radar_ingest as ri
     import radar_safety as rs
+    import radar_timing as rt
     import tender_parse as tp
 except ImportError:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import radar_accountability as rac
+    import radar_affidavit_diff as rad
     import radar_anomaly as ra
     import radar_ingest as ri
     import radar_safety as rs
+    import radar_timing as rt
     import tender_parse as tp
 
 
 def utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _extend_from_obj(parsed: Any, buckets: Dict[str, List[Dict[str, Any]]]) -> int:
+    if isinstance(parsed, list):
+        buckets["tenders"].extend(parsed)
+        return len(parsed)
+    for key in buckets:
+        vals = parsed.get(key)
+        if isinstance(vals, list):
+            buckets[key].extend(vals)
+    return len(parsed.get("tenders") or [])
 
 
 def run_daily_pipeline(
@@ -52,9 +71,18 @@ def run_daily_pipeline(
     sources = cfg.get("sources") or []
     inbox_dir = base_dir / str(cfg.get("inbox_dir") or "data/radar-inbox")
 
-    tenders: List[Dict[str, Any]] = []
-    entities: List[Dict[str, Any]] = []
-    audits: List[Dict[str, Any]] = []
+    buckets: Dict[str, List[Dict[str, Any]]] = {
+        "tenders": [],
+        "entities": [],
+        "audits": [],
+        "affidavits": [],
+        "disclosures": [],
+        "corrigendums": [],
+        "pre_events": [],
+        "ground_checks": [],
+        "coercion_records": [],
+        "right_of_reply": [],
+    }
     fetch_log: List[Dict[str, Any]] = []
     fetched_at = utc_now_iso()
 
@@ -69,18 +97,10 @@ def run_daily_pipeline(
             body = tp.fetch(url)
             if kind == "html":
                 rows = ri.ingest_html_tender_page(body, source_url=url, fetched_at=fetched_at)
-                tenders.extend(rows)
+                buckets["tenders"].extend(rows)
                 fetch_log.append({"source": name, "url": url, "status": "ok", "count": len(rows)})
             elif kind == "json":
-                parsed = json.loads(body)
-                if isinstance(parsed, list):
-                    tenders.extend(parsed)
-                    cnt = len(parsed)
-                else:
-                    tenders.extend(parsed.get("tenders") or [])
-                    entities.extend(parsed.get("entities") or [])
-                    audits.extend(parsed.get("audits") or [])
-                    cnt = len(parsed.get("tenders") or [])
+                cnt = _extend_from_obj(json.loads(body), buckets)
                 fetch_log.append({"source": name, "url": url, "status": "ok", "count": cnt})
             else:
                 fetch_log.append({"source": name, "url": url, "status": "skipped_unknown_kind", "count": 0})
@@ -95,15 +115,7 @@ def run_daily_pipeline(
             suf = fp.suffix.lower()
             try:
                 if suf == ".json":
-                    parsed = json.loads(fp.read_text(encoding="utf-8"))
-                    if isinstance(parsed, list):
-                        tenders.extend(parsed)
-                        cnt = len(parsed)
-                    else:
-                        tenders.extend(parsed.get("tenders") or [])
-                        entities.extend(parsed.get("entities") or [])
-                        audits.extend(parsed.get("audits") or [])
-                        cnt = len(parsed.get("tenders") or [])
+                    cnt = _extend_from_obj(json.loads(fp.read_text(encoding="utf-8")), buckets)
                     fetch_log.append({"source": fp.name, "kind": "inbox_json", "status": "ok", "count": cnt})
                 elif suf in (".html", ".htm"):
                     rows = ri.ingest_html_tender_page(
@@ -111,22 +123,42 @@ def run_daily_pipeline(
                         source_url=f"inbox:{fp.name}",
                         fetched_at=fetched_at,
                     )
-                    tenders.extend(rows)
+                    buckets["tenders"].extend(rows)
                     fetch_log.append({"source": fp.name, "kind": "inbox_html", "status": "ok", "count": len(rows)})
                 elif suf == ".csv":
                     rows = ri.ingest_csv_tenders(fp, source_url=f"inbox:{fp.name}")
-                    tenders.extend(rows)
+                    buckets["tenders"].extend(rows)
                     fetch_log.append({"source": fp.name, "kind": "inbox_csv", "status": "ok", "count": len(rows)})
             except Exception as ex:
                 fetch_log.append({"source": fp.name, "kind": "inbox", "status": "error", "error": str(ex)[:200], "count": 0})
 
+    # Exclude Tier-4 unverified tips from public scoring
+    verified_tenders = [t for t in buckets["tenders"] if rac.can_enter_public_score(t)]
     feed = ri.build_unified_feed(
-        tenders,
-        entities=entities,
-        audits=audits,
+        verified_tenders,
+        entities=buckets["entities"],
+        audits=buckets["audits"],
         source_label="Parishkar Daily Automated Radar",
     )
     report = ra.run_radar_engine(feed)
+    for row in report["ranked_tenders"]:
+        row["evidence_tier"] = rac.classify_evidence_tier(row)
+
+    report["affidavit_diffs"] = rad.compute_all_affidavit_diffs(buckets["affidavits"])
+    report["conflict_timelines"] = rad.link_conflicts_of_interest(
+        buckets["disclosures"], feed["tenders"]
+    )
+    report["timing_alerts"] = rt.detect_timing_and_corrigendum_alerts(
+        feed["tenders"],
+        entities=feed["entities"],
+        corrigendums=buckets["corrigendums"],
+        pre_events=buckets["pre_events"],
+    )
+    report["accountability"] = rac.build_accountability_overlay({
+        "ground_checks": buckets["ground_checks"],
+        "coercion_records": buckets["coercion_records"],
+        "right_of_reply": buckets["right_of_reply"],
+    })
     report["generated_at"] = fetched_at
     report["source_label"] = (
         f"Daily automated run ({fetched_at[:10]}) · {report['total_screened']} records"
@@ -158,7 +190,12 @@ def main(argv: List[str] | None = None) -> int:
         out_manifest=base / args.out_manifest,
         base_dir=base,
     )
-    print(f"OK: radar daily run screened {report['total_screened']} tender(s), {report['high_risk_count']} high-priority.")
+    print(
+        f"OK: radar daily run screened {report['total_screened']} tender(s), "
+        f"{report['high_risk_count']} high-priority, "
+        f"{len(report['affidavit_diffs'])} affidavit diff(s), "
+        f"{len(report['timing_alerts'])} timing alert(s)."
+    )
     return 0
 
 

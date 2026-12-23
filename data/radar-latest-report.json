@@ -10,7 +10,43 @@
     "edges": []
   },
   "ranked_tenders": [],
-  "generated_at": "2026-12-23T12:15:07Z",
+  "affidavit_diffs": [],
+  "conflict_timelines": [],
+  "timing_alerts": [],
+  "accountability": {
+    "evidence_tiers": {
+      "tier_1_official": "Tier 1 · Official Record (Govt / Court / CAG / RTI)",
+      "tier_2_field": "Tier 2 · Verified Field Photo & Board",
+      "tier_3_press": "Tier 3 · Published Press Report",
+      "tier_4_unverified": "Tier 4 · Unverified Tip (Excluded from Public Score)"
+    },
+    "emergency_helplines": [
+      {
+        "name": "Emergency (Police / Immediate Threat)",
+        "number": "112"
+      },
+      {
+        "name": "National Cyber Crime Helpline",
+        "number": "1930"
+      },
+      {
+        "name": "National Consumer Helpline",
+        "number": "1915"
+      },
+      {
+        "name": "Election Commission cVIGIL",
+        "number": "cVIGIL App / 1950"
+      },
+      {
+        "name": "CBIC GST Helpdesk",
+        "number": "1800-103-4786"
+      }
+    ],
+    "ground_quorum": {},
+    "coercion_records": [],
+    "right_of_reply": []
+  },
+  "generated_at": "2026-12-23T12:22:20Z",
   "source_label": "Daily automated run (2026-12-23) · 0 live sources configured yet",
   "fetch_log": [],
   "feed_hash": "fbbe714d43d7356c9bef9631a2a5e5157c82ab983487565c34aefa4d9eb5f2ee"

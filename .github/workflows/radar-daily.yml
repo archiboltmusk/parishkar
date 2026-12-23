@@ -2,8 +2,10 @@ name: Daily Public-Audit Radar
 
 # Runs every day at 01:30 UTC (07:00 IST) to ingest any configured public
 # non-CAPTCHA tender URLs (data/radar-sources.json) and saved exports in
-# data/radar-inbox/, compute factual 0-100 triage scores, write a SHA-256
-# snapshot manifest, and publish updated data/radar-latest-report.json.
+# data/radar-inbox/, compute factual 0-100 triage scores, party-blind Form 26
+# affidavit diffs, conflict-of-interest timelines, timing/corrigendum alerts,
+# evidence-tier & Right-of-Reply overlays, SHA-256 snapshot manifests, and
+# publish updated data/radar-latest-report.json.
 on:
   schedule:
     - cron: '30 1 * * *'
@@ -30,10 +32,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run radar unit tests
-        run: python3 -m unittest tests/test_tender_parse.py tests/test_screen_tenders.py tests/test_radar_ingest.py tests/test_radar_anomaly.py tests/test_radar_safety.py tests/test_radar_dossier.py
+      - name: Run all radar unit tests
+        run: python3 -m unittest tests/test_tender_parse.py tests/test_screen_tenders.py tests/test_radar_ingest.py tests/test_radar_anomaly.py tests/test_radar_safety.py tests/test_radar_dossier.py tests/test_radar_affidavit_diff.py tests/test_radar_timing.py tests/test_radar_accountability.py
 
-      - name: Run daily radar ingestion & anomaly scoring
+      - name: Run daily radar ingestion & full scoring pipeline
         run: python3 tools/radar_daily_fetch.py
 
       - name: Verify snapshot manifest integrity
