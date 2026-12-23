@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scams in India &amp; BillScan GST Verifier — Parishkar</title>
+<meta name="description" content="Fact-based guide to everyday consumer, billing, and digital scams in India — featuring BillScan, a live GST Composition Scheme &amp; GSTIN verifier with Show-to-Cashier mode and grievance letter generator.">
+<meta name="theme-color" content="#1D4ED8">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="page-kit.css">
+<link rel="stylesheet" href="site-shell.css">
+<style>
+  body { background: var(--bg-canvas, #FAFAF7); color: var(--text-primary, #111827); font-family: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif; line-height: 1.55; }
+  .sc-wrap { max-width: 1120px; margin: 0 auto; padding: 24px 18px 88px; }
+  .sc-kicker { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-primary, #1D4ED8); margin: 0 0 8px; }
+  .sc-h1 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.14; margin: 0 0 10px; font-weight: 800; }
+  .sc-sub { font-size: 1rem; color: var(--text-secondary, #374151); margin: 0 0 20px; max-width: 72ch; }
+  .sc-section { background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border, #D1D5DB); border-radius: 16px; padding: 20px; margin-bottom: 22px; }
+  .sc-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .sc-section-head h2 { margin: 0; font-size: 1.2rem; font-weight: 800; }
+  .sc-demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .sc-demo-btn { text-align: left; border-radius: 12px; padding: 11px 12px; border: 1px solid var(--border, #D1D5DB); background: var(--bg-canvas, #FAFAF7); cursor: pointer; transition: border-color .15s, transform .12s; }
+  .sc-demo-btn:hover { border-color: var(--accent-primary, #1D4ED8); transform: translateY(-1px); }
+  .sc-demo-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+  .sc-demo-desc { font-size: 12px; color: var(--text-secondary, #374151); margin: 0; }
+  .sc-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; align-items: start; }
+  @media (max-width: 860px) { .sc-grid { grid-template-columns: 1fr; } }
+  .sc-card { background: var(--bg-canvas, #FAFAF7); border: 1px solid var(--border, #D1D5DB); border-radius: 14px; padding: 16px; }
+  .sc-field { margin-bottom: 12px; }
+  .sc-field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary, #374151); margin-bottom: 4px; }
+  .sc-input, .sc-select, .sc-textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--border, #D1D5DB); border-radius: 9px; padding: 9px 11px; font-size: 14px; background: var(--bg-surface, #FFFFFF); color: var(--text-primary, #111827); font-family: inherit; }
+  .sc-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .sc-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sc-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  @media (max-width: 520px) { .sc-row-2, .sc-row-3 { grid-template-columns: 1fr; } }
+  .sc-drop { position: relative; border: 2px dashed var(--border, #D1D5DB); border-radius: 12px; padding: 14px; text-align: center; background: var(--bg-surface, #FFFFFF); margin-bottom: 12px; }
+  .sc-drop input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .sc-drop img { max-height: 150px; max-width: 100%; border-radius: 8px; border: 1px solid var(--border, #D1D5DB); }
+  .sc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 9px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid var(--border, #D1D5DB); background: var(--bg-surface, #FFFFFF); color: var(--text-primary, #111827); text-decoration: none; }
+  .sc-btn-primary { background: var(--accent-primary, #1D4ED8); border-color: var(--accent-primary, #1D4ED8); color: #FFFFFF; }
+  .sc-btn-block { width: 100%; }
+  .sc-summary-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12.5px; padding: 9px 12px; border-radius: 10px; background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border, #D1D5DB); margin-bottom: 12px; }
+  .sc-verdict { border-radius: 14px; border: 2px solid var(--border, #D1D5DB); padding: 16px; margin-bottom: 14px; }
+  .sc-verdict-red { background: #FEF2F2; border-color: #FCA5A5; color: #7F1D1D; }
+  .sc-verdict-amber { background: #FFFBEB; border-color: #FCD34D; color: #78350F; }
+  .sc-verdict-green { background: #F0FDF4; border-color: #86EFAC; color: #14532D; }
+  .sc-verdict-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .sc-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #FFFFFF; }
+  .sc-pill-red { background: #B91C1C; }
+  .sc-pill-amber { background: #B45309; }
+  .sc-pill-green { background: #15803D; }
+  .sc-verdict h3 { margin: 8px 0 6px; font-size: 1.2rem; line-height: 1.25; }
+  .sc-verdict p { margin: 0; font-size: 0.9rem; }
+  .sc-amt-box { background: rgba(255,255,255,0.92); border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 10px 14px; text-align: right; min-width: 132px; color: #111827; }
+  .sc-amt-box small { display: block; font-size: 10px; font-weight: 800; text-transform: uppercase; color: #4B5563; }
+  .sc-amt-box strong { font-size: 1.4rem; }
+  .sc-law-note { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.85); border: 1px solid rgba(0,0,0,0.08); font-size: 12px; color: #1F2937; }
+  .sc-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--border, #D1D5DB); background: var(--bg-canvas, #FAFAF7); border-radius: 14px 14px 0 0; overflow: hidden; }
+  .sc-tab { flex: 1 1 auto; border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 11px 12px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text-secondary, #374151); }
+  .sc-tab[aria-selected="true"] { border-bottom-color: var(--accent-primary, #1D4ED8); color: var(--accent-primary, #1D4ED8); background: var(--bg-surface, #FFFFFF); }
+  .sc-tab-wrap { border: 1px solid var(--border, #D1D5DB); border-radius: 14px; background: var(--bg-surface, #FFFFFF); }
+  .sc-tab-panel { padding: 16px; }
+  .sc-hidden { display: none !important; }
+  .sc-cashier-box { border-radius: 14px; border: 2px solid var(--border, #D1D5DB); padding: 20px; text-align: center; }
+  .sc-cashier-main { font-size: clamp(1.15rem, 2.4vw, 1.55rem); font-weight: 800; line-height: 1.3; margin: 10px 0; color: #111827; }
+  .sc-cashier-sub { font-size: 0.92rem; color: #374151; margin: 0 0 12px; }
+  .sc-pre { white-space: pre-wrap; background: var(--bg-canvas, #FAFAF7); border: 1px solid var(--border, #D1D5DB); border-radius: 10px; padding: 14px; font-size: 12.5px; line-height: 1.5; font-family: inherit; margin: 0; }
+  .sc-canvas-wrap { display: flex; justify-content: center; padding: 14px; border-radius: 12px; background: var(--bg-canvas, #FAFAF7); border: 1px solid var(--border, #D1D5DB); }
+  .sc-canvas-wrap canvas { width: 100%; max-width: 340px; height: auto; border-radius: 10px; border: 1px solid var(--border, #D1D5DB); }
+  .sc-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .sc-chip { border: 1px solid var(--border, #D1D5DB); background: var(--bg-canvas, #FAFAF7); color: var(--text-primary, #111827); border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .sc-chip[aria-pressed="true"] { background: var(--accent-primary, #1D4ED8); border-color: var(--accent-primary, #1D4ED8); color: #FFFFFF; }
+  .sc-scam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .sc-scam-card { border: 1px solid var(--border, #D1D5DB); border-radius: 14px; padding: 16px; background: var(--bg-canvas, #FAFAF7); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .sc-scam-tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-primary, #1D4ED8); }
+  .sc-scam-card h3 { margin: 4px 0 6px; font-size: 1.02rem; }
+  .sc-scam-card p { margin: 0 0 8px; font-size: 0.88rem; color: var(--text-secondary, #374151); }
+  .sc-scam-rule { font-size: 12px; padding: 8px 10px; border-radius: 8px; background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border, #D1D5DB); }
+  .sc-modal { position: fixed; inset: 0; z-index: 9999; background: rgba(15,23,42,0.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .sc-modal-inner { background: #FFFFFF; color: #111827; max-width: 680px; width: 100%; border-radius: 22px; padding: 28px 24px; text-align: center; }
+  .sc-toast { position: fixed; bottom: 20px; right: 20px; z-index: 10000; background: #111827; color: #FFFFFF; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .sc-toast.show { opacity: 1; }
+  [data-theme="dark"] .sc-section, [data-theme="dark"] .sc-tab-wrap, [data-theme="dark"] .sc-input, [data-theme="dark"] .sc-select, [data-theme="dark"] .sc-textarea, [data-theme="dark"] .sc-btn, [data-theme="dark"] .sc-drop, [data-theme="dark"] .sc-summary-bar, [data-theme="dark"] .sc-scam-rule { background: #141923; border-color: rgba(255,255,255,0.14); color: #F1F5F9; }
+  [data-theme="dark"] .sc-card, [data-theme="dark"] .sc-demo-btn, [data-theme="dark"] .sc-tabs, [data-theme="dark"] .sc-pre, [data-theme="dark"] .sc-scam-card, [data-theme="dark"] .sc-chip { background: #0D1117; border-color: rgba(255,255,255,0.12); color: #F1F5F9; }
+  [data-theme="dark"] .sc-sub, [data-theme="dark"] .sc-demo-desc, [data-theme="dark"] .sc-scam-card p, [data-theme="dark"] .sc-field label { color: #CBD5E1; }
+  [data-theme="dark"] .sc-btn-primary, [data-theme="dark"] .sc-chip[aria-pressed="true"] { background: #60A5FA; border-color: #60A5FA; color: #090D16; }
+  @media print { .no-print { display: none !important; } }
+</style>
+</head>
+<body>
+<main id="main-content" class="sc-wrap">
+  <header>
+    <p class="sc-kicker">PARISHKAR · CONSUMER RIGHTS &amp; EVERYDAY SCAM WATCH</p>
+    <h1 class="sc-h1">List of Common Scams in India &amp; Live BillScan GST Verifier</h1>
+    <p class="sc-sub">Verify restaurant and retail GST bills before paying, check whether a GST Composition dealer is illegally collecting CGST/SGST under Section 10(4) of the CGST Act, and spot everyday consumer and cyber scams with official reporting channels.</p>
+  </header>
+
+  <!-- Tool #1: BillScan GST Composition & Tax Bill Verifier -->
+  <section class="sc-section" id="billscan" aria-labelledby="billscanHeading">
+    <div class="sc-section-head">
+      <div>
+        <p class="sc-kicker" style="margin-bottom:4px;">LIVE INTERACTIVE TOOL · SCAM #1</p>
+        <h2 id="billscanHeading">BillScan — GST Composition &amp; Tax Bill Verifier</h2>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;" class="no-print">
+        <span id="scSavedBadge" class="sc-mono" style="font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#FEF2F2;color:#B91C1C;border:1px solid #FCA5A5;">Overcharge Flagged: ₹0.00</span>
+        <span style="font-size:12px;color:var(--text-secondary,#374151);">Verify live status at <strong>services.gst.gov.in</strong></span>
+      </div>
+    </div>
+
+    <!-- Sample Scenarios -->
+    <div class="sc-demos no-print" id="scDemoButtons">
+      <button type="button" class="sc-demo-btn" data-demo="composition">
+        <div class="sc-demo-top"><span style="color:#B91C1C;">🔴 Composition Tax</span><span class="sc-mono">₹385 + 5%</span></div>
+        <p class="sc-demo-desc">Composition eatery charging CGST 2.5% + SGST 2.5%</p>
+      </button>
+      <button type="button" class="sc-demo-btn" data-demo="clean">
+        <div class="sc-demo-top"><span style="color:#15803D;">🟢 Clean Regular Bill</span><span class="sc-mono">₹640 + 5%</span></div>
+        <p class="sc-demo-desc">Active Regular dealer charging legal 5% food GST</p>
+      </button>
+      <button type="button" class="sc-demo-btn" data-demo="cancelled">
+        <div class="sc-demo-top"><span style="color:#B45309;">🟡 Cancelled GSTIN</span><span class="sc-mono">₹1,200 + 5%</span></div>
+        <p class="sc-demo-desc">Cancelled registration still collecting GST</p>
+      </button>
+      <button type="button" class="sc-demo-btn" data-demo="wrongrate">
+        <div class="sc-demo-top"><span style="color:#B45309;">🟡 Wrong Rate (18%)</span><span class="sc-mono">₹800 + 18%</span></div>
+        <p class="sc-demo-desc">Non-hotel restaurant billing 18% instead of 5%</p>
+      </button>
+    </div>
+
+    <div class="sc-grid">
+      <!-- Left: Bill Input -->
+      <div class="sc-card no-print">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:14px;">1. Receipt Photo &amp; Details</strong>
+          <button type="button" id="scResetBtn" style="border:0;background:transparent;font-size:12px;font-weight:700;color:var(--accent-primary,#1D4ED8);cursor:pointer;text-decoration:underline;">Clear</button>
+        </div>
+
+        <div class="sc-drop">
+          <input id="scPhotoInput" type="file" accept="image/*" capture="environment" aria-label="Upload or photograph bill">
+          <div id="scPhotoEmpty">
+            <strong style="font-size:13px;">📷 Tap to photograph or upload bill</strong>
+            <p style="margin:4px 0 0;font-size:11.5px;color:var(--text-secondary,#374151);">Preview stays privately on your device.</p>
+          </div>
+          <div id="scPhotoPreviewWrap" class="sc-hidden">
+            <img id="scPhotoPreview" alt="Uploaded bill preview">
+            <div style="margin-top:6px;position:relative;z-index:2;">
+              <button type="button" id="scRemovePhotoBtn" class="sc-btn" style="padding:4px 10px;font-size:11.5px;">Remove Photo</button>
+            </div>
+          </div>
+        </div>
+
+        <details style="margin-bottom:12px;border:1px solid var(--border,#D1D5DB);border-radius:10px;padding:8px 10px;background:var(--bg-surface,#FFFFFF);">
+          <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--accent-primary,#1D4ED8);">⚡ Paste SMS / E-Bill Text to Auto-Extract</summary>
+          <div style="margin-top:8px;">
+            <textarea id="scRawText" rows="3" class="sc-textarea" placeholder="Paste receipt text containing GSTIN, Subtotal, CGST, SGST..."></textarea>
+            <button type="button" id="scExtractBtn" class="sc-btn sc-btn-primary sc-btn-block" style="margin-top:6px;">Extract GSTIN &amp; Amounts</button>
+          </div>
+        </details>
+
+        <form id="scBillForm" novalidate>
+          <div class="sc-field">
+            <label for="scMerchant">Restaurant / Shop Name</label>
+            <input id="scMerchant" type="text" class="sc-input" placeholder="e.g., Spice Garden Family Restaurant">
+          </div>
+          <div class="sc-row-2">
+            <div class="sc-field">
+              <label for="scBillNo">Bill / Invoice #</label>
+              <input id="scBillNo" type="text" class="sc-input" placeholder="INV-412">
+            </div>
+            <div class="sc-field">
+              <label for="scBillDate">Bill Date</label>
+              <input id="scBillDate" type="date" class="sc-input">
+            </div>
+          </div>
+          <div class="sc-field">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label for="scGstin">15-Digit GSTIN on Bill</label>
+              <button type="button" id="scCopyGstinBtn" style="border:0;background:transparent;font-size:11.5px;font-weight:700;color:var(--accent-primary,#1D4ED8);cursor:pointer;">Copy GSTIN</button>
+            </div>
+            <input id="scGstin" type="text" maxlength="15" class="sc-input sc-mono" style="text-transform:uppercase;letter-spacing:.05em;" placeholder="19AABCS1429B1ZR">
+            <div id="scGstinStatus" style="margin-top:5px;font-size:11.5px;"></div>
+          </div>
+          <div class="sc-row-2">
+            <div class="sc-field">
+              <label for="scType">Taxpayer Type (GST Portal)</label>
+              <select id="scType" class="sc-select">
+                <option value="composition">Composition</option>
+                <option value="regular">Regular</option>
+                <option value="cancelled">Cancelled / Suspended</option>
+                <option value="not_found">Not Found / Unregistered</option>
+              </select>
+            </div>
+            <div class="sc-field">
+              <label for="scCategory">Business Category</label>
+              <select id="scCategory" class="sc-select">
+                <option value="restaurant_std">Restaurant / Cafe (Non-Hotel)</option>
+                <option value="hotel_5star">Hotel Restaurant (&gt; ₹7,500 room)</option>
+                <option value="general">Retail / Salon / Service</option>
+              </select>
+            </div>
+          </div>
+          <div class="sc-row-3">
+            <div class="sc-field">
+              <label for="scSubtotal">Subtotal (₹)</label>
+              <input id="scSubtotal" type="number" min="0" step="0.01" class="sc-input sc-mono">
+            </div>
+            <div class="sc-field">
+              <label for="scCgst">CGST (₹)</label>
+              <input id="scCgst" type="number" min="0" step="0.01" class="sc-input sc-mono">
+            </div>
+            <div class="sc-field">
+              <label for="scSgst">SGST (₹)</label>
+              <input id="scSgst" type="number" min="0" step="0.01" class="sc-input sc-mono">
+            </div>
+          </div>
+          <div class="sc-summary-bar">
+            <span>GST Charged: <strong id="scCalcTax" class="sc-mono">₹0.00</strong> (<span id="scCalcRate" class="sc-mono">0%</span>)</span>
+            <span>Total: <strong id="scCalcTotal" class="sc-mono">₹0.00</strong></span>
+          </div>
+          <button type="submit" class="sc-btn sc-btn-primary sc-btn-block">Verify Bill &amp; Save to Local Log</button>
+        </form>
+      </div>
+
+      <!-- Right: Verdict & Actions -->
+      <div>
+        <div id="scVerdict" class="sc-verdict">
+          <div class="sc-verdict-top">
+            <div style="flex:1 1 240px;">
+              <span id="scVerdictPill" class="sc-pill"></span>
+              <h3 id="scVerdictHead"></h3>
+              <p id="scVerdictDesc"></p>
+            </div>
+            <div class="sc-amt-box">
+              <small id="scAmtLabel"></small>
+              <strong id="scAmtVal" class="sc-mono"></strong>
+            </div>
+          </div>
+          <div id="scLawNote" class="sc-law-note"></div>
+        </div>
+
+        <div class="sc-tab-wrap">
+          <div class="sc-tabs no-print" role="tablist" aria-label="BillScan actions">
+            <button type="button" class="sc-tab" role="tab" data-tab="cashier" aria-selected="true">📱 Show to Cashier</button>
+            <button type="button" class="sc-tab" role="tab" data-tab="complaint" aria-selected="false">⚖️ Complaint Letter</button>
+            <button type="button" class="sc-tab" role="tab" data-tab="share" aria-selected="false">🖼️ Fact Share Card</button>
+            <button type="button" class="sc-tab" role="tab" data-tab="log" aria-selected="false">📋 Log (<span id="scLogCount">0</span>)</button>
+          </div>
+
+          <div id="sc-panel-cashier" class="sc-tab-panel">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:12px;" class="no-print">
+              <div style="display:inline-flex;gap:6px;" role="group" aria-label="Cashier language">
+                <button type="button" class="sc-chip" data-clang="en" aria-pressed="true">English</button>
+                <button type="button" class="sc-chip" data-clang="hi" aria-pressed="false">हिन्दी</button>
+                <button type="button" class="sc-chip" data-clang="bn" aria-pressed="false">বাংলা</button>
+              </div>
+              <button type="button" id="scOpenModalBtn" class="sc-btn">⛶ Full-Screen Counter View</button>
+            </div>
+            <div id="scCashierBox" class="sc-cashier-box">
+              <span id="scCashierBadge" class="sc-pill"></span>
+              <p id="scCashierMain" class="sc-cashier-main"></p>
+              <p id="scCashierSub" class="sc-cashier-sub"></p>
+              <div id="scCashierMeta" class="sc-mono" style="font-size:12px;color:#374151;"></div>
+            </div>
+          </div>
+
+          <div id="sc-panel-complaint" class="sc-tab-panel sc-hidden">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:10px;" class="no-print">
+              <div style="display:inline-flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="sc-chip" data-portal="gst" aria-pressed="true">CBIC GST Grievance</button>
+                <button type="button" class="sc-chip" data-portal="nch" aria-pressed="false">Consumer Helpline 1915</button>
+                <button type="button" class="sc-chip" data-portal="cpgrams" aria-pressed="false">CPGRAMS</button>
+              </div>
+              <div style="display:inline-flex;gap:6px;">
+                <button type="button" id="scCopyLetterBtn" class="sc-btn sc-btn-primary">Copy Letter</button>
+                <button type="button" id="scPrintBtn" class="sc-btn">Print / PDF</button>
+              </div>
+            </div>
+            <p id="scPortalHint" style="font-size:12px;color:var(--text-secondary,#374151);margin:0 0 8px;" class="no-print"></p>
+            <pre id="scLetterOut" class="sc-pre"></pre>
+          </div>
+
+          <div id="sc-panel-share" class="sc-tab-panel sc-hidden">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;" class="no-print">
+              <span style="font-size:12px;color:var(--text-secondary,#374151);">Fact-based 1080×1080 PNG card (states bill number, date, GSTIN status, and statutory rule — no defamatory wording).</span>
+              <button type="button" id="scDownloadPngBtn" class="sc-btn sc-btn-primary">Download PNG</button>
+            </div>
+            <div class="sc-canvas-wrap">
+              <canvas id="scShareCanvas" width="1080" height="1080"></canvas>
+            </div>
+          </div>
+
+          <div id="sc-panel-log" class="sc-tab-panel sc-hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span style="font-size:12px;color:var(--text-secondary,#374151);">Stored locally in your browser. Click any check to reload.</span>
+              <button type="button" id="scClearLogBtn" style="border:0;background:transparent;color:#B91C1C;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline;">Clear Log</button>
+            </div>
+            <div id="scLogList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- List of Common Scams in India -->
+  <section class="sc-section" id="scam-directory" aria-labelledby="dirHeading">
+    <div class="sc-section-head">
+      <div>
+        <p class="sc-kicker" style="margin-bottom:4px;">FACT-BASED CITIZEN REFERENCE</p>
+        <h2 id="dirHeading">List of Everyday Scams &amp; Billing Violations in India</h2>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+        <a class="sc-btn" href="helplines.html">📞 All Official Helplines</a>
+        <a class="sc-btn" href="kasa.html#report">📷 Report Local Civic Issue</a>
+      </div>
+    </div>
+
+    <div class="sc-filter-bar no-print" id="scCategoryFilters" role="group" aria-label="Filter scams by category">
+      <button type="button" class="sc-chip" data-scam-cat="all" aria-pressed="true">All (8)</button>
+      <button type="button" class="sc-chip" data-scam-cat="billing" aria-pressed="false">Billing &amp; GST</button>
+      <button type="button" class="sc-chip" data-scam-cat="digital" aria-pressed="false">UPI &amp; Cyber</button>
+      <button type="button" class="sc-chip" data-scam-cat="retail" aria-pressed="false">Retail &amp; Travel</button>
+    </div>
+
+    <div class="sc-scam-grid" id="scScamGrid"></div>
+  </section>
+</main>
+
+<!-- Full-Screen Counter Modal -->
+<div id="scModal" class="sc-modal sc-hidden no-print" role="dialog" aria-modal="true" aria-label="Counter notice">
+  <div class="sc-modal-inner">
+    <span id="scModalBadge" class="sc-pill"></span>
+    <p id="scModalMain" style="font-size:clamp(1.4rem,4vw,2.1rem);font-weight:800;line-height:1.25;margin:14px 0;"></p>
+    <p id="scModalSub" style="font-size:1rem;color:#374151;margin:0 0 14px;"></p>
+    <p id="scModalMeta" class="sc-mono" style="font-size:12.5px;background:#F3F4F6;padding:8px 12px;border-radius:10px;display:inline-block;"></p>
+    <div style="margin-top:20px;">
+      <button type="button" id="scCloseModalBtn" class="sc-btn sc-btn-primary" style="padding:10px 22px;">Close Counter View</button>
+    </div>
+  </div>
+</div>
+
+<div id="scToast" class="sc-toast" role="status" aria-live="polite"></div>
+
+<script src="site-shell.js" defer></script>
+<script>
+(function () {
+  var SCAMS = [
+    {
+      cat: 'billing',
+      tag: 'BILLING & GST · LIVE TOOL ABOVE',
+      title: '1. GST Composition Dealer Charging 5% CGST + SGST',
+      how: 'Small restaurants, bakeries, sweet shops, and salons registered under the GST Composition Scheme add 2.5% CGST + 2.5% SGST separately to customer bills even though they pay a flat turnover tax themselves.',
+      law: 'Section 10(4), CGST Act 2017: Composition taxpayers cannot collect any tax from recipients and must issue a "Bill of Supply".',
+      action: 'Use BillScan above · Verify at services.gst.gov.in · Report to CBIC (1800-103-4786) or NCH 1915.'
+    },
+    {
+      cat: 'billing',
+      tag: 'BILLING & GST',
+      title: '2. 18% GST on Standalone Restaurants or Cancelled GSTIN',
+      how: 'Non-hotel standalone restaurants charge 18% GST instead of 5% (without ITC), or closed/cancelled GST registrations keep printing GST on thermal receipts.',
+      law: 'Notification 11/2017-CT(R) (5% restaurant rate without ITC) & Section 32 CGST Act (unauthorised tax collection barred).',
+      action: 'Check GSTIN checksum & status in BillScan above · File grievance on selfservice.gstsystem.in.'
+    },
+    {
+      cat: 'billing',
+      tag: 'BILLING & HOSPITALITY',
+      title: '3. Mandatory "Service Charge" (5%–10%) Added to Food Bills',
+      how: 'Restaurants auto-add a 5%–10% "Service Charge" (often taxing GST on top of it) and tell diners it is compulsory.',
+      law: 'CCPA Guidelines (2022) & Consumer Protection Act 2019: Service charge is strictly voluntary and cannot be added by default.',
+      action: 'Ask staff to remove it before paying · If refused, call National Consumer Helpline 1915 (WhatsApp 8800001915).'
+    },
+    {
+      cat: 'retail',
+      tag: 'RETAIL & PACKAGING',
+      title: '4. Charging Above MRP / Cooling Charges on Water & Cold Drinks',
+      how: 'Shops, highway dhabas, or railway stalls charge ₹25–₹30 for a ₹20 MRP packaged water bottle citing "cooling charges" or dual MRP.',
+      law: 'Legal Metrology (Packaged Commodities) Rules, 2011: No retail dealer can sell packaged commodities above printed MRP.',
+      action: 'Keep bill/photo of MRP · Report on National Consumer Helpline 1915 or State Legal Metrology Dept.'
+    },
+    {
+      cat: 'digital',
+      tag: 'UPI & CYBER FRAUD',
+      title: '5. UPI "Scan QR / Enter PIN to Receive Money" Fraud',
+      how: 'Scammers posing as OLX/marketplace buyers or customer care send a QR code or UPI Collect Request claiming you must enter your UPI PIN to receive a refund or payment.',
+      law: 'Golden Rule: You NEVER need to enter your UPI PIN or scan a QR code to receive money — PIN is strictly for debiting your account.',
+      action: 'Call National Cyber Crime Helpline 1930 within 2 hours to freeze funds · File at cybercrime.gov.in.'
+    },
+    {
+      cat: 'digital',
+      tag: 'CYBER & IMPERSONATION',
+      title: '6. Fake "Digital Arrest" / Police / Customs / FedEx Parcel Calls',
+      how: 'Fraudsters on WhatsApp/Skype video calls dress as police, CBI, TRAI, or Customs officers, claim a parcel with illegal items is in your name, and demand immediate bank transfers for "verification".',
+      law: 'Indian police, CBI, ED, and courts NEVER conduct "digital arrests" or demand bail/verification money over video calls.',
+      action: 'Disconnect immediately · Report caller number on Sanchar Saathi (Chakshu) & Cyber Helpline 1930.'
+    },
+    {
+      cat: 'digital',
+      tag: 'EMPLOYMENT & INVESTMENT',
+      title: '7. Fake "Like YouTube Videos / Prepaid Task" Job Scams',
+      how: 'Telegram/WhatsApp messages pay ₹150–₹500 for liking videos to build trust, then trap victims in escalating "prepaid merchant tasks" where withdrawal is blocked until larger deposits are paid.',
+      law: 'Legitimate employers never ask candidates to deposit money to unlock salary or task commissions.',
+      action: 'Stop sending money immediately · Preserve UPI UTR IDs & chats · Call 1930 and report at cybercrime.gov.in.'
+    },
+    {
+      cat: 'retail',
+      tag: 'LOCAL TRANSPORT & QUICK-COMMERCE',
+      title: '8. App Ride Extra Fare Demands & Unhygienic / Expired Deliveries',
+      how: 'Ride-hailing drivers demand extra cash above app fare, or quick-commerce/food kitchens deliver expired stock without valid tax invoices.',
+      law: 'Consumer Protection Act 2019 (unfair trade practice) & Food Safety and Standards Act, 2006 (FSSAI hygiene rules).',
+      action: 'Screenshot fare/bill · Report overcharging to NCH 1915 · Report unsafe food on FSSAI FoSCoS / Food Safety Connect.'
+    }
+  ];
+
+  var STATE_CODES = {
+    '01':'Jammu & Kashmir','02':'Himachal Pradesh','03':'Punjab','04':'Chandigarh','05':'Uttarakhand',
+    '06':'Haryana','07':'Delhi','08':'Rajasthan','09':'Uttar Pradesh','10':'Bihar','11':'Sikkim',
+    '12':'Arunachal Pradesh','13':'Nagaland','14':'Manipur','15':'Mizoram','16':'Tripura','17':'Meghalaya',
+    '18':'Assam','19':'West Bengal','20':'Jharkhand','21':'Odisha','22':'Chhattisgarh','23':'Madhya Pradesh',
+    '24':'Gujarat','26':'DNH & DD','27':'Maharashtra','29':'Karnataka','30':'Goa','31':'Lakshadweep',
+    '32':'Kerala','33':'Tamil Nadu','34':'Puducherry','35':'Andaman & Nicobar','36':'Telangana','37':'Andhra Pradesh','38':'Ladakh'
+  };
+  var CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  function checkDigit(p14) {
+    var sum = 0;
+    for (var i = 0; i < 14; i++) {
+      var v = CHARS.indexOf(p14[i]);
+      if (v < 0) return null;
+      var prod = v * (i % 2 === 0 ? 1 : 2);
+      sum += Math.floor(prod / 36) + (prod % 36);
+    }
+    return CHARS[(36 - (sum % 36)) % 36];
+  }
+  function validateGstin(raw) {
+    var g = (raw || '').trim().toUpperCase();
+    if (!g) return { ok: false, state: null, reason: 'Enter 15-character GSTIN from the bill.' };
+    var st = STATE_CODES[g.slice(0, 2)] || null;
+    if (g.length !== 15) return { ok: false, state: st, reason: 'Length is ' + g.length + '/15 characters.' };
+    if (!st) return { ok: false, state: null, reason: 'Invalid state code "' + g.slice(0, 2) + '".' };
+    if (!/^[0-3][0-9][A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(g)) return { ok: false, state: st, reason: 'Invalid GSTIN pattern.' };
+    var exp = checkDigit(g.slice(0, 14));
+    if (g[14] !== exp) return { ok: false, state: st, reason: 'Checksum mismatch (expected "' + exp + '", got "' + g[14] + '").' };
+    return { ok: true, state: st, reason: 'Valid GSTIN checksum · ' + st };
+  }
+  function demoGstin(p14) { return p14 + checkDigit(p14); }
+  var today = new Date().toISOString().slice(0, 10);
+  var DEMOS = {
+    composition: { merchant: 'Spice Garden Family Restaurant', billNo: 'SG-2026-0412', date: today, gstin: demoGstin('19AABCS1429B1Z'), type: 'composition', cat: 'restaurant_std', sub: 385, cgst: 9.63, sgst: 9.62 },
+    clean: { merchant: 'Dakshin Kitchen & Diner', billNo: 'DK-8891', date: today, gstin: demoGstin('19AAACD1234F1Z'), type: 'regular', cat: 'restaurant_std', sub: 640, cgst: 16, sgst: 16 },
+    cancelled: { merchant: 'Royal Tandoor Corner', billNo: 'RT-109', date: today, gstin: demoGstin('27AABCR5511K1Z'), type: 'cancelled', cat: 'restaurant_std', sub: 1200, cgst: 30, sgst: 30 },
+    wrongrate: { merchant: 'Metro Cafe Lounge', billNo: 'MC-3302', date: today, gstin: demoGstin('07AABCM7721Q1Z'), type: 'regular', cat: 'restaurant_std', sub: 800, cgst: 72, sgst: 72 }
+  };
+
+  var st = { clang: 'en', portal: 'gst', log: [] };
+  try { var saved = localStorage.getItem('parishkar_billscan_log'); if (saved) st.log = JSON.parse(saved); } catch (e) {}
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+  var toastT = null;
+  function toast(msg) {
+    var el = $('scToast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+  function copyStr(txt, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { toast(msg); }).catch(function () { fallbackCopy(txt, msg); });
+    } else fallbackCopy(txt, msg);
+  }
+  function fallbackCopy(txt, msg) {
+    var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(msg); } catch (e) { toast('Please copy manually.'); }
+    document.body.removeChild(ta);
+  }
+
+  function readBill() {
+    var sub = Math.max(0, parseFloat($('scSubtotal').value) || 0);
+    var cgst = Math.max(0, parseFloat($('scCgst').value) || 0);
+    var sgst = Math.max(0, parseFloat($('scSgst').value) || 0);
+    var tax = +(cgst + sgst).toFixed(2);
+    var total = +(sub + tax).toFixed(2);
+    var rate = sub > 0 ? +((tax / sub) * 100).toFixed(2) : 0;
+    var gstin = ($('scGstin').value || '').trim().toUpperCase();
+    return {
+      merchant: ($('scMerchant').value || '').trim() || 'Unnamed Establishment',
+      billNo: ($('scBillNo').value || '').trim() || 'Not specified',
+      date: $('scBillDate').value || today,
+      gstin: gstin, chk: validateGstin(gstin),
+      type: $('scType').value, cat: $('scCategory').value,
+      sub: sub, cgst: cgst, sgst: sgst, tax: tax, total: total, rate: rate
+    };
+  }
+
+  function evalBill(d) {
+    if (d.type === 'composition' && d.tax > 0) {
+      return {
+        lvl: 'red', pill: '🔴 Composition Tax Violation',
+        head: 'Illegal GST of ₹' + d.tax.toFixed(2) + ' charged by Composition taxpayer',
+        desc: d.merchant + ' is under the GST Composition Scheme and cannot collect CGST/SGST from customers. Only the subtotal (₹' + d.sub.toFixed(2) + ') is payable.',
+        amtLbl: 'Overcharged Tax', amtVal: '₹' + d.tax.toFixed(2), over: d.tax,
+        law: 'Statutory Basis: Section 10(4) of the CGST Act, 2017 — Composition taxpayers shall not collect any tax from the recipient and must issue a "Bill of Supply".'
+      };
+    }
+    if ((d.type === 'cancelled' || d.type === 'not_found') && d.tax > 0) {
+      var lbl = d.type === 'cancelled' ? 'Cancelled GSTIN' : 'Unregistered GSTIN';
+      return {
+        lvl: 'amber', pill: '🟡 Flagged · ' + lbl,
+        head: 'Unauthorised GST collection of ₹' + d.tax.toFixed(2),
+        desc: 'GSTIN ' + (d.gstin || '(blank)') + ' is marked ' + lbl + '. Collecting GST without an active regular registration is barred under Section 32 of the CGST Act.',
+        amtLbl: 'Disputed Tax', amtVal: '₹' + d.tax.toFixed(2), over: d.tax,
+        law: 'Statutory Basis: Section 32(1) & Section 122(1)(iii), CGST Act 2017.'
+      };
+    }
+    if (d.tax > 0 && !d.chk.ok) {
+      return {
+        lvl: 'amber', pill: '🟡 Suspicious GSTIN Format',
+        head: 'GSTIN failed official Mod-36 checksum',
+        desc: 'Tax of ₹' + d.tax.toFixed(2) + ' is billed, but "' + (d.gstin || 'blank') + '" failed validation (' + d.chk.reason + '). Verify on services.gst.gov.in before paying tax.',
+        amtLbl: 'Unverified Tax', amtVal: '₹' + d.tax.toFixed(2), over: 0,
+        law: 'Check for O/0, I/1, or S/5 misreads and confirm live status on services.gst.gov.in.'
+      };
+    }
+    if (d.type === 'regular' && d.cat === 'restaurant_std' && d.rate > 6.5) {
+      var exp5 = +(d.sub * 0.05).toFixed(2);
+      var diff = Math.max(0, +(d.tax - exp5).toFixed(2));
+      return {
+        lvl: 'amber', pill: '🟡 Rate Mismatch (' + d.rate + '%)',
+        head: 'Charged ' + d.rate + '% instead of standard 5% restaurant GST',
+        desc: 'Standalone restaurants outside hotels with room tariff > ₹7,500 attract 5% GST without ITC. This bill charges ₹' + diff.toFixed(2) + ' above 5%.',
+        amtLbl: 'Excess Above 5%', amtVal: '₹' + diff.toFixed(2), over: diff,
+        law: 'Reference: Notification No. 11/2017-Central Tax (Rate) as amended.'
+      };
+    }
+    return {
+      lvl: 'green', pill: '🟢 Clean GST Bill',
+      head: d.type === 'composition' ? 'Compliant Bill of Supply (₹0 GST)' : 'Valid Regular GST Bill (' + d.rate + '%)',
+      desc: d.merchant + ' matches the selected taxpayer status and statutory GST rules.',
+      amtLbl: 'Payable Total', amtVal: '₹' + d.total.toFixed(2), over: 0,
+      law: 'Compliant billing under the CGST Act, 2017.'
+    };
+  }
+
+  function cashierText(d, v, lang) {
+    if (v.lvl === 'red') {
+      if (lang === 'hi') return { b: 'धारा 10(4), CGST अधिनियम 2017', m: 'आपका GSTIN Composition Scheme में है। ग्राहक से ₹' + d.tax.toFixed(2) + ' GST लेना कानूनन मना है।', s: 'कृपया ₹' + d.tax.toFixed(2) + ' GST हटा दें। मैं मूल बिल ₹' + d.sub.toFixed(2) + ' अभी देने को तैयार हूँ।' };
+      if (lang === 'bn') return { b: 'ধারা ১০(৪), CGST আইন ২০১৭', m: 'আপনার GSTIN কম্পোজিশন স্কিমে রয়েছে। গ্রাহকের থেকে ₹' + d.tax.toFixed(2) + ' GST নেওয়া আইনত নিষিদ্ধ।', s: 'অনুগ্রহ করে ₹' + d.tax.toFixed(2) + ' GST বাদ দিন। আমি মূল বিল ₹' + d.sub.toFixed(2) + ' এখনই দিতে প্রস্তুত।' };
+      return { b: 'Section 10(4), CGST Act 2017', m: 'Your GSTIN is under the Composition Scheme. Collecting ₹' + d.tax.toFixed(2) + ' GST from customers is not permitted by law.', s: 'Please remove ₹' + d.tax.toFixed(2) + ' (CGST + SGST) and issue a Bill of Supply for ₹' + d.sub.toFixed(2) + '.' };
+    }
+    if (v.lvl === 'amber') {
+      if (lang === 'hi') return { b: 'GST बिल सत्यापन अनुरोध', m: 'इस बिल पर ₹' + d.tax.toFixed(2) + ' GST (' + d.rate + '%) में विसंगति है। कृपया GSTIN और दर की पुष्टि करें।', s: 'यदि पंजीकरण रद्द है या 5% दर लागू होती है, तो कृपया संशोधित बिल दें।' };
+      if (lang === 'bn') return { b: 'GST বিল যাচাইকরণ অনুরোধ', m: 'এই বিলে ₹' + d.tax.toFixed(2) + ' GST (' + d.rate + '%) নিয়ে অসঙ্গতি আছে। অনুগ্রহ করে GSTIN ও হার যাচাই করুন।', s: 'নথিভুক্তি বাতিল বা ৫% হার প্রযোজ্য হলে সংশোধিত বিল দিন।' };
+      return { b: 'GST Bill Verification Notice', m: 'There is a discrepancy in the ₹' + d.tax.toFixed(2) + ' GST (' + d.rate + '%) billed here. Please verify your active GSTIN status and tax rate.', s: 'Please issue a corrected invoice if the registration is inactive or the 5% restaurant rate applies.' };
+    }
+    if (lang === 'hi') return { b: 'सत्यापित बिल', m: 'यह बिल सही है। कुल देय राशि: ₹' + d.total.toFixed(2) + '।', s: 'सही GST बिलिंग के लिए धन्यवाद।' };
+    if (lang === 'bn') return { b: 'সঠিক GST বিল', m: 'এই বিলটি সঠিক। মোট প্রদেয়: ₹' + d.total.toFixed(2) + '।', s: 'স্বচ্ছ বিলিংয়ের জন্য ধন্যবাদ।' };
+    return { b: 'Verified Clean Bill', m: 'This bill checks out cleanly. Total payable: ₹' + d.total.toFixed(2) + '.', s: 'Thank you for transparent GST billing.' };
+  }
+
+  function buildLetter(d, v, portal) {
+    var meta = {
+      gst: { to: 'To: GST Grievance Redressal Officer / CBIC (selfservice.gstsystem.in)', hint: 'File at selfservice.gstsystem.in or call CBIC GST Helpdesk 1800-103-4786.' },
+      nch: { to: 'To: National Consumer Helpline — Dept. of Consumer Affairs (consumerhelpline.gov.in / 1915)', hint: 'Call 1915, WhatsApp 8800001915, or file online at consumerhelpline.gov.in.' },
+      cpgrams: { to: 'To: CPGRAMS — Dept. of Revenue / CBIC (pgportal.gov.in)', hint: 'File at pgportal.gov.in under Ministry of Finance → Dept. of Revenue → CBIC.' }
+    }[portal];
+    $('scPortalHint').textContent = meta.hint;
+    return [
+      meta.to,
+      'Date: ' + today,
+      'Subject: Fact-based grievance regarding GST billed on Invoice #' + d.billNo,
+      '',
+      'Respected Sir / Madam,',
+      'I submit the following factual details regarding GST charged on a bill:',
+      '• Establishment: ' + d.merchant,
+      '• GSTIN on Bill: ' + (d.gstin || 'Not provided') + ' (' + (d.chk.state || 'Unverified state') + ')',
+      '• Taxpayer Type: ' + d.type.toUpperCase(),
+      '• Bill # & Date: ' + d.billNo + ' · ' + d.date,
+      '• Subtotal: ₹' + d.sub.toFixed(2),
+      '• GST Charged: CGST ₹' + d.cgst.toFixed(2) + ' + SGST ₹' + d.sgst.toFixed(2) + ' = ₹' + d.tax.toFixed(2) + ' (' + d.rate + '%)',
+      '• Grand Total: ₹' + d.total.toFixed(2),
+      '',
+      v.law,
+      '',
+      'Requested Action: Please verify billing compliance and direct refund of any unauthorised tax collected.',
+      'Attachment: Original receipt photograph.',
+      'Submitted by: [Your Name / Mobile]'
+    ].join('\n');
+  }
+
+  function drawCard(d, v) {
+    var c = $('scShareCanvas'), ctx = c.getContext('2d'), W = c.width, H = c.height;
+    var pal = v.lvl === 'red' ? { bg:'#FEF2F2', ac:'#B91C1C', bd:'#FCA5A5', t:'COMPOSITION TAX CHECK' }
+            : v.lvl === 'amber' ? { bg:'#FFFBEB', ac:'#B45309', bd:'#FCD34D', t:'GST BILL DISCREPANCY' }
+            : { bg:'#F0FDF4', ac:'#15803D', bd:'#86EFAC', t:'VERIFIED CLEAN GST BILL' };
+    ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = pal.bd; ctx.lineWidth = 8;
+    ctx.fillRect(64, 64, W - 128, H - 128); ctx.strokeRect(64, 64, W - 128, H - 128);
+    ctx.fillStyle = pal.ac; ctx.fillRect(64, 64, W - 128, 22);
+    ctx.font = '800 26px system-ui, sans-serif'; ctx.fillText(pal.t, 112, 160);
+    ctx.fillStyle = '#111827'; ctx.font = '800 50px system-ui, sans-serif';
+    var hl = v.lvl === 'red' ? ('₹' + d.tax.toFixed(2) + ' GST Charged by Composition Dealer')
+           : v.lvl === 'amber' ? ('₹' + d.tax.toFixed(2) + ' GST Flagged for Verification')
+           : ('Clean GST Bill — ₹' + d.total.toFixed(2) + ' Verified');
+    var words = hl.split(' '), line = '', y = 250;
+    for (var i = 0; i < words.length; i++) {
+      var test = line + words[i] + ' ';
+      if (ctx.measureText(test).width > W - 224 && i > 0) { ctx.fillText(line.trim(), 112, y); line = words[i] + ' '; y += 62; }
+      else line = test;
+    }
+    ctx.fillText(line.trim(), 112, y);
+    ctx.fillStyle = '#FAFAF7'; ctx.strokeStyle = '#E5E7EB'; ctx.lineWidth = 3;
+    ctx.fillRect(112, 430, W - 224, 340); ctx.strokeRect(112, 430, W - 224, 340);
+    var rows = [
+      ['Establishment', d.merchant],
+      ['Bill # & Date', d.billNo + ' · ' + d.date],
+      ['GSTIN Status', (d.gstin || 'N/A') + ' (' + d.type.toUpperCase() + ')'],
+      ['Subtotal', '₹' + d.sub.toFixed(2)],
+      ['Tax Charged', '₹' + d.tax.toFixed(2) + ' (' + d.rate + '%)']
+    ];
+    rows.forEach(function (r, idx) {
+      var ry = 492 + idx * 58;
+      ctx.fillStyle = '#6B7280'; ctx.font = '600 24px system-ui, sans-serif'; ctx.fillText(r[0], 144, ry);
+      ctx.fillStyle = '#111827'; ctx.font = '700 24px system-ui, sans-serif'; ctx.fillText(String(r[1]).slice(0, 32), 400, ry);
+    });
+    ctx.fillStyle = '#374151'; ctx.font = '600 24px system-ui, sans-serif';
+    ctx.fillText('Section 10(4) CGST Act: Composition dealers cannot collect GST.', 112, 855);
+    ctx.fillStyle = '#1D4ED8'; ctx.font = '800 26px system-ui, sans-serif';
+    ctx.fillText('Parishkar · BillScan Citizen Verification', 112, 950);
+  }
+
+  function renderLog() {
+    $('scLogCount').textContent = String(st.log.length);
+    var sum = st.log.reduce(function (a, x) { return a + (x.over || 0); }, 0);
+    $('scSavedBadge').textContent = 'Overcharge Flagged: ₹' + sum.toFixed(2);
+    if (!st.log.length) {
+      $('scLogList').innerHTML = '<div style="padding:18px;text-align:center;font-size:12.5px;color:#6B7280;border:1px dashed #D1D5DB;border-radius:10px;">No bills saved yet. Click "Verify Bill & Save to Local Log".</div>';
+      return;
+    }
+    $('scLogList').innerHTML = st.log.map(function (it, idx) {
+      return '<button type="button" data-log-idx="' + idx + '" class="sc-demo-btn" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+        '<div><strong>' + esc(it.merchant) + '</strong><p class="sc-demo-desc sc-mono">' + esc(it.gstin || 'No GSTIN') + ' · Bill ' + esc(it.billNo) + '</p></div>' +
+        '<div style="text-align:right;"><span class="sc-pill sc-pill-' + it.lvl + '">' + esc(it.pill) + '</span><div class="sc-mono" style="font-size:12px;font-weight:700;margin-top:4px;">Tax ₹' + it.tax.toFixed(2) + '</div></div>' +
+      '</button>';
+    }).join('');
+  }
+
+  function updateAll() {
+    var d = readBill(), v = evalBill(d);
+    $('scCalcTax').textContent = '₹' + d.tax.toFixed(2);
+    $('scCalcRate').textContent = d.rate + '%';
+    $('scCalcTotal').textContent = '₹' + d.total.toFixed(2);
+    $('scGstinStatus').innerHTML = !d.gstin
+      ? '<span style="color:#6B7280;">Enter 15-character GSTIN to check format &amp; Mod-36 checksum.</span>'
+      : d.chk.ok
+        ? '<span style="color:#15803D;font-weight:700;">✓ ' + esc(d.chk.reason) + '</span>'
+        : '<span style="color:#B45309;font-weight:700;">⚠ ' + esc(d.chk.reason) + '</span>';
+
+    $('scVerdict').className = 'sc-verdict sc-verdict-' + v.lvl;
+    $('scVerdictPill').className = 'sc-pill sc-pill-' + v.lvl;
+    $('scVerdictPill').textContent = v.pill;
+    $('scVerdictHead').textContent = v.head;
+    $('scVerdictDesc').textContent = v.desc;
+    $('scAmtLabel').textContent = v.amtLbl;
+    $('scAmtVal').textContent = v.amtVal;
+    $('scLawNote').textContent = v.law;
+
+    var c = cashierText(d, v, st.clang);
+    $('scCashierBox').className = 'sc-cashier-box sc-verdict-' + v.lvl;
+    $('scCashierBadge').className = 'sc-pill sc-pill-' + v.lvl;
+    $('scCashierBadge').textContent = c.b;
+    $('scCashierMain').textContent = c.m;
+    $('scCashierSub').textContent = c.s;
+    var meta = 'GSTIN: ' + (d.gstin || 'N/A') + ' · Status: ' + d.type.toUpperCase() + ' · Bill: ' + d.billNo;
+    $('scCashierMeta').textContent = meta;
+
+    $('scModalBadge').className = 'sc-pill sc-pill-' + v.lvl;
+    $('scModalBadge').textContent = c.b;
+    $('scModalMain').textContent = c.m;
+    $('scModalSub').textContent = c.s;
+    $('scModalMeta').textContent = meta;
+
+    $('scLetterOut').textContent = buildLetter(d, v, st.portal);
+    drawCard(d, v);
+  }
+
+  function loadDemo(b) {
+    $('scMerchant').value = b.merchant || '';
+    $('scBillNo').value = b.billNo || '';
+    $('scBillDate').value = b.date || today;
+    $('scGstin').value = b.gstin || '';
+    $('scType').value = b.type || 'composition';
+    $('scCategory').value = b.cat || 'restaurant_std';
+    $('scSubtotal').value = b.sub !== undefined ? b.sub : '';
+    $('scCgst').value = b.cgst !== undefined ? b.cgst : '';
+    $('scSgst').value = b.sgst !== undefined ? b.sgst : '';
+    updateAll();
+  }
+
+  function renderScams(cat) {
+    var list = cat === 'all' ? SCAMS : SCAMS.filter(function (s) { return s.cat === cat; });
+    $('scScamGrid').innerHTML = list.map(function (s) {
+      return '<article class="sc-scam-card">' +
+        '<div><span class="sc-scam-tag">' + esc(s.tag) + '</span><h3>' + esc(s.title) + '</h3><p>' + esc(s.how) + '</p></div>' +
+        '<div class="sc-scam-rule"><strong>Rule:</strong> ' + esc(s.law) + '<br><strong style="color:var(--accent-primary,#1D4ED8);">Action:</strong> ' + esc(s.action) + '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  ['input', 'change'].forEach(function (ev) { $('scBillForm').addEventListener(ev, updateAll); });
+  $('scBillForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = readBill(), v = evalBill(d);
+    st.log.unshift({ merchant: d.merchant, billNo: d.billNo, date: d.date, gstin: d.gstin, type: d.type, cat: d.cat, sub: d.sub, cgst: d.cgst, sgst: d.sgst, tax: d.tax, lvl: v.lvl, pill: v.pill, over: v.over });
+    if (st.log.length > 25) st.log.pop();
+    try { localStorage.setItem('parishkar_billscan_log', JSON.stringify(st.log)); } catch (err) {}
+    renderLog();
+    toast('Saved verification to local log.');
+  });
+
+  $('scDemoButtons').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-demo]');
+    if (!b) return;
+    var k = b.getAttribute('data-demo');
+    if (DEMOS[k]) { loadDemo(DEMOS[k]); toast('Loaded ' + DEMOS[k].merchant + ' sample.'); }
+  });
+  $('scResetBtn').addEventListener('click', function () {
+    loadDemo({ merchant: '', billNo: '', date: today, gstin: '', type: 'composition', cat: 'restaurant_std', sub: '', cgst: '', sgst: '' });
+  });
+  $('scPhotoInput').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function (ev) { $('scPhotoPreview').src = ev.target.result; $('scPhotoEmpty').classList.add('sc-hidden'); $('scPhotoPreviewWrap').classList.remove('sc-hidden'); toast('Receipt photo loaded.'); };
+    r.readAsDataURL(f);
+  });
+  $('scRemovePhotoBtn').addEventListener('click', function (e) {
+    e.stopPropagation(); $('scPhotoInput').value = ''; $('scPhotoPreview').src = ''; $('scPhotoPreviewWrap').classList.add('sc-hidden'); $('scPhotoEmpty').classList.remove('sc-hidden');
+  });
+  $('scExtractBtn').addEventListener('click', function () {
+    var raw = $('scRawText').value || '';
+    var gm = raw.toUpperCase().match(/[0-3][0-9][A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]/);
+    var cm = raw.match(/CGST[^0-9]*?(?:2\.5%|9%|6%|14%)?[^0-9]*?([0-9]+(?:\.[0-9]{1,2})?)/i);
+    var sm = raw.match(/SGST[^0-9]*?(?:2\.5%|9%|6%|14%)?[^0-9]*?([0-9]+(?:\.[0-9]{1,2})?)/i);
+    var subM = raw.match(/(?:SUB\s*TOTAL|SUBTOTAL|TAXABLE)[^0-9]*?([0-9]+(?:\.[0-9]{1,2})?)/i);
+    if (gm) $('scGstin').value = gm[0];
+    if (subM) $('scSubtotal').value = subM[1];
+    if (cm) $('scCgst').value = cm[1];
+    if (sm) $('scSgst').value = sm[1];
+    updateAll();
+    toast(gm ? 'Extracted GSTIN ' + gm[0] : 'Extracted available amounts.');
+  });
+  $('scCopyGstinBtn').addEventListener('click', function () {
+    var g = ($('scGstin').value || '').trim().toUpperCase();
+    if (g) copyStr(g, 'Copied GSTIN ' + g + ' — paste at services.gst.gov.in');
+  });
+
+  document.querySelectorAll('.sc-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var t = btn.getAttribute('data-tab');
+      document.querySelectorAll('.sc-tab').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === t)); });
+      ['cashier', 'complaint', 'share', 'log'].forEach(function (id) { $('sc-panel-' + id).classList.toggle('sc-hidden', id !== t); });
+    });
+  });
+  document.querySelectorAll('[data-clang]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      st.clang = btn.getAttribute('data-clang');
+      document.querySelectorAll('[data-clang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-clang') === st.clang)); });
+      updateAll();
+    });
+  });
+  document.querySelectorAll('[data-portal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      st.portal = btn.getAttribute('data-portal');
+      document.querySelectorAll('[data-portal]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-portal') === st.portal)); });
+      updateAll();
+    });
+  });
+  $('scOpenModalBtn').addEventListener('click', function () { $('scModal').classList.remove('sc-hidden'); });
+  $('scCloseModalBtn').addEventListener('click', function () { $('scModal').classList.add('sc-hidden'); });
+  $('scModal').addEventListener('click', function (e) { if (e.target === $('scModal')) $('scModal').classList.add('sc-hidden'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('scModal').classList.add('sc-hidden'); });
+  $('scCopyLetterBtn').addEventListener('click', function () { copyStr($('scLetterOut').textContent, 'Complaint letter copied.'); });
+  $('scPrintBtn').addEventListener('click', function () { window.print(); });
+  $('scDownloadPngBtn').addEventListener('click', function () {
+    var a = document.createElement('a'); a.download = 'parishkar-billscan-' + Date.now() + '.png'; a.href = $('scShareCanvas').toDataURL('image/png'); a.click();
+    toast('Downloaded 1080×1080 PNG card.');
+  });
+  $('scLogList').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-log-idx]');
+    if (!b) return;
+    var it = st.log[Number(b.getAttribute('data-log-idx'))];
+    if (it) { loadDemo(it); toast('Reloaded ' + it.merchant); }
+  });
+  $('scClearLogBtn').addEventListener('click', function () {
+    st.log = []; try { localStorage.removeItem('parishkar_billscan_log'); } catch (e) {} renderLog(); toast('Log cleared.');
+  });
+  $('scCategoryFilters').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-scam-cat]');
+    if (!b) return;
+    var c = b.getAttribute('data-scam-cat');
+    document.querySelectorAll('[data-scam-cat]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-scam-cat') === c)); });
+    renderScams(c);
+  });
+
+  loadDemo(DEMOS.composition);
+  renderLog();
+  renderScams('all');
+})();
+</script>
+</body>
+</html>
