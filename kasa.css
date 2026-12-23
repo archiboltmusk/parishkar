@@ -442,6 +442,28 @@ select.k-input{background-color:var(--ink3);}
 .k-radio:has(input:checked){border-color:#6b4fd8;background:rgba(107,79,216,.1);}
 .k-radio input{accent-color:#6b4fd8;}
 .k-contact-list .k-btn{margin-top:.6rem;}
+.k-ct-tier{display:inline-flex;align-items:center;gap:.3rem;margin-bottom:.5rem;padding:.22rem .6rem;border-radius:999px;background:rgba(220,38,38,.09);color:var(--amber);font:700 .72rem/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;letter-spacing:.03em;text-transform:uppercase;}
+.k-ct-official{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .4rem;margin:.55rem 0 .25rem;padding:.5rem .7rem;border:1px solid var(--border);border-radius:10px;background:var(--panel-hover);font:500 .86rem/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--text-hi);}
+.k-ct-official a{color:var(--amber);text-decoration:none;font-weight:600;}
+.k-ct-official a:hover{text-decoration:underline;}
+.k-ct-duty{margin:.4rem 0 0;font:500 .88rem/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--text-hi);}
+.k-ct-sub{margin:.45rem 0 1.15rem;font-size:.86rem;line-height:1.5;}
+.k-ct-actions{display:flex;flex-direction:column;gap:.55rem;}
+.k-ct-btn{display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%;padding:.72rem 1rem;border-radius:10px;border:1px solid var(--border);font:600 .92rem/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-decoration:none;cursor:pointer;transition:transform .12s ease,background-color .15s ease,border-color .15s ease,box-shadow .15s ease;}
+.k-ct-btn:active{transform:scale(.99);}
+.k-ct-wa{background:#15803d;border-color:#15803d;color:#ffffff;}
+.k-ct-wa:hover,.k-ct-wa:focus-visible{background:#166534;border-color:#166534;color:#ffffff;}
+.k-ct-mail{background:transparent;border-color:var(--border2);color:var(--text-hi);}
+.k-ct-mail:hover,.k-ct-mail:focus-visible{background:var(--panel-hover);border-color:var(--amber);}
+.k-ct-call{background:#0f172a;border-color:#0f172a;color:#ffffff;}
+.k-ct-call:hover,.k-ct-call:focus-visible{background:#1e293b;border-color:#1e293b;color:#ffffff;}
+.k-ct-utils{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.1rem;}
+.k-ct-util{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.52rem .6rem;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text-md);font:600 .8rem/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease;}
+.k-ct-util:hover,.k-ct-util:focus-visible{background:var(--panel-hover);color:var(--text-hi);border-color:var(--border2);}
+.k-ct-rti{background:rgba(217,119,6,.1);border-color:rgba(217,119,6,.3);color:#b45309;}
+.k-ct-rti:hover,.k-ct-rti:focus-visible{background:rgba(217,119,6,.16);border-color:rgba(217,119,6,.45);}
+.k-ct-escalate{width:100%;margin-top:.2rem;padding:.5rem .75rem;border:none;border-top:1px solid var(--border);background:transparent;color:var(--text-md);font:600 .84rem/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;text-align:center;transition:color .15s ease;}
+.k-ct-escalate:hover,.k-ct-escalate:focus-visible{color:var(--amber);}
 
 /* ── Report sheet ── */
 .k-sheet{display:flex;flex-direction:column;padding:0;overflow:hidden;max-width:600px;}

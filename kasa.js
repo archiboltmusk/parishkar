@@ -3929,9 +3929,10 @@ function copyText(s, done = 'ct_copied'){
   (navigator.clipboard?.writeText(s) || Promise.reject()).then(() => showToast(t(done)), () => showToast(s, 6000));
 }
 
-function reportMessage(r){
+function reportMessage(r, toRole){
   const w = state.wards[r.ward] || {};
   return [
+    toRole ? `To: ${toRole}` : '',
     `${brandName(r)} — ${t('cat_' + r.category)}`,
     r.area === 'place' ? `${placeOther(r, tEN)}, West Bengal`
       : r.area === 'rural' && (r.block || r.body) ? `${placeLabel(r, tEN)}, Purulia district` : `Ward ${r.ward ?? '?'}${w.councillor_name ? ' (' + w.councillor_name + ')' : ''}`,
@@ -3948,25 +3949,52 @@ function openContact(spec){
   const [kind, key, id] = spec.split(':');
   const r = state.byId.get(id);
   if (!r) return;
-  const msg = reportMessage(r);
+  const roleLabelEn = kind === 'role' ? tEN('role_' + key) : '';
+  const msg = reportMessage(r, roleLabelEn || null);
   // The municipality's WhatsApp and e-mail are only for town reports; elsewhere the person picks who to send it to.
   const town = r.area !== 'rural' && r.area !== 'place';
   const wa = town ? `https://wa.me/${MUNICIPALITY_PHONE}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-  const mail = town ? `mailto:${MUNICIPALITY_EMAIL}?subject=${encodeURIComponent('Parishkar Bengal — ' + t('cat_' + r.category) + ' — Ward ' + (r.ward ?? '?'))}&body=${encodeURIComponent(msg)}` : null;
+  const mailSubj = ['Parishkar Bengal', roleLabelEn || null, t('cat_' + r.category), 'Ward ' + (r.ward ?? '?')].filter(Boolean).join(' — ');
+  const mail = town ? `mailto:${MUNICIPALITY_EMAIL}?subject=${encodeURIComponent(mailSubj)}&body=${encodeURIComponent(msg)}` : null;
   const tweet = (handle) => `https://twitter.com/intent/tweet?text=${encodeURIComponent((handle ? '@' + handle + ' ' : '') + msg.split('\n').slice(0, 4).join('\n') + '\n' + reportLink(r.id))}`;
 
-  let title, sub, opts = [];
+  let title, sub, tierHtml = '', officialHtml = '', dutyHtml = '', escalateHtml = '', actions = [];
   if (kind === 'role'){
     title = t('role_' + key);
     sub = t('ct_note_roles');
+    const nodes = (chainFor(r) && chainFor(r).nodes) || [];
+    const idx = nodes.indexOf(key);
+    if (idx >= 0 && nodes.length > 1){
+      const tierLabel = idx === 0 ? t('acc_frontline') : (idx === nodes.length - 1 ? t('acc_top') : 'escalation');
+      tierHtml = `<div class="k-ct-tier">Step ${idx + 1} of ${nodes.length} · ${esc(tierLabel)}</div>`;
+      if (idx < nodes.length - 1){
+        const nextRole = nodes[idx + 1];
+        escalateHtml = `<button type="button" class="k-ct-escalate" data-contact="role:${esc(nextRole)}:${esc(r.id)}">Escalate to ${esc(t('role_' + nextRole))} →</button>`;
+      }
+    }
+    const duty = t('role_' + key + '_s');
+    if (duty && duty !== 'role_' + key + '_s') dutyHtml = `<p class="k-ct-duty">${esc(duty)}</p>`;
+    const official = typeof officialFor === 'function' ? officialFor(key, r) : null;
+    const chairName = (key === 'chairman' && !otherTown(r) && typeof REPS !== 'undefined' && REPS.chairman && REPS.chairman.name) || '';
+    const displayName = (official && official.name) || chairName;
+    if (displayName || (official && official.phone)){
+      const parts = [];
+      if (displayName) parts.push(`<strong>${esc(displayName)}</strong>`);
+      if (official && official.phone) parts.push(`<a class="k-ct-phone" href="tel:${esc(String(official.phone).replace(/[^\d+]/g, ''))}">${esc(official.phone)}</a>`);
+      if (official && official.source_url) parts.push(`<a class="k-ct-src" href="${esc(official.source_url)}" target="_blank" rel="noopener">Source ↗</a>`);
+      officialHtml = `<div class="k-ct-official">${parts.join('<span aria-hidden="true"> · </span>')}</div>`;
+    }
     const police = ['ps', 'sdpo', 'sp'].includes(key);
-    if (police) opts.push(['tel:112', '📞 ' + t('ct_call112')]);
-    opts.push([wa, '💬 ' + t('ct_whatsapp')]); if (mail) opts.push([mail, '✉️ ' + t('ct_email')]);
+    if (police) actions.push(['k-ct-call', 'tel:112', '📞 ' + t('ct_call112'), false]);
+    else if (official && official.phone) actions.push(['k-ct-call', 'tel:' + String(official.phone).replace(/[^\d+]/g, ''), '📞 Call ' + (official.name || title), false]);
+    actions.push(['k-ct-wa', wa, '💬 ' + t('ct_whatsapp'), true]);
+    if (mail) actions.push(['k-ct-mail', mail, '✉️ ' + t('ct_email'), true]);
   } else if (kind === 'councillor'){
     const w = state.wards[key] || {};
     title = w.councillor_name || t('acc_councillor');
     sub = t('acc_councillor') + ' · ' + t('acc_ward', { n: key }) + (w.party ? ' · ' + w.party : '');
-    opts.push([wa, '💬 ' + t('ct_whatsapp')]); if (mail) opts.push([mail, '✉️ ' + t('ct_email')]);
+    actions.push(['k-ct-wa', wa, '💬 ' + t('ct_whatsapp'), true]);
+    if (mail) actions.push(['k-ct-mail', mail, '✉️ ' + t('ct_email'), true]);
   } else {
     const rep = REPS[key];
     const profileUrl = key === 'mp'
@@ -3983,16 +4011,29 @@ function openContact(spec){
     }
     title = rep.name;
     sub = t(rep.role) + ' · ' + rep.party;
-    opts.push([tweet(key === 'mla' ? MLA_TWITTER_HANDLE : ''), '𝕏 ' + (key === 'mla' ? t('ct_x_tag', { h: MLA_TWITTER_HANDLE }) : t('ct_x'))]);
-    opts.push([wa, '💬 ' + t('ct_whatsapp')]);
+    actions.push(['k-ct-wa', wa, '💬 ' + t('ct_whatsapp'), true]);
+    actions.push(['k-ct-mail', tweet(key === 'mla' ? MLA_TWITTER_HANDLE : ''), '𝕏 ' + (key === 'mla' ? t('ct_x_tag', { h: MLA_TWITTER_HANDLE }) : t('ct_x')), true]);
   }
+  const rtiHtml = (typeof isOverdue === 'function' && isOverdue(r) && r.area !== 'place')
+    ? `<button type="button" class="k-ct-btn k-ct-rti" data-rti="${esc(r.id)}">📄 Draft RTI letter</button>`
+    : '';
   document.getElementById('k-contact-content').innerHTML = `
+    ${tierHtml}
     <h3 class="k-modal-title">${esc(title)}</h3>
-    <p class="k-modal-sub">${esc(sub)}</p>
-    <div class="k-contact-list">
-      ${opts.map(([href, label]) => `<a class="k-btn k-btn-secondary" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`).join('')}
-      <button type="button" class="k-btn k-btn-ghost" data-copy-link="${esc(r.id)}">🔗 ${esc(t('ct_copy'))}</button>
+    ${officialHtml}
+    ${dutyHtml}
+    <p class="k-modal-sub k-ct-sub">${esc(sub)}</p>
+    <div class="k-ct-actions">
+      ${actions.map(([cls, href, label, ext]) => `<a class="k-ct-btn ${cls}" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(label)}</a>`).join('')}
+      <div class="k-ct-utils">
+        <button type="button" class="k-ct-util" id="k-ct-copy-msg">📋 Copy message</button>
+        <button type="button" class="k-ct-util" data-copy-link="${esc(r.id)}">🔗 ${esc(t('ct_copy'))}</button>
+      </div>
+      ${rtiHtml}
+      ${escalateHtml}
     </div>`;
+  const copyMsgBtn = document.getElementById('k-ct-copy-msg');
+  if (copyMsgBtn) copyMsgBtn.addEventListener('click', () => copyText(msg, 'esc_copied_msg'));
   openModal('k-contact-modal');
 }
 
