@@ -672,6 +672,108 @@ html[data-theme="dark"] body[data-app-layout] .k-side-drawer {
 }
 .k-lb-row.is-top3 .k-lb-count { color: #dc2626; }
 
+/* Wide 2-column Ward Leaderboard slide-out panel (NammaKasa parity) */
+@media (min-width: 900px) {
+  body[data-app-layout] .k-side-drawer.k-side-wide {
+    width: 632px !important;
+    max-width: calc(100vw - 48px) !important;
+  }
+  body[data-app-layout].k-side-lb-open .k-map-topbar,
+  body[data-app-layout].k-side-lb-open .k-map-pill {
+    left: 692px !important;
+  }
+}
+.k-lb-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 900px) {
+  .k-lb-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+}
+.k-lb-an-link {
+  font-size: 0.78rem;
+  color: #4b5563;
+  margin-bottom: 10px;
+}
+.k-lb-an-link a {
+  color: #111827;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.k-lb-kicker {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+.k-lb-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(17, 24, 39, 0.14);
+  background: #f8fafc;
+  color: #111827;
+  font-size: 0.82rem;
+  margin-bottom: 10px;
+}
+.k-lb-search:focus {
+  outline: none;
+  border-color: #dc2626;
+  background: #ffffff;
+}
+.k-lb-map-box {
+  background: #f8fafc;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 14px;
+  padding: 8px;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.k-lb-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.k-lb-poly path {
+  transition: opacity 0.12s ease;
+}
+.k-lb-poly:hover path {
+  opacity: 0.82;
+}
+.k-lb-map-empty {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+.k-lb-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: #6b7280;
+}
+.k-lb-ramp {
+  display: inline-block;
+  width: 56px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f1f5f9 0%, #fecaca 30%, #f87171 60%, #dc2626 82%, #991b1b 100%);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+}
+.k-lb-legend-hint {
+  margin-left: auto;
+}
+
 /* Keep bottom rail icons (Info, Lang, X) cleanly aligned & never clipped */
 @media (min-width: 900px) {
   body[data-app-layout] .k-nav-right {

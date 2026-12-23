@@ -7559,12 +7559,15 @@ init();
   function closeSide(){
     activeMode = null;
     drawer.hidden = true;
-    document.body.classList.remove('k-side-open');
+    drawer.classList.remove('k-side-wide');
+    document.body.classList.remove('k-side-open', 'k-side-lb-open');
     setSideActive(null);
     setTimeout(() => { try { mainMap?.resize?.(); } catch {} }, 120);
   }
 
   function renderCommunities(){
+    drawer.classList.remove('k-side-wide');
+    document.body.classList.remove('k-side-lb-open');
     titleEl.textContent = 'Volunteer Communities';
     subEl.textContent = 'Groups cleaning up Purulia';
     bodyEl.innerHTML = [
@@ -7592,9 +7595,71 @@ init();
     footEl.innerHTML = `<a class="k-side-cta" href="communities.html#register">+ Register your community</a>`;
   }
 
+  function buildWardChoroplethSvg(rowsByWard, rankByWard){
+    const geo = state.wardGeo;
+    if (!geo || !Array.isArray(geo.features) || !geo.features.length) return '';
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    const items = [];
+    for (const f of geo.features){
+      const rawW = f.properties?.ward ?? f.properties?.ward_no ?? f.properties?.WARD;
+      const w = parseInt(String(rawW || '').replace(/\D/g, ''), 10);
+      const geom = f.geometry;
+      if (!geom || !w) continue;
+      const polys = geom.type === 'MultiPolygon' ? geom.coordinates : geom.type === 'Polygon' ? [geom.coordinates] : [];
+      if (!polys.length) continue;
+      let wMinX = Infinity, wMinY = Infinity, wMaxX = -Infinity, wMaxY = -Infinity;
+      const ringPaths = [];
+      for (const poly of polys){
+        for (const ring of poly){
+          for (const [x, y] of ring){
+            if (x < minX) minX = x; if (x > maxX) maxX = x;
+            if (y < minY) minY = y; if (y > maxY) maxY = y;
+            if (x < wMinX) wMinX = x; if (x > wMaxX) wMaxX = x;
+            if (y < wMinY) wMinY = y; if (y > wMaxY) wMaxY = y;
+          }
+          ringPaths.push(ring);
+        }
+      }
+      items.push({ w, ringPaths, cx: (wMinX + wMaxX) / 2, cy: (wMinY + wMaxY) / 2 });
+    }
+    if (!items.length || !isFinite(minX)) return '';
+    const W = 280, H = 260, PAD = 12;
+    const spanX = Math.max(1e-6, maxX - minX), spanY = Math.max(1e-6, maxY - minY);
+    const scale = Math.min((W - PAD * 2) / spanX, (H - PAD * 2) / spanY);
+    const offX = (W - spanX * scale) / 2, offY = (H - spanY * scale) / 2;
+    const px = x => (offX + (x - minX) * scale).toFixed(1);
+    const py = y => (H - offY - (y - minY) * scale).toFixed(1);
+    let maxOpen = 1;
+    for (const r of rowsByWard.values()) if (r.open > maxOpen) maxOpen = r.open;
+    const colorFor = open => {
+      if (!open) return '#f1f5f9';
+      const ratio = open / maxOpen;
+      if (ratio >= 0.75) return '#991b1b';
+      if (ratio >= 0.5) return '#dc2626';
+      if (ratio >= 0.25) return '#f87171';
+      return '#fecaca';
+    };
+    const paths = items.map(it => {
+      const open = rowsByWard.get(it.w)?.open || 0;
+      const d = it.ringPaths.map(ring => ring.map(([x, y], i) => `${i ? 'L' : 'M'}${px(x)},${py(y)}`).join('') + 'Z').join(' ');
+      return `<a href="ward.html?ward=${it.w}" class="k-lb-poly"><title>Ward ${it.w}: ${open} open</title><path d="${d}" fill="${colorFor(open)}" stroke="#ffffff" stroke-width="0.9"/></a>`;
+    }).join('');
+    const pins = items.map(it => {
+      const rank = rankByWard.get(it.w);
+      if (!rank || rank > 10) return '';
+      const open = rowsByWard.get(it.w)?.open || 0;
+      if (!open) return '';
+      return `<a href="ward.html?ward=${it.w}" class="k-lb-pin"><title>Rank #${rank} · Ward ${it.w} (${open} open)</title><circle cx="${px(it.cx)}" cy="${py(it.cy)}" r="8.5" fill="#ffffff" stroke="#111827" stroke-width="1.2"/><text x="${px(it.cx)}" y="${py(it.cy)}" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="800" fill="#111827">${rank}</text></a>`;
+    }).join('');
+    return `<svg class="k-lb-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Purulia wards ranked by open reports">${paths}${pins}</svg>`;
+  }
+
+  let lbFilterQuery = '';
   function renderLeaderboard(){
+    drawer.classList.add('k-side-wide');
+    document.body.classList.add('k-side-lb-open');
     titleEl.textContent = 'Ward Leaderboard';
-    subEl.textContent = 'Ranked by unresolved reports';
+    subEl.textContent = 'Wards ranked by unresolved reports';
     const byWard = new Map();
     for (const r of (state.reports || [])){
       if (r.place) continue;
@@ -7606,19 +7671,46 @@ init();
       else cur.open++;
       byWard.set(w, cur);
     }
-    const rows = [...byWard.values()].sort((a, b) => b.open - a.open || b.total - a.total || a.ward - b.ward);
-    if (!rows.length){
-      bodyEl.innerHTML = `<div class="k-sd-card"><p class="k-sd-desc">Loading live ward report counts from Purulia…</p></div>`;
-    } else {
-      bodyEl.innerHTML = rows.map((row, idx) => {
-        const pct = row.total ? Math.round((row.fixed / row.total) * 100) : 0;
-        const top3 = idx < 3 ? ' is-top3' : '';
-        return `<a class="k-lb-row${top3}" href="ward.html?ward=${row.ward}">
-          <span class="k-lb-rank">${idx + 1}</span>
-          <span><div class="k-lb-name">Ward ${row.ward}</div><div class="k-lb-sub">${row.total} report${row.total === 1 ? '' : 's'} · ${pct}% resolved</div></span>
-          <span class="k-lb-count">${row.open}</span>
-        </a>`;
-      }).join('');
+    const allSorted = [...byWard.values()].sort((a, b) => b.open - a.open || b.total - a.total || a.ward - b.ward);
+    const rankByWard = new Map(allSorted.map((row, idx) => [row.ward, idx + 1]));
+    const q = lbFilterQuery.trim().toLowerCase().replace(/^ward\s*/, '');
+    const rows = q ? allSorted.filter(row => String(row.ward).includes(q)) : allSorted;
+    const listHtml = !rows.length
+      ? `<div class="k-sd-card"><p class="k-sd-desc">${q ? 'No ward matches your search.' : 'Loading live ward report counts from Purulia…'}</p></div>`
+      : rows.slice(0, q ? 23 : 10).map(row => {
+          const rank = rankByWard.get(row.ward) || 0;
+          const pct = row.total ? Math.round((row.fixed / row.total) * 100) : 0;
+          const top3 = rank <= 3 ? ' is-top3' : '';
+          return `<a class="k-lb-row${top3}" href="ward.html?ward=${row.ward}">
+            <span class="k-lb-rank">${rank}</span>
+            <span><div class="k-lb-name">Ward ${row.ward}</div><div class="k-lb-sub">${row.total} report${row.total === 1 ? '' : 's'} · ${pct}% resolved</div></span>
+            <span class="k-lb-count">${row.open}</span>
+          </a>`;
+        }).join('');
+    const mapSvg = buildWardChoroplethSvg(byWard, rankByWard);
+    bodyEl.innerHTML = `<div class="k-lb-split">
+      <div class="k-lb-left">
+        <div class="k-lb-an-link">See more data on <a href="analytics.html">Analytics</a></div>
+        <div class="k-lb-kicker">Worst wards by unresolved reports</div>
+        <div class="k-lb-list-wrap">${listHtml}</div>
+      </div>
+      <div class="k-lb-right">
+        <input type="search" id="k-side-lb-search" class="k-lb-search" placeholder="Find your ward number…" value="${esc(lbFilterQuery)}" aria-label="Find your ward number">
+        <div class="k-lb-map-box">
+          ${mapSvg || '<div class="k-lb-map-empty">Ward map loading…</div>'}
+        </div>
+        <div class="k-lb-legend"><span>Fewer</span><i class="k-lb-ramp"></i><span>More</span><span class="k-lb-legend-hint">Tap a ward to see it</span></div>
+      </div>
+    </div>`;
+    const searchEl = document.getElementById('k-side-lb-search');
+    if (searchEl){
+      searchEl.addEventListener('input', e => {
+        lbFilterQuery = e.target.value;
+        const pos = e.target.selectionStart;
+        renderLeaderboard();
+        const next = document.getElementById('k-side-lb-search');
+        if (next){ next.focus(); try { next.setSelectionRange(pos, pos); } catch {} }
+      });
     }
     footEl.innerHTML = `<a class="k-side-cta" href="ward.html">Open full ward dashboard →</a>`;
   }

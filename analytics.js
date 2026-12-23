@@ -144,7 +144,20 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
   // A streak still counts today if the last fix was yesterday.
   let streak = 0;
   for (let d = fixDaysSet.has(dayKey(now)) ? now : now - DAY; fixDaysSet.has(dayKey(d)); d -= DAY) streak++;
+  // Compute best all-time consecutive-day streak strictly from verified fixes.
+  const sortedFixDays = [...fixDaysSet].sort();
+  let bestStreak = 0, run = 0, prevMs = null;
+  for (const dk of sortedFixDays){
+    const ms = Date.parse(dk + 'T00:00:00Z');
+    run = (prevMs != null && Math.round((ms - prevMs) / DAY) === 1) ? run + 1 : 1;
+    if (run > bestStreak) bestStreak = run;
+    prevMs = ms;
+  }
   set('t-streak', streak);
+  set('an-streak-title', streak > 0 ? `${streak}-day fix streak` : 'No active streak');
+  set('an-streak-sub', bestStreak > 0
+    ? `All-time best: ${bestStreak} consecutive day${bestStreak === 1 ? '' : 's'} with a verified fix.${streak === 0 ? ' One verified fix today restarts the chain.' : ''}`
+    : 'One verified fix today starts the streak.');
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify({
       total: all.length,
