@@ -189,6 +189,34 @@
       </div>
     </section>
   </div>
+
+  <!-- Party-Blind Accountability Overlays (Affidavit Diffs, Conflicts, Timing, Coercion & Right-of-Reply) -->
+  <section class="rd-section" id="accountability-overlays" aria-labelledby="overlaysHeading">
+    <div class="rd-head">
+      <div>
+        <p class="rd-kicker" style="margin-bottom:3px;">NON-PARTISAN PUBLIC-RECORD STANDARD · ALL PARTIES EQUALLY</p>
+        <h2 id="overlaysHeading">Affidavit Diffs, Conflicts, Timing Alerts, Official Coercion Records &amp; Right-of-Reply</h2>
+      </div>
+      <span class="rd-badge rd-b-low" id="rdTierBadge">Tier 1–3 Only in Public Scores</span>
+    </div>
+    <div class="rd-grid">
+      <div>
+        <h3 style="font-size:0.95rem;margin:0 0 6px;">ECI Form 26 Affidavit Diffs &amp; Conflict Timelines</h3>
+        <div id="rdAffidavitOut" class="rd-box" style="font-size:12.5px;"></div>
+        <h3 style="font-size:0.95rem;margin:10px 0 6px;">Insider-Timing &amp; Last-Hour Corrigendum Alerts</h3>
+        <div id="rdTimingOut" class="rd-box" style="font-size:12.5px;"></div>
+      </div>
+      <div>
+        <h3 style="font-size:0.95rem;margin:0 0 6px;">Official Coercion / Retaliation Log (FIR / Court / cVIGIL Only)</h3>
+        <div id="rdCoercionOut" class="rd-box" style="font-size:12.5px;"></div>
+        <h3 style="font-size:0.95rem;margin:10px 0 6px;">Right-of-Reply &amp; Official Clarifications</h3>
+        <div id="rdReplyOut" class="rd-box" style="font-size:12.5px;"></div>
+        <div class="rd-box rd-ok" style="font-size:12px;margin:0;">
+          <strong>Emergency &amp; Reporting Helplines:</strong> Police / Immediate Threat <strong>112</strong> · Cyber Crime <strong>1930</strong> · Poll Intimidation <strong>cVIGIL / 1950</strong> · Consumer <strong>1915</strong> · GST <strong>1800-103-4786</strong>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <div id="rdToast" class="rd-toast" role="status" aria-live="polite"></div>
@@ -571,7 +599,38 @@
   });
   $('rdPrintDossierBtn').addEventListener('click', function () { window.print(); });
 
+  function renderOverlays() {
+    var rep = state.report || {};
+    var affs = rep.affidavit_diffs || [];
+    var conflicts = rep.conflict_timelines || [];
+    var affHtml = [];
+    affs.forEach(function (a) {
+      affHtml.push('<div style="margin-bottom:6px;"><strong>' + esc(a.name) + '</strong> (' + esc(a.party || 'Independent') + ', ' + esc(a.from_year) + '→' + esc(a.to_year) + '): assets ' + esc(a.asset_growth_pct != null ? ('+' + a.asset_growth_pct + '%') : 'N/A') + ' · cases Δ ' + esc(a.criminal_cases_delta) + '</div>');
+    });
+    conflicts.forEach(function (c) {
+      affHtml.push('<div style="margin-bottom:6px;"><strong>' + esc(c.entity_name) + '</strong> ↔ ' + esc(c.contract_id) + ' (' + esc(c.days_apart) + 'd apart: ' + esc(c.disclosure_type) + ')</div>');
+    });
+    if ($('rdAffidavitOut')) $('rdAffidavitOut').innerHTML = affHtml.length ? affHtml.join('') : 'No consecutive Form 26 affidavit diffs or conflict timelines loaded yet. Drop official affidavit/disclosure JSON into <code>data/radar-inbox/</code> for automatic daily comparison.';
+
+    var timings = rep.timing_alerts || [];
+    if ($('rdTimingOut')) $('rdTimingOut').innerHTML = timings.length
+      ? timings.map(function (t) { return '<div style="margin-bottom:6px;"><strong>' + esc(t.alert_type) + '</strong>: ' + esc(t.summary) + '</div>'; }).join('')
+      : 'No newly incorporated winners, pre-announcement events, or last-hour corrigendums flagged in current dataset.';
+
+    var acc = rep.accountability || {};
+    var coerc = acc.coercion_records || [];
+    if ($('rdCoercionOut')) $('rdCoercionOut').innerHTML = coerc.length
+      ? coerc.map(function (c) { return '<div style="margin-bottom:6px;"><strong>' + esc(c.official_ref) + '</strong>: ' + esc(c.summary) + '</div>'; }).join('')
+      : 'Only publicly filed records (FIR #, court order, NHRC/SHRC, cVIGIL) appear here. Unverified tips are never published as accusations.';
+
+    var replies = acc.right_of_reply || [];
+    if ($('rdReplyOut')) $('rdReplyOut').innerHTML = replies.length
+      ? replies.map(function (r) { return '<div style="margin-bottom:6px;"><strong>' + esc(r.respondent) + '</strong> (' + esc(r.target_id) + '): ' + esc(r.statement) + '</div>'; }).join('')
+      : 'No official Right-of-Reply clarifications, stay orders, or acquittal records submitted yet.';
+  }
+
   renderList();
+  renderOverlays();
   fetch('data/radar-latest-report.json', { cache: 'no-store' })
     .then(function (res) { return res.ok ? res.json() : null; })
     .then(function (data) {
@@ -579,6 +638,7 @@
         state.report = data;
         state.selectedId = data.ranked_tenders[0].id;
         renderList();
+        renderOverlays();
       }
     })
     .catch(function () {});
