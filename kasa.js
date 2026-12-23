@@ -7655,14 +7655,19 @@ init();
   }
 
   let lbFilterQuery = '';
+  let lbMode = 'all';
+  let lastSideTrigger = null;
   function renderLeaderboard(){
     drawer.classList.add('k-side-wide');
     document.body.classList.add('k-side-lb-open');
     titleEl.textContent = 'Ward Leaderboard';
-    subEl.textContent = 'Wards ranked by unresolved reports';
+    subEl.textContent = lbMode === 'missed'
+      ? 'Wards ranked by missed door-to-door pickup reports'
+      : 'Wards ranked by unresolved reports';
     const byWard = new Map();
     for (const r of (state.reports || [])){
       if (r.place) continue;
+      if (lbMode === 'missed' && r.wasteType !== 'vehicle_missed') continue;
       const w = Number(r.ward);
       if (!w) continue;
       const cur = byWard.get(w) || { ward: w, open: 0, total: 0, fixed: 0 };
@@ -7676,7 +7681,7 @@ init();
     const q = lbFilterQuery.trim().toLowerCase().replace(/^ward\s*/, '');
     const rows = q ? allSorted.filter(row => String(row.ward).includes(q)) : allSorted;
     const listHtml = !rows.length
-      ? `<div class="k-sd-card"><p class="k-sd-desc">${q ? 'No ward matches your search.' : 'Loading live ward report counts from Purulia…'}</p></div>`
+      ? `<div class="k-sd-card"><p class="k-sd-desc">${q ? 'No ward matches your search.' : lbMode === 'missed' ? 'No missed door-to-door pickup reports on record yet.' : 'Loading live ward report counts from Purulia…'}</p></div>`
       : rows.slice(0, q ? 23 : 10).map(row => {
           const rank = rankByWard.get(row.ward) || 0;
           const pct = row.total ? Math.round((row.fixed / row.total) * 100) : 0;
@@ -7691,17 +7696,28 @@ init();
     bodyEl.innerHTML = `<div class="k-lb-split">
       <div class="k-lb-left">
         <div class="k-lb-an-link">See more data on <a href="analytics.html">Analytics</a></div>
-        <div class="k-lb-kicker">Worst wards by unresolved reports</div>
+        <div class="k-lb-kicker">${lbMode === 'missed' ? 'Missed door-to-door pickup' : 'Worst wards by unresolved reports'}</div>
         <div class="k-lb-list-wrap">${listHtml}</div>
       </div>
       <div class="k-lb-right">
         <input type="search" id="k-side-lb-search" class="k-lb-search" placeholder="Find your ward number…" value="${esc(lbFilterQuery)}" aria-label="Find your ward number">
+        <div class="k-lb-toggles" role="group" aria-label="Leaderboard report filter">
+          <button type="button" class="k-lb-pill${lbMode === 'all' ? ' is-active' : ''}" data-lb-mode="all" aria-pressed="${lbMode === 'all'}">All open reports</button>
+          <button type="button" class="k-lb-pill${lbMode === 'missed' ? ' is-active' : ''}" data-lb-mode="missed" aria-pressed="${lbMode === 'missed'}">Door-to-door missed</button>
+        </div>
         <div class="k-lb-map-box">
           ${mapSvg || '<div class="k-lb-map-empty">Ward map loading…</div>'}
         </div>
         <div class="k-lb-legend"><span>Fewer</span><i class="k-lb-ramp"></i><span>More</span><span class="k-lb-legend-hint">Tap a ward to see it</span></div>
       </div>
     </div>`;
+    bodyEl.querySelectorAll('[data-lb-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (lbMode === btn.dataset.lbMode) return;
+        lbMode = btn.dataset.lbMode;
+        renderLeaderboard();
+      });
+    });
     const searchEl = document.getElementById('k-side-lb-search');
     if (searchEl){
       searchEl.addEventListener('input', e => {
@@ -7715,8 +7731,9 @@ init();
     footEl.innerHTML = `<a class="k-side-cta" href="ward.html">Open full ward dashboard →</a>`;
   }
 
-  function openSide(mode){
+  function openSide(mode, trigger){
     if (activeMode === mode) { closeSide(); return; }
+    if (trigger) lastSideTrigger = trigger;
     activeMode = mode;
     if (mode === 'communities') renderCommunities();
     else renderLeaderboard();
@@ -7726,11 +7743,18 @@ init();
     setTimeout(() => { try { mainMap?.resize?.(); } catch {} }, 120);
   }
 
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && activeMode && !drawer.hidden) {
+      closeSide();
+      try { lastSideTrigger?.focus?.(); } catch {}
+    }
+  });
+
   document.querySelectorAll('.k-nav-links a[data-side]').forEach(a => {
     a.addEventListener('click', e => {
       if (window.innerWidth >= 900) {
         e.preventDefault();
-        openSide(a.dataset.side);
+        openSide(a.dataset.side, a);
       }
     });
   });

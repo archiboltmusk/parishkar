@@ -544,6 +544,7 @@
             '<a href="faq.html">Help &amp; FAQ</a>' +
             '<a href="accessibility.html">Accessibility</a>' +
             '<a href="open-data.html">Open Data</a>' +
+            '<a href="about.html">About</a>' +
             '<a href="grievance.html">Grievance Officer</a>' +
             '<a href="privacy.html">DPDP Privacy</a>' +
             '<a href="rules.html#lifecycle-policies">CAP / CRP / CMAP</a>' +
