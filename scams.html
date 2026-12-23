@@ -317,13 +317,61 @@
     </div>
 
     <div class="sc-filter-bar no-print" id="scCategoryFilters" role="group" aria-label="Filter scams by category">
-      <button type="button" class="sc-chip" data-scam-cat="all" aria-pressed="true">All (8)</button>
+      <button type="button" class="sc-chip" data-scam-cat="all" aria-pressed="true">All (14)</button>
       <button type="button" class="sc-chip" data-scam-cat="billing" aria-pressed="false">Billing &amp; GST</button>
+      <button type="button" class="sc-chip" data-scam-cat="tenders" aria-pressed="false">Tenders &amp; Public Works</button>
       <button type="button" class="sc-chip" data-scam-cat="digital" aria-pressed="false">UPI &amp; Cyber</button>
       <button type="button" class="sc-chip" data-scam-cat="retail" aria-pressed="false">Retail &amp; Travel</button>
     </div>
 
     <div class="sc-scam-grid" id="scScamGrid"></div>
+  </section>
+
+  <!-- How Public Tenders Work & Where Scams Hide -->
+  <section class="sc-section" id="tender-scams" aria-labelledby="tenderHeading">
+    <div class="sc-section-head">
+      <div>
+        <p class="sc-kicker" style="margin-bottom:4px;">PUBLIC PROCUREMENT · E-TENDER RED FLAGS (CPPP · GeM · GePNIC)</p>
+        <h2 id="tenderHeading">How India’s 5-Stage Tender Funnel Works — And Where Manipulation Hides</h2>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+        <a class="sc-btn sc-btn-primary" href="works.html">🏗️ Inspect Purulia Public Works</a>
+        <a class="sc-btn" href="rti-letter.html">📝 Draft RTI for BoQ / MB</a>
+      </div>
+    </div>
+    <p class="sc-sub" style="margin-bottom:14px;">Public tenders are reverse auctions where the lowest qualified bidder (L1) should win. Because e-procurement portals log timestamps and encrypt price bids, manipulation rarely breaks the portal from outside—it exploits legal-looking gaps inside each of the five stages:</p>
+    <ol style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px;">
+      <li class="sc-card">
+        <span class="sc-scam-tag">STAGE 1 · DPR &amp; BoQ</span>
+        <h3 style="margin:6px 0;font-size:.98rem;">Need &amp; Estimation</h3>
+        <p style="margin:0 0 8px;font-size:.84rem;color:var(--text-secondary,#374151);">Department prepares Detailed Project Report (DPR), Bill of Quantities (BoQ), and Estimated Contract Value (ECV) from Schedule of Rates.</p>
+        <div class="sc-scam-rule"><strong>Watch for:</strong> Tailored specs &amp; tender splitting below open-bid thresholds.</div>
+      </li>
+      <li class="sc-card">
+        <span class="sc-scam-tag">STAGE 2 · NIT</span>
+        <h3 style="margin:6px 0;font-size:.98rem;">Notice Inviting Tender</h3>
+        <p style="margin:0 0 8px;font-size:.84rem;color:var(--text-secondary,#374151);">Published online with eligibility rules (experience, turnover, licenses) and Earnest Money Deposit (EMD).</p>
+        <div class="sc-scam-rule"><strong>Watch for:</strong> Narrow brand/machinery clauses designed to qualify only one local firm.</div>
+      </li>
+      <li class="sc-card">
+        <span class="sc-scam-tag">STAGE 3 · TWO-COVER</span>
+        <h3 style="margin:6px 0;font-size:.98rem;">Encrypted Bidding (DSC)</h3>
+        <p style="margin:0 0 8px;font-size:.84rem;color:var(--text-secondary,#374151);">Bidders upload Cover 1 (Technical credentials) and Cover 2 (Financial price quote) via Class 3 Digital Signature.</p>
+        <div class="sc-scam-rule"><strong>Watch for:</strong> Cartel cover-bidding (fake high quotes) &amp; ward-by-ward bid rotation.</div>
+      </li>
+      <li class="sc-card">
+        <span class="sc-scam-tag">STAGE 4 · L1 SELECTION</span>
+        <h3 style="margin:6px 0;font-size:.98rem;">Technical &amp; Price Opening</h3>
+        <p style="margin:0 0 8px;font-size:.84rem;color:var(--text-secondary,#374151);">Cover 1 opens first; disqualified bidders never have their Cover 2 price opened. Lowest qualified quote (L1) wins.</p>
+        <div class="sc-scam-rule"><strong>Watch for:</strong> Rejecting honest outsiders on tiny clerical technicalities.</div>
+      </li>
+      <li class="sc-card">
+        <span class="sc-scam-tag">STAGE 5 · EXECUTION &amp; DLP</span>
+        <h3 style="margin:6px 0;font-size:.98rem;">Running Bills &amp; Liability</h3>
+        <p style="margin:0 0 8px;font-size:.84rem;color:var(--text-secondary,#374151);">Work paid in stages via Running Bills; security deposit held through Defect Liability Period (DLP).</p>
+        <div class="sc-scam-rule"><strong>Watch for:</strong> Change-order inflation, thinner bitumen/cheaper cement, and ghost work.</div>
+      </li>
+    </ol>
   </section>
 </main>
 
@@ -409,6 +457,54 @@
       how: 'Ride-hailing drivers demand extra cash above app fare, or quick-commerce/food kitchens deliver expired stock without valid tax invoices.',
       law: 'Consumer Protection Act 2019 (unfair trade practice) & Food Safety and Standards Act, 2006 (FSSAI hygiene rules).',
       action: 'Screenshot fare/bill · Report overcharging to NCH 1915 · Report unsafe food on FSSAI FoSCoS / Food Safety Connect.'
+    },
+    {
+      cat: 'tenders',
+      tag: 'TENDERS · STAGE 1–2 (NIT)',
+      title: '9. Tailored Specifications (“Single-Vendor” Design)',
+      how: 'Before publishing the NIT, officials and a favored contractor write overly narrow brand/model specs, unusual turnover bands, or district-specific machinery rules so only one firm qualifies.',
+      law: 'CVC Guidelines & GFR 2017 Rule 173: Technical specifications must be generic, objective, and non-restrictive to ensure fair competition.',
+      action: 'Compare NIT clauses on wbtenders.gov.in / works.html · File pre-bid objection or RTI asking for justification of restrictive criteria.'
+    },
+    {
+      cat: 'tenders',
+      tag: 'TENDERS · STAGE 1–2 (THRESHOLD DODGE)',
+      title: '10. Tender Splitting to Avoid Open Bidding',
+      how: 'A single ₹10 lakh repair job is deliberately broken into four ₹2.4 lakh works to stay below open e-tender thresholds and award contracts via limited quotations to friendly firms.',
+      law: 'GFR 2017 Rule 148 & State Financial Rules strictly prohibit splitting a demand to avoid open competitive bidding or higher sanctioning authority.',
+      action: 'Check adjacent work orders in the same ward/quarter on works.html · File RTI for the consolidated sanction register.'
+    },
+    {
+      cat: 'tenders',
+      tag: 'TENDERS · STAGE 3 (CARTELS)',
+      title: '11. Bid Rigging, Cover Bidding & Syndicate Rotation',
+      how: 'Local contractor cartels submit 4–5 bids to look competitive on paper, but pre-decide the winner while others submit intentionally inflated “cover” quotes or rotate wins across wards.',
+      law: 'Section 3(3)(d), Competition Act 2002: Bid rigging and collusive tendering are illegal anti-competitive agreements.',
+      action: 'Flag repeated identical bidder clusters & narrow margin patterns · Report to Competition Commission of India (CCI) & Vigilance.'
+    },
+    {
+      cat: 'tenders',
+      tag: 'TENDERS · STAGE 4 (COVER 1 FILTER)',
+      title: '12. Technical Disqualification of Honest Outsiders',
+      how: 'When a non-syndicate firm quotes a lower price, officials reject them during Cover 1 technical scrutiny over tiny clerical technicalities (stamp placement, certificate formatting) so Cover 2 never opens.',
+      law: 'CVC Procurement Manuals require transparent, recorded reasons for technical rejection and mandatory publication of evaluation summaries.',
+      action: 'Demand the signed Technical Evaluation Committee (TEC) minutes via RTI Section 6(1) using rti-letter.html.'
+    },
+    {
+      cat: 'tenders',
+      tag: 'TENDERS · STAGE 4–5 (COST INFLATION)',
+      title: '13. Abnormally Low Bids Followed by “Change Orders”',
+      how: 'A connected bidder quotes an impossibly low L1 rate to eliminate honest competitors, then claims “unforeseen site conditions” after signing to get variation/supplementary bills approved above ECV.',
+      law: 'CVC guidelines require justification & Additional Performance Security for abnormally low bids; post-award variations require strict audit approval.',
+      action: 'Compare awarded L1 value vs final paid amount in Running Bills via RTI (Section 4(1)(b) disclosure).'
+    },
+    {
+      cat: 'tenders',
+      tag: 'TENDERS · STAGE 5 (EXECUTION & DLP)',
+      title: '14. Material Substitution & “Ghost Work”',
+      how: 'Contractors use thinner bitumen layers, substandard cement, or cheaper cables than the BoQ specifies—or bill for drain desilting/fogging that was partially done or never done.',
+      law: 'Work must match BoQ specs & Measurement Book (MB) entries; failures during the Defect Liability Period (DLP) must be repaired at contractor cost.',
+      action: 'Upload geotagged photo evidence on kasa.html#report · File RTI for Measurement Book (MB) copies & lab test certificates.'
     }
   ];
 
