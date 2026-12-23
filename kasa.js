@@ -341,7 +341,8 @@ function applyLang(){
   document.querySelectorAll('.k-lang-toggle').forEach(b => {
     const bn = state.lang === 'bn';
     b.dataset.lang = bn ? 'en' : 'bn';
-    b.textContent = bn ? 'EN' : 'বাংলা';
+    if (!b.hasAttribute('data-icon-only')) b.textContent = bn ? 'EN' : 'বাংলা';
+    b.title = bn ? 'English / Switch to English' : 'বাংলা / Switch to Bengali';
     b.setAttribute('aria-label', bn ? 'Switch to English' : 'Switch to Bengali');
   });
   showVersion();
@@ -1433,6 +1434,15 @@ function watchMapStyleLoad(map){
 // other data. Purulia's roads are the whole point of this map, so raise them to legible —
 // this can't add road names OSM doesn't have, only make the ones it does have readable.
 function boostRoadLabels(map){
+  // Prevent repeating minor place labels (e.g. multipolygon village names) in both light & dark styles.
+  try {
+    for (const lyr of (map.getStyle()?.layers || [])){
+      if (lyr.type === 'symbol' && /place|label_other|label_village|label_town|hamlet|suburb/i.test(lyr.id)){
+        try { map.setLayoutProperty(lyr.id, 'text-padding', 36); } catch {}
+        try { map.setLayoutProperty(lyr.id, 'text-allow-overlap', false); } catch {}
+      }
+    }
+  } catch {}
   if (daylightMap) return;
   if (map.getLayer('highway_name_other')){
     map.setPaintProperty('highway_name_other', 'text-color', 'rgba(196,182,158,.92)');
@@ -1668,7 +1678,7 @@ function addWardLayers(){
   mainMap.addSource('wards', { type: 'geojson', data: wardGeoWithCounts() });
   mainMap.addLayer({ id: 'wards-fill', type: 'fill', source: 'wards', paint: {
     'fill-color': '#ef4444',
-    'fill-opacity': ['interpolate', ['linear'], ['coalesce', ['get', 'openCount'], 0], 0, 0.03, 1, 0.12, 3, 0.22, 6, 0.34, 12, 0.46]
+    'fill-opacity': ['interpolate', ['linear'], ['coalesce', ['get', 'openCount'], 0], 0, 0.09, 1, 0.15, 3, 0.24, 6, 0.34, 12, 0.46]
   } }, 'clusters');
   mainMap.addLayer({ id: 'wards-hover', type: 'fill', source: 'wards', filter: ['==', ['get', 'ward'], -1],
     paint: { 'fill-color': '#dc2626', 'fill-opacity': .11 } }, 'clusters');
