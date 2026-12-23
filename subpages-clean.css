@@ -593,3 +593,68 @@ html[data-theme="dark"] .k-nav {
   border-radius: 14px !important;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
 }
+
+/* --- NammaKasa About / Methodology / Open Data / Case editorial polish --- */
+.legal-wrap, .od-wrap {
+  max-width: 780px !important;
+  margin: 0 auto !important;
+}
+.legal-title, .od-wrap h1, .cf-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: #0f172a !important;
+}
+.legal-title em, .od-wrap h1 em, .cf-title em {
+  font-style: normal !important;
+  color: #0f172a !important;
+}
+.legal-callout {
+  background: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  color: #0f172a !important;
+  font-weight: 600 !important;
+}
+.legal-action-pill, .od-btn, .od-btn.is-sec {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+.legal-action-pill:hover, .od-btn:hover, .od-btn.is-sec:hover {
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
+}
+.legal-body h2, .od-card h2 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: #0f172a !important;
+}
+.legal-body a, .legal-footer-links a, .od-card a {
+  color: #dc2626 !important;
+}
+.od-card, .od-tile {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+.od-tile-n {
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  letter-spacing: -0.02em !important;
+}
+.od-copy-btn {
+  border-radius: 999px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+  color: #334155 !important;
+  font-weight: 600 !important;
+}
+.od-copy-btn:hover {
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
+}
