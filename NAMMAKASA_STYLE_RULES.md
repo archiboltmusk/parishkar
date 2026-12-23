@@ -93,6 +93,9 @@ Reference audit conducted live on **Microsoft Edge** against `https://nammakasa.
 - [ ] Async `#k-sheet` DOM enhancers (`kasa-upgrades.js`) use a re-entry lock (`dataset.kuEnhancing`), debounce `MutationObserver`, and re-check after every `await`.
 - [ ] Hovering a ward shows `.k-ward-card.is-preview`; clicking pins `.k-ward-card.is-pinned` with smooth `fitBounds` focus; `Esc` unpins.
 - [ ] Pressing `/` outside text inputs focuses the active map/list search box.
+- [ ] `#k-sheet .k-modal-sheet.k-sheet` sets `transform: none !important;` and `height: 100dvh !important;` on desktop (`>= 900px`) so the header, photo, and `×` close button are never shifted off-screen.
+- [ ] Report footer buttons (`.k-act-verify`, `.k-act-flag`) stay single-line (`white-space: nowrap`) inside a non-wrapping flex row, and `.k-sheet-body` includes bottom padding + `overscroll-behavior: contain`.
+- [ ] List-view controls match the light theme: white rounded `#k-list-search` and explicit `background-repeat: no-repeat` on `#k-sort` / `.k-filter-select`.
 
 ---
 
@@ -139,3 +142,21 @@ Reference audit conducted live on **Microsoft Edge** against `https://nammakasa.
    - Use `overscroll-behavior: contain` on drawers, popovers, and scrollable ward cards so wheel/trackpad scrolling inside a panel never drags or zooms the map underneath.
    - Use short, subtle CSS transitions (`border-color .15s ease`, `box-shadow .15s ease`) on cards and `duration: 600–900` with `essential: true` on programmatic map camera moves (`fitBounds`).
    - Do not add heavy blur/glow animations or unrequested floating buttons that duplicate native map CTAs.
+
+---
+
+## 8. Report Drawer Shell, Deep-Linking & List-View Rules
+
+1. **Full-height docked drawer (zero vertical-center leak)**
+   - Base modal CSS uses `transform: translateY(-50%)` on desktop. Any left-docked slide-out panel (`#k-sheet .k-modal-sheet.k-sheet`) **must** explicitly reset `transform: none !important;` and `animation: none !important;` alongside `top: 0; bottom: 0; height: 100dvh;`.
+   - Keep the header bar (`status` dot + label, Share icon, `×` close button) pinned above the scrollable body, and the action footer pinned below with generous body bottom padding so metadata never clips behind buttons.
+2. **Single-line balanced footer actions**
+   - Keep footer CTA rows `display: flex; flex-wrap: nowrap; gap: 8px;` with `white-space: nowrap` on both buttons (neutral outlined secondary left + green primary `Verify Cleanup` right) so neither button wraps unevenly to 2 lines.
+3. **Calm action bar inside `#k-sheet`**
+   - Never wrap `.ku-sheet-bar` in a bulky grey box or duplicate it across async renders. Render secondary actions transparently or as clean subtle pills with inline SVGs.
+4. **Deep-link auto-open & camera focus**
+   - `?report=<id>` must coerce `String(id)` before looking up `state.byId` and smoothly fly the map camera (`mainMap.flyTo(...)`, `duration: 700`, `essential: true`) to the report pin once `mapReady` resolves.
+5. **List-view visual parity**
+   - Every view sharing the light app layout (`body[data-app-layout]`) must keep search inputs white and rounded (`#ffffff` background, `#0f172a` text, `#d1d5db` border) — never dark-mode charcoal leftovers.
+   - Any `<select>` using a custom SVG arrow background image must explicitly declare `background-repeat: no-repeat !important;` with fixed `background-position` and `background-size` so the caret never tiles horizontally.
+   - Replace solid black thumbnail fallbacks on photo-less reports with a calm neutral grey placeholder.
