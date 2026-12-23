@@ -98,13 +98,49 @@ html[data-theme="dark"] body[data-app-layout] .k-map-section {
     display: none !important;
   }
   body[data-app-layout] .k-place-pick {
-    width: 36px !important;
-    height: 36px !important;
-    border-radius: 999px !important;
-    padding: 0 !important;
-    display: inline-flex !important;
+    display: none !important;
+  }
+  body[data-app-layout] .k-nav-links {
+    display: flex !important;
+    flex-direction: column !important;
     align-items: center !important;
-    justify-content: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    margin-top: 8px !important;
+  }
+  body[data-app-layout] .k-nav-links a {
+    width: 56px !important;
+    padding: 7px 2px !important;
+    border-radius: 10px !important;
+    font-size: 9.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+    color: #4b5563 !important;
+    text-decoration: none !important;
+    background: transparent !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  body[data-app-layout] .k-nav-links a:hover {
+    background: rgba(17, 24, 39, 0.06) !important;
+    color: #111827 !important;
+  }
+  body[data-app-layout] .k-nav-links a.k-nav-active {
+    background: rgba(220, 38, 38, 0.1) !important;
+    color: #dc2626 !important;
+  }
+  html[data-theme="dark"] body[data-app-layout] .k-nav-links a {
+    color: #a1a1aa !important;
+  }
+  html[data-theme="dark"] body[data-app-layout] .k-nav-links a:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f4f4f5 !important;
+  }
+  html[data-theme="dark"] body[data-app-layout] .k-nav-links a.k-nav-active {
+    background: rgba(220, 38, 38, 0.22) !important;
+    color: #f87171 !important;
   }
   body[data-app-layout] .k-nav-right {
     margin-top: auto !important;
@@ -174,7 +210,7 @@ html[data-theme="dark"] body[data-app-layout] .k-view-btn.k-view-active {
 /* 5. Compact stats pill tucked neatly top-left (like NammaKasa), NOT oversized center oval */
 body[data-app-layout] .k-map-pill {
   position: absolute !important;
-  top: 58px !important;
+  top: 66px !important;
   bottom: auto !important;
   left: 12px !important;
   right: auto !important;
@@ -190,7 +226,7 @@ body[data-app-layout] .k-map-pill {
   border-radius: 999px !important;
   background: rgba(255, 255, 255, 0.96) !important;
   color: #111827 !important;
-  border: 1px solid rgba(17, 24, 39, 0.12) !important;
+  border: 1px solid rgba(17, 24, 39, 0.1) !important;
   box-shadow: 0 2px 10px rgba(17, 24, 39, 0.08) !important;
   font-size: 0.78rem !important;
   line-height: 1.2 !important;
@@ -198,13 +234,42 @@ body[data-app-layout] .k-map-pill {
   padding: 5px 12px !important;
   z-index: 8 !important;
 }
-body[data-app-layout] .k-map-pill .k-pill-num {
+body[data-app-layout] .k-map-pill .k-pill-num,
+body[data-app-layout] .k-map-pill .k-pill-num:nth-of-type(n) {
   color: #111827 !important;
   font-weight: 700 !important;
+}
+body[data-app-layout] .k-map-pill .k-pill-num:first-of-type {
+  color: #dc2626 !important;
+  font-weight: 800 !important;
 }
 body[data-app-layout] .k-map-pill .k-pill-label {
   color: #4b5563 !important;
   font-weight: 500 !important;
+}
+body[data-app-layout] .k-map-pill .k-pill-fixed .k-pill-num,
+body[data-app-layout] .k-map-pill .k-pill-fixed .k-pill-label {
+  color: #166534 !important;
+}
+
+/* Soft borderless white MapLibre controls (drop heavy comic borders) */
+body[data-app-layout] .maplibregl-ctrl-group {
+  border: 1px solid rgba(17, 24, 39, 0.08) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 10px rgba(17, 24, 39, 0.1) !important;
+  overflow: hidden !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+body[data-app-layout] .maplibregl-ctrl-group button {
+  border: none !important;
+  box-shadow: none !important;
+}
+body[data-app-layout] .maplibregl-ctrl-group button + button {
+  border-top: 1px solid rgba(17, 24, 39, 0.07) !important;
+}
+html[data-theme="dark"] body[data-app-layout] .maplibregl-ctrl-group {
+  background: rgba(24, 24, 27, 0.94) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
 }
 html[data-theme="dark"] body[data-app-layout] .k-map-pill {
   background: rgba(24, 24, 27, 0.94) !important;
