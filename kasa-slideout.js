@@ -7,7 +7,11 @@
   var ROUTES = {
     "case.html": { title: "Track case", mode: "narrow" },
     "helplines.html": { title: "Helplines", mode: "narrow" },
-    "ward.html": { title: "Ward scorecard", mode: "wide" }
+    "communities.html": { title: "Communities", mode: "narrow" },
+    "demands.html": { title: "Demands", mode: "narrow" },
+    "ward.html": { title: "Ward scorecard", mode: "wide" },
+    "mp.html": { title: "MP profile", mode: "wide" },
+    "mla.html": { title: "MLA profile", mode: "wide" }
   };
 
   var drawer = null;
