@@ -134,6 +134,14 @@
 [data-theme="dark"] .wd-badge.is-ok{color:#4ade80;border-color:rgba(74,222,128,.45);}
 .wd-sev-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.75rem;}
 .wd-sev-pill{font-family:var(--mono);font-size:11px;padding:.24rem .65rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));color:var(--text-md);background:var(--pk-bg-strong,var(--pk-surface-alt));font-variant-numeric:tabular-nums;}
+@media print {
+  .wd-controls, .wd-esc-bar, .wd-letter-actions, #wd-prio, .an-footer, .pk-skel-stack { display: none !important; }
+  body { background: #ffffff !important; color: #0f172a !important; }
+  .an-wrap { max-width: 100% !important; padding: 0 !important; }
+  .an-card, .wd-rep, .wd-rcard, .wd-contract, .wd-letter-box { break-inside: avoid; border-color: #cbd5e1 !important; box-shadow: none !important; background: #ffffff !important; }
+  .wd-letter-box[hidden] { display: none !important; }
+  a { color: #0f172a !important; text-decoration: none !important; }
+}
 </style>
 <script src="bug-report.js"></script>
   <link rel="stylesheet" href="site-shell.css">

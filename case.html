@@ -124,6 +124,13 @@
   .cf-footer a{color:var(--pk-accent,var(--pk-accent));}
   .cf-pill:focus-visible,.cf-follow-btn:focus-visible,.cf-lookup input:focus-visible,.cf-lookup button:focus-visible,.cf-footer a:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
   @media(max-width:600px){.cf-head{grid-template-columns:1fr;}.cf-counter{justify-self:start;}.cf-panel{grid-template-columns:1fr;gap:.5rem;}}
+@media print {
+  .cf-top-links, .cf-hub-links, .cf-action-row, .cf-lookup, .cf-footer, .cf-feedback-bar, .pk-skel-stack { display: none !important; }
+  body { background: #ffffff !important; color: #0f172a !important; }
+  .cf-wrap { max-width: 100% !important; padding: 0 !important; }
+  .cf-panel, .cf-work, .cf-stepper, .cf-letter-box, .cf-counter { break-inside: avoid; border-color: #cbd5e1 !important; box-shadow: none !important; background: #ffffff !important; }
+  a { color: #0f172a !important; text-decoration: none !important; }
+}
 </style>
 <script src="bug-report.js"></script>
   <link rel="stylesheet" href="site-shell.css">

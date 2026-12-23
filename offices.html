@@ -15,22 +15,22 @@
   .of-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;}
   .of-sub{margin:.8rem 0 1.4rem;max-width:680px;line-height:1.6;color:var(--text-md);}
   .of-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1px;background:var(--pk-border,var(--border));border:1px solid var(--pk-border,var(--border));border-radius:16px;overflow:hidden;margin-bottom:1.4rem;}
-  .of-kpi-tile{background:var(--pk-surface,var(--ink));padding:1.2rem 1.25rem;}
-  .of-kpi-n{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:700;color:var(--cream);line-height:1.05;font-variant-numeric:tabular-nums;}
+  .of-kpi-tile{background:var(--pk-surface,var(--pk-surface));padding:1.2rem 1.25rem;}
+  .of-kpi-n{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:700;color:var(--pk-text);line-height:1.05;font-variant-numeric:tabular-nums;}
   .of-kpi-n.is-warn{color:#DC2626;}
   :root[data-theme="dark"] .of-kpi-n.is-warn{color:#F87171;}
   .of-kpi-l{margin-top:.45rem;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-md);}
   .of-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:1.25rem;padding:.75rem .9rem;background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;}
-  .of-search{flex:1 1 220px;min-width:180px;background:var(--pk-surface-2,var(--ink));color:var(--text-hi);border:1px solid var(--pk-border,var(--border));border-radius:999px;padding:.5rem .95rem;font:inherit;font-size:.88rem;}
+  .of-search{flex:1 1 220px;min-width:180px;background:var(--pk-surface-2,var(--pk-surface));color:var(--text-hi);border:1px solid var(--pk-border,var(--border));border-radius:999px;padding:.5rem .95rem;font:inherit;font-size:.88rem;}
   .of-search:focus-visible,.of-select:focus-visible,.of-pill:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
   .of-pills{display:flex;flex-wrap:wrap;gap:.4rem;}
   .of-pill{background:var(--pk-surface-2,transparent);color:var(--text-hi);border:1px solid var(--pk-border,var(--border));border-radius:999px;padding:.45rem .9rem;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;}
-  .of-pill[aria-pressed="true"]{background:var(--amber);color:#ffffff;border-color:transparent;}
-  .of-select{background:var(--pk-surface-2,var(--ink));color:var(--text-hi);border:1px solid var(--pk-border,var(--border));border-radius:999px;padding:.45rem .85rem;font:inherit;font-size:.82rem;font-weight:500;cursor:pointer;}
+  .of-pill[aria-pressed="true"]{background:var(--pk-accent);color:#ffffff;border-color:transparent;}
+  .of-select{background:var(--pk-surface-2,var(--pk-surface));color:var(--text-hi);border:1px solid var(--pk-border,var(--border));border-radius:999px;padding:.45rem .85rem;font:inherit;font-size:.82rem;font-weight:500;cursor:pointer;}
   .of-card{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.25rem 1.35rem;margin-bottom:1rem;}
   .of-card-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;}
-  .of-card h2{font-size:1.15rem;margin:0;color:var(--cream);}
-  .of-badge{font-family:var(--mono);font-size:11px;font-weight:600;border-radius:999px;padding:.2rem .65rem;background:rgba(29, 78, 216,.12);color:var(--amber);}
+  .of-card h2{font-size:1.15rem;margin:0;color:var(--pk-text);}
+  .of-badge{font-family:var(--mono);font-size:11px;font-weight:600;border-radius:999px;padding:.2rem .65rem;background:rgba(29, 78, 216,.12);color:var(--pk-accent);}
   .of-badge.is-overdue{background:rgba(220,38,38,.12);color:#DC2626;}
   :root[data-theme="dark"] .of-badge.is-overdue{background:rgba(248,113,113,.16);color:#F87171;}
   .of-line{font-size:.9rem;line-height:1.55;color:var(--text-md);margin-top:.25rem;}
@@ -38,17 +38,17 @@
   .of-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0;}
   .of-chips span{font-size:.78rem;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface-2,transparent);border-radius:999px;padding:.15rem .65rem;color:var(--text-md);}
   .of-links{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin-top:.75rem;font-size:.84rem;}
-  .of-btn{background:var(--amber);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.4rem .85rem;font:inherit;font-size:.82rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;}
+  .of-btn{background:var(--pk-accent);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.4rem .85rem;font:inherit;font-size:.82rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;}
   .of-btn-sec{background:var(--pk-surface-2,transparent);color:var(--text-hi);border-color:var(--pk-border,var(--border));}
-  .of-btn-sec:hover{border-color:var(--amber);color:var(--amber);}
+  .of-btn-sec:hover{border-color:var(--pk-accent);color:var(--pk-accent);}
   .of-card details{margin-top:.75rem;border-top:1px solid var(--pk-border,var(--border));padding-top:.6rem;}
-  .of-card summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--amber);}
+  .of-card summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--pk-accent);}
   .of-card ul{margin:.45rem 0 0;padding-left:1.1rem;font-size:.88rem;line-height:1.7;}
-  .of-card ul a{color:var(--amber);}
+  .of-card ul a{color:var(--pk-accent);}
   .of-empty{color:var(--text-md);padding:.75rem 0;}
   .of-rules{margin-top:2rem;padding:1.1rem 1.25rem;background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;font-size:.88rem;line-height:1.6;color:var(--text-md);}
   .of-footer{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1rem 1.25rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
-  .of-footer a{color:var(--amber);text-decoration:none;}
+  .of-footer a{color:var(--pk-accent);text-decoration:none;}
   .of-footer a:hover{text-decoration:underline;}
   @media(max-width:600px){.of-wrap{padding:2rem 1rem 4rem;}.of-kpi{grid-template-columns:1fr 1fr;}}
   [hidden]{display:none!important;}
@@ -124,7 +124,7 @@
             <td style="padding:.65rem;">SPIO, Office of the Executive Officer (name RTI pending)</td>
             <td style="padding:.65rem;">Chairman / Sub-Divisional Officer (SDO), Purulia Sadar</td>
             <td style="padding:.65rem;font-family:var(--mono);font-size:.8rem;">3–15d / 21d / 30d</td>
-            <td style="padding:.65rem;"><a href="rti-letter.html" style="color:var(--amber);font-weight:600;">Draft RTI →</a></td>
+            <td style="padding:.65rem;"><a href="rti-letter.html" style="color:var(--pk-accent);font-weight:600;">Draft RTI →</a></td>
           </tr>
           <tr style="border-bottom:1px solid var(--pk-border,var(--border));">
             <td style="padding:.65rem;">Rural Drinking Water, Hand Pumps, JJM Piped Supply</td>
@@ -132,7 +132,7 @@
             <td style="padding:.65rem;">SPIO, Office of the Executive Engineer (PHE Civil)</td>
             <td style="padding:.65rem;">Superintending Engineer, PHE Western Circle</td>
             <td style="padding:.65rem;font-family:var(--mono);font-size:.8rem;">3–7d / 21d / 30d</td>
-            <td style="padding:.65rem;"><a href="rti-letter.html" style="color:var(--amber);font-weight:600;">Draft RTI →</a></td>
+            <td style="padding:.65rem;"><a href="rti-letter.html" style="color:var(--pk-accent);font-weight:600;">Draft RTI →</a></td>
           </tr>
           <tr style="border-bottom:1px solid var(--pk-border,var(--border));">
             <td style="padding:.65rem;">State Highways, Major District Roads &amp; Bridges</td>
@@ -140,7 +140,7 @@
             <td style="padding:.65rem;">SPIO, Executive Engineer (PWD) / District Engineer (ZP)</td>
             <td style="padding:.65rem;">Superintending Engineer (PWD) / Additional Executive Officer (ZP)</td>
             <td style="padding:.65rem;font-family:var(--mono);font-size:.8rem;">7–15d / 21d / 30d</td>
-            <td style="padding:.65rem;"><a href="escalate.html" style="color:var(--amber);font-weight:600;">Escalate →</a></td>
+            <td style="padding:.65rem;"><a href="escalate.html" style="color:var(--pk-accent);font-weight:600;">Escalate →</a></td>
           </tr>
           <tr style="border-bottom:1px solid var(--pk-border,var(--border));">
             <td style="padding:.65rem;">Rural Civic Issues, Gram Panchayat Works, Welfare</td>
@@ -148,7 +148,7 @@
             <td style="padding:.65rem;">SPIO, Office of the Block Development Officer (BDO)</td>
             <td style="padding:.65rem;">Sub-Divisional Officer (SDO) / ADM (Development), Purulia</td>
             <td style="padding:.65rem;font-family:var(--mono);font-size:.8rem;">7–15d / 21d / 30d</td>
-            <td style="padding:.65rem;"><a href="rti-letter.html" style="color:var(--amber);font-weight:600;">Draft RTI →</a></td>
+            <td style="padding:.65rem;"><a href="rti-letter.html" style="color:var(--pk-accent);font-weight:600;">Draft RTI →</a></td>
           </tr>
           <tr style="border-bottom:1px solid var(--pk-border,var(--border));">
             <td style="padding:.65rem;">Primary Health Centres, Sub-Centres &amp; Hospitals</td>
@@ -156,7 +156,7 @@
             <td style="padding:.65rem;">SPIO, Office of the CMOH / Dy. CMOH, Purulia</td>
             <td style="padding:.65rem;">CMOH Purulia / Director of Health Services, WB</td>
             <td style="padding:.65rem;font-family:var(--mono);font-size:.8rem;">1–7d / 21d / 30d</td>
-            <td style="padding:.65rem;"><a href="accountability.html#healthcare" style="color:var(--amber);font-weight:600;">Health Audit →</a></td>
+            <td style="padding:.65rem;"><a href="accountability.html#healthcare" style="color:var(--pk-accent);font-weight:600;">Health Audit →</a></td>
           </tr>
           <tr>
             <td style="padding:.65rem;">Government Schools, Teacher Vacancies &amp; Mid-Day Meal</td>
@@ -164,14 +164,14 @@
             <td style="padding:.65rem;">SPIO, Office of the DI of Schools (Secondary / Primary)</td>
             <td style="padding:.65rem;">Commissioner of School Education, West Bengal</td>
             <td style="padding:.65rem;font-family:var(--mono);font-size:.8rem;">7–15d / 21d / 30d</td>
-            <td style="padding:.65rem;"><a href="accountability.html#education" style="color:var(--amber);font-weight:600;">Education Audit →</a></td>
+            <td style="padding:.65rem;"><a href="accountability.html#education" style="color:var(--pk-accent);font-weight:600;">Education Audit →</a></td>
           </tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <p class="of-rules">Owner rules: a town ward goes to the municipality. A village dry tap or broken hand pump goes to PHE (Civil). A road goes to PWD, National highway or Zilla Parishad by its OpenStreetMap road tag (IN:SH, IN:NH, IN:MDR/ODR/VR). Any other village report goes to the block BDO. Contacts and their sources: DDMP Purulia 2023-24 (pp.34, 198, 199). State grievance portal: not verified yet.<br><strong>Last reviewed:</strong> <time datetime="2026-12-23">23 December 2026</time> · <strong>Standards:</strong> GIGW 3.0 &amp; WCAG 2.1 AA · <strong>DPDP Redressal:</strong> <a href="grievance.html" style="color:var(--amber);">Grievance Officer (90-day commitment)</a> · <a href="privacy.html" style="color:var(--amber);">DPDP Privacy</a> · <a href="rules.html#lifecycle-policies" style="color:var(--amber);">CAP / CRP / CMAP</a></p>
+  <p class="of-rules">Owner rules: a town ward goes to the municipality. A village dry tap or broken hand pump goes to PHE (Civil). A road goes to PWD, National highway or Zilla Parishad by its OpenStreetMap road tag (IN:SH, IN:NH, IN:MDR/ODR/VR). Any other village report goes to the block BDO. Contacts and their sources: DDMP Purulia 2023-24 (pp.34, 198, 199). State grievance portal: not verified yet.<br><strong>Last reviewed:</strong> <time datetime="2026-12-23">23 December 2026</time> · <strong>Standards:</strong> GIGW 3.0 &amp; WCAG 2.1 AA · <strong>DPDP Redressal:</strong> <a href="grievance.html" style="color:var(--pk-accent);">Grievance Officer (90-day commitment)</a> · <a href="privacy.html" style="color:var(--pk-accent);">DPDP Privacy</a> · <a href="rules.html#lifecycle-policies" style="color:var(--pk-accent);">CAP / CRP / CMAP</a></p>
 
   <div class="of-footer">
     <a href="kasa.html">Report map</a>

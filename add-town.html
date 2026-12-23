@@ -19,8 +19,8 @@
 <link rel="stylesheet" href="kasa.css">
 <style>
   .at-wrap{max-width:880px;margin:0 auto;padding:3rem clamp(1rem,4vw,2rem) 5rem;}
-  .at-title{font-family:var(--serif);font-size:clamp(2.1rem,4.5vw,3.2rem);font-weight:700;color:var(--cream);letter-spacing:-.02em;line-height:1.05;}
-  .at-title em{font-style:italic;color:var(--amber);}
+  .at-title{font-family:var(--serif);font-size:clamp(2.1rem,4.5vw,3.2rem);font-weight:700;color:var(--pk-text);letter-spacing:-.02em;line-height:1.05;}
+  .at-title em{font-style:italic;color:var(--pk-accent);}
   .at-sub{margin-top:.6rem;color:var(--text-md);line-height:1.6;}
   .at-card{margin-top:1.4rem;padding:1.35rem 1.45rem;background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;}
   .at-steps{margin:0 0 0 1.2rem;color:var(--text-md);line-height:1.65;font-size:.94rem;}
@@ -34,14 +34,14 @@
   .at-label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-hi);margin-bottom:.35rem;}
   .at-label b{color:var(--red);font-weight:400;}
   .at-hint{margin:.1rem 0 .5rem;font-size:.84rem;color:var(--text-md);line-height:1.45;}
-  .at-input,.at-select{width:100%;padding:.75rem .9rem;background:var(--pk-bg-strong,var(--ink2));border:1px solid var(--pk-border,var(--border));border-radius:10px;color:var(--pk-text,var(--text-hi));font-family:inherit;font-size:.95rem;outline:none;}
+  .at-input,.at-select{width:100%;padding:.75rem .9rem;background:var(--pk-bg-strong,var(--pk-surface-alt));border:1px solid var(--pk-border,var(--border));border-radius:10px;color:var(--pk-text,var(--text-hi));font-family:inherit;font-size:.95rem;outline:none;}
   .at-input:focus,.at-select:focus{border-color:var(--pk-accent,#1D4ED8);}
   .at-input[readonly]{opacity:.7;}
   .at-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
   .at-radio{display:flex;flex-wrap:wrap;gap:.5rem;}
   .at-radio label{display:flex;gap:.4rem;align-items:center;padding:.5rem .85rem;border:1px solid var(--pk-border,var(--border));border-radius:999px;cursor:pointer;font-size:.9rem;}
   .at-radio input{accent-color:var(--pk-accent,#1D4ED8);}
-  .at-h2{margin-top:0;font-family:var(--serif);font-size:1.5rem;color:var(--cream);}
+  .at-h2{margin-top:0;font-family:var(--serif);font-size:1.5rem;color:var(--pk-text);}
   .at-tabs{display:flex;gap:.5rem;margin-top:.8rem;}
   .at-tabs button{flex:1;padding:.7rem;border:1px solid var(--pk-border,var(--border2));border-radius:999px;background:none;color:var(--text-hi);font-family:inherit;font-size:.93rem;font-weight:600;cursor:pointer;}
   .at-tabs button[aria-pressed="true"]{border-color:var(--pk-accent,#1D4ED8);background:var(--pk-accent-soft,rgba(29, 78, 216,.12));color:var(--pk-accent,#1D4ED8);}
@@ -49,7 +49,7 @@
   .at-map.drawing{cursor:crosshair;}
   .at-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem;align-items:center;}
   .at-tools .at-input{width:7rem;}
-  .at-btn{padding:.58rem .95rem;border:1px solid var(--pk-border,var(--border2));border-radius:999px;background:var(--pk-surface-alt,var(--ink2));color:var(--pk-text,var(--text-hi));font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;}
+  .at-btn{padding:.58rem .95rem;border:1px solid var(--pk-border,var(--border2));border-radius:999px;background:var(--pk-surface-alt,var(--pk-surface-alt));color:var(--pk-text,var(--text-hi));font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;}
   .at-btn:disabled{opacity:.45;cursor:default;}
   .at-btn.primary{background:var(--pk-cta-bg,#1D4ED8);border-color:transparent;color:#ffffff;font-weight:700;border-radius:999px;}
   .at-wards{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem;}
@@ -78,7 +78,7 @@
   .at-pin{width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#e5484d;border:2px solid #fff;}
   textarea.at-input{min-height:4.5rem;resize:vertical;}
   .at-footer{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
-  .at-footer a{color:var(--amber);}
+  .at-footer a{color:var(--pk-accent);}
   @media(max-width:560px){.at-row{grid-template-columns:1fr;}}
 </style>
 <script src="bug-report.js"></script>

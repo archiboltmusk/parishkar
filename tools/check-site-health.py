@@ -41,11 +41,17 @@ def main() -> int:
                 errors.append(f"sw.js: missing SHELL asset -> {item}")
 
     bn_short_re = re.compile(r"বাং(?![\u0980-\u09FF])")
+    legacy_blue_re = re.compile(r"#1d70b8", re.I)
+    legacy_alias_re = re.compile(r"var\(--(?:cream|amber|ink[23]?)\)")
     font_sheet_re = re.compile(r'<link[^>]+href="https://fonts\.googleapis\.com/css2\?[^"]*"[^>]*>', re.I)
     for p in html_files:
         raw = p.read_text(encoding="utf-8", errors="replace")
         if bn_short_re.search(raw):
             errors.append(f"{p.name}: abbreviated 'বাং' toggle label (use 'বাংলা')")
+        if legacy_blue_re.search(raw):
+            errors.append(f"{p.name}: legacy accent '#1D70B8' found (use '#1D4ED8')")
+        if legacy_alias_re.search(raw):
+            errors.append(f"{p.name}: deprecated CSS alias var(--cream/--amber/--ink*) found (use tokens.css)")
         font_links = font_sheet_re.findall(raw)
         if len(font_links) != 1:
             errors.append(f"{p.name}: expected 1 Google Fonts stylesheet link, found {len(font_links)}")
@@ -58,7 +64,7 @@ def main() -> int:
             print("  -", e)
         return 1
 
-    print(f"OK: {len(html_files)} HTML pages verified (0 broken links, 100% shell, theme & Indic font coverage, 0 abbreviated 'বাং' labels, sw.js valid).")
+    print(f"OK: {len(html_files)} HTML pages verified (0 broken links, 100% shell, theme & Indic font coverage, 0 abbreviated 'বাং' labels, 0 legacy accents/aliases, sw.js valid).")
     return 0
 
 
