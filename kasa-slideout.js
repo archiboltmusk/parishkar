@@ -41,12 +41,12 @@
   var titleEl = null;
   var backBtn = null;
   var fullLink = null;
-  var bodyEl = null;
   var skelEl = null;
   var frame = null;
   var openUrl = "";
   var historyStack = [];
   var closeTimer = null;
+  var prefetched = Object.create(null);
 
   function injectHostStyles() {
     if (document.getElementById("k-slideout-style")) return;
@@ -111,6 +111,30 @@
     if (frame) frame.classList.toggle("is-ready", !loading);
   }
 
+  function syncUrl(panelUrl, replace) {
+    try {
+      var u = new URL(location.href);
+      if (panelUrl) u.searchParams.set("panel", panelUrl);
+      else u.searchParams.delete("panel");
+      var next = u.pathname + u.search + u.hash;
+      if (u.href === location.href) return;
+      if (replace) history.replaceState({ kSlideoutPanel: panelUrl || "" }, "", next);
+      else history.pushState({ kSlideoutPanel: panelUrl || "" }, "", next);
+    } catch (_) {}
+  }
+
+  function prefetchRoute(url) {
+    if (!url || prefetched[url]) return;
+    prefetched[url] = true;
+    try {
+      var link = document.createElement("link");
+      link.rel = "prefetch";
+      link.as = "document";
+      link.href = url;
+      document.head.appendChild(link);
+    } catch (_) {}
+  }
+
   function ensureDrawer() {
     injectHostStyles();
     if (drawer) return drawer;
@@ -149,7 +173,6 @@
     titleEl = drawer.querySelector("#k-slideout-title");
     backBtn = drawer.querySelector("#k-slideout-back");
     fullLink = drawer.querySelector("#k-slideout-full");
-    bodyEl = drawer.querySelector(".k-slideout-body");
     skelEl = drawer.querySelector("#k-slideout-skel");
     frame = drawer.querySelector("#k-slideout-frame");
     frame.addEventListener("load", function () {
@@ -161,7 +184,7 @@
           var next = loc.pathname + loc.search + loc.hash;
           var lowPath = (loc.pathname || "").toLowerCase();
           if (lowPath.endsWith("/kasa.html") || lowPath.endsWith("/index.html") || lowPath === "/kasa.html" || lowPath === "/index.html") {
-            close();
+            close({ replaceUrl: true });
             if (location.href !== loc.href) location.href = next;
             return;
           }
@@ -179,6 +202,7 @@
                 historyStack.push({ url: next, title: resolvedTitle, mode: resolvedMode });
                 if (backBtn) backBtn.hidden = historyStack.length < 2;
               }
+              if (r && !drawer.hidden) syncUrl(r.url, true);
             }
           }
         }
@@ -196,8 +220,11 @@
       setLoading(true);
       frame.src = prev.url;
       backBtn.hidden = historyStack.length < 2;
+      syncUrl(prev.url, true);
     });
-    drawer.querySelector("#k-slideout-close").addEventListener("click", close);
+    drawer.querySelector("#k-slideout-close").addEventListener("click", function () {
+      close();
+    });
     return drawer;
   }
 
@@ -240,6 +267,7 @@
     var url = route ? route.url : href;
     var title = (opts && opts.title) || (route && route.title) || "Details";
     var mode = (opts && opts.mode) || (route && route.mode) || "narrow";
+    var fromPopstate = !!(opts && opts.fromPopstate);
     ensureDrawer();
     if (closeTimer) {
       clearTimeout(closeTimer);
@@ -264,19 +292,23 @@
     drawer.setAttribute("aria-hidden", "false");
     document.body.classList.add("k-slideout-open");
     document.body.dataset.slideoutMode = mode;
+    if (!fromPopstate && route) syncUrl(route.url, false);
     requestAnimationFrame(function () {
       if (drawer && !drawer.hidden) drawer.classList.add("is-open");
     });
   }
 
-  function close() {
+  function close(opts) {
     if (!drawer) return;
+    var fromPopstate = !!(opts && opts.fromPopstate);
+    var replaceUrl = !!(opts && opts.replaceUrl);
     drawer.classList.remove("is-open");
     drawer.setAttribute("aria-hidden", "true");
     document.body.classList.remove("k-slideout-open");
     delete document.body.dataset.slideoutMode;
     historyStack = [];
     if (backBtn) backBtn.hidden = true;
+    if (!fromPopstate) syncUrl("", replaceUrl);
     if (closeTimer) clearTimeout(closeTimer);
     closeTimer = setTimeout(function () {
       if (drawer && !drawer.classList.contains("is-open")) {
@@ -285,6 +317,31 @@
       closeTimer = null;
     }, 280);
   }
+
+  function syncFromLocation() {
+    try {
+      var panel = new URL(location.href).searchParams.get("panel");
+      if (panel) {
+        var route = matchRoute(panel);
+        if (route) {
+          open(route.url, { title: route.title, mode: route.mode, fromPopstate: true });
+          return;
+        }
+      }
+      if (drawer && !drawer.hidden) {
+        close({ fromPopstate: true });
+      }
+    } catch (_) {}
+  }
+
+  document.addEventListener("pointerenter", function (e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]");
+    if (!a || a.hasAttribute("data-no-slideout")) return;
+    var target = (a.getAttribute("target") || "").toLowerCase();
+    if (target && target !== "_self") return;
+    var route = matchRoute(a.getAttribute("href"));
+    if (route) prefetchRoute(route.url);
+  }, true);
 
   document.addEventListener("click", function (e) {
     if (e.defaultPrevented) return;
@@ -306,6 +363,14 @@
       close();
     }
   });
+
+  window.addEventListener("popstate", syncFromLocation);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", syncFromLocation, { once: true });
+  } else {
+    syncFromLocation();
+  }
 
   window.KasaSlideout = { open: open, close: close, routes: ROUTES };
 })();
