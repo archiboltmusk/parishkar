@@ -214,7 +214,7 @@
       <div class="rt-item-acts">
         <button type="button" class="rt-btn" data-act="share" data-i="${i}">Share</button>
         <button type="button" class="rt-btn" data-act="gpx" data-i="${i}">GPX</button>
-        <button type="button" class="rt-btn" data-act="del" data-i="${i}" aria-label="Delete">✕</button>
+        <button type="button" class="rt-btn" data-act="del" data-i="${i}" aria-label="Delete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div></li>`).join('');
   }
   $('rt-list').addEventListener('click', (e) => {

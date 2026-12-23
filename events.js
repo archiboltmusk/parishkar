@@ -141,7 +141,7 @@
     $("dlgContent").innerHTML = `
       <div class="ev-dlg-head">
         <span class="ev-tag">${ICONS[cat.icon] || ""}${cat[lang]} · ${ev.level}</span>
-        <button type="button" class="ev-close" id="closeDlg" aria-label="Close">✕</button>
+        <button type="button" class="ev-close" id="closeDlg" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <h3 id="dlgTitle" class="ev-dlg-title">${ev.title[lang] || ev.title.en}</h3>
       <p class="ev-dlg-sub">${ev.desc[lang] || ev.desc.en}</p>

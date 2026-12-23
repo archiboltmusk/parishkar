@@ -144,7 +144,7 @@
         <div class="dgs-sheet" role="dialog" aria-modal="true" aria-labelledby="dgs-title">
           <div class="dgs-handle" aria-hidden="true"></div>
           <div class="dgs-head"><h2 class="dgs-title" id="dgs-title">${esc(t('title'))}</h2>
-            <button type="button" class="dgs-close" data-dgs-close aria-label="${esc(t('close'))}">✕</button></div>
+            <button type="button" class="dgs-close" data-dgs-close aria-label="${esc(t('close'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
           <div class="dgs-body">${formHTML()}</div>
         </div>`;
       document.body.appendChild(modal);
@@ -174,7 +174,7 @@
     const b = document.createElement('div');
     b.className = 'dgs-banner';
     b.innerHTML = `<button type="button" class="dgs-banner-open" data-digest-open>${ICON}<span></span></button>
-      <button type="button" class="dgs-banner-x" aria-label="${esc(t('hide'))}">✕</button>`;
+      <button type="button" class="dgs-banner-x" aria-label="${esc(t('hide'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`;
     const label = b.querySelector('.dgs-banner-open span');
     label.innerHTML = t('banner0');
     counters.push(n => { label.innerHTML = n ? t('banner', n) : t('banner0'); });
