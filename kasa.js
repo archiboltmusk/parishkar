@@ -1269,7 +1269,7 @@ function setDrawer(open){
   document.getElementById('k-drawer-backdrop').hidden = !open;
   document.getElementById('k-more-btn').setAttribute('aria-expanded', String(open));
   document.getElementById('k-fab-menu').setAttribute('aria-expanded', String(open));
-  if (open) document.getElementById('k-drawer-close').focus();
+  if (open) { if (window.KasaSlideout) window.KasaSlideout.close(); document.getElementById('k-drawer-close').focus(); }
   else if (drawer.contains(document.activeElement)) document.getElementById('k-fab-menu').focus();
 }
 
@@ -7012,7 +7012,23 @@ function wireUI(){
     if (d.copyLink) return copyText(reportLink(d.copyLink));
     if (d.cat) return selectCategory(d.cat);
     if (d.goto) return goToStep(Number(d.goto));
-    if (d.lang) return setLang(d.lang);
+    if (d.lang){
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (document.startViewTransition && !reduce){
+        const r = el.getBoundingClientRect();
+        const x = r.left + r.width / 2, y = r.top + r.height / 2;
+        const maxR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        const vt = document.startViewTransition(() => setLang(d.lang));
+        vt.ready.then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR}px at ${x}px ${y}px)`] },
+            { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+          );
+        }).catch(() => {});
+        return;
+      }
+      return setLang(d.lang);
+    }
     if (d.view) return setView(d.view);
     if (d.wardSelect){
       selectWard(Number(d.wardSelect), d.wardPlace || null);

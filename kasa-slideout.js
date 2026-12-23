@@ -151,6 +151,11 @@
   }
 
   function closeReportSheetIfOpen() {
+    var drawerEl = document.getElementById("k-drawer");
+    if (drawerEl && drawerEl.classList.contains("open")) {
+      var dClose = document.getElementById("k-drawer-close");
+      if (dClose) dClose.click();
+    }
     var sheet = document.getElementById("k-sheet");
     if (sheet && sheet.getAttribute("aria-hidden") === "false") {
       var closeBtn = sheet.querySelector("[data-close]");

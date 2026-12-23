@@ -1264,3 +1264,5 @@ body.k-sheet-open .k-ward-card{display:none!important;}
 .k-map-topbar.k-filters-open .k-filter-apply{display:block;}
 .k-filter-apply:hover:not(:disabled){background:#1e293b;}
 .k-filter-apply.is-empty,.k-filter-apply:disabled{background:#9ca3af;color:#f9fafb;cursor:not-allowed;}
+
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal;}
