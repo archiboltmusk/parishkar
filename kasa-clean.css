@@ -191,6 +191,7 @@ body[data-app-layout] .k-map-topbar {
   left: 12px !important;
   right: 12px !important;
   gap: 8px !important;
+  z-index: 12 !important;
 }
 
 body[data-app-layout] .k-filter-toggle,

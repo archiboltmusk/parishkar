@@ -46,6 +46,9 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
       set('t-rate', cached.rate);
       set('t-median', cached.median);
       set('t-streak', cached.streak);
+      const cs = Number(cached.streak) || 0;
+      set('an-streak-title', cs > 0 ? `${cs}-day fix streak` : 'No active streak');
+      set('an-streak-sub', cs > 0 ? 'Consecutive days with at least one verified fix.' : 'One verified fix today starts the streak.');
       set('an-updated', 'Cached snapshot · refreshing…');
     }
   } catch (e) {}
