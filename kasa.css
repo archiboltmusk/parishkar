@@ -1284,3 +1284,11 @@ body.k-sheet-open .k-ward-card{display:none!important;}
 @media(max-width:640px){
   .k-pill-tray{top:auto;bottom:calc(100% + 7px);}
 }
+
+/* ── List-view hygiene + desktop quick filter pills ── */
+.k-map-section:has(#k-list:not([hidden])) .k-find-ctrl,
+.k-map-section:has(#k-list:not([hidden])) .k-quick-filter,
+.k-map-section:has(#k-list:not([hidden])) .k-map-pill{display:none!important;}
+.k-quick-filter{height:38px;padding:0 2rem 0 .85rem;border:1px solid #d1d5db;border-radius:999px;background-color:#ffffff;color:#111827;font-size:.84rem;font-weight:600;box-shadow:0 2px 8px rgba(15,23,42,.08);cursor:pointer;background-repeat:no-repeat;background-position:right .75rem center;background-size:9px 9px;}
+.k-quick-filter:hover,.k-quick-filter:focus-visible{border-color:#94a3b8;outline:none;}
+@media(max-width:960px){.k-quick-filter{display:none!important;}}

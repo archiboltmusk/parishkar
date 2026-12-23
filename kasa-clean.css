@@ -1411,6 +1411,8 @@ body[data-app-layout] #k-sort {
   background-repeat: no-repeat !important;
   background-position: right 0.8rem center !important;
   background-size: 9px 9px !important;
+  border: 1px solid #d1d5db !important;
+  box-shadow: none !important;
 }
 
 /* Neutral grey fallback thumbnail in List view + clean Evidence & follow-up pill */

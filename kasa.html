@@ -153,6 +153,18 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
     <button type="button" class="k-filter-toggle" id="k-filter-toggle" aria-controls="k-filter-bar" aria-expanded="false">
       <svg class="k-filter-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M7 12h10"/><path d="M10 17h4"/></svg> <span data-i18n="filters_btn">Filters</span> <span class="k-filter-count" id="k-filter-count" hidden></span>
     </button>
+    <select id="k-filter-severity" class="k-filter-select k-quick-filter" aria-label="Severity">
+      <option value="" data-i18n="filter_all_sev">All Severity</option>
+      <option value="minor" data-i18n="sev_minor">Minor</option>
+      <option value="severe" data-i18n="sev_severe">Severe</option>
+      <option value="critical" data-i18n="sev_critical">Critical</option>
+    </select>
+    <select id="k-filter-status" class="k-filter-select k-quick-filter" aria-label="Status">
+      <option value="" data-i18n="filter_all_status">All Status</option>
+      <option value="open" data-i18n="status_open">Unresolved</option>
+      <option value="claimed" data-i18n="status_claimed">Verifying</option>
+      <option value="resolved" data-i18n="status_resolved">Resolved</option>
+    </select>
     <button type="button" class="k-nearby-btn" id="k-nearby-btn" aria-pressed="false" data-i18n="nearby_btn">Near me</button>
     <a class="k-nearby-btn k-track-shortcut" href="case.html" aria-label="Track a case by ID">Track ID</a>
     <div class="k-filter-bar" id="k-filter-bar">
@@ -169,18 +181,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
         <option value="money-ucs">Money: grants with no proof of use</option>
         <option value="money-mplads">Money: MP fund spent (Lok Sabha)</option>
         <option value="money-seats">Money: MP fund by seat (West Bengal)</option>
-      </select>
-      <select id="k-filter-status" class="k-filter-select" aria-label="Status">
-        <option value="" data-i18n="filter_all_status">All Status</option>
-        <option value="open" data-i18n="status_open">Unresolved</option>
-        <option value="claimed" data-i18n="status_claimed">Verifying</option>
-        <option value="resolved" data-i18n="status_resolved">Resolved</option>
-      </select>
-      <select id="k-filter-severity" class="k-filter-select" aria-label="Severity">
-        <option value="" data-i18n="filter_all_sev">All Severity</option>
-        <option value="minor" data-i18n="sev_minor">Minor</option>
-        <option value="severe" data-i18n="sev_severe">Severe</option>
-        <option value="critical" data-i18n="sev_critical">Critical</option>
       </select>
       <input type="number" id="k-search-ward" class="k-filter-select k-filter-ward" placeholder="Ward #" min="1" inputmode="numeric" aria-label="Ward number">
       <button type="button" class="k-filter-apply" id="k-filter-apply">Show reports</button>

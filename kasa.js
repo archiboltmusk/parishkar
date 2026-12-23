@@ -2468,6 +2468,9 @@ function setView(view){
   if (!list.hidden) state.listScroll = list.scrollTop;
   list.hidden = view !== 'list';
   if (view === 'list'){
+    if (window.KasaSlideout) window.KasaSlideout.close();
+    const dEl = document.getElementById('k-drawer');
+    if (dEl && dEl.classList.contains('open')) setDrawer(false);
     renderList();
     list.scrollTop = state.listScroll;
     if (!intelligence?.active()) autoSortList();
