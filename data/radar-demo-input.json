@@ -1,0 +1,75 @@
+{
+  "tenders": [
+    {
+      "id": "DEMO-2026-W12-01",
+      "title": "Sample Culvert & Bituminous Strengthening (Illustrative)",
+      "department": "Sample Municipal Engineering Wing",
+      "district": "Purulia",
+      "ward": "Ward 12",
+      "ecv_lakh": 4.92,
+      "final_lakh": 6.25,
+      "published_date": "2026-08-01",
+      "closing_date": "2026-08-05",
+      "bids_lakh": [4.90, 5.10, 5.30],
+      "bidders": ["Sample Alpha Works Pvt Ltd", "Sample Beta Traders", "Sample Gamma Civil"],
+      "winner": "Sample Alpha Works Pvt Ltd",
+      "disqualified_count": 3,
+      "spec_text": "Strict proprietary OEM authorized dealer only.",
+      "source_url": "wbtenders.gov.in (illustrative demo)"
+    },
+    {
+      "id": "DEMO-2026-W12-02",
+      "title": "Sample Drainage Line Repair (Illustrative)",
+      "department": "Sample Municipal Engineering Wing",
+      "district": "Purulia",
+      "ward": "Ward 12",
+      "ecv_lakh": 4.85,
+      "published_date": "2026-08-12",
+      "closing_date": "2026-08-17",
+      "bids_lakh": [4.82, 5.05, 5.20],
+      "bidders": ["Sample Alpha Works Pvt Ltd", "Sample Beta Traders", "Sample Delta Civil"],
+      "winner": "Sample Beta Traders",
+      "disqualified_count": 1,
+      "source_url": "wbtenders.gov.in (illustrative demo)"
+    },
+    {
+      "id": "DEMO-2026-W09-03",
+      "title": "Sample Primary School Boundary Wall Repair (Illustrative)",
+      "department": "Sample Block Development Office",
+      "district": "Purulia",
+      "ward": "Ward 9",
+      "ecv_lakh": 3.10,
+      "published_date": "2026-08-02",
+      "closing_date": "2026-08-23",
+      "bids_lakh": [2.68, 2.85, 3.05, 3.22],
+      "bidders": ["Sample Delta Civil", "Sample Epsilon Works", "Sample Zeta Infra", "Sample Eta Builders"],
+      "winner": "Sample Delta Civil",
+      "disqualified_count": 0,
+      "source_url": "wbtenders.gov.in (illustrative demo)"
+    }
+  ],
+  "entities": [
+    {
+      "name": "Sample Alpha Works Pvt Ltd",
+      "directors": ["Demo Director A"],
+      "address": "Sample Plot 14 Industrial Estate, Purulia",
+      "gstin": "19AABCA1234F1Z5"
+    },
+    {
+      "name": "Sample Beta Traders",
+      "directors": ["Demo Director A"],
+      "address": "Sample Plot 14 Industrial Estate, Purulia",
+      "gstin": "19AABCB5678G1Z9"
+    }
+  ],
+  "audits": [
+    {
+      "audit_id": "DEMO-AUDIT-2025-01",
+      "report_title": "Illustrative Sample Audit Entry",
+      "state": "West Bengal",
+      "year": "2025",
+      "vendor": "Sample Alpha Works Pvt Ltd",
+      "finding_summary": "Sample delayed completion reference for pipeline testing."
+    }
+  ]
+}
