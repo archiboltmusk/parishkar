@@ -2184,8 +2184,11 @@ function renderAreaCard(){
     const renderInto = data => {
       if (!cDet.isConnected) return;
       if (!data || !data.wards || !Object.keys(data.wards).length){
-        cSum.textContent = 'Ward councillors';
-        cBody.innerHTML = '<div class="k-counc-empty">No ward councillor list on record yet from the State Election Commission portal.</div>';
+        const st = TOWN_BOARD_STATUS[slug];
+        cSum.textContent = st ? 'Municipal board status' : 'Ward councillors';
+        cBody.innerHTML = st
+          ? `<div class="k-counc-note">${esc(st.msg)} · <a href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.label)}</a></div>`
+          : '<div class="k-counc-empty">No ward councillor list on record yet from the State Election Commission portal.</div>';
         return;
       }
       const entries = Object.entries(data.wards).sort((x, y) => Number(x[0]) - Number(y[0]));
@@ -2601,6 +2604,14 @@ function renderWardCard(){
    tools/build-wb-councillors.py), fetched once; false once we know there is none. */
 const placeCouncillors = {};
 const councillorsUrl = p => p?.councillors || (p?.slug && !p.isDistrict && !p.isState ? `places/councillors/${p.slug}.json` : null);
+const TOWN_BOARD_STATUS = {
+  howrah: { msg: 'Last elected in 2013 (term ended 2018); currently run by a Board of Administrators pending fresh polls.', url: 'https://timesofindia.indiatimes.com/city/kolkata/hmc-bill-passed-to-increase-no-of-wards-to-66/articleshow/128080493.cms', label: 'Times of India' },
+  bally: { msg: 'Re-established after separation from Howrah Municipal Corporation in November 2021; fresh municipal polls pending.', url: 'https://en.wikipedia.org/wiki/Bally_Municipality', label: 'Wikipedia' },
+  durgapur: { msg: 'Last elected in August 2017 (43 wards); did not go to the 2022 general municipal polls.', url: 'https://www.financialexpress.com/india-news/west-bengal-civic-body-elections-results-2017-mamata-banerjees-tmc-wins-all-seven-seats-bjp-secures-second-position-cpm-congress-fare-poorly/812353/', label: 'Financial Express' },
+  haldia: { msg: 'Last elected in August 2017 (29 wards); did not go to the 2022 general municipal polls.', url: 'https://timesofindia.indiatimes.com/city/kolkata/tmc-sweeps-bengal-civic-polls-bjp-emerges-as-main-challenger/articleshow/60102162.cms', label: 'Times of India' },
+  raiganj: { msg: 'Last elected in 2017 (27 wards, term ended July 2022); currently run by a Board of Administrators.', url: 'https://www.millenniumpost.in/bengal/raiganj-municipality-elections-may-be-held-in-december-574460', label: 'Millennium Post' }
+};
+
 function loadTownCouncillors(slug){
   if (!slug) return Promise.resolve(null);
   if (slug in placeCouncillors){
