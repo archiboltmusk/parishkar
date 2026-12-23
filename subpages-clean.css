@@ -330,3 +330,59 @@ html[data-theme="dark"] .k-nav {
   outline: 2px solid var(--nk-red) !important;
   outline-offset: 2px !important;
 }
+
+/* --- NammaKasa analytics polish: segmented range pills + rounded KPI cards --- */
+.an-range {
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  gap: 2px !important;
+  padding: 3px !important;
+  border-radius: 10px !important;
+  background: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+}
+.an-range button {
+  border: none !important;
+  border-radius: 7px !important;
+  padding: 5px 11px !important;
+  background: transparent !important;
+  color: #475569 !important;
+  font-weight: 600 !important;
+  font-size: 0.78rem !important;
+}
+.an-range button:hover {
+  color: #0f172a !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+}
+.an-range button[aria-pressed="true"] {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1) !important;
+}
+@media (min-width: 900px) {
+  .an-tiles {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .an-tile {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    padding: 16px 18px !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+  }
+  .an-tile-l {
+    text-transform: uppercase !important;
+    font-size: 0.68rem !important;
+    letter-spacing: 0.05em !important;
+    color: #64748b !important;
+    font-weight: 600 !important;
+  }
+  .an-tile-n {
+    font-size: 1.75rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+}

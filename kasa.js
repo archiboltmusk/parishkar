@@ -1471,7 +1471,7 @@ function initMainMapNow(){
       if (window.KasaLayers) KasaLayers.mount(mainMap, { district: savedDistrict });
       mainMap.addSource('reports', { type: 'geojson', data: reportGeoJSON(), cluster: true, clusterMaxZoom: 15, clusterRadius: 42 });
       mainMap.addLayer({ id: 'clusters', type: 'circle', source: 'reports', filter: ['has', 'point_count'], paint: {
-        'circle-color': ['step', ['get', 'point_count'], '#dc2626', 10, '#991b1b', 25, '#7f1d1d'],
+        'circle-color': ['step', ['get', 'point_count'], '#b91c1c', 4, '#991b1b', 8, '#7f1d1d'],
         'circle-stroke-color': daylightMap ? '#ffffff' : '#0a0a0a',
         'circle-stroke-width': 2,
         'circle-opacity': 0.96,
@@ -7515,3 +7515,127 @@ function showToast(msg, ms = 3500){
 
 /* ── GO ── */
 init();
+
+
+/* --- Slide-out left drawer (Communities & Ward Leaderboard) + desktop QR pill --- */
+(function(){
+  const drawer = document.getElementById('k-side-drawer');
+  const titleEl = document.getElementById('k-side-title');
+  const subEl = document.getElementById('k-side-sub');
+  const bodyEl = document.getElementById('k-side-body');
+  const footEl = document.getElementById('k-side-foot');
+  const closeBtn = document.getElementById('k-side-close');
+  if (!drawer || !bodyEl) return;
+  let activeMode = null;
+
+  function setSideActive(mode){
+    document.querySelectorAll('.k-nav-links a[data-side]').forEach(a => {
+      a.classList.toggle('k-side-active', a.dataset.side === mode);
+    });
+    const mapLink = document.querySelector('.k-nav-links a[href="kasa.html"]');
+    if (mapLink) mapLink.classList.toggle('k-nav-active', !mode);
+  }
+
+  function closeSide(){
+    activeMode = null;
+    drawer.hidden = true;
+    document.body.classList.remove('k-side-open');
+    setSideActive(null);
+    setTimeout(() => { try { mainMap?.resize?.(); } catch {} }, 120);
+  }
+
+  function renderCommunities(){
+    titleEl.textContent = 'Volunteer Communities';
+    subEl.textContent = 'Groups cleaning up Purulia';
+    bodyEl.innerHTML = [
+      {
+        name: 'Parishkar Purulia Community',
+        meta: 'Works across Purulia district',
+        desc: 'Crowdsourced civic issue map and open accountability record for Purulia Municipality and district blocks.',
+        links: [
+          ['Telegram', 'https://t.me/ParishkarPurulia'],
+          ['X', 'https://x.com/parishkarprl'],
+          ['Instagram', 'https://www.instagram.com/parishkarpurulia/']
+        ]
+      }
+    ].map(c => `<div class="k-sd-card">
+      <h3>${c.name}</h3>
+      <div class="k-sd-meta">${c.meta}</div>
+      <p class="k-sd-desc">${c.desc}</p>
+      <div class="k-sd-pills">${c.links.map(([l,u]) => `<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</div>
+    </div>`).join('') + `<div class="k-sd-card">
+      <h3>Explore civic directory</h3>
+      <div class="k-sd-meta">Public accountability &amp; local data</div>
+      <p class="k-sd-desc">Browse registered Purulia volunteer groups, school checks, public toilets, and open RTI records.</p>
+      <div class="k-sd-pills"><a href="communities.html">All communities</a><a href="analytics.html">Analytics</a><a href="open-data.html">Open Data</a></div>
+    </div>`;
+    footEl.innerHTML = `<a class="k-side-cta" href="communities.html#register">+ Register your community</a>`;
+  }
+
+  function renderLeaderboard(){
+    titleEl.textContent = 'Ward Leaderboard';
+    subEl.textContent = 'Ranked by unresolved reports';
+    const byWard = new Map();
+    for (const r of (state.reports || [])){
+      if (r.place) continue;
+      const w = Number(r.ward);
+      if (!w) continue;
+      const cur = byWard.get(w) || { ward: w, open: 0, total: 0, fixed: 0 };
+      cur.total++;
+      if (r.status === 'resolved') cur.fixed++;
+      else cur.open++;
+      byWard.set(w, cur);
+    }
+    const rows = [...byWard.values()].sort((a, b) => b.open - a.open || b.total - a.total || a.ward - b.ward);
+    if (!rows.length){
+      bodyEl.innerHTML = `<div class="k-sd-card"><p class="k-sd-desc">Loading live ward report counts from Purulia…</p></div>`;
+    } else {
+      bodyEl.innerHTML = rows.map((row, idx) => {
+        const pct = row.total ? Math.round((row.fixed / row.total) * 100) : 0;
+        const top3 = idx < 3 ? ' is-top3' : '';
+        return `<a class="k-lb-row${top3}" href="ward.html?ward=${row.ward}">
+          <span class="k-lb-rank">${idx + 1}</span>
+          <span><div class="k-lb-name">Ward ${row.ward}</div><div class="k-lb-sub">${row.total} report${row.total === 1 ? '' : 's'} · ${pct}% resolved</div></span>
+          <span class="k-lb-count">${row.open}</span>
+        </a>`;
+      }).join('');
+    }
+    footEl.innerHTML = `<a class="k-side-cta" href="ward.html">Open full ward dashboard →</a>`;
+  }
+
+  function openSide(mode){
+    if (activeMode === mode) { closeSide(); return; }
+    activeMode = mode;
+    if (mode === 'communities') renderCommunities();
+    else renderLeaderboard();
+    drawer.hidden = false;
+    document.body.classList.add('k-side-open');
+    setSideActive(mode);
+    setTimeout(() => { try { mainMap?.resize?.(); } catch {} }, 120);
+  }
+
+  document.querySelectorAll('.k-nav-links a[data-side]').forEach(a => {
+    a.addEventListener('click', e => {
+      if (window.innerWidth >= 900) {
+        e.preventDefault();
+        openSide(a.dataset.side);
+      }
+    });
+  });
+  closeBtn?.addEventListener('click', closeSide);
+  document.getElementById('k-rail-install')?.addEventListener('click', () => {
+    if (typeof installApp === 'function') installApp();
+  });
+
+  // Desktop bottom-right dark pill opens QR modal directly
+  const mapReportBtn = document.querySelector('.k-map-report-btn');
+  if (mapReportBtn) {
+    mapReportBtn.addEventListener('click', e => {
+      if (window.innerWidth >= 900 && typeof showPhoneRequired === 'function') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        showPhoneRequired();
+      }
+    }, true);
+  }
+})();

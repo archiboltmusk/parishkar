@@ -74,7 +74,7 @@ html[data-theme="dark"] body[data-app-layout] .k-map-section {
     left: 0 !important;
     bottom: 0 !important;
     right: auto !important;
-    width: 56px !important;
+    width: 48px !important;
     height: 100dvh !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -179,8 +179,8 @@ html[data-theme="dark"] body[data-app-layout] .k-map-section {
     display: none !important;
   }
   body[data-app-layout] .k-map-section {
-    margin-left: 56px !important;
-    width: calc(100% - 56px) !important;
+    margin-left: 48px !important;
+    width: calc(100% - 48px) !important;
     height: 100dvh !important;
   }
 }
@@ -420,3 +420,254 @@ body[data-app-layout] .k-phone-qr-btn {
     background: #e4e4e7 !important;
   }
 }
+
+/* --- NammaKasa upgrade: 48px icon rail, slide-out drawer, desktop dark QR pill --- */
+body[data-app-layout] .k-cta-desk { display: none; }
+body[data-app-layout] .k-rail-x,
+body[data-app-layout] .k-rail-info-ico,
+body[data-app-layout] .k-rail-btn { display: none; }
+
+@media (min-width: 900px) {
+  body[data-app-layout] .k-nav-links a,
+  body[data-app-layout] .k-rail-btn {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: none !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    color: #4b5563 !important;
+    cursor: pointer !important;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+  body[data-app-layout] .k-rail-btn:hover {
+    background: rgba(17, 24, 39, 0.06) !important;
+    color: #111827 !important;
+  }
+  body[data-app-layout] .k-nav-links a.k-side-active {
+    background: rgba(220, 38, 38, 0.1) !important;
+    color: #dc2626 !important;
+  }
+  body[data-app-layout] .k-rail-info-ico { display: block !important; }
+  body[data-app-layout] .k-nav-more .k-menu-icon { display: none !important; }
+  body[data-app-layout] .k-rail-x {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    color: #4b5563;
+    text-decoration: none;
+  }
+  body[data-app-layout] .k-rail-x:hover {
+    background: rgba(17, 24, 39, 0.06);
+    color: #111827;
+  }
+  body[data-app-layout] .k-theme-toggle { display: none !important; }
+  body[data-app-layout] .k-lang-toggle,
+  body[data-app-layout] .k-nav-more {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    color: #4b5563 !important;
+  }
+  body[data-app-layout] .k-lang-toggle:hover {
+    background: rgba(17, 24, 39, 0.06) !important;
+    color: #111827 !important;
+  }
+  html[data-theme="dark"] body[data-app-layout] .k-rail-btn,
+  html[data-theme="dark"] body[data-app-layout] .k-rail-x,
+  html[data-theme="dark"] body[data-app-layout] .k-lang-toggle,
+  html[data-theme="dark"] body[data-app-layout] .k-nav-more {
+    color: #a1a1aa !important;
+  }
+  html[data-theme="dark"] body[data-app-layout] .k-nav-links a.k-side-active {
+    background: rgba(220, 38, 38, 0.22) !important;
+    color: #f87171 !important;
+  }
+
+  /* Bottom-right dark pill CTA on desktop (opens QR modal) */
+  body[data-app-layout] .k-cta-mob { display: none !important; }
+  body[data-app-layout] .k-cta-desk { display: inline-flex !important; align-items: center; }
+  body[data-app-layout] .k-map-report-btn {
+    left: auto !important;
+    right: 20px !important;
+    bottom: 20px !important;
+    transform: none !important;
+    background: #111827 !important;
+    color: #ffffff !important;
+    padding: 11px 18px !important;
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.28) !important;
+  }
+  body[data-app-layout] .k-map-report-btn:hover {
+    background: #1f2937 !important;
+    transform: translateY(-1px) !important;
+  }
+  body[data-app-layout] .k-map-report-btn:active {
+    transform: scale(0.98) !important;
+  }
+  body[data-app-layout] .maplibregl-ctrl-bottom-right {
+    bottom: 66px !important;
+    right: 10px !important;
+  }
+
+  /* Shift top controls smoothly when slide-out drawer is open */
+  body[data-app-layout].k-side-open .k-map-topbar {
+    left: 332px !important;
+  }
+  body[data-app-layout].k-side-open .k-map-pill {
+    left: 332px !important;
+  }
+}
+
+/* Slide-out left drawer over live map */
+body[data-app-layout] .k-side-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 48px;
+  width: 320px;
+  max-width: calc(100vw - 48px);
+  background: #ffffff;
+  color: #111827;
+  border-right: 1px solid rgba(17, 24, 39, 0.1);
+  box-shadow: 6px 0 24px rgba(17, 24, 39, 0.08);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+}
+body[data-app-layout] .k-side-drawer[hidden] { display: none !important; }
+html[data-theme="dark"] body[data-app-layout] .k-side-drawer {
+  background: #111114;
+  color: #f4f4f5;
+  border-right-color: rgba(255, 255, 255, 0.1);
+}
+@media (max-width: 899px) {
+  body[data-app-layout] .k-side-drawer {
+    left: 0;
+    top: 52px;
+    width: 100vw;
+    max-width: 100vw;
+  }
+}
+.k-side-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+}
+.k-side-head h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.k-side-head p {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+.k-side-close {
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.k-side-close:hover { background: rgba(17, 24, 39, 0.06); color: #111827; }
+.k-side-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.k-side-foot {
+  padding: 12px 14px;
+  border-top: 1px solid rgba(17, 24, 39, 0.08);
+}
+.k-side-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(17, 24, 39, 0.14);
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.k-side-cta:hover { background: #f8fafc; border-color: rgba(17, 24, 39, 0.25); }
+.k-sd-card {
+  border: 1px solid rgba(17, 24, 39, 0.09);
+  border-radius: 12px;
+  padding: 12px;
+  background: #ffffff;
+}
+.k-sd-card h3 { margin: 0 0 2px; font-size: 0.88rem; font-weight: 700; color: #111827; }
+.k-sd-meta { font-size: 0.74rem; color: #6b7280; margin-bottom: 6px; }
+.k-sd-desc { font-size: 0.78rem; color: #374151; line-height: 1.45; margin: 0 0 8px; }
+.k-sd-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.k-sd-pills a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #374151;
+  text-decoration: none;
+}
+.k-sd-pills a:hover { border-color: #dc2626; color: #dc2626; }
+.k-lb-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 10px;
+  border: none;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.07);
+  background: transparent;
+  cursor: pointer;
+  color: #111827;
+  text-decoration: none;
+}
+.k-lb-row:hover { background: #f8fafc; border-radius: 8px; }
+.k-lb-rank {
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #6b7280;
+  text-align: center;
+}
+.k-lb-row.is-top3 .k-lb-rank { color: #dc2626; }
+.k-lb-name { font-size: 0.86rem; font-weight: 600; }
+.k-lb-sub { font-size: 0.72rem; color: #6b7280; }
+.k-lb-count {
+  font-size: 0.9rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #111827;
+}
+.k-lb-row.is-top3 .k-lb-count { color: #dc2626; }
