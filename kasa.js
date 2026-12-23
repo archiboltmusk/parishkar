@@ -2715,6 +2715,7 @@ function openSheet(id){
   if (!r) return;
   state.sheetId = r.id;
   renderSheet();
+  document.body.classList.add('k-sheet-open');
   openModal('k-sheet');
   clearInterval(openSheet._tick);
   openSheet._tick = setInterval(updateSlaClock, 60000);
@@ -2773,6 +2774,7 @@ document.addEventListener('click', async event => {
 });
 
 function closeSheet(){
+  document.body.classList.remove('k-sheet-open');
   state.sheetId = null;
   clearInterval(openSheet._tick);
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
@@ -3042,7 +3044,74 @@ document.addEventListener('input', e => {
    Its officers and representatives are not on record here, so none are shown. */
 function renderPlaceAccountability(r){
   const p = window.KasaPlaces?.bySlug(r.place);
+  return `
+    <div class="k-acc">
+      <div class="k-acc-label">${esc(t('acc_title'))}</div>
+      <div class="k-tree">
+        <div class="k-tree-root"><small>${esc(t('acc_your_ward'))}</small><b>${esc(placeLabel(r))}</b></div>
+        ${p?.isDistrict || !p?.body ? `<div class="k-node k-node-vacant"><span class="k-node-abbr">🏛</span>
+          <span class="k-node-text"><b>${esc(t('pl_incharge_unknown'))}</b></span></div>
+          <a class="k-esc-item" href="add-town.html${p?.isDistrict ? '?district=' + encodeURIComponent(p.name) : ''}"><b>${esc(t('pl_add_town'))}</b></a>`
+        : `<div class="k-node k-node-vacant"><span class="k-node-abbr">🏛</span>
+          <span class="k-node-text"><b>${esc(p.body)}</b><small>${esc(t('pl_officers_unknown'))}</small></span></div>`}
+        ${(() => { const c = r.placeWard && councillorOf(r.place, r.placeWard); return c ? `<div class="k-node k-node-elected"><span class="k-node-abbr">🗳</span>
+          <span class="k-node-text"><b>${esc(c.councillor)}</b><small>${esc(t('pw_councillor_of', { n: r.placeWard }))}${c.party ? ' · ' + esc(c.party) : ''} · <a href="${esc(c.src.sourceUrl)}" target="_blank" rel="noopener">${esc(t('pw_source'))}</a></small></span></div>` : ''; })()}
+        ${p?.incharge ? `<div class="k-node"><span class="k-node-abbr">🧹</span>
+          <span class="k-node-text"><b>${esc(p.incharge)}</b><small>${esc(t('pl_incharge'))}${p.inchargeSource ? ': ' + esc(p.inchargeSource) : ''}</small></span></div>` : ''}
+        ${p?.complaintUrl && /^https:\/\//i.test(p.complaintUrl) ? `<a class="k-esc-item" href="${esc(p.complaintUrl)}" target="_blank" rel="noopener"><b>${esc(t('pl_complain', { body: p.body }))}</b><small>${esc(t('pl_complain_s'))}</small></a>` : ''}
+        ${p?.contacts?.length ? `<details class="k-acc-more">
+          <summary>${esc(t('pl_contacts', { body: p.body }))}</summary>
+          ${p.contacts.map(c => `<a class="k-esc-item" href="${c.wa ? 'https://wa.me/' + esc(c.wa) : 'tel:' + esc(c.tel)}"${c.wa ? ' target="_blank" rel="noopener"' : ''}><b>${esc(t('pl_c_' + c.kind))}</b><small>${esc(c.show)}</small></a>`).join('')}
+          ${p.address ? `<p class="k-acc-src">${esc(p.address)}</p>` : ''}
+          <p class="k-acc-src"><a href="${esc(p.contactsSource)}" target="_blank" rel="noopener">${esc(t('pl_c_source'))}</a></p>
+        </details>` : ''}
+        ${p && !p.isDistrict ? `<a class="k-esc-item" href="add-town.html?fix=${encodeURIComponent(p.slug)}"><b>${esc(t('pl_fix_border'))}</b>${p.status === 'provisional' ? `<small>${esc(t('pl_border_note'))}</small>` : ''}</a>` : ''}
+        <details class="k-acc-more">
+          <summary>${esc(t('acc_more'))}</summary>
+          ${renderEscalate(r)}
+        </details>
+        ${r.pending ? '' : `<div id="k-dockets">${renderDocketsHTML(r)}</div>`}
+      </div>
+    </div>`;
+}
+
+// The approved official for this post at this report's spot (kasa_officials), or null. Vacant posts have none.
+function officialFor(role, r){
+  const d = DISTRICT_OF(r);
+  if (!d) return null;
+  if (!addedRows[d]) addedIn(d);
+  return (addedRows[d] || []).find(o => o.role === role && (
+    (o.level === 'district' && !o.block && !o.gp) ||
+    (o.level === 'block' && !!r.block && o.block === r.block) ||
+    (o.level === 'gp' && role === 'pradhan' && !!r.body && o.gp === r.body))) || null;
+}
+
+function renderAccountability(r){
+  if (r.area === 'place') return renderPlaceAccountability(r);
+  const chain = chainFor(r);
+  const rural = r.area === 'rural';
+  const town2 = otherTown(r);
+  const w = state.wards[r.ward] || {};
+  const node = (role, i) => {
+    const o = officialFor(role, r);
+    return `
+    <button type="button" class="k-node" data-contact="role:${role}:${esc(r.id)}">
+      <span class="k-node-abbr">${esc(ROLE_ABBR[role])}</span>
+      <span class="k-node-text"><b>${esc(o ? o.name : t('role_' + role))}</b><small>${esc(o ? t('role_' + role) : roleSub(role, i, chain.nodes.length, r))}</small></span>
+    </button>`;
+  };
   const officersCol = [...chain.nodes].reverse().map((role, i, arr) => node(role, arr.length - 1 - i)).join('');
+  const councillor = rural ? '' : w.councillor_name
+    ? `<button type="button" class="k-node k-node-elected" data-contact="councillor:${r.ward}:${esc(r.id)}">
+         <span class="k-node-abbr">WC</span>
+         <span class="k-node-text"><b>${esc(w.councillor_name)}</b><small>${esc(t('acc_councillor'))}${w.party ? ' · ' + esc(w.party) : ''}</small></span></button>`
+    : `<div class="k-node k-node-vacant"><span class="k-node-abbr" aria-hidden="true">👤</span>
+         <span class="k-node-text"><b>${esc(t('acc_councillor'))}</b><small>${esc(r.ward ? t('acc_vacant') : t('acc_unknown'))}</small></span></div>`;
+  const reps = rural ? `<div class="k-acc-rural-note">${esc(t(town2 ? 'acc_town_reps' : 'acc_rural_reps'))}</div>` : ['mla', 'mp'].map(k => `
+    <button type="button" class="k-rep-chip" data-contact="rep:${k}:${esc(r.id)}">
+      ${repAvatar(REPS[k], 'k-rep-chip-av')}
+      <b>${esc(REPS[k].name)}</b><small><span class="k-party k-party-${esc(REPS[k].party.toLowerCase())}">${esc(REPS[k].party)}</span> · ${esc(k.toUpperCase())}</small>
+    </button>`).join('');
   return `
     <div class="k-acc">
       <div class="k-acc-label">Know your ward</div>
