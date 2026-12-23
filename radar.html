@@ -572,6 +572,16 @@
   $('rdPrintDossierBtn').addEventListener('click', function () { window.print(); });
 
   renderList();
+  fetch('data/radar-latest-report.json', { cache: 'no-store' })
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (data) {
+      if (data && Array.isArray(data.ranked_tenders) && data.ranked_tenders.length > 0) {
+        state.report = data;
+        state.selectedId = data.ranked_tenders[0].id;
+        renderList();
+      }
+    })
+    .catch(function () {});
 })();
 </script>
 </body>

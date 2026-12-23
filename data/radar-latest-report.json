@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "total_screened": 0,
+  "high_risk_count": 0,
+  "split_clusters": [],
+  "rotation_summary": [],
+  "entity_graph": {
+    "node_count": 0,
+    "edge_count": 0,
+    "edges": []
+  },
+  "ranked_tenders": [],
+  "generated_at": "2026-12-23T12:15:07Z",
+  "source_label": "Daily automated run (2026-12-23) · 0 live sources configured yet",
+  "fetch_log": [],
+  "feed_hash": "fbbe714d43d7356c9bef9631a2a5e5157c82ab983487565c34aefa4d9eb5f2ee"
+}

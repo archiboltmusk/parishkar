@@ -1,0 +1,57 @@
+name: Daily Public-Audit Radar
+
+# Runs every day at 01:30 UTC (07:00 IST) to ingest any configured public
+# non-CAPTCHA tender URLs (data/radar-sources.json) and saved exports in
+# data/radar-inbox/, compute factual 0-100 triage scores, write a SHA-256
+# snapshot manifest, and publish updated data/radar-latest-report.json.
+on:
+  schedule:
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: radar-daily
+  cancel-in-progress: false
+
+jobs:
+  radar-refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Run radar unit tests
+        run: python3 -m unittest tests/test_tender_parse.py tests/test_screen_tenders.py tests/test_radar_ingest.py tests/test_radar_anomaly.py tests/test_radar_safety.py tests/test_radar_dossier.py
+
+      - name: Run daily radar ingestion & anomaly scoring
+        run: python3 tools/radar_daily_fetch.py
+
+      - name: Verify snapshot manifest integrity
+        run: python3 -c "import json, pathlib, sys; sys.path.insert(0, 'tools'); import radar_safety as rs; m = json.loads(pathlib.Path('data/radar-latest-manifest.json').read_text()); res = rs.verify_snapshot_manifest(m, pathlib.Path('.')); assert res['ok'], res"
+
+      - name: Commit and deploy updated radar snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "parishkar-radar-bot"
+          git config user.email "parishkar-radar-bot@users.noreply.github.com"
+          git add data/radar-latest-report.json data/radar-latest-manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update daily Public-Audit Radar snapshot $(date -u +%F)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            gh workflow run github-pages.yml --ref main
+          else
+            echo "no radar changes"
+          fi

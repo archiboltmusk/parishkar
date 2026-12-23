@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "policy": "Single polite GET per URL; refuses CAPTCHAs and non-200 responses. Never invents data or labels unverified records as fraud.",
+  "inbox_dir": "data/radar-inbox",
+  "sources": []
+}
