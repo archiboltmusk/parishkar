@@ -15,11 +15,11 @@
   --status-danger: #B91C1C;
 
   /* Brand & Civic Accent (Single unified blue across all pages) */
-  --pk-accent: #1D4ED8;
-  --pk-accent-strong: #1E40AF;
-  --pk-accent-soft: rgba(29, 78, 216, 0.10);
-  --pk-cta-bg: #1D4ED8;
-  --pk-cta-solid: #1D4ED8;
+  --pk-accent: #DC2626;
+  --pk-accent-strong: #B91C1C;
+  --pk-accent-soft: rgba(220, 38, 38, 0.10);
+  --pk-cta-bg: #DC2626;
+  --pk-cta-solid: #DC2626;
 
   /* WCAG 2.1 AA High-Visibility Focus Ring */
   --pk-focus-ring: #FFDD00;
@@ -60,11 +60,11 @@
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
 
-  --pk-accent: #60A5FA;
-  --pk-accent-strong: #3B82F6;
-  --pk-accent-soft: rgba(96, 165, 250, 0.14);
-  --pk-cta-bg: #2563EB;
-  --pk-cta-solid: #2563EB;
+  --pk-accent: #F87171;
+  --pk-accent-strong: #EF4444;
+  --pk-accent-soft: rgba(248, 113, 113, 0.14);
+  --pk-cta-bg: #DC2626;
+  --pk-cta-solid: #DC2626;
 
   --pk-ok: #4ADE80;
   --pk-warn: #FBBF24;

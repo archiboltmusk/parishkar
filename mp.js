@@ -24,6 +24,7 @@
   if (!/^[a-z0-9-]+$/.test(state) || !/^[a-z0-9-]+$/.test(seatKey)) { fail('Pick an MP from the map to see their record.'); return; }
 
   var stateData = null;
+  var MP_PHOTOS = { 'west-bengal/purulia': 'reps/mp-jyotirmay-singh-mahato.webp', 'west-bengal/jhargram': 'reps/mp-kalipada-soren.webp' };
 
   body.addEventListener('click', function (e) {
     var b = e.target.closest('[data-more]');
@@ -92,7 +93,10 @@
     currentMpName = mp.name || 'MP profile';
     document.title = (mp.name ? mp.name + ' — ' : '') + 'MP profile — Parishkar';
     var h = '';
-    h += '<div class="mp-head"><div class="mp-av">' + esc(initials(mp.name)) + '</div><div>' +
+    var activeKey = (select && select.value) || seatKey;
+    var photoUrl = !s.vacant && MP_PHOTOS[state + '/' + activeKey];
+    var avHtml = photoUrl ? '<div class="mp-av has-photo"><img src="' + esc(photoUrl) + '" alt="' + esc(mp.name || '') + '" onerror="this.parentNode.className=\'mp-av\';this.parentNode.textContent=\'' + esc(initials(mp.name)) + '\';"></div>' : '<div class="mp-av">' + esc(initials(mp.name)) + '</div>';
+    h += '<div class="mp-head">' + avHtml + '<div>' +
       '<h1 class="mp-name">' + esc(s.vacant ? 'Seat vacant' : (mp.name || NR)) + '</h1>' +
       '<div class="mp-sub">' + (s.vacant ? 'Vacant since ' + esc(s.vacant) : 'MP · ' + esc(s.name) + ' (Lok Sabha) · ' + esc(mp.party || NR)) + '</div></div></div>';
     var center = s.center || [];

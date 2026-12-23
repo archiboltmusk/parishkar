@@ -54,7 +54,6 @@ body.ps-mounted > .mob-menu,
 body.ps-mounted > header.ad-header > a.ad-back,
 body.ps-mounted .ps-legacy-back,
 body.ps-mounted .legal-back,
-body.ps-mounted .mp-back,
 body.ps-mounted .pk-bottom-nav,
 body.ps-mounted .pk-subnav {
   display: none !important;
