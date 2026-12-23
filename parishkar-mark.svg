@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" role="img" aria-label="Parishkar Purulia">
+  <!-- Clean civic pin mark in restrained red (#DC2626) with crisp white inner ring -->
+  <path d="M18 3C11.373 3 6 8.373 6 15c0 8.25 12 18 12 18s12-9.75 12-18c0-6.627-5.373-12-12-12z" fill="#DC2626"/>
+  <circle cx="18" cy="15" r="5" fill="#FFFFFF"/>
+  <circle cx="18" cy="15" r="2.2" fill="#DC2626"/>
+</svg>
