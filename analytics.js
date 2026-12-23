@@ -384,22 +384,30 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
       'Nothing unresolved right now.');
   }
 
-  // Reports by complaint type and waste type, all reports on this page.
+  // Reports by complaint type (red bars) and waste type (sky-blue bars).
   function types(){
-    const group = (key, label) => {
+    const renderBars = (key, title, barColor) => {
       const m = new Map();
+      let total = 0;
       all.forEach(r => {
         const k = r[key]; if (k == null || k === '') return;
         const s = m.get(k) || { n: 0, open: 0, fixed: 0 };
-        s.n++; if (r.status !== 'resolved') s.open++; m.set(k, s);
+        s.n++; total++; if (r.status !== 'resolved') s.open++; m.set(k, s);
       });
       fixed.forEach(r => { const s = m.get(r[key]); if (s) s.fixed++; });
-      return table(`<th>${label}</th><th class="n">Reports</th><th class="n">Unresolved</th><th class="n">Verified fixed</th><th class="n">Share fixed</th>`,
-        [...m].sort((a, b) => b[1].n - a[1].n).map(([k, s]) => `<tr><td>${esc(key === 'category' ? cat(k) : k.replace(/_/g, ' '))}</td><td class="n">${s.n}</td><td class="n">${s.open}</td><td class="n">${s.fixed}</td><td class="n">${Math.round(100 * s.fixed / s.n)}%</td></tr>`),
-        'No reports yet.');
+      const rows = [...m].sort((a, b) => b[1].n - a[1].n);
+      if (!rows.length) return `<p class="an-empty">No ${esc(title.toLowerCase())} data recorded yet.</p>`;
+      return `<div class="nk-bar-group"><h3 class="nk-bar-title">${esc(title)}</h3><div class="nk-bar-list">${rows.map(([k, s]) => {
+        const pct = total ? (100 * s.n / total) : 0;
+        const label = key === 'category' ? cat(k) : k.replace(/_/g, ' ');
+        return `<div class="nk-bar-row">
+          <div class="nk-bar-meta"><span class="nk-bar-name">${esc(label)}</span><span class="nk-bar-val">${s.n.toLocaleString()} <small>(${pct.toFixed(1)}%)</small></span></div>
+          <div class="nk-bar-track"><i style="width:${Math.max(2, pct).toFixed(1)}%;background:${barColor}"></i></div>
+        </div>`;
+      }).join('')}</div></div>`;
     };
-    document.getElementById('an-types').innerHTML = group('category', 'Complaint type');
-    document.getElementById('an-waste').innerHTML = group('waste_type', 'Waste type');
+    document.getElementById('an-types').innerHTML = renderBars('category', 'Reports by complaint type', '#dc2626');
+    document.getElementById('an-waste').innerHTML = renderBars('waste_type', 'Reports by waste type', '#0ea5e9');
   }
 
   // Another district: its municipalities instead of Purulia's wards, blocks and seats; the

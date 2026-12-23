@@ -386,3 +386,125 @@ html[data-theme="dark"] .k-nav {
     font-variant-numeric: tabular-nums !important;
   }
 }
+
+/* --- NammaKasa top-to-bottom subpage polish (Analytics, Ward, Communities) --- */
+.an-title, .cm-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: #0f172a !important;
+}
+.an-title em, .cm-title em {
+  font-style: normal !important;
+  color: #0f172a !important;
+}
+.an-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: 14px !important;
+}
+.an-pill-btn, .an-pill-btn.is-sec {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+.an-pill-btn:hover, .an-pill-btn.is-sec:hover {
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
+}
+.an-card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03) !important;
+}
+.an-card h2 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: #0f172a !important;
+}
+
+/* Horizontal bar charts (complaint type = red, waste type = sky-blue) */
+.nk-bar-group { margin-top: 4px; }
+.nk-bar-title {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+.nk-bar-list { display: grid; gap: 11px; }
+.nk-bar-row { display: grid; gap: 5px; }
+.nk-bar-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.84rem;
+}
+.nk-bar-name { font-weight: 600; color: #1e293b; text-transform: capitalize; }
+.nk-bar-val {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #475569;
+  white-space: nowrap;
+}
+.nk-bar-val small { color: #94a3b8; font-weight: 500; }
+.nk-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+.nk-bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Two-column layout for Complaint type & Waste type on desktop */
+@media (min-width: 900px) {
+  #an-types-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 28px;
+    align-items: start;
+  }
+  #an-types-card > h2,
+  #an-types-card > .an-card-sub {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+}
+
+/* Communities cards polish */
+.cm-card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+.cm-pill, .cm-pill.is-sec {
+  border-radius: 999px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+}
+.cm-pill:hover, .cm-pill.is-sec:hover {
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
+}
+.cm-input:focus-visible, .cm-textarea:focus-visible, .cm-select:focus-visible,
+.cm-register:focus-visible, .cm-submit:focus-visible, .cm-cancel:focus-visible,
+.cm-pill:focus-visible, .an-range button:focus-visible, .an-sort select:focus-visible,
+.an-csv:focus-visible, .an-pill-btn:focus-visible {
+  outline: 2px solid #dc2626 !important;
+  outline-offset: 2px !important;
+}
