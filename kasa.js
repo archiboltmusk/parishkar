@@ -2048,9 +2048,11 @@ function renderAreaCard(){
   if (a.india) renderIndiaCard(el);
   else renderWbCard(el);
   const records = document.createElement('details');
+  records.className = 'k-area-more k-area-records';
   const summary = document.createElement('summary');
   summary.textContent = 'District figures & public records';
   const content = document.createElement('div');
+  content.className = 'k-area-records-body';
   records.append(summary, content);
   el.append(records);
   records.addEventListener('toggle', () => {
@@ -2103,15 +2105,29 @@ function renderWbCard(el){
       <span>${esc(t('wc_reported', { n: inside.length }))}</span>
       <span class="k-red">${esc(t('wc_open', { n: open }))}</span>
       <span class="k-green">${esc(t('wc_fixed', { n: fixed }))}</span>
-    </div>` : `<div class="k-ward-empty">${esc(t('ar_no_reports'))}</div>`}
+    </div>` : `<div class="k-ward-empty">${esc(!T && rural ? 'No rural reports here yet · Town reports are counted separately' : t('ar_no_reports'))}</div>`}
     <div class="k-area-leaders">
-      ${L?.ac ? row(t('ar_mla', { c: L.ac.name }), `<button type="button" class="k-area-rep" data-profile="${esc(acKey(L.acNo))}">${esc(L.ac.person)} →</button>`,
-                    [L.ac.party, ministerOf(L.acNo) && t('rep_rank_' + ministerOf(L.acNo).rank)].filter(Boolean).join(' · ')) : ''}
+      ${L?.ac ? `<button type="button" class="k-area-leader-card" data-profile="${esc(acKey(L.acNo))}">
+        <span class="k-area-leader-main">
+          <span class="k-area-role">${esc(t('ar_mla', { c: L.ac.name }))}</span>
+          <span class="k-area-who">${esc(L.ac.person)}</span>
+          <span class="k-area-leader-meta">${L.ac.party ? `<span class="k-area-party-pill">${esc(L.ac.party)}</span>` : ''}${ministerOf(L.acNo) ? `<span>${esc(t('rep_rank_' + ministerOf(L.acNo).rank))}</span>` : ''}</span>
+        </span>
+        <svg class="k-area-leader-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>` : ''}
       ${L?.pc ? (L.pc.vacant ? row(t('ar_mp', { c: L.pc.name }), `<a href="${esc(L.pc.vacant.source)}" target="_blank" rel="noopener">${esc(t('ar_vacant', { d: L.pc.vacant.since }))}</a>`)
-                            : row(t('ar_mp', { c: L.pc.name }), `<button type="button" class="k-area-rep" data-profile="${esc(pcKey(L.pcNo))}">${esc(L.pc.person)} →</button>`, t('ar_elected', { p: L.pc.party, y: 2024 }))) : ''}
+                            : `<button type="button" class="k-area-leader-card" data-profile="${esc(pcKey(L.pcNo))}">
+        <span class="k-area-leader-main">
+          <span class="k-area-role">${esc(t('ar_mp', { c: L.pc.name }))}</span>
+          <span class="k-area-who">${esc(L.pc.person)}</span>
+          <span class="k-area-leader-meta">${L.pc.party ? `<span class="k-area-party-pill">${esc(L.pc.party)}</span>` : ''}<span>Elected 2024</span></span>
+        </span>
+        <svg class="k-area-leader-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>`) : ''}
     </div>
-    <div class="k-ward-actions">
-      <button type="button" class="k-ward-filter" data-area-share>${esc(t('ar_share'))}</button>
+    <div class="k-ward-actions k-area-actions">
+      <button type="button" class="k-area-btn k-area-btn-primary" data-area-report>Report here</button>
+      <button type="button" class="k-area-btn k-area-btn-secondary" data-area-share>${esc(t('ar_share'))}</button>
     </div>
     <details class="k-area-more">
       <summary>${esc(t('ar_more'))}</summary>
@@ -2139,6 +2155,8 @@ function renderWbCard(el){
     ${T || a.level !== 'district' ? '' : `<div class="k-ward-note"><a href="add-town.html?district=${encodeURIComponent(district.properties.district)}">${esc(t('ar_add_town'))}</a></div>`}
     </details>`;
   el.querySelector('.k-area-add').onsubmit = e => { e.preventDefault(); sendOfficial(e.target); };
+  const repBtn = el.querySelector('[data-area-report]');
+  if (repBtn) repBtn.addEventListener('click', () => openReport());
 }
 
 // "Add who's responsible here": goes to the moderators with its source link; shows once approved.
