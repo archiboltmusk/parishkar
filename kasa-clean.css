@@ -704,3 +704,104 @@ html[data-theme="dark"] body[data-app-layout] .k-side-drawer {
     color: #dc2626 !important;
   }
 }
+
+/* --- NammaKasa Report Detail Slide-Out Panel (#k-sheet) --- */
+@media (min-width: 900px) {
+  body[data-app-layout] #k-sheet.k-sheet-modal {
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+  }
+  body[data-app-layout] #k-sheet .k-modal-backdrop {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    pointer-events: none !important;
+  }
+  body[data-app-layout] #k-sheet .k-modal-sheet.k-sheet {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 48px !important;
+    width: 372px !important;
+    max-width: calc(100vw - 48px) !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    border-right: 1px solid rgba(17, 24, 39, 0.1) !important;
+    box-shadow: 8px 0 30px rgba(17, 24, 39, 0.12) !important;
+    background: #ffffff !important;
+    pointer-events: auto !important;
+  }
+  body[data-app-layout] #k-sheet .k-modal-handle { display: none !important; }
+}
+
+/* White floating "I saw this too" pill on photo */
+body[data-app-layout] #k-sheet .k-saw-btn,
+body[data-app-layout] #k-sheet .k-photo-saw {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #dc2626 !important;
+  border: 1px solid rgba(17, 24, 39, 0.08) !important;
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.16) !important;
+  font-weight: 700 !important;
+}
+
+/* Calm compact Get directions button instead of loud full-width red wall */
+body[data-app-layout] #k-sheet .k-dir-btn,
+body[data-app-layout] #k-sheet a.k-dir,
+body[data-app-layout] #k-sheet [data-dir] {
+  background: #f8fafc !important;
+  color: #111827 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+body[data-app-layout] #k-sheet .k-dir-btn:hover,
+body[data-app-layout] #k-sheet a.k-dir:hover {
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
+}
+
+/* Clean sticky bottom bar: white outlined Flag button + green Verify Cleanup */
+body[data-app-layout] #k-sheet .k-sheet-foot {
+  background: #ffffff !important;
+  border-top: 1px solid rgba(17, 24, 39, 0.08) !important;
+}
+body[data-app-layout] #k-sheet .k-act-verify {
+  background: #16a34a !important;
+  border-color: #16a34a !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+}
+body[data-app-layout] #k-sheet .k-act-flag {
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  color: #374151 !important;
+  border-radius: 10px !important;
+}
+body[data-app-layout] #k-sheet .k-act-flag:hover {
+  border-color: #9ca3af !important;
+  color: #111827 !important;
+  background: #f9fafb !important;
+}
+
+/* Clean hairline KPI row inside report panel */
+body[data-app-layout] #k-sheet .k-cards {
+  border-top: 1px solid #e2e8f0 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: 12px 0 !important;
+  gap: 8px !important;
+}
+body[data-app-layout] #k-sheet .k-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 6px !important;
+}
+body[data-app-layout] #k-sheet .k-card-overdue b {
+  color: #dc2626 !important;
+}
