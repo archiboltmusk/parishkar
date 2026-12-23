@@ -1078,7 +1078,7 @@ body[data-app-layout] .k-nav-links,body[data-app-layout] .k-nav-right > .k-lang-
 
 /* ── Ligne claire: flat colour, one even ink line, no glows, gradients or drop shadows ── */
 :root{--line:color-mix(in srgb,var(--cream) 55%,transparent);}
-.k-social-dropdown,.k-ward-card,.k-still,.k-toast,.maplibregl-ctrl-group{box-shadow:none!important;border:1.5px solid var(--line)!important;}
+.k-social-dropdown,.k-ward-card,.k-still,.k-toast,.maplibregl-ctrl-group{box-shadow:0 8px 24px rgba(15,23,42,.10);border:1px solid var(--border);}
 .k-modal-sheet{box-shadow:none;border:1.5px solid var(--line);border-bottom:none;}
 .k-hero-cta,.k-map-report-btn,.k-map-report-btn:hover{box-shadow:none;transform:none;border:2px solid var(--cream);}
 .k-seen-btn,.k-slide-knob{box-shadow:none;border:1.5px solid var(--ink);}

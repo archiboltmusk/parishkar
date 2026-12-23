@@ -2183,7 +2183,9 @@ function renderWbCard(el){
   const a = state.area;
   const f = areaFeature(), { district, block, gp, town } = a.areas, T = a.level === 'town' ? f.properties : null;
   const inside = isDot(f) ? [] : primaries().filter(r => Number.isFinite(r.lat) && inBbox(f.bbox, [r.lng, r.lat]) && pointInPolygon([r.lng, r.lat], f.geometry));
-  const open = inside.filter(r => r.status !== 'resolved').length, fixed = inside.length - open;
+  const fixed = inside.filter(r => r.status === 'resolved').length;
+  const verifying = inside.filter(r => r.status === 'claimed').length;
+  const open = inside.length - fixed - verifying;
   const crumb = (lvl, g) => g ? `<button type="button" class="k-area-crumb${lvl === a.level ? ' on' : ''}" data-area-level="${lvl}">${esc(areaName(g))}</button>` : '';
   const sub = T ? t('ar_town_sub', { b: T.body, d: district.properties.district }) : a.level === 'gp' ? t('ar_gp_sub', { b: block?.properties.block || gp.properties.block, d: district.properties.district })
             : a.level === 'block' ? t('ar_block_sub', { d: district.properties.district }) : t('ar_district_sub');
@@ -2213,9 +2215,10 @@ function renderWbCard(el){
     <div class="k-area-crumbs">${(town ? [crumb('district', district), crumb('town', town)] : [crumb('district', district), crumb('block', block), crumb('gp', gp)]).filter(Boolean).join('<span aria-hidden="true">›</span>')}</div>
     <div class="k-ward-title">${esc(areaName(f))}</div>
     <div class="k-ward-sub">${esc(sub)}</div>
-    ${isDot(f) ? '' : inside.length ? `<div class="k-ward-nums">
+    ${isDot(f) ? '' : inside.length ? `<div class="k-area-spark" role="img" aria-label="${esc(`${open} unresolved, ${verifying} verifying, ${fixed} fixed`)}"><i class="is-open" style="width:${(open / inside.length * 100).toFixed(1)}%"></i><i class="is-verify" style="width:${(verifying / inside.length * 100).toFixed(1)}%"></i><i class="is-fixed" style="width:${(fixed / inside.length * 100).toFixed(1)}%"></i></div><div class="k-ward-nums">
       <span>${esc(t('wc_reported', { n: inside.length }))}</span>
       <span class="k-red">${esc(t('wc_open', { n: open }))}</span>
+      ${verifying ? `<span class="k-amber">${verifying} verifying</span>` : ''}
       <span class="k-green">${esc(t('wc_fixed', { n: fixed }))}</span>
     </div>` : `<div class="k-ward-empty">${esc(!T && rural ? 'No rural reports here yet · Town reports are counted separately' : t('ar_no_reports'))}</div>`}
     <div class="k-area-leaders">
@@ -8168,14 +8171,14 @@ init();
     const paths = items.map(it => {
       const open = rowsByWard.get(it.w)?.open || 0;
       const d = it.ringPaths.map(ring => ring.map(([x, y], i) => `${i ? 'L' : 'M'}${px(x)},${py(y)}`).join('') + 'Z').join(' ');
-      return `<a href="ward.html?ward=${it.w}" class="k-lb-poly"><title>Ward ${it.w}: ${open} open</title><path d="${d}" fill="${colorFor(open)}" stroke="#ffffff" stroke-width="0.9"/></a>`;
+      return `<a href="ward.html?ward=${it.w}" class="k-lb-poly" data-ward="${it.w}"><title>Ward ${it.w}: ${open} open</title><path d="${d}" fill="${colorFor(open)}" stroke="#ffffff" stroke-width="0.9"/></a>`;
     }).join('');
     const pins = items.map(it => {
       const rank = rankByWard.get(it.w);
       if (!rank || rank > 10) return '';
       const open = rowsByWard.get(it.w)?.open || 0;
       if (!open) return '';
-      return `<a href="ward.html?ward=${it.w}" class="k-lb-pin"><title>Rank #${rank} · Ward ${it.w} (${open} open)</title><circle cx="${px(it.cx)}" cy="${py(it.cy)}" r="8.5" fill="#ffffff" stroke="#111827" stroke-width="1.2"/><text x="${px(it.cx)}" y="${py(it.cy)}" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="800" fill="#111827">${rank}</text></a>`;
+      return `<a href="ward.html?ward=${it.w}" class="k-lb-pin" data-ward="${it.w}"><title>Rank #${rank} · Ward ${it.w} (${open} open)</title><circle cx="${px(it.cx)}" cy="${py(it.cy)}" r="8.5" fill="#ffffff" stroke="#111827" stroke-width="1.2"/><text x="${px(it.cx)}" y="${py(it.cy)}" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="800" fill="#111827">${rank}</text></a>`;
     }).join('');
     return `<svg class="k-lb-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Purulia wards ranked by open reports">${paths}${pins}</svg>`;
   }
@@ -8219,7 +8222,7 @@ init();
           const top3 = rank > 0 && rank <= 3 ? ' is-top3' : '';
           const cName = state.wards[row.ward]?.councillor_name || '';
           const sub = `${cName ? esc(cName) + ' · ' : ''}${row.total} report${row.total === 1 ? '' : 's'} · ${pct}% resolved`;
-          return `<a class="k-lb-row${top3}" href="ward.html?ward=${row.ward}">
+          return `<a class="k-lb-row${top3}" data-ward="${row.ward}" href="ward.html?ward=${row.ward}">
             <span class="k-lb-rank">${rank || '—'}</span>
             <span><div class="k-lb-name">Ward ${row.ward}</div><div class="k-lb-sub">${sub}</div></span>
             <span class="k-lb-count">${row.open}</span>
@@ -8292,6 +8295,26 @@ init();
         }, () => { nearBtn.disabled = false; nearLbl.textContent = 'Location off'; }, { timeout: 8000 });
       });
     }
+    const setHoverWard = (w, scrollRow) => {
+      bodyEl.querySelectorAll('.is-lb-hover').forEach(n => n.classList.remove('is-lb-hover'));
+      if (!w) return;
+      bodyEl.querySelectorAll(`[data-ward="${w}"]`).forEach(n => {
+        n.classList.add('is-lb-hover');
+        if (scrollRow && n.classList.contains('k-lb-row')){
+          try { n.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch {}
+        }
+      });
+    };
+    bodyEl.querySelectorAll('.k-lb-row[data-ward]').forEach(row => {
+      row.addEventListener('mouseenter', () => setHoverWard(row.dataset.ward, false));
+      row.addEventListener('mouseleave', () => setHoverWard(null, false));
+      row.addEventListener('focus', () => setHoverWard(row.dataset.ward, false));
+      row.addEventListener('blur', () => setHoverWard(null, false));
+    });
+    bodyEl.querySelectorAll('.k-lb-poly[data-ward], .k-lb-pin[data-ward]').forEach(el => {
+      el.addEventListener('mouseenter', () => setHoverWard(el.dataset.ward, true));
+      el.addEventListener('mouseleave', () => setHoverWard(null, false));
+    });
     footEl.innerHTML = `<a class="k-side-cta" href="ward.html">Open full ward dashboard →</a>`;
   }
 
