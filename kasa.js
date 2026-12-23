@@ -6996,6 +6996,7 @@ function wireUI(){
 
   document.getElementById('k-photo-btn').addEventListener('click', captureReportPhoto);
   document.getElementById('k-photo-file')?.addEventListener('change', e => handleReportFilePhoto(e.target.files?.[0]));
+  document.getElementById('k-phone-qr-btn')?.addEventListener('click', showPhoneRequired);
   document.getElementById('k-issue-search').addEventListener('input', renderIssues);
   document.getElementById('k-photo-more').addEventListener('click', captureExtraPhoto);
   document.getElementById('k-photo-extras').addEventListener('click', e => {
