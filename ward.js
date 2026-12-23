@@ -198,19 +198,31 @@
     if (area.kind === 'ward' && reps.mla){
       const xHandle = city.mlaTwitterHandle;
       cards.push({ name: reps.mla.name, role: 'MLA · Purulia', party: reps.mla.party, photo: reps.mla.photo, initials: reps.mla.initials || 'ML', link: xHandle ? `https://x.com/${encodeURIComponent(xHandle)}` : 'promises.html', linkText: xHandle ? `@${xHandle} ↗` : 'Promises →', ext: !!xHandle });
-    } else if (area.kind === 'block'){
-      const c = (city.constituencies || []).find(x => (x.blocks || []).includes(area.id));
-      if (c && c.mla) cards.push({ name: c.mla.name, role: `MLA · ${c.name}`, party: c.mla.party, initials: (c.mla.name || 'ML').split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase(), link: 'promises.html', linkText: 'Promises →' });
     }
-    if (reps.mp){
-      cards.push({ name: reps.mp.name, role: 'MP · Purulia (Lok Sabha)', party: reps.mp.party, photo: reps.mp.photo, initials: reps.mp.initials || 'MP', link: 'promises.html', linkText: 'MP record →' });
+    const blockSeat = area.kind === 'block' ? (city.constituencies || []).find(x => (x.blocks || []).includes(area.id)) : null;
+    if (area.kind === 'block' && blockSeat && blockSeat.mla){
+      cards.push({ name: blockSeat.mla.name, role: `MLA · ${blockSeat.name}`, party: blockSeat.mla.party, initials: (blockSeat.mla.name || 'ML').split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase(), link: 'promises.html', linkText: 'Promises →' });
+    }
+    const lsName = area.kind === 'block'
+      ? ((blockSeat && blockSeat.lokSabha) || (city.splitBlocks && city.splitBlocks[area.id] && city.splitBlocks[area.id].lokSabha) || 'Purulia')
+      : 'Purulia';
+    const lsEntry = city.lokSabha && city.lokSabha[lsName];
+    const mpObj = lsEntry && typeof lsEntry.mp === 'string' ? reps[lsEntry.mp] : (lsEntry && lsEntry.mp) || reps.mp;
+    if (mpObj){
+      const mpInit = mpObj.initials || (mpObj.name || 'MP').split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase();
+      cards.push({ name: mpObj.name, role: `MP · ${lsName} (Lok Sabha)`, party: mpObj.party, photo: mpObj.photo, photoCredit: mpObj.photoCredit, photoUrl: mpObj.photoUrl, initials: mpInit, link: 'promises.html', linkText: 'MP record →' });
     }
     const repHtml = cards.map(c => {
       const av = c.photo
         ? `<img class="wd-avatar" src="${esc(c.photo)}" alt="" loading="lazy">`
         : `<div class="wd-avatar wd-avatar-fallback" aria-hidden="true">${esc(c.initials)}</div>`;
       const target = c.ext ? ' target="_blank" rel="noopener"' : '';
-      return `<article class="wd-rcard">${av}<div class="wd-rcard-body"><div class="wd-rcard-name">${esc(c.name)}</div><div class="wd-rcard-meta">${esc(c.party || '')}${c.party ? ' · ' : ''}${esc(c.role)}</div><a class="wd-rcard-link" href="${esc(c.link)}"${target}>${esc(c.linkText)}</a></div></article>`;
+      const credit = c.photo && c.photoCredit
+        ? (c.photoUrl
+          ? `<div class="wd-rcard-meta" style="font-size:11px;opacity:0.8"><a href="${esc(c.photoUrl)}" target="_blank" rel="noopener">Photo: ${esc(c.photoCredit)}</a></div>`
+          : `<div class="wd-rcard-meta" style="font-size:11px;opacity:0.8">Photo: ${esc(c.photoCredit)}</div>`)
+        : '';
+      return `<article class="wd-rcard">${av}<div class="wd-rcard-body"><div class="wd-rcard-name">${esc(c.name)}</div><div class="wd-rcard-meta">${esc(c.party || '')}${c.party ? ' · ' : ''}${esc(c.role)}</div>${credit}<a class="wd-rcard-link" href="${esc(c.link)}"${target}>${esc(c.linkText)}</a></div></article>`;
     }).join('');
     const phone = city.municipalityPhone;
     const email = city.municipalityEmail;

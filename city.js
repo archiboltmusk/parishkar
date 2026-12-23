@@ -69,7 +69,7 @@ window.KASA_CITY = {
   lokSabha: {
     Purulia:  { mp: 'mp', mplads: { allocated: 147000000, recommended: 71300960, spent: 11711831, worksRecommended: 107, worksCompleted: 15, asOf: '2026-09-03',
                 url: 'https://empoweredindian.in/mplads/mps/shri-jyotirmay-singh-mahato-purulia-west-bengal-18th-lok-sabha' } },
-    Jhargram: { mp: { name: 'Kalipada Soren', party: 'AITC' }, mplads: { allocated: 147000000, recommended: 113497279, spent: 71784126, worksRecommended: 63, worksCompleted: 40, asOf: '2026-09-03',
+    Jhargram: { mp: { name: 'Kalipada Soren', party: 'AITC', initials: 'KS', photo: 'reps/mp-kalipada-soren.webp', photoCredit: 'ᱥᱟᱹᱜᱩᱱ ᱗ · CC BY-SA 4.0 · Wikimedia Commons', photoUrl: 'https://commons.wikimedia.org/wiki/File:%E1%B1%A0%E1%B1%B7%E1%B1%AE%E1%B1%A8%E1%B1%A3%E1%B1%9F%E1%B1%9E_%E1%B1%A5%E1%B1%9A%E1%B1%A8%E1%B1%AE%E1%B1%B1.jpg' }, mplads: { allocated: 147000000, recommended: 113497279, spent: 71784126, worksRecommended: 63, worksCompleted: 40, asOf: '2026-09-03',
                 url: 'https://empoweredindian.in/mplads/mps/kalipada-saren-jhargram-west-bengal-18th-lok-sabha' } },
     Bankura:  { mp: { name: 'Arup Chakraborty', party: 'AITC' }, mplads: { allocated: 147000000, recommended: 94625897, spent: 55795450, worksRecommended: 70, worksCompleted: 40, asOf: '2026-09-03',
                 url: 'https://empoweredindian.in/mplads/mps/arup-chakraborty-bankura-west-bengal-18th-lok-sabha' } }
