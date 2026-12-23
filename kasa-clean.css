@@ -1888,3 +1888,117 @@ html[data-theme="dark"] .k-lb-row.is-lb-hover {
 .k-ward-nums .k-amber { color: #b45309; font-weight: 600; }
 html[data-theme="dark"] .k-area-spark { background: rgba(255, 255, 255, 0.12); }
 html[data-theme="dark"] .k-ward-nums .k-amber { color: #fbbf24; }
+
+/* === Municipality Ward Councillors inside #k-area-card === */
+.k-counc-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.15rem;
+}
+.k-counc-search {
+  width: 100%;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 0.65rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #0f172a;
+  font: 500 0.78rem/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  outline: none;
+}
+.k-counc-search:focus {
+  border-color: #dc2626;
+  background: #ffffff;
+}
+.k-counc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-height: 220px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+}
+.k-counc-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.45rem;
+  border: 1px solid #f1f5f9;
+  border-radius: 9px;
+  background: #f8fafc;
+}
+.k-counc-row[hidden] { display: none; }
+.k-counc-ward {
+  flex: 0 0 34px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font: 700 0.68rem/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.k-counc-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  min-width: 0;
+}
+.k-counc-main b {
+  font: 600 0.78rem/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.k-counc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+.k-counc-date {
+  font: 500 0.64rem/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+.k-counc-note {
+  font: 500 0.7rem/1.35 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #92400e;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 0.35rem 0.5rem;
+}
+.k-counc-note a { color: #b45309; text-decoration: underline; }
+.k-counc-empty {
+  font: 500 0.74rem/1.35 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #64748b;
+  padding: 0.25rem 0;
+}
+.k-counc-src {
+  font: 500 0.66rem/1.3 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #64748b;
+}
+.k-counc-src a { color: #dc2626; text-decoration: none; }
+.k-counc-src a:hover { text-decoration: underline; }
+html[data-theme="dark"] .k-counc-search {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f4f4f5;
+}
+html[data-theme="dark"] .k-counc-row {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+html[data-theme="dark"] .k-counc-main b { color: #f4f4f5; }
+html[data-theme="dark"] .k-counc-note {
+  background: rgba(180, 83, 9, 0.18);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #fde68a;
+}

@@ -2169,6 +2169,53 @@ function renderAreaCard(){
   records.addEventListener('toggle', () => {
     if (records.open && !content.childElementCount) intelligence?.evidence(a.india ? null : a.areas?.district?.properties?.slug, content);
   });
+  const activeTown = !a.india && a.level === 'town' ? a.areas?.town?.properties : null;
+  if (activeTown && activeTown.wards !== 0){
+    const cDet = document.createElement('details');
+    cDet.className = 'k-area-more k-area-councillors';
+    const cSum = document.createElement('summary');
+    cSum.textContent = activeTown.wards ? `Ward councillors (${activeTown.wards})` : 'Ward councillors';
+    const cBody = document.createElement('div');
+    cBody.className = 'k-counc-wrap';
+    cBody.innerHTML = '<div class="k-counc-empty">Loading ward councillors…</div>';
+    cDet.append(cSum, cBody);
+    records.before(cDet);
+    const slug = activeTown.slug;
+    const renderInto = data => {
+      if (!cDet.isConnected) return;
+      if (!data || !data.wards || !Object.keys(data.wards).length){
+        cSum.textContent = 'Ward councillors';
+        cBody.innerHTML = '<div class="k-counc-empty">No ward councillor list on record yet from the State Election Commission portal.</div>';
+        return;
+      }
+      const entries = Object.entries(data.wards).sort((x, y) => Number(x[0]) - Number(y[0]));
+      cSum.textContent = `Ward councillors (${entries.length}${activeTown.wards && entries.length < activeTown.wards ? '/' + activeTown.wards : ''})`;
+      const note = data.board?.dissolved
+        ? `<div class="k-counc-note">Board dissolved (${esc(data.board.dissolved)}) · showing last elected councillors${data.board.sourceUrl ? ` · <a href="${esc(data.board.sourceUrl)}" target="_blank" rel="noopener">Source</a>` : ''}</div>`
+        : '';
+      const rowsHtml = entries.map(([wNo, info]) => {
+        const name = esc(info?.councillor || 'Not on record');
+        const party = info?.party ? `<span class="k-area-party-pill">${esc(info.party)}</span>` : '';
+        const res = info?.result ? `<span class="k-counc-date">${esc(info.result)}</span>` : '';
+        return `<div class="k-counc-row" data-counc-q="${esc((wNo + ' ' + (info?.councillor || '') + ' ' + (info?.party || '')).toLowerCase())}">
+          <span class="k-counc-ward">W${esc(wNo)}</span>
+          <span class="k-counc-main"><b>${name}</b><span class="k-counc-meta">${party}${res}</span></span>
+        </div>`;
+      }).join('');
+      const src = data.sourceUrl
+        ? `<div class="k-counc-src">Source: <a href="${esc(data.sourceUrl)}" target="_blank" rel="noopener">${esc(data.source || 'West Bengal SEC')}</a>${data.checked ? ` · checked ${esc(data.checked)}` : ''}</div>`
+        : '';
+      cBody.innerHTML = `${note}<input type="search" class="k-counc-search" placeholder="Find ward # or councillor name" aria-label="Filter ward councillors" autocomplete="off"><div class="k-counc-list">${rowsHtml}</div>${src}`;
+      const inp = cBody.querySelector('.k-counc-search');
+      inp?.addEventListener('input', () => {
+        const q = inp.value.trim().toLowerCase().replace(/^ward\s*/, '');
+        cBody.querySelectorAll('.k-counc-row').forEach(r => {
+          r.hidden = !!q && !r.dataset.councQ.includes(q);
+        });
+      });
+    };
+    loadTownCouncillors(slug).then(renderInto);
+  }
   el.hidden = false;
   const f = areaFeature();
   if (!mainMap.getSource('area-sel')){
@@ -2554,6 +2601,22 @@ function renderWardCard(){
    tools/build-wb-councillors.py), fetched once; false once we know there is none. */
 const placeCouncillors = {};
 const councillorsUrl = p => p?.councillors || (p?.slug && !p.isDistrict && !p.isState ? `places/councillors/${p.slug}.json` : null);
+function loadTownCouncillors(slug){
+  if (!slug) return Promise.resolve(null);
+  if (slug in placeCouncillors){
+    const v = placeCouncillors[slug];
+    if (v && typeof v.then === 'function') return v;
+    return Promise.resolve(v || null);
+  }
+  const url = slug === 'kolkata' ? 'places/kolkata_councillors.json' : `places/councillors/${slug}.json`;
+  const p = fetch(url).then(r => r.ok ? r.json() : null).then(j => {
+    placeCouncillors[slug] = j || false;
+    return j || null;
+  }).catch(() => { placeCouncillors[slug] = false; return null; });
+  placeCouncillors[slug] = p;
+  return p;
+}
+
 function councillorsOf(slug){
   const url = councillorsUrl(window.KasaPlaces?.bySlug(slug));
   if (!url) return null;
