@@ -2884,6 +2884,22 @@ function renderSheet(){
 
     ${renderStatusPanel(r)}
     ${renderRating(r)}
+    ${!r.pending && r.status !== 'resolved' && isOverdue(r) ? `
+    <div class="nk-overdue-card">
+      <div class="nk-overdue-title">${days} days open</div>
+      <p class="nk-overdue-sub">It’s past its ${r.slaDays}-day target. Posting it publicly puts it in front of officials and your neighbours.</p>
+      <div class="nk-overdue-btns">
+        <a class="nk-btn-x" href="https://x.com/intent/tweet?text=${encodeURIComponent(`${place} (${placeLabel(r)}) — open for ${days} days on Parishkar Purulia. ${location.origin}${location.pathname}?report=${r.id}`)}" target="_blank" rel="noopener">𝕏 Post on X</a>
+        <a class="nk-btn-esc" href="${r.ward ? `ward.html?ward=${encodeURIComponent(r.ward)}` : 'escalate.html'}">↗ Escalate</a>
+      </div>
+      ${STATE_HELPLINE ? `<div class="nk-overdue-help">Or call the helpline <a href="tel:+91${esc(STATE_HELPLINE)}">${esc(CITY.stateHelplineDisplay || STATE_HELPLINE)}</a></div>` : ''}
+    </div>` : ''}
+    ${!r.pending && r.status !== 'resolved' ? `
+    <a class="nk-letter-card" href="${r.ward ? `ward.html?ward=${encodeURIComponent(r.ward)}` : 'rti-letter.html'}">
+      <span class="nk-letter-ico" aria-hidden="true">➤</span>
+      <span class="nk-letter-copy"><b>Write a formal complaint letter</b><small>Ready to send to the responsible office, with full report details.</small></span>
+      <span class="nk-letter-chev" aria-hidden="true">›</span>
+    </a>` : ''}
     <div id="k-replies">${renderRepliesHTML(r)}</div>
     ${renderAccountability(r)}
     <div id="k-timeline">${renderTimelineHTML(r)}</div>`;
@@ -3026,90 +3042,25 @@ document.addEventListener('input', e => {
    Its officers and representatives are not on record here, so none are shown. */
 function renderPlaceAccountability(r){
   const p = window.KasaPlaces?.bySlug(r.place);
+  const officersCol = [...chain.nodes].reverse().map((role, i, arr) => node(role, arr.length - 1 - i)).join('');
   return `
     <div class="k-acc">
-      <div class="k-acc-label">${esc(t('acc_title'))}</div>
-      <div class="k-tree">
-        <div class="k-tree-root"><small>${esc(t('acc_your_ward'))}</small><b>${esc(placeLabel(r))}</b></div>
-        ${p?.isDistrict || !p?.body ? `<div class="k-node k-node-vacant"><span class="k-node-abbr">🏛</span>
-          <span class="k-node-text"><b>${esc(t('pl_incharge_unknown'))}</b></span></div>
-          <a class="k-esc-item" href="add-town.html${p?.isDistrict ? '?district=' + encodeURIComponent(p.name) : ''}"><b>${esc(t('pl_add_town'))}</b></a>`
-        : `<div class="k-node k-node-vacant"><span class="k-node-abbr">🏛</span>
-          <span class="k-node-text"><b>${esc(p.body)}</b><small>${esc(t('pl_officers_unknown'))}</small></span></div>`}
-        ${(() => { const c = r.placeWard && councillorOf(r.place, r.placeWard); return c ? `<div class="k-node k-node-elected"><span class="k-node-abbr">🗳</span>
-          <span class="k-node-text"><b>${esc(c.councillor)}</b><small>${esc(t('pw_councillor_of', { n: r.placeWard }))}${c.party ? ' · ' + esc(c.party) : ''} · <a href="${esc(c.src.sourceUrl)}" target="_blank" rel="noopener">${esc(t('pw_source'))}</a></small></span></div>` : ''; })()}
-        ${p?.incharge ? `<div class="k-node"><span class="k-node-abbr">🧹</span>
-          <span class="k-node-text"><b>${esc(p.incharge)}</b><small>${esc(t('pl_incharge'))}${p.inchargeSource ? ': ' + esc(p.inchargeSource) : ''}</small></span></div>` : ''}
-        ${p?.complaintUrl && /^https:\/\//i.test(p.complaintUrl) ? `<a class="k-esc-item" href="${esc(p.complaintUrl)}" target="_blank" rel="noopener"><b>${esc(t('pl_complain', { body: p.body }))}</b><small>${esc(t('pl_complain_s'))}</small></a>` : ''}
-        ${p?.contacts?.length ? `<details class="k-acc-more">
-          <summary>${esc(t('pl_contacts', { body: p.body }))}</summary>
-          ${p.contacts.map(c => `<a class="k-esc-item" href="${c.wa ? 'https://wa.me/' + esc(c.wa) : 'tel:' + esc(c.tel)}"${c.wa ? ' target="_blank" rel="noopener"' : ''}><b>${esc(t('pl_c_' + c.kind))}</b><small>${esc(c.show)}</small></a>`).join('')}
-          ${p.address ? `<p class="k-acc-src">${esc(p.address)}</p>` : ''}
-          <p class="k-acc-src"><a href="${esc(p.contactsSource)}" target="_blank" rel="noopener">${esc(t('pl_c_source'))}</a></p>
-        </details>` : ''}
-        ${p && !p.isDistrict ? `<a class="k-esc-item" href="add-town.html?fix=${encodeURIComponent(p.slug)}"><b>${esc(t('pl_fix_border'))}</b>${p.status === 'provisional' ? `<small>${esc(t('pl_border_note'))}</small>` : ''}</a>` : ''}
-        <details class="k-acc-more">
-          <summary>${esc(t('acc_more'))}</summary>
-          ${renderEscalate(r)}
-        </details>
-        ${r.pending ? '' : `<div id="k-dockets">${renderDocketsHTML(r)}</div>`}
-      </div>
-    </div>`;
-}
-
-// The approved official for this post at this report's spot (kasa_officials), or null. Vacant posts have none.
-function officialFor(role, r){
-  const d = DISTRICT_OF(r);
-  if (!d) return null;
-  if (!addedRows[d]) addedIn(d);
-  return (addedRows[d] || []).find(o => o.role === role && (
-    (o.level === 'district' && !o.block && !o.gp) ||
-    (o.level === 'block' && !!r.block && o.block === r.block) ||
-    (o.level === 'gp' && role === 'pradhan' && !!r.body && o.gp === r.body))) || null;
-}
-
-function renderAccountability(r){
-  if (r.area === 'place') return renderPlaceAccountability(r);
-  const chain = chainFor(r);
-  const rural = r.area === 'rural';
-  const town2 = otherTown(r);
-  const w = state.wards[r.ward] || {};
-  const node = (role, i) => {
-    const o = officialFor(role, r);
-    return `
-    <button type="button" class="k-node" data-contact="role:${role}:${esc(r.id)}">
-      <span class="k-node-abbr">${esc(ROLE_ABBR[role])}</span>
-      <span class="k-node-text"><b>${esc(o ? o.name : t('role_' + role))}</b><small>${esc(o ? t('role_' + role) : roleSub(role, i, chain.nodes.length, r))}</small></span>
-    </button>`; };
-  // The tree shows two people: who fixes it first, and who you elected. Everyone above
-  // them, the reps and the escalation routes sit behind one tap.
-  const [first, ...above] = chain.nodes;
-  const councillor = rural ? '' : w.councillor_name
-    ? `<button type="button" class="k-node k-node-elected" data-contact="councillor:${r.ward}:${esc(r.id)}">
-         <span class="k-node-abbr">WC</span>
-         <span class="k-node-text"><b>${esc(w.councillor_name)}</b><small>${esc(t('acc_councillor'))}${w.party ? ' · ' + esc(w.party) : ''}</small></span></button>`
-    : `<div class="k-node k-node-vacant"><span class="k-node-abbr">⚠</span>
-         <span class="k-node-text"><b>${esc(t('acc_councillor'))}</b><small>${esc(r.ward ? t('acc_vacant') : t('acc_unknown'))}</small></span></div>`;
-  // Named MLA/MP cards are for Purulia town's seat; villages belong to several assembly seats.
-  const reps = rural ? `<div class="k-acc-rural-note">${esc(t(town2 ? 'acc_town_reps' : 'acc_rural_reps'))}</div>` : ['mla', 'mp'].map(k => `
-    <button type="button" class="k-rep-chip" data-contact="rep:${k}:${esc(r.id)}">
-      ${repAvatar(REPS[k], 'k-rep-chip-av')}
-      <b>${esc(REPS[k].name)}</b><small><span class="k-party k-party-${esc(REPS[k].party.toLowerCase())}">${esc(REPS[k].party)}</span> · ${esc(k.toUpperCase())}</small>
-    </button>`).join('');
-  return `
-    <div class="k-acc">
-      <div class="k-acc-label">${esc(t('acc_title'))}</div>
-      <div class="k-tree">
-        <div class="k-tree-root"><small>${esc(t(town2 ? 'acc_your_town' : rural ? (r.body ? 'acc_your_gp' : 'acc_your_block') : 'acc_your_ward'))}</small><b>${esc(placeLabel(r))}</b></div>
-        <div class="k-tree-fork${councillor ? '' : ' k-tree-fork-one'}">
-          <div class="k-tree-branch">${first ? node(first, 0) : ''}</div>
-          ${councillor ? `<div class="k-tree-branch">${councillor}</div>` : ''}
+      <div class="k-acc-label">Know your ward</div>
+      <div class="k-tree nk-org-card">
+        <div class="k-tree-root nk-org-root"><small>${esc(t(town2 ? 'acc_your_town' : rural ? (r.body ? 'acc_your_gp' : 'acc_your_block') : 'acc_your_ward'))}</small><b>${esc(placeLabel(r))}</b></div>
+        <div class="nk-org-curve" aria-hidden="true"><svg viewBox="0 0 240 28" preserveAspectRatio="none"><path d="M120 0 C120 14, 60 12, 60 28 M120 0 C120 14, 180 12, 180 28" fill="none" stroke="#93a4f7" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="nk-org-cols${councillor ? '' : ' is-one'}">
+          <div class="nk-org-col">
+            <div class="nk-org-col-h">Officers</div>
+            <div class="nk-org-stack">${officersCol}</div>
+          </div>
+          ${councillor ? `<div class="nk-org-col">
+            <div class="nk-org-col-h">Elected</div>
+            <div class="nk-org-stack">${councillor}</div>
+          </div>` : ''}
         </div>
-        <div class="k-acc-hint">${esc(t('acc_tap'))}</div>
-        ${above.length ? `<div class="k-acc-reps-label">${esc(t('acc_escalate_chain'))}</div>
-        <div class="k-acc-above k-acc-vline">${above.map((role, i) => node(role, i + 1)).join('')}</div>` : ''}
         ${chain.note ? `<div class="k-tree-note">${esc(t(chain.note))}</div>` : ''}
-        ${rural ? '' : `<div class="k-acc-reps-label">${esc(t('acc_reps'))}</div>`}
+        ${rural ? '' : `<div class="k-acc-reps-label">Elected representatives for this ward</div>`}
         <div class="k-acc-reps">${reps}</div>
         ${rural ? '' : `<a class="k-acc-money" href="municipality.html">${esc(t('wc_money'))}</a>`}
         <details class="k-acc-more">
