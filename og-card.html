@@ -4,24 +4,29 @@
 <script src="theme-init.js"></script>
 <meta charset="UTF-8">
 <title>Parishkar Bengal — OG Card (1200×630)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1D70B8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%231D70B8' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%231D70B8' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%231D70B8'/%3E%3C/svg%3E">
 <!-- Source of og-bengal.jpg (link preview image). Render at 1200×630, e.g. Playwright
      page.setViewportSize({width:1200,height:630}) + screenshot({type:'jpeg',quality:85}).
      Map: district outlines from places/wb_districts.geojson, simplified. -->
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;0,800;1,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;background:#0C0A05;color:#F0E6D0;font-family:'EB Garamond',serif;position:relative}
-.glow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 25% 40%,rgba(221,51,51,.13),transparent 60%),radial-gradient(ellipse 50% 60% at 85% 60%,rgba(36,61,28,.30),transparent 60%)}
-.frame{position:absolute;inset:22px;border:1px solid rgba(221,51,51,.2)}
+body{width:1200px;height:630px;overflow:hidden;background:#0B1120;color:#F8FAFC;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;position:relative}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 24% 40%,rgba(29,112,184,.28),transparent 62%),radial-gradient(ellipse 52% 64% at 84% 58%,rgba(96,165,250,.18),transparent 62%)}
+.frame{position:absolute;inset:22px;border:1px solid rgba(148,163,184,.24);border-radius:16px;background:rgba(15,23,42,.36);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .left{position:absolute;left:70px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center}
-.kicker{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:rgba(221,51,51,.85);margin-bottom:22px}
-h1{font-size:112px;font-weight:800;line-height:.9;letter-spacing:-.01em}
-h1 em{display:block;font-style:italic;font-weight:700;color:#DD3333}
-.sub{font-size:38px;font-weight:500;margin-top:30px;line-height:1.15}
-.facts{font-family:'DM Mono',monospace;font-size:17px;color:rgba(240,230,208,.72);margin-top:26px;line-height:1.7}
-.facts b{color:#DD3333;font-weight:500}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#60A5FA;margin-bottom:22px}
+h1{font-size:104px;font-weight:800;line-height:.94;letter-spacing:-.03em;color:#F8FAFC}
+h1 em{display:block;font-style:italic;font-weight:700;color:#60A5FA}
+.sub{font-size:34px;font-weight:600;margin-top:28px;line-height:1.2;color:#E2E8F0}
+.facts{font-family:'JetBrains Mono',monospace;font-size:16px;color:rgba(226,232,240,.82);margin-top:26px;line-height:1.75}
+.facts b{color:#60A5FA;font-weight:500}
 .map{position:absolute;right:70px;top:55px;height:520px}
-.map path{fill:rgba(221,51,51,.10);stroke:#DD3333;stroke-width:1.3;stroke-linejoin:round}
+.map path{fill:rgba(96,165,250,.14);stroke:#60A5FA;stroke-width:1.4;stroke-linejoin:round}
 </style>
 </head>
 <body>
