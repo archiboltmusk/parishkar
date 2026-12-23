@@ -13,7 +13,7 @@
 <style>
   body { background: var(--bg-canvas, #FAFAF7); color: var(--text-primary, #111827); font-family: var(--pk-font-sans); line-height: 1.55; }
   .rd-wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 88px; }
-  .rd-kicker { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-primary, #1D4ED8); margin: 0 0 8px; }
+  .rd-kicker { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-primary, #DC2626); margin: 0 0 8px; }
   .rd-h1 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.14; margin: 0 0 10px; font-weight: 800; }
   .rd-sub { font-size: 1rem; color: var(--text-secondary, #374151); margin: 0 0 18px; max-width: 76ch; }
   .rd-banner { border: 1px solid #93C5FD; background: #EFF6FF; color: #1E3A8A; border-radius: 12px; padding: 11px 14px; font-size: 12.5px; margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
@@ -29,10 +29,10 @@
   .rd-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .rd-input, .rd-select, .rd-textarea { border: 1px solid var(--border, #D1D5DB); border-radius: 9px; padding: 8px 11px; font-size: 13.5px; background: var(--bg-canvas, #FAFAF7); color: var(--text-primary, #111827); font-family: inherit; box-sizing: border-box; }
   .rd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 9px; padding: 8px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; border: 1px solid var(--border, #D1D5DB); background: var(--bg-surface, #FFFFFF); color: var(--text-primary, #111827); text-decoration: none; }
-  .rd-btn-primary { background: var(--accent-primary, #1D4ED8); border-color: var(--accent-primary, #1D4ED8); color: #FFFFFF; }
+  .rd-btn-primary { background: var(--accent-primary, #DC2626); border-color: var(--accent-primary, #DC2626); color: #FFFFFF; }
   .rd-list { display: flex; flex-direction: column; gap: 10px; }
   .rd-item { text-align: left; width: 100%; border: 1px solid var(--border, #D1D5DB); border-radius: 12px; padding: 12px 14px; background: var(--bg-canvas, #FAFAF7); cursor: pointer; transition: border-color .15s; }
-  .rd-item[aria-current="true"] { border-color: var(--accent-primary, #1D4ED8); box-shadow: 0 0 0 2px rgba(29,78,216,0.16); background: var(--bg-surface, #FFFFFF); }
+  .rd-item[aria-current="true"] { border-color: var(--accent-primary, #DC2626); box-shadow: 0 0 0 2px rgba(29,78,216,0.16); background: var(--bg-surface, #FFFFFF); }
   .rd-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .rd-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; font-family: 'JetBrains Mono', ui-monospace, monospace; color: #FFFFFF; white-space: nowrap; }
   .rd-b-high { background: #B91C1C; }
@@ -43,7 +43,7 @@
   .rd-flag { font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, monospace; padding: 3px 8px; border-radius: 6px; background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
   .rd-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--border, #D1D5DB); margin-bottom: 14px; gap: 4px; }
   .rd-tab { border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 9px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; color: var(--text-secondary, #374151); }
-  .rd-tab[aria-selected="true"] { border-bottom-color: var(--accent-primary, #1D4ED8); color: var(--accent-primary, #1D4ED8); }
+  .rd-tab[aria-selected="true"] { border-bottom-color: var(--accent-primary, #DC2626); color: var(--accent-primary, #DC2626); }
   .rd-hidden { display: none !important; }
   .rd-pre { white-space: pre-wrap; background: var(--bg-canvas, #FAFAF7); border: 1px solid var(--border, #D1D5DB); border-radius: 10px; padding: 13px; font-size: 12px; line-height: 1.5; margin: 0; font-family: inherit; max-height: 440px; overflow-y: auto; }
   .rd-box { background: var(--bg-canvas, #FAFAF7); border: 1px solid var(--border, #D1D5DB); border-radius: 12px; padding: 13px; margin-bottom: 12px; }
@@ -61,6 +61,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="subpages-clean.css">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
 </head>
 <body>
 <main id="main-content" class="rd-wrap">
@@ -409,7 +410,7 @@
     ctx.fillStyle = high ? '#FEF2F2' : '#EFF6FF'; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = high ? '#FCA5A5' : '#93C5FD'; ctx.lineWidth = 8;
     ctx.fillRect(64, 64, W - 128, H - 128); ctx.strokeRect(64, 64, W - 128, H - 128);
-    ctx.fillStyle = high ? '#B91C1C' : '#1D4ED8'; ctx.fillRect(64, 64, W - 128, 22);
+    ctx.fillStyle = high ? '#B91C1C' : '#DC2626'; ctx.fillRect(64, 64, W - 128, 22);
     ctx.font = '800 26px system-ui, sans-serif'; ctx.fillText('PARISHKAR PUBLIC-AUDIT RADAR', 112, 160);
     ctx.fillStyle = '#111827'; ctx.font = '800 46px system-ui, sans-serif';
     ctx.fillText('Triage Score: ' + r.triage_score + '/100', 112, 240);
@@ -427,7 +428,7 @@
     fl.forEach(function (item, idx) {
       ctx.fillText('• ' + String(item).slice(0, 54), 144, 548 + idx * 52);
     });
-    ctx.fillStyle = '#1D4ED8'; ctx.font = '700 22px system-ui, sans-serif';
+    ctx.fillStyle = '#DC2626'; ctx.font = '700 22px system-ui, sans-serif';
     ctx.fillText('Record-based triage for Section 6(1) RTI & site verification.', 112, 920);
   }
 

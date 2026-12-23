@@ -658,3 +658,12 @@ html[data-theme="dark"] .k-nav {
   border-color: #dc2626 !important;
   color: #dc2626 !important;
 }
+
+/* Unified SVG brand mark across all public subpages */
+.k-mark-svg {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  vertical-align: middle;
+}

@@ -13,7 +13,7 @@
 <style>
   body { background: var(--bg-canvas, #FAFAF7); color: var(--text-primary, #111827); font-family: var(--pk-font-sans); line-height: 1.55; }
   .sc-wrap { max-width: 1120px; margin: 0 auto; padding: 24px 18px 88px; }
-  .sc-kicker { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-primary, #1D4ED8); margin: 0 0 8px; }
+  .sc-kicker { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-primary, #DC2626); margin: 0 0 8px; }
   .sc-h1 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.14; margin: 0 0 10px; font-weight: 800; }
   .sc-sub { font-size: 1rem; color: var(--text-secondary, #374151); margin: 0 0 20px; max-width: 72ch; }
   .sc-section { background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border, #D1D5DB); border-radius: 16px; padding: 20px; margin-bottom: 22px; }
@@ -21,7 +21,7 @@
   .sc-section-head h2 { margin: 0; font-size: 1.2rem; font-weight: 800; }
   .sc-demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 16px; }
   .sc-demo-btn { text-align: left; border-radius: 12px; padding: 11px 12px; border: 1px solid var(--border, #D1D5DB); background: var(--bg-canvas, #FAFAF7); cursor: pointer; transition: border-color .15s, transform .12s; }
-  .sc-demo-btn:hover { border-color: var(--accent-primary, #1D4ED8); transform: translateY(-1px); }
+  .sc-demo-btn:hover { border-color: var(--accent-primary, #DC2626); transform: translateY(-1px); }
   .sc-demo-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
   .sc-demo-desc { font-size: 12px; color: var(--text-secondary, #374151); margin: 0; }
   .sc-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; align-items: start; }
@@ -38,7 +38,7 @@
   .sc-drop input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
   .sc-drop img { max-height: 150px; max-width: 100%; border-radius: 8px; border: 1px solid var(--border, #D1D5DB); }
   .sc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 9px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid var(--border, #D1D5DB); background: var(--bg-surface, #FFFFFF); color: var(--text-primary, #111827); text-decoration: none; }
-  .sc-btn-primary { background: var(--accent-primary, #1D4ED8); border-color: var(--accent-primary, #1D4ED8); color: #FFFFFF; }
+  .sc-btn-primary { background: var(--accent-primary, #DC2626); border-color: var(--accent-primary, #DC2626); color: #FFFFFF; }
   .sc-btn-block { width: 100%; }
   .sc-summary-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12.5px; padding: 9px 12px; border-radius: 10px; background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border, #D1D5DB); margin-bottom: 12px; }
   .sc-verdict { border-radius: 14px; border: 2px solid var(--border, #D1D5DB); padding: 16px; margin-bottom: 14px; }
@@ -58,7 +58,7 @@
   .sc-law-note { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.85); border: 1px solid rgba(0,0,0,0.08); font-size: 12px; color: #1F2937; }
   .sc-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--border, #D1D5DB); background: var(--bg-canvas, #FAFAF7); border-radius: 14px 14px 0 0; overflow: hidden; }
   .sc-tab { flex: 1 1 auto; border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 11px 12px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text-secondary, #374151); }
-  .sc-tab[aria-selected="true"] { border-bottom-color: var(--accent-primary, #1D4ED8); color: var(--accent-primary, #1D4ED8); background: var(--bg-surface, #FFFFFF); }
+  .sc-tab[aria-selected="true"] { border-bottom-color: var(--accent-primary, #DC2626); color: var(--accent-primary, #DC2626); background: var(--bg-surface, #FFFFFF); }
   .sc-tab-wrap { border: 1px solid var(--border, #D1D5DB); border-radius: 14px; background: var(--bg-surface, #FFFFFF); }
   .sc-tab-panel { padding: 16px; }
   .sc-hidden { display: none !important; }
@@ -70,10 +70,10 @@
   .sc-canvas-wrap canvas { width: 100%; max-width: 340px; height: auto; border-radius: 10px; border: 1px solid var(--border, #D1D5DB); }
   .sc-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
   .sc-chip { border: 1px solid var(--border, #D1D5DB); background: var(--bg-canvas, #FAFAF7); color: var(--text-primary, #111827); border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-  .sc-chip[aria-pressed="true"] { background: var(--accent-primary, #1D4ED8); border-color: var(--accent-primary, #1D4ED8); color: #FFFFFF; }
+  .sc-chip[aria-pressed="true"] { background: var(--accent-primary, #DC2626); border-color: var(--accent-primary, #DC2626); color: #FFFFFF; }
   .sc-scam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
   .sc-scam-card { border: 1px solid var(--border, #D1D5DB); border-radius: 14px; padding: 16px; background: var(--bg-canvas, #FAFAF7); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-  .sc-scam-tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-primary, #1D4ED8); }
+  .sc-scam-tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-primary, #DC2626); }
   .sc-scam-card h3 { margin: 4px 0 6px; font-size: 1.02rem; }
   .sc-scam-card p { margin: 0 0 8px; font-size: 0.88rem; color: var(--text-secondary, #374151); }
   .sc-scam-rule { font-size: 12px; padding: 8px 10px; border-radius: 8px; background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border, #D1D5DB); }
@@ -91,6 +91,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="subpages-clean.css">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
 </head>
 <body>
 <main id="main-content" class="sc-wrap">
@@ -138,7 +139,7 @@
       <div class="sc-card no-print">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <strong style="font-size:14px;">1. Receipt Photo &amp; Details</strong>
-          <button type="button" id="scResetBtn" style="border:0;background:transparent;font-size:12px;font-weight:700;color:var(--accent-primary,#1D4ED8);cursor:pointer;text-decoration:underline;">Clear</button>
+          <button type="button" id="scResetBtn" style="border:0;background:transparent;font-size:12px;font-weight:700;color:var(--accent-primary,#DC2626);cursor:pointer;text-decoration:underline;">Clear</button>
         </div>
 
         <div class="sc-drop">
@@ -156,7 +157,7 @@
         </div>
 
         <details style="margin-bottom:12px;border:1px solid var(--border,#D1D5DB);border-radius:10px;padding:8px 10px;background:var(--bg-surface,#FFFFFF);">
-          <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--accent-primary,#1D4ED8);">⚡ Paste SMS / E-Bill Text to Auto-Extract</summary>
+          <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--accent-primary,#DC2626);">⚡ Paste SMS / E-Bill Text to Auto-Extract</summary>
           <div style="margin-top:8px;">
             <textarea id="scRawText" rows="3" class="sc-textarea" placeholder="Paste receipt text containing GSTIN, Subtotal, CGST, SGST..."></textarea>
             <button type="button" id="scExtractBtn" class="sc-btn sc-btn-primary sc-btn-block" style="margin-top:6px;">Extract GSTIN &amp; Amounts</button>
@@ -181,7 +182,7 @@
           <div class="sc-field">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <label for="scGstin">15-Digit GSTIN on Bill</label>
-              <button type="button" id="scCopyGstinBtn" style="border:0;background:transparent;font-size:11.5px;font-weight:700;color:var(--accent-primary,#1D4ED8);cursor:pointer;">Copy GSTIN</button>
+              <button type="button" id="scCopyGstinBtn" style="border:0;background:transparent;font-size:11.5px;font-weight:700;color:var(--accent-primary,#DC2626);cursor:pointer;">Copy GSTIN</button>
             </div>
             <input id="scGstin" type="text" maxlength="15" class="sc-input sc-mono" style="text-transform:uppercase;letter-spacing:.05em;" placeholder="19AABCS1429B1ZR">
             <div id="scGstinStatus" style="margin-top:5px;font-size:11.5px;"></div>
@@ -398,7 +399,7 @@
           <h3>1. Administrative Discretion Hides Manipulation</h3>
           <p>Every signature, DSC timestamp, and stamp looks compliant. Rejecting an honest L1 bidder over a missing stamp is defended as "administrative discretion," and cartel deals rarely leave a written trail.</p>
         </div>
-        <div class="sc-scam-rule"><strong>Citizen counter:</strong> Request signed Technical Evaluation Committee (TEC) rejection minutes via <a href="rti-letter.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">RTI Section 6(1)</a> to expose arbitrary disqualifications.</div>
+        <div class="sc-scam-rule"><strong>Citizen counter:</strong> Request signed Technical Evaluation Committee (TEC) rejection minutes via <a href="rti-letter.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">RTI Section 6(1)</a> to expose arbitrary disqualifications.</div>
       </article>
       <article class="sc-scam-card">
         <div>
@@ -406,7 +407,7 @@
           <h3>2. Auditors Arrive Years Late (And Check Paper, Not Roads)</h3>
           <p>CAG and state audits typically inspect files 2–3 years after funds are spent—long after monsoon rains erase substandard roads or fogging logs—and audit reports have no police powers to prosecute.</p>
         </div>
-        <div class="sc-scam-rule"><strong>Citizen counter:</strong> Capture live, geotagged, timestamped photos during construction and the Defect Liability Period on <a href="kasa.html#report" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">Parishkar Map</a> before physical proof disappears.</div>
+        <div class="sc-scam-rule"><strong>Citizen counter:</strong> Capture live, geotagged, timestamped photos during construction and the Defect Liability Period on <a href="kasa.html#report" style="color:var(--accent-primary,#DC2626);font-weight:700;">Parishkar Map</a> before physical proof disappears.</div>
       </article>
       <article class="sc-scam-card">
         <div>
@@ -414,7 +415,7 @@
           <h3>3. "No Financial Loss" &amp; Re-Registered Relatives</h3>
           <p>Vigilance cases demand proof of criminal intent (mens rea) plus actual loss. Even if blacklisted, the same operators register a fresh proprietorship under a relative's name for the next tender cycle.</p>
         </div>
-        <div class="sc-scam-rule"><strong>Citizen counter:</strong> Track contractor names, addresses, and repeat work-order defects publicly on <a href="works.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">Public Works</a> so patterns survive shell rebranding.</div>
+        <div class="sc-scam-rule"><strong>Citizen counter:</strong> Track contractor names, addresses, and repeat work-order defects publicly on <a href="works.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">Public Works</a> so patterns survive shell rebranding.</div>
       </article>
       <article class="sc-scam-card">
         <div>
@@ -422,7 +423,7 @@
           <h3>4. Retaliation Against Complainants &amp; Prosecution Shields</h3>
           <p>Losing local bidders fear informal blacklisting; honest officials risk punitive transfers; and prosecuting serving officials requires prior government sanction under anti-corruption laws.</p>
         </div>
-        <div class="sc-scam-rule"><strong>Citizen counter:</strong> Shift evidence from private whispers to public, verifiable records (<a href="rti-vault.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">RTI Vault</a> + <a href="open-data.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">Open Data</a>) so no single whistleblower carries the risk alone.</div>
+        <div class="sc-scam-rule"><strong>Citizen counter:</strong> Shift evidence from private whispers to public, verifiable records (<a href="rti-vault.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">RTI Vault</a> + <a href="open-data.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">Open Data</a>) so no single whistleblower carries the risk alone.</div>
       </article>
       <article class="sc-scam-card">
         <div>
@@ -430,7 +431,7 @@
           <h3>5. Fragmented, Unsearchable PDF Portals</h3>
           <p>Tenders are scattered across state portals, municipal websites, and scanned PDFs—letting contractors split tenders, reuse certificates, or rotate bids across offices without triggering any automated alarm.</p>
         </div>
-        <div class="sc-scam-rule"><strong>Citizen counter:</strong> Normalize ward works, MPLADS/MLA funds, and RTI replies into one searchable civic record across <a href="works.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">Works</a> and <a href="mlalad.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">Funds</a>.</div>
+        <div class="sc-scam-rule"><strong>Citizen counter:</strong> Normalize ward works, MPLADS/MLA funds, and RTI replies into one searchable civic record across <a href="works.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">Works</a> and <a href="mlalad.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">Funds</a>.</div>
       </article>
     </div>
   </section>
@@ -455,7 +456,7 @@
           <h3>Public Works &amp; Forged Bank Guarantee Scams</h3>
           <p>Contractors win PWD, NHAI, and municipal tenders using forged bank guarantees, fake FDRs, and fabricated experience certificates—often with quiet sign-off—while delivering substandard roads and drains.</p>
         </div>
-        <div class="sc-scam-rule"><strong>Audit lever:</strong> Verify Bank Guarantee confirmation letters &amp; Measurement Books via <a href="rti-letter.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">RTI Sec 6(1)</a>; log road defects on <a href="kasa.html#report" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">Parishkar Map</a>.</div>
+        <div class="sc-scam-rule"><strong>Audit lever:</strong> Verify Bank Guarantee confirmation letters &amp; Measurement Books via <a href="rti-letter.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">RTI Sec 6(1)</a>; log road defects on <a href="kasa.html#report" style="color:var(--accent-primary,#DC2626);font-weight:700;">Parishkar Map</a>.</div>
       </article>
       <article class="sc-scam-card">
         <div>
@@ -487,7 +488,7 @@
           <h3>Tender Cartels &amp; "Single-Vendor" Design</h3>
           <p>Departments write hyper-narrow technical criteria so only one favored bidder qualifies, or split works just below open-tender limits to bypass competitive bidding.</p>
         </div>
-        <div class="sc-scam-rule"><strong>Audit lever:</strong> Inspect same-ward work clusters on <a href="works.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">Public Works</a> and screen bids using the 5-layer detection checklist below.</div>
+        <div class="sc-scam-rule"><strong>Audit lever:</strong> Inspect same-ward work clusters on <a href="works.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">Public Works</a> and screen bids using the 5-layer detection checklist below.</div>
       </article>
       <article class="sc-scam-card">
         <div>
@@ -511,7 +512,7 @@
           <h3>Fake GST Invoicing &amp; Input Tax Credit (ITC) Rings</h3>
           <p>Networks register paper-only shell firms using stolen or rented KYC documents to issue fake invoices and claim billions in ITC refunds without moving physical goods.</p>
         </div>
-        <div class="sc-scam-rule"><strong>Audit lever:</strong> Verify GSTIN status via <a href="#billscan" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">BillScan above</a>; report fake billing rings to DGGI / CBIC (1800-103-4786).</div>
+        <div class="sc-scam-rule"><strong>Audit lever:</strong> Verify GSTIN status via <a href="#billscan" style="color:var(--accent-primary,#DC2626);font-weight:700;">BillScan above</a>; report fake billing rings to DGGI / CBIC (1800-103-4786).</div>
       </article>
       <article class="sc-scam-card">
         <div>
@@ -527,7 +528,7 @@
           <h3>Cost-Overrun &amp; "Change Order" Inflation</h3>
           <p>Large infrastructure projects are awarded at artificially low estimates, then stalled for years while repeated "unforeseen" budget revisions double or triple the final taxpayer bill.</p>
         </div>
-        <div class="sc-scam-rule"><strong>Audit lever:</strong> Compare original sanctioned ECV against revised estimates and CAG State Finance Audit Reports on <a href="accountability.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">Sector Radar</a>.</div>
+        <div class="sc-scam-rule"><strong>Audit lever:</strong> Compare original sanctioned ECV against revised estimates and CAG State Finance Audit Reports on <a href="accountability.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">Sector Radar</a>.</div>
       </article>
     </div>
   </section>
@@ -626,7 +627,7 @@
         <div>
           <span class="sc-scam-tag">5 · CLOSING THE GAP</span>
           <h3>Why Public Citizen Records Are Essential</h3>
-          <p>Between "this looks irregular" and a court-surviving FIR lies an evidence gap. Open, timestamped civic logs (<a href="kasa.html#report" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">Parishkar Map</a>), <a href="rti-vault.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">RTI Vault</a> replies, and public <a href="works.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">Works</a> tracking build the documentary trail that local accountability depends on.</p>
+          <p>Between "this looks irregular" and a court-surviving FIR lies an evidence gap. Open, timestamped civic logs (<a href="kasa.html#report" style="color:var(--accent-primary,#DC2626);font-weight:700;">Parishkar Map</a>), <a href="rti-vault.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">RTI Vault</a> replies, and public <a href="works.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">Works</a> tracking build the documentary trail that local accountability depends on.</p>
         </div>
       </article>
     </div>
@@ -649,7 +650,7 @@
       <li class="sc-card">
         <span class="sc-scam-tag">STAGE 1 · RAW FEEDS</span>
         <h3 style="margin:6px 0;font-size:.98rem;">Plug Into Public Government Portals</h3>
-        <p style="margin:0 0 8px;font-size:.84rem;color:var(--text-secondary,#374151);">Combine e-procurement portals (CPPP, GeM, wbtenders.gov.in), CAG audits, MCA21 company filings, ECI Form 26 affidavits (<a href="mp.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">MP &amp; MLA</a>), and ground-level civic reports.</p>
+        <p style="margin:0 0 8px;font-size:.84rem;color:var(--text-secondary,#374151);">Combine e-procurement portals (CPPP, GeM, wbtenders.gov.in), CAG audits, MCA21 company filings, ECI Form 26 affidavits (<a href="mp.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">MP &amp; MLA</a>), and ground-level civic reports.</p>
       </li>
       <li class="sc-card">
         <span class="sc-scam-tag">STAGE 2 · EXTRACTION</span>
@@ -664,7 +665,7 @@
       <li class="sc-card">
         <span class="sc-scam-tag">STAGE 4 · TRIAGE &amp; GROUND CHECK</span>
         <h3 style="margin:6px 0;font-size:.98rem;">0–100 Anomaly Rank + Field Verification</h3>
-        <p style="margin:0 0 8px;font-size:.84rem;color:var(--text-secondary,#374151);">Publish purely factual triage scores (never unverified accusations), then trigger targeted <a href="rti-letter.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">RTI requests</a> and geotagged photo checks on <a href="kasa.html#report" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">Parishkar Map</a>.</p>
+        <p style="margin:0 0 8px;font-size:.84rem;color:var(--text-secondary,#374151);">Publish purely factual triage scores (never unverified accusations), then trigger targeted <a href="rti-letter.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">RTI requests</a> and geotagged photo checks on <a href="kasa.html#report" style="color:var(--accent-primary,#DC2626);font-weight:700;">Parishkar Map</a>.</p>
       </li>
     </ol>
   </section>
@@ -715,7 +716,7 @@
         <div>
           <span class="sc-scam-tag">5 · WHERE IT MOVED</span>
           <h3>Reader-Funded Newsrooms &amp; Open Civic Trackers</h3>
-          <p>Deep accountability work has migrated to subscriber-funded digital desks, RTI-driven reporters, and open-source citizen platforms like <a href="index.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">Parishkar</a>—zero government ads, zero party funding, and public verifiable records.</p>
+          <p>Deep accountability work has migrated to subscriber-funded digital desks, RTI-driven reporters, and open-source citizen platforms like <a href="index.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">Parishkar</a>—zero government ads, zero party funding, and public verifiable records.</p>
         </div>
       </article>
     </div>
@@ -958,7 +959,7 @@ Mobile/Email (optional): [Your Phone / Email]</pre>
           <h3>Decentralized Citizen Verification</h3>
           <p>Closes the paper-vs-reality gap through three tools: (1) geo-mapped ward dashboards surfacing the top 5 highest-scoring local contracts, (2) quick resident ground-check photo tasks, and (3) one-click pre-filled Section 6(1) RTI generators.</p>
         </div>
-        <div class="sc-scam-rule"><strong>Live on Parishkar:</strong> <a href="kasa.html#report" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">Geo-Map Report</a> · <a href="works.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">Works Tracker</a> · <a href="rti-letter.html" style="color:var(--accent-primary,#1D4ED8);font-weight:700;">RTI Builder</a></div>
+        <div class="sc-scam-rule"><strong>Live on Parishkar:</strong> <a href="kasa.html#report" style="color:var(--accent-primary,#DC2626);font-weight:700;">Geo-Map Report</a> · <a href="works.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">Works Tracker</a> · <a href="rti-letter.html" style="color:var(--accent-primary,#DC2626);font-weight:700;">RTI Builder</a></div>
       </article>
 
       <article class="sc-scam-card">
@@ -1330,7 +1331,7 @@ Mobile/Email (optional): [Your Phone / Email]</pre>
     });
     ctx.fillStyle = '#374151'; ctx.font = '600 24px system-ui, sans-serif';
     ctx.fillText('Section 10(4) CGST Act: Composition dealers cannot collect GST.', 112, 855);
-    ctx.fillStyle = '#1D4ED8'; ctx.font = '800 26px system-ui, sans-serif';
+    ctx.fillStyle = '#DC2626'; ctx.font = '800 26px system-ui, sans-serif';
     ctx.fillText('Parishkar · BillScan Citizen Verification', 112, 950);
   }
 
@@ -1407,7 +1408,7 @@ Mobile/Email (optional): [Your Phone / Email]</pre>
     $('scScamGrid').innerHTML = list.map(function (s) {
       return '<article class="sc-scam-card">' +
         '<div><span class="sc-scam-tag">' + esc(s.tag) + '</span><h3>' + esc(s.title) + '</h3><p>' + esc(s.how) + '</p></div>' +
-        '<div class="sc-scam-rule"><strong>Rule:</strong> ' + esc(s.law) + '<br><strong style="color:var(--accent-primary,#1D4ED8);">Action:</strong> ' + esc(s.action) + '</div>' +
+        '<div class="sc-scam-rule"><strong>Rule:</strong> ' + esc(s.law) + '<br><strong style="color:var(--accent-primary,#DC2626);">Action:</strong> ' + esc(s.action) + '</div>' +
       '</article>';
     }).join('');
   }

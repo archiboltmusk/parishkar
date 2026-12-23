@@ -14,18 +14,18 @@
   body { background: var(--bg-canvas, #FAFAF7); color: var(--text-primary, #111827); font-family: var(--pk-font-sans); line-height: 1.55; }
   .hiw-wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 84px; }
   .hiw-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-  .hiw-kicker { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-primary, #1D4ED8); margin: 0 0 8px; }
+  .hiw-kicker { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-primary, #DC2626); margin: 0 0 8px; }
   .hiw-h1 { font-size: clamp(1.75rem, 3.6vw, 2.45rem); line-height: 1.15; margin: 0 0 10px; font-weight: 800; color: var(--text-primary, #111827); }
   .hiw-sub { font-size: 1.02rem; color: var(--text-secondary, #374151); margin: 0; max-width: 64ch; }
   .hiw-lang { display: inline-flex; border: 1px solid var(--border, #D1D5DB); border-radius: 999px; overflow: hidden; background: var(--bg-surface, #FFFFFF); }
   .hiw-lang button { border: 0; background: transparent; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text-secondary, #374151); }
-  .hiw-lang button[aria-pressed="true"] { background: var(--accent-primary, #1D4ED8); color: #FFFFFF; }
+  .hiw-lang button[aria-pressed="true"] { background: var(--accent-primary, #DC2626); color: #FFFFFF; }
   .hiw-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 22px 0 30px; }
   .hiw-step { background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border, #D1D5DB); border-radius: 14px; padding: 18px 16px; position: relative; }
-  .hiw-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; background: var(--accent-primary, #1D4ED8); color: #FFFFFF; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .hiw-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; background: var(--accent-primary, #DC2626); color: #FFFFFF; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
   .hiw-step h2 { font-size: 1.02rem; margin: 0 0 6px; color: var(--text-primary, #111827); }
   .hiw-step p { font-size: 0.9rem; margin: 0 0 10px; color: var(--text-secondary, #374151); }
-  .hiw-pill { display: inline-block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(29,78,216,0.09); color: var(--accent-primary, #1D4ED8); }
+  .hiw-pill { display: inline-block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(29,78,216,0.09); color: var(--accent-primary, #DC2626); }
   .hiw-panel { background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border, #D1D5DB); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
   .hiw-panel h2 { font-size: 1.15rem; margin: 0 0 10px; }
   .hiw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
@@ -34,7 +34,7 @@
   .hiw-card span { font-size: 0.88rem; color: var(--text-secondary, #374151); }
   .hiw-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
   .hiw-btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none; border: 1px solid var(--border, #D1D5DB); color: var(--text-primary, #111827); background: var(--bg-surface, #FFFFFF); }
-  .hiw-btn-primary { background: var(--accent-primary, #1D4ED8); border-color: var(--accent-primary, #1D4ED8); color: #FFFFFF; }
+  .hiw-btn-primary { background: var(--accent-primary, #DC2626); border-color: var(--accent-primary, #DC2626); color: #FFFFFF; }
   [data-theme="dark"] .hiw-step, [data-theme="dark"] .hiw-panel, [data-theme="dark"] .hiw-lang, [data-theme="dark"] .hiw-btn { background: #141923; border-color: rgba(255,255,255,0.14); color: #F1F5F9; }
   [data-theme="dark"] .hiw-card { background: #0D1117; border-color: rgba(255,255,255,0.12); }
   [data-theme="dark"] .hiw-sub, [data-theme="dark"] .hiw-step p, [data-theme="dark"] .hiw-card span { color: #CBD5E1; }
@@ -44,6 +44,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="subpages-clean.css">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
 </head>
 <body>
 <main id="main-content" class="hiw-wrap">
