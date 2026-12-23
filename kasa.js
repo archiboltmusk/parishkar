@@ -2182,6 +2182,100 @@ function renderAreaCard(){
   records.addEventListener('toggle', () => {
     if (records.open && !content.childElementCount) intelligence?.evidence(a.india ? null : a.areas?.district?.properties?.slug, content);
   });
+  const wbcsDistSlug = !a.india ? (a.areas?.district?.properties?.slug || '') : '';
+  if (wbcsDistSlug){
+    const wbcsDet = document.createElement('details');
+    wbcsDet.className = 'k-area-more k-area-wbcs';
+    const wbcsSum = document.createElement('summary');
+    wbcsSum.textContent = 'Administrative officers (WBCS / IAS)';
+    const wbcsBody = document.createElement('div');
+    wbcsBody.className = 'k-wbcs-wrap';
+    wbcsBody.innerHTML = '<div class="k-counc-empty">Loading administrative officers…</div>';
+    wbcsDet.append(wbcsSum, wbcsBody);
+    records.before(wbcsDet);
+    const blockLabel = (a.level === 'block' || a.level === 'gp')
+      ? (a.areas?.block?.properties?.block || a.areas?.gp?.properties?.block || '')
+      : '';
+    const normKey = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+    const targetBlockNorm = normKey(blockLabel);
+    const jobOrder = ['dm', 'adm', 'sdo', 'bdo', 'eo', 'dy_magistrate', 'other'];
+    const jobLabels = {
+      dm: 'District Magistrate',
+      adm: 'Additional District Magistrates',
+      sdo: 'Sub-Divisional Officers',
+      bdo: 'Block Development Officers',
+      eo: 'Executive Officers',
+      dy_magistrate: 'Deputy Magistrates & Collectors',
+      other: 'Other Officers'
+    };
+    loadWbcsOfficers().then(data => {
+      if (!wbcsDet.isConnected) return;
+      const dObj = data?.districts?.[wbcsDistSlug];
+      const list = dObj?.officers || [];
+      if (!list.length){
+        wbcsDet.hidden = true;
+        return;
+      }
+      const wbcsCount = list.filter(o => o.cadre && /wbcs/i.test(o.cadre)).length;
+      wbcsSum.textContent = `Administrative officers (${list.length}${wbcsCount ? ` · ${wbcsCount} WBCS` : ''})`;
+      const isMatchedBdo = o => !!targetBlockNorm && o.job === 'bdo' && (normKey(o.designation).includes(targetBlockNorm) || normKey(o.office).includes(targetBlockNorm));
+      const matched = targetBlockNorm ? list.filter(isMatchedBdo) : [];
+      const rowHtml = (o, highlighted) => {
+        const primaryPhone = o.phone ? String(o.phone).split('/')[0].trim() : '';
+        const telHref = primaryPhone ? primaryPhone.replace(/[^\d+]/g, '') : '';
+        const cadreCls = o.cadre && /wbcs/i.test(o.cadre) ? 'is-wbcs' : o.cadre && /ias/i.test(o.cadre) ? 'is-ias' : '';
+        const cadrePill = o.cadre ? `<span class="k-wbcs-cadre ${cadreCls}">${esc(o.cadre)}</span>` : '';
+        const matchBadge = highlighted ? '<span class="k-wbcs-match">This block</span>' : '';
+        const actions = [
+          primaryPhone ? `<a class="k-counc-call" href="tel:${esc(telHref)}" aria-label="Call ${esc(o.name)}">Call</a><button type="button" class="k-counc-copy" data-copy-phone="${esc(primaryPhone)}" title="Copy ${esc(primaryPhone)}" aria-label="Copy phone number">Copy</button>` : '',
+          o.email ? `<a class="k-counc-copy" href="mailto:${esc(o.email)}">Email</a>` : ''
+        ].filter(Boolean).join('');
+        const officeLine = o.office ? `<div class="k-wbcs-office">${esc(o.office)}</div>` : '';
+        const q = esc([o.name, o.designation, o.cadre, o.job, o.phone, o.email, o.office].filter(Boolean).join(' ').toLowerCase());
+        return `<div class="k-wbcs-row${highlighted ? ' is-match' : ''}" data-wbcs-q="${q}" data-wbcs-job="${esc(o.job || 'other')}">
+          <div class="k-wbcs-top"><b>${esc(o.name || 'Not listed')}</b>${cadrePill}${matchBadge}</div>
+          <div class="k-wbcs-desig">${esc(o.designation || '')}</div>
+          ${officeLine}
+          ${actions ? `<div class="k-counc-actions k-wbcs-actions">${actions}</div>` : ''}
+        </div>`;
+      };
+      const groupsHtml = [];
+      if (matched.length){
+        groupsHtml.push(`<div class="k-wbcs-group" data-wbcs-group="match"><div class="k-wbcs-group-h">Matched for ${esc(blockLabel)}</div>${matched.map(o => rowHtml(o, true)).join('')}</div>`);
+      }
+      for (const j of jobOrder){
+        const items = list.filter(o => (o.job || 'other') === j && !matched.includes(o));
+        if (!items.length) continue;
+        groupsHtml.push(`<div class="k-wbcs-group" data-wbcs-group="${esc(j)}"><div class="k-wbcs-group-h">${esc(jobLabels[j] || j)} (${items.length})</div>${items.map(o => rowHtml(o, false)).join('')}</div>`);
+      }
+      const srcHtml = dObj?.sourceUrl
+        ? `<div class="k-counc-src">Source: <a href="${esc(dObj.sourceUrl)}" target="_blank" rel="noopener">District Who's Who</a>${data.checked ? ` · checked ${esc(data.checked)}` : ''}</div>`
+        : '';
+      wbcsBody.innerHTML = `<input type="search" class="k-counc-search k-wbcs-search" placeholder="Find officer, role, cadre or phone" aria-label="Filter administrative officers" autocomplete="off"><div class="k-wbcs-list">${groupsHtml.join('')}</div>${srcHtml}`;
+      const inp = wbcsBody.querySelector('.k-wbcs-search');
+      inp?.addEventListener('input', () => {
+        const q = inp.value.trim().toLowerCase();
+        wbcsBody.querySelectorAll('.k-wbcs-group').forEach(grp => {
+          let any = false;
+          grp.querySelectorAll('.k-wbcs-row').forEach(row => {
+            const hide = !!q && !row.dataset.wbcsQ.includes(q);
+            row.hidden = hide;
+            if (!hide) any = true;
+          });
+          grp.hidden = !any;
+        });
+      });
+      wbcsBody.querySelectorAll('[data-copy-phone]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ph = btn.dataset.copyPhone;
+          navigator.clipboard?.writeText(ph).then(() => {
+            btn.textContent = 'Copied';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+          }).catch(() => {});
+        });
+      });
+    });
+  }
   const activeTown = !a.india && a.level === 'town' ? a.areas?.town?.properties : null;
   if (activeTown){
     const slug = activeTown.slug;
@@ -2790,6 +2884,14 @@ function loadUlbExecutives(){
     ulbExecutivesPromise = fetch('places/wb_ulb_executives.json').then(r => r.ok ? r.json() : null).catch(() => null);
   }
   return ulbExecutivesPromise;
+}
+
+let wbcsOfficersPromise = null;
+function loadWbcsOfficers(){
+  if (!wbcsOfficersPromise){
+    wbcsOfficersPromise = fetch('places/wb_wbcs_officers.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  }
+  return wbcsOfficersPromise;
 }
 
 function loadTownCouncillors(slug){
