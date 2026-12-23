@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Public-Audit Radar &amp; Citizen Verification — Parishkar</title>
+<meta name="description" content="Decentralized 5-layer citizen OSINT &amp; public-audit radar: inspect explainable tender anomaly scores, run client-side EXIF-scrubbed ground checks, generate pre-filled Section 6(1) RTIs, and export defamation-safe evidence dossiers.">
+<meta name="theme-color" content="#1D4ED8">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="page-kit.css">
+<link rel="stylesheet" href="site-shell.css">
+<style>
+  body { background: var(--bg-canvas, #FAFAF7); color: var(--text-primary, #111827); font-family: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif; line-height: 1.55; }
+  .rd-wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 88px; }
+  .rd-kicker { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-primary, #1D4ED8); margin: 0 0 8px; }
+  .rd-h1 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.14; margin: 0 0 10px; font-weight: 800; }
+  .rd-sub { font-size: 1rem; color: var(--text-secondary, #374151); margin: 0 0 18px; max-width: 76ch; }
+  .rd-banner { border: 1px solid #93C5FD; background: #EFF6FF; color: #1E3A8A; border-radius: 12px; padding: 11px 14px; font-size: 12.5px; margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .rd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .rd-kpi { background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border, #D1D5DB); border-radius: 14px; padding: 14px 16px; }
+  .rd-kpi small { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-secondary, #374151); }
+  .rd-kpi strong { font-size: 1.6rem; font-family: 'JetBrains Mono', ui-monospace, monospace; display: block; margin-top: 4px; }
+  .rd-grid { display: grid; grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr); gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .rd-grid { grid-template-columns: 1fr; } }
+  .rd-section { background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border, #D1D5DB); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+  .rd-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .rd-head h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+  .rd-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .rd-input, .rd-select, .rd-textarea { border: 1px solid var(--border, #D1D5DB); border-radius: 9px; padding: 8px 11px; font-size: 13.5px; background: var(--bg-canvas, #FAFAF7); color: var(--text-primary, #111827); font-family: inherit; box-sizing: border-box; }
+  .rd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 9px; padding: 8px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; border: 1px solid var(--border, #D1D5DB); background: var(--bg-surface, #FFFFFF); color: var(--text-primary, #111827); text-decoration: none; }
+  .rd-btn-primary { background: var(--accent-primary, #1D4ED8); border-color: var(--accent-primary, #1D4ED8); color: #FFFFFF; }
+  .rd-list { display: flex; flex-direction: column; gap: 10px; }
+  .rd-item { text-align: left; width: 100%; border: 1px solid var(--border, #D1D5DB); border-radius: 12px; padding: 12px 14px; background: var(--bg-canvas, #FAFAF7); cursor: pointer; transition: border-color .15s; }
+  .rd-item[aria-current="true"] { border-color: var(--accent-primary, #1D4ED8); box-shadow: 0 0 0 2px rgba(29,78,216,0.16); background: var(--bg-surface, #FFFFFF); }
+  .rd-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .rd-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; font-family: 'JetBrains Mono', ui-monospace, monospace; color: #FFFFFF; white-space: nowrap; }
+  .rd-b-high { background: #B91C1C; }
+  .rd-b-med { background: #B45309; }
+  .rd-b-low { background: #15803D; }
+  .rd-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .rd-flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .rd-flag { font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, monospace; padding: 3px 8px; border-radius: 6px; background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+  .rd-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--border, #D1D5DB); margin-bottom: 14px; gap: 4px; }
+  .rd-tab { border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 9px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; color: var(--text-secondary, #374151); }
+  .rd-tab[aria-selected="true"] { border-bottom-color: var(--accent-primary, #1D4ED8); color: var(--accent-primary, #1D4ED8); }
+  .rd-hidden { display: none !important; }
+  .rd-pre { white-space: pre-wrap; background: var(--bg-canvas, #FAFAF7); border: 1px solid var(--border, #D1D5DB); border-radius: 10px; padding: 13px; font-size: 12px; line-height: 1.5; margin: 0; font-family: inherit; max-height: 440px; overflow-y: auto; }
+  .rd-box { background: var(--bg-canvas, #FAFAF7); border: 1px solid var(--border, #D1D5DB); border-radius: 12px; padding: 13px; margin-bottom: 12px; }
+  .rd-ok { background: #F0FDF4; border-color: #86EFAC; color: #14532D; }
+  .rd-warn { background: #FEF2F2; border-color: #FCA5A5; color: #7F1D1D; }
+  .rd-toast { position: fixed; bottom: 20px; right: 20px; z-index: 10000; background: #111827; color: #FFFFFF; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .rd-toast.show { opacity: 1; }
+  [data-theme="dark"] .rd-section, [data-theme="dark"] .rd-kpi, [data-theme="dark"] .rd-btn, [data-theme="dark"] .rd-item[aria-current="true"] { background: #141923; border-color: rgba(255,255,255,0.14); color: #F1F5F9; }
+  [data-theme="dark"] .rd-item, [data-theme="dark"] .rd-input, [data-theme="dark"] .rd-select, [data-theme="dark"] .rd-textarea, [data-theme="dark"] .rd-pre, [data-theme="dark"] .rd-box { background: #0D1117; border-color: rgba(255,255,255,0.12); color: #F1F5F9; }
+  [data-theme="dark"] .rd-sub, [data-theme="dark"] .rd-kpi small { color: #CBD5E1; }
+  [data-theme="dark"] .rd-btn-primary { background: #60A5FA; border-color: #60A5FA; color: #090D16; }
+  @media print { .no-print { display: none !important; } }
+</style>
+</head>
+<body>
+<main id="main-content" class="rd-wrap">
+  <header>
+    <p class="rd-kicker">PARISHKAR · 5-LAYER CITIZEN PUBLIC-AUDIT RADAR</p>
+    <h1 class="rd-h1">Public-Audit Radar &amp; Citizen Ground Verification</h1>
+    <p class="rd-sub">Inspect explainable 0–100 procurement anomaly scores, scrub EXIF/GPS metadata from ground-check photos locally in your browser, generate pre-filled Section 6(1) RTIs, and export defamation-safe Markdown &amp; PNG evidence dossiers.</p>
+  </header>
+
+  <div class="rd-banner no-print">
+    <div>
+      <strong>Dataset Mode:</strong> <span id="rdSourceLabel">Illustrative Schema Demo (Sample records for testing all 5 layers — not real tenders)</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <label class="rd-btn rd-btn-primary" style="position:relative;overflow:hidden;">
+        📂 Load radar_anomaly.py JSON
+        <input id="rdJsonUpload" type="file" accept=".json,application/json" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
+      </label>
+      <a class="rd-btn" href="scams.html#citizen-radar-blueprint">📖 5-Layer Architecture</a>
+    </div>
+  </div>
+
+  <div class="rd-kpis">
+    <div class="rd-kpi"><small>Tenders Screened</small><strong id="rdKpiTotal">0</strong></div>
+    <div class="rd-kpi"><small>High-Priority (≥ 65)</small><strong id="rdKpiHigh" style="color:#B91C1C;">0</strong></div>
+    <div class="rd-kpi"><small>Entity Graph Links</small><strong id="rdKpiEdges">0</strong></div>
+    <div class="rd-kpi"><small>Local Ground Checks</small><strong id="rdKpiChecks" style="color:#15803D;">0</strong></div>
+  </div>
+
+  <div class="rd-grid">
+    <!-- Left Column: Ranked Contract Queue -->
+    <section class="rd-section" aria-labelledby="queueHeading">
+      <div class="rd-head">
+        <h2 id="queueHeading">1. Top-Risk Contract Queue</h2>
+        <span id="rdQueueCount" class="rd-mono" style="font-size:12px;color:var(--text-secondary,#374151);">0 shown</span>
+      </div>
+      <div class="rd-controls no-print">
+        <input id="rdSearch" type="search" class="rd-input" style="flex:1 1 170px;" placeholder="Filter by Tender ID, ward, title...">
+        <select id="rdMinScore" class="rd-select" aria-label="Minimum triage score">
+          <option value="0">All scores</option>
+          <option value="65">High priority (≥ 65)</option>
+          <option value="35">Medium+ (≥ 35)</option>
+        </select>
+      </div>
+      <div id="rdList" class="rd-list"></div>
+    </section>
+
+    <!-- Right Column: Selected Contract Inspector (Layers 2-5) -->
+    <section class="rd-section" aria-labelledby="detailHeading">
+      <div class="rd-head">
+        <div>
+          <p id="rdSelMeta" class="rd-kicker" style="margin-bottom:3px;">SELECT A RECORD</p>
+          <h2 id="detailHeading">Contract Inspection &amp; Action Workbench</h2>
+        </div>
+        <span id="rdSelScore" class="rd-badge rd-b-low">0/100</span>
+      </div>
+
+      <div class="rd-tabs no-print" role="tablist" aria-label="Radar action tabs">
+        <button type="button" class="rd-tab" role="tab" data-rtab="flags" aria-selected="true">📊 Flags &amp; Graph</button>
+        <button type="button" class="rd-tab" role="tab" data-rtab="verify" aria-selected="false">📷 Ground Check (EXIF Scrub)</button>
+        <button type="button" class="rd-tab" role="tab" data-rtab="rti" aria-selected="false">📝 Section 6(1) RTI</button>
+        <button type="button" class="rd-tab" role="tab" data-rtab="dossier" aria-selected="false">📦 Dossier &amp; Share Card</button>
+      </div>
+
+      <!-- Tab 1: Explainable Flags & Entity Graph -->
+      <div id="rd-panel-flags">
+        <div id="rdRecordFacts" class="rd-box" style="font-size:13px;"></div>
+        <h3 style="font-size:0.95rem;margin:10px 0 6px;">Triggered Record Signals (Layer 2)</h3>
+        <div id="rdSelFlags" class="rd-flags" style="margin-bottom:14px;"></div>
+        <h3 style="font-size:0.95rem;margin:10px 0 6px;">Connected Entities in Dataset</h3>
+        <div id="rdSelGraph" class="rd-box" style="font-size:12.5px;"></div>
+      </div>
+
+      <!-- Tab 2: Ground Verification + Client-Side EXIF Scrubber (Layers 3 & 4) -->
+      <div id="rd-panel-verify" class="rd-hidden">
+        <div class="rd-box rd-ok" style="font-size:12.5px;">
+          <strong>Layer 4 Privacy Shield:</strong> Any site photo uploaded below is re-encoded locally via HTML5 Canvas, automatically stripping EXIF, GPS coordinates, camera serials, and timestamps before saving or downloading.
+        </div>
+        <form id="rdVerifyForm" style="display:flex;flex-direction:column;gap:10px;">
+          <label style="font-size:12px;font-weight:700;">Physical Site Observation
+            <select id="rdSiteStatus" class="rd-select" style="width:100%;margin-top:4px;">
+              <option value="Work visible — matches description">Work visible — matches description</option>
+              <option value="Work incomplete or delayed past deadline">Work incomplete or delayed past deadline</option>
+              <option value="Citizen Information Board missing at site">Citizen Information Board missing at site</option>
+              <option value="Visible surface/material defect during DLP">Visible surface/material defect during DLP</option>
+              <option value="No visible work found at stated location">No visible work found at stated location</option>
+            </select>
+          </label>
+          <label style="font-size:12px;font-weight:700;">Factual Field Notes (strictly observable facts — no accusations)
+            <textarea id="rdSiteNote" rows="3" class="rd-textarea" style="width:100%;margin-top:4px;" placeholder="e.g., Visited Ward 12 culvert on 23 Dec; 40m drain section unpaved, no site board installed."></textarea>
+          </label>
+          <div id="rdNoteLint" style="font-size:12px;"></div>
+          <label style="font-size:12px;font-weight:700;">Upload Site Photo (Auto-Scrubbed Locally)
+            <input id="rdPhotoFile" type="file" accept="image/*" style="display:block;margin-top:4px;font-size:12.5px;">
+          </label>
+          <div id="rdScrubPreviewWrap" class="rd-hidden rd-box" style="text-align:center;">
+            <img id="rdScrubPreview" alt="EXIF-scrubbed site preview" style="max-height:180px;max-width:100%;border-radius:8px;border:1px solid var(--border,#D1D5DB);">
+            <div id="rdScrubStats" class="rd-mono" style="font-size:11.5px;margin-top:6px;"></div>
+            <button type="button" id="rdDownloadScrubBtn" class="rd-btn" style="margin-top:6px;">⬇ Download EXIF-Scrubbed JPEG</button>
+          </div>
+          <button type="submit" class="rd-btn rd-btn-primary">Save Ground Check to Local Log</button>
+        </form>
+        <div id="rdCheckLog" style="margin-top:12px;display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <!-- Tab 3: One-Click Pre-Filled Section 6(1) RTI -->
+      <div id="rd-panel-rti" class="rd-hidden">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;" class="no-print">
+          <span style="font-size:12px;color:var(--text-secondary,#374151);">Pre-filled with this contract’s Tender ID, office, and triggered audit items.</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="rdCopyRtiBtn" class="rd-btn rd-btn-primary">📋 Copy RTI</button>
+            <a class="rd-btn" href="rti-letter.html">Full RTI Builder →</a>
+          </div>
+        </div>
+        <pre id="rdRtiOut" class="rd-pre"></pre>
+      </div>
+
+      <!-- Tab 4: Layer 5 Evidence Dossier + Fact Share Card -->
+      <div id="rd-panel-dossier" class="rd-hidden">
+        <div id="rdDossierLint" class="rd-box rd-ok" style="font-size:12.5px;"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;" class="no-print">
+          <button type="button" id="rdDownloadMdBtn" class="rd-btn rd-btn-primary">⬇ Download Markdown Dossier (.md)</button>
+          <button type="button" id="rdDownloadPngBtn" class="rd-btn">🖼️ Download 1080×1080 Fact Card (.png)</button>
+          <button type="button" id="rdPrintDossierBtn" class="rd-btn">🖨 Print / Save PDF</button>
+        </div>
+        <pre id="rdDossierOut" class="rd-pre"></pre>
+        <div style="margin-top:12px;text-align:center;">
+          <canvas id="rdShareCanvas" width="1080" height="1080" style="width:100%;max-width:320px;height:auto;border-radius:10px;border:1px solid var(--border,#D1D5DB);"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="rdToast" class="rd-toast" role="status" aria-live="polite"></div>
+
+<script src="site-shell.js" defer></script>
+<script>
+(function () {
+  var ACCUSATORY = /\b(corrupt|guilty|thief|scammer|fraudster|bribe-taker|crook|looted|stole|stolen|criminal|rigged)\b/gi;
+  var DEMO_REPORT = {
+    source_label: 'Illustrative Schema Demo (Sample records for testing all 5 layers — not real tenders)',
+    entity_graph: {
+      node_count: 4,
+      edge_count: 2,
+      edges: [
+        { source: 'Sample Alpha Works', target: 'Sample Beta Traders', link_type: 'shared_director', shared_value: 'demo director a' },
+        { source: 'Sample Alpha Works', target: 'Sample Beta Traders', link_type: 'shared_address', shared_value: 'sample plot 14 industrial estate' }
+      ]
+    },
+    ranked_tenders: [
+      {
+        id: 'DEMO-2026-W12-01',
+        title: 'Sample Culvert & Bituminous Strengthening (Illustrative)',
+        department: 'Sample Municipal Engineering Wing',
+        district: 'Purulia',
+        ward: 'Ward 12',
+        ecv_lakh: 4.92,
+        l1_lakh: 4.90,
+        published_date: '2026-08-01',
+        closing_date: '2026-08-05',
+        winner: 'Sample Alpha Works',
+        triage_score: 92,
+        source_url: 'wbtenders.gov.in (illustrative demo)',
+        record_hash: 'demo-sha256-001',
+        flags: [
+          'estimate_mirroring (-0.41% vs ECV)',
+          'compressed_window (4d)',
+          'high_disqualification_or_single_bid (3 rejected, 3 opened)',
+          'tender_splitting_cluster',
+          'linked_co_bidders (Sample Alpha Works & Sample Beta Traders: shared_director)'
+        ]
+      },
+      {
+        id: 'DEMO-2026-W04-02',
+        title: 'Sample Streetlight LED Supply & Installation (Illustrative)',
+        department: 'Sample Lighting Section',
+        district: 'Purulia',
+        ward: 'Ward 4',
+        ecv_lakh: 9.85,
+        l1_lakh: 9.80,
+        published_date: '2026-08-10',
+        closing_date: '2026-08-16',
+        winner: 'Sample Beta Traders',
+        triage_score: 68,
+        source_url: 'wbtenders.gov.in (illustrative demo)',
+        record_hash: 'demo-sha256-002',
+        flags: [
+          'estimate_mirroring (-0.51% vs ECV)',
+          'compressed_window (6d)',
+          'restrictive_spec:brand_or_make_lock',
+          'benchmark_price_outlier (1.65x benchmark unit rate)'
+        ]
+      },
+      {
+        id: 'DEMO-2026-W09-03',
+        title: 'Sample Primary School Boundary Wall Repair (Illustrative)',
+        department: 'Sample Block Development Office',
+        district: 'Purulia',
+        ward: 'Ward 9',
+        ecv_lakh: 3.10,
+        l1_lakh: 2.68,
+        published_date: '2026-08-02',
+        closing_date: '2026-08-23',
+        winner: 'Sample Delta Civil',
+        triage_score: 0,
+        source_url: 'wbtenders.gov.in (illustrative demo)',
+        record_hash: 'demo-sha256-003',
+        flags: []
+      }
+    ]
+  };
+
+  var state = { report: DEMO_REPORT, selectedId: null, scrubbedDataUrl: null, checks: [] };
+  try { var sv = localStorage.getItem('parishkar_radar_checks'); if (sv) state.checks = JSON.parse(sv); } catch (e) {}
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+  var tTimer = null;
+  function toast(msg) {
+    var el = $('rdToast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(tTimer); tTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+  function copyStr(txt, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { toast(msg); });
+    }
+  }
+  function lintText(txt) {
+    var found = [];
+    var m;
+    ACCUSATORY.lastIndex = 0;
+    while ((m = ACCUSATORY.exec(txt || '')) !== null) {
+      var w = m[1].toLowerCase();
+      if (found.indexOf(w) < 0) found.push(w);
+    }
+    return { safe: found.length === 0, violations: found };
+  }
+  function badgeClass(score) {
+    return score >= 65 ? 'rd-b-high' : score >= 35 ? 'rd-b-med' : 'rd-b-low';
+  }
+  function currentRecord() {
+    var list = (state.report && state.report.ranked_tenders) || [];
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i].id) === String(state.selectedId)) return list[i];
+    }
+    return list[0] || null;
+  }
+
+  function buildRti(r) {
+    var today = new Date().toISOString().slice(0, 10);
+    return [
+      'To,',
+      'The Public Information Officer (PIO),',
+      (r.department || '[Department]') + ', ' + (r.district || '[District]'),
+      '',
+      'Date: ' + today,
+      'Subject: Application under Section 6(1) of the RTI Act, 2005 regarding Tender ID: ' + r.id,
+      '',
+      'Sir/Madam,',
+      '',
+      'I, [Your Full Name], a citizen of India residing at [Your Full Postal Address], request certified copies of the following records for "' + (r.title || 'Public Work') + '" (Tender ID: ' + r.id + ', published ' + (r.published_date || 'N/A') + '):',
+      '',
+      '1. Complete Comparative Statement and Technical Evaluation Committee (TEC) report showing all bidders, qualification status, and recorded reasons for any Cover-1 disqualification.',
+      '2. Internal file notings, approval notes, and corrigendums relating to eligibility criteria and contract award.',
+      '3. Copy of the Work Order / Contract Agreement, winning L1 value, original ECV, and stipulated completion date.',
+      '4. Details and approval notings for any post-award cost revisions, supplementary items, or change orders.',
+      '5. Certified extracts of the Measurement Book (MB), Running Account (RA) bills paid, and third-party quality test reports.',
+      '6. Name and designation of the supervising Junior Engineer / Assistant Engineer certifying the bills.',
+      '',
+      '(If any item pertains to another office, kindly transfer under Section 6(3) of the RTI Act, 2005 within 5 days.)',
+      'Fee: Rs. 10/- enclosed (IPO / DD / online receipt; BPL exempt).',
+      '',
+      'Yours faithfully,',
+      '[Your Full Name]',
+      '[Your Full Postal Address]'
+    ].join('\n');
+  }
+
+  function buildDossier(r) {
+    var edges = ((state.report.entity_graph && state.report.entity_graph.edges) || []);
+    var lines = [
+      '# Public-Audit Evidence Dossier — Tender ' + r.id,
+      '',
+      '> Scope Notice: Compiles public procurement records and deterministic triage flags for formal RTI verification and site inspection. Makes no legal accusation.',
+      '',
+      '## 1. Official Record Summary',
+      '- Tender ID: ' + r.id,
+      '- Title: ' + (r.title || 'N/A'),
+      '- Procuring Office: ' + (r.department || 'N/A') + ' (' + (r.district || 'N/A') + ', ' + (r.ward || 'N/A') + ')',
+      '- ECV: ₹' + (r.ecv_lakh != null ? r.ecv_lakh : 'N/A') + ' Lakh · L1: ₹' + (r.l1_lakh || 'N/A') + ' Lakh',
+      '- Winner: ' + (r.winner || 'Not disclosed'),
+      '- Timeline: Published ' + (r.published_date || 'N/A') + ' · Closing ' + (r.closing_date || 'N/A'),
+      '- Composite Triage Score: ' + r.triage_score + '/100',
+      '- Source: ' + (r.source_url || 'Public portal'),
+      '- Record Fingerprint: ' + (r.record_hash || 'N/A'),
+      '',
+      '## 2. Triggered Record Flags'
+    ];
+    if (r.flags && r.flags.length) {
+      r.flags.forEach(function (f) { lines.push('- ' + f); });
+    } else {
+      lines.push('- No deterministic red-flag thresholds triggered.');
+    }
+    lines.push('', '## 3. Connected Entity Records');
+    if (edges.length) {
+      edges.forEach(function (e) { lines.push('- ' + e.source + ' <-> ' + e.target + ' (' + e.link_type + ': ' + e.shared_value + ')'); });
+    } else {
+      lines.push('- No shared director, address, phone, or PAN links found.');
+    }
+    lines.push('', '## 4. Pre-Filled Section 6(1) RTI Draft', '', buildRti(r));
+    return lines.join('\n');
+  }
+
+  function drawCard(r) {
+    var c = $('rdShareCanvas'), ctx = c.getContext('2d'), W = c.width, H = c.height;
+    var high = r.triage_score >= 65;
+    ctx.fillStyle = high ? '#FEF2F2' : '#EFF6FF'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = high ? '#FCA5A5' : '#93C5FD'; ctx.lineWidth = 8;
+    ctx.fillRect(64, 64, W - 128, H - 128); ctx.strokeRect(64, 64, W - 128, H - 128);
+    ctx.fillStyle = high ? '#B91C1C' : '#1D4ED8'; ctx.fillRect(64, 64, W - 128, 22);
+    ctx.font = '800 26px system-ui, sans-serif'; ctx.fillText('PARISHKAR PUBLIC-AUDIT RADAR', 112, 160);
+    ctx.fillStyle = '#111827'; ctx.font = '800 46px system-ui, sans-serif';
+    ctx.fillText('Triage Score: ' + r.triage_score + '/100', 112, 240);
+    ctx.font = '700 30px system-ui, sans-serif';
+    ctx.fillText(String(r.id).slice(0, 36), 112, 300);
+    ctx.fillStyle = '#374151'; ctx.font = '600 24px system-ui, sans-serif';
+    ctx.fillText(String(r.title || '').slice(0, 48), 112, 355);
+    ctx.fillText((r.department || '') + ' · ' + (r.ward || ''), 112, 400);
+    ctx.fillStyle = '#FAFAF7'; ctx.strokeStyle = '#E5E7EB'; ctx.lineWidth = 3;
+    ctx.fillRect(112, 445, W - 224, 380); ctx.strokeRect(112, 445, W - 224, 380);
+    ctx.fillStyle = '#111827'; ctx.font = '800 24px system-ui, sans-serif';
+    ctx.fillText('Triggered Factual Record Flags:', 144, 495);
+    var fl = (r.flags && r.flags.length) ? r.flags.slice(0, 5) : ['No deterministic anomalies triggered'];
+    ctx.font = '600 22px system-ui, sans-serif'; ctx.fillStyle = '#374151';
+    fl.forEach(function (item, idx) {
+      ctx.fillText('• ' + String(item).slice(0, 54), 144, 548 + idx * 52);
+    });
+    ctx.fillStyle = '#1D4ED8'; ctx.font = '700 22px system-ui, sans-serif';
+    ctx.fillText('Record-based triage for Section 6(1) RTI & site verification.', 112, 920);
+  }
+
+  function renderChecks(tid) {
+    var rel = state.checks.filter(function (x) { return String(x.tenderId) === String(tid); });
+    $('rdKpiChecks').textContent = String(state.checks.length);
+    if (!rel.length) {
+      $('rdCheckLog').innerHTML = '<div style="font-size:12px;color:#6B7280;">No ground checks logged for this contract yet.</div>';
+      return;
+    }
+    $('rdCheckLog').innerHTML = rel.map(function (c) {
+      return '<div class="rd-box" style="margin:0;font-size:12.5px;"><strong>' + esc(c.status) + '</strong> <span class="rd-mono" style="font-size:11px;color:#6B7280;">· ' + esc(c.ts) + '</span><p style="margin:4px 0 0;">' + esc(c.note || 'No note') + '</p></div>';
+    }).join('');
+  }
+
+  function renderDetail() {
+    var r = currentRecord();
+    if (!r) return;
+    $('rdSelMeta').textContent = (r.district || 'District') + ' · ' + (r.ward || 'Ward') + ' · ' + r.id;
+    $('detailHeading').textContent = r.title || r.id;
+    $('rdSelScore').className = 'rd-badge ' + badgeClass(r.triage_score);
+    $('rdSelScore').textContent = r.triage_score + '/100';
+
+    $('rdRecordFacts').innerHTML =
+      '<div><strong>Procuring Office:</strong> ' + esc(r.department) + '</div>' +
+      '<div><strong>ECV / L1 Bid:</strong> ₹' + esc(r.ecv_lakh) + 'L / ₹' + esc(r.l1_lakh || 'N/A') + 'L · <strong>Winner:</strong> ' + esc(r.winner || 'N/A') + '</div>' +
+      '<div><strong>Timeline:</strong> Published ' + esc(r.published_date || 'N/A') + ' · Closing ' + esc(r.closing_date || 'N/A') + '</div>' +
+      '<div class="rd-mono" style="font-size:11px;margin-top:4px;color:var(--text-secondary,#374151);">Source: ' + esc(r.source_url || 'N/A') + ' · Hash: ' + esc(String(r.record_hash || '').slice(0, 16)) + '</div>';
+
+    $('rdSelFlags').innerHTML = (r.flags && r.flags.length)
+      ? r.flags.map(function (f) { return '<span class="rd-flag">' + esc(f) + '</span>'; }).join('')
+      : '<span class="rd-badge rd-b-low">No deterministic flags triggered</span>';
+
+    var edges = ((state.report.entity_graph && state.report.entity_graph.edges) || []);
+    $('rdSelGraph').innerHTML = edges.length
+      ? edges.map(function (e) { return '<div><strong>' + esc(e.source) + '</strong> ↔ <strong>' + esc(e.target) + '</strong> <span class="rd-mono">(' + esc(e.link_type) + ': ' + esc(e.shared_value) + ')</span></div>'; }).join('')
+      : 'No shared director, address, phone, or PAN links found in this dataset.';
+
+    $('rdRtiOut').textContent = buildRti(r);
+    var md = buildDossier(r);
+    $('rdDossierOut').textContent = md;
+    var lint = lintText(md);
+    $('rdDossierLint').className = 'rd-box ' + (lint.safe ? 'rd-ok' : 'rd-warn');
+    $('rdDossierLint').innerHTML = lint.safe
+      ? '<strong>Layer 4 Safety Lint Passed:</strong> Strictly factual record phrasing — zero accusatory terms detected.'
+      : '<strong>Layer 4 Safety Warning:</strong> Remove accusatory terms before publishing: ' + esc(lint.violations.join(', '));
+
+    drawCard(r);
+    renderChecks(r.id);
+  }
+
+  function renderList() {
+    var list = (state.report && state.report.ranked_tenders) || [];
+    var q = ($('rdSearch').value || '').trim().toLowerCase();
+    var minS = Number($('rdMinScore').value || 0);
+    var filtered = list.filter(function (r) {
+      if ((r.triage_score || 0) < minS) return false;
+      if (!q) return true;
+      return (String(r.id) + ' ' + String(r.title) + ' ' + String(r.ward) + ' ' + String(r.department)).toLowerCase().indexOf(q) >= 0;
+    });
+    if (!state.selectedId && filtered.length) state.selectedId = filtered[0].id;
+    $('rdKpiTotal').textContent = String(list.length);
+    $('rdKpiHigh').textContent = String(list.filter(function (x) { return (x.triage_score || 0) >= 65; }).length);
+    $('rdKpiEdges').textContent = String(((state.report.entity_graph && state.report.entity_graph.edges) || []).length);
+    $('rdQueueCount').textContent = filtered.length + ' shown';
+    $('rdSourceLabel').textContent = state.report.source_label || 'Uploaded Radar Report JSON';
+
+    $('rdList').innerHTML = filtered.map(function (r) {
+      var active = String(r.id) === String(state.selectedId);
+      return '<button type="button" class="rd-item" data-tid="' + esc(r.id) + '" aria-current="' + (active ? 'true' : 'false') + '">' +
+        '<div class="rd-item-top"><div><strong style="font-size:13.5px;">' + esc(r.title || r.id) + '</strong>' +
+        '<div class="rd-mono" style="font-size:11px;color:var(--text-secondary,#374151);margin-top:2px;">' + esc(r.id) + ' · ' + esc(r.ward || r.department) + ' · ₹' + esc(r.ecv_lakh) + 'L</div></div>' +
+        '<span class="rd-badge ' + badgeClass(r.triage_score || 0) + '">' + esc(r.triage_score || 0) + '/100</span></div>' +
+      '</button>';
+    }).join('');
+    renderDetail();
+  }
+
+  $('rdList').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-tid]');
+    if (!b) return;
+    state.selectedId = b.getAttribute('data-tid');
+    renderList();
+  });
+  $('rdSearch').addEventListener('input', renderList);
+  $('rdMinScore').addEventListener('change', renderList);
+
+  document.querySelectorAll('.rd-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var t = btn.getAttribute('data-rtab');
+      document.querySelectorAll('.rd-tab').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-rtab') === t)); });
+      ['flags', 'verify', 'rti', 'dossier'].forEach(function (id) { $('rd-panel-' + id).classList.toggle('rd-hidden', id !== t); });
+    });
+  });
+
+  $('rdJsonUpload').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function (ev) {
+      try {
+        var parsed = JSON.parse(ev.target.result);
+        if (!parsed.ranked_tenders) throw new Error('Missing ranked_tenders array (run tools/radar_anomaly.py first).');
+        parsed.source_label = 'Loaded file: ' + f.name;
+        state.report = parsed;
+        state.selectedId = parsed.ranked_tenders[0] ? parsed.ranked_tenders[0].id : null;
+        renderList();
+        toast('Loaded ' + parsed.ranked_tenders.length + ' screened tenders.');
+      } catch (err) {
+        toast('Invalid JSON: ' + err.message);
+      }
+    };
+    r.readAsText(f);
+  });
+
+  $('rdSiteNote').addEventListener('input', function () {
+    var res = lintText($('rdSiteNote').value);
+    $('rdNoteLint').innerHTML = res.safe
+      ? '<span style="color:#15803D;font-weight:700;">✓ Layer 4 check: factual phrasing</span>'
+      : '<span style="color:#B91C1C;font-weight:700;">⚠ Remove accusatory terms: ' + esc(res.violations.join(', ')) + '</span>';
+  });
+
+  $('rdPhotoFile').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () {
+        var maxW = 1600, scale = Math.min(1, maxW / img.width);
+        var cv = document.createElement('canvas');
+        cv.width = Math.round(img.width * scale); cv.height = Math.round(img.height * scale);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        state.scrubbedDataUrl = cv.toDataURL('image/jpeg', 0.86);
+        $('rdScrubPreview').src = state.scrubbedDataUrl;
+        $('rdScrubStats').textContent = 'EXIF/GPS stripped locally · ' + cv.width + '×' + cv.height + ' clean JPEG ready';
+        $('rdScrubPreviewWrap').classList.remove('rd-hidden');
+        toast('EXIF & GPS metadata scrubbed locally.');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(f);
+  });
+
+  $('rdDownloadScrubBtn').addEventListener('click', function () {
+    if (!state.scrubbedDataUrl) return;
+    var a = document.createElement('a'); a.download = 'parishkar-scrubbed-site-' + Date.now() + '.jpg'; a.href = state.scrubbedDataUrl; a.click();
+  });
+
+  $('rdVerifyForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var r = currentRecord(); if (!r) return;
+    var note = ($('rdSiteNote').value || '').trim();
+    var lint = lintText(note);
+    if (!lint.safe) { toast('Please remove accusatory terms before saving.'); return; }
+    state.checks.unshift({ tenderId: r.id, status: $('rdSiteStatus').value, note: note, ts: new Date().toISOString().slice(0, 16).replace('T', ' ') });
+    if (state.checks.length > 50) state.checks.pop();
+    try { localStorage.setItem('parishkar_radar_checks', JSON.stringify(state.checks)); } catch (err) {}
+    $('rdSiteNote').value = '';
+    renderChecks(r.id);
+    toast('Ground check saved locally.');
+  });
+
+  $('rdCopyRtiBtn').addEventListener('click', function () { copyStr($('rdRtiOut').textContent, 'Section 6(1) RTI copied.'); });
+  $('rdDownloadMdBtn').addEventListener('click', function () {
+    var r = currentRecord(); if (!r) return;
+    var blob = new Blob([$('rdDossierOut').textContent], { type: 'text/markdown;charset=utf-8' });
+    var a = document.createElement('a'); a.download = 'dossier-' + r.id + '.md'; a.href = URL.createObjectURL(blob); a.click();
+    toast('Downloaded Markdown evidence dossier.');
+  });
+  $('rdDownloadPngBtn').addEventListener('click', function () {
+    var r = currentRecord(); if (!r) return;
+    var a = document.createElement('a'); a.download = 'radar-card-' + r.id + '.png'; a.href = $('rdShareCanvas').toDataURL('image/png'); a.click();
+    toast('Downloaded 1080×1080 fact card.');
+  });
+  $('rdPrintDossierBtn').addEventListener('click', function () { window.print(); });
+
+  renderList();
+})();
+</script>
+</body>
+</html>
