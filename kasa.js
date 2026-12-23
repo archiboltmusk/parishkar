@@ -2075,11 +2075,40 @@ async function openArea(lat, lng, level){
   renderAreaCard();
 }
 
+function inverseMaskGeo(input){
+  const list = !input ? [] : input.type === 'FeatureCollection' ? (input.features || []) : [input];
+  const holes = [];
+  for (const f of list){
+    const g = f && f.geometry;
+    if (!g) continue;
+    if (g.type === 'Polygon' && Array.isArray(g.coordinates?.[0]) && g.coordinates[0].length >= 4) holes.push(g.coordinates[0]);
+    else if (g.type === 'MultiPolygon' && Array.isArray(g.coordinates)){
+      for (const poly of g.coordinates) if (Array.isArray(poly?.[0]) && poly[0].length >= 4) holes.push(poly[0]);
+    }
+  }
+  if (!holes.length) return { type: 'FeatureCollection', features: [] };
+  const world = [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]];
+  return { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [world, ...holes] } }] };
+}
+
+function setAreaMask(input){
+  if (!mainMap) return;
+  const data = inverseMaskGeo(input);
+  if (!mainMap.getSource('area-mask')){
+    mainMap.addSource('area-mask', { type: 'geojson', data });
+    mainMap.addLayer({ id: 'area-mask-fill', type: 'fill', source: 'area-mask',
+      paint: { 'fill-color': '#dc2626', 'fill-opacity': 0.11, 'fill-opacity-transition': { duration: 280 } } }, 'clusters');
+  } else {
+    mainMap.getSource('area-mask').setData(data);
+  }
+}
+
 function closeArea(){
   state.area = null;
   const el = document.getElementById('k-area-card');
   if (el) el.hidden = true;
   mainMap?.getSource('area-sel')?.setData({ type: 'FeatureCollection', features: [] });
+  setAreaMask(null);
 }
 
 function areaFeature(a = state.area){ return a.areas[a.level] || a.areas.district || a.areas.state; }
@@ -2124,9 +2153,10 @@ function renderAreaCard(){
   const f = areaFeature();
   if (!mainMap.getSource('area-sel')){
     mainMap.addSource('area-sel', { type: 'geojson', data: f });
-    mainMap.addLayer({ id: 'area-sel-fill', type: 'fill', source: 'area-sel', paint: { 'fill-color': '#8A8178', 'fill-opacity': .12, 'fill-opacity-transition': { duration: 300 } } }, 'clusters');
-    mainMap.addLayer({ id: 'area-sel-line', type: 'line', source: 'area-sel', paint: { 'line-color': '#DD3333', 'line-opacity': .8, 'line-width': 1.6 } }, 'clusters');
+    mainMap.addLayer({ id: 'area-sel-fill', type: 'fill', source: 'area-sel', paint: { 'fill-color': '#ffffff', 'fill-opacity': .06, 'fill-opacity-transition': { duration: 300 } } }, 'clusters');
+    mainMap.addLayer({ id: 'area-sel-line', type: 'line', source: 'area-sel', paint: { 'line-color': '#DD3333', 'line-opacity': .88, 'line-width': 2 } }, 'clusters');
   } else mainMap.getSource('area-sel').setData(f);
+  setAreaMask(f);
 }
 
 function renderWbCard(el){
@@ -6355,9 +6385,10 @@ function showSeatOnMap(kind, n){
   const data = { type: 'FeatureCollection', features: fs };
   if (!mainMap.getSource('area-sel')){
     mainMap.addSource('area-sel', { type: 'geojson', data });
-    mainMap.addLayer({ id: 'area-sel-fill', type: 'fill', source: 'area-sel', paint: { 'fill-color': '#DD3333', 'fill-opacity': .12 } }, 'clusters');
-    mainMap.addLayer({ id: 'area-sel-line', type: 'line', source: 'area-sel', paint: { 'line-color': '#DD3333', 'line-opacity': .8, 'line-width': 1.6 } }, 'clusters');
+    mainMap.addLayer({ id: 'area-sel-fill', type: 'fill', source: 'area-sel', paint: { 'fill-color': '#ffffff', 'fill-opacity': .06 } }, 'clusters');
+    mainMap.addLayer({ id: 'area-sel-line', type: 'line', source: 'area-sel', paint: { 'line-color': '#DD3333', 'line-opacity': .88, 'line-width': 2 } }, 'clusters');
   } else mainMap.getSource('area-sel').setData(data);
+  setAreaMask(data);
   const b = fs.map(f => f.bbox);
   userMovedMap = true;
   document.getElementById('k-map')?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
