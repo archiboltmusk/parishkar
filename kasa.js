@@ -2262,6 +2262,17 @@ function renderAreaCard(){
         const note = data.board?.dissolved
           ? `<div class="k-counc-note">Board dissolved (${esc(data.board.dissolved)}) · showing last elected councillors${data.board.sourceUrl ? ` · <a href="${esc(data.board.sourceUrl)}" target="_blank" rel="noopener">Source</a>` : ''}</div>`
           : '';
+        const boroughMap = data.boroughContacts?.boroughs || null;
+        const boroughSrc = data.boroughContacts?.sourceUrl || '';
+        const boroughFor = (wNo, info) => {
+          if (!boroughMap) return null;
+          if (info?.borough && boroughMap[info.borough]) return [info.borough, boroughMap[info.borough]];
+          const n = Number(wNo);
+          for (const [k, b] of Object.entries(boroughMap)){
+            if (Array.isArray(b.wards) && b.wards.includes(n)) return [k, b];
+          }
+          return null;
+        };
         const rowsHtml = entries.map(([wNo, info]) => {
           const rawName = info?.councillor || 'Not on record';
           const name = esc(rawName);
@@ -2273,25 +2284,31 @@ function renderAreaCard(){
           const roleBadge = info?.role ? `<span class="k-counc-role">${esc(info.role)}</span>` : '';
           const party = info?.party ? `<span class="k-area-party-pill">${esc(info.party)}</span>` : '';
           const res = info?.updated ? `<span class="k-counc-date">verified ${esc(info.updated)}</span>` : info?.result ? `<span class="k-counc-date">${esc(info.result)}</span>` : '';
+          const bEntry = boroughFor(wNo, info);
+          const bKey = bEntry ? bEntry[0] : '';
+          const bInfo = bEntry ? bEntry[1] : null;
           const primaryPhone = info?.phone ? String(info.phone).split('/')[0].trim() : '';
           const telHref = primaryPhone ? primaryPhone.replace(/[^\d+]/g, '') : '';
           const actions = primaryPhone
             ? `<span class="k-counc-actions"><a class="k-counc-call" href="tel:${esc(telHref)}" aria-label="Call Ward ${esc(wNo)} councillor">Call</a><button type="button" class="k-counc-copy" data-copy-phone="${esc(primaryPhone)}" title="Copy ${esc(primaryPhone)}" aria-label="Copy phone number">Copy</button></span>`
-            : `<span class="k-counc-unpub">Not published</span>`;
+            : `<span class="k-counc-unpub">${bInfo ? 'Councillor phone not published' : 'Not published'}</span>`;
           const officeLine = info?.office
             ? `<details class="k-counc-office"><summary>Ward office</summary><div>${esc(info.office)}</div></details>`
+            : '';
+          const boroughFallback = (!primaryPhone || !info?.office) && bInfo
+            ? `<details class="k-counc-office"><summary>Borough ${esc(bKey)} office (${esc(bInfo.role || 'Officer')})</summary><div><b>${esc(bInfo.name)}</b>${bInfo.office ? `<div>${esc(bInfo.office)}</div>` : ''}<div class="k-counc-actions" style="margin-top:4px">${bInfo.phone ? `<a class="k-counc-call" href="tel:${esc(bInfo.phone.replace(/[^\d+]/g, ''))}" aria-label="Call Borough ${esc(bKey)} officer">Call</a><button type="button" class="k-counc-copy" data-copy-phone="${esc(bInfo.phone)}" title="Copy ${esc(bInfo.phone)}" aria-label="Copy borough phone">Copy</button>` : ''}${bInfo.email ? `<a class="k-counc-copy" href="mailto:${esc(bInfo.email)}">Email</a>` : ''}${boroughSrc ? `<a class="k-counc-rowsrc" href="${esc(boroughSrc)}" target="_blank" rel="noopener">Source ↗</a>` : ''}</div></div></details>`
             : '';
           const rowSrc = info?.sourceUrl
             ? `<a class="k-counc-rowsrc" href="${esc(info.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a>`
             : '';
-          const q = esc((wNo + ' ' + rawName + ' ' + (info?.party || '') + ' ' + (info?.role || '') + ' ' + (info?.phone || '')).toLowerCase());
+          const q = esc((wNo + ' ' + rawName + ' ' + (info?.party || '') + ' ' + (info?.role || '') + ' ' + (info?.phone || '') + ' ' + (bInfo?.name || '') + ' ' + (bInfo?.phone || '')).toLowerCase());
           return `<div class="k-counc-row" data-counc-q="${q}">
             ${avatar}
             <span class="k-counc-main">
               <span class="k-counc-top"><span class="k-counc-ward">W${esc(wNo)}</span><b>${name}</b>${roleBadge}</span>
               <span class="k-counc-meta">${party}${res}${rowSrc}</span>
               <span class="k-counc-foot">${actions}</span>
-              ${officeLine}
+              ${officeLine}${boroughFallback}
             </span>
           </div>`;
         }).join('');
