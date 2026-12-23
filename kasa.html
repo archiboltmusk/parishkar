@@ -204,8 +204,12 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
     </button>
     <span class="k-pill-sep">·</span>
     <button type="button" class="k-pill-fixed" id="k-fixed-chip" data-pill="resolved" aria-pressed="false" aria-controls="k-fixed-strip" aria-expanded="false">
-      ✓ <span class="k-pill-num" id="k-fixed-chip-n"></span> <span class="k-pill-label" data-i18n="fixed_chip">fixed</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px"><path d="M20 6 9 17l-5-5"/></svg> <span class="k-pill-num" id="k-fixed-chip-n"></span> <span class="k-pill-label" data-i18n="fixed_chip">fixed</span>
     </button>
+    <button type="button" class="k-pill-expand" id="k-pill-expand" aria-expanded="false" aria-controls="k-pill-tray" aria-label="Show top wards with open reports" title="Top wards by open reports">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="k-pill-tray" id="k-pill-tray" hidden role="region" aria-label="Top wards with open reports"></div>
   </div>
 
   <div class="k-ward-card" id="k-ward-card" hidden></div>

@@ -2588,7 +2588,70 @@ function updateStats(){
   setText('k-fixed-chip-n', verified);
   document.querySelectorAll('[data-pill]').forEach(b => b.setAttribute('aria-pressed', String((state.filters.status || '') === b.dataset.pill)));
   setText('k-stat-fake', fake);
+  const pillTray = document.getElementById('k-pill-tray');
+  if (pillTray && !pillTray.hidden) renderPillTray();
 }
+
+function renderPillTray(){
+  const tray = document.getElementById('k-pill-tray');
+  if (!tray) return;
+  const stats = Object.values(wardStats())
+    .filter(s => s.open > 0)
+    .sort((a, b) => b.open - a.open || b.fake - a.fake || a.ward - b.ward)
+    .slice(0, 5);
+  const totalOpen = scopedPrimaries().filter(isUnresolved).length;
+  if (!stats.length){
+    tray.innerHTML = `<span class="k-pill-tray-empty">${esc(t('lb_all_clear'))}</span>`;
+    return;
+  }
+  const allBtn = `<button type="button" class="k-pill-tray-item${state.selectedWard == null ? ' is-active' : ''}" data-pill-ward="">
+    <span class="k-pill-avatar is-all">All</span>
+    <span class="k-pill-tray-name">All wards</span>
+    <span class="k-pill-tray-cnt">${totalOpen}</span>
+  </button>`;
+  const wardBtns = stats.map(s => {
+    const c = state.wards[s.ward]?.councillor_name || '';
+    const active = Number(state.selectedWard) === Number(s.ward);
+    return `<button type="button" class="k-pill-tray-item${active ? ' is-active' : ''}" data-pill-ward="${s.ward}" title="${esc(c ? t('acc_ward', { n: s.ward }) + ' · ' + c : t('acc_ward', { n: s.ward }))}">
+      <span class="k-pill-avatar">W${s.ward}</span>
+      <span class="k-pill-tray-name">${esc(t('acc_ward', { n: s.ward }))}</span>
+      <span class="k-pill-tray-cnt">${s.open}</span>
+    </button>`;
+  }).join('');
+  tray.innerHTML = allBtn + wardBtns;
+}
+
+(function bindPillExpand(){
+  const btn = document.getElementById('k-pill-expand');
+  const tray = document.getElementById('k-pill-tray');
+  if (!btn || !tray) return;
+  const setOpen = open => {
+    btn.setAttribute('aria-expanded', String(open));
+    tray.hidden = !open;
+    if (open) renderPillTray();
+  };
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    setOpen(tray.hidden);
+  });
+  tray.addEventListener('click', e => {
+    const item = e.target.closest('button[data-pill-ward]');
+    if (!item) return;
+    const raw = item.dataset.pillWard;
+    setOpen(false);
+    if (!raw) {
+      if (state.selectedWard != null) selectWard(state.selectedWard);
+      return;
+    }
+    selectWard(Number(raw));
+  });
+  document.addEventListener('pointerdown', e => {
+    if (!tray.hidden && !tray.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !tray.hidden) { setOpen(false); btn.focus(); }
+  });
+})();
 
 function renderLeaderboard(){
   const el = document.getElementById('k-lb-list');
