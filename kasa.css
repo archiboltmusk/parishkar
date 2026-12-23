@@ -1140,7 +1140,7 @@ body[data-app-layout] .k-pill-label,body[data-app-layout] .k-pill-sep{color:#6b7
 body[data-app-layout] .k-pill-fixed{border-color:rgba(22,101,52,.5);background:#DCFCE7;}
 body[data-app-layout] .k-pill-fixed .k-pill-num,body[data-app-layout] .k-pill-fixed .k-pill-label{color:#166534;}
 body[data-app-layout] .k-filter-select,body[data-app-layout] .k-nearby-btn,body[data-app-layout] .k-filter-toggle{background-color:#ffffff;border-color:#d1d5db;color:#374151;box-shadow:0 1px 2px rgba(0,0,0,.06);}
-body[data-app-layout] .k-filter-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%23DD3333' d='M6 8L2 4h8z'/%3E%3C/svg%3E");}
+body[data-app-layout] .k-filter-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%23dc2626' d='M6 8L2 4h8z'/%3E%3C/svg%3E");background-repeat:no-repeat!important;}
 body[data-app-layout] .k-map-topbar,body[data-app-layout] .k-map-section{background:#ffffff;}
 body[data-app-layout] .k-map-report-btn{background:var(--amber);color:#ffffff;border:0;box-shadow:0 10px 26px rgba(250,204,21,.3);}
 body[data-app-layout] .k-map-report-btn:hover{background:#B91C1C;box-shadow:0 14px 34px rgba(250,204,21,.4);}
