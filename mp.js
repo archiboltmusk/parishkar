@@ -103,12 +103,10 @@
       '<button type="button" class="mp-btn mp-btn-sec" id="mp-share">Share profile</button></div>';
     h += '<div class="mp-h">Assembly seats in this constituency</div><div class="mp-chips">' +
       (s.assembly || []).map(function (x) { return '<span class="mp-chip">' + esc(x.name) + ' · ' + esc(x.mla || NR) + '</span>'; }).join('') + '</div>';
-    h += '<div class="mp-h">Reports in this seat</div><div class="mp-stats">' +
-      '<div class="mp-stat"><b>—</b><span>Unresolved</span></div>' +
-      '<div class="mp-stat"><b>—</b><span>Verified fixed</span></div>' +
-      '<div class="mp-stat"><b>—</b><span>Places affected</span></div></div>' +
-      '<p class="mp-text">' + NR + ' for this seat. Report counts are not linked to MPs yet.</p>';
-    h += '<div class="mp-h">Response rate</div><p class="mp-nr">' + NR + '</p>';
+    h += '<div class="mp-h">Reports in this seat</div><div class="mp-box">' +
+      '<p class="mp-text" style="margin:0;">Live civic report counts are not linked to Lok Sabha seats yet. ' +
+      (center.length ? '<a href="kasa.html?at=' + center[0] + ',' + center[1] + ',9">Open this area on the map →</a>' : '<a href="kasa.html">Open the report map →</a>') +
+      '</p></div>';
     h += '<div class="mp-h">MP’s local area fund (this term)</div><div class="mp-box">' +
       (m ? '<div class="mp-trio"><div><b>' + inr(m.allocated) + '</b><span>Allocated</span></div>' +
         '<div><b>' + inr(m.spent) + '</b><span>Spent</span></div>' +

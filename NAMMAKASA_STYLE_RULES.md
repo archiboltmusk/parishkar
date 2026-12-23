@@ -160,3 +160,19 @@ Reference audit conducted live on **Microsoft Edge** against `https://nammakasa.
    - Every view sharing the light app layout (`body[data-app-layout]`) must keep search inputs white and rounded (`#ffffff` background, `#0f172a` text, `#d1d5db` border) — never dark-mode charcoal leftovers.
    - Any `<select>` using a custom SVG arrow background image must explicitly declare `background-repeat: no-repeat !important;` with fixed `background-position` and `background-size` so the caret never tiles horizontally.
    - Replace solid black thumbnail fallbacks on photo-less reports with a calm neutral grey placeholder.
+
+---
+
+## 9. MP & MLA Profile Rules
+
+1. **Hybrid standalone dossier + live-report scorecard**
+   - Keep `mp.html` and `mla.html` as shareable, printable standalone pages for public records (WBLA/NeVA contacts, official portraits, affidavits, ministerial portfolios, MPLADS funds, `Draft RTI`, `Print`).
+   - Where live civic reports are linked to a constituency, layer in NammaKasa's **3-tab scorecard anatomy** (Photos grid with `Xd` days-open tags, Constituency/Ward mini-map + ranked Top 5 worst wards, Insights stacked severity/wait bars + 12-week bar chart).
+2. **Collapse unlinked empty metrics**
+   - Never render 3 oversized empty `—` KPI boxes or a standalone `"Response rate: Not on record yet"` heading. Collapse unlinked metrics into a single calm sentence with a direct link to the live report map (`Open this area on the map →`).
+3. **Consistent avatar & monogram hierarchy**
+   - Verified public photo → circular crop (`object-position: 50% 22%`).
+   - No photo yet (e.g., MP seat without a verified public image) → soft-blue rounded square monogram (`#dbeafe` background, `#2563eb` bold initials, `16px` radius).
+4. **Navigation & picker polish**
+   - Individual profile pages (`mla.html?ac=...`) must display an explicit **`← All 294 MLAs`** back link top-left.
+   - Style `SEAT` / `CONSTITUENCY` / filter `<select>` controls as rounded white pills with explicit `appearance: none` and a single non-repeating SVG caret.
