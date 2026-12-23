@@ -779,6 +779,7 @@
 
   function applyAcLang(next) {
     uiLang = next === 'bn' ? 'bn' : 'en';
+    document.documentElement.lang = uiLang;
     const dict = UI_I18N[uiLang];
     document.querySelectorAll('[data-i18n]').forEach((node) => {
       const k = node.getAttribute('data-i18n');

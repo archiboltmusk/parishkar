@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="page-kit.css">
 <link rel="stylesheet" href="site-shell.css">
 <style>
-  body { background: var(--bg-canvas, #FAFAF7); color: var(--text-primary, #111827); font-family: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif; line-height: 1.55; }
+  body { background: var(--bg-canvas, #FAFAF7); color: var(--text-primary, #111827); font-family: var(--pk-font-sans); line-height: 1.55; }
   .hiw-wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 84px; }
   .hiw-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
   .hiw-kicker { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-primary, #1D4ED8); margin: 0 0 8px; }
@@ -156,6 +156,7 @@
   };
   function apply(lang) {
     var l = COPY[lang] ? lang : 'en';
+    document.documentElement.lang = l;
     document.querySelectorAll('[data-hiw]').forEach(function (el) {
       var k = el.getAttribute('data-hiw');
       if (COPY[l][k]) el.textContent = COPY[l][k];

@@ -254,6 +254,7 @@
 
   function applyFaqLang(lang) {
     var useLang = lang === 'bn' ? 'bn' : 'en';
+    document.documentElement.lang = useLang;
     document.querySelectorAll('[data-en][data-bn]').forEach(function (el) {
       el.textContent = useLang === 'bn' ? el.getAttribute('data-bn') : el.getAttribute('data-en');
     });

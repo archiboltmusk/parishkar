@@ -68,7 +68,7 @@
     <div class="rm-lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
-      <button type="button" data-lang="hi" aria-pressed="false">हिं</button>
+      <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
     </div>
     <div class="rm-block legal-body" lang="en" data-rm="en">
       <h2 id="nextTitle">What's <em>next</em></h2>
@@ -573,6 +573,7 @@
   var btns=root.querySelectorAll('.rm-lang button');
   function show(l){
     if(!root.querySelector('[data-rm="'+l+'"]')) l='en';
+    document.documentElement.lang = l;
     root.querySelectorAll('[data-rm]').forEach(function(b){ b.hidden=b.getAttribute('data-rm')!==l; });
     btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang')===l)); });
     return l;
@@ -582,6 +583,7 @@
   btns.forEach(function(b){ b.addEventListener('click',function(){
     var l=show(b.getAttribute('data-lang')); try{ localStorage.setItem('kasa_lang',l); }catch(e){}
   }); });
+  document.addEventListener('parishkar:lang', function(e){ show((e && e.detail) || 'en'); });
 })();
 </script>
 
