@@ -108,3 +108,87 @@ td,
 .rd-mono {
   font-variant-numeric: tabular-nums;
 }
+
+/* Shared Skeleton Shimmer Loaders */
+@keyframes pkShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.pk-skel {
+  display: block;
+  height: 14px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--pk-surface-alt) 25%, rgba(148, 163, 184, 0.22) 50%, var(--pk-surface-alt) 75%);
+  background-size: 200% 100%;
+  animation: pkShimmer 1.4s ease-in-out infinite;
+}
+.pk-skel-stack { display: grid; gap: 10px; padding: 8px 0; }
+.pk-skel-row { height: 34px; border-radius: 10px; }
+
+/* Shared Live Activity Strip */
+.pk-activity-list {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.pk-activity-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 13px;
+  border: 1px solid var(--pk-border);
+  border-radius: 12px;
+  background: var(--pk-surface-alt);
+  text-decoration: none;
+  color: var(--pk-text);
+  transition: border-color 0.15s ease;
+}
+.pk-activity-item:hover { border-color: var(--pk-accent); }
+.pk-activity-kind {
+  font-family: var(--pk-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pk-accent);
+}
+.pk-activity-meta { font-size: 0.84rem; color: var(--pk-text-muted); }
+
+/* Shared Actionable Zero-State Card */
+.pk-zero-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  border: 1px dashed var(--pk-border);
+  border-radius: 14px;
+  background: var(--pk-surface-alt);
+  color: var(--pk-text);
+}
+.pk-zero-title { font-weight: 700; font-size: 1rem; color: var(--pk-text); }
+.pk-zero-sub { font-size: 0.88rem; color: var(--pk-text-muted); line-height: 1.5; margin: 0; }
+.pk-zero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.pk-zero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--pk-border);
+  background: var(--pk-surface);
+  color: var(--pk-text) !important;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.pk-zero-btn.is-primary {
+  background: var(--pk-cta-bg);
+  color: #ffffff !important;
+  border-color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-skel { animation: none !important; }
+}

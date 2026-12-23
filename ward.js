@@ -149,12 +149,20 @@
       <span class="wd-chap-bar" aria-hidden="true"><i style="width:${mine.length ? Math.round(c / mine.length * 100) : 0}%"></i></span></li>`).join('');
     $('wd-endpaper').innerHTML = endpaper(place, mine);
 
-    // No reports yet: one line and the report button, not a page of zeros.
+    // No reports yet: actionable zero-state card instead of a page of zeros.
     $('wd-empty').hidden = !!mine.length;
     $('wd-tiles').hidden = $('wd-grid').hidden = !mine.length;
     if (!mine.length){
-      const say = `No case files in ${esc(place)} yet. Bhulu and I are waiting for the first clue. See a problem there? <a href="kasa.html?report=new">Report it: no login, about 30 seconds.</a>`;
-      $('wd-empty').innerHTML = window.MITU ? window.MITU.guide(say) : say;
+      const mapHref = area.kind === 'ward' ? `kasa.html?ward=${area.id}` : 'kasa.html?report=new';
+      $('wd-empty').innerHTML = `<div class="pk-zero-card">
+        <div class="pk-zero-title">No reports filed in ${esc(place)} yet</div>
+        <p class="pk-zero-sub">Start the public record for your neighbourhood with a live GPS photo — no login required, takes about 30 seconds.</p>
+        <div class="pk-zero-actions">
+          <a class="pk-zero-btn is-primary" href="${esc(mapHref)}">📷 File first photo report</a>
+          <a class="pk-zero-btn" href="rti-letter.html">Request tender info (RTI)</a>
+          <a class="pk-zero-btn" href="analytics.html">View active Purulia wards →</a>
+        </div>
+      </div>`;
     }
 
     const p = new URLSearchParams({ [area.kind]: area.id });
@@ -275,7 +283,7 @@
       return hay.includes(needle);
     });
     if (!matches.length){
-      box.innerHTML = `<p>No verified contractor or tender award record is published for ${esc(place)} yet. Request the active waste, road, or drain work order under Section 6(1) of the RTI Act, or check automated tender alerts on <a href="radar.html">Public-Audit Radar</a> · <a href="rti-letter.html">Draft RTI →</a></p>`;
+      box.innerHTML = `<div class="pk-zero-card"><div class="pk-zero-title">No verified contractor or tender record for ${esc(place)} yet</div><p class="pk-zero-sub">Request the active waste, road, or drain work order under Section 6(1) of the RTI Act, or monitor automated tender alerts.</p><div class="pk-zero-actions"><a class="pk-zero-btn is-primary" href="rti-letter.html">Draft Section 6(1) RTI</a><a class="pk-zero-btn" href="radar.html">Public-Audit Radar →</a></div></div>`;
       return;
     }
     box.innerHTML = '<ul class="wd-contract-list">' + matches.slice(0, 8).map(t =>

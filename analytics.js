@@ -36,6 +36,55 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
   const isPurulia = slug === 'purulia', NAME = D ? D.name : 'Purulia';
   const inPlace = PF && PF.data ? await PF.reportFilter(slug) : () => true;
 
+  const CACHE_KEY = 'parishkar_an_cache_v1_' + slug;
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cached && cached.total != null){
+      set('t-reports', cached.total);
+      set('t-open', cached.open);
+      set('t-fixed', cached.fixed);
+      set('t-rate', cached.rate);
+      set('t-median', cached.median);
+      set('t-streak', cached.streak);
+      set('an-updated', 'Cached snapshot · refreshing…');
+    }
+  } catch (e) {}
+
+  // Live recent-activity strip (latest 5 public events)
+  sb.from('kasa_public_events')
+    .select('report_id,kind,created_at')
+    .order('created_at', { ascending: false })
+    .limit(5)
+    .then(({ data, error }) => {
+      const box = document.getElementById('an-activity');
+      if (!box) return;
+      if (error || !Array.isArray(data) || !data.length){
+        box.innerHTML = '<div class="an-empty">No recent events recorded yet.</div>';
+        return;
+      }
+      const kindLbl = k => ({
+        reported: 'New report',
+        seen_on_site: 'Confirmed on-site',
+        official_reply: 'Official reply',
+        claimed: 'Cleanup claimed',
+        resolved: 'Verified fixed',
+        escalated: 'Escalated'
+      }[k] || String(k || 'update').replace(/_/g, ' '));
+      const ago = ts => {
+        const hrs = Math.max(0, Math.floor((Date.now() - Date.parse(ts)) / 3600000));
+        if (hrs < 1) return 'Just now';
+        if (hrs < 24) return `${hrs}h ago`;
+        const d = Math.floor(hrs / 24);
+        return `${d}d ago`;
+      };
+      box.innerHTML = `<ul class="pk-activity-list">${data.map(ev =>
+        `<li><a class="pk-activity-item" href="case.html?id=${encodeURIComponent(ev.report_id)}">` +
+        `<span class="pk-activity-kind">${esc(kindLbl(ev.kind))}</span>` +
+        `<span class="pk-activity-meta">Case #${esc(String(ev.report_id).split('-')[0])} · ${esc(ago(ev.created_at))}</span>` +
+        `</a></li>`
+      ).join('')}</ul>`;
+    });
+
   const [rep, wardRes] = await Promise.all([
     sb.from('kasa_public_reports').select(COLUMNS).order('created_at', { ascending: false }).limit(5000),
     sb.from('wards').select('ward_no,councillor_name').order('ward_no'),
@@ -90,6 +139,17 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
   let streak = 0;
   for (let d = fixDaysSet.has(dayKey(now)) ? now : now - DAY; fixDaysSet.has(dayKey(d)); d -= DAY) streak++;
   set('t-streak', streak);
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify({
+      total: all.length,
+      open: open.length,
+      fixed: fixed.length,
+      rate: all.length ? Math.round(100 * fixed.length / all.length) + '%' : '—',
+      median: med == null ? '—' : med < 1 ? '< 1' : String(Math.round(med)),
+      streak: streak,
+      ts: Date.now()
+    }));
+  } catch (e) {}
 
   // Reports per day: 7, 30, 90, 180 days or all time (toggle on the card)
   let days = [], range = 30;

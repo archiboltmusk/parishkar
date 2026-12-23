@@ -361,7 +361,7 @@ body.ps-mounted .card {
 /* ── Segmented Hub Sub-Navigation Strip ── */
 .ps-hub-bar {
   position: sticky;
-  top: 54px;
+  top: 50px;
   z-index: 80;
   background: var(--ps-bg);
   border-bottom: 1px solid var(--ps-border);
@@ -371,10 +371,10 @@ body.ps-mounted .card {
 .ps-hub-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 8px clamp(12px, 3vw, 28px);
+  padding: 5px clamp(12px, 3vw, 28px);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
