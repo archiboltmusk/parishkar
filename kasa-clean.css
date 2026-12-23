@@ -1,10 +1,13 @@
 /* Parishkar clean map-first skin — loaded last on kasa.html.
- * Matches NammaKasa's visual discipline: single slim top bar, full-height map,
- * compact top-left stats pill, restrained white/charcoal/red palette, and
- * one unmistakable primary CTA. Every secondary page stays in the More drawer.
+ * Matches NammaKasa's visual discipline:
+ *   - Desktop (>= 900px): 68px slim left icon rail, map gets 100% viewport height.
+ *   - Mobile (< 900px):   52px minimal top bar, full-bleed map.
+ *   - Restrained white / charcoal (#111827) / red (#DC2626) palette.
+ *   - Compact top-left stats pill + single unmistakable red Report CTA.
+ * Every secondary page remains reachable inside the More drawer.
  */
 
-/* 1. Single minimal top bar: Brand + Place + Language + Theme + More */
+/* 1. Minimal bar (mobile default) */
 body[data-app-layout] .k-nav {
   background: rgba(255, 255, 255, 0.94) !important;
   backdrop-filter: blur(14px);
@@ -52,7 +55,7 @@ html[data-theme="dark"] body[data-app-layout] .k-nav-more {
   color: #f4f4f5 !important;
 }
 
-/* 2. Full-bleed map canvas (reclaims the 57px eaten by .lg-chip-strip) */
+/* 2. Full-bleed map canvas */
 body[data-app-layout] .k-map-section {
   height: calc(100dvh - 52px) !important;
   min-height: 460px !important;
@@ -63,7 +66,74 @@ html[data-theme="dark"] body[data-app-layout] .k-map-section {
   background: #09090b !important;
 }
 
-/* 3. Clean, restrained white/charcoal floating controls */
+/* 3. Desktop (>= 900px): NammaKasa-style slim vertical left rail -> 100% map height */
+@media (min-width: 900px) {
+  body[data-app-layout] .k-nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    right: auto !important;
+    width: 68px !important;
+    height: 100dvh !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    padding: 14px 6px !important;
+    border-bottom: none !important;
+    border-right: 1px solid rgba(17, 24, 39, 0.08) !important;
+    z-index: 40 !important;
+  }
+  html[data-theme="dark"] body[data-app-layout] .k-nav {
+    border-right: 1px solid rgba(255, 255, 255, 0.09) !important;
+  }
+  body[data-app-layout] .k-nav-logo {
+    flex-direction: column !important;
+    gap: 4px !important;
+    padding: 4px !important;
+  }
+  body[data-app-layout] .k-nav-logo .k-wordmark-first,
+  body[data-app-layout] .k-nav-logo .k-wordmark-second {
+    display: none !important;
+  }
+  body[data-app-layout] .k-place-pick {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 999px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  body[data-app-layout] .k-nav-right {
+    margin-top: auto !important;
+    margin-left: 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  body[data-app-layout] .k-lang-toggle,
+  body[data-app-layout] .k-theme-toggle,
+  body[data-app-layout] .k-nav-more {
+    width: 44px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    border-radius: 12px !important;
+    font-size: 0.72rem !important;
+  }
+  body[data-app-layout] .k-nav-more-label {
+    display: none !important;
+  }
+  body[data-app-layout] .k-map-section {
+    margin-left: 68px !important;
+    width: calc(100% - 68px) !important;
+    height: 100dvh !important;
+  }
+}
+
+/* 4. Clean, restrained white/charcoal floating controls */
 body[data-app-layout] .k-map-topbar {
   top: 12px !important;
   left: 12px !important;
@@ -101,7 +171,7 @@ html[data-theme="dark"] body[data-app-layout] .k-view-btn.k-view-active {
   color: #09090b !important;
 }
 
-/* 4. Compact stats pill tucked neatly top-left (like NammaKasa), NOT oversized center oval */
+/* 5. Compact stats pill tucked neatly top-left (like NammaKasa), NOT oversized center oval */
 body[data-app-layout] .k-map-pill {
   position: absolute !important;
   top: 58px !important;
@@ -163,7 +233,7 @@ html[data-theme="dark"] body[data-app-layout] .k-outside {
   border-color: rgba(255, 255, 255, 0.14) !important;
 }
 
-/* 5. Single unmistakable primary CTA button */
+/* 6. Single unmistakable primary CTA button */
 body[data-app-layout] .k-map-report-btn {
   display: inline-flex !important;
   align-items: center;
@@ -193,7 +263,7 @@ body[data-app-layout] .k-map-report-btn:active {
   transform: translateX(-50%) scale(0.98) !important;
 }
 
-/* 6. Clean white/charcoal report modal (drop leftover cream/yellow tint) */
+/* 7. Clean white/charcoal report modal (drop leftover cream/yellow tint) */
 body[data-app-layout] #k-modal .k-modal-sheet {
   background: #ffffff !important;
   color: #111827 !important;
