@@ -293,6 +293,7 @@ const state = {
   dockets: new Map(),  // report id → official grievance numbers (kasa_report_dockets)
   warranty: new Map(), // report id → a public work under warranty within 50 m (kasa_report_warranty), or null
   selectedWard: null,
+  hoveredWard: null,
   selectedPlace: null,
   chainTab: 'sanitation'
 };
@@ -1558,9 +1559,29 @@ function addWardLayers(){
     'fill-color': '#ef4444',
     'fill-opacity': ['interpolate', ['linear'], ['coalesce', ['get', 'openCount'], 0], 0, 0.03, 1, 0.12, 3, 0.22, 6, 0.34, 12, 0.46]
   } }, 'clusters');
+  mainMap.addLayer({ id: 'wards-hover', type: 'fill', source: 'wards', filter: ['==', ['get', 'ward'], -1],
+    paint: { 'fill-color': '#dc2626', 'fill-opacity': .11 } }, 'clusters');
   mainMap.addLayer({ id: 'wards-selected', type: 'fill', source: 'wards', filter: ['==', ['get', 'ward'], -1],
     paint: { 'fill-color': '#dc2626', 'fill-opacity': .22 } }, 'clusters');
   mainMap.addLayer({ id: 'wards-line', type: 'line', source: 'wards', paint: { 'line-color': '#dc2626', 'line-opacity': .55, 'line-width': 1.1 } }, 'clusters');
+  mainMap.on('mousemove', 'wards-fill', e => {
+    const n = Number(e.features?.[0]?.properties?.ward);
+    if (!Number.isFinite(n)) return;
+    mainMap.getCanvas().style.cursor = 'pointer';
+    if (state.hoveredWard !== n){
+      state.hoveredWard = n;
+      if (mainMap.getLayer('wards-hover')) mainMap.setFilter('wards-hover', ['==', ['get', 'ward'], n]);
+      if (state.selectedWard == null && !document.body.classList.contains('k-sheet-open')) renderWardCard();
+    }
+  });
+  mainMap.on('mouseleave', 'wards-fill', () => {
+    mainMap.getCanvas().style.cursor = '';
+    if (state.hoveredWard != null){
+      state.hoveredWard = null;
+      if (mainMap.getLayer('wards-hover')) mainMap.setFilter('wards-hover', ['==', ['get', 'ward'], -1]);
+      if (state.selectedWard == null) renderWardCard();
+    }
+  });
   mainMap.on('click', 'wards-fill', e => {
     if (e.defaultPrevented) return;
     selectWard(Number(e.features[0].properties.ward));
@@ -2247,15 +2268,61 @@ function selectWard(n, place = null){
   const same = state.selectedWard === n && (state.selectedPlace || null) === place;
   state.selectedWard = same ? null : n;
   state.selectedPlace = same ? null : place;
-  if (state.selectedWard != null){ closeArea(); }
+  state.hoveredWard = null;
+  if (mainMap && mainMap.getLayer('wards-hover')) mainMap.setFilter('wards-hover', ['==', ['get', 'ward'], -1]);
+  if (state.selectedWard != null){
+    closeArea();
+    if (document.body.classList.contains('k-sheet-open')) closeModal('k-sheet');
+    if (!place && mainMap && state.wardGeo?.features){
+      const wf = state.wardGeo.features.find(f => Number(f.properties?.ward) === Number(state.selectedWard));
+      if (wf){
+        userMovedMap = true;
+        const narrow = window.innerWidth <= 640;
+        mainMap.fitBounds(areaBounds(wf), {
+          padding: narrow ? { top: 90, bottom: 260, left: 36, right: 36 } : { top: 90, bottom: 140, left: 330, right: 60 },
+          maxZoom: 15.5,
+          duration: 600,
+          essential: true
+        });
+      }
+    }
+  }
   renderWardCard();
   updateMap();
 }
 
 function renderWardCard(){
   const el = document.getElementById('k-ward-card');
+  if (!el) return;
+  if (document.body.classList.contains('k-sheet-open')){
+    el.hidden = true;
+    el.classList.remove('is-preview', 'is-pinned');
+    return;
+  }
   const n = state.selectedWard;
-  if (!n){ el.hidden = true; return; }
+  if (!n){
+    const hn = state.hoveredWard;
+    if (!hn){
+      el.hidden = true;
+      el.classList.remove('is-preview', 'is-pinned');
+      return;
+    }
+    const hs = wardStats()[hn] || { open: 0, resolved: 0 };
+    const hw = state.wards[hn] || {};
+    el.classList.add('is-preview');
+    el.classList.remove('is-pinned');
+    el.innerHTML = `
+      <div class="k-ward-title">${esc(t('acc_ward', { n: hn }))}</div>
+      <div class="k-ward-sub">${hw.councillor_name ? esc(hw.councillor_name) : esc(t('lb_vacant'))}</div>
+      <div class="k-ward-nums">
+        <span class="k-red">${esc(t('wc_open', { n: hs.open }))}</span>
+        <span>${esc(t('wc_reported', { n: hs.open + hs.resolved }))}</span>
+      </div>`;
+    el.hidden = false;
+    return;
+  }
+  el.classList.remove('is-preview');
+  el.classList.add('is-pinned');
   if (state.selectedPlace) return renderPlaceWardCard(el, n, state.selectedPlace);
   const s = wardStats()[n] || { open: 0, resolved: 0, fake: 0, avgFixDays: null };
   const w = state.wards[n] || {};
@@ -2714,6 +2781,13 @@ function openSheet(id){
   const r = state.byId.get(String(id));
   if (!r) return;
   state.sheetId = r.id;
+  state.hoveredWard = null;
+  state.selectedWard = null;
+  state.selectedPlace = null;
+  if (mainMap && mainMap.getLayer('wards-hover')) mainMap.setFilter('wards-hover', ['==', ['get', 'ward'], -1]);
+  if (mainMap && mainMap.getLayer('wards-selected')) mainMap.setFilter('wards-selected', ['==', ['get', 'ward'], -1]);
+  const wc = document.getElementById('k-ward-card');
+  if (wc){ wc.hidden = true; wc.classList.remove('is-preview', 'is-pinned'); }
   renderSheet();
   document.body.classList.add('k-sheet-open');
   openModal('k-sheet');

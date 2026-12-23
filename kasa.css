@@ -1212,3 +1212,11 @@ body[data-app-layout] .k-map-topbar{background:none;}
 .k-pill-fixed[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px #166534;}
 .k-drawer-version{display:block;padding:.9rem 1.2rem 1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--text-lo);text-decoration:none;}
 .k-drawer-version[hidden]{display:none;}
+
+/* Mutual exclusion between report drawer and ward card + hover preview vs pinned state */
+body.k-sheet-open .k-ward-card{display:none!important;}
+.k-ward-card{transition:border-color .15s ease,box-shadow .15s ease;}
+.k-ward-card.is-preview{pointer-events:none;width:min(240px,calc(100% - 1.8rem));padding:.75rem .95rem;}
+.k-ward-card.is-preview .k-ward-title{font-size:1.05rem;}
+.k-ward-card.is-preview .k-ward-nums{margin-top:.4rem;font-size:11px;}
+.k-ward-card.is-pinned,body[data-app-layout] .k-ward-card.is-pinned{border-color:var(--amber,#dc2626)!important;}

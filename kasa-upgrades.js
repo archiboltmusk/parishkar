@@ -160,67 +160,84 @@
   async function enhanceSheet() {
     const sheet = document.querySelector("#k-sheet .k-sheet");
     if (!sheet) return;
-    if (sheet.querySelector(".ku-sheet-bar")) return;
+    if (sheet.dataset.kuEnhancing === "1") return;
+    const existing = sheet.querySelectorAll(".ku-sheet-bar");
+    if (existing.length > 0) {
+      for (let i = 1; i < existing.length; i++) existing[i].remove();
+      return;
+    }
 
     const text = (sheet.innerText || "").trim();
     if (text.length < 15) return;
 
-    const heading = (sheet.querySelector("h2, h3, .k-sheet-title") || {}).textContent || "Civic Issue Report";
-    const idAttr = (sheet.querySelector("[data-report-id]") || {}).dataset?.reportId || heading.slice(0, 32);
+    sheet.dataset.kuEnhancing = "1";
+    try {
+      const heading = (sheet.querySelector("h2, h3, .k-sheet-title") || {}).textContent || "Civic Issue Report";
+      const idAttr = (sheet.querySelector("[data-report-id]") || {}).dataset?.reportId || heading.slice(0, 32);
 
-    // 1. Action bar: +1 Me Too, PNG Poster, BDO Call, BEUP RTI
-    const bar = document.createElement("div");
-    bar.className = "ku-sheet-bar";
+      // 1. Action bar: +1 Me Too, PNG Poster, BDO Call, BEUP RTI
+      const bar = document.createElement("div");
+      bar.className = "ku-sheet-bar";
 
-    const set = loadMeToo();
-    const meTooBtn = document.createElement("button");
-    meTooBtn.type = "button";
-    const on = set.has(idAttr);
-    meTooBtn.className = "ku-btn ku-btn-primary" + (on ? " is-on" : "");
-    meTooBtn.textContent = on ? "✓ Confirmed (+1)" : "+1 Me Too";
-    meTooBtn.addEventListener("click", () => {
-      const cur = loadMeToo();
-      if (cur.has(idAttr)) cur.delete(idAttr);
-      else cur.add(idAttr);
-      saveMeToo(cur);
-      const nowOn = cur.has(idAttr);
-      meTooBtn.classList.toggle("is-on", nowOn);
-      meTooBtn.textContent = nowOn ? "✓ Confirmed (+1)" : "+1 Me Too";
-      showToast(nowOn ? "Confirmed on this device!" : "Removed confirmation");
-    });
-    bar.appendChild(meTooBtn);
+      const set = loadMeToo();
+      const meTooBtn = document.createElement("button");
+      meTooBtn.type = "button";
+      const on = set.has(idAttr);
+      meTooBtn.className = "ku-btn ku-btn-primary" + (on ? " is-on" : "");
+      meTooBtn.textContent = on ? "✓ Confirmed (+1)" : "+1 Me Too";
+      meTooBtn.addEventListener("click", () => {
+        const cur = loadMeToo();
+        if (cur.has(idAttr)) cur.delete(idAttr);
+        else cur.add(idAttr);
+        saveMeToo(cur);
+        const nowOn = cur.has(idAttr);
+        meTooBtn.classList.toggle("is-on", nowOn);
+        meTooBtn.textContent = nowOn ? "✓ Confirmed (+1)" : "+1 Me Too";
+        showToast(nowOn ? "Confirmed on this device!" : "Removed confirmation");
+      });
+      bar.appendChild(meTooBtn);
 
-    const pngBtn = document.createElement("button");
-    pngBtn.type = "button";
-    pngBtn.className = "ku-btn";
-    pngBtn.textContent = "📲 Share PNG";
-    pngBtn.addEventListener("click", () => {
-      const statusMatch = text.match(/fixed|resolved|open|pending|overdue/i);
-      downloadReportCard(heading.trim(), text.replace(/\s+/g, " ").trim(), statusMatch ? statusMatch[0] : "OPEN REPORT");
-    });
-    bar.appendChild(pngBtn);
+      const pngBtn = document.createElement("button");
+      pngBtn.type = "button";
+      pngBtn.className = "ku-btn";
+      pngBtn.textContent = "📲 Share PNG";
+      pngBtn.addEventListener("click", () => {
+        const statusMatch = text.match(/fixed|resolved|open|pending|overdue/i);
+        downloadReportCard(heading.trim(), text.replace(/\s+/g, " ").trim(), statusMatch ? statusMatch[0] : "OPEN REPORT");
+      });
+      bar.appendChild(pngBtn);
 
-    const rtiLink = document.createElement("a");
-    rtiLink.className = "ku-btn";
-    rtiLink.href = "mlalad.html";
-    rtiLink.textContent = "₹ BEUP / RTI";
-    bar.appendChild(rtiLink);
+      const rtiLink = document.createElement("a");
+      rtiLink.className = "ku-btn";
+      rtiLink.href = "mlalad.html";
+      rtiLink.textContent = "₹ BEUP / RTI";
+      bar.appendChild(rtiLink);
 
-    await loadBdos();
-    const bdo = findBdoInText(text);
-    if (bdo && bdo.phone) {
-      const callA = document.createElement("a");
-      callA.className = "ku-btn";
-      callA.href = `tel:${bdo.phone}`;
-      callA.textContent = `📞 BDO ${bdo.block}`;
-      bar.appendChild(callA);
-    }
+      await loadBdos();
+      if (!document.body.contains(sheet)) return;
+      const nowExisting = sheet.querySelectorAll(".ku-sheet-bar");
+      if (nowExisting.length > 0) {
+        for (let i = 1; i < nowExisting.length; i++) nowExisting[i].remove();
+        return;
+      }
 
-    const firstHeading = sheet.querySelector("h2, h3, .k-sheet-title");
-    if (firstHeading && firstHeading.parentNode) {
-      firstHeading.insertAdjacentElement("afterend", bar);
-    } else {
-      sheet.insertBefore(bar, sheet.firstChild);
+      const bdo = findBdoInText(text);
+      if (bdo && bdo.phone) {
+        const callA = document.createElement("a");
+        callA.className = "ku-btn";
+        callA.href = `tel:${bdo.phone}`;
+        callA.textContent = `📞 BDO ${bdo.block}`;
+        bar.appendChild(callA);
+      }
+
+      const firstHeading = sheet.querySelector("h2, h3, .k-sheet-title");
+      if (firstHeading && firstHeading.parentNode) {
+        firstHeading.insertAdjacentElement("afterend", bar);
+      } else {
+        sheet.insertBefore(bar, sheet.firstChild);
+      }
+    } finally {
+      delete sheet.dataset.kuEnhancing;
     }
 
     // 2. Do NOT auto-scrape arbitrary <img> tags inside #k-sheet into a fake Before/After slider.
@@ -243,9 +260,11 @@
     }
     const sheetModal = document.getElementById("k-sheet");
     if (sheetModal && window.MutationObserver) {
+      let sheetTimer = null;
       new MutationObserver(() => {
         if (sheetModal.getAttribute("aria-hidden") === "false") {
-          setTimeout(enhanceSheet, 120);
+          clearTimeout(sheetTimer);
+          sheetTimer = setTimeout(enhanceSheet, 120);
         }
       }).observe(sheetModal, { attributes: true, attributeFilter: ["aria-hidden"], childList: true, subtree: true });
     }
