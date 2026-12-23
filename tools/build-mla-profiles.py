@@ -96,8 +96,9 @@ def main():
             neva_obj = {k: nv[k] for k in (
                 'nameEn', 'nameBn', 'dob', 'mobile', 'officePhone', 'email',
                 'localAddress', 'permanentAddress', 'fatherName', 'maritalStatus',
-                'spouse', 'children', 'qualification', 'profileUrl'
-            ) if nv.get(k)}
+                'spouse', 'children', 'qualification', 'category',
+                'questions', 'committees', 'notices', 'profileUrl'
+            ) if nv.get(k) not in (None, '')}
 
         if a:
             counts['affidavit'] += 1

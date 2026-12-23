@@ -118,6 +118,10 @@
     if (nv.spouse) bioRows.push(`<div class="mp-row"><div>Spouse</div><div class="mp-val" style="white-space:normal;">${esc(nv.spouse)}</div></div>`);
     if (nv.children) bioRows.push(`<div class="mp-row"><div>Children</div><div class="mp-val" style="white-space:normal;">${esc(nv.children)}</div></div>`);
     if (nv.qualification) bioRows.push(`<div class="mp-row"><div>Highest qualification</div><div class="mp-val" style="white-space:normal;">${esc(nv.qualification)}</div></div>`);
+    if (nv.category) bioRows.push(`<div class="mp-row"><div>Category</div><div class="mp-val">${esc(nv.category)}</div></div>`);
+    if (nv.questions != null) bioRows.push(`<div class="mp-row"><div>Assembly questions</div><div class="mp-val">${esc(nv.questions)}</div></div>`);
+    if (nv.committees != null) bioRows.push(`<div class="mp-row"><div>Committees</div><div class="mp-val">${esc(nv.committees)}</div></div>`);
+    if (nv.notices != null) bioRows.push(`<div class="mp-row"><div>Notices</div><div class="mp-val">${esc(nv.notices)}</div></div>`);
     const bioHtml = bioRows.length ? `
       <h2 class="mp-h">Assembly profile (WBLA / NeVA)</h2>
       <div class="mp-box">
