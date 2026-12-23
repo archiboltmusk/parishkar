@@ -204,3 +204,129 @@ html[data-theme="dark"] .k-nav {
 .an-fixed {
   color: var(--nk-green) !important;
 }
+
+/* NammaKasa-style color-coded headline KPI numbers */
+#t-open,
+#t-overdue,
+#t-fake {
+  color: var(--nk-red) !important;
+}
+#t-fixed {
+  color: var(--nk-green) !important;
+}
+
+/* Ward page: NammaKasa 12-week "Reported per week" mini bar chart */
+.wd-weekly {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--nk-border);
+}
+.wd-weekly-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--nk-ink);
+}
+.wd-weekly-sub {
+  font-weight: 500;
+  color: var(--nk-muted);
+  font-variant-numeric: tabular-nums;
+}
+.wd-weekly-bars {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: end;
+  gap: 5px;
+  height: 54px;
+}
+.wd-weekly-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+.wd-weekly-bar {
+  width: 100%;
+  min-height: 3px;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--nk-red);
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+.wd-weekly-bar.is-zero {
+  background: var(--nk-surface-2);
+  opacity: 1;
+}
+.wd-weekly-bar:hover {
+  opacity: 1;
+}
+.wd-weekly-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--nk-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean red brand accents on ward & communities pages (override legacy blue) */
+.cm-ico,
+.cm-picked button {
+  background: var(--nk-red-soft) !important;
+  color: var(--nk-red) !important;
+  border-color: var(--nk-red) !important;
+}
+.cm-areas button:hover {
+  background: var(--nk-red-soft) !important;
+}
+.cm-register {
+  background: var(--nk-red) !important;
+  box-shadow: 0 10px 28px rgba(220, 38, 38, 0.28) !important;
+}
+.wd-prio-list label i {
+  background: var(--nk-red-soft) !important;
+}
+.wd-report,
+#wd-prio-save,
+.wd-letter-actions .wd-copy-primary,
+.wd-esc-chip.is-primary {
+  background: var(--nk-red) !important;
+  color: #ffffff !important;
+}
+.wd-bcard {
+  background: var(--nk-surface) !important;
+  border: 1px solid var(--nk-border) !important;
+  border-radius: 12px !important;
+}
+.wd-rcard,
+.wd-rep,
+.wd-contract,
+.wd-letter-box {
+  background: var(--nk-surface) !important;
+  border: 1px solid var(--nk-border) !important;
+  border-radius: 16px !important;
+}
+.wd-avatar-fallback {
+  color: var(--nk-red) !important;
+  background: var(--nk-red-soft) !important;
+}
+.wd-controls button:focus-visible,
+.wd-controls a:focus-visible,
+.cm-input:focus-visible,
+.cm-textarea:focus-visible,
+.cm-select:focus-visible,
+.cm-register:focus-visible,
+.cm-submit:focus-visible,
+.cm-cancel:focus-visible,
+.cm-pill:focus-visible,
+.an-range button:focus-visible,
+.an-sort select:focus-visible,
+.an-csv:focus-visible,
+.an-pill-btn:focus-visible {
+  outline: 2px solid var(--nk-red) !important;
+  outline-offset: 2px !important;
+}

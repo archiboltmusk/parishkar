@@ -126,6 +126,8 @@
     set('t-total', mine.length); set('t-open', open.length); set('t-overdue', late.length);
     set('t-rate', mine.length ? Math.round(fixed.length / mine.length * 100) + '%' : '—');
     set('t-rate-s', `${fixed.length} of ${mine.length} reports`);
+    const avgWait = open.length ? Math.round(open.reduce((n, r) => n + age(r), 0) / open.length) : null;
+    set('t-wait', avgWait == null ? '—' : avgWait);
     set('t-days', avgFix == null ? '—' : avgFix);
 
     const list = (id, rows, line, empty) => { $(id).innerHTML = rows.length
@@ -180,7 +182,7 @@
     loadPriorities();
     renderContractors(place);
     renderRepCards(place);
-    renderAgingBuckets(open);
+    renderAgingBuckets(open, mine);
     buildLetter(place, open, late);
     render.summary = `${place}, Purulia: ${open.length} unresolved (${late.length} overdue), ${fixed.length} of ${mine.length} fixed. See every report, or report one:`;
   }
@@ -245,12 +247,13 @@
     box.innerHTML = repHtml + `<article class="wd-rcard" style="display:block;"><div class="wd-rcard-meta" style="text-transform:uppercase;">Officer Escalation Desk</div><div class="wd-esc-bar">${escChips.join('')}</div><div class="wd-esc-note">${note}</div></article>`;
   }
 
-  // Wait-time buckets + severity counts for open backlog.
-  function renderAgingBuckets(open){
-    const card = $('wd-aging-card'), bBox = $('wd-buckets'), sBox = $('wd-sev-row');
+  // Wait-time buckets + severity counts for open backlog + 12-week "Reported per week" chart.
+  function renderAgingBuckets(open, allArea){
+    const card = $('wd-aging-card'), bBox = $('wd-buckets'), sBox = $('wd-sev-row'), wBox = $('wd-weekly');
     if (!card || !bBox || !sBox) return;
-    card.hidden = !open.length;
-    if (!open.length) return;
+    const rows = Array.isArray(allArea) ? allArea : open;
+    card.hidden = !open.length && !rows.length;
+    if (!open.length && !rows.length) return;
     const buckets = [
       ['Under 1 week', open.filter(r => age(r) < 7).length],
       ['1–4 weeks', open.filter(r => age(r) >= 7 && age(r) < 30).length],
@@ -269,6 +272,34 @@
       .filter(([, n]) => n > 0)
       .map(([k, n]) => `<span class="wd-sev-pill">${esc(k[0].toUpperCase() + k.slice(1))}: ${n}</span>`)
       .join('');
+    if (wBox){
+      const weeks = Array(12).fill(0);
+      const now = Date.now();
+      for (const r of rows){
+        const ts = Date.parse(r.created_at);
+        if (!Number.isFinite(ts)) continue;
+        const w = Math.floor((now - ts) / (7 * DAY));
+        if (w >= 0 && w < 12) weeks[11 - w]++;
+      }
+      const max = Math.max(1, ...weeks);
+      const total12 = weeks.reduce((a, b) => a + b, 0);
+      const thisWeek = weeks[11];
+      wBox.hidden = false;
+      wBox.innerHTML = `
+        <div class="wd-weekly-head">
+          <span>Reported per week</span>
+          <span class="wd-weekly-sub">${total12} in last 12 weeks</span>
+        </div>
+        <div class="wd-weekly-bars" role="img" aria-label="Reports filed per week over the last 12 weeks: ${weeks.join(', ')}">
+          ${weeks.map((n, i) => {
+            const h = n ? Math.max(12, Math.round((n / max) * 100)) : 6;
+            const ago = 11 - i;
+            const lbl = ago === 0 ? 'This week' : ago === 1 ? '1 week ago' : `${ago} weeks ago`;
+            return `<div class="wd-weekly-col" title="${lbl}: ${n} report${n === 1 ? '' : 's'}"><span class="wd-weekly-bar${n ? '' : ' is-zero'}" style="height:${h}%"></span></div>`;
+          }).join('')}
+        </div>
+        <div class="wd-weekly-axis"><span>12 weeks ago</span><span>This week · ${thisWeek}</span></div>`;
+    }
   }
 
   // NammaKasa-inspired contractor attribution: strictly verified records from radar-latest-report.json,

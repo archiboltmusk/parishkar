@@ -218,14 +218,16 @@
     <div class="an-tile"><div class="an-tile-n" id="t-open">—</div><div class="an-tile-l" data-t="w13">Unresolved</div><div class="an-tile-s" data-t="w14">right now</div></div>
     <div class="an-tile"><div class="an-tile-n" id="t-overdue">—</div><div class="an-tile-l" data-t="w15">Overdue</div><div class="an-tile-s" data-t="w16">past their fix target</div></div>
     <div class="an-tile"><div class="an-tile-n" id="t-rate">—</div><div class="an-tile-l" data-t="w17">Fixed</div><div class="an-tile-s" id="t-rate-s">of all reports</div></div>
+    <div class="an-tile"><div class="an-tile-n" id="t-wait">—</div><div class="an-tile-l">Days wait</div><div class="an-tile-s">average open wait</div></div>
     <div class="an-tile"><div class="an-tile-n" id="t-days">—</div><div class="an-tile-l" data-t="w19">Days to fix</div><div class="an-tile-s" data-t="w20">on average</div></div>
   </section>
 
-  <section class="an-card" id="wd-aging-card" style="margin-top:1.4rem;" hidden aria-label="Wait time and severity breakdown">
+  <section class="an-card" id="wd-aging-card" style="margin-top:1.4rem;" hidden aria-label="Wait time, severity, and 12-week trend">
     <h2>Open Backlog: Wait Time &amp; Severity</h2>
     <p class="an-card-sub">How long unresolved reports have waited and how serious they are.</p>
     <div class="wd-buckets" id="wd-buckets"></div>
     <div class="wd-sev-row" id="wd-sev-row"></div>
+    <div class="wd-weekly" id="wd-weekly" hidden></div>
   </section>
 
   <div class="an-grid" id="wd-grid">
