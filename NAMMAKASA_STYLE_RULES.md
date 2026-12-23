@@ -87,5 +87,26 @@ Reference audit conducted live on **Microsoft Edge** against `https://nammakasa.
 - [ ] `analytics.js` handles failed fetches with a clean Retry card.
 - [ ] `sw.js` cache version bumped when any JS/CSS changes.
 - [ ] Zero invented data, zero proprietary NammaKasa assets, and `admin.html` / `poster.html` untouched unless requested.
-- [ ] `python3 tools/check-site-health.py` passes (all **54 HTML pages**, 0 broken links).
+- [ ] `python3 tools/check-site-health.py` passes (all **55 HTML pages**, 0 broken links).
 - [ ] `python3 -m unittest discover -s tests -p 'test_*.py'` passes (all **62 unit tests**, `skipped=1`).
+
+---
+
+## 6. Iconography, Avatars & Micro-UI Rules
+
+1. **One outline icon system**: Use `15–20px` single-stroke (`stroke-width: 1.7–2`, `round` caps/joins) inline SVGs. Avoid raw Unicode UI symbols (`⚲`, `✓`) and emoji (`🔥`) in chrome, buttons, filters, and banners.
+2. **Never attach `data-i18n` to an icon wrapper**: Always translate `aria-label`, `title`, or an inner `<span>` so `kasa-i18n.js` never overwrites child `<svg>` icons (e.g., the left-rail `Map` pin).
+3. **3-tier official avatar rule (Commissioner / Officers / MLA / MP)**:
+   - Verified public photo → circular crop.
+   - No photo → soft blue rounded-square monogram (`#dbeafe` background, `#2563eb` bold initials).
+   - Vacant / unassigned seat → soft grey circle with outline person SVG + muted status label.
+4. **Filter & chip restraint**: Use a 3-line `ListFilter` SVG for the Filters control (never a map pin). Keep filter chips text-only inside popovers, and pair `All open reports | Door-to-door missed` toggles with a live count or ward search box.
+5. **Color-coded action & contact icons**:
+   - Phone links → green handset SVG.
+   - Email links → blue envelope SVG.
+   - Directions → blue paper-plane SVG.
+   - `Verify Cleanup` → white check-circle SVG on `#16a34a`.
+   - `Not garbage?` → neutral grey pill, text-only (no icon).
+   - `Post on X` → X icon on dark charcoal; `Escalate` → diagonal `↗` on outlined white pill.
+6. **Active rail indicator**: Active left-rail icons sit inside a soft red rounded square (`#fef2f2` background, `#dc2626` stroke) rather than relying on text color alone.
+

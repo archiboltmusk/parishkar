@@ -81,6 +81,10 @@
   .an-wmap-legend{display:flex;align-items:center;gap:.5rem;margin-top:.75rem;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--text-md);}
   .an-wmap-ramp{display:inline-flex;align-items:center;gap:2px;}
   .an-wmap-ramp i{display:inline-block;width:18px;height:8px;border-radius:2px;}
+  .an-wmap-search{position:relative;margin-top:.85rem;max-width:420px;}
+  .an-wmap-search svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--text-lo);pointer-events:none;}
+  .an-wmap-search input{width:100%;box-sizing:border-box;background:var(--pk-surface-2,#f1f5f9);color:var(--text-hi);border:1px solid var(--pk-border,var(--border));border-radius:10px;padding:.55rem .85rem .55rem 2.35rem;font:inherit;font-size:.88rem;}
+  .an-wmap-search input:focus{outline:2px solid var(--pk-accent);outline-offset:1px;}
   @media(min-width:900px){.an-actions{position:sticky;top:60px;z-index:15;padding:.45rem 0;background:linear-gradient(var(--pk-bg,#f8fafc) 75%,transparent);}}
   @media(max-width:600px){.an-tiles{grid-template-columns:1fr 1fr;}.an-tile{padding:1.2rem 1rem;}.an-card{padding:1.1rem 1rem;}.an-table{font-size:.84rem;}.an-table th,.an-table td{padding:.5rem .4rem;}}
 </style>
@@ -123,7 +127,7 @@
   </div>
 
   <section class="an-streak-banner" id="an-streak-banner" aria-label="Resolution streak">
-    <span class="an-streak-ico" aria-hidden="true">🔥</span>
+    <span class="an-streak-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-3.1 7-7 0-2.6-1.4-4.7-3-6.5-.4 1.6-1.2 2.8-2.3 3.4-.3-3.2-1.8-6.1-4.2-8.4.1 2.9-1.1 5.2-2.7 7.1C5.6 12.1 5 13.5 5 15c0 3.9 3 7 7 7z"/></svg></span>
     <div>
       <b id="an-streak-title">Checking streak…</b>
       <small id="an-streak-sub">Consecutive days with at least one verified fix.</small>
@@ -193,6 +197,7 @@
 
     <section class="an-card an-span" id="an-ward-map-card">
       <h2>Open reports by ward</h2>
+      <div class="an-wmap-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="an-ward-search" placeholder="Find your ward: number (e.g. 5)" aria-label="Find a ward on the map" autocomplete="off"></div>
       <div class="an-range" role="group" aria-label="Ward map filter"><button type="button" data-wmap="all" aria-pressed="true">All open reports</button><button type="button" data-wmap="missed" aria-pressed="false">Door-to-door missed</button></div>
       <p class="an-card-sub">Wards numbered 1–10 are ranked by open count. Click any ward to open its scorecard.</p>
       <div class="an-wmap-box" id="an-ward-map"><div class="pk-skel-stack" style="width:100%"><span class="pk-skel pk-skel-row"></span><span class="pk-skel pk-skel-row"></span></div></div>

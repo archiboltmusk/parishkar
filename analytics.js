@@ -333,15 +333,35 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
         const paths = items.map(it => {
           const n = counts.get(it.w) || 0;
           const d = it.rings.map(ring => ring.map(([x, y], i) => `${i ? 'L' : 'M'}${px(x)},${py(y)}`).join('') + 'Z').join(' ');
-          return `<a href="ward.html?ward=${it.w}"><title>Ward ${it.w}: ${n} open</title><path d="${d}" fill="${colorFor(n)}" stroke="#ffffff" stroke-width="1"/></a>`;
+          return `<a href="ward.html?ward=${it.w}" data-ward-num="${it.w}"><title>Ward ${it.w}: ${n} open</title><path d="${d}" fill="${colorFor(n)}" stroke="#ffffff" stroke-width="1"/></a>`;
         }).join('');
         const pins = items.map(it => {
           const rank = rankByWard.get(it.w), n = counts.get(it.w) || 0;
           if (!rank || rank > 10 || !n) return '';
-          return `<a href="ward.html?ward=${it.w}"><title>Rank #${rank} · Ward ${it.w} (${n} open)</title><circle cx="${px(it.cx)}" cy="${py(it.cy)}" r="10.5" fill="#ffffff" stroke="#111827" stroke-width="1.4"/><text x="${px(it.cx)}" y="${py(it.cy)}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="800" fill="#111827">${rank}</text></a>`;
+          return `<a href="ward.html?ward=${it.w}" data-ward-num="${it.w}"><title>Rank #${rank} · Ward ${it.w} (${n} open)</title><circle cx="${px(it.cx)}" cy="${py(it.cy)}" r="10.5" fill="#ffffff" stroke="#111827" stroke-width="1.4"/><text x="${px(it.cx)}" y="${py(it.cy)}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="800" fill="#111827">${rank}</text></a>`;
         }).join('');
         wmapBox.innerHTML = `<svg class="an-wmap-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Open reports by Purulia ward">${paths}${pins}</svg>`;
+        applyWardSearch();
       };
+      const wmapSearch = document.getElementById('an-ward-search');
+      const applyWardSearch = () => {
+        const q = (wmapSearch?.value || '').replace(/\D/g, '');
+        wmapBox.querySelectorAll('a[data-ward-num]').forEach(a => {
+          const hit = !q || a.dataset.wardNum === q;
+          a.style.opacity = hit ? '1' : '0.2';
+          const p = a.querySelector('path');
+          if (p) p.setAttribute('stroke-width', q && hit ? '2.4' : '1');
+          if (p) p.setAttribute('stroke', q && hit ? '#0f172a' : '#ffffff');
+        });
+      };
+      if (wmapSearch){
+        wmapSearch.addEventListener('input', applyWardSearch);
+        wmapSearch.addEventListener('keydown', e => {
+          if (e.key !== 'Enter') return;
+          const q = parseInt((wmapSearch.value || '').replace(/\D/g, ''), 10);
+          if (q >= 1 && q <= 23) location.href = `ward.html?ward=${q}`;
+        });
+      }
       document.querySelectorAll('[data-wmap]').forEach(b => b.addEventListener('click', () => {
         wmapMode = b.dataset.wmap;
         document.querySelectorAll('[data-wmap]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
