@@ -223,27 +223,10 @@
       sheet.insertBefore(bar, sheet.firstChild);
     }
 
-    // 2. Auto Before / After Swipe Slider if 2+ distinct content photos exist
-    const imgs = Array.from(sheet.querySelectorAll("img"))
-      .filter((im) => im.src && !im.src.startsWith("data:image/svg") && !im.classList.contains("k-avatar"));
-    const uniq = [];
-    imgs.forEach((im) => { if (!uniq.includes(im.src)) uniq.push(im.src); });
-    if (uniq.length >= 2 && !sheet.querySelector(".ku-compare")) {
-      const comp = document.createElement("div");
-      comp.className = "ku-compare";
-      comp.innerHTML = `
-        <img src="${uniq[0]}" alt="Before photo" loading="lazy" />
-        <img src="${uniq[1]}" alt="After photo" class="ku-compare-after" loading="lazy" />
-        <span class="ku-compare-lbl ku-lbl-b">Before</span>
-        <span class="ku-compare-lbl ku-lbl-a">After</span>
-        <div class="ku-compare-divider"></div>
-        <div class="ku-compare-knob">↔</div>
-        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after photos" />
-      `;
-      const slider = comp.querySelector("input");
-      slider.addEventListener("input", () => comp.style.setProperty("--ku-split", `${slider.value}%`));
-      bar.insertAdjacentElement("afterend", comp);
-    }
+    // 2. Do NOT auto-scrape arbitrary <img> tags inside #k-sheet into a fake Before/After slider.
+    // Representative portraits (e.g. /reps/*.webp, .k-rep-photo) live inside the sheet and were
+    // mistakenly paired with the report photo on unresolved issues. Genuine Before/After pairs
+    // are rendered natively by kasa.js beforeAfter(r.photo, r.claim.photo | r.resolvedPhoto).
   }
 
   function injectFab() {
