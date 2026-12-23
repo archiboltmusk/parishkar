@@ -1,5 +1,5 @@
 /* Sourced West Bengal MLA directory & profile pages:
-   mla.html (all 294 MLAs, searchable/filterable) · mla.html?ac=242 (single MLA dossier). */
+   mla.html (all 294 MLAs, searchable/filterable/sortable) · mla.html?ac=242 (single MLA dossier). */
 (async function(){
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -22,6 +22,7 @@
   };
   const RANK = { cm: 'Chief Minister', cabinet: 'Cabinet Minister', mos_ic: 'MoS (Independent Charge)', mos: 'Minister of State' };
   const MP_PHOTOS = { purulia: 'reps/mp-jyotirmay-singh-mahato.webp', jhargram: 'reps/mp-kalipada-soren.webp' };
+  const X_HANDLES = { 242: 'SudipKMukherjee' };
 
   const ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
   const ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
@@ -56,10 +57,12 @@
   const seats = Object.values(data.seats || {}).sort((a, b) => a.ac - b.ac);
   const q = new URLSearchParams(location.search);
   const acParam = q.get('ac');
+  const fromReportId = q.get('from') || '';
   const body = $('mla-body');
   const msg = $('mla-msg');
   msg.hidden = true;
   body.hidden = false;
+  let cachedReports = null;
 
   const picker = $('mla-picker'), sel = $('mla-seat-select');
   sel.innerHTML = '<option value="">All 294 MLAs…</option>' + seats.map(s =>
@@ -75,7 +78,7 @@
     const nextHit = seats.find(s => String(s.ac) === nextAc);
     if (nextHit) {
       renderProfile(nextHit);
-      if (history.replaceState) history.replaceState(null, '', `mla.html?ac=${encodeURIComponent(nextAc)}`);
+      if (history.replaceState) history.replaceState(null, '', `mla.html?ac=${encodeURIComponent(nextAc)}${fromReportId ? '&from=' + encodeURIComponent(fromReportId) : ''}`);
       window.scrollTo(0, 0);
     }
   });
@@ -113,6 +116,9 @@
       s.affidavit && s.affidavit.serious ? `<span class="mp-chip is-warn">Serious case declared (ADR)</span>` : ''
     ].filter(Boolean).join('');
 
+    const rtiHref = `rti-letter.html?state=West%20Bengal&district=${encodeURIComponent(s.district || '')}&ls=${encodeURIComponent(s.pcName || '')}&ac=${encodeURIComponent(s.ac + ' - ' + s.name)}`;
+    const hasPuruliaReports = s.ac >= 238 && s.ac <= 246;
+
     const diffWarn = differsFromNeva(s.person, nv.nameEn)
       ? `<div class="mp-box" style="margin-top:.85rem;border-color:rgba(180,83,9,.45);"><p class="mp-src" style="margin:0;color:var(--warn);"><strong>Note:</strong> Official WBLA NeVA currently lists <strong>${esc(nv.nameEn)}</strong> for AC ${s.ac} (checked ${esc(data.sources.nevaChecked || data.checked)}), while our May 2026 election winner list has <strong>${esc(s.person)}</strong>.</p></div>`
       : '';
@@ -131,7 +137,7 @@
       </div>` : `
       <h2 class="mp-h">Contact &amp; official directory</h2>
       <div class="mp-box">
-        <p class="mp-src" style="margin:0;">No active WBLA NeVA directory entry found for AC ${s.ac}. Use the <a href="offices.html#rti-pio-directory">Offices &amp; PIO Directory</a> or file a <a href="rti-letter.html">Section 6(1) RTI</a>.</p>
+        <p class="mp-src" style="margin:0;">No active WBLA NeVA directory entry found for AC ${s.ac}. Use the <a href="offices.html#rti-pio-directory">Offices &amp; PIO Directory</a> or file a <a href="${esc(rtiHref)}">Section 6(1) RTI</a>.</p>
       </div>`;
 
     const bioRows = [];
@@ -200,7 +206,7 @@
               <div style="font-size:.82rem;color:var(--mute);margin-top:.12rem;">${esc(s.pcName)} (PC ${s.pc})${s.mpParty ? ' · <span class="' + partyClass(s.mpParty) + '">' + esc(s.mpParty) + '</span>' : ''}</div>
             </div>
           </div>
-          <a class="mp-btn mp-btn-sec" href="mp.html?state=west-bengal&amp;seat=${encodeURIComponent(s.pcSlug || '')}">View MP →</a>
+          <a class="mp-btn mp-btn-sec" href="mp.html?state=west-bengal&amp;seat=${encodeURIComponent(s.pcSlug || '')}${fromReportId ? '&amp;from=' + encodeURIComponent(fromReportId) : ''}">View MP →</a>
         </div>
       </div>` : '';
 
@@ -214,25 +220,66 @@
           ${creditHtml}
         </div>
       </section>
+      <div id="mla-from-banner"></div>
       <div class="mp-actions-primary">
         <button class="mp-btn" type="button" id="mla-share">${ICON_SHARE}<span>Share profile</span></button>
         ${nv.mobile
           ? `<a class="mp-btn mp-btn-sec" href="tel:+91${esc(nv.mobile)}">${ICON_PHONE}<span>Call MLA</span></a>`
-          : (nv.email ? `<a class="mp-btn mp-btn-sec" href="mailto:${esc(nv.email)}">${ICON_MAIL}<span>Email MLA</span></a>` : `<a class="mp-btn mp-btn-sec" href="rti-letter.html">Draft RTI →</a>`)}
+          : (nv.email ? `<a class="mp-btn mp-btn-sec" href="mailto:${esc(nv.email)}">${ICON_MAIL}<span>Email MLA</span></a>` : `<a class="mp-btn mp-btn-sec" href="${esc(rtiHref)}">Draft RTI →</a>`)}
       </div>
       <div class="mp-actions">
         ${nv.mobile && nv.email ? `<a class="mp-btn mp-btn-sec" href="mailto:${esc(nv.email)}">${ICON_MAIL}<span>Email</span></a>` : ''}
         ${nv.profileUrl ? `<a class="mp-btn mp-btn-sec" href="${esc(nv.profileUrl)}" target="_blank" rel="noopener">NeVA profile ↗</a>` : ''}
         <button class="mp-btn mp-btn-sec" type="button" onclick="window.print()">${ICON_PRINT}<span>Print</span></button>
-        ${nv.mobile || nv.email ? `<a class="mp-btn mp-btn-sec" href="rti-letter.html">Draft RTI</a>` : ''}
+        ${nv.mobile || nv.email ? `<a class="mp-btn mp-btn-sec" href="${esc(rtiHref)}">Draft RTI</a>` : ''}
         ${s.ac === 242 ? '<a class="mp-btn mp-btn-sec" href="ward.html">Purulia town wards →</a>' : ''}
       </div>
-      ${diffWarn}
-      ${contactHtml}
-      ${bioHtml}
-      ${minHtml}
-      ${affHtml}
-      ${mpHtml}`;
+      ${hasPuruliaReports ? `
+        <div class="rr-tabs" role="tablist" aria-label="MLA profile views">
+          <button type="button" class="rr-tab is-active" data-mla-tab="overview" role="tab" aria-selected="true">Overview</button>
+          <button type="button" class="rr-tab" data-mla-tab="reports" role="tab" aria-selected="false">Reports <span class="rr-tab-count" id="mla-reports-badge" hidden></span></button>
+        </div>` : ''}
+      <div id="mla-pane-overview">
+        ${diffWarn}
+        ${contactHtml}
+        ${bioHtml}
+        ${minHtml}
+        ${affHtml}
+        ${mpHtml}
+      </div>
+      ${hasPuruliaReports ? `<div id="mla-pane-reports" hidden><h2 class="mp-h">Live civic reports</h2><div id="mla-reports-container"><p class="mp-nr">Loading live reports…</p></div></div>` : ''}`;
+
+    if (fromReportId && window.ParishkarRepReports) {
+      window.ParishkarRepReports.renderFromBanner($('mla-from-banner'), fromReportId, s.person, X_HANDLES[s.ac] || '');
+    }
+
+    if (hasPuruliaReports) {
+      body.querySelectorAll('[data-mla-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-mla-tab');
+          body.querySelectorAll('[data-mla-tab]').forEach(b => {
+            const on = b.getAttribute('data-mla-tab') === tab;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          $('mla-pane-overview').hidden = tab !== 'overview';
+          $('mla-pane-reports').hidden = tab !== 'reports';
+        });
+      });
+      if (window.ParishkarRepReports) {
+        const apply = rows => {
+          const filtered = window.ParishkarRepReports.filterForMla(rows, s.ac);
+          const badge = $('mla-reports-badge');
+          if (badge) { badge.textContent = filtered.length ? String(filtered.length) : ''; badge.hidden = !filtered.length; }
+          window.ParishkarRepReports.renderPanel($('mla-reports-container'), filtered, {
+            mapHref: 'kasa.html',
+            emptyNote: `No live civic reports mapped to ${s.name} (AC ${s.ac}) yet.`
+          });
+        };
+        if (cachedReports) apply(cachedReports);
+        else window.ParishkarRepReports.load().then(rows => { cachedReports = rows; apply(rows); });
+      }
+    }
 
     $('mla-share').addEventListener('click', async () => {
       const btn = $('mla-share');
@@ -255,6 +302,7 @@
     const parties = [...new Set(seats.map(s => s.party).filter(Boolean))].sort();
     const districts = [...new Set(seats.map(s => s.district).filter(Boolean))].sort();
     const c = data.counts || {};
+    const curQ = q.get('q') || '', curParty = q.get('party') || '', curDist = q.get('dist') || '', curFlag = q.get('flag') || '', curSort = q.get('sort') || 'ac';
 
     body.innerHTML = `
       <h1 class="mp-name" style="margin-bottom:.25rem;">West Bengal MLAs (2026 Assembly)</h1>
@@ -266,17 +314,36 @@
         <div class="mp-stat"><b>${c.minister || 0}</b><span>Ministers</span></div>
       </div>
       <div class="mla-ctl">
-        <input type="search" id="mla-q" placeholder="Search MLA, constituency, or district…" aria-label="Search MLAs">
-        <select id="mla-party" aria-label="Filter by party"><option value="">All parties</option>${parties.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>
-        <select id="mla-dist" aria-label="Filter by district"><option value="">All districts</option>${districts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('')}</select>
-        <select id="mla-flag" aria-label="Filter by role"><option value="">All MLAs</option><option value="min">Ministers only</option><option value="serious">Serious case (ADR)</option></select>
+        <input type="search" id="mla-q" value="${esc(curQ)}" placeholder="Search MLA, constituency, or district…" aria-label="Search MLAs">
+        <select id="mla-party" aria-label="Filter by party"><option value="">All parties</option>${parties.map(p => `<option value="${esc(p)}"${p === curParty ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select>
+        <select id="mla-dist" aria-label="Filter by district"><option value="">All districts</option>${districts.map(d => `<option value="${esc(d)}"${d === curDist ? ' selected' : ''}>${esc(d)}</option>`).join('')}</select>
+        <select id="mla-flag" aria-label="Filter by role"><option value="">All MLAs</option><option value="min"${curFlag === 'min' ? ' selected' : ''}>Ministers only</option><option value="serious"${curFlag === 'serious' ? ' selected' : ''}>Serious case (ADR)</option></select>
+        <select id="mla-sort" aria-label="Sort MLAs">
+          <option value="ac"${curSort === 'ac' ? ' selected' : ''}>Sort: AC #</option>
+          <option value="assets"${curSort === 'assets' ? ' selected' : ''}>Sort: Highest assets</option>
+          <option value="cases"${curSort === 'cases' ? ' selected' : ''}>Sort: Most cases</option>
+          <option value="name"${curSort === 'name' ? ' selected' : ''}>Sort: Name (A–Z)</option>
+        </select>
       </div>
       <div class="mp-src" id="mla-count" style="margin:0 0 .7rem;"></div>
       <div class="mla-grid" id="mla-grid"></div>`;
 
+    const syncUrl = (term, pf, df, ff, sf) => {
+      if (!history.replaceState) return;
+      const u = new URL(location.href);
+      u.searchParams.delete('ac');
+      term ? u.searchParams.set('q', term) : u.searchParams.delete('q');
+      pf ? u.searchParams.set('party', pf) : u.searchParams.delete('party');
+      df ? u.searchParams.set('dist', df) : u.searchParams.delete('dist');
+      ff ? u.searchParams.set('flag', ff) : u.searchParams.delete('flag');
+      sf && sf !== 'ac' ? u.searchParams.set('sort', sf) : u.searchParams.delete('sort');
+      history.replaceState(null, '', u.pathname + u.search);
+    };
+
     const draw = () => {
       const term = ($('mla-q').value || '').trim().toLowerCase();
-      const pf = $('mla-party').value, df = $('mla-dist').value, ff = $('mla-flag').value;
+      const pf = $('mla-party').value, df = $('mla-dist').value, ff = $('mla-flag').value, sf = $('mla-sort').value;
+      syncUrl(term, pf, df, ff, sf);
       const list = seats.filter(s => {
         if (pf && s.party !== pf) return false;
         if (df && s.district !== df) return false;
@@ -285,6 +352,11 @@
         if (!term) return true;
         return `${s.ac} ${s.name} ${s.person} ${s.party} ${s.district} ${(s.neva && s.neva.nameBn) || ''}`.toLowerCase().includes(term);
       });
+      if (sf === 'assets') list.sort((a, b) => ((b.affidavit && b.affidavit.assets) || -1) - ((a.affidavit && a.affidavit.assets) || -1));
+      else if (sf === 'cases') list.sort((a, b) => ((b.affidavit && b.affidavit.cases) || 0) - ((a.affidavit && a.affidavit.cases) || 0));
+      else if (sf === 'name') list.sort((a, b) => String(a.person || '').localeCompare(String(b.person || '')));
+      else list.sort((a, b) => a.ac - b.ac);
+
       $('mla-count').textContent = `Showing ${list.length} of ${seats.length} MLAs`;
       $('mla-grid').innerHTML = list.map(s => {
         const ini = esc(initials(s.person));
@@ -299,7 +371,7 @@
         </div></a>`;
       }).join('');
     };
-    ['mla-q', 'mla-party', 'mla-dist', 'mla-flag'].forEach(id => $(id).addEventListener('input', draw));
+    ['mla-q', 'mla-party', 'mla-dist', 'mla-flag', 'mla-sort'].forEach(id => $(id).addEventListener('input', draw));
     draw();
   }
 

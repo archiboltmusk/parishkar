@@ -3852,9 +3852,9 @@ function openContact(spec){
   } else {
     const rep = REPS[key];
     const profileUrl = key === 'mp'
-      ? 'mp.html?state=west-bengal&seat=purulia'
+      ? 'mp.html?state=west-bengal&seat=purulia&from=' + encodeURIComponent(r.id)
       : key === 'mla'
-        ? 'mla.html?ac=242'
+        ? 'mla.html?ac=242&from=' + encodeURIComponent(r.id)
         : '';
     if (profileUrl && window.KasaSlideout && typeof window.KasaSlideout.open === 'function'){
       window.KasaSlideout.open(profileUrl, {

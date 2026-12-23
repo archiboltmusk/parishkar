@@ -24,9 +24,11 @@
 
   var drawer = null;
   var titleEl = null;
+  var backBtn = null;
   var fullLink = null;
   var frame = null;
   var openUrl = "";
+  var historyStack = [];
 
   function injectHostStyles() {
     if (document.getElementById("k-slideout-style")) return;
@@ -37,7 +39,7 @@
       "#k-slideout.k-slideout[hidden]{display:none!important;}" +
       "#k-slideout.k-slideout[data-mode='wide']{width:min(720px,calc(100vw - 48px))!important;}" +
       "#k-slideout .k-slideout-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.7rem .95rem;background:#fff;border-bottom:1px solid #e5e7eb;}" +
-      "#k-slideout .k-slideout-title{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.95rem;font-weight:700;color:#0f172a;}" +
+      "#k-slideout .k-slideout-left{display:flex;align-items:center;gap:.45rem;min-width:0;}" +"#k-slideout .k-slideout-back{width:28px;height:28px;flex:0 0 28px;border:1px solid #e2e8f0;border-radius:50%;background:#fff;color:#334155;cursor:pointer;display:grid;place-items:center;padding:0;}" +"#k-slideout .k-slideout-back[hidden]{display:none!important;}" +"#k-slideout .k-slideout-back:hover{background:#f1f5f9;color:#0f172a;}" +"#k-slideout .k-slideout-title{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:.95rem;font-weight:700;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}" +
       "#k-slideout .k-slideout-tools{display:flex;align-items:center;gap:.5rem;}" +
       "#k-slideout .k-slideout-full{display:inline-flex;align-items:center;gap:4px;padding:.32rem .65rem;border:1px solid #e2e8f0;border-radius:999px;background:#f8fafc;color:#334155;font-size:.74rem;font-weight:600;text-decoration:none;white-space:nowrap;}" +
       "#k-slideout .k-slideout-full:hover{border-color:#2563eb;color:#2563eb;}" +
@@ -76,7 +78,10 @@
     drawer.hidden = true;
     drawer.innerHTML =
       '<div class="k-slideout-head">' +
-        '<strong class="k-slideout-title" id="k-slideout-title">Details</strong>' +
+        '<div class="k-slideout-left">' +
+          '<button type="button" class="k-slideout-back" id="k-slideout-back" aria-label="Go back" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>' +
+          '<strong class="k-slideout-title" id="k-slideout-title">Details</strong>' +
+        '</div>' +
         '<div class="k-slideout-tools">' +
           '<a class="k-slideout-full" id="k-slideout-full" href="#" target="_blank" rel="noopener" title="Open full page">' +
             'Open full page ' +
@@ -88,9 +93,39 @@
       '<iframe class="k-slideout-frame" id="k-slideout-frame" title="Panel content" loading="eager"></iframe>';
     document.body.appendChild(drawer);
     titleEl = drawer.querySelector("#k-slideout-title");
+    backBtn = drawer.querySelector("#k-slideout-back");
     fullLink = drawer.querySelector("#k-slideout-full");
     frame = drawer.querySelector("#k-slideout-frame");
-    frame.addEventListener("load", stripIframeChrome);
+    frame.addEventListener("load", function () {
+      stripIframeChrome();
+      try {
+        var loc = frame.contentWindow && frame.contentWindow.location;
+        if (loc && loc.origin === location.origin) {
+          var next = loc.pathname + loc.search + loc.hash;
+          if (next && next !== "about:blank" && next !== openUrl) {
+            openUrl = next;
+            fullLink.href = next;
+            if (!historyStack.length || historyStack[historyStack.length - 1].url !== next) {
+              var r = matchRoute(next);
+              historyStack.push({ url: next, title: (r && r.title) || frame.contentDocument.title.split("—")[0].trim() || "Details", mode: (r && r.mode) || drawer.dataset.mode || "wide" });
+              if (backBtn) backBtn.hidden = historyStack.length < 2;
+            }
+          }
+        }
+      } catch (_) {}
+    });
+    backBtn.addEventListener("click", function () {
+      if (historyStack.length < 2) return;
+      historyStack.pop();
+      var prev = historyStack[historyStack.length - 1];
+      drawer.dataset.mode = prev.mode || "wide";
+      document.body.dataset.slideoutMode = drawer.dataset.mode;
+      titleEl.textContent = prev.title || "Details";
+      fullLink.href = prev.url;
+      openUrl = prev.url;
+      frame.src = prev.url;
+      backBtn.hidden = historyStack.length < 2;
+    });
     drawer.querySelector("#k-slideout-close").addEventListener("click", close);
     return drawer;
   }
@@ -135,7 +170,11 @@
     if (openUrl !== url) {
       openUrl = url;
       frame.src = url;
+      if (!historyStack.length || historyStack[historyStack.length - 1].url !== url) {
+        historyStack.push({ url: url, title: title, mode: mode });
+      }
     }
+    if (backBtn) backBtn.hidden = historyStack.length < 2;
     drawer.hidden = false;
     drawer.setAttribute("aria-hidden", "false");
     document.body.classList.add("k-slideout-open");
@@ -148,6 +187,8 @@
     drawer.setAttribute("aria-hidden", "true");
     document.body.classList.remove("k-slideout-open");
     delete document.body.dataset.slideoutMode;
+    historyStack = [];
+    if (backBtn) backBtn.hidden = true;
   }
 
   document.addEventListener("click", function (e) {

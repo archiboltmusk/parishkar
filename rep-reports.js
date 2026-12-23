@@ -1,0 +1,224 @@
+/* Live civic report panel + 12-week trend sparkline + photo grid + ?from=<report_id> context bar
+   for Parishkar MP (mp.html) and MLA (mla.html) profile pages. Reads kasa_public_reports (read-only). */
+(function () {
+  'use strict';
+
+  var COLS = 'id,created_at,ward_no,category,severity,status,landmark,photo_url,resolved_at,area_kind,block_name';
+  var cachedPromise = null;
+
+  // Exact block mapping from city.js for Purulia district assembly constituencies (AC 238-246)
+  var AC_BLOCKS = {
+    238: ['bundwan', 'bandwan', 'barabazar', 'manbazar ii'],
+    239: ['balarampur'],
+    240: ['bagmundi', 'baghmundi', 'jhalda i'],
+    241: ['jaipur', 'joypur', 'jhalda ii'],
+    242: ['purulia ii'],
+    243: ['manbazar i', 'puncha'],
+    244: ['kashipur'],
+    245: ['para', 'raghunathpur ii'],
+    246: ['raghunathpur i', 'neturia', 'santuri']
+  };
+  var PURULIA_BLOCKS = {};
+  Object.keys(AC_BLOCKS).forEach(function (ac) {
+    AC_BLOCKS[ac].forEach(function (b) { PURULIA_BLOCKS[b] = true; });
+  });
+  PURULIA_BLOCKS['arsha'] = true;
+  PURULIA_BLOCKS['purulia i'] = true;
+  PURULIA_BLOCKS['hura'] = true;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function safeUrl(u) {
+    if (!u) return '';
+    try {
+      var p = new URL(u, location.href);
+      return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '';
+    } catch (_) { return ''; }
+  }
+
+  function injectStyles() {
+    if (document.getElementById('rr-styles')) return;
+    var st = document.createElement('style');
+    st.id = 'rr-styles';
+    st.textContent =
+      '.rr-from{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem;padding:.72rem 1rem;margin-top:.85rem;border-radius:14px;border:1px solid rgba(220,38,38,.28);background:rgba(220,38,38,.05);font-size:.84rem;color:var(--text-main,#111827);}' +
+      '.rr-from-btns{display:flex;flex-wrap:wrap;gap:.4rem;}' +
+      '.rr-tabs{display:inline-flex;gap:.25rem;padding:4px;border-radius:999px;background:var(--soft,#f1f5f9);border:1px solid var(--line,#e5e7eb);margin:1.25rem 0 .25rem;}' +
+      '.rr-tab{border:0;background:transparent;color:var(--mute,#6b7280);font:inherit;font-size:.82rem;font-weight:700;padding:.42rem .95rem;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:.38rem;transition:background .15s,color .15s;}' +
+      '.rr-tab.is-active{background:var(--panel,#ffffff);color:var(--text-main,#111827);box-shadow:0 1px 3px rgba(17,24,39,.08);}' +
+      '.rr-tab-count{font-family:"JetBrains Mono",monospace;font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(220,38,38,.12);color:var(--accent,#dc2626);}' +
+      '.rr-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;background:var(--panel,#ffffff);border:1px solid var(--line,#e5e7eb);border-radius:16px;padding:1.05rem .7rem;text-align:center;}' +
+      '.rr-kpi b{display:block;font-size:1.7rem;font-weight:800;line-height:1.02;letter-spacing:-.025em;color:var(--text-main,#111827);}' +
+      '.rr-kpi .rr-open b{color:var(--accent,#dc2626);}' +
+      '.rr-kpi span{display:block;margin-top:.32rem;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute,#6b7280);}' +
+      '.rr-spark-wrap{margin-top:.8rem;padding:.9rem 1rem .75rem;background:var(--panel,#ffffff);border:1px solid var(--line,#e5e7eb);border-radius:16px;}' +
+      '.rr-spark{display:grid;grid-template-columns:repeat(12,1fr);align-items:end;gap:4px;height:46px;}' +
+      '.rr-spark-bar{border-radius:4px 4px 2px 2px;background:rgba(220,38,38,.22);min-height:4px;transition:background .15s;}' +
+      '.rr-spark-bar.is-now{background:var(--accent,#dc2626);}' +
+      '.rr-spark-bar.is-zero{background:var(--soft,#f1f5f9);}' +
+      '.rr-spark-meta{display:flex;justify-content:space-between;margin-top:.45rem;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--mute,#6b7280);}' +
+      '.rr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:.85rem;}' +
+      '.rr-tile{position:relative;display:block;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--soft,#f1f5f9);border:1px solid var(--line,#e5e7eb);text-decoration:none;color:#fff;}' +
+      '.rr-tile img{width:100%;height:100%;object-fit:cover;display:block;}' +
+      '.rr-tile-ph{width:100%;height:100%;display:grid;place-items:center;padding:.5rem;text-align:center;font-size:.74rem;font-weight:600;color:var(--mute,#6b7280);}' +
+      '.rr-age{position:absolute;left:6px;bottom:6px;padding:2px 6px;border-radius:999px;background:rgba(17,24,39,.72);color:#fff;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;}' +
+      '.rr-age.is-fixed{background:rgba(22,163,74,.88);}' +
+      '.rr-works-ctl{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem;align-items:center;}' +
+      '.rr-works-ctl input{flex:1 1 200px;min-width:160px;background:var(--panel,#ffffff);color:var(--text-main,#111827);border:1px solid var(--line,#e5e7eb);border-radius:999px;padding:.42rem .9rem;font:inherit;font-size:.84rem;}' +
+      '.rr-works-ctl input:focus-visible{outline:3px solid var(--accent,#dc2626);outline-offset:2px;}' +
+      '.rr-pill{border:1px solid var(--line,#e5e7eb);background:var(--panel,#ffffff);color:var(--mute,#6b7280);border-radius:999px;padding:.34rem .75rem;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;}' +
+      '.rr-pill.is-active{background:var(--text-main,#111827);border-color:var(--text-main,#111827);color:#fff;}' +
+      ':root[data-theme="dark"] .rr-pill.is-active{background:var(--accent,#ef4444);border-color:var(--accent,#ef4444);color:#fff;}' +
+      '@media(max-width:480px){.rr-grid{grid-template-columns:repeat(2,1fr);}}';
+    document.head.appendChild(st);
+  }
+
+  function load() {
+    injectStyles();
+    if (cachedPromise) return cachedPromise;
+    var cfg = window.PARISHKAR_CONFIG || window.KASA_CONFIG;
+    if (!cfg || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) {
+      cachedPromise = Promise.resolve([]);
+      return cachedPromise;
+    }
+    var url = cfg.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/kasa_public_reports?select=' + COLS + '&order=created_at.desc&limit=500';
+    cachedPromise = fetch(url, {
+      headers: {
+        apikey: cfg.SUPABASE_ANON_KEY,
+        Authorization: 'Bearer ' + cfg.SUPABASE_ANON_KEY
+      }
+    }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    return cachedPromise;
+  }
+
+  function isResolved(r) {
+    return r && (r.status === 'resolved' || r.status === 'closed' || !!r.resolved_at);
+  }
+
+  function ageDays(r) {
+    var start = new Date(r.created_at).getTime();
+    if (!start || isNaN(start)) return 0;
+    var end = isResolved(r) && r.resolved_at ? new Date(r.resolved_at).getTime() : Date.now();
+    return Math.max(0, Math.floor((end - start) / 86400000));
+  }
+
+  function filterForMp(rows, state, seatSlug) {
+    if (state !== 'west-bengal' || seatSlug !== 'purulia') return [];
+    return (rows || []).filter(function (r) {
+      if (r.area_kind === 'place') return false;
+      var blk = String(r.block_name || '').trim().toLowerCase();
+      return !r.area_kind || r.area_kind === 'town' || r.ward_no != null || (blk && PURULIA_BLOCKS[blk]);
+    });
+  }
+
+  function filterForMla(rows, ac) {
+    var acNum = Number(ac);
+    var blocks = AC_BLOCKS[acNum];
+    if (!blocks) return [];
+    return (rows || []).filter(function (r) {
+      if (r.area_kind === 'place') return false;
+      var blk = String(r.block_name || '').trim().toLowerCase();
+      if (acNum === 242 && (!r.area_kind || r.area_kind === 'town' || r.ward_no != null)) return true;
+      return blk && blocks.indexOf(blk) !== -1;
+    });
+  }
+
+  function renderPanel(container, rows, opts) {
+    if (!container) return;
+    injectStyles();
+    if (!rows || !rows.length) {
+      var note = opts && opts.emptyNote ? opts.emptyNote : 'No live civic reports linked to this constituency yet.';
+      container.innerHTML = '<div class="mp-box"><p class="mp-text" style="margin:0;">' + esc(note) + ' <a href="' + esc((opts && opts.mapHref) || 'kasa.html') + '">Open the report map →</a></p></div>';
+      return;
+    }
+
+    var openRows = rows.filter(function (r) { return !isResolved(r); });
+    var fixedRows = rows.filter(isResolved);
+    var ages = openRows.map(ageDays).sort(function (a, b) { return a - b; });
+    var medianWait = ages.length ? ages[Math.floor(ages.length / 2)] : 0;
+
+    // 12-week histogram
+    var now = Date.now();
+    var weekMs = 7 * 86400000;
+    var bins = new Array(12).fill(0);
+    rows.forEach(function (r) {
+      var t = new Date(r.created_at).getTime();
+      if (!t || isNaN(t)) return;
+      var wk = Math.floor((now - t) / weekMs);
+      if (wk >= 0 && wk < 12) bins[11 - wk] += 1;
+    });
+    var maxBin = Math.max.apply(null, bins.concat([1]));
+
+    var bars = bins.map(function (v, idx) {
+      var h = v ? Math.max(12, Math.round(v / maxBin * 100)) : 8;
+      var cls = 'rr-spark-bar' + (idx === 11 ? ' is-now' : '') + (v === 0 ? ' is-zero' : '');
+      return '<div class="' + cls + '" style="height:' + h + '%" title="' + v + ' report(s)"></div>';
+    }).join('');
+
+    var shown = rows.slice(0, 12);
+    var tiles = shown.map(function (r) {
+      var p = safeUrl(r.photo_url);
+      var d = ageDays(r);
+      var fx = isResolved(r);
+      var inner = p
+        ? '<img src="' + esc(p) + '" alt="' + esc(r.landmark || r.category || 'Civic report') + '" loading="lazy">'
+        : '<div class="rr-tile-ph">' + esc(r.landmark || r.category || 'Report') + '</div>';
+      return '<a class="rr-tile" href="kasa.html?report=' + encodeURIComponent(r.id) + '" target="_top">' +
+        inner + '<span class="rr-age' + (fx ? ' is-fixed' : '') + '">' + (fx ? 'Fixed · ' : '') + d + 'd</span></a>';
+    }).join('');
+
+    container.innerHTML =
+      '<div class="rr-kpi">' +
+        '<div class="rr-open"><b>' + openRows.length.toLocaleString('en-IN') + '</b><span>Open</span></div>' +
+        '<div><b>' + fixedRows.length.toLocaleString('en-IN') + '</b><span>Cleared</span></div>' +
+        '<div><b>' + medianWait + '</b><span>Median days wait</span></div>' +
+      '</div>' +
+      '<div class="rr-spark-wrap">' +
+        '<div class="rr-spark" role="img" aria-label="12-week report volume trend">' + bars + '</div>' +
+        '<div class="rr-spark-meta"><span>12 weeks ago</span><span>This week (' + bins[11] + ')</span></div>' +
+      '</div>' +
+      '<div class="rr-grid">' + tiles + '</div>' +
+      '<p class="mp-text" style="margin-top:.75rem;">Showing ' + shown.length + ' of ' + rows.length + ' live reports from Parishkar’s public database. ' +
+      '<a href="' + esc((opts && opts.mapHref) || 'kasa.html') + '" target="_top">View all on map →</a></p>';
+  }
+
+  function renderFromBanner(container, reportId, repName, xHandle) {
+    if (!container || !reportId) return;
+    injectStyles();
+    var link = new URL('kasa.html?report=' + encodeURIComponent(reportId), location.href).href;
+    var tweetText = (xHandle ? '@' + xHandle + ' ' : '') +
+      'Civic report in ' + (repName || 'your constituency') + '\'s area on Parishkar: ' + link;
+    var tweetUrl = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(tweetText);
+    container.innerHTML =
+      '<div class="rr-from">' +
+        '<span>Opened from a civic report</span>' +
+        '<div class="rr-from-btns">' +
+          '<a class="mp-btn mp-btn-sec" style="padding:.35rem .75rem;font-size:.78rem;" href="' + esc(tweetUrl) + '" target="_blank" rel="noopener">' +
+            (xHandle ? 'Tag @' + esc(xHandle) : 'Post on X') + '</a>' +
+          '<button type="button" class="mp-btn mp-btn-sec" style="padding:.35rem .75rem;font-size:.78rem;" id="rr-copy-rep">Copy report link</button>' +
+          '<a class="mp-btn mp-btn-sec" style="padding:.35rem .75rem;font-size:.78rem;" href="kasa.html?report=' + encodeURIComponent(reportId) + '" target="_top">Open report</a>' +
+        '</div>' +
+      '</div>';
+    var cb = container.querySelector('#rr-copy-rep');
+    if (cb) cb.addEventListener('click', function () {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(link).then(function () {
+          cb.textContent = 'Copied';
+          setTimeout(function () { cb.textContent = 'Copy report link'; }, 1600);
+        }).catch(function () {});
+      }
+    });
+  }
+
+  window.ParishkarRepReports = {
+    load: load,
+    filterForMp: filterForMp,
+    filterForMla: filterForMla,
+    renderPanel: renderPanel,
+    renderFromBanner: renderFromBanner
+  };
+})();

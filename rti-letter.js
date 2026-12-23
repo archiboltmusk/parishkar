@@ -82,6 +82,14 @@
     });
   }
 
+  if (typeof location !== 'undefined' && location.search) {
+    var qs = new URLSearchParams(location.search);
+    FIELDS.forEach(function (k) {
+      var v = qs.get(k);
+      var el = form.elements[k];
+      if (v && el && !el.value) el.value = v;
+    });
+  }
   form.addEventListener('input', render);
   var printBtn = document.getElementById('rl-print');
   if (printBtn) printBtn.addEventListener('click', function () { window.print(); });

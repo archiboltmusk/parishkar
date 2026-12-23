@@ -4,13 +4,13 @@
   'use strict';
   var NR = 'Not on record yet';
   var q = new URLSearchParams(location.search);
+  var fromReportId = q.get('from') || '';
   var msg = document.getElementById('mp-msg'), body = document.getElementById('mp-body');
   var picker = document.getElementById('mp-picker'), select = document.getElementById('mp-seat-select');
   var currentMpName = 'MP profile';
 
   var ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
   var ICON_MAP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
-  var ICON_CHEVRON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]; }); }
   function inr(n) {
@@ -39,12 +39,69 @@
 
   var stateData = null;
   var activeSeatKey = seatKey;
+  var activeTab = 'overview';
+  var worksFilter = 'all';
+  var worksQuery = '';
   var mlaAcByName = {};
+  var cachedReports = null;
   var MP_PHOTOS = { 'west-bengal/purulia': 'reps/mp-jyotirmay-singh-mahato.webp', 'west-bengal/jhargram': 'reps/mp-kalipada-soren.webp' };
 
+  function setTab(tab) {
+    activeTab = tab;
+    body.querySelectorAll('[data-mp-tab]').forEach(function (btn) {
+      var on = btn.getAttribute('data-mp-tab') === tab;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    ['overview', 'reports', 'funds'].forEach(function (name) {
+      var pane = document.getElementById('mp-pane-' + name);
+      if (pane) pane.hidden = name !== tab;
+    });
+  }
+
+  function renderWorksList(s) {
+    var listEl = document.getElementById('mp-works-results');
+    var countEl = document.getElementById('mp-works-count');
+    if (!listEl) return;
+    var w = s && s.works;
+    if (!w) { listEl.innerHTML = '<p class="mp-nr">' + NR + '</p>'; if (countEl) countEl.textContent = ''; return; }
+    var combined = [];
+    (w.completed || []).forEach(function (x) { combined.push({ kind: 'completed', item: x }); });
+    (w.recommended || []).forEach(function (x) { combined.push({ kind: 'recommended', item: x }); });
+    var term = worksQuery.trim().toLowerCase();
+    var filtered = combined.filter(function (entry) {
+      if (worksFilter !== 'all' && entry.kind !== worksFilter) return false;
+      if (!term) return true;
+      var it = entry.item;
+      return (String(it.w || '') + ' ' + String(it.at || '') + ' ' + String(it.on || '')).toLowerCase().indexOf(term) !== -1;
+    });
+    if (countEl) countEl.textContent = 'Showing ' + filtered.length + ' of ' + combined.length + ' works';
+    if (!filtered.length) {
+      listEl.innerHTML = '<p class="mp-nr">No works match your search.</p>';
+      return;
+    }
+    var shown = filtered.slice(0, 40);
+    listEl.innerHTML = '<ul class="mp-list">' + shown.map(function (entry) {
+      var it = entry.item;
+      var tag = entry.kind === 'completed'
+        ? '<span style="color:var(--ok);font-weight:700;">Finished</span>'
+        : '<span style="color:var(--warn);font-weight:700;">Recommended</span>';
+      return '<li>' + esc(it.w) + '<small>' + tag + ' · ' + inr(it.rs) + (it.paid != null ? ' · paid ' + inr(it.paid) : '') + ' · ' + esc(it.on || 'date ' + NR) + (it.at ? ' · ' + esc(it.at) : '') + '</small></li>';
+    }).join('') + '</ul>' + (filtered.length > 40 ? '<p class="mp-text">Showing first 40 matches. Narrow your search to see specific works.</p>' : '');
+  }
+
   body.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-more]');
-    if (b) { var el = document.getElementById(b.getAttribute('data-more')); if (el) { el.hidden = false; b.remove(); } return; }
+    var tabBtn = e.target.closest('[data-mp-tab]');
+    if (tabBtn) { setTab(tabBtn.getAttribute('data-mp-tab')); return; }
+    var pill = e.target.closest('[data-works-filter]');
+    if (pill) {
+      worksFilter = pill.getAttribute('data-works-filter');
+      body.querySelectorAll('[data-works-filter]').forEach(function (el) {
+        el.classList.toggle('is-active', el.getAttribute('data-works-filter') === worksFilter);
+      });
+      if (stateData && stateData.seats[activeSeatKey]) renderWorksList(stateData.seats[activeSeatKey]);
+      return;
+    }
     var share = e.target.closest('#mp-share');
     if (share) {
       e.preventDefault();
@@ -56,6 +113,13 @@
           setTimeout(function () { share.innerHTML = ICON_SHARE + '<span>Share profile</span>'; }, 1800);
         }).catch(function () {});
       }
+    }
+  });
+
+  body.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'mp-works-q') {
+      worksQuery = e.target.value || '';
+      if (stateData && stateData.seats[activeSeatKey]) renderWorksList(stateData.seats[activeSeatKey]);
     }
   });
 
@@ -73,6 +137,8 @@
       var nextKey = select.value;
       if (!stateData || !stateData.seats[nextKey]) return;
       activeSeatKey = nextKey;
+      worksQuery = '';
+      worksFilter = 'all';
       render(stateData, stateData.seats[nextKey]);
       if (history.replaceState) {
         var u = new URL(location.href);
@@ -99,12 +165,36 @@
     }).catch(function () {});
   }
 
+  function updateReportsTab(s) {
+    if (!window.ParishkarRepReports) return;
+    var el = document.getElementById('mp-reports-container');
+    var badge = document.getElementById('mp-reports-badge');
+    var center = (s && s.center) || [];
+    var mapHref = center.length ? 'kasa.html?at=' + center[0] + ',' + center[1] + ',9' : 'kasa.html';
+    var apply = function (rows) {
+      var filtered = window.ParishkarRepReports.filterForMp(rows, state, activeSeatKey);
+      if (badge) {
+        badge.textContent = filtered.length ? String(filtered.length) : '';
+        badge.hidden = !filtered.length;
+      }
+      window.ParishkarRepReports.renderPanel(el, filtered, {
+        mapHref: mapHref,
+        emptyNote: 'Live civic reports are currently linked for Purulia Lok Sabha seat.'
+      });
+    };
+    if (cachedReports) { apply(cachedReports); return; }
+    window.ParishkarRepReports.load().then(function (rows) {
+      cachedReports = rows;
+      apply(rows);
+    });
+  }
+
   function assemblyChipsHtml(s) {
     return (s.assembly || []).map(function (x) {
       var ac = mlaAcByName[String(x.name || '').trim().toLowerCase()];
       var inner = (ac ? '<span class="mp-chip-ac">AC ' + esc(ac) + '</span>' : '') +
         '<span>' + esc(x.name) + ' · ' + esc(x.mla || NR) + '</span>';
-      if (ac) return '<a class="mp-chip" href="mla.html?ac=' + encodeURIComponent(ac) + '">' + inner + '</a>';
+      if (ac) return '<a class="mp-chip" href="mla.html?ac=' + encodeURIComponent(ac) + (fromReportId ? '&amp;from=' + encodeURIComponent(fromReportId) : '') + '">' + inner + '</a>';
       return '<span class="mp-chip">' + inner + '</span>';
     }).join('');
   }
@@ -133,15 +223,6 @@
   function row(label, value, sub) {
     return '<div class="mp-row"><div>' + esc(label) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div><div class="mp-val">' + value + '</div></div>';
   }
-  function worksList(arr, limit, id) {
-    if (!arr || !arr.length) return '<p class="mp-nr">' + NR + '</p>';
-    var li = function (w) {
-      return '<li>' + esc(w.w) + '<small>' + inr(w.rs) + (w.paid != null ? ' · paid ' + inr(w.paid) : '') + ' · ' + esc(w.on || 'date ' + NR) + (w.at ? ' · ' + esc(w.at) : '') + '</small></li>';
-    };
-    return '<div class="mp-box"><ul class="mp-list">' + arr.slice(0, limit).map(li).join('') + '</ul>' +
-      '<ul class="mp-list" id="' + id + '" hidden>' + arr.slice(limit).map(li).join('') + '</ul>' +
-      (arr.length > limit ? '<button class="mp-more" data-more="' + id + '">' + ICON_CHEVRON + '<span>Show all ' + arr.length + '</span></button>' : '') + '</div>';
-  }
 
   function render(d, s) {
     var mp = s.mp || {}, m = s.mplads, w = s.works, p = s.prs, a = s.affidavit;
@@ -153,6 +234,11 @@
       ? '<div class="mp-av has-photo"><img src="' + esc(photoUrl) + '" alt="' + esc(mp.name || '') + '" onerror="this.parentNode.className=\'mp-av\';this.parentNode.textContent=\'' + esc(initials(mp.name)) + '\';"></div>'
       : '<div class="mp-av">' + esc(initials(mp.name)) + '</div>';
     var assemblyCount = (s.assembly || []).length;
+    var worksTotal = w ? ((w.completed || []).length + (w.recommended || []).length) : 0;
+    var rtiHref = 'rti-letter.html?state=' + encodeURIComponent(d.state || 'West Bengal') +
+      '&district=' + encodeURIComponent(s.name || '') +
+      '&ls=' + encodeURIComponent(s.name || '');
+
     h += '<div class="mp-head">' + avHtml + '<div>' +
       '<h1 class="mp-name">' + esc(s.vacant ? 'Seat vacant' : (mp.name || NR)) + '</h1>' +
       '<div class="mp-sub">' + (s.vacant
@@ -162,26 +248,37 @@
       (assemblyCount ? '<div class="mp-meta">' + assemblyCount + ' Assembly constituencies</div>' : '') +
       '</div></div>';
 
+    h += '<div id="mp-from-banner"></div>';
+
     var center = s.center || [];
     h += '<div class="mp-actions-primary">' +
       '<button type="button" class="mp-btn" id="mp-share">' + ICON_SHARE + '<span>Share profile</span></button>' +
       (center.length
-        ? '<a class="mp-btn mp-btn-sec" href="kasa.html?at=' + center[0] + ',' + center[1] + ',9">' + ICON_MAP + '<span>Show seat on map</span></a>'
-        : '<a class="mp-btn mp-btn-sec" href="kasa.html">' + ICON_MAP + '<span>Report map</span></a>') +
+        ? '<a class="mp-btn mp-btn-sec" href="kasa.html?at=' + center[0] + ',' + center[1] + ',9" target="_top">' + ICON_MAP + '<span>Show seat on map</span></a>'
+        : '<a class="mp-btn mp-btn-sec" href="kasa.html" target="_top">' + ICON_MAP + '<span>Report map</span></a>') +
       '</div>' +
       '<div class="mp-actions">' +
+      '<a class="mp-btn mp-btn-sec" href="' + esc(rtiHref) + '">Draft RTI</a>' +
       '<a class="mp-btn mp-btn-sec" href="mlalad.html">MLA/MP Funds →</a>' +
       '<a class="mp-btn mp-btn-sec" href="promises.html">Promises →</a>' +
       '<a class="mp-btn mp-btn-sec" href="mla.html">All 294 MLAs →</a></div>';
 
+    h += '<div class="rr-tabs" role="tablist" aria-label="MP profile views">' +
+      '<button type="button" class="rr-tab' + (activeTab === 'overview' ? ' is-active' : '') + '" data-mp-tab="overview" role="tab" aria-selected="' + (activeTab === 'overview' ? 'true' : 'false') + '">Overview</button>' +
+      '<button type="button" class="rr-tab' + (activeTab === 'reports' ? ' is-active' : '') + '" data-mp-tab="reports" role="tab" aria-selected="' + (activeTab === 'reports' ? 'true' : 'false') + '">Reports <span class="rr-tab-count" id="mp-reports-badge" hidden></span></button>' +
+      '<button type="button" class="rr-tab' + (activeTab === 'funds' ? ' is-active' : '') + '" data-mp-tab="funds" role="tab" aria-selected="' + (activeTab === 'funds' ? 'true' : 'false') + '">Funds' + (worksTotal ? ' <span class="rr-tab-count">' + worksTotal + '</span>' : '') + '</button>' +
+      '</div>';
+
+    // OVERVIEW PANE
+    h += '<div id="mp-pane-overview"' + (activeTab !== 'overview' ? ' hidden' : '') + '>';
+    h += '<div class="mp-h">MP’s local area fund (this term)</div><div class="mp-box">';
     if (m) {
       var wc = m.worksCompleted != null ? Number(m.worksCompleted) : null;
       var wr = m.worksRecommended != null ? Number(m.worksRecommended) : null;
       var totalWorks = (wc != null && wr != null) ? (wc + wr) : null;
       var spentPct = (m.allocated && m.allocated > 0 && m.spent != null) ? Math.min(100, Math.round(m.spent / m.allocated * 100)) : null;
       var recPct = (m.allocated && m.allocated > 0 && m.recommended != null) ? Math.min(100, Math.round(m.recommended / m.allocated * 100)) : null;
-      h += '<div class="mp-h">MP’s local area fund (this term)</div><div class="mp-box">' +
-        '<div class="mp-trio">' +
+      h += '<div class="mp-trio">' +
         '<div><b>' + inr(m.allocated) + '</b><span>Allocated</span></div>' +
         '<div><b style="color:var(--accent);">' + inr(m.spent) + '</b><span>Spent' + (spentPct != null ? ' (' + spentPct + '%)' : '') + '</span></div>' +
         '<div><b>' + (totalWorks != null ? wc + '/' + totalWorks : num(wc)) + '</b><span>Works done</span></div>' +
@@ -192,10 +289,11 @@
           (recPct != null ? '<div class="mp-progress-rec" style="width:' + recPct + '%"></div>' : '') +
           '<div class="mp-progress-spent" style="width:' + spentPct + '%"></div></div></div>' : '') +
         '<p class="mp-text">Works worth ' + inr(m.recommended) + ' recommended. Official MPLADS figures, via ' +
-        '<a href="' + esc(d.sources.mplads) + '" target="_blank" rel="noopener">Empowered Indian</a>.</p></div>';
+        '<a href="' + esc(d.sources.mplads) + '" target="_blank" rel="noopener">Empowered Indian</a>.</p>';
     } else {
-      h += '<div class="mp-h">MP’s local area fund (this term)</div><div class="mp-box"><p class="mp-nr">' + NR + ' for this MP.</p></div>';
+      h += '<p class="mp-nr">' + NR + ' for this MP.</p>';
     }
+    h += '</div>';
 
     h += '<div class="mp-h">Assembly seats in this constituency</div><div class="mp-chips" id="mp-assembly-chips">' + assemblyChipsHtml(s) + '</div>';
 
@@ -233,23 +331,41 @@
         '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">MyNeta</a>.</p>';
     } else h += '<p class="mp-nr">' + NR + ' on MyNeta for this MP.</p>';
 
-    if (w) {
-      h += '<div class="mp-h">Works finished (' + w.completed.length + ')</div>' + worksList(w.completed, 4, 'mp-done');
-      h += '<div class="mp-h">Works recommended (' + w.recommended.length + ')</div>' + worksList(w.recommended, 3, 'mp-rec');
-    }
-
-    h += '<div class="mp-h">Reports in this seat</div><div class="mp-box">' +
-      '<p class="mp-text" style="margin:0;">Live civic report counts are not linked to Lok Sabha seats yet. ' +
-      (center.length ? '<a href="kasa.html?at=' + center[0] + ',' + center[1] + ',9">Open this area on the map →</a>' : '<a href="kasa.html">Open the report map →</a>') +
-      '</p></div>';
-
     h += '<div class="mp-h">Updates</div><div class="mp-box">' +
       row('Promises', '<span class="mp-nr">' + NR + '</span>') +
       row('Asked by residents', '<span class="mp-nr">' + NR + '</span>') + '</div>';
     h += '<div class="mp-h">Reply from this leader</div><p class="mp-nr">' + NR + '.</p>';
+    h += '</div>';
+
+    // REPORTS PANE
+    h += '<div id="mp-pane-reports"' + (activeTab !== 'reports' ? ' hidden' : '') + '>' +
+      '<div class="mp-h">Live civic reports</div>' +
+      '<div id="mp-reports-container"><p class="mp-nr">Loading live reports…</p></div>' +
+      '</div>';
+
+    // FUNDS PANE
+    h += '<div id="mp-pane-funds"' + (activeTab !== 'funds' ? ' hidden' : '') + '>' +
+      '<div class="mp-h">MPLADS works explorer</div>' +
+      '<div class="mp-box">' +
+        '<div class="rr-works-ctl">' +
+          '<input type="search" id="mp-works-q" value="' + esc(worksQuery) + '" placeholder="Search works (road, drain, water, school)…" aria-label="Search MPLADS works">' +
+          '<button type="button" class="rr-pill' + (worksFilter === 'all' ? ' is-active' : '') + '" data-works-filter="all">All</button>' +
+          '<button type="button" class="rr-pill' + (worksFilter === 'completed' ? ' is-active' : '') + '" data-works-filter="completed">Finished</button>' +
+          '<button type="button" class="rr-pill' + (worksFilter === 'recommended' ? ' is-active' : '') + '" data-works-filter="recommended">Recommended</button>' +
+        '</div>' +
+        '<div class="mp-src" id="mp-works-count" style="margin:0 0 .5rem;"></div>' +
+        '<div id="mp-works-results"></div>' +
+      '</div></div>';
+
     h += '<div class="mp-src">Sources: <a href="' + esc(d.sources.seats) + '" target="_blank" rel="noopener">seat outline</a> · ' +
       '<a href="' + esc(d.sources.mplads) + '" target="_blank" rel="noopener">MPLADS</a> · <a href="' + esc(d.sources.prs) + '" target="_blank" rel="noopener">PRS</a> · ' +
       '<a href="' + esc(d.sources.affidavit) + '" target="_blank" rel="noopener">MyNeta</a> · checked ' + esc(d.checked) + '</div>';
+
     body.innerHTML = h;
+    renderWorksList(s);
+    if (fromReportId && window.ParishkarRepReports) {
+      window.ParishkarRepReports.renderFromBanner(document.getElementById('mp-from-banner'), fromReportId, mp.name, '');
+    }
+    updateReportsTab(s);
   }
 })();
