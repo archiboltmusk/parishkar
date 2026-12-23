@@ -1038,22 +1038,34 @@
     "136": {
       "borough": "XV",
       "councillor": "Shamsuzzaman Ansari",
-      "party": "Trinamool Congress"
+      "party": "Trinamool Congress",
+      "office": "Q-292, Mudiali Road, P.S.: Metiaburuz, P.O.: Garden Reach, Kolkata - 700024",
+      "sourceUrl": "https://www.kmcgov.in/KMCPortal/jsp/Councillors10.jsp",
+      "updated": "2026-12-24"
     },
     "137": {
       "borough": "XV",
       "councillor": "Wasim Ansari",
-      "party": "Indian National Congress"
+      "party": "Indian National Congress",
+      "office": "R-101, S.A Faqooque Road, P.O.: Garden Reach, P.O.: Metiabruz, Kolkata - 700024",
+      "sourceUrl": "https://www.kmcgov.in/KMCPortal/jsp/Councillors10.jsp",
+      "updated": "2026-12-24"
     },
     "138": {
       "borough": "XV",
       "councillor": "Farida Parvin",
-      "party": "Trinamool Congress"
+      "party": "Trinamool Congress",
+      "office": "X-11, S.A Faruqee Road, P.O.: Bartala, P.S.: Nadial, Kolkata - 700018",
+      "sourceUrl": "https://www.kmcgov.in/KMCPortal/jsp/Councillors10.jsp",
+      "updated": "2026-12-24"
     },
     "139": {
       "borough": "XV",
       "councillor": "Sheikh Mushtaque Ahamed",
-      "party": "Trinamool Congress"
+      "party": "Trinamool Congress",
+      "office": "V-126/1, S.A. Farooquie Road, P.S.: Rajbagan, Kolkata - 700018",
+      "sourceUrl": "https://www.kmcgov.in/KMCPortal/jsp/Councillors10.jsp",
+      "updated": "2026-12-24"
     },
     "140": {
       "borough": "XV",
