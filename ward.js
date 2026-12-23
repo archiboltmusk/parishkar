@@ -196,12 +196,11 @@
       cards.push({ name: reps.chairman.name, role: 'Chairperson · Purulia Municipality', party: reps.chairman.party, photo: reps.chairman.photo, initials: reps.chairman.initials || 'CM', link: 'municipality.html', linkText: 'Municipality profile →' });
     }
     if (area.kind === 'ward' && reps.mla){
-      const xHandle = city.mlaTwitterHandle;
-      cards.push({ name: reps.mla.name, role: 'MLA · Purulia', party: reps.mla.party, photo: reps.mla.photo, initials: reps.mla.initials || 'ML', link: xHandle ? `https://x.com/${encodeURIComponent(xHandle)}` : 'promises.html', linkText: xHandle ? `@${xHandle} ↗` : 'Promises →', ext: !!xHandle });
+      cards.push({ name: reps.mla.name, role: 'MLA · Purulia', party: reps.mla.party, photo: reps.mla.photo, initials: reps.mla.initials || 'ML', link: 'mla.html?ac=242', linkText: 'Full MLA profile →' });
     }
     const blockSeat = area.kind === 'block' ? (city.constituencies || []).find(x => (x.blocks || []).includes(area.id)) : null;
     if (area.kind === 'block' && blockSeat && blockSeat.mla){
-      cards.push({ name: blockSeat.mla.name, role: `MLA · ${blockSeat.name}`, party: blockSeat.mla.party, initials: (blockSeat.mla.name || 'ML').split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase(), link: 'promises.html', linkText: 'Promises →' });
+      cards.push({ name: blockSeat.mla.name, role: `MLA · ${blockSeat.name}`, party: blockSeat.mla.party, initials: (blockSeat.mla.name || 'ML').split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase(), link: `mla.html?ac=${encodeURIComponent(blockSeat.no)}`, linkText: 'Full MLA profile →' });
     }
     const lsName = area.kind === 'block'
       ? ((blockSeat && blockSeat.lokSabha) || (city.splitBlocks && city.splitBlocks[area.id] && city.splitBlocks[area.id].lokSabha) || 'Purulia')
