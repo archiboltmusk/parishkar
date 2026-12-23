@@ -15,8 +15,8 @@
 <meta name="twitter:title" content="Ground Truth — Parishkar">
 <meta name="twitter:description" content="Verified, sourced data for every West Bengal district.">
 <meta name="twitter:image" content="https://archiboltmusk.github.io/parishkar/og-bengal.jpg">
-<meta name="theme-color" content="#0C0A05">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23DD3333' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23DD3333' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23DD3333'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1D70B8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%231D70B8' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%231D70B8' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%231D70B8'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="kasa-icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="kasa-icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,18 +37,30 @@ if(sessionStorage.getItem("pgt")){
 </script>
 <script src="bug-report.js"></script>
 <style>
+  .gt-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.15rem;}
+  .gt-pill{background:var(--amber);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.52rem 1.05rem;font:inherit;font-size:.85rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;transition:opacity .15s,border-color .15s;}
+  .gt-pill:hover{opacity:.92;}
+  .gt-pill.is-sec{background:var(--pk-surface,rgba(var(--cream-rgb),.04));color:var(--cream);border-color:var(--pk-border,rgba(var(--cream-rgb),.18));}
+  .gt-pill.is-sec:hover{opacity:1;border-color:var(--amber);color:var(--amber);}
+  .gt-card,.dc-card,.sm-card,.gt-compare{border-radius:16px!important;background:var(--pk-surface,rgba(var(--cream-rgb),.02))!important;border-color:var(--pk-border,rgba(var(--cream-rgb),.14))!important;}
+  .gt-pick select{background:var(--pk-surface,var(--ink));border:1px solid var(--pk-border,rgba(var(--cream-rgb),.22));border-radius:999px;padding:.4rem .9rem;color:var(--cream);}
+  .sf-btn{border-radius:999px!important;border-color:var(--pk-border,rgba(var(--cream-rgb),.2))!important;}
+  .sf-btn.sf-active{background:var(--amber)!important;color:#ffffff!important;border-color:transparent!important;}
+  .gt-pill:focus-visible,.sf-btn:focus-visible,.gt-pick select:focus-visible,#st-form input:focus-visible,#st-form select:focus-visible,#st-form textarea:focus-visible,#st-form button:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
   .st-wrap{max-width:900px;margin:4rem auto 0;}
   .st-intro{color:var(--text-md,rgba(var(--cream-rgb),.7));line-height:1.6;margin:.6rem 0 1.4rem;}
-  .st-item{margin:0 0 1.2rem;padding:1rem 1.2rem;border:1.5px solid rgba(var(--cream-rgb),.55);}
-  .st-stat{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);}
-  .st-item blockquote{margin:.5rem 0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:1.2rem;line-height:1.5;color:var(--cream);}
-  .st-item figcaption{font-size:.85rem;color:rgba(var(--cream-rgb),.6);} .st-item a{color:var(--amber);}
-  .st-empty{color:rgba(var(--cream-rgb),.6);}
-  .st-add{margin-top:1.4rem;} .st-add summary{cursor:pointer;color:var(--amber);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;}
+  .st-item{margin:0 0 1.2rem;padding:1.15rem 1.3rem;border:1px solid var(--pk-border,rgba(var(--cream-rgb),.2));border-radius:16px;background:var(--pk-surface,rgba(var(--cream-rgb),.02));}
+  .st-stat{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);}
+  .st-item blockquote{margin:.5rem 0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:1.15rem;line-height:1.55;color:var(--cream);}
+  .st-item figcaption{font-size:.85rem;color:var(--text-md,rgba(var(--cream-rgb),.65));} .st-item a{color:var(--amber);}
+  .st-empty{color:var(--text-md,rgba(var(--cream-rgb),.65));}
+  .st-add{margin-top:1.4rem;padding:1rem 1.2rem;border:1px solid var(--pk-border,rgba(var(--cream-rgb),.18));border-radius:16px;background:var(--pk-surface,rgba(var(--cream-rgb),.02));}
+  .st-add summary{cursor:pointer;color:var(--amber);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;}
   #st-form{display:grid;gap:.8rem;margin-top:1rem;}
-  #st-form label{display:grid;gap:.3rem;font-size:.85rem;color:rgba(var(--cream-rgb),.75);}
-  #st-form input,#st-form select,#st-form textarea{background:var(--ink);border:1px solid rgba(var(--cream-rgb),.3);color:var(--cream);padding:.55rem .6rem;font:inherit;}
+  #st-form label{display:grid;gap:.3rem;font-size:.85rem;color:var(--text-md,rgba(var(--cream-rgb),.75));}
+  #st-form input,#st-form select,#st-form textarea{background:var(--pk-surface-2,var(--ink));border:1px solid var(--pk-border,rgba(var(--cream-rgb),.25));border-radius:10px;color:var(--cream);padding:.58rem .75rem;font:inherit;}
   #st-form .st-check{display:flex;gap:.6rem;align-items:flex-start;}
+  #st-form button[type=submit]{background:var(--amber);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.58rem 1.2rem;font-weight:600;justify-self:start;cursor:pointer;}
 </style>
   <link rel="stylesheet" href="site-shell.css">
 </head>
@@ -99,6 +111,12 @@ if(sessionStorage.getItem("pgt")){
   <div class="page-hd-label">Verified Facts</div>
   <h1 class="page-hd-title">The Ground<br><em>Truth.</em></h1>
   <p class="page-hd-sub">The verified data on <span class="gt-dname">Purulia</span>'s health, education, water and people, with sources. Pick any West Bengal district below; its figures refresh every month from official surveys, Wikidata and Wikipedia. Figures from single academic studies are labelled. Unconfirmed numbers have been removed. To see live neighbourhood reports on the ground, open the <a href="kasa.html" style="color:var(--amber);text-decoration:underline">Parishkar Report Map</a>.</p>
+  <div class="gt-actions">
+    <a href="analytics.html" class="gt-pill">Live Analytics →</a>
+    <a href="districts.html" class="gt-pill is-sec">Districts Side-by-Side →</a>
+    <a href="#data-charts" class="gt-pill is-sec">Visual Charts ↓</a>
+    <a href="#solution-matrix" class="gt-pill is-sec">Solution Matrix ↓</a>
+  </div>
 </section>
 
 <section id="groundtruth">
@@ -434,8 +452,12 @@ if(sessionStorage.getItem("pgt")){
   <div class="ft-mid">West Bengal, India · 23.33°N 86.37°E</div>
   <div class="ft-links">
     <a href="kasa.html">Report a Problem</a>
+    <a href="analytics.html">Analytics</a>
+    <a href="districts.html">Districts</a>
+    <a href="open-data.html">Open Data</a>
+    <a href="case.html">Track Case</a>
+    <a href="escalate.html">Escalate</a>
     <a href="blueprint.html">The Blueprint</a>
-    <a href="data.html">Ground Truth</a>
     <a href="join.html">Join</a>
     <a href="methodology.html">How it works</a>
     <a href="https://buymeacoffee.com/anupamstorm" target="_blank" rel="noopener">Buy me a coffee</a>
