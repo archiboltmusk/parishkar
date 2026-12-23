@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://archiboltmusk.github.io/parishkar/og-bengal.jpg">
 <meta property="og:url" content="https://archiboltmusk.github.io/parishkar/digest.html">
 <link rel="canonical" href="https://archiboltmusk.github.io/parishkar/digest.html">
-<meta name="theme-color" content="#0a0805">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23DD3333' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23DD3333' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23DD3333'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1D70B8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%231D70B8' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%231D70B8' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%231D70B8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cnmikcyvyamplbldiivp.supabase.co" crossorigin>
@@ -27,43 +27,47 @@
   .an-title em{font-style:italic;color:var(--amber);}
   .an-sub{margin-top:.8rem;color:var(--text-md);max-width:680px;line-height:1.6;}
   .an-meta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--text-lo);}
-  .an-meta a{color:var(--amber);}
-  .an-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
-  .an-tile{background:var(--ink);padding:1.6rem 1.4rem;}
+  .an-meta a{color:var(--pk-accent,var(--amber));}
+  .dg-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem;align-items:center;}
+  .dg-pill{display:inline-flex;align-items:center;border:1px solid var(--pk-border,var(--border));background:var(--pk-glass-bg,rgba(var(--cream-rgb),.04));color:var(--text-hi);border-radius:999px;padding:.5rem 1rem;font-size:.86rem;font-weight:600;text-decoration:none;transition:border-color .15s,color .15s;}
+  .dg-pill:hover{border-color:var(--pk-accent,#1D70B8);color:var(--pk-accent,#1D70B8);}
+  .an-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--pk-border,var(--border));border:1px solid var(--pk-border,var(--border));border-radius:16px;overflow:hidden;box-shadow:var(--pk-shadow-sm,0 4px 16px rgba(15,23,42,.06));}
+  .an-tile{background:var(--pk-surface,var(--ink));padding:1.6rem 1.4rem;}
   .an-tile-n{font-family:var(--serif);font-size:clamp(2rem,3.4vw,2.8rem);font-weight:700;color:var(--cream);line-height:1;}
   .an-tile-l{margin-top:.6rem;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-md);}
   .an-tile-s{margin-top:.35rem;font-size:.82rem;color:var(--text-lo);}
   .an-grid{display:grid;grid-template-columns:1fr;gap:1.4rem;margin-top:1.4rem;}
   @media(min-width:1100px){.an-grid{grid-template-columns:1fr 1fr;}.an-span{grid-column:1 / -1;}}
-  .an-card{background:rgba(var(--cream-rgb),.02);border:1px solid var(--border);border-radius:6px;padding:1.4rem 1.5rem;min-width:0;}
+  .an-card{background:var(--pk-glass-bg,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.4rem 1.5rem;min-width:0;box-shadow:var(--pk-shadow-sm,0 4px 16px rgba(15,23,42,.06));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
   .an-card h2{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--cream);}
   .an-card-sub{margin-top:.3rem;font-size:.86rem;color:var(--text-md);}
-  .an-chart{position:relative;margin-top:1.2rem;height:220px;}
-  .an-chart svg{display:block;width:100%;height:100%;overflow:visible;}
-  .an-tip{position:absolute;pointer-events:none;background:var(--ink3);border:1px solid var(--border2);border-radius:4px;padding:.4rem .6rem;font-family:var(--mono);font-size:11px;color:var(--text-hi);white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s;}
   .an-table-wrap{margin-top:1rem;overflow-x:auto;}
   .an-table{width:100%;border-collapse:collapse;font-size:.9rem;}
-  .an-table th,.an-table td{padding:.6rem .55rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;color:var(--text-hi);}
+  .an-table th,.an-table td{padding:.6rem .55rem;border-bottom:1px solid var(--pk-border,var(--border));text-align:left;vertical-align:top;color:var(--text-hi);}
   .an-table th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-md);font-weight:500;white-space:nowrap;}
   .an-table td.n,.an-table th.n{text-align:right;font-variant-numeric:tabular-nums;}
-  .an-table a{color:var(--amber);}
+  .an-table a{color:var(--pk-accent,var(--amber));}
   .an-empty{padding:1.6rem 0 .4rem;color:var(--text-lo);font-family:var(--mono);font-size:12px;}
   .an-details{margin-top:.8rem;font-family:var(--mono);font-size:11px;color:var(--text-md);}
-  .an-details summary{cursor:pointer;color:var(--amber);}
-  .an-footer{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
-  .an-footer a{color:var(--amber);}
+  .an-details summary{cursor:pointer;color:var(--pk-accent,var(--amber));}
+  .an-footer{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .an-footer a{color:var(--pk-accent,var(--amber));}
   .an-table td:first-child,.an-table td.n{white-space:nowrap;}
   @media(max-width:600px){.an-tiles{grid-template-columns:1fr 1fr;}.an-tile{padding:1.2rem 1rem;}.an-card{padding:1.1rem 1rem;}.an-table{font-size:.84rem;}.an-table th,.an-table td{padding:.5rem .4rem;}}
-  .dg-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem;}
-  .dg-controls select,.dg-controls button,.dg-controls a{padding:.55rem .8rem;background:var(--ink2);border:1px solid var(--border2);color:var(--text-hi);font-family:var(--mono);font-size:12px;border-radius:3px;text-decoration:none;display:inline-flex;align-items:center;}
-  .dg-controls button:disabled{opacity:.35;}
-  .dg-share{background:var(--amber)!important;color:var(--ink)!important;border-color:var(--amber)!important;margin-left:auto;}
+  .dg-controls{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1.4rem;}
+  .dg-controls select{padding:.55rem .85rem;background:var(--pk-surface,var(--ink2));border:1px solid var(--pk-border,var(--border2));color:var(--text-hi);font-family:var(--mono);font-size:12px;border-radius:10px;}
+  .dg-controls button,.dg-controls a{padding:.55rem .95rem;background:var(--pk-glass-bg,var(--ink2));border:1px solid var(--pk-border,var(--border2));color:var(--text-hi);font-family:var(--mono);font-size:12px;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;transition:border-color .15s,color .15s,opacity .15s;}
+  .dg-controls button:hover:not(:disabled),.dg-controls a:hover{border-color:var(--pk-accent,#1D70B8);color:var(--pk-accent,#1D70B8);}
+  .dg-controls button:disabled{opacity:.35;cursor:not-allowed;}
+  .dg-share{background:var(--pk-accent,#1D70B8)!important;color:#ffffff!important;border-color:var(--pk-accent,#1D70B8)!important;font-weight:600;margin-left:auto;}
+  .dg-share:hover{opacity:.9;color:#ffffff!important;}
+  .dg-controls select:focus-visible,.dg-controls button:focus-visible,.dg-controls a:focus-visible,.dg-pill:focus-visible,.an-footer a:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
   .dg-list{list-style:none;margin-top:.8rem;}
-  .dg-list li{padding:.55rem 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:1rem;font-size:.92rem;color:var(--text-hi);}
-  .dg-list li a{color:var(--amber);}
+  .dg-list li{padding:.55rem 0;border-bottom:1px solid var(--pk-border,var(--border));display:flex;justify-content:space-between;gap:1rem;font-size:.92rem;color:var(--text-hi);}
+  .dg-list li a{color:var(--pk-accent,var(--amber));}
   .dg-list li small{color:var(--text-lo);font-family:var(--mono);font-size:11px;white-space:nowrap;}
-  .dg-empty{margin-top:1.4rem;padding:2rem 1.6rem;border:1px dashed var(--border2,var(--border));border-radius:6px;font-family:var(--serif);font-size:1.25rem;color:var(--cream);line-height:1.5;}
-  .dg-empty a{color:var(--amber);}
+  .dg-empty{margin-top:1.4rem;padding:2rem 1.6rem;background:var(--pk-glass-bg,rgba(var(--cream-rgb),.02));border:1px dashed var(--pk-border,var(--border2,var(--border)));border-radius:16px;font-family:var(--serif);font-size:1.25rem;color:var(--cream);line-height:1.5;}
+  .dg-empty a{color:var(--pk-accent,var(--amber));}
 </style>
 <script src="bug-report.js"></script>
   <link rel="stylesheet" href="site-shell.css">
@@ -87,6 +91,12 @@
     <div>
       <h1 class="an-title"><span id="dg-place">Your ward</span>, <em id="dg-week">this week</em></h1>
       <p class="an-sub" id="dg-sub">A new digest every Monday, from the public record. A problem counts as fixed only when neighbours confirm it on the spot.</p>
+      <div class="dg-actions">
+        <a class="dg-pill" href="purulia-digest.html">Purulia Digest →</a>
+        <a class="dg-pill" href="ward.html">Ward Scorecards →</a>
+        <a class="dg-pill" href="communities.html">Communities →</a>
+        <a class="dg-pill" href="noticeboard.html">Noticeboard →</a>
+      </div>
     </div>
     <div class="an-meta"><span id="an-updated">Loading…</span> · <a href="methodology.html">How it works</a></div>
   </div>
@@ -133,8 +143,14 @@
 
   <div class="an-footer">
     <a href="kasa.html">Report map</a>
+    <a href="communities.html">Communities</a>
+    <a href="purulia-digest.html">Purulia Digest</a>
     <a href="analytics.html">All numbers</a>
+    <a href="case.html">Track Case</a>
+    <a href="escalate.html">Escalate</a>
     <a href="changelog.html">What's new</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
     <a href="grievance.html">Grievance Officer</a>
     <a href="https://buymeacoffee.com/anupamstorm" target="_blank" rel="noopener">Buy me a coffee</a>
   </div>
