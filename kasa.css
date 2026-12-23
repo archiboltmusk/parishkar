@@ -1292,3 +1292,10 @@ body.k-sheet-open .k-ward-card{display:none!important;}
 .k-quick-filter{height:38px;padding:0 2rem 0 .85rem;border:1px solid #d1d5db;border-radius:999px;background-color:#ffffff;color:#111827;font-size:.84rem;font-weight:600;box-shadow:0 2px 8px rgba(15,23,42,.08);cursor:pointer;background-repeat:no-repeat;background-position:right .75rem center;background-size:9px 9px;}
 .k-quick-filter:hover,.k-quick-filter:focus-visible{border-color:#94a3b8;outline:none;}
 @media(max-width:960px){.k-quick-filter{display:none!important;}}
+
+/* ── Ward Leaderboard search row + Near me button ── */
+.k-lb-search-row{display:flex;align-items:center;gap:.45rem;margin-bottom:.55rem;}
+.k-lb-search-row .k-lb-search{flex:1 1 auto;min-width:0;margin-bottom:0;}
+.k-lb-near-btn{flex:0 0 auto;height:36px;padding:0 .75rem;border:1px solid #d1d5db;border-radius:999px;background:#ffffff;color:#0f172a;font:600 .78rem/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer;white-space:nowrap;}
+.k-lb-near-btn:hover,.k-lb-near-btn:focus-visible{border-color:#dc2626;color:#dc2626;outline:none;}
+.k-lb-near-btn:disabled{opacity:.65;cursor:wait;}

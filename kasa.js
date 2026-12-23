@@ -2469,6 +2469,7 @@ function setView(view){
   list.hidden = view !== 'list';
   if (view === 'list'){
     if (window.KasaSlideout) window.KasaSlideout.close();
+    if (window.KasaSide) window.KasaSide.close();
     const dEl = document.getElementById('k-drawer');
     if (dEl && dEl.classList.contains('open')) setDrawer(false);
     renderList();
@@ -7819,7 +7820,9 @@ init();
   let activeMode = null;
 
   function setSideActive(mode){
-    document.querySelectorAll('.k-nav-links a[data-side]').forEach(a => {
+    window.KasaSide = { close: closeSide, open: openSide };
+
+  document.querySelectorAll('.k-nav-links a[data-side]').forEach(a => {
       a.classList.toggle('k-side-active', a.dataset.side === mode);
     });
     const mapLink = document.querySelector('.k-nav-links a[href="kasa.html"]');
@@ -7948,17 +7951,24 @@ init();
     }
     const allSorted = [...byWard.values()].sort((a, b) => b.open - a.open || b.total - a.total || a.ward - b.ward);
     const rankByWard = new Map(allSorted.map((row, idx) => [row.ward, idx + 1]));
-    const q = lbFilterQuery.trim().toLowerCase().replace(/^ward\s*/, '');
-    const rows = q ? allSorted.filter(row => String(row.ward).includes(q)) : allSorted;
+    const rawQ = lbFilterQuery.trim().toLowerCase();
+    const numQ = rawQ.replace(/^ward\s*/, '');
+    const allWards = q => {
+      const base = q ? Object.keys(state.wards || {}).map(Number).map(w => byWard.get(w) || { ward: w, open: 0, total: 0, fixed: 0 }) : allSorted;
+      return q ? base.filter(row => String(row.ward).includes(numQ) || (state.wards[row.ward]?.councillor_name || '').toLowerCase().includes(rawQ)).sort((a, b) => b.open - a.open || a.ward - b.ward) : base;
+    };
+    const rows = allWards(rawQ);
     const listHtml = !rows.length
-      ? `<div class="k-sd-card"><p class="k-sd-desc">${q ? 'No ward matches your search.' : lbMode === 'missed' ? 'No missed door-to-door pickup reports on record yet.' : 'Loading live ward report counts from Purulia…'}</p></div>`
-      : rows.slice(0, q ? 23 : 10).map(row => {
+      ? `<div class="k-sd-card"><p class="k-sd-desc">${rawQ ? 'No ward matches your search.' : lbMode === 'missed' ? 'No missed door-to-door pickup reports on record yet.' : 'Loading live ward report counts from Purulia…'}</p></div>`
+      : rows.slice(0, rawQ ? 23 : 10).map(row => {
           const rank = rankByWard.get(row.ward) || 0;
           const pct = row.total ? Math.round((row.fixed / row.total) * 100) : 0;
-          const top3 = rank <= 3 ? ' is-top3' : '';
+          const top3 = rank > 0 && rank <= 3 ? ' is-top3' : '';
+          const cName = state.wards[row.ward]?.councillor_name || '';
+          const sub = `${cName ? esc(cName) + ' · ' : ''}${row.total} report${row.total === 1 ? '' : 's'} · ${pct}% resolved`;
           return `<a class="k-lb-row${top3}" href="ward.html?ward=${row.ward}">
-            <span class="k-lb-rank">${rank}</span>
-            <span><div class="k-lb-name">Ward ${row.ward}</div><div class="k-lb-sub">${row.total} report${row.total === 1 ? '' : 's'} · ${pct}% resolved</div></span>
+            <span class="k-lb-rank">${rank || '—'}</span>
+            <span><div class="k-lb-name">Ward ${row.ward}</div><div class="k-lb-sub">${sub}</div></span>
             <span class="k-lb-count">${row.open}</span>
           </a>`;
         }).join('');
@@ -7970,7 +7980,10 @@ init();
         <div class="k-lb-list-wrap">${listHtml}</div>
       </div>
       <div class="k-lb-right">
-        <input type="search" id="k-side-lb-search" class="k-lb-search" placeholder="Find your ward number…" value="${esc(lbFilterQuery)}" aria-label="Find your ward number">
+        <div class="k-lb-search-row">
+          <input type="search" id="k-side-lb-search" class="k-lb-search" placeholder="Find your ward: name or number" value="${esc(lbFilterQuery)}" aria-label="Find your ward by name or number">
+          <button type="button" class="k-lb-near-btn" id="k-side-lb-near" title="Find nearest ward">Near me</button>
+        </div>
         <div class="k-lb-toggles" role="group" aria-label="Leaderboard report filter">
           <button type="button" class="k-lb-pill${lbMode === 'all' ? ' is-active' : ''}" data-lb-mode="all" aria-pressed="${lbMode === 'all'}">All open reports</button>
           <button type="button" class="k-lb-pill${lbMode === 'missed' ? ' is-active' : ''}" data-lb-mode="missed" aria-pressed="${lbMode === 'missed'}">Door-to-door missed</button>
@@ -7998,11 +8011,41 @@ init();
         if (next){ next.focus(); try { next.setSelectionRange(pos, pos); } catch {} }
       });
     }
+    const nearBtn = document.getElementById('k-side-lb-near');
+    if (nearBtn){
+      nearBtn.addEventListener('click', () => {
+        if (!navigator.geolocation) { nearBtn.textContent = 'Unavailable'; return; }
+        nearBtn.disabled = true;
+        nearBtn.textContent = 'Locating…';
+        navigator.geolocation.getCurrentPosition(pos => {
+          const lat = pos.coords.latitude, lng = pos.coords.longitude;
+          let found = typeof wardAt === 'function' ? wardAt(lat, lng) : null;
+          if (!found && state.wardGeo?.features?.length){
+            let best = null, bestD = Infinity;
+            for (const f of state.wardGeo.features){
+              const b = areaBounds(f);
+              if (!b) continue;
+              const cy = (b[0][1] + b[1][1]) / 2, cx = (b[0][0] + b[1][0]) / 2;
+              const d = (lat - cy) ** 2 + (lng - cx) ** 2;
+              if (d < bestD){ bestD = d; best = Number(f.properties?.ward); }
+            }
+            found = best;
+          }
+          nearBtn.disabled = false;
+          nearBtn.textContent = 'Near me';
+          if (found){ closeSide(); selectWard(found); }
+          else nearBtn.textContent = 'Not found';
+        }, () => { nearBtn.disabled = false; nearBtn.textContent = 'Location off'; }, { timeout: 8000 });
+      });
+    }
     footEl.innerHTML = `<a class="k-side-cta" href="ward.html">Open full ward dashboard →</a>`;
   }
 
   function openSide(mode, trigger){
     if (activeMode === mode) { closeSide(); return; }
+    if (window.KasaSlideout) window.KasaSlideout.close();
+    const dEl = document.getElementById('k-drawer');
+    if (dEl && dEl.classList.contains('open')) setDrawer(false);
     if (trigger) lastSideTrigger = trigger;
     activeMode = mode;
     if (mode === 'communities') renderCommunities();
