@@ -25,7 +25,8 @@
       t_groups: 'Groups', t_demands: 'Public Demands', t_adopt: 'Adopt a Spot', t_digest: 'Weekly Digest', t_calendar: 'Civic Calendar',
       t_allreports: 'All Reports', t_toilets: 'Public Toilets', t_waste: 'Waste', t_schools: 'Schools', t_addtown: 'Add Your Town',
       t_mod: 'Moderation', t_partner: 'Partner Queue',
-      t_blueprint: 'Blueprint', t_how: 'How It Works', t_faq: 'Help & FAQ', t_accessibility: 'Accessibility', t_rules: 'Rules', t_grievance: 'Grievance', t_privacy: 'Privacy', t_terms: 'Terms', t_changelog: 'Changelog',
+      t_blueprint: 'Blueprint', t_how: 'Methodology', t_lifecycle: 'How It Works', t_faq: 'Help & FAQ', t_accessibility: 'Accessibility', t_rules: 'Rules', t_grievance: 'Grievance', t_privacy: 'Privacy', t_terms: 'Terms', t_changelog: 'Changelog',
+      bc_home: 'Home',
       case_title: 'Still unresolved past the fix date?', case_sub: 'Take official next steps using this case record.',
       grp_layers: 'Civic Layers', grp_about: 'About & Governance'
     },
@@ -45,7 +46,8 @@
       t_groups: 'দলসমূহ', t_demands: 'নাগরিক দাবি', t_adopt: 'এলাকা দত্তক', t_digest: 'সাপ্তাহিক সারাংশ', t_calendar: 'নাগরিক ক্যালেন্ডার',
       t_allreports: 'সব রিপোর্ট', t_toilets: 'পাবলিক টয়লেট', t_waste: 'বর্জ্য ব্যবস্থাপনা', t_schools: 'বিদ্যালয়', t_addtown: 'শহর যোগ করুন',
       t_mod: 'মডারেশন', t_partner: 'অফিসার কিউ',
-      t_blueprint: 'পরিকল্পনা', t_how: 'কীভাবে কাজ করে', t_faq: 'সহায়তা ও FAQ', t_accessibility: 'অ্যাক্সেসিবিলিটি', t_rules: 'নিয়মাবলি', t_grievance: 'অভিযোগ আধিকারিক', t_privacy: 'গোপনীয়তা', t_terms: 'শর্তাবলি', t_changelog: 'পরিবর্তন তালিকা',
+      t_blueprint: 'পরিকল্পনা', t_how: 'পদ্ধতি', t_lifecycle: 'কীভাবে কাজ করে', t_faq: 'সহায়তা ও FAQ', t_accessibility: 'অ্যাক্সেসিবিলিটি', t_rules: 'নিয়মাবলি', t_grievance: 'অভিযোগ আধিকারিক', t_privacy: 'গোপনীয়তা', t_terms: 'শর্তাবলি', t_changelog: 'পরিবর্তন তালিকা',
+      bc_home: 'হোম',
       case_title: 'নির্ধারিত তারিখের পরেও সমাধান হয়নি?', case_sub: 'এই নথি ব্যবহার করে পরবর্তী সরকারি পদক্ষেপ নিন।',
       grp_layers: 'নাগরিক পরিষেবা', grp_about: 'পরিচিতি ও নিয়ম'
     },
@@ -65,7 +67,8 @@
       t_groups: 'समूह', t_demands: 'जन मांगें', t_adopt: 'स्थान गोद लें', t_digest: 'साप्ताहिक सार', t_calendar: 'नागरिक कैलेंडर',
       t_allreports: 'सभी रिपोर्ट', t_toilets: 'सार्वजनिक शौचालय', t_waste: 'कचरा प्रबंधन', t_schools: 'स्कूल', t_addtown: 'शहर जोड़ें',
       t_mod: 'मॉडरेशन', t_partner: 'अधिकारी कतार',
-      t_blueprint: 'ब्लूप्रिंट', t_how: 'कैसे काम करता है', t_faq: 'सहायता और FAQ', t_accessibility: 'अभिगम्यता', t_rules: 'नियम', t_grievance: 'शिकायत अधिकारी', t_privacy: 'गोपनीयता', t_terms: 'शर्तें', t_changelog: 'बदलाव लॉग',
+      t_blueprint: 'ब्लूप्रिंट', t_how: 'पद्धति', t_lifecycle: 'कैसे काम करता है', t_faq: 'सहायता और FAQ', t_accessibility: 'अभिगम्यता', t_rules: 'नियम', t_grievance: 'शिकायत अधिकारी', t_privacy: 'गोपनीयता', t_terms: 'शर्तें', t_changelog: 'बदलाव लॉग',
+      bc_home: 'होम',
       case_title: 'तय तारीख के बाद भी समाधान नहीं हुआ?', case_sub: 'इस रिकॉर्ड के साथ अगला आधिकारिक कदम उठाएं।',
       grp_layers: 'नागरिक सेवाएं', grp_about: 'परिचय और नियम'
     }
@@ -162,6 +165,7 @@
       tabs: [
         { href: 'index.html', k: 't_overview' },
         { href: 'blueprint.html', k: 't_blueprint' },
+        { href: 'how-it-works.html', k: 't_lifecycle' },
         { href: 'methodology.html', k: 't_how' },
         { href: 'faq.html', k: 't_faq' },
         { href: 'accessibility.html', k: 't_accessibility' },
@@ -209,6 +213,7 @@
       k: 'grp_about',
       items: [
         { href: 'index.html', k: 't_overview', sub: 'About Parishkar' },
+        { href: 'how-it-works.html', k: 't_lifecycle', sub: '5-step photo-to-fix lifecycle' },
         { href: 'methodology.html', k: 't_how', sub: 'Verification & SLA rules' },
         { href: 'faq.html', k: 't_faq', sub: 'GPS, photos, SLA & appeals' },
         { href: 'accessibility.html', k: 't_accessibility', sub: 'WCAG 2.1 AA & GIGW 3.0 statement' },
@@ -297,6 +302,26 @@
         '</div>';
     }
 
+    // 2b. Accessible Sub-Page Breadcrumbs (Home › Hub › Current Page)
+    var crumbNav = null;
+    if (path !== 'index.html' && activeHubKey && HUBS[activeHubKey]) {
+      var activeHub = HUBS[activeHubKey];
+      var activeTab = null;
+      for (var ci = 0; ci < activeHub.tabs.length; ci++) {
+        if (activeHub.tabs[ci].href === path) { activeTab = activeHub.tabs[ci]; break; }
+      }
+      var hubHomeHref = activeHub.tabs[0] ? activeHub.tabs[0].href : 'index.html';
+      crumbNav = document.createElement('nav');
+      crumbNav.className = 'ps-breadcrumb';
+      crumbNav.setAttribute('aria-label', 'Breadcrumb');
+      crumbNav.style.cssText = 'max-width:1180px;margin:0 auto;padding:8px 18px 2px;font-size:12.5px;color:var(--text-secondary,#374151);display:flex;flex-wrap:wrap;align-items:center;gap:6px;';
+      crumbNav.innerHTML =
+        '<a href="index.html" style="color:var(--accent-primary,#1D4ED8);text-decoration:none;font-weight:600;" data-ps-i18n="bc_home">' + tr('bc_home') + '</a>' +
+        '<span aria-hidden="true">›</span>' +
+        '<a href="' + hubHomeHref + '" style="color:var(--accent-primary,#1D4ED8);text-decoration:none;font-weight:600;" data-ps-i18n="' + activeHub.k + '">' + tr(activeHub.k) + '</a>' +
+        (activeTab ? '<span aria-hidden="true">›</span><span aria-current="page" style="font-weight:700;color:var(--text-primary,#111827);" data-ps-i18n="' + activeTab.k + '">' + tr(activeTab.k) + '</span>' : '');
+    }
+    if (crumbNav) document.body.prepend(crumbNav);
     if (hubBar) document.body.prepend(hubBar);
     document.body.prepend(nav);
 
@@ -510,7 +535,8 @@
         '<div class="ps-footer-inner">' +
           '<span class="ps-footer-meta"><strong>Parishkar</strong> · Last reviewed: <time datetime="2026-12-23">23 December 2026</time></span>' +
           '<nav class="ps-footer-links" aria-label="Governance links">' +
-            '<a href="methodology.html">How it works</a>' +
+            '<a href="how-it-works.html">How it works</a>' +
+            '<a href="methodology.html">Methodology</a>' +
             '<a href="faq.html">Help &amp; FAQ</a>' +
             '<a href="accessibility.html">Accessibility</a>' +
             '<a href="open-data.html">Open Data</a>' +

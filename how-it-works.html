@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works — 5-Step Civic Accountability Lifecycle · Parishkar</title>
+<meta name="description" content="Plain-language 5-step guide to how a Parishkar civic report moves from photo submission to department routing, 21-day SLA tracking, neighbour verification, and RTI or CPGRAMS appeal.">
+<meta name="theme-color" content="#1D4ED8">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="page-kit.css">
+<link rel="stylesheet" href="site-shell.css">
+<style>
+  body { background: var(--bg-canvas, #FAFAF7); color: var(--text-primary, #111827); font-family: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif; line-height: 1.55; }
+  .hiw-wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 84px; }
+  .hiw-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+  .hiw-kicker { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-primary, #1D4ED8); margin: 0 0 8px; }
+  .hiw-h1 { font-size: clamp(1.75rem, 3.6vw, 2.45rem); line-height: 1.15; margin: 0 0 10px; font-weight: 800; color: var(--text-primary, #111827); }
+  .hiw-sub { font-size: 1.02rem; color: var(--text-secondary, #374151); margin: 0; max-width: 64ch; }
+  .hiw-lang { display: inline-flex; border: 1px solid var(--border, #D1D5DB); border-radius: 999px; overflow: hidden; background: var(--bg-surface, #FFFFFF); }
+  .hiw-lang button { border: 0; background: transparent; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text-secondary, #374151); }
+  .hiw-lang button[aria-pressed="true"] { background: var(--accent-primary, #1D4ED8); color: #FFFFFF; }
+  .hiw-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 22px 0 30px; }
+  .hiw-step { background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border, #D1D5DB); border-radius: 14px; padding: 18px 16px; position: relative; }
+  .hiw-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; background: var(--accent-primary, #1D4ED8); color: #FFFFFF; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .hiw-step h2 { font-size: 1.02rem; margin: 0 0 6px; color: var(--text-primary, #111827); }
+  .hiw-step p { font-size: 0.9rem; margin: 0 0 10px; color: var(--text-secondary, #374151); }
+  .hiw-pill { display: inline-block; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(29,78,216,0.09); color: var(--accent-primary, #1D4ED8); }
+  .hiw-panel { background: var(--bg-surface, #FFFFFF); border: 1px solid var(--border, #D1D5DB); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+  .hiw-panel h2 { font-size: 1.15rem; margin: 0 0 10px; }
+  .hiw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+  .hiw-card { border: 1px solid var(--border, #D1D5DB); border-radius: 12px; padding: 14px; background: var(--bg-canvas, #FAFAF7); }
+  .hiw-card strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+  .hiw-card span { font-size: 0.88rem; color: var(--text-secondary, #374151); }
+  .hiw-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .hiw-btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none; border: 1px solid var(--border, #D1D5DB); color: var(--text-primary, #111827); background: var(--bg-surface, #FFFFFF); }
+  .hiw-btn-primary { background: var(--accent-primary, #1D4ED8); border-color: var(--accent-primary, #1D4ED8); color: #FFFFFF; }
+  [data-theme="dark"] .hiw-step, [data-theme="dark"] .hiw-panel, [data-theme="dark"] .hiw-lang, [data-theme="dark"] .hiw-btn { background: #141923; border-color: rgba(255,255,255,0.14); color: #F1F5F9; }
+  [data-theme="dark"] .hiw-card { background: #0D1117; border-color: rgba(255,255,255,0.12); }
+  [data-theme="dark"] .hiw-sub, [data-theme="dark"] .hiw-step p, [data-theme="dark"] .hiw-card span { color: #CBD5E1; }
+  [data-theme="dark"] .hiw-btn-primary { background: #60A5FA; border-color: #60A5FA; color: #090D16; }
+</style>
+</head>
+<body>
+<main id="main-content" class="hiw-wrap">
+  <header class="hiw-head">
+    <div>
+      <p class="hiw-kicker" data-hiw="kicker">PARISHKAR · PLAIN-LANGUAGE CIVIC LIFECYCLE</p>
+      <h1 class="hiw-h1" data-hiw="title">How It Works: 5 Steps from Photo to Fix</h1>
+      <p class="hiw-sub" data-hiw="sub">Every report follows a public, time-stamped trail — from your phone or desktop upload to the responsible department, 21-day SLA clock, and citizen verification.</p>
+    </div>
+    <div class="hiw-lang" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="en" aria-pressed="true">English</button>
+      <button type="button" data-lang-btn="bn" aria-pressed="false">বাংলা</button>
+    </div>
+  </header>
+
+  <section aria-label="Five step reporting workflow">
+    <ol class="hiw-flow" style="list-style:none;padding:0;">
+      <li class="hiw-step">
+        <span class="hiw-num" aria-hidden="true">1</span>
+        <h2 data-hiw="s1t">Submit</h2>
+        <p data-hiw="s1d">Take a live photo or upload from desktop. GPS pins the exact spot, or pick your ward manually if GPS is blocked. Works offline and syncs later.</p>
+        <span class="hiw-pill" data-hiw="s1p">~30 seconds</span>
+      </li>
+      <li class="hiw-step">
+        <span class="hiw-num" aria-hidden="true">2</span>
+        <h2 data-hiw="s2t">Auto-Classify</h2>
+        <p data-hiw="s2d">The report gets a public Case ID, category (water, road, waste, street light, health, school), severity level, and ward boundary match.</p>
+        <span class="hiw-pill" data-hiw="s2p">Instant Case ID</span>
+      </li>
+      <li class="hiw-step">
+        <span class="hiw-num" aria-hidden="true">3</span>
+        <h2 data-hiw="s3t">Route to Dept</h2>
+        <p data-hiw="s3d">Matched to the responsible municipal ward, block, or district office with its named PIO, helpline, and official grievance channel.</p>
+        <span class="hiw-pill" data-hiw="s3p">Named Owner</span>
+      </li>
+      <li class="hiw-step">
+        <span class="hiw-num" aria-hidden="true">4</span>
+        <h2 data-hiw="s4t">Resolve in SLA</h2>
+        <p data-hiw="s4d">A live countdown tracks resolution against the statutory SLA (urgent: 24–72h; standard municipal/CPGRAMS: 21 days; RTI reply: 30 days).</p>
+        <span class="hiw-pill" data-hiw="s4p">21-Day SLA Clock</span>
+      </li>
+      <li class="hiw-step">
+        <span class="hiw-num" aria-hidden="true">5</span>
+        <h2 data-hiw="s5t">Verify or Appeal</h2>
+        <p data-hiw="s5d">Neighbours confirm real fixes with an after-photo. If overdue or falsely closed, generate a 1-click CPGRAMS escalation or RTI Section 6(1) letter.</p>
+        <span class="hiw-pill" data-hiw="s5p">Zero Ghost Closures</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="hiw-panel" aria-labelledby="slaHeading">
+    <h2 id="slaHeading" data-hiw="slaH">What happens if nobody fixes it on time?</h2>
+    <div class="hiw-grid">
+      <div class="hiw-card">
+        <strong data-hiw="c1t">Day 1–7 · Local Office</strong>
+        <span data-hiw="c1d">Visible on the live ward map and public dashboard. Neighbours can upvote and confirm "still broken".</span>
+      </div>
+      <div class="hiw-card">
+        <strong data-hiw="c2t">Day 8–21 · CPGRAMS / State Portal</strong>
+        <span data-hiw="c2d">Overdue badge turns red. Escalate directly to the District Magistrate or state department with your Case ID.</span>
+      </div>
+      <div class="hiw-card">
+        <strong data-hiw="c3t">Day 22–30+ · RTI &amp; FAA Appeal</strong>
+        <span data-hiw="c3d">Draft a pre-filled RTI Section 6(1) request to the SPIO/PIO (30-day statutory reply) or appeal to the First Appellate Authority.</span>
+      </div>
+    </div>
+    <div class="hiw-cta">
+      <a class="hiw-btn hiw-btn-primary" href="kasa.html#report" data-hiw="b1">Report an Issue →</a>
+      <a class="hiw-btn" href="case.html" data-hiw="b2">Track a Case</a>
+      <a class="hiw-btn" href="offices.html" data-hiw="b3">Who Fixes It (PIO Directory)</a>
+      <a class="hiw-btn" href="faq.html" data-hiw="b4">Help &amp; FAQ</a>
+      <a class="hiw-btn" href="methodology.html" data-hiw="b5">Full Verification Methodology</a>
+    </div>
+  </section>
+</main>
+
+<script src="site-shell.js" defer></script>
+<script>
+(function () {
+  var COPY = {
+    en: {
+      kicker: 'PARISHKAR · PLAIN-LANGUAGE CIVIC LIFECYCLE',
+      title: 'How It Works: 5 Steps from Photo to Fix',
+      sub: 'Every report follows a public, time-stamped trail — from your phone or desktop upload to the responsible department, 21-day SLA clock, and citizen verification.',
+      s1t: 'Submit', s1d: 'Take a live photo or upload from desktop. GPS pins the exact spot, or pick your ward manually if GPS is blocked. Works offline and syncs later.', s1p: '~30 seconds',
+      s2t: 'Auto-Classify', s2d: 'The report gets a public Case ID, category (water, road, waste, street light, health, school), severity level, and ward boundary match.', s2p: 'Instant Case ID',
+      s3t: 'Route to Dept', s3d: 'Matched to the responsible municipal ward, block, or district office with its named PIO, helpline, and official grievance channel.', s3p: 'Named Owner',
+      s4t: 'Resolve in SLA', s4d: 'A live countdown tracks resolution against the statutory SLA (urgent: 24–72h; standard municipal/CPGRAMS: 21 days; RTI reply: 30 days).', s4p: '21-Day SLA Clock',
+      s5t: 'Verify or Appeal', s5d: 'Neighbours confirm real fixes with an after-photo. If overdue or falsely closed, generate a 1-click CPGRAMS escalation or RTI Section 6(1) letter.', s5p: 'Zero Ghost Closures',
+      slaH: 'What happens if nobody fixes it on time?',
+      c1t: 'Day 1–7 · Local Office', c1d: 'Visible on the live ward map and public dashboard. Neighbours can upvote and confirm "still broken".',
+      c2t: 'Day 8–21 · CPGRAMS / State Portal', c2d: 'Overdue badge turns red. Escalate directly to the District Magistrate or state department with your Case ID.',
+      c3t: 'Day 22–30+ · RTI & FAA Appeal', c3d: 'Draft a pre-filled RTI Section 6(1) request to the SPIO/PIO (30-day statutory reply) or appeal to the First Appellate Authority.',
+      b1: 'Report an Issue →', b2: 'Track a Case', b3: 'Who Fixes It (PIO Directory)', b4: 'Help & FAQ', b5: 'Full Verification Methodology'
+    },
+    bn: {
+      kicker: 'পরিষ্কার · সহজ ভাষায় নাগরিক অভিযোগ প্রক্রিয়া',
+      title: 'কীভাবে কাজ করে: ছবি থেকে সমাধান পর্যন্ত ৫ ধাপ',
+      sub: 'প্রতিটি অভিযোগের প্রকাশ্য ও তারিখযুক্ত রেকর্ড থাকে — ছবি তোলা থেকে শুরু করে দায়িত্বপ্রাপ্ত দপ্তর, ২১ দিনের SLA সময়সীমা এবং নাগরিক যাচাইকরণ পর্যন্ত।',
+      s1t: '১. জমা দিন', s1d: 'লাইভ ছবি তুলুন বা ডেস্কটপ থেকে আপলোড করুন। GPS জায়গা চিহ্নিত করবে, অথবা GPS না চললে নিজে ওয়ার্ড বেছে নিন। অফলাইনেও জমা হয়।', s1p: 'প্রায় ৩০ সেকেন্ড',
+      s2t: '২. শ্রেণিবিন্যাস', s2d: 'প্রতিটি অভিযোগ একটি প্রকাশ্য Case ID, বিভাগ (জল, রাস্তা, আবর্জনা, আলো, স্বাস্থ্য, স্কুল), গুরুত্ব ও ওয়ার্ডের সাথে যুক্ত হয়।', s2p: 'তাৎক্ষণিক Case ID',
+      s3t: '৩. দপ্তরে পাঠানো', s3d: 'দায়িত্বপ্রাপ্ত পুরসভা ওয়ার্ড, ব্লক বা জেলা দপ্তর, PIO আধিকারিক ও সরকারি হেল্পলাইনের সাথে যুক্ত করা হয়।', s3p: 'দায়িত্বপ্রাপ্ত দপ্তর',
+      s4t: '৪. SLA সময়ে সমাধান', s4d: 'নির্ধারিত সময়সীমার লাইভ কাউন্টডাউন চলে (জরুরি: ২৪–৭২ ঘণ্টা; সাধারণ/CPGRAMS: ২১ দিন; RTI উত্তর: ৩০ দিন)।', s4p: '২১ দিনের SLA ঘড়ি',
+      s5t: '৫. যাচাই বা আপিল', s5d: 'কাজ শেষে প্রতিবেশীরা ছবি দেখে নিশ্চিত করেন। সময় পেরিয়ে গেলে ১ ক্লিকে CPGRAMS অভিযোগ বা RTI ধারা ৬(১) চিঠি তৈরি করুন।', s5p: 'ভুয়ো সমাধান বন্ধ',
+      slaH: 'নির্ধারিত সময়ে সমাধান না হলে কী করবেন?',
+      c1t: 'দিন ১–৭ · স্থানীয় দপ্তর', c1d: 'লাইভ ওয়ার্ড মানচিত্র ও ড্যাশবোর্ডে দেখা যায়। প্রতিবেশীরা সমর্থন ও বর্তমান অবস্থা জানাতে পারেন।',
+      c2t: 'দিন ৮–২১ · CPGRAMS / রাজ্য পোর্টাল', c2d: 'সময় অতিক্রান্ত হলে লাল সতর্কতা দেখায়। Case ID সহ জেলাশাসক বা রাজ্য দপ্তরে ঊর্ধ্বতন অভিযোগ জানান।',
+      c3t: 'দিন ২২–৩০+ · RTI ও FAA আপিল', c3d: 'SPIO/PIO-এর কাছে প্রস্তুত RTI ধারা ৬(১) আবেদন (৩০ দিনে উত্তর বাধ্যতামূলক) বা প্রথম আপিল আধিকারিকের কাছে আবেদন করুন।',
+      b1: 'সমস্যা জানান →', b2: 'কেস ট্র্যাক করুন', b3: 'কে ঠিক করবে (PIO তালিকা)', b4: 'সহায়তা ও FAQ', b5: 'সম্পূর্ণ যাচাইকরণ পদ্ধতি'
+    }
+  };
+  function apply(lang) {
+    var l = COPY[lang] ? lang : 'en';
+    document.querySelectorAll('[data-hiw]').forEach(function (el) {
+      var k = el.getAttribute('data-hiw');
+      if (COPY[l][k]) el.textContent = COPY[l][k];
+    });
+    document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-btn') === l));
+    });
+  }
+  document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-lang-btn');
+      try { localStorage.setItem('kasa_lang', l); } catch (e) {}
+      apply(l);
+    });
+  });
+  document.addEventListener('parishkar:lang', function (e) { apply(e.detail); });
+  try { apply(localStorage.getItem('kasa_lang') || 'en'); } catch (e) { apply('en'); }
+})();
+</script>
+</body>
+</html>
