@@ -14,20 +14,27 @@
 .legal-body strong{color:var(--text-hi);font-weight:600;}
 .legal-body ul,.legal-body ol{margin:1rem 0 1.4rem 1.4rem;color:var(--text-md);}
 .legal-body li{margin-bottom:.6rem;line-height:1.7;}
-.legal-body a{color:var(--amber);border-bottom:1px solid rgba(221,51,51,.35);transition:border-color .2s;}
+.legal-body a{color:var(--amber);border-bottom:1px solid color-mix(in srgb,var(--amber) 35%,transparent);transition:border-color .2s;}
 .legal-body a:hover{border-color:var(--amber);}
-.legal-callout{background:rgba(221,51,51,.06);border-left:3px solid var(--amber);padding:1.2rem 1.4rem;margin:1.6rem 0;border-radius:0 4px 4px 0;}
+.legal-callout{background:color-mix(in srgb,var(--amber) 8%,var(--surface,transparent));border-left:3px solid var(--amber);padding:1.2rem 1.4rem;margin:1.6rem 0;border-radius:0 16px 16px 0;}
 .legal-callout p{margin-bottom:.5rem;color:var(--text-hi);}
 .legal-callout p:last-child{margin-bottom:0;}
-.legal-card{background:rgba(221,51,51,.04);border:1px solid var(--border);border-radius:6px;padding:1.4rem 1.6rem;margin:1.2rem 0;}
+.legal-card{background:var(--glass-bg,var(--surface));backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--border);border-radius:16px;padding:1.4rem 1.6rem;margin:1.2rem 0;}
 .legal-card-label{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:.6rem;}
 .legal-card-value{font-family:var(--serif);font-size:1.2rem;color:var(--cream);font-weight:600;}
 .legal-card-sub{font-family:var(--mono);font-size:12px;color:var(--text-md);margin-top:.5rem;}
 .legal-card-value a{border-bottom:none;}
+.legal-actions{display:flex;flex-wrap:wrap;gap:8px;margin:-1.1rem 0 2rem;}
+.legal-action-pill{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--glass-bg,var(--surface));backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);color:var(--amber);font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-decoration:none;transition:background .15s,color .15s,border-color .15s;}
+.legal-action-pill:hover{background:#1d70b8;border-color:#1d70b8;color:#fff;}
+.legal-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:16px;background:var(--glass-bg,var(--surface));backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);margin:1rem 0 1.8rem;}
 .legal-table{width:100%;border-collapse:collapse;margin:1rem 0 1.6rem;font-size:.92rem;}
-.legal-table th,.legal-table td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text-md);}
-.legal-table th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-weight:500;}
-.legal-footer-links{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-lo);}
-.legal-footer-links a{color:var(--amber);border-bottom:none;transition:opacity .2s;}
-.legal-footer-links a:hover{opacity:.7;}
-@media(max-width:600px){.legal-wrap{padding:2rem 1.2rem 5rem;}.legal-table th,.legal-table td{padding:.6rem .3rem;}}
+.legal-table-wrap .legal-table{margin:0;min-width:560px;}
+.legal-table th,.legal-table td{text-align:left;padding:.8rem .9rem;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text-md);}
+.legal-table-wrap .legal-table tbody tr:last-child td{border-bottom:none;}
+.legal-table th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-weight:600;}
+.legal-footer-links{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:3rem;padding-top:1.8rem;border-top:1px solid var(--border);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-lo);}
+.legal-footer-links a{color:var(--amber);border-bottom:none;text-decoration:none;transition:opacity .2s;}
+.legal-footer-links a:hover{opacity:.75;text-decoration:underline;}
+.legal-wrap a:focus-visible,.legal-wrap button:focus-visible,.legal-wrap input:focus-visible,.legal-wrap select:focus-visible,.legal-wrap textarea:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;border-radius:4px;}
+@media(max-width:600px){.legal-wrap{padding:2rem 1.2rem 5rem;}.legal-table th,.legal-table td{padding:.65rem .6rem;}}
