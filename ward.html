@@ -107,6 +107,33 @@
 .wd-letter-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.75rem;align-items:center;}
 .wd-letter-actions button,.wd-letter-actions a{padding:.5rem 1rem;border-radius:999px;border:1px solid var(--pk-border,var(--border2));background:var(--pk-surface-alt,var(--ink2));color:var(--pk-text,var(--text-hi));font:inherit;font-size:.84rem;font-weight:600;text-decoration:none;cursor:pointer;}
 .wd-letter-actions .wd-copy-primary{background:var(--pk-cta-bg,#1D70B8);color:#ffffff;border-color:transparent;}
+.wd-esc-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem;align-items:center;}
+.wd-esc-chip{display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--pk-border,var(--border2));background:var(--pk-surface-alt,var(--ink2));color:var(--pk-text,var(--text-hi));font:inherit;font-size:.82rem;font-weight:600;text-decoration:none;white-space:nowrap;}
+.wd-esc-chip:hover{border-color:var(--pk-accent,#1D70B8);color:var(--pk-accent,#1D70B8);}
+.wd-esc-chip.is-primary{background:var(--pk-cta-bg,#1D70B8);color:#ffffff;border-color:transparent;}
+.wd-esc-note{margin-top:.55rem;font-size:.8rem;color:var(--text-lo);}
+.wd-esc-note a{color:var(--pk-accent,#1D70B8);}
+.wd-rep-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem;margin:0 0 1.4rem;}
+.wd-rcard{display:flex;align-items:center;gap:.75rem;padding:.9rem 1rem;border:1px solid var(--pk-border,var(--border));border-radius:14px;background:var(--pk-surface,rgba(var(--cream-rgb),.02));}
+.wd-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top center;border:1px solid var(--pk-border,var(--border2));flex-shrink:0;background:var(--pk-bg-strong,var(--ink2));}
+.wd-avatar-fallback{display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--pk-accent,#1D70B8);}
+.wd-rcard-body{min-width:0;}
+.wd-rcard-name{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--cream);line-height:1.2;}
+.wd-rcard-meta{margin-top:.18rem;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--text-md);}
+.wd-rcard-link{display:inline-block;margin-top:.22rem;font-size:.78rem;color:var(--pk-accent,#1D70B8);text-decoration:none;font-weight:600;}
+.wd-buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin:1rem 0 0;}
+.wd-bcard{padding:.75rem .9rem;border:1px solid var(--pk-border,var(--border));border-radius:12px;background:var(--pk-surface,rgba(var(--cream-rgb),.02));}
+.wd-bcard-n{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--cream);font-variant-numeric:tabular-nums;line-height:1.1;}
+.wd-bcard-l{margin-top:.2rem;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-md);}
+.wd-badge{display:inline-flex;align-items:center;padding:.18rem .55rem;border-radius:999px;font-family:var(--mono);font-size:10.5px;font-weight:600;white-space:nowrap;border:1px solid var(--pk-border,var(--border));}
+.wd-badge.is-late{color:#b91c1c;border-color:rgba(185,28,28,.45);background:rgba(185,28,28,.09);}
+.wd-badge.is-wait{color:#92400e;border-color:rgba(217,119,6,.45);background:rgba(217,119,6,.1);}
+.wd-badge.is-ok{color:#15803d;border-color:rgba(21,128,61,.45);background:rgba(21,128,61,.09);}
+[data-theme="dark"] .wd-badge.is-late{color:#f87171;border-color:rgba(248,113,113,.45);}
+[data-theme="dark"] .wd-badge.is-wait{color:#fbbf24;border-color:rgba(251,191,36,.45);}
+[data-theme="dark"] .wd-badge.is-ok{color:#4ade80;border-color:rgba(74,222,128,.45);}
+.wd-sev-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.75rem;}
+.wd-sev-pill{font-family:var(--mono);font-size:11px;padding:.24rem .65rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));color:var(--text-md);background:var(--pk-bg-strong,var(--ink2));font-variant-numeric:tabular-nums;}
 </style>
 <script src="bug-report.js"></script>
   <link rel="stylesheet" href="site-shell.css">
@@ -174,6 +201,8 @@
     <div id="wd-contract-body"><p>Checking public tender records…</p></div>
   </section>
 
+  <section class="wd-rep-cards" id="wd-rep-cards" aria-label="Elected representatives and officer escalation"></section>
+
   <div class="wd-empty" id="wd-empty" hidden></div>
   <section class="an-tiles" aria-label="Numbers" id="wd-tiles">
     <div class="an-tile"><div class="an-tile-n" id="t-total">—</div><div class="an-tile-l" data-t="w11">Reported</div><div class="an-tile-s" data-t="w12">since reporting began</div></div>
@@ -181,6 +210,13 @@
     <div class="an-tile"><div class="an-tile-n" id="t-overdue">—</div><div class="an-tile-l" data-t="w15">Overdue</div><div class="an-tile-s" data-t="w16">past their fix target</div></div>
     <div class="an-tile"><div class="an-tile-n" id="t-rate">—</div><div class="an-tile-l" data-t="w17">Fixed</div><div class="an-tile-s" id="t-rate-s">of all reports</div></div>
     <div class="an-tile"><div class="an-tile-n" id="t-days">—</div><div class="an-tile-l" data-t="w19">Days to fix</div><div class="an-tile-s" data-t="w20">on average</div></div>
+  </section>
+
+  <section class="an-card" id="wd-aging-card" style="margin-top:1.4rem;" hidden aria-label="Wait time and severity breakdown">
+    <h2>Open Backlog: Wait Time &amp; Severity</h2>
+    <p class="an-card-sub">How long unresolved reports have waited and how serious they are.</p>
+    <div class="wd-buckets" id="wd-buckets"></div>
+    <div class="wd-sev-row" id="wd-sev-row"></div>
   </section>
 
   <div class="an-grid" id="wd-grid">

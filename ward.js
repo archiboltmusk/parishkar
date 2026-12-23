@@ -132,10 +132,10 @@
       ? rows.map(r => `<li><a href="${link(r)}">${esc(cat(r.category))}${r.landmark ? ' · ' + esc(r.landmark) : ''}</a>${line(r)}</li>`).join('')
       : `<li><small>${esc(empty)}</small></li>`; };
     list('wd-waiting', [...open].sort((a, b) => overdue(b) - overdue(a) || Date.parse(a.created_at) - Date.parse(b.created_at)),
-      r => `<small${overdue(r) ? ' class="wd-late"' : ''}>${days(Math.floor(age(r)))} waiting${overdue(r) ? ' · overdue' : ''}</small>`,
+      r => `<small class="wd-badge ${overdue(r) ? 'is-late' : 'is-wait'}">${days(Math.floor(age(r)))} waiting${overdue(r) ? ' · overdue' : ''}</small>`,
       `Nothing waiting in ${place}.`);
     list('wd-fixed', [...fixed].sort((a, b) => Date.parse(b.resolved_at || 0) - Date.parse(a.resolved_at || 0)).slice(0, 20),
-      r => `<small>${r.resolved_at ? 'fixed in ' + days(Math.round((Date.parse(r.resolved_at) - Date.parse(r.created_at)) / DAY)) + ' · ' + fmt(r.resolved_at) : 'fixed'}</small>`,
+      r => `<small class="wd-badge is-ok">${r.resolved_at ? 'fixed in ' + days(Math.round((Date.parse(r.resolved_at) - Date.parse(r.created_at)) / DAY)) + ' · ' + fmt(r.resolved_at) : 'fixed'}</small>`,
       'Nothing fixed here yet.');
 
     // Four chapters every report goes through; each count is from the public record.
@@ -171,8 +171,85 @@
     history.replaceState(null, '', '?' + p);
     loadPriorities();
     renderContractors(place);
+    renderRepCards(place);
+    renderAgingBuckets(open);
     buildLetter(place, open, late);
     render.summary = `${place}, Purulia: ${open.length} unresolved (${late.length} overdue), ${fixed.length} of ${mine.length} fixed. See every report, or report one:`;
+  }
+
+  // Representative avatar cards (alt="" avoids duplicated screen-reader names) +
+  // verified municipal escalation actions strictly from city.js.
+  function renderRepCards(place){
+    const box = $('wd-rep-cards');
+    if (!box) return;
+    const reps = city.reps || {};
+    const cards = [];
+    if (area.kind === 'ward' && reps.chairman){
+      cards.push({ name: reps.chairman.name, role: 'Chairperson · Purulia Municipality', party: reps.chairman.party, photo: reps.chairman.photo, initials: reps.chairman.initials || 'CM', link: 'municipality.html', linkText: 'Municipality profile →' });
+    }
+    if (area.kind === 'ward' && reps.mla){
+      const xHandle = city.mlaTwitterHandle;
+      cards.push({ name: reps.mla.name, role: 'MLA · Purulia', party: reps.mla.party, photo: reps.mla.photo, initials: reps.mla.initials || 'ML', link: xHandle ? `https://x.com/${encodeURIComponent(xHandle)}` : 'promises.html', linkText: xHandle ? `@${xHandle} ↗` : 'Promises →', ext: !!xHandle });
+    } else if (area.kind === 'block'){
+      const c = (city.constituencies || []).find(x => (x.blocks || []).includes(area.id));
+      if (c && c.mla) cards.push({ name: c.mla.name, role: `MLA · ${c.name}`, party: c.mla.party, initials: (c.mla.name || 'ML').split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase(), link: 'promises.html', linkText: 'Promises →' });
+    }
+    if (reps.mp){
+      cards.push({ name: reps.mp.name, role: 'MP · Purulia (Lok Sabha)', party: reps.mp.party, photo: reps.mp.photo, initials: reps.mp.initials || 'MP', link: 'promises.html', linkText: 'MP record →' });
+    }
+    const repHtml = cards.map(c => {
+      const av = c.photo
+        ? `<img class="wd-avatar" src="${esc(c.photo)}" alt="" loading="lazy">`
+        : `<div class="wd-avatar wd-avatar-fallback" aria-hidden="true">${esc(c.initials)}</div>`;
+      const target = c.ext ? ' target="_blank" rel="noopener"' : '';
+      return `<article class="wd-rcard">${av}<div class="wd-rcard-body"><div class="wd-rcard-name">${esc(c.name)}</div><div class="wd-rcard-meta">${esc(c.party || '')}${c.party ? ' · ' : ''}${esc(c.role)}</div><a class="wd-rcard-link" href="${esc(c.link)}"${target}>${esc(c.linkText)}</a></div></article>`;
+    }).join('');
+    const phone = city.municipalityPhone;
+    const email = city.municipalityEmail;
+    const xHandle = city.mlaTwitterHandle;
+    const escChips = [];
+    if (area.kind === 'ward' && phone){
+      escChips.push(`<a class="wd-esc-chip is-primary" href="tel:+${esc(phone)}">📞 Call Municipality</a>`);
+      escChips.push(`<a class="wd-esc-chip" href="https://wa.me/${esc(phone)}" target="_blank" rel="noopener">💬 WhatsApp</a>`);
+    }
+    if (area.kind === 'ward' && email){
+      escChips.push(`<a class="wd-esc-chip" href="mailto:${esc(email)}">✉ Email Municipality</a>`);
+    }
+    if (area.kind === 'ward' && xHandle){
+      const msg = encodeURIComponent(`Hi @${xHandle}, tracking open civic reports in ${place}, Purulia on Parishkar: ${location.href}`);
+      escChips.push(`<a class="wd-esc-chip" href="https://x.com/intent/tweet?text=${msg}" target="_blank" rel="noopener">↗ Post on X</a>`);
+    }
+    escChips.push(`<a class="wd-esc-chip" href="offices.html#rti-pio-directory">PIO Directory</a>`);
+    const note = area.kind === 'ward'
+      ? `Ward engineer / sanitary inspector phone not published yet — <a href="rti-letter.html">request via RTI</a>.`
+      : `Direct BDO phone &amp; email are listed in the <a href="offices.html#rti-pio-directory">Offices &amp; PIO Directory</a>.`;
+    box.innerHTML = repHtml + `<article class="wd-rcard" style="display:block;"><div class="wd-rcard-meta" style="text-transform:uppercase;">Officer Escalation Desk</div><div class="wd-esc-bar">${escChips.join('')}</div><div class="wd-esc-note">${note}</div></article>`;
+  }
+
+  // Wait-time buckets + severity counts for open backlog.
+  function renderAgingBuckets(open){
+    const card = $('wd-aging-card'), bBox = $('wd-buckets'), sBox = $('wd-sev-row');
+    if (!card || !bBox || !sBox) return;
+    card.hidden = !open.length;
+    if (!open.length) return;
+    const buckets = [
+      ['Under 1 week', open.filter(r => age(r) < 7).length],
+      ['1–4 weeks', open.filter(r => age(r) >= 7 && age(r) < 30).length],
+      ['1–3 months', open.filter(r => age(r) >= 30 && age(r) < 90).length],
+      ['Over 3 months', open.filter(r => age(r) >= 90).length]
+    ];
+    bBox.innerHTML = buckets.map(([lbl, n]) =>
+      `<div class="wd-bcard"><div class="wd-bcard-n">${n}</div><div class="wd-bcard-l">${lbl}</div></div>`
+    ).join('');
+    const sevCounts = { minor: 0, moderate: 0, severe: 0, critical: 0 };
+    open.forEach(r => {
+      const s = String(r.severity || 'minor').toLowerCase();
+      sevCounts[s] = (sevCounts[s] || 0) + 1;
+    });
+    sBox.innerHTML = Object.entries(sevCounts)
+      .filter(([, n]) => n > 0)
+      .map(([k, n]) => `<span class="wd-sev-pill">${esc(k[0].toUpperCase() + k.slice(1))}: ${n}</span>`)
+      .join('');
   }
 
   // NammaKasa-inspired contractor attribution: strictly verified records from radar-latest-report.json,
