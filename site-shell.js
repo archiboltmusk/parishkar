@@ -12,7 +12,8 @@
     en: {
       brand: 'Parishkar',
       skip_main: 'Skip to main content',
-      nav_map: 'Map', nav_wards: 'Wards', nav_analytics: 'Analytics', nav_communities: 'Communities', nav_track: 'Track',
+      nav_report: 'Report', nav_track: 'Track', nav_learn: 'Learn', nav_community: 'Community',
+      nav_map: 'Map', nav_wards: 'Wards', nav_analytics: 'Analytics', nav_communities: 'Communities',
       cta_report: 'Report →', tab_report: 'Report', btn_more: 'More', drawer_title: 'Parishkar Hubs',
       offline: 'Offline — showing cached page',
       hub_accountability: 'Accountability', hub_stats: 'Data & Stats', hub_action: 'Track & Escalate',
@@ -24,14 +25,15 @@
       t_groups: 'Groups', t_demands: 'Public Demands', t_adopt: 'Adopt a Spot', t_digest: 'Weekly Digest', t_calendar: 'Civic Calendar',
       t_allreports: 'All Reports', t_toilets: 'Public Toilets', t_waste: 'Waste', t_schools: 'Schools', t_addtown: 'Add Your Town',
       t_mod: 'Moderation', t_partner: 'Partner Queue',
-      t_blueprint: 'Blueprint', t_how: 'How It Works', t_faq: 'Help & FAQ', t_rules: 'Rules', t_grievance: 'Grievance', t_privacy: 'Privacy', t_terms: 'Terms', t_changelog: 'Changelog',
+      t_blueprint: 'Blueprint', t_how: 'How It Works', t_faq: 'Help & FAQ', t_accessibility: 'Accessibility', t_rules: 'Rules', t_grievance: 'Grievance', t_privacy: 'Privacy', t_terms: 'Terms', t_changelog: 'Changelog',
       case_title: 'Still unresolved past the fix date?', case_sub: 'Take official next steps using this case record.',
       grp_layers: 'Civic Layers', grp_about: 'About & Governance'
     },
     bn: {
       brand: 'পরিষ্কার',
       skip_main: 'মূল বিষয়বস্তুতে যান',
-      nav_map: 'মানচিত্র', nav_wards: 'ওয়ার্ড', nav_analytics: 'পরিসংখ্যান', nav_communities: 'স্বেচ্ছাসেবক', nav_track: 'ট্র্যাক',
+      nav_report: 'রিপোর্ট', nav_track: 'ট্র্যাক', nav_learn: 'জানুন', nav_community: 'সমাজ',
+      nav_map: 'মানচিত্র', nav_wards: 'ওয়ার্ড', nav_analytics: 'পরিসংখ্যান', nav_communities: 'স্বেচ্ছাসেবক',
       cta_report: 'রিপোর্ট →', tab_report: 'রিপোর্ট', btn_more: 'আরও', drawer_title: 'পরিষ্কার মেনু',
       offline: 'অফলাইন — সংরক্ষিত পাতা দেখাচ্ছে',
       hub_accountability: 'জবাবদিহি', hub_stats: 'তথ্য ও পরিসংখ্যান', hub_action: 'ট্র্যাক ও পদক্ষেপ',
@@ -43,14 +45,15 @@
       t_groups: 'দলসমূহ', t_demands: 'নাগরিক দাবি', t_adopt: 'এলাকা দত্তক', t_digest: 'সাপ্তাহিক সারাংশ', t_calendar: 'নাগরিক ক্যালেন্ডার',
       t_allreports: 'সব রিপোর্ট', t_toilets: 'পাবলিক টয়লেট', t_waste: 'বর্জ্য ব্যবস্থাপনা', t_schools: 'বিদ্যালয়', t_addtown: 'শহর যোগ করুন',
       t_mod: 'মডারেশন', t_partner: 'অফিসার কিউ',
-      t_blueprint: 'পরিকল্পনা', t_how: 'কীভাবে কাজ করে', t_faq: 'সহায়তা ও FAQ', t_rules: 'নিয়মাবলি', t_grievance: 'অভিযোগ আধিকারিক', t_privacy: 'গোপনীয়তা', t_terms: 'শর্তাবলি', t_changelog: 'পরিবর্তন তালিকা',
+      t_blueprint: 'পরিকল্পনা', t_how: 'কীভাবে কাজ করে', t_faq: 'সহায়তা ও FAQ', t_accessibility: 'অ্যাক্সেসিবিলিটি', t_rules: 'নিয়মাবলি', t_grievance: 'অভিযোগ আধিকারিক', t_privacy: 'গোপনীয়তা', t_terms: 'শর্তাবলি', t_changelog: 'পরিবর্তন তালিকা',
       case_title: 'নির্ধারিত তারিখের পরেও সমাধান হয়নি?', case_sub: 'এই নথি ব্যবহার করে পরবর্তী সরকারি পদক্ষেপ নিন।',
       grp_layers: 'নাগরিক পরিষেবা', grp_about: 'পরিচিতি ও নিয়ম'
     },
     hi: {
       brand: 'परिष्कार',
       skip_main: 'मुख्य सामग्री पर जाएं',
-      nav_map: 'नक्शा', nav_wards: 'वार्ड', nav_analytics: 'आंकड़े', nav_communities: 'समुदाय', nav_track: 'ट्रैक',
+      nav_report: 'रिपोर्ट', nav_track: 'ट्रैक', nav_learn: 'जानें', nav_community: 'समुदाय',
+      nav_map: 'नक्शा', nav_wards: 'वार्ड', nav_analytics: 'आंकड़े', nav_communities: 'समुदाय',
       cta_report: 'रिपोर्ट →', tab_report: 'रिपोर्ट', btn_more: 'और', drawer_title: 'परिष्कार मेन्यू',
       offline: 'ऑफ़लाइन — सहेजा गया पेज दिख रहा है',
       hub_accountability: 'जवाबदेही', hub_stats: 'डेटा और आंकड़े', hub_action: 'ट्रैक और कार्रवाई',
@@ -62,7 +65,7 @@
       t_groups: 'समूह', t_demands: 'जन मांगें', t_adopt: 'स्थान गोद लें', t_digest: 'साप्ताहिक सार', t_calendar: 'नागरिक कैलेंडर',
       t_allreports: 'सभी रिपोर्ट', t_toilets: 'सार्वजनिक शौचालय', t_waste: 'कचरा प्रबंधन', t_schools: 'स्कूल', t_addtown: 'शहर जोड़ें',
       t_mod: 'मॉडरेशन', t_partner: 'अधिकारी कतार',
-      t_blueprint: 'ब्लूप्रिंट', t_how: 'कैसे काम करता है', t_faq: 'सहायता और FAQ', t_rules: 'नियम', t_grievance: 'शिकायत अधिकारी', t_privacy: 'गोपनीयता', t_terms: 'शर्तें', t_changelog: 'बदलाव लॉग',
+      t_blueprint: 'ब्लूप्रिंट', t_how: 'कैसे काम करता है', t_faq: 'सहायता और FAQ', t_accessibility: 'अभिगम्यता', t_rules: 'नियम', t_grievance: 'शिकायत अधिकारी', t_privacy: 'गोपनीयता', t_terms: 'शर्तें', t_changelog: 'बदलाव लॉग',
       case_title: 'तय तारीख के बाद भी समाधान नहीं हुआ?', case_sub: 'इस रिकॉर्ड के साथ अगला आधिकारिक कदम उठाएं।',
       grp_layers: 'नागरिक सेवाएं', grp_about: 'परिचय और नियम'
     }
@@ -81,11 +84,10 @@
   }
 
   var PRIMARY = [
-    { href: 'kasa.html', k: 'nav_map', hub: 'layers' },
-    { href: 'ward.html', k: 'nav_wards', hub: 'accountability' },
-    { href: 'analytics.html', k: 'nav_analytics', hub: 'stats' },
-    { href: 'communities.html', k: 'nav_communities', hub: 'community' },
-    { href: 'case.html', k: 'nav_track', hub: 'action' }
+    { href: 'kasa.html#report', k: 'nav_report', hubs: ['layers'] },
+    { href: 'case.html', k: 'nav_track', hubs: ['action'] },
+    { href: 'accountability.html', k: 'nav_learn', hubs: ['accountability', 'stats', 'about'] },
+    { href: 'communities.html', k: 'nav_community', hubs: ['community'] }
   ];
 
   var HUBS = {
@@ -162,6 +164,7 @@
         { href: 'blueprint.html', k: 't_blueprint' },
         { href: 'methodology.html', k: 't_how' },
         { href: 'faq.html', k: 't_faq' },
+        { href: 'accessibility.html', k: 't_accessibility' },
         { href: 'rules.html', k: 't_rules' },
         { href: 'grievance.html', k: 't_grievance' },
         { href: 'privacy.html', k: 't_privacy' },
@@ -208,6 +211,7 @@
         { href: 'index.html', k: 't_overview', sub: 'About Parishkar' },
         { href: 'methodology.html', k: 't_how', sub: 'Verification & SLA rules' },
         { href: 'faq.html', k: 't_faq', sub: 'GPS, photos, SLA & appeals' },
+        { href: 'accessibility.html', k: 't_accessibility', sub: 'WCAG 2.1 AA & GIGW 3.0 statement' },
         { href: 'rules.html', k: 't_rules', sub: 'Community rules, Privacy & Terms' },
         { href: 'changelog.html', k: 't_changelog', sub: 'Release & feature history' }
       ]
@@ -256,7 +260,8 @@
     nav.setAttribute('aria-label', 'Primary');
 
     var linksHtml = PRIMARY.map(function (item) {
-      var isCurrent = item.href === path || (activeHubKey && item.hub === activeHubKey);
+      var baseHref = item.href.split('#')[0];
+      var isCurrent = baseHref === path || (activeHubKey && item.hubs && item.hubs.indexOf(activeHubKey) !== -1);
       var active = isCurrent ? ' aria-current="page"' : '';
       return '<a class="ps-link" href="' + item.href + '"' + active + ' data-ps-i18n="' + item.k + '">' + tr(item.k) + '</a>';
     }).join('');
@@ -506,8 +511,9 @@
           '<span class="ps-footer-meta"><strong>Parishkar</strong> · Last reviewed: <time datetime="2026-12-23">23 December 2026</time></span>' +
           '<nav class="ps-footer-links" aria-label="Governance links">' +
             '<a href="methodology.html">How it works</a>' +
+            '<a href="faq.html">Help &amp; FAQ</a>' +
+            '<a href="accessibility.html">Accessibility</a>' +
             '<a href="open-data.html">Open Data</a>' +
-            '<a href="escalate.html">Escalate</a>' +
             '<a href="grievance.html">Grievance Officer</a>' +
             '<a href="privacy.html">DPDP Privacy</a>' +
             '<a href="rules.html#lifecycle-policies">CAP / CRP / CMAP</a>' +

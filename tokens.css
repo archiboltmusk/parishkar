@@ -1,15 +1,25 @@
 /* Parishkar Design System — Canonical Design Tokens (Single Source of Truth)
- * Apple Liquid Glass + GOV.UK Civic Navy (WCAG 2.1 AA / GIGW 3.0 compliant)
- * Shared across all 47 pages via site-shell.css (46 subpages) & liquid-glass.css (kasa.html).
+ * Apple Liquid Glass + High-Contrast Civic Palette (WCAG 2.1 AA / GIGW 3.0 compliant)
+ * Shared across all 50 pages via site-shell.css & liquid-glass.css (kasa.html).
  */
 
 :root {
+  /* Canonical Shared Civic Tokens (WCAG 2.1 AA: 16.1:1 text, 10.4:1 secondary, 6.7:1 accent) */
+  --bg-canvas: #FAFAF7;
+  --bg-surface: #FFFFFF;
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --accent-primary: #1D4ED8;
+  --status-ok: #15803D;
+  --status-warn: #B45309;
+  --status-danger: #B91C1C;
+
   /* Brand & Civic Accent */
-  --pk-accent: #1D70B8;
-  --pk-accent-strong: #144E81;
-  --pk-accent-soft: rgba(29, 112, 184, 0.12);
-  --pk-cta-bg: linear-gradient(180deg, #1D70B8, #144E81);
-  --pk-cta-solid: #1D70B8;
+  --pk-accent: #1D4ED8;
+  --pk-accent-strong: #1E40AF;
+  --pk-accent-soft: rgba(29, 78, 216, 0.12);
+  --pk-cta-bg: linear-gradient(180deg, #1D4ED8, #1E40AF);
+  --pk-cta-solid: #1D4ED8;
 
   /* WCAG 2.1 AA High-Visibility Focus Ring */
   --pk-focus-ring: #FFDD00;
@@ -21,18 +31,18 @@
   --pk-bad: #B91C1C;
 
   /* Liquid Glass Light Surfaces */
-  --pk-bg: rgba(248, 246, 242, 0.84);
-  --pk-bg-strong: rgba(250, 248, 244, 0.94);
-  --pk-surface: rgba(255, 255, 255, 0.78);
-  --pk-surface-alt: rgba(15, 23, 42, 0.045);
-  --pk-border: rgba(15, 23, 42, 0.12);
-  --pk-text: #0F172A;
-  --pk-text-muted: #475569;
+  --pk-bg: rgba(250, 250, 247, 0.90);
+  --pk-bg-strong: rgba(250, 250, 247, 0.97);
+  --pk-surface: rgba(255, 255, 255, 0.94);
+  --pk-surface-alt: rgba(17, 24, 39, 0.045);
+  --pk-border: #D1D5DB;
+  --pk-text: #111827;
+  --pk-text-muted: #374151;
 
   /* Optics, Motion & Geometry */
   --pk-blur: blur(18px) saturate(175%);
-  --pk-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
-  --pk-shadow: 0 10px 30px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --pk-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(17, 24, 39, 0.04);
+  --pk-shadow: 0 10px 30px rgba(17, 24, 39, 0.10), 0 2px 6px rgba(17, 24, 39, 0.05);
   --pk-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --pk-radius-card: 16px;
   --pk-radius-pill: 999px;

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessibility Statement — Parishkar</title>
+<meta name="description" content="WCAG 2.1 AA and GIGW 3.0 accessibility conformance statement for Parishkar: keyboard navigation, contrast standards, screen-reader fallbacks, known limitations, and feedback contact.">
+<meta name="theme-color" content="#1D4ED8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%231D4ED8' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%231D4ED8' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%231D4ED8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kasa.css">
+<style>
+  .ax-wrap{max-width:960px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;}
+  .ax-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem;}
+  .ax-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3.1rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--cream);}
+  .ax-sub{margin:.85rem 0 1.5rem;max-width:720px;line-height:1.65;color:var(--text-md);font-size:.98rem;}
+  .ax-card{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.35rem 1.45rem;margin-bottom:1.1rem;}
+  .ax-card h2{font-family:var(--serif);font-size:1.25rem;margin:0 0 .55rem;color:var(--cream);}
+  .ax-card p,.ax-card li{font-size:.93rem;line-height:1.65;color:var(--text-md);}
+  .ax-card ul{margin:.4rem 0 0;padding-left:1.25rem;}
+  .ax-card li{margin-bottom:.4rem;}
+  .ax-card a{color:var(--amber);font-weight:600;}
+  .ax-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.65rem;}
+  .ax-table th,.ax-table td{padding:.6rem .7rem;text-align:left;border-bottom:1px solid var(--pk-border,var(--border));}
+  .ax-table th{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-lo);}
+  .ax-badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;padding:.2rem .6rem;border-radius:999px;background:rgba(21,128,61,.12);color:#15803D;}
+  :root[data-theme="dark"] .ax-badge{background:rgba(74,222,128,.16);color:#4ADE80;}
+  .ax-footer{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1rem 1.25rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .ax-footer a{color:var(--amber);text-decoration:none;}
+  .ax-footer a:hover{text-decoration:underline;}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+</head>
+<body>
+
+<nav class="k-nav">
+  <a href="index.html" class="k-nav-logo k-wordmark" aria-label="Parishkar home"><span class="k-mark" aria-hidden="true"></span><span class="k-wordmark-first">Parishkar</span></a>
+  <div class="k-nav-links">
+    <a href="index.html">Home</a>
+    <a href="kasa.html">Report</a>
+    <a href="faq.html">Help &amp; FAQ</a>
+  </div>
+  <div class="k-nav-right">
+    <a href="kasa.html#report" class="k-nav-cta">Report →</a>
+  </div>
+</nav>
+
+<main class="ax-wrap">
+  <div class="ax-kicker">WCAG 2.1 AA • GIGW 3.0 • Last Reviewed 23 December 2026</div>
+  <h1 class="ax-title">Accessibility Statement</h1>
+  <p class="ax-sub">Parishkar is committed to making Purulia and West Bengal civic reporting, public money audits, and accountability records usable by everyone — including residents using keyboard-only navigation, screen readers, older Android devices, or low-bandwidth connections.</p>
+
+  <section class="ax-card">
+    <h2>Conformance Target &amp; Standards</h2>
+    <p><span class="ax-badge">✓ Target: WCAG 2.1 Level AA &amp; GIGW 3.0</span></p>
+    <ul>
+      <li><strong>High-contrast civic palette:</strong> Light mode uses <code>#FAFAF7</code> canvas, <code>#FFFFFF</code> surfaces, <code>#111827</code> primary text (16.1:1 contrast), <code>#374151</code> secondary text (10.4:1), and <code>#1D4ED8</code> primary actions (6.7:1).</li>
+      <li><strong>Keyboard navigation &amp; focus visibility:</strong> Every interactive control supports Tab/Shift+Tab, Enter/Space activation, Escape-to-close drawers/modals, a Skip-to-Main-Content bypass link, and a high-visibility <code>#FFDD00</code> focus ring.</li>
+      <li><strong>Never color alone:</strong> Audit flags, SLA states, and report statuses pair color with explicit text labels and icons (<code>✓</code>, <code>◷</code>, <code>▲</code>).</li>
+      <li><strong>Language support:</strong> Core navigation, reporting flows, Sector Accountability Radar, and Help/FAQ support English and Bengali (<code>বাংলা</code>), with Hindi chrome labels across the site shell.</li>
+    </ul>
+  </section>
+
+  <section class="ax-card">
+    <h2>Accessible Fallbacks for Complex Visuals</h2>
+    <table class="ax-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Accessible Fallback</th>
+          <th>Where</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Interactive WebGL2 Vector Map</td>
+          <td>Automatic report form and list fallback when WebGL2 is unavailable</td>
+          <td><a href="kasa.html">Report Map</a></td>
+        </tr>
+        <tr>
+          <td>8-Sector Accountability Radar Chart</td>
+          <td>Keyboard-focusable vertices (Enter/Space), mobile stacked-bar view (&lt;640px), full HTML data table, and CSV download</td>
+          <td><a href="accountability.html">Sector Radar</a></td>
+        </tr>
+        <tr>
+          <td>Live Camera / GPS Reporting</td>
+          <td>Desktop photo upload (EXIF-verified), manual pin/ward selector, and offline queue</td>
+          <td><a href="kasa.html#report">Report Flow</a> · <a href="faq.html">Help &amp; FAQ</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="ax-card">
+    <h2>Known Limitations</h2>
+    <ul>
+      <li><strong>Third-party government PDFs:</strong> External linked documents (CAG audit reports, NCRB PDFs, PRS budget briefs, DDMP scans) are hosted by their respective agencies and may not be tagged for screen readers. Key verified metrics from these documents are transcribed directly into accessible HTML tables on Parishkar.</li>
+      <li><strong>Map tile labels:</strong> Base vector map tiles rendered via MapLibre may display partial Bengali/English place-name transliterations depending on OpenStreetMap coverage.</li>
+    </ul>
+  </section>
+
+  <section class="ax-card">
+    <h2>Feedback, Barriers &amp; Grievance Redressal</h2>
+    <p>If you encounter an accessibility barrier on any Parishkar page or need a civic dataset in an alternative accessible format, please report it via our <a href="grievance.html">Grievance Officer</a> page (90-day statutory DPDP redressal commitment) or inspect our <a href="faq.html">Help &amp; FAQ</a> and <a href="rules.html#lifecycle-policies">Content Lifecycle Policies (CAP / CRP / CMAP)</a>.</p>
+  </section>
+
+  <div class="ax-footer">
+    <a href="kasa.html">Report map</a>
+    <a href="case.html">Track Case</a>
+    <a href="accountability.html">Sector Radar</a>
+    <a href="offices.html">Offices &amp; PIOs</a>
+    <a href="faq.html">Help &amp; FAQ</a>
+    <a href="grievance.html">Grievance Officer</a>
+    <a href="privacy.html">DPDP Privacy</a>
+    <a href="rules.html#lifecycle-policies">CAP / CRP / CMAP</a>
+  </div>
+</main>
+
+<script src="site-shell.js" defer></script>
+</body>
+</html>

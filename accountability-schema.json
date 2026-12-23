@@ -1,0 +1,457 @@
+{
+  "schema_version": "2.1.0",
+  "updated": "2026-12-23",
+  "methodology": {
+    "formula": "Accountability Score (0-10) = 0.40 * [min(Delivery / Promise, 1) * 10] + 0.20 * GrievanceResolution + 0.20 * AuditTransparency + 0.20 * Consequence",
+    "weights": {
+      "delivery_promise_ratio": 0.4,
+      "grievance_resolution": 0.2,
+      "audit_transparency": 0.2,
+      "consequence": 0.2
+    },
+    "benchmark_policy": "Bengal's Need is an external target benchmark derived from national standards and district deficits; it is never plotted as an accountable party.",
+    "actor_scope": {
+      "incumbent": "All India Trinamool Congress (TMC — Government of West Bengal)",
+      "challengers": [
+        { "id": "bjp", "name": "BJP", "assessed_layers": ["promise"], "note": "State opposition; assessed on manifesto position only, not state executive delivery." },
+        { "id": "left_front", "name": "Left Front", "assessed_layers": ["promise"], "note": "Historical incumbent (1977–2011); 2026 manifesto scoring pending publication." },
+        { "id": "inc", "name": "Indian National Congress", "assessed_layers": ["promise"], "note": "Manifesto position scoring pending publication." },
+        { "id": "ind", "name": "Independents", "assessed_layers": [], "note": "No unified state manifesto; constituency-level tracking only." }
+      ]
+    }
+  },
+  "sectors": [
+    {
+      "id": "industry",
+      "sector": "Industry",
+      "jurisdiction": "Purulia / West Bengal",
+      "responsible": {
+        "department": "Dept. of Industry, Commerce & Enterprises (GoWB) + DIC Purulia",
+        "officer": "SPIO / General Manager, DIC Purulia (individual name RTI pending)",
+        "contact": "RTI Pending — verify via Purulia District Directory",
+        "grievance_route": "CPGRAMS / State Single-Window Portal (21-day SLA)"
+      },
+      "promise": {
+        "text": "Capital-led industrial push, MSME corridors, and ₹40,930 cr state capital outlay budgeted for 2026–27 (+55% over 2025–26 RE).",
+        "score": 8.0,
+        "challenger_bjp_score": 8.0,
+        "source": "PRS West Bengal Budget Analysis 2026–27",
+        "url": "https://prsindia.org/budgets/states/west-bengal-budget-analysis-2026-27",
+        "date": "2026-06"
+      },
+      "delivery": {
+        "indicator": "Manufacturing share of WB GSDP & Purulia irrigation base",
+        "value": "23% GSDP (Services 58%); 2025–26 Capex RE −33% vs BE; Purulia 21.6% irrigated",
+        "score": 4.2,
+        "source": "PRS Budget Analysis 2025–26 & 2026–27",
+        "url": "https://prsindia.org/files/budget/budget_state/west-bengal/2025/West_Bengal_Budget_Analysis_2025-26.pdf",
+        "date": "2026-06"
+      },
+      "gap": 3.8,
+      "benchmark_need": 8.0,
+      "grievances": {
+        "status": "rti_pending",
+        "received": null,
+        "resolved": null,
+        "avg_days": null,
+        "sla_days": 21,
+        "score": 2.0,
+        "note": "District single-window clearance turnaround and industrial grievance disposal rates are not published in an open ledger."
+      },
+      "audit": {
+        "flag": "adverse",
+        "score": 3.0,
+        "note": "CAG SFAR 2024–25 (Ch. 2) flagged >25% budget-to-actual deviation in 44 Capital Voted grants and ₹70,662.25 cr total state budget savings (18.09%).",
+        "link": "https://www.digitalreports.cag.gov.in/sfar/westbengal/chapter/2"
+      },
+      "consequence": {
+        "status": "rti_pending",
+        "penalty": null,
+        "policy_change": false,
+        "public_hearing": false,
+        "score": 1.0,
+        "note": "No public officer-level accountability or penalty register published for repeated capital-outlay under-utilisation."
+      },
+      "accountability_score": 3.3,
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "welfare",
+      "sector": "Welfare",
+      "jurisdiction": "Purulia / West Bengal",
+      "responsible": {
+        "department": "Dept. of Women & Child Dev. and Social Welfare + Panchayat & Rural Dev. (GoWB)",
+        "officer": "SPIO / Block Development Officer (20 Purulia Blocks) & District Social Welfare Officer",
+        "contact": "RTI Pending — verify via DDMP Purulia 2023–24",
+        "grievance_route": "CPGRAMS / Block BDO (7–15d local / 21d CPGRAMS)"
+      },
+      "promise": {
+        "text": "Expanded cash-transfer umbrella: Annapurna Bhandar (₹36,000 cr), Jai Bangla pensions (₹8,151 cr), and VB G RAM G (₹11,000 cr) in 2026–27 BE.",
+        "score": 8.5,
+        "challenger_bjp_score": 6.0,
+        "source": "PRS West Bengal Budget Analysis 2026–27",
+        "url": "https://prsindia.org/budgets/states/west-bengal-budget-analysis-2026-27",
+        "date": "2026-06"
+      },
+      "delivery": {
+        "indicator": "Social Welfare spending vs rural JJM tap coverage in Purulia",
+        "value": "₹63,894 cr BE 2026–27; SC/ST/Minority Capex RE −64% vs BE; 32.45% Purulia rural tap coverage",
+        "score": 6.4,
+        "source": "PRS Budget Analysis 2026–27 & JJM Dashboard",
+        "url": "https://prsindia.org/budgets/states/west-bengal-budget-analysis-2026-27",
+        "date": "2026-06"
+      },
+      "gap": 2.1,
+      "benchmark_need": 7.0,
+      "grievances": {
+        "status": "rti_pending",
+        "received": null,
+        "resolved": null,
+        "avg_days": null,
+        "sla_days": 21,
+        "score": 3.0,
+        "note": "Block-level pension and ration grievance disposal times are not published in a machine-readable public register."
+      },
+      "audit": {
+        "flag": "adverse",
+        "score": 3.0,
+        "note": "CAG SFAR 2024–25 flagged ₹2,776.79 cr unspent BOCWW worker welfare cess, ₹1,809.66 cr cess not transferred, and ₹7,462.82 cr spent without budget provision.",
+        "link": "https://www.digitalreports.cag.gov.in/sfar/westbengal/chapter/3"
+      },
+      "consequence": {
+        "status": "rti_pending",
+        "penalty": null,
+        "policy_change": false,
+        "public_hearing": false,
+        "score": 1.0,
+        "note": "No public recovery or disciplinary action log linked to unspent welfare cess or delayed rural tap rollouts."
+      },
+      "accountability_score": 4.4,
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "education",
+      "sector": "Education",
+      "jurisdiction": "Purulia / West Bengal",
+      "responsible": {
+        "department": "School Education Dept. (GoWB) + District Inspector of Schools (SE/PE), Purulia",
+        "officer": "SPIO, Office of the DI of Schools (Secondary / Primary), Purulia",
+        "contact": "RTI Pending — verify via District Education Office",
+        "grievance_route": "CPGRAMS / Commissioner of School Education (FAA)"
+      },
+      "promise": {
+        "text": "Universal foundational literacy, teacher deployment, and secondary school expansion backed by ₹54,798 cr Education budget in 2026–27 BE.",
+        "score": 7.5,
+        "challenger_bjp_score": 6.5,
+        "source": "PRS West Bengal Budget Analysis 2026–27",
+        "url": "https://prsindia.org/budgets/states/west-bengal-budget-analysis-2026-27",
+        "date": "2026-06"
+      },
+      "delivery": {
+        "indicator": "School staffing & mid-year budget execution (UDISE+ 2024–25)",
+        "value": "3,812 zero-enrolment schools (17,965 teachers); 6,482 single-teacher schools; 2025–26 RE −28.3% vs BE",
+        "score": 4.3,
+        "source": "MoE UDISE+ 2024–25 Official Booklet (PDF)",
+        "url": "https://dashboard.udiseplus.gov.in/report2026/static/media/UDISE+2024_25_Booklet_existing.118ba29d4773e6372f72.pdf",
+        "date": "2025-12"
+      },
+      "gap": 3.2,
+      "benchmark_need": 8.5,
+      "grievances": {
+        "status": "rti_pending",
+        "received": null,
+        "resolved": null,
+        "avg_days": null,
+        "sla_days": 21,
+        "score": 2.0,
+        "note": "School-wise teacher vacancy and mid-day meal grievance resolution rates are not publicly released."
+      },
+      "audit": {
+        "flag": "adverse",
+        "score": 3.0,
+        "note": "CAG flagged 520 West Bengal schools (8,596 students) operating with zero teachers alongside acute teacher-deployment mismatches.",
+        "link": "https://dashboard.udiseplus.gov.in/report2026/static/media/UDISE+2024_25_Booklet_existing.118ba29d4773e6372f72.pdf"
+      },
+      "consequence": {
+        "status": "rti_pending",
+        "penalty": null,
+        "policy_change": false,
+        "public_hearing": false,
+        "score": 1.0,
+        "note": "No published administrative penalty or rationalisation schedule resolving zero-teacher vs zero-enrolment schools."
+      },
+      "accountability_score": 3.5,
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "healthcare",
+      "sector": "Healthcare",
+      "jurisdiction": "Purulia / West Bengal",
+      "responsible": {
+        "department": "Dept. of Health & Family Welfare (GoWB) + CMOH Purulia",
+        "officer": "SPIO, Office of the CMOH / Dy. CMOH, Purulia",
+        "contact": "RTI Pending — verify via DDMP Purulia 2023–24",
+        "grievance_route": "CPGRAMS / Director of Health Services (FAA)"
+      },
+      "promise": {
+        "text": "Strengthened rural PHCs, maternal/child nutrition, ₹200 cr ASHA/Anganwadi smartphones, and ₹25,530 cr Health budget in 2026–27 BE.",
+        "score": 7.5,
+        "challenger_bjp_score": 6.5,
+        "source": "PRS West Bengal Budget Analysis 2026–27",
+        "url": "https://prsindia.org/budgets/states/west-bengal-budget-analysis-2026-27",
+        "date": "2026-06"
+      },
+      "delivery": {
+        "indicator": "Purulia maternal/child indicators (NFHS-5) & urban vs rural health split",
+        "value": "57.8% 4+ ANC visits (down from 68.6%); 77.9% child anaemia; Urban BE ₹9,025 cr vs Rural ₹3,164 cr",
+        "score": 4.6,
+        "source": "PRS Budget 2026–27 & NFHS-5 Purulia",
+        "url": "https://prsindia.org/budgets/states/west-bengal-budget-analysis-2026-27",
+        "date": "2026-06"
+      },
+      "gap": 2.9,
+      "benchmark_need": 9.0,
+      "grievances": {
+        "status": "rti_pending",
+        "received": null,
+        "resolved": null,
+        "avg_days": null,
+        "sla_days": 21,
+        "score": 2.0,
+        "note": "PHC/block hospital doctor-vacancy and patient grievance turnaround times are not published on a public dashboard."
+      },
+      "audit": {
+        "flag": "adverse",
+        "score": 3.5,
+        "note": "CAG SFAR 2024–25 flagged ₹8,296.51 cr unspent across SNA bank accounts (PFMS) and ₹1,35,686.44 cr pending Utilisation Certificates statewide.",
+        "link": "https://www.digitalreports.cag.gov.in/sfar/westbengal/chapter/executive-summary"
+      },
+      "consequence": {
+        "status": "rti_pending",
+        "penalty": null,
+        "policy_change": false,
+        "public_hearing": false,
+        "score": 1.0,
+        "note": "No public maternal-death audit follow-up register or officer accountability record published at district level."
+      },
+      "accountability_score": 3.8,
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "law_order",
+      "sector": "Law & Order",
+      "jurisdiction": "Purulia / West Bengal",
+      "responsible": {
+        "department": "Home & Hill Affairs Dept. (GoWB) + District SP, Purulia",
+        "officer": "SPIO, Office of the Superintendent of Police, Purulia",
+        "contact": "Emergency 112 / District Control Room",
+        "grievance_route": "Police Complaints Authority / CPGRAMS (21d SLA)"
+      },
+      "promise": {
+        "text": "Modernised district policing, faster investigation, and expanded station staffing backed by ₹14,278 cr Police budget in 2026–27 BE.",
+        "score": 7.0,
+        "challenger_bjp_score": 7.0,
+        "source": "PRS West Bengal Budget Analysis 2026–27",
+        "url": "https://prsindia.org/budgets/states/west-bengal-budget-analysis-2026-27",
+        "date": "2026-06"
+      },
+      "delivery": {
+        "indicator": "IPC chargesheeting rate & police budget execution",
+        "value": "90.6% IPC chargesheeting (3rd highest in India, NCRB 2022); 97% 2025–26 Police RE execution",
+        "score": 5.8,
+        "source": "NCRB Crime in India 2022 Book 1 (PDF)",
+        "url": "https://www.ncrb.mha.gov.in/uploads/nationalcrimerecordsbureau/custom/1701607577CrimeinIndia2022Book1.pdf",
+        "date": "2023-12"
+      },
+      "gap": 1.2,
+      "benchmark_need": 7.5,
+      "grievances": {
+        "status": "rti_pending",
+        "received": null,
+        "resolved": null,
+        "avg_days": null,
+        "sla_days": 21,
+        "score": 3.0,
+        "note": "Police station-level complaint disposal times and Police Complaints Authority outcomes are not publicly listed."
+      },
+      "audit": {
+        "flag": "pending",
+        "score": 5.0,
+        "note": "Strong budget execution on police grants, but independent station-level performance and custody-compliance audits are not published openly.",
+        "link": "https://www.ncrb.mha.gov.in/uploads/files/1CrimeinIndia2023PartI1.pdf"
+      },
+      "consequence": {
+        "status": "rti_pending",
+        "penalty": null,
+        "policy_change": false,
+        "public_hearing": false,
+        "score": 2.0,
+        "note": "Public register of departmental inquiries or disciplinary penalties against erring officers is not available online."
+      },
+      "accountability_score": 5.3,
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "anti_corrupt",
+      "sector": "Anti-Corrupt",
+      "jurisdiction": "West Bengal (State-wide / Purulia)",
+      "responsible": {
+        "department": "Finance Dept. & Directorate of Anti-Corruption Branch (GoWB) + PAC",
+        "officer": "SPIO, Finance Dept. / Anti-Corruption Branch",
+        "contact": "RTI Pending",
+        "grievance_route": "PAC / Vigilance Commission / RTI Sec 6(1)"
+      },
+      "promise": {
+        "text": "Transparent digital fund flow (PFMS/IFMS), timely Utilisation Certificates, and zero unauthorised expenditure across all 53 departments.",
+        "score": 8.0,
+        "challenger_bjp_score": 6.0,
+        "source": "CAG SFAR 2024–25 (Ch. 2 & Ch. 3)",
+        "url": "https://www.digitalreports.cag.gov.in/sfar/westbengal/chapter/3",
+        "date": "2025-12"
+      },
+      "delivery": {
+        "indicator": "Pending Utilisation Certificates & unbudgeted expenditure",
+        "value": "3,76,251 pending UCs (₹1,35,686.44 cr); ₹26,876.61 cr spent without budget provision; ₹568.98 cr AC bills",
+        "score": 2.8,
+        "source": "CAG SFAR 2024–25 Chapter 3",
+        "url": "https://www.digitalreports.cag.gov.in/sfar/westbengal/chapter/3",
+        "date": "2025-12"
+      },
+      "gap": 5.2,
+      "benchmark_need": 9.0,
+      "grievances": {
+        "status": "rti_pending",
+        "received": null,
+        "resolved": null,
+        "avg_days": null,
+        "sla_days": 21,
+        "score": 2.0,
+        "note": "Public tracking of vigilance complaints, tender blacklistings, and RTI first-appeal disposal rates is not published."
+      },
+      "audit": {
+        "flag": "adverse",
+        "score": 1.5,
+        "note": "CAG flagged ₹13,486.92 cr excess disbursement over legislative authorisation and ₹8,296.51 cr idle in SNA accounts.",
+        "link": "https://www.digitalreports.cag.gov.in/sfar/westbengal/chapter/2"
+      },
+      "consequence": {
+        "status": "rti_pending",
+        "penalty": null,
+        "policy_change": false,
+        "public_hearing": false,
+        "score": 1.0,
+        "note": "No public ledger showing officers surcharged, suspended, or prosecuted following CAG audit paragraphs."
+      },
+      "accountability_score": 2.3,
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "women_safety",
+      "sector": "Women Safety",
+      "jurisdiction": "Purulia / West Bengal",
+      "responsible": {
+        "department": "Home Dept. + Women & Child Development Dept. (GoWB)",
+        "officer": "SPIO, District Protection Officer / SP Purulia",
+        "contact": "Women Helpline 181 / Emergency 112",
+        "grievance_route": "One-Stop Centre (Sakhi) / State Women's Commission / CPGRAMS"
+      },
+      "promise": {
+        "text": "Zero tolerance for gender violence, child-marriage prevention, fast-track women safety helplines, and economic empowerment.",
+        "score": 8.5,
+        "challenger_bjp_score": 6.5,
+        "source": "PRS West Bengal Budget Analysis 2026–27",
+        "url": "https://prsindia.org/budgets/states/west-bengal-budget-analysis-2026-27",
+        "date": "2026-06"
+      },
+      "delivery": {
+        "indicator": "Crimes Against Women volume & Purulia child-marriage rate",
+        "value": "34,738 CAW cases in WB (4th highest nationally, NCRB 2022); 37% girls married <18 in Purulia (NFHS-5)",
+        "score": 4.1,
+        "source": "NCRB 2022 Book 1 & NCRB 2023 Part I",
+        "url": "https://www.ncrb.mha.gov.in/uploads/nationalcrimerecordsbureau/custom/1701607577CrimeinIndia2022Book1.pdf",
+        "date": "2023-12"
+      },
+      "gap": 4.4,
+      "benchmark_need": 9.0,
+      "grievances": {
+        "status": "rti_pending",
+        "received": null,
+        "resolved": null,
+        "avg_days": null,
+        "sla_days": 21,
+        "score": 2.0,
+        "note": "One-Stop Centre (Sakhi) caseloads, helpline turnaround times, and fast-track court disposal rates are not publicly reported."
+      },
+      "audit": {
+        "flag": "pending",
+        "score": 4.5,
+        "note": "High state IPC chargesheeting rate (90.6%) contrasts with persistent under-age marriage (37% in Purulia) and unpublished conviction timelines.",
+        "link": "https://www.ncrb.mha.gov.in/uploads/files/1CrimeinIndia2023PartI1.pdf"
+      },
+      "consequence": {
+        "status": "rti_pending",
+        "penalty": null,
+        "policy_change": false,
+        "public_hearing": false,
+        "score": 1.5,
+        "note": "No district-level public scorecard of fast-track court convictions or child-marriage prevention enforcement actions."
+      },
+      "accountability_score": 3.5,
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "employment",
+      "sector": "Employment",
+      "jurisdiction": "Purulia / West Bengal",
+      "responsible": {
+        "department": "Labour Dept. & Rural Development Dept. (GoWB)",
+        "officer": "SPIO, Assistant Labour Commissioner & Block Development Officer, Purulia",
+        "contact": "RTI Pending",
+        "grievance_route": "CPGRAMS / Labour Commissionerate (21d SLA)"
+      },
+      "promise": {
+        "text": "Rural wage guarantee continuity, youth skill pipelines, and ₹24,555 cr Rural Development BE 2026–27 (incl. ₹11,000 cr VB G RAM G).",
+        "score": 8.0,
+        "challenger_bjp_score": 7.5,
+        "source": "PRS West Bengal Budget Analysis 2026–27",
+        "url": "https://prsindia.org/budgets/states/west-bengal-budget-analysis-2026-27",
+        "date": "2026-06"
+      },
+      "delivery": {
+        "indicator": "Unemployment rate (PLFS 2023–24) & Rural Dev RE execution",
+        "value": "WB unemployment 3.5% vs India 3.2% (youth 15–29 national 10.2%); Rural Dev 2025–26 RE −25.5% vs BE",
+        "score": 4.8,
+        "source": "MoSPI PLFS Annual Report 2023–24 (PDF)",
+        "url": "https://www.mospi.gov.in/sites/default/files/publication_reports/AnnualReport_PLFS2023-24L2.pdf",
+        "date": "2024-09"
+      },
+      "gap": 3.2,
+      "benchmark_need": 8.5,
+      "grievances": {
+        "status": "rti_pending",
+        "received": null,
+        "resolved": null,
+        "avg_days": null,
+        "sla_days": 21,
+        "score": 2.0,
+        "note": "Wage-delay compensation claims and block-level job-card grievance disposal logs are not publicly published."
+      },
+      "audit": {
+        "flag": "adverse",
+        "score": 3.5,
+        "note": "CAG SFAR 2024–25 flagged ₹2,776.79 cr unspent BOCWW cess alongside a 25.5% mid-year Rural Development RE cut.",
+        "link": "https://www.digitalreports.cag.gov.in/sfar/westbengal/chapter/3"
+      },
+      "consequence": {
+        "status": "rti_pending",
+        "penalty": null,
+        "policy_change": false,
+        "public_hearing": false,
+        "score": 1.0,
+        "note": "No public record of delay-compensation penalties paid to rural workers or officers held liable for unspent worker cess."
+      },
+      "accountability_score": 3.7,
+      "updated": "2026-12-23"
+    }
+  ]
+}
