@@ -297,10 +297,101 @@
         <a class="cf-pill cf-pill-warn" href="escalate.html">Escalation ladder →</a>
       </div>
     </aside>` : '';
+  let letterOpen = false;
+  const buildStepper = (evs, reps, dks) => {
+    const seenCount = Number(r.seen_on_site || 0);
+    const hasSeen = seenCount > 0 || status !== 'open';
+    const hasReplyOrEsc = (reps && reps.length > 0) || (dks && dks.length > 0) || (evs || []).some(e => e.kind === 'official_reply' || e.kind === 'escalated');
+    const isResolved = status === 'resolved';
+    const isClaimed = status === 'claimed';
+    const steps = [
+      { label: 'Reported', done: true, active: false, meta: fmt(r.created_at) },
+      { label: 'Confirmed on-site', done: hasSeen, active: !hasSeen && !isResolved, meta: seenCount > 0 ? `${seenCount} on-spot` : (status !== 'open' ? 'Progressed' : 'Awaiting visit') },
+      { label: 'Official reply / Escalated', done: hasReplyOrEsc, active: !hasReplyOrEsc && openDaysNow > sla && !isResolved, meta: (reps && reps.length) ? `${reps.length} repl${reps.length === 1 ? 'y' : 'ies'}` : ((dks && dks.length) ? `${dks.length} docket${dks.length === 1 ? '' : 's'}` : (openDaysNow > sla && !isResolved ? 'Overdue' : 'Pending')) },
+      { label: 'Verified fixed', done: isResolved, active: isClaimed, meta: isResolved && r.resolved_at ? fmt(r.resolved_at) : (isClaimed ? 'Claimed — verify' : `Target: ${sla}d`) }
+    ];
+    return `<ol class="cf-stepper" aria-label="Case progress">${steps.map((st, idx) =>
+      `<li class="cf-step${st.done ? ' is-done' : ''}${st.active ? ' is-active' : ''}">` +
+      `<span class="cf-step-dot" aria-hidden="true">${st.done ? '✓' : idx + 1}</span>` +
+      `<span class="cf-step-title">${esc(st.label)}</span>` +
+      `<span class="cf-step-meta">${esc(st.meta)}</span></li>`
+    ).join('')}</ol>`;
+  };
+  let stepperHtml = buildStepper([], [], []);
+
+  const isRural = r.area_kind === 'rural' && r.block_name;
+  const addressee = isRural
+    ? `Block Development Officer (BDO), ${r.block_name} Block, Purulia`
+    : 'Executive Officer, Purulia Municipality';
+  const muniEmail = CITY.municipalityEmail || 'puruliamunicipality@gmail.com';
+  const muniPhone = CITY.municipalityPhone || '919046003666';
+  const caseUrl = `${location.origin}${location.pathname}?id=${encodeURIComponent(r.id)}`;
+  const todayStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  const letterText = [
+    `Date: ${todayStr}`,
+    '',
+    'To,',
+    addressee,
+    'CC: District Magistrate, Purulia',
+    '',
+    `Subject: Formal civic complaint & action request — Case #${short(r.id)} (${catName})`,
+    '',
+    'Sir/Madam,',
+    '',
+    'I am writing to formally record and request timely redressal of a civic issue documented on the public Parishkar civic tracker:',
+    '',
+    `- Case ID: ${r.id}`,
+    `- Category: ${catName}`,
+    `- Location: ${where || `${Number(r.lat).toFixed(5)}, ${Number(r.lng).toFixed(5)}`}`,
+    `- Reported on: ${fmt(r.created_at)} (${openDaysNow} day${openDaysNow === 1 ? '' : 's'} elapsed; SLA target: ${sla} days)`,
+    `- Current status: ${STATE[status] || STATE.open}${openDaysNow > sla && status !== 'resolved' ? ` (OVERDUE by ${openDaysNow - sla} day${openDaysNow - sla === 1 ? '' : 's'})` : ''}`,
+    `- Public evidence record: ${caseUrl}`,
+    r.description ? `- Resident note: "${r.description}"` : null,
+    '',
+    'Kindly inspect the site, execute the necessary corrective work, and publish a dated status update with proof of completion. If unresolved beyond statutory timelines, this record will be escalated under Section 6(1) of the Right to Information Act, 2005.',
+    '',
+    'Yours sincerely,',
+    '[Your Name]',
+    '[Your Phone / Address]',
+    '',
+    '—',
+    `Verified desk contact: ${muniEmail} | +${muniPhone}`
+  ].filter(line => line !== null).join('\n');
+
+  const mailHref = `mailto:${encodeURIComponent(muniEmail)}?subject=${encodeURIComponent(`Formal Complaint — Case #${short(r.id)} (${catName})`)}&body=${encodeURIComponent(letterText)}`;
+  const letterHtml = () => `<section class="cf-letter-box" id="cf-letter-box"${letterOpen ? '' : ' hidden'} aria-label="Formal complaint letter">
+    <h3>Formal Complaint Letter (EO / BDO, CC DM Purulia)</h3>
+    <pre class="cf-letter-pre" id="cf-letter-pre">${esc(letterText)}</pre>
+    <div class="cf-action-row">
+      <button type="button" class="cf-pill cf-pill-pri" id="cf-letter-copy" style="cursor:pointer;">Copy letter</button>
+      <a class="cf-pill" href="${esc(mailHref)}">Email ${esc(muniEmail)} →</a>
+      <a class="cf-pill" href="rti-letter.html">Section 6(1) RTI draft →</a>
+    </div>
+  </section>`;
+
+  const letterBtn = $('cf-letter-btn');
+  if (letterBtn){
+    letterBtn.hidden = false;
+    letterBtn.addEventListener('click', () => {
+      letterOpen = !letterOpen;
+      const box = $('cf-letter-box');
+      if (!box) return;
+      box.hidden = !letterOpen;
+      if (letterOpen) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
+
   const draw = () => {
-    main.innerHTML = overdueBanner + ['report', 'record', 'who', 'tender', 'money', 'now'].map((k, i) => panels[k] ? panel(i + 1, 'cf-' + k, panels[k][0], panels[k][1]) : '').join('');
+    main.innerHTML = overdueBanner + letterHtml() + stepperHtml + ['report', 'record', 'who', 'tender', 'money', 'now'].map((k, i) => panels[k] ? panel(i + 1, 'cf-' + k, panels[k][0], panels[k][1]) : '').join('');
     const s = document.querySelector('.cf-slider');
     if (s) s.querySelector('input').addEventListener('input', e => s.style.setProperty('--cut', e.target.value + '%'));
+    const copyBtn = $('cf-letter-copy');
+    if (copyBtn){
+      copyBtn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(letterText); copyBtn.textContent = 'Copied ✓'; setTimeout(() => { copyBtn.textContent = 'Copy letter'; }, 1800); }
+        catch (e) { prompt('Copy letter text:', letterText); }
+      });
+    }
   };
 
   /* 1. The report */
@@ -446,6 +537,7 @@
   }).join('')}</ul>${dockets.some(d => d.filed_on) ? src(t('cf_src_rti'), 'methodology.html#rti') : ''}`);
   else nowParts.push(`<p>${esc(t('cf_no_docket'))} ${link(reportHref, t('cf_add_on_report'))}</p>`);
   nowParts.push(src(t('cf_src_status'), 'methodology.html'));
+  stepperHtml = buildStepper(events, replies, dockets);
   panels.now[1] = nowParts.join('');
   draw();
 })();

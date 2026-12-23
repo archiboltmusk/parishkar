@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '*.html'
+      - '*.js'
       - 'site-shell.*'
       - 'sw.js'
       - 'tools/check-site-health.py'
@@ -12,6 +13,7 @@ on:
   pull_request:
     paths:
       - '*.html'
+      - '*.js'
       - 'site-shell.*'
       - 'sw.js'
       - 'tools/check-site-health.py'
@@ -34,7 +36,15 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
       - name: Install BeautifulSoup4
         run: pip install --quiet beautifulsoup4
       - name: Run Parishkar site health check
         run: python3 tools/check-site-health.py
+      - name: Check JS syntax
+        run: |
+          for f in *.js; do
+            node --check "$f" || exit 1
+          done

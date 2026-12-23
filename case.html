@@ -108,6 +108,18 @@
   .cf-feedback-bar{margin:1.1rem 0;padding:14px 16px;border-radius:14px;border:1px solid var(--ps-border, var(--border2));background:var(--ps-surface-alt, rgba(15,23,42,0.04));}
   .cf-feedback-bar strong{display:block;font-size:13.5px;color:var(--ps-text, var(--cream));}
   .cf-feedback-bar p{margin:4px 0 8px !important;font-size:12.5px;color:var(--text-md) !important;}
+  .cf-stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin:1.25rem 0 .9rem;padding:1rem 1.1rem;border:1px solid var(--pk-border,var(--border2));border-radius:16px;background:var(--pk-glass-bg,rgba(var(--cream-rgb),.02));list-style:none;}
+  .cf-step{position:relative;display:flex;flex-direction:column;gap:.25rem;min-width:0;}
+  .cf-step-dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;border:2px solid var(--pk-border,var(--border2));color:var(--text-lo);background:var(--pk-surface,var(--ink));}
+  .cf-step.is-done .cf-step-dot{background:#15803D;border-color:#15803D;color:#fff;}
+  .cf-step.is-active .cf-step-dot{border-color:var(--pk-accent,#1D70B8);color:var(--pk-accent,#1D70B8);background:rgba(29,112,184,.08);}
+  .cf-step-title{font-size:.82rem;font-weight:700;color:var(--cream);line-height:1.25;}
+  .cf-step-meta{font-family:var(--mono);font-size:10.5px;color:var(--text-md);line-height:1.3;}
+  .cf-letter-box{margin:1rem 0 1.2rem;padding:1.1rem 1.2rem;border:1px solid var(--pk-border,var(--border2));border-radius:16px;background:var(--pk-glass-bg,rgba(var(--cream-rgb),.02));}
+  .cf-letter-box[hidden]{display:none;}
+  .cf-letter-box h3{margin:0 0 .5rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-md);}
+  .cf-letter-pre{margin:.5rem 0 .85rem;padding:.9rem 1rem;border-radius:12px;border:1px solid var(--pk-border,var(--border2));background:var(--pk-surface,var(--ink));color:var(--text-hi);font-family:var(--mono);font-size:11.5px;line-height:1.55;white-space:pre-wrap;overflow-x:auto;}
+  @media(max-width:600px){.cf-stepper{grid-template-columns:1fr 1fr;}}
   .cf-footer{margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--pk-border,var(--border2));display:flex;flex-wrap:wrap;gap:1.15rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
   .cf-footer a{color:var(--pk-accent,var(--amber));}
   .cf-pill:focus-visible,.cf-follow-btn:focus-visible,.cf-lookup input:focus-visible,.cf-lookup button:focus-visible,.cf-footer a:focus-visible{outline:3px solid #FFDD00;outline-offset:2px;}
@@ -135,6 +147,7 @@
       <span class="cf-state" id="cf-state"></span>
       <div class="cf-top-links"><a id="cf-map" href="kasa.html" data-t="cf_open_on_map">Open on the map →</a><button type="button" id="cf-follow" class="cf-follow-btn" aria-pressed="false" hidden>Follow this case</button><button type="button" id="cf-cover" class="cf-follow-btn" hidden>Save the cover</button><button type="button" id="cf-export" class="cf-follow-btn" hidden>Download record</button><a href="case.html" data-t="cf_follow_title">Cases you follow</a></div>
       <div class="cf-hub-links">
+        <button type="button" id="cf-letter-btn" class="cf-pill cf-pill-pri" style="cursor:pointer;" hidden>Formal complaint letter</button>
         <a href="escalate.html" class="cf-pill">Escalate →</a>
         <a href="rti.html" class="cf-pill">RTI Generator →</a>
         <a href="rti-vault.html" class="cf-pill">RTI Vault →</a>

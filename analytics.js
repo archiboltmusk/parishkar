@@ -40,7 +40,20 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
     sb.from('kasa_public_reports').select(COLUMNS).order('created_at', { ascending: false }).limit(5000),
     sb.from('wards').select('ward_no,councillor_name').order('ward_no'),
   ]);
-  if (rep.error){ set('an-updated', 'Could not load the data. Please try again later.'); return; }
+  if (rep.error){
+    set('an-updated', 'Could not load live data.');
+    const ch = document.getElementById('an-chart');
+    if (ch){
+      ch.style.height = 'auto';
+      ch.innerHTML = `<div style="border:1px solid var(--pk-border,var(--border2));border-radius:14px;padding:1.4rem;text-align:center;background:var(--pk-surface-2,rgba(var(--cream-rgb),.03));">
+        <p style="font-weight:700;color:var(--cream);margin-bottom:.35rem;">Could not load live analytics data</p>
+        <p style="font-size:.88rem;color:var(--text-md);margin-bottom:1rem;">The public database did not respond in time. Please check your connection and try again.</p>
+        <button type="button" id="an-retry-btn" class="an-pill-btn" style="cursor:pointer;">Retry</button>
+      </div>`;
+      document.getElementById('an-retry-btn')?.addEventListener('click', () => location.reload());
+    }
+    return;
+  }
   const relapsed = relapsedIds(rep.data || []);
   const all = (rep.data || []).filter(r => !r.is_duplicate && inPlace(r));
   const mine = new Set(all.map(r => String(r.id)));
@@ -50,9 +63,15 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
   const fixed = all.filter(r => r.status === 'resolved' && ['community', 'photo_check'].includes(r.resolution_method) && r.resolved_at && !relapsed.has(String(r.id)));
   const overdue = open.filter(r => (now - new Date(r.created_at)) / DAY > (r.sla_days || 7));
 
-  // Headline numbers
+  // Headline numbers + 30-day vs prior-30-day delta
+  const recent30 = all.filter(r => { const age = now - Date.parse(r.created_at); return age >= 0 && age < 30 * DAY; }).length;
+  const prior30 = all.filter(r => { const age = now - Date.parse(r.created_at); return age >= 30 * DAY && age < 60 * DAY; }).length;
+  const delta = recent30 - prior30;
   set('an-updated', 'Updated ' + new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }));
   set('t-reports', all.length);
+  set('t-reports-delta', prior30 > 0
+    ? `${recent30} in last 30d (${delta >= 0 ? '+' : ''}${delta} vs prior 30d)`
+    : `${recent30} in last 30d`);
   set('t-open', open.length);
   set('t-overdue', overdue.length ? `${overdue.length} overdue (past fix target)` : 'none overdue');
   set('t-fixed', fixed.length);
@@ -72,15 +91,22 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
   for (let d = fixDaysSet.has(dayKey(now)) ? now : now - DAY; fixDaysSet.has(dayKey(d)); d -= DAY) streak++;
   set('t-streak', streak);
 
-  // Reports per day: 7, 30 or 90 days (toggle on the card)
+  // Reports per day: 7, 30, 90, 180 days or all time (toggle on the card)
   let days = [], range = 30;
   const fmt = d => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
   function buildDays(n){
     days = [];
-    for (let i = n - 1; i >= 0; i--){ const d = now - i * DAY; days.push({ key: dayKey(d), date: new Date(d), n: 0 }); }
+    let span = n;
+    if (n === 0){
+      const earliest = all.length ? Math.min(...all.map(r => Date.parse(r.created_at)).filter(Number.isFinite)) : now - 29 * DAY;
+      span = Math.max(7, Math.min(730, Math.floor((now - earliest) / DAY) + 1));
+    }
+    for (let i = span - 1; i >= 0; i--){ const d = now - i * DAY; days.push({ key: dayKey(d), date: new Date(d), n: 0 }); }
     const byKey = Object.fromEntries(days.map(d => [d.key, d]));
     all.forEach(r => { const d = byKey[dayKey(r.created_at)]; if (d) d.n++; });
-    document.getElementById('an-chart-sub').textContent = `Last ${n} days, all categories.`;
+    document.getElementById('an-chart-sub').textContent = n === 0
+      ? `All time (${span} days), all categories.`
+      : `Last ${n} days, all categories.`;
     document.getElementById('an-chart-table').innerHTML = `<table class="an-table"><thead><tr><th>Day</th><th class="n">Reports</th></tr></thead><tbody>${
       days.map(d => `<tr><td>${fmt(d.date)}</td><td class="n">${d.n}</td></tr>`).join('')}</tbody></table>`;
   }
@@ -109,7 +135,8 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
     [0, (days.length - 1) >> 1, days.length - 1].forEach(i => {
       g += `<text x="${padL + i * slot + slot / 2}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === days.length - 1 ? 'end' : 'middle'}" font-family="JetBrains Mono,monospace" font-size="10" fill="${rgbaCream(.46)}">${fmt(days[i].date)}</text>`;
     });
-    chart.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Reports filed per day over the last 30 days">${g}</svg>`);
+    const ariaLbl = range === 0 ? `Reports filed per day across all ${days.length} days` : `Reports filed per day over the last ${range} days`;
+    chart.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${ariaLbl}">${g}</svg>`);
     chart.querySelectorAll('.an-hit').forEach(el => {
       el.addEventListener('mouseenter', () => {
         const d = days[+el.dataset.i];
@@ -187,6 +214,10 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
       'No wards yet.');
   };
   drawWards('open');
+  if (fixed.length < 20){
+    const wSub = document.querySelector('#an-wards-card .an-card-sub');
+    if (wSub) wSub.textContent = `Tap a ward to see it on the map. Small sample (${fixed.length} verified fix${fixed.length === 1 ? '' : 'es'} town-wide) — treat ward medians under 20 fixes as directional.`;
+  }
   document.getElementById('an-ward-sort').addEventListener('change', e => drawWards(e.target.value));
 
   // Every block (reports outside Purulia town)
