@@ -1685,6 +1685,8 @@ function addWardLayers(){
   mainMap.addLayer({ id: 'wards-selected', type: 'fill', source: 'wards', filter: ['==', ['get', 'ward'], -1],
     paint: { 'fill-color': '#dc2626', 'fill-opacity': .22 } }, 'clusters');
   mainMap.addLayer({ id: 'wards-line', type: 'line', source: 'wards', paint: { 'line-color': '#dc2626', 'line-opacity': .55, 'line-width': 1.1 } }, 'clusters');
+  mainMap.addLayer({ id: 'wards-hover-line', type: 'line', source: 'wards', filter: ['==', ['get', 'ward'], -1],
+    paint: { 'line-color': '#dc2626', 'line-opacity': .95, 'line-width': 2.5 } }, 'clusters');
   mainMap.on('mousemove', 'wards-fill', e => {
     const n = Number(e.features?.[0]?.properties?.ward);
     if (!Number.isFinite(n)) return;
@@ -1692,6 +1694,7 @@ function addWardLayers(){
     if (state.hoveredWard !== n){
       state.hoveredWard = n;
       if (mainMap.getLayer('wards-hover')) mainMap.setFilter('wards-hover', ['==', ['get', 'ward'], n]);
+      if (mainMap.getLayer('wards-hover-line')) mainMap.setFilter('wards-hover-line', ['==', ['get', 'ward'], n]);
       if (state.selectedWard == null && !document.body.classList.contains('k-sheet-open')) renderWardCard();
     }
   });
@@ -1699,7 +1702,7 @@ function addWardLayers(){
     mainMap.getCanvas().style.cursor = '';
     if (state.hoveredWard != null){
       state.hoveredWard = null;
-      if (mainMap.getLayer('wards-hover')) mainMap.setFilter('wards-hover', ['==', ['get', 'ward'], -1]);
+      if (mainMap.getLayer('wards-hover')) mainMap.setFilter('wards-hover', ['==', ['get', 'ward'], -1]); if (mainMap.getLayer('wards-hover-line')) mainMap.setFilter('wards-hover-line', ['==', ['get', 'ward'], -1]);
       if (state.selectedWard == null) renderWardCard();
     }
   });
@@ -2362,19 +2365,33 @@ function zoomToArea(){
 
 /* Map control: zoom back out to the whole area after the user has zoomed or panned in. */
 class ResetViewControl {
-  onAdd(){
+  onAdd(map){
+    this._map = map;
     this._box = document.createElement('div');
     this._box.className = 'maplibregl-ctrl maplibregl-ctrl-group k-reset-ctrl';
+    this._box.hidden = true;
     this._btn = document.createElement('button');
     this._btn.type = 'button';
     this._btn.textContent = '⌂';
     this._btn.title = t('reset_view');
     this._btn.setAttribute('aria-label', t('reset_view'));
-    this._btn.addEventListener('click', zoomToArea);
+    this._btn.addEventListener('click', () => { zoomToArea(); this._box.hidden = true; });
     this._box.appendChild(this._btn);
+    this._sync = () => {
+      const moved = userMovedMap || Math.abs(map.getBearing()) > 1;
+      this._box.hidden = !moved;
+    };
+    map.on('moveend', this._sync);
+    map.on('rotate', this._sync);
     return this._box;
   }
-  onRemove(){ this._box.remove(); }
+  onRemove(){
+    if (this._map && this._sync){
+      this._map.off('moveend', this._sync);
+      this._map.off('rotate', this._sync);
+    }
+    this._box.remove();
+  }
 }
 
 /* Map control: find a West Bengal town, block or district by name and move the map there.
@@ -2527,7 +2544,7 @@ function selectWard(n, place = null){
   state.selectedWard = same ? null : n;
   state.selectedPlace = same ? null : place;
   state.hoveredWard = null;
-  if (mainMap && mainMap.getLayer('wards-hover')) mainMap.setFilter('wards-hover', ['==', ['get', 'ward'], -1]);
+  if (mainMap && mainMap.getLayer('wards-hover')) mainMap.setFilter('wards-hover', ['==', ['get', 'ward'], -1]); if (mainMap.getLayer('wards-hover-line')) mainMap.setFilter('wards-hover-line', ['==', ['get', 'ward'], -1]);
   if (state.selectedWard != null){
     closeArea();
     if (document.body.classList.contains('k-sheet-open')) closeModal('k-sheet');
@@ -3162,7 +3179,7 @@ function openSheet(id){
   state.hoveredWard = null;
   state.selectedWard = null;
   state.selectedPlace = null;
-  if (mainMap && mainMap.getLayer('wards-hover')) mainMap.setFilter('wards-hover', ['==', ['get', 'ward'], -1]);
+  if (mainMap && mainMap.getLayer('wards-hover')) mainMap.setFilter('wards-hover', ['==', ['get', 'ward'], -1]); if (mainMap.getLayer('wards-hover-line')) mainMap.setFilter('wards-hover-line', ['==', ['get', 'ward'], -1]);
   if (mainMap && mainMap.getLayer('wards-selected')) mainMap.setFilter('wards-selected', ['==', ['get', 'ward'], -1]);
   const wc = document.getElementById('k-ward-card');
   if (wc){ wc.hidden = true; wc.classList.remove('is-preview', 'is-pinned'); }

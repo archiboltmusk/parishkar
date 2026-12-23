@@ -2036,3 +2036,40 @@ html[data-theme="dark"] body[data-app-layout] .maplibregl-ctrl-attrib-button {
     padding: 0 !important;
   }
 }
+
+/* === Auto-hide ResetViewControl & quiet bottom-left inline attribution === */
+body[data-app-layout] .k-reset-ctrl[hidden] { display: none !important; }
+@media (min-width: 900px) {
+  body[data-app-layout] .maplibregl-ctrl-attrib.maplibregl-compact {
+    position: fixed !important;
+    left: 56px !important;
+    bottom: 6px !important;
+    right: auto !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    min-height: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    pointer-events: auto !important;
+    z-index: 4 !important;
+  }
+  body[data-app-layout] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button {
+    display: none !important;
+  }
+  body[data-app-layout] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner {
+    display: block !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    color: rgba(71, 85, 105, 0.72) !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+  }
+  body[data-app-layout] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner a {
+    color: rgba(71, 85, 105, 0.82) !important;
+  }
+  html[data-theme="dark"] body[data-app-layout] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner,
+  html[data-theme="dark"] body[data-app-layout] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner a {
+    color: rgba(161, 161, 170, 0.78) !important;
+    text-shadow: none;
+  }
+}
