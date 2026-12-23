@@ -1288,6 +1288,8 @@ function reportGeoJSON(){
       geometry: { type: 'Point', coordinates: [r.lng, r.lat] },
       properties: {
         id: r.id, color: markerColor(r), severity: r.severity,
+        isOpen: r.status === 'resolved' ? 0 : 1,
+        sevRank: r.status === 'resolved' ? 0 : (r.severity === 'critical' ? 3 : r.severity === 'severe' ? 2 : 1),
         radius: 6 + Math.min(8, Math.sqrt(r.seen) * 2),
         halo: r.status === 'open' && r.severity === 'critical' ? 1 : 0
       }
@@ -1481,11 +1483,27 @@ function initMainMapNow(){
       boostRoadLabels(mainMap);
       addLegacyDumpsites();
       if (window.KasaLayers) KasaLayers.mount(mainMap, { district: savedDistrict });
-      mainMap.addSource('reports', { type: 'geojson', data: reportGeoJSON(), cluster: true, clusterMaxZoom: 15, clusterRadius: 42 });
+      mainMap.addSource('reports', {
+        type: 'geojson',
+        data: reportGeoJSON(),
+        cluster: true,
+        clusterMaxZoom: 15,
+        clusterRadius: 42,
+        clusterProperties: {
+          openCount: ['+', ['get', 'isOpen']],
+          hasCritical: ['+', ['case', ['==', ['get', 'sevRank'], 3], 1, 0]],
+          hasSevere: ['+', ['case', ['==', ['get', 'sevRank'], 2], 1, 0]]
+        }
+      });
       mainMap.addLayer({ id: 'clusters', type: 'circle', source: 'reports', filter: ['has', 'point_count'], paint: {
-        'circle-color': ['step', ['get', 'point_count'], '#b91c1c', 4, '#991b1b', 8, '#7f1d1d'],
+        'circle-color': ['case',
+          ['==', ['get', 'openCount'], 0], '#16a34a',
+          ['>', ['get', 'hasCritical'], 0], '#7f1d1d',
+          ['>', ['get', 'hasSevere'], 0], '#dc2626',
+          '#d97706'
+        ],
         'circle-stroke-color': daylightMap ? '#ffffff' : '#0a0a0a',
-        'circle-stroke-width': 2,
+        'circle-stroke-width': 2.5,
         'circle-opacity': 0.96,
         'circle-radius': ['step', ['get', 'point_count'], 18, 10, 24, 30, 30]
       }});
