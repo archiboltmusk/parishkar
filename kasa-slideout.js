@@ -19,7 +19,22 @@
     "suggest-feature.html": { title: "Suggest a feature", mode: "narrow" },
     "ward.html": { title: "Ward scorecard", mode: "wide" },
     "mp.html": { title: "MP profile", mode: "wide" },
-    "mla.html": { title: "MLA profile", mode: "wide" }
+    "mla.html": { title: "MLA profile", mode: "wide" },
+    "escalate.html": { title: "Escalate report", mode: "narrow" },
+    "add-town.html": { title: "Add your town", mode: "narrow" },
+    "digest.html": { title: "Weekly digest", mode: "narrow" },
+    "purulia-digest.html": { title: "WhatsApp digest", mode: "narrow" },
+    "rti.html": { title: "RTI tracker", mode: "narrow" },
+    "rti-letter.html": { title: "RTI letter", mode: "narrow" },
+    "rti-vault.html": { title: "RTI reply vault", mode: "narrow" },
+    "grievance.html": { title: "Grievance Officer", mode: "narrow" },
+    "about.html": { title: "About Parishkar", mode: "narrow" },
+    "offices.html": { title: "Offices & open reports", mode: "wide" },
+    "noticeboard.html": { title: "Public demands", mode: "wide" },
+    "promises.html": { title: "Promises tracker", mode: "wide" },
+    "works.html": { title: "Public works", mode: "wide" },
+    "record.html": { title: "The record", mode: "wide" },
+    "districts.html": { title: "Districts", mode: "wide" }
   };
 
   var drawer = null;
