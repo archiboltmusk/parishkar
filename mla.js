@@ -593,6 +593,23 @@
       document.title = `${display} — MLA, ${a.name} (${stateName}) — Parishkar`;
 
       const dRec = (mlaDossier && mlaDossier.seats) ? (mlaDossier.seats[slugify(a.name)] || null) : null;
+      const dPhoto = dRec && dRec.photo && dRec.photo.url ? dRec.photo : null;
+      const av = dPhoto
+        ? `<img class="mp-av" src="${esc(dPhoto.url)}" alt="${esc(display)}" loading="lazy" referrerpolicy="no-referrer" onerror="var d=document.createElement('div');d.className='mp-av is-initials';d.setAttribute('aria-hidden','true');d.textContent='${ini}';this.replaceWith(d);">`
+        : `<div class="mp-av is-initials" aria-hidden="true">${ini}</div>`;
+      const creditParts = [];
+      if (dPhoto){
+        if (dPhoto.source === 'neva'){
+          creditParts.push(dPhoto.licence || `Official portrait · ${stateName} Assembly / NeVA`);
+        } else {
+          if (dPhoto.author) creditParts.push(dPhoto.author);
+          if (dPhoto.licence) creditParts.push(dPhoto.licence);
+          if (dPhoto.page) creditParts.push('Wikimedia Commons');
+        }
+      }
+      const creditHtml = creditParts.length
+        ? `<div class="mp-credit">${dPhoto.page ? `<a href="${esc(dPhoto.page)}" target="_blank" rel="noopener">Photo: ${esc(creditParts.join(' · '))}</a>` : `Photo: ${esc(creditParts.join(' · '))}`}</div>`
+        : '';
       const aff = dRec && dRec.affidavit ? dRec.affidavit : null;
       const hasMoney = aff && (aff.assets != null || aff.liab != null);
       const netWorth = aff && aff.assets != null && aff.liab != null ? aff.assets - aff.liab : null;
@@ -678,11 +695,12 @@
 
       body.innerHTML = `
         <section class="mp-head">
-          <div class="mp-av is-initials" aria-hidden="true">${ini}</div>
+          ${av}
           <div>
             <h1 class="mp-name">${esc(display)}</h1>
             <div class="mp-sub">MLA · ${esc(a.name)}${a.ac !== '' ? ` (AC ${esc(a.ac)})` : ''} · ${esc(stateName)}${a.party ? ` · <span class="${partyClass(a.party)}">${esc(a.party)}</span>` : ''}</div>
             <div class="mp-chips">${chips}</div>
+            ${creditHtml}
           </div>
         </section>
         <div class="mp-actions-primary">
@@ -874,6 +892,10 @@
         const acSlug = slugify(a.name);
         const acHref = `mla.html?state=${encodeURIComponent(slug)}&amp;seat=${encodeURIComponent(acSlug)}`;
         const dRec = (stateDossier && stateDossier.seats) ? stateDossier.seats[acSlug] : null;
+        const dPhoto = dRec && dRec.photo && dRec.photo.url ? dRec.photo : null;
+        const av = dPhoto
+          ? `<img class="mla-card-av" src="${esc(dPhoto.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="var d=document.createElement('div');d.className='mla-card-av';d.setAttribute('aria-hidden','true');d.textContent='${ini}';this.replaceWith(d);">`
+          : `<div class="mla-card-av" aria-hidden="true">${ini}</div>`;
         const aff = dRec && dRec.affidavit ? dRec.affidavit : null;
         const assetsStr = aff && aff.assets != null ? ` · ${shortInr(aff.assets)}` : '';
         const cases = aff && aff.cases > 0 ? aff.cases : 0;
@@ -883,7 +905,7 @@
           ? `MP: ${esc(a.mp)}${a.pc ? ` (${esc(a.pc)})` : ''}`
           : (a.pc ? `PC: ${esc(a.pc)}` : '');
         return `<a class="mla-card" href="${acHref}">
-          <div class="mla-card-av" aria-hidden="true">${ini}</div>
+          ${av}
           <div style="min-width:0;">
             <div class="mla-card-n">${esc(display)}</div>
             <div class="mla-card-s">${a.ac !== '' ? esc(a.ac) + '. ' : ''}${esc(a.name)}${a.party ? ` · <span class="${partyClass(a.party)}">${esc(a.party)}</span>` : ''}${esc(assetsStr)}</div>
