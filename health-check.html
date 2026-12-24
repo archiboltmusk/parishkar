@@ -164,7 +164,7 @@
           <div id="hcPhotoWrap" class="hc-hidden" style="margin-top:8px;text-align:center;">
             <img id="hcPhotoPreview" alt="EXIF-scrubbed evidence preview" style="max-height:170px;max-width:100%;border-radius:8px;border:1px solid var(--border,#D1D5DB);">
             <div id="hcPhotoStats" style="font-size:11.5px;margin-top:4px;font-family:'JetBrains Mono',ui-monospace,monospace;"></div>
-            <button type="button" id="hcDownloadPhoto" class="hc-btn" style="margin-top:6px;">Download Scrubbed JPEG</button>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px;"><button type="button" id="hcDownloadPhoto" class="hc-btn">Download Scrubbed JPEG</button><button type="button" id="hcRemovePhoto" class="hc-btn">Remove Photo</button></div>
           </div>
         </div>
         <div class="hc-actions is-wide no-print">
@@ -204,6 +204,7 @@
         <p class="hc-muted" style="margin:0 0 8px;">Use this Section 6(1) RTI if the authority does not acknowledge or act within 30 days (enclose ₹10 IPO/DD or online fee; BPL exempt).</p>
         <div class="hc-actions no-print" style="margin:0 0 8px;">
           <button type="button" id="hcCopyRti" class="hc-btn hc-btn-primary">Copy RTI Draft</button>
+          <button type="button" id="hcRtiIcs" class="hc-btn">Download .ics Reminder</button>
           <a class="hc-btn" id="hcOpenFullRti" href="rti-letter.html">Full RTI Builder →</a>
         </div>
         <pre id="hcRtiOut" class="hc-pre"></pre>
@@ -233,7 +234,8 @@
 (function () {
   var KEY = 'parishkar_health_intake_v1';
   var STATUSES = ['submitted', 'verified', 'escalated', 'action taken'];
-  var ACCUSATORY = /\b(quack|fraud|scammer|killer|criminal|fake\s+doctor|corrupt|guilty|thief|butcher)\b/gi;
+  var ACCUSATORY_EN = /\b(quack|fraud|scammer|killer|criminal|fake\s+doctor|corrupt|guilty|thief|butcher)\b/gi;
+  var ACCUSATORY_INDIC = ['ভুয়া ডাক্তার', 'ভুয়ো ডাক্তার', 'জাল ডাক্তার', 'প্রতারক', 'খুনি', 'অপরাধী', 'চোর', 'झोलाछाप', 'फर्जी डॉक्टर', 'फ़र्ज़ी डॉक्टर', 'नकली डॉक्टर', 'ठग', 'धोखेबाज', 'अपराधी', 'हत्यारा', 'चोर'];
   var ROUTES = {
     unregistered: {
       authority: 'Chief Medical Officer of Health (CMOH) & District Magistrate',
@@ -302,14 +304,27 @@
       .replace(/\b[a-z0-9._-]{2,}@(?:upi|ybl|okaxis|okhdfcbank|okicici|oksbi|paytm|ibl|axl)\b/gi, '[redacted-upi]');
   }
   function lintFacts(txt) {
+    var s = String(txt || '');
     var found = [];
-    ACCUSATORY.lastIndex = 0;
+    ACCUSATORY_EN.lastIndex = 0;
     var m;
-    while ((m = ACCUSATORY.exec(txt || '')) !== null) {
+    while ((m = ACCUSATORY_EN.exec(s)) !== null) {
       var w = m[1].toLowerCase();
       if (found.indexOf(w) < 0) found.push(w);
     }
+    ACCUSATORY_INDIC.forEach(function (term) {
+      if (s.indexOf(term) >= 0 && found.indexOf(term) < 0) found.push(term);
+    });
     return found;
+  }
+  function allFieldLintHits() {
+    var combined = [
+      $('hcFacts') ? $('hcFacts').value : '',
+      $('hcClinic') ? $('hcClinic').value : '',
+      $('hcDistrict') ? $('hcDistrict').value : '',
+      $('hcRegNo') ? $('hcRegNo').value : ''
+    ].join(' ');
+    return lintFacts(combined);
   }
   function loadQueue() {
     try {
@@ -532,7 +547,7 @@
     $('hcComplaintOut').textContent = complaint;
     $('hcRtiOut').textContent = rti;
 
-    var hits = lintFacts($('hcFacts').value);
+    var hits = allFieldLintHits();
     $('hcLint').innerHTML = hits.length
       ? '<span style="color:#B91C1C;font-weight:700;">Replace accusatory wording with neutral facts: ' + esc(hits.join(', ')) + '</span>'
       : '<span style="color:#15803D;font-weight:700;">Neutral, factual wording check passed.</span>';
@@ -550,7 +565,9 @@
         '<div style="display:flex;gap:6px;align-items:center;">' +
         '<select class="hc-select" data-qidx="' + idx + '" style="padding:4px 8px;font-size:11.5px;">' +
         STATUSES.map(function (st) { return '<option value="' + st + '"' + (item.status === st ? ' selected' : '') + '>' + st + '</option>'; }).join('') +
-        '</select></div></div>';
+        '</select>' +
+        '<button type="button" class="hc-btn" data-qdel="' + idx + '" aria-label="Remove entry" style="padding:4px 8px;font-size:11.5px;">×</button>' +
+        '</div></div>';
     }).join('');
     $('hcQueueList').querySelectorAll('select[data-qidx]').forEach(function (sel) {
       sel.addEventListener('change', function () {
@@ -559,16 +576,53 @@
         if (all[i]) { all[i].status = sel.value; saveQueue(all); toast('Updated status to ' + sel.value + '.'); }
       });
     });
+    $('hcQueueList').querySelectorAll('button[data-qdel]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var all = loadQueue();
+        var i = Number(btn.getAttribute('data-qdel'));
+        if (i >= 0 && i < all.length) {
+          all.splice(i, 1);
+          saveQueue(all);
+          renderQueue();
+          toast('Removed entry from private queue.');
+        }
+      });
+    });
   }
 
   $('hcDate').value = new Date().toISOString().slice(0, 10);
   ['input', 'change'].forEach(function (ev) { $('hcForm').addEventListener(ev, renderLetters); });
 
+  var MAX_PHOTO_BYTES = 15 * 1024 * 1024;
+  function clearPhotoPreview() {
+    scrubbedUrl = null;
+    if ($('hcPhoto')) $('hcPhoto').value = '';
+    if ($('hcPhotoPreview')) $('hcPhotoPreview').removeAttribute('src');
+    if ($('hcPhotoStats')) $('hcPhotoStats').textContent = '';
+    if ($('hcPhotoWrap')) $('hcPhotoWrap').classList.add('hc-hidden');
+  }
+  if ($('hcRemovePhoto')) $('hcRemovePhoto').addEventListener('click', function () {
+    clearPhotoPreview();
+    toast('Photo cleared from memory.');
+  });
   $('hcPhoto').addEventListener('change', function (e) {
     var f = e.target.files && e.target.files[0]; if (!f) return;
+    if (f.size > MAX_PHOTO_BYTES) {
+      clearPhotoPreview();
+      toast('Photo too large (max 15 MB).');
+      return;
+    }
     var r = new FileReader();
+    r.onerror = function () {
+      clearPhotoPreview();
+      toast('Could not read image file.');
+    };
     r.onload = function (ev) {
       var img = new Image();
+      img.onerror = function () {
+        clearPhotoPreview();
+        toast('Unsupported image format (try JPEG or PNG).');
+      };
       img.onload = function () {
         var scale = Math.min(1, 1600 / img.width);
         var cv = document.createElement('canvas');
@@ -593,7 +647,7 @@
 
   $('hcForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var hits = lintFacts($('hcFacts').value);
+    var hits = allFieldLintHits();
     if (hits.length) { toast('Please remove accusatory words first: ' + hits.join(', ')); return; }
     var d = formData();
     var rows = loadQueue();
@@ -686,8 +740,56 @@
       } catch (_) {}
     });
   }
+  function icsDate(dt) {
+    return dt.getUTCFullYear() + String(dt.getUTCMonth() + 1).padStart(2, '0') + String(dt.getUTCDate()).padStart(2, '0');
+  }
+  function icsEsc(s) {
+    return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  }
+  if ($('hcRtiIcs')) {
+    $('hcRtiIcs').addEventListener('click', function () {
+      var d = formData();
+      var base = d.date ? new Date(d.date + 'T00:00:00Z') : new Date();
+      if (isNaN(base.getTime())) base = new Date();
+      var d30 = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + 30));
+      var d31 = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + 31));
+      var d60 = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + 60));
+      var d61 = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + 61));
+      var stamp = icsDate(new Date()) + 'T000000Z';
+      var label = d.district + ' — ' + d.route.authority;
+      var ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Parishkar//Health RTI Reminder//EN', 'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT', 'UID:parishkar-hc-rti-30-' + icsDate(base) + '@parishkar', 'DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + icsDate(d30), 'DTEND;VALUE=DATE:' + icsDate(d31),
+        'SUMMARY:' + icsEsc('Health RTI Reply Due (Day 30): ' + d.district),
+        'DESCRIPTION:' + icsEsc('Section 7(1) RTI reply due for ' + label + '.'), 'END:VEVENT',
+        'BEGIN:VEVENT', 'UID:parishkar-hc-rti-60-' + icsDate(base) + '@parishkar', 'DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + icsDate(d60), 'DTEND;VALUE=DATE:' + icsDate(d61),
+        'SUMMARY:' + icsEsc('Health RTI First Appeal Window (Day 60): ' + d.district),
+        'DESCRIPTION:' + icsEsc('Section 19(1) First Appeal deadline for ' + label + '.'), 'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n') + '\r\n';
+      triggerDownload(ics, 'text/calendar;charset=utf-8', 'parishkar-health-rti-deadlines-' + icsDate(base) + '.ics');
+      toast('Downloaded Day-30 / Day-60 RTI reminder (.ics).');
+    });
+  }
+  var clearArmed = false;
+  var clearTimer = null;
   $('hcClearQueue').addEventListener('click', function () {
-    localStorage.removeItem(KEY); renderQueue(); toast('Private local queue cleared.');
+    var btn = $('hcClearQueue');
+    if (!clearArmed) {
+      clearArmed = true;
+      btn.textContent = 'Click again to clear all';
+      clearTimeout(clearTimer);
+      clearTimer = setTimeout(function () { clearArmed = false; btn.textContent = 'Clear Local Queue'; }, 4000);
+      return;
+    }
+    clearArmed = false;
+    clearTimeout(clearTimer);
+    btn.textContent = 'Clear Local Queue';
+    localStorage.removeItem(KEY);
+    renderQueue();
+    toast('Private local queue cleared.');
   });
 
   document.querySelectorAll('.hc-tab').forEach(function (btn) {

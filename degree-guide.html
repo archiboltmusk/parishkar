@@ -196,6 +196,11 @@
   });
   var init = 'en';
   try { var sv = localStorage.getItem('kasa_lang'); if (sv && COPY[sv]) init = sv; } catch (_) {}
+  try {
+    var activePack = (new URLSearchParams(window.location.search).get('pack') || localStorage.getItem('pk_active_pack_v1') || '').trim();
+    var cta = document.getElementById('dgReportCta');
+    if (activePack && cta) cta.href = 'health-check.html?pack=' + encodeURIComponent(activePack);
+  } catch (_) {}
   render(init);
 })();
 </script>

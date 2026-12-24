@@ -13,9 +13,41 @@
   }
 
   // Blocks: {c: 'p' | 'h' | 'item' | 'sub', t: text}. 'item' = numbered particular, 'sub' = indented line.
+  var activeHealthCtx = null;
+
   function blocks(input) {
     var f = {};
     FIELDS.forEach(function (k) { f[k] = val(input, k); });
+    if (activeHealthCtx) {
+      var auth = activeHealthCtx.authority || 'Chief Medical Officer of Health (CMOH) / State Medical Council';
+      var law = activeHealthCtx.law || 'applicable Clinical Establishments / Medical Council / Drugs & Cosmetics law';
+      return [
+        { c: 'p', t: 'To,' },
+        { c: 'p', t: 'The State Public Information Officer (SPIO / PIO)' },
+        { c: 'p', t: auth },
+        { c: 'p', t: 'District: ' + blank(f.district) },
+        { c: 'p', t: 'State: ' + blank(f.state) },
+        { c: 'p', t: 'PIN: ' + blank(f.pin) },
+        { c: 'p', t: '1. Full name of the applicant: ' + blank(f.name) },
+        { c: 'p', t: '2. Complete postal address: ' + blank(f.address) },
+        { c: 'p', t: '3. Contact details: Mobile: ' + blank(f.mobile) + ' | Email: ' + blank(f.email) },
+        { c: 'p', t: '4. Citizenship: Indian' },
+        { c: 'p', t: 'Subject: Seeking information under Section 6(1) of the Right to Information Act, 2005 regarding statutory verification of healthcare establishment / practitioner credentials.' },
+        { c: 'p', t: 'Reference observation date: ' + fmtDate(f.date) + ' (District: ' + blank(f.district) + ').' },
+        { c: 'h', t: 'Particulars of information sought:' },
+        { c: 'item', t: '1. Certified copy of the receipt / diary number and name & designation of the officer to whom the healthcare verification request dated ' + fmtDate(f.date) + ' was marked.' },
+        { c: 'item', t: '2. Certified copy of any inspection report, show-cause notice, or verification note prepared pursuant to that request.' },
+        { c: 'item', t: '3. Official confirmation of whether the subject establishment / practitioner holds a valid registration under ' + law + ' as on date (certified registration status or confirmation that no valid registration exists).' },
+        { c: 'item', t: '4. Total number of statutory inspections and enforcement actions recorded under ' + law + ' in ' + blank(f.district) + ' during the last 12 months (aggregate counts only).' },
+        { c: 'h', t: 'Application fee:' },
+        { c: 'p', t: 'An application fee of ₹10 (central rate under RTI Rules, 2012) is enclosed via IPO / Court Fee Stamp / treasury challan (BPL applicants exempt under Section 7(5)).' },
+        { c: 'h', t: 'Format & transfer:' },
+        { c: 'p', t: 'Please provide certified hard copies by registered/speed post. If any part pertains to another public authority, kindly transfer under Section 6(3) of the RTI Act, 2005 within 5 days with intimation to me.' },
+        { c: 'p', t: 'Place: ' + blank(f.place) + '    Date: ' + fmtDate(f.date) },
+        { c: 'p', t: '(Signature of Applicant)' },
+        { c: 'p', t: blank(f.name) }
+      ];
+    }
     var from = blank(f.from), ls = blank(f.ls), ac = blank(f.ac);
     return [
       { c: 'p', t: 'To,' },
@@ -98,6 +130,7 @@
       sessionStorage.removeItem('parishkar_rti_handoff_v1');
       var h = JSON.parse(rawHandoff);
       if (h && typeof h === 'object') {
+        if (h.source === 'health-check') activeHealthCtx = h;
         if (h.state && form.elements.state && !form.elements.state.value) form.elements.state.value = String(h.state).slice(0, 80);
         if (h.district && form.elements.district && !form.elements.district.value) form.elements.district.value = String(h.district).slice(0, 80);
         if (h.district && form.elements.place && !form.elements.place.value) form.elements.place.value = String(h.district).slice(0, 80);
@@ -105,7 +138,7 @@
         var hb = document.getElementById('rl-handoff-banner');
         var ht = document.getElementById('rl-handoff-text');
         if (hb && ht && h.authority) {
-          ht.textContent = 'Prefilled from Clinic Check for ' + h.authority + (h.law ? ' (' + h.law + ')' : '') + '. Review all fields before printing.';
+          ht.textContent = 'Healthcare verification RTI mode active for ' + h.authority + (h.law ? ' (' + h.law + ')' : '') + '. Review all fields before printing.';
           hb.hidden = false;
         }
       }
