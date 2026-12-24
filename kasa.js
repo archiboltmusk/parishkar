@@ -2187,172 +2187,201 @@ function renderAreaCard(){
     const wbcsDet = document.createElement('details');
     wbcsDet.className = 'k-area-more k-area-wbcs';
     const wbcsSum = document.createElement('summary');
-    wbcsSum.textContent = 'Administrative officers (WBCS / IAS)';
+    wbcsSum.textContent = 'Accountability chain & officers';
     const wbcsBody = document.createElement('div');
     wbcsBody.className = 'k-wbcs-wrap';
-    wbcsBody.innerHTML = '<div class="k-counc-empty">Loading administrative officers…</div>';
+    wbcsBody.innerHTML = '<div class="k-counc-empty">Loading accountability chain…</div>';
     wbcsDet.append(wbcsSum, wbcsBody);
     records.before(wbcsDet);
-    const blockLabel = (a.level === 'block' || a.level === 'gp')
-      ? (a.areas?.block?.properties?.block || a.areas?.gp?.properties?.block || '')
-      : '';
-    const normKey = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
-    const targetBlockNorm = normKey(blockLabel);
-    const jobOrder = ['dm', 'adm', 'sdo', 'bdo', 'eo', 'dy_magistrate', 'other'];
-    const jobLabels = {
-      dm: 'District Magistrate',
-      adm: 'Additional District Magistrates',
-      sdo: 'Sub-Divisional Officers',
-      bdo: 'Block Development Officers',
-      eo: 'Executive Officers',
-      dy_magistrate: 'Deputy Magistrates & Collectors',
-      other: 'Other Officers'
+    const blockLabel = a.level === 'block' ? (a.areas?.block?.properties?.name || a.name || '') : '';
+    const distLabel = a.areas?.district?.properties?.name || wbcsDistSlug;
+    const normBlk = s => String(s || '').toLowerCase().replace(/\b(block|bdo|c\.?d\.?|dev\.?|development|office|of|the)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+    const wantBlk = normBlk(blockLabel);
+    const matchBlk = o => {
+      if (!wantBlk) return false;
+      const hay = normBlk(`${o.designation || ''} ${o.office || ''}`);
+      if (!hay) return false;
+      if (hay === wantBlk || hay.includes(wantBlk)) return true;
+      const wt = wantBlk.replace(/\s+/g, '');
+      const ht = hay.replace(/\s+/g, '');
+      return wt.length >= 4 && ht.includes(wt);
     };
-    loadWbcsOfficers().then(data => {
-      if (!wbcsDet.isConnected) return;
-      const dObj = data?.districts?.[wbcsDistSlug];
-      const list = dObj?.officers || [];
-      if (!list.length){
-        wbcsDet.hidden = true;
-        return;
-      }
-      const wbcsCount = list.filter(o => o.cadre && /wbcs/i.test(o.cadre)).length;
-      wbcsSum.textContent = `Administrative officers (${list.length}${wbcsCount ? ` · ${wbcsCount} WBCS` : ''})`;
-      const isMatchedBdo = o => !!targetBlockNorm && o.job === 'bdo' && (normKey(o.designation).includes(targetBlockNorm) || normKey(o.office).includes(targetBlockNorm));
-      const matched = targetBlockNorm ? list.filter(isMatchedBdo) : [];
-      const rowHtml = (o, highlighted) => {
-        const primaryPhone = o.phone ? String(o.phone).split('/')[0].trim() : '';
-        const telHref = primaryPhone ? primaryPhone.replace(/[^\d+]/g, '') : '';
-        const cadreCls = o.cadre && /wbcs/i.test(o.cadre) ? 'is-wbcs' : o.cadre && /ias/i.test(o.cadre) ? 'is-ias' : '';
-        const cadrePill = o.cadre ? `<span class="k-wbcs-cadre ${cadreCls}">${esc(o.cadre)}</span>` : '';
-        const matchBadge = highlighted ? '<span class="k-wbcs-match">This block</span>' : '';
-        const actions = [
-          primaryPhone ? `<a class="k-counc-call" href="tel:${esc(telHref)}" aria-label="Call ${esc(o.name)}">Call</a><button type="button" class="k-counc-copy" data-copy-phone="${esc(primaryPhone)}" title="Copy ${esc(primaryPhone)}" aria-label="Copy phone number">Copy</button>` : '',
-          o.email ? `<a class="k-counc-copy" href="mailto:${esc(o.email)}">Email</a>` : '',
-          (o.sourceUrl && o.sourceUrl !== dObj?.sourceUrl) ? `<a class="k-counc-rowsrc" href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a>` : ''
-        ].filter(Boolean).join('');
-        const officeLine = o.office ? `<div class="k-wbcs-office">${esc(o.office)}</div>` : '';
-        const q = esc([o.name, o.designation, o.cadre, o.job, o.phone, o.email, o.office].filter(Boolean).join(' ').toLowerCase());
-        return `<div class="k-wbcs-row${highlighted ? ' is-match' : ''}" data-wbcs-q="${q}" data-wbcs-job="${esc(o.job || 'other')}">
-          <div class="k-wbcs-top"><b>${esc(o.name || 'Not listed')}</b>${cadrePill}${matchBadge}</div>
-          <div class="k-wbcs-desig">${esc(o.designation || '')}</div>
-          ${officeLine}
-          ${actions ? `<div class="k-counc-actions k-wbcs-actions">${actions}</div>` : ''}
-        </div>`;
-      };
-      const groupsHtml = [];
-      if (matched.length){
-        groupsHtml.push(`<div class="k-wbcs-group" data-wbcs-group="match"><div class="k-wbcs-group-h">Matched for ${esc(blockLabel)}</div>${matched.map(o => rowHtml(o, true)).join('')}</div>`);
-      }
-      for (const j of jobOrder){
-        const items = list.filter(o => (o.job || 'other') === j && !matched.includes(o));
-        if (!items.length) continue;
-        groupsHtml.push(`<div class="k-wbcs-group" data-wbcs-group="${esc(j)}"><div class="k-wbcs-group-h">${esc(jobLabels[j] || j)} (${items.length})</div>${items.map(o => rowHtml(o, false)).join('')}</div>`);
-      }
-      const srcHtml = dObj?.sourceUrl
-        ? `<div class="k-counc-src">Source: <a href="${esc(dObj.sourceUrl)}" target="_blank" rel="noopener">District Who's Who</a>${data.checked ? ` · checked ${esc(data.checked)}` : ''}</div>`
-        : '';
-      wbcsBody.innerHTML = `<input type="search" class="k-counc-search k-wbcs-search" placeholder="Find officer, role, cadre or phone" aria-label="Filter administrative officers" autocomplete="off"><div class="k-wbcs-list">${groupsHtml.join('')}</div>${srcHtml}`;
-      const inp = wbcsBody.querySelector('.k-wbcs-search');
-      inp?.addEventListener('input', () => {
-        const q = inp.value.trim().toLowerCase();
-        wbcsBody.querySelectorAll('.k-wbcs-group').forEach(grp => {
-          let any = false;
-          grp.querySelectorAll('.k-wbcs-row').forEach(row => {
-            const hide = !!q && !row.dataset.wbcsQ.includes(q);
-            row.hidden = hide;
-            if (!hide) any = true;
-          });
-          grp.hidden = !any;
-        });
-      });
-      wbcsBody.querySelectorAll('[data-copy-phone]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const ph = btn.dataset.copyPhone;
-          navigator.clipboard?.writeText(ph).then(() => {
-            btn.textContent = 'Copied';
-            setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
-          }).catch(() => {});
-        });
-      });
-    });
-    const secDet = document.createElement('details');
-    secDet.className = 'k-area-more k-area-sectors';
-    const secSum = document.createElement('summary');
-    secSum.textContent = 'Sector accountability chain';
-    const secBody = document.createElement('div');
-    secBody.className = 'k-wbcs-wrap k-sector-wrap';
-    secBody.innerHTML = '<div class="k-counc-empty">Loading sector offices…</div>';
-    secDet.append(secSum, secBody);
-    records.before(secDet);
-    let secLoaded = false;
-    secDet.addEventListener('toggle', () => {
-      if (!secDet.open || secLoaded) return;
-      secLoaded = true;
-      loadSectorOfficials().then(data => {
-        if (!secDet.isConnected) return;
+    const freshnessBadge = dStr => {
+      if (!dStr) return '<span class="k-wbcs-fresh is-warn" title="No recent verification date — check for transfers">Check transfer</span>';
+      const ts = Date.parse(dStr);
+      if (!ts) return '<span class="k-wbcs-fresh is-warn">Check transfer</span>';
+      const days = Math.max(0, Math.floor((Date.now() - ts) / 86400000));
+      if (days <= 90) return `<span class="k-wbcs-fresh is-ok" title="Verified ${esc(dStr)}">Verified</span>`;
+      if (days <= 180) return `<span class="k-wbcs-fresh" title="Verified ${esc(dStr)}">${days}d ago</span>`;
+      return `<span class="k-wbcs-fresh is-warn" title="Verified ${esc(dStr)} — may have transferred">Check transfer</span>`;
+    };
+    const rtiDraftText = (o, sectorLabel) => {
+      const today = new Date().toISOString().slice(0, 10);
+      const addr = [o.designation, o.office, distLabel + ', West Bengal'].filter(Boolean).join(', ');
+      return [
+        `Date: ${today}`,
+        `To: The State Public Information Officer (SPIO)`,
+        addr,
+        ``,
+        `Subject: Application under Section 6(1) of the Right to Information Act, 2005 — ${sectorLabel}`,
+        ``,
+        `Sir/Madam,`,
+        `Under Section 6(1) of the RTI Act, 2005, please provide certified information for the area: ${blockLabel ? blockLabel + ', ' : ''}${distLabel}, West Bengal:`,
+        `1. Name and designation of the current officer in charge of ${o.designation || sectorLabel}.`,
+        `2. Pending grievances, sanctioned works, and expenditure status for the relevant period.`,
+        `3. Copy of the citizen charter / escalation authority (First Appellate Authority) for this office.`,
+        ``,
+        `Please supply the information within 30 days as mandated under Section 7(1) of the RTI Act, 2005.`,
+        ``,
+        `Applicant Name: ____________________`,
+        `Address / Email: ____________________`
+      ].join('\n');
+    };
+    const sectorOrder = [
+      'general_admin', 'panchayat_rd', 'health', 'police', 'power',
+      'land_revenue', 'roads_pwd', 'water_phe', 'welfare_food',
+      'education', 'forests', 'agriculture_econ'
+    ];
+    let chainLoaded = false;
+    wbcsDet.addEventListener('toggle', () => {
+      if (!wbcsDet.open || chainLoaded) return;
+      chainLoaded = true;
+      Promise.all([loadSectorOfficials(), loadWbMinisters()]).then(([data, minData]) => {
+        if (!wbcsDet.isConnected) return;
         const distSectors = data?.districts?.[wbcsDistSlug];
         if (!distSectors){
-          secDet.hidden = true;
+          wbcsDet.hidden = true;
           return;
         }
         const meta = data.sectors || {};
         const stateHeads = data.stateHeads || {};
-        const keys = Object.keys(distSectors).filter(k => (distSectors[k] || []).length);
-        if (!keys.length){
-          secDet.hidden = true;
+        const ministers = minData?.ministers || [];
+        const presentKeys = Object.keys(distSectors).filter(k => (distSectors[k] || []).length);
+        if (!presentKeys.length){
+          wbcsDet.hidden = true;
           return;
         }
-        let total = 0, named = 0;
-        const rowHtml = (o, isState) => {
+        const orderedKeys = [...sectorOrder.filter(k => presentKeys.includes(k)), ...presentKeys.filter(k => !sectorOrder.includes(k))];
+        const findMinisters = sectorKey => {
+          const hints = (meta[sectorKey]?.portfolioHints || []).map(h => h.toLowerCase());
+          if (!hints.length) return [];
+          return ministers.filter(m => (m.portfolios || []).some(p => {
+            const pl = p.toLowerCase();
+            return hints.some(h => pl.includes(h));
+          })).slice(0, 2);
+        };
+        let total = 0, named = 0, wbcsCount = 0;
+        const matchedItems = [];
+        for (const k of orderedKeys){
+          for (const o of (distSectors[k] || [])){
+            total++;
+            if (o.name && !o.officeOnly) named++;
+            if (o.cadre && /wbcs/i.test(o.cadre)) wbcsCount++;
+            if (matchBlk(o)) matchedItems.push({ o, k });
+          }
+        }
+        wbcsSum.textContent = `Accountability chain (${named}/${total} named${wbcsCount ? ` · ${wbcsCount} WBCS` : ''})`;
+        const rowHtml = (o, sectorKey, roleTag, highlighted) => {
           const isNamed = !!o.name && !o.officeOnly;
-          if (!isState){ total++; if (isNamed) named++; }
-          const q = `${o.name||''} ${o.designation||''} ${o.cadre||''} ${o.office||''} ${o.phone||''} ${o.email||''}`.toLowerCase();
-          const phClean = o.phone ? String(o.phone).replace(/[^0-9+]/g, '') : '';
-          const cadreCls = o.cadre && /ias/i.test(o.cadre) ? 'is-ias' : o.cadre && /wbcs|wbhs|wbmes|ips|ifs/i.test(o.cadre) ? 'is-wbcs' : '';
-          const badge = isState ? '<span class="k-wbcs-cadre is-ias">State head</span>' : (o.cadre ? `<span class="k-wbcs-cadre ${cadreCls}">${esc(o.cadre)}</span>` : (!isNamed ? '<span class="k-wbcs-cadre">Office desk</span>' : ''));
+          const sLabel = meta[sectorKey]?.label || sectorKey;
+          const q = `${o.name||''} ${o.designation||''} ${o.cadre||''} ${o.office||''} ${o.phone||''} ${o.email||''} ${sLabel}`.toLowerCase();
+          const phClean = o.phone ? String(o.phone).split('/')[0].replace(/[^0-9+]/g, '') : '';
+          const cadreCls = o.cadre && /ias/i.test(o.cadre) ? 'is-ias' : o.cadre && /wbcs|wbhs|wbmes|ips|ifs|wbps/i.test(o.cadre) ? 'is-wbcs' : '';
+          let badge = '';
+          if (roleTag === 'state') badge = '<span class="k-wbcs-cadre is-ias">State head</span>';
+          else if (roleTag === 'minister') badge = `<span class="k-wbcs-cadre is-minister">${o.rank === 'cm' ? 'CM' : 'Minister'}</span>`;
+          else if (o.cadre) badge = `<span class="k-wbcs-cadre ${cadreCls}">${esc(o.cadre)}</span>`;
+          else if (!isNamed) badge = '<span class="k-wbcs-cadre">Office desk</span>';
+          const fresh = (roleTag === 'minister') ? '' : freshnessBadge(o.verifiedDate || '');
+          const matchBadge = highlighted ? '<span class="k-wbcs-match">This block</span>' : '';
           const title = isNamed ? esc(o.name) : 'Name not yet published';
+          const rtiKey = `${sectorKey}|${o.designation||''}|${o.office||''}`;
           const actions = [
             phClean ? `<a href="tel:${esc(phClean)}">${esc(o.phone)}</a>` : '',
             phClean ? `<button type="button" data-copy-phone="${esc(phClean)}">Copy</button>` : '',
             o.email ? `<a href="mailto:${esc(o.email)}">Email</a>` : '',
+            roleTag !== 'minister' ? `<button type="button" data-rti-copy="${esc(rtiKey)}" data-rti-sector="${esc(sLabel)}" data-rti-desig="${esc(o.designation||'')}" data-rti-office="${esc(o.office||'')}">Draft RTI</button>` : '',
             o.sourceUrl ? `<a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a>` : ''
           ].filter(Boolean).join('');
-          return `<div class="k-wbcs-row${isState ? ' is-state' : ''}" data-sec-q="${esc(q)}">
-            <div class="k-wbcs-top"><b>${title}</b>${badge}</div>
+          const cls = `k-wbcs-row${highlighted ? ' is-match' : ''}${roleTag === 'state' ? ' is-state' : ''}${roleTag === 'minister' ? ' is-minister' : ''}`;
+          return `<div class="${cls}" data-wbcs-q="${esc(q)}" data-sec="${esc(roleTag === 'minister' ? sectorKey : sectorKey)}" data-is-match="${highlighted ? '1' : '0'}">
+            <div class="k-wbcs-top"><b>${title}</b>${badge}${fresh}${matchBadge}</div>
             <div class="k-wbcs-desig">${esc(o.designation || '')}</div>
-            ${o.office ? `<div class="k-wbcs-office">${esc(o.office)}${o.verifiedDate ? ` · verified ${esc(o.verifiedDate)}` : ''}</div>` : ''}
+            ${o.office ? `<div class="k-wbcs-office">${esc(o.office)}</div>` : ''}
             ${actions ? `<div class="k-counc-actions k-wbcs-actions">${actions}</div>` : ''}
           </div>`;
         };
-        const groupsHtml = keys.map(k => {
+        const groupsHtml = [];
+        if (matchedItems.length){
+          groupsHtml.push(`<div class="k-wbcs-group" data-sec-group="__match"><div class="k-wbcs-group-h">Matched for ${esc(blockLabel)} (${matchedItems.length})</div>${matchedItems.map(({o, k}) => rowHtml(o, k, 'local', true)).join('')}</div>`);
+        }
+        for (const k of orderedKeys){
           const label = meta[k]?.label || k;
-          const items = (distSectors[k] || []).map(o => rowHtml(o, false));
-          const stateItems = (stateHeads[k] || []).map(o => rowHtml(o, true));
-          return `<div class="k-wbcs-group" data-sec-group="${esc(k)}"><div class="k-wbcs-group-h">${esc(label)} (${items.length})</div>${items.join('')}${stateItems.join('')}</div>`;
-        });
-        secSum.textContent = `Sector accountability chain (${named}/${total} named)`;
-        const srcHtml = `<div class="k-counc-src">Official notices & portals · checked ${esc(data.checked || '')} · missing names flagged as office desk</div>`;
-        secBody.innerHTML = `<input type="search" class="k-counc-search k-wbcs-search" placeholder="Filter sector, office, officer or phone" aria-label="Filter sector offices" autocomplete="off"><div class="k-wbcs-list">${groupsHtml.join('')}</div>${srcHtml}`;
-        const sinp = secBody.querySelector('.k-wbcs-search');
-        sinp?.addEventListener('input', () => {
-          const q = sinp.value.trim().toLowerCase();
-          secBody.querySelectorAll('.k-wbcs-group').forEach(grp => {
+          const items = (distSectors[k] || []).filter(o => !matchBlk(o)).map(o => rowHtml(o, k, 'local', false));
+          const stateItems = (stateHeads[k] || []).map(o => rowHtml(o, k, 'state', false));
+          const minItems = findMinisters(k).map(m => rowHtml({
+            name: m.name,
+            rank: m.rank,
+            designation: (m.portfolios || []).slice(0, 2).join(' · '),
+            office: 'Cabinet of West Bengal',
+            sourceUrl: minData?.source || ''
+          }, k, 'minister', false));
+          if (!items.length && !stateItems.length && !minItems.length) continue;
+          groupsHtml.push(`<div class="k-wbcs-group" data-sec-group="${esc(k)}"><div class="k-wbcs-group-h">${esc(label)} (${(distSectors[k] || []).length})</div>${items.join('')}${stateItems.join('')}${minItems.join('')}</div>`);
+        }
+        const shortLabel = k => (meta[k]?.label || k).split('(')[0].split('&')[0].split(',')[0].trim();
+        const chipsHtml = [
+          `<button type="button" class="k-wbcs-chip is-on" data-sec-filter="all">All</button>`,
+          matchedItems.length ? `<button type="button" class="k-wbcs-chip is-match" data-sec-filter="__match">This block (${matchedItems.length})</button>` : '',
+          ...orderedKeys.map(k => `<button type="button" class="k-wbcs-chip" data-sec-filter="${esc(k)}">${esc(shortLabel(k))}</button>`)
+        ].filter(Boolean).join('');
+        const srcHtml = `<div class="k-counc-src">Official notices, Swasthya Sathi, WBSEDCL & District Who's Who · checked ${esc(data.checked || '')} · missing names flagged as office desk</div>`;
+        wbcsBody.innerHTML = `<input type="search" class="k-counc-search k-wbcs-search" placeholder="Find officer, sector, role, cadre or phone" aria-label="Filter accountability chain" autocomplete="off"><div class="k-wbcs-chips">${chipsHtml}</div><div class="k-wbcs-list">${groupsHtml.join('')}</div>${srcHtml}`;
+        let activeFilter = 'all';
+        const inp = wbcsBody.querySelector('.k-wbcs-search');
+        const applyFilters = () => {
+          const q = (inp?.value || '').trim().toLowerCase();
+          wbcsBody.querySelectorAll('.k-wbcs-group').forEach(grp => {
+            const gk = grp.dataset.secGroup;
+            if (activeFilter !== 'all' && gk !== activeFilter){
+              grp.hidden = true;
+              return;
+            }
             let any = false;
             grp.querySelectorAll('.k-wbcs-row').forEach(row => {
-              const hide = !!q && !row.dataset.secQ.includes(q);
+              const hide = !!q && !row.dataset.wbcsQ.includes(q);
               row.hidden = hide;
               if (!hide) any = true;
             });
             grp.hidden = !any;
           });
+        };
+        inp?.addEventListener('input', applyFilters);
+        wbcsBody.querySelectorAll('.k-wbcs-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            activeFilter = chip.dataset.secFilter;
+            wbcsBody.querySelectorAll('.k-wbcs-chip').forEach(c => c.classList.toggle('is-on', c === chip));
+            applyFilters();
+          });
         });
-        secBody.querySelectorAll('[data-copy-phone]').forEach(btn => {
+        wbcsBody.querySelectorAll('[data-copy-phone]').forEach(btn => {
           btn.addEventListener('click', () => {
             const ph = btn.dataset.copyPhone;
             navigator.clipboard?.writeText(ph).then(() => {
               btn.textContent = 'Copied';
               setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+            }).catch(() => {});
+          });
+        });
+        wbcsBody.querySelectorAll('[data-rti-copy]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const draft = rtiDraftText({
+              designation: btn.dataset.rtiDesig,
+              office: btn.dataset.rtiOffice
+            }, btn.dataset.rtiSector);
+            navigator.clipboard?.writeText(draft).then(() => {
+              btn.textContent = 'RTI copied';
+              setTimeout(() => { btn.textContent = 'Draft RTI'; }, 1800);
             }).catch(() => {});
           });
         });
@@ -2983,6 +3012,14 @@ function loadSectorOfficials(){
     sectorOfficialsPromise = fetch('places/wb_sector_officials.json').then(r => r.ok ? r.json() : null).catch(() => null);
   }
   return sectorOfficialsPromise;
+}
+
+let wbMinistersPromise = null;
+function loadWbMinisters(){
+  if (!wbMinistersPromise){
+    wbMinistersPromise = fetch('places/wb_ministers.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  }
+  return wbMinistersPromise;
 }
 
 function loadTownCouncillors(slug){
