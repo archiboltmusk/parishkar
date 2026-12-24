@@ -51,6 +51,6 @@ test('the record home lists sources as not yet checked and says when nothing is 
     jurisdiction: 'India', type: 'audit', state: 'candidate', documents: 0 }]));
   await page.route('**/rest/v1/rpc/kasa_ev_harms', route => reply(route, []));
   await page.goto('record.html');
-  await expect(page.getByText('No records are published yet')).toBeVisible();
+  await expect(page.getByText('No public records are published yet')).toBeVisible();
   await expect(page.locator('.an-table')).toContainText('Not yet checked');
 });

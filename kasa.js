@@ -2056,7 +2056,7 @@ function renderIndiaCard(el){
   const none = `<span class="k-area-none">${esc(t('in_unmatched'))}</span>`;
   const link = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
   const dname = district?.properties.district || '';
-  document.title = `${dname || sname} — Parishkar`;
+  document.title = `Parishkar ${dname || sname}`;
   const sub = a.level === 'ward' ? t('in_ward_sub', { t: town.properties.name, d: dname, s: sname })
             : a.level === 'town' ? t('in_town_sub', { d: dname, s: sname })
             : a.level === 'ac' ? t('in_ac_sub', { d: dname, s: sname })
@@ -2798,7 +2798,7 @@ function renderWbCard(el){
   const a = state.area;
   const f = areaFeature(), { district, block, gp, town } = a.areas, T = a.level === 'town' ? f.properties : null;
   const _dn = (T?.name || district?.properties.district || '');
-  if (_dn) document.title = /purulia/i.test(_dn) ? 'Purulia has a garbage problem — Parishkar' : `${_dn} — Parishkar`;
+  if (_dn) document.title = /purulia/i.test(_dn) ? 'Purulia has a garbage problem — Parishkar' : `Parishkar ${_dn}`;
   const inside = isDot(f) ? [] : primaries().filter(r => Number.isFinite(r.lat) && inBbox(f.bbox, [r.lng, r.lat]) && pointInPolygon([r.lng, r.lat], f.geometry));
   const fixed = inside.filter(r => r.status === 'resolved').length;
   const verifying = inside.filter(r => r.status === 'claimed').length;
