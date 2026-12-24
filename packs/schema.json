@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Parishkar City/Ward Pack",
+  "description": "Declarative configuration for spinning up any Indian municipality, block, or ward inside Parishkar without cloning HTML/JS.",
+  "type": "object",
+  "required": ["slug", "name", "state", "district_slug", "center", "zoom", "languages", "sla_days"],
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "state": { "type": "string" },
+    "district_slug": { "type": "string" },
+    "ulb_id": { "type": ["string", "null"] },
+    "ac_slug": { "type": ["string", "null"] },
+    "pc_slug": { "type": ["string", "null"] },
+    "mla_file": { "type": "string" },
+    "center": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "zoom": { "type": "number" },
+    "languages": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "boundaries": {
+      "type": "object",
+      "properties": {
+        "wards": { "type": ["string", "null"] },
+        "blocks": { "type": ["string", "null"] },
+        "towns": { "type": ["string", "null"] }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["primary_body", "escalation_body"],
+        "properties": {
+          "primary_body": { "type": "string" },
+          "escalation_body": { "type": "string" }
+        }
+      }
+    },
+    "sla_days": {
+      "type": "object",
+      "properties": {
+        "garbage": { "type": "integer", "minimum": 1 },
+        "drain": { "type": "integer", "minimum": 1 },
+        "road": { "type": "integer", "minimum": 1 },
+        "water": { "type": "integer", "minimum": 1 },
+        "streetlight": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "seasonal_anchors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "months"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "months": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 12 } }
+        }
+      }
+    }
+  }
+}

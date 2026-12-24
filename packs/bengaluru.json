@@ -1,0 +1,36 @@
+{
+  "slug": "bengaluru",
+  "name": "Bengaluru",
+  "state": "karnataka",
+  "district_slug": "bengaluru-urban",
+  "ulb_id": "bbmp",
+  "ac_slug": null,
+  "pc_slug": "bangalore-central",
+  "mla_file": "places/mla/karnataka.json",
+  "center": [12.9716, 77.5946],
+  "zoom": 12,
+  "languages": ["en", "kn"],
+  "boundaries": {
+    "wards": null,
+    "blocks": null,
+    "towns": null
+  },
+  "routing": {
+    "garbage": { "primary_body": "BBMP Solid Waste Management", "escalation_body": "BBMP Chief Commissioner" },
+    "drain": { "primary_body": "BBMP Storm Water Drains (SWD)", "escalation_body": "BBMP Chief Commissioner" },
+    "road": { "primary_body": "BBMP Road Infrastructure", "escalation_body": "BBMP Chief Commissioner" },
+    "water": { "primary_body": "BWSSB", "escalation_body": "Urban Development Dept, Karnataka" },
+    "streetlight": { "primary_body": "BBMP Electrical / BESCOM", "escalation_body": "BESCOM Grievance Cell" }
+  },
+  "sla_days": {
+    "garbage": 2,
+    "drain": 5,
+    "road": 10,
+    "water": 3,
+    "streetlight": 4
+  },
+  "seasonal_anchors": [
+    { "id": "monsoon-flooding", "label": "Monsoon Flooding & SWD Audit", "months": [6, 7, 8, 9, 10] },
+    { "id": "summer-water", "label": "Summer Water & Borewell Log", "months": [3, 4, 5] }
+  ]
+}
