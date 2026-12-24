@@ -53,7 +53,16 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
     }
   } catch (e) {}
 
-  // Live recent-activity strip (latest 5 public events)
+  // Live recent-activity strip (scoped to active city — never leak Purulia cases under Kolkata/etc.)
+  const _actTitle = String(document.title || '');
+  const _actIsOtherCity = _actTitle && !/purulia/i.test(_actTitle) && / in numbers/i.test(_actTitle);
+  const _actCityName = _actIsOtherCity ? _actTitle.split(' in numbers')[0].trim() : '';
+  const _actSub = document.querySelector('#an-activity-card .an-card-sub');
+  if (_actSub && _actCityName) _actSub.textContent = `Most recent updates from the public record across ${_actCityName}.`;
+  if (_actIsOtherCity) {
+    const box = document.getElementById('an-activity');
+    if (box) box.innerHTML = `<div class="an-empty">No recent events recorded in ${esc(_actCityName)} yet.</div>`;
+  } else
   sb.from('kasa_public_events')
     .select('report_id,kind,created_at')
     .order('created_at', { ascending: false })

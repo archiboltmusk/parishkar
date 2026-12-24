@@ -1821,17 +1821,50 @@ function addPlaceLayers(slug){
   // A near-invisible fill makes each ward tappable; the selected one is shaded like Purulia's.
   mainMap.addLayer({ id: 'place-' + slug + '-fill', type: 'fill', source: 'place-' + slug,
     paint: { 'fill-color': '#8A8178', 'fill-opacity': .035 } }, 'clusters');
+  mainMap.addLayer({ id: 'place-' + slug + '-hover', type: 'fill', source: 'place-' + slug, filter: ['==', ['get', 'ward'], -1],
+    paint: { 'fill-color': '#dc2626', 'fill-opacity': .14 } }, 'clusters');
   mainMap.addLayer({ id: 'place-' + slug + '-selected', type: 'fill', source: 'place-' + slug, filter: ['==', ['get', 'ward'], -1],
-    paint: { 'fill-color': '#8A8178', 'fill-opacity': .14 } }, 'clusters');
+    paint: { 'fill-color': '#8A8178', 'fill-opacity': .16 } }, 'clusters');
+  mainMap.addLayer({ id: 'place-' + slug + '-line', type: 'line', source: 'place-' + slug,
+    paint: { 'line-color': '#DD3333', 'line-opacity': .45, 'line-width': 1, ...(provisional ? { 'line-dasharray': [3, 2] } : {}) } }, 'clusters');
+  mainMap.addLayer({ id: 'place-' + slug + '-hover-line', type: 'line', source: 'place-' + slug, filter: ['==', ['get', 'ward'], -1],
+    paint: { 'line-color': '#b91c1c', 'line-width': 2.2 } }, 'clusters');
+  let _lastHover = null;
+  mainMap.on('mousemove', 'place-' + slug + '-fill', e => {
+    const rawW = e.features?.[0]?.properties?.ward ?? e.features?.[0]?.properties?.ward_no;
+    const n = Number(rawW);
+    if (!Number.isFinite(n)) return;
+    mainMap.getCanvas().style.cursor = 'pointer';
+    if (_lastHover !== n) {
+      _lastHover = n;
+      mainMap.setFilter('place-' + slug + '-hover', ['==', ['get', 'ward'], n]);
+      mainMap.setFilter('place-' + slug + '-hover-line', ['==', ['get', 'ward'], n]);
+      const card = document.getElementById('k-ward-card');
+      if (card && state.selectedWard == null && !document.body.classList.contains('k-sheet-open')) {
+        const wReports = (state.reports || []).filter(r => r.place === slug && Number(r.placeWard) === n);
+        const wOpen = wReports.filter(isUnresolved).length;
+        card.innerHTML = `<div class="k-wc-head"><b>Ward ${n}</b></div><div class="k-wc-councillor">${esc(p.name)}</div><div class="k-wc-stats"><span class="k-wc-open">${wOpen} unresolved</span><span>${wReports.length} reported</span></div>`;
+        card.hidden = false;
+      }
+    }
+  });
+  mainMap.on('mouseleave', 'place-' + slug + '-fill', () => {
+    mainMap.getCanvas().style.cursor = '';
+    if (_lastHover != null) {
+      _lastHover = null;
+      mainMap.setFilter('place-' + slug + '-hover', ['==', ['get', 'ward'], -1]);
+      mainMap.setFilter('place-' + slug + '-hover-line', ['==', ['get', 'ward'], -1]);
+      const card = document.getElementById('k-ward-card');
+      if (card && state.selectedWard == null) card.hidden = true;
+    }
+  });
   mainMap.on('click', 'place-' + slug + '-fill', e => {
     if (e.defaultPrevented) return;
     selectWard(Number(e.features[0].properties.ward), slug);
   });
-  mainMap.addLayer({ id: 'place-' + slug + '-line', type: 'line', source: 'place-' + slug,
-    paint: { 'line-color': '#DD3333', 'line-opacity': .45, 'line-width': 1, ...(provisional ? { 'line-dasharray': [3, 2] } : {}) } }, 'clusters');
-  mainMap.addLayer({ id: 'place-' + slug + '-label', type: 'symbol', source: 'place-' + slug, minzoom: 13,
-    layout: { 'text-field': ['to-string', ['get', 'ward']], 'text-size': 11, 'text-font': ['Noto Sans Regular'] },
-    paint: { 'text-color': '#DD3333', 'text-opacity': LABEL_OP(.7), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
+  mainMap.addLayer({ id: 'place-' + slug + '-label', type: 'symbol', source: 'place-' + slug, minzoom: 11.2,
+    layout: { 'text-field': ['to-string', ['coalesce', ['get', 'ward'], ['get', 'ward_no']]], 'text-size': 11.5, 'text-font': ['Noto Sans Regular'], 'text-allow-overlap': false },
+    paint: { 'text-color': '#b91c1c', 'text-opacity': LABEL_OP(.85), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
 }
 
 /* All West Bengal: district outlines always; each district's blocks and gram panchayats
@@ -3509,10 +3542,14 @@ function statusChip(r){
 function syncRailPlace(){
   const cur = window.KasaPlaces?.current || '';
   const isPurulia = !cur || cur === 'purulia' || cur === 'district:purulia';
+  const pObj = !isPurulia && window.KasaPlaces?.bySlug ? window.KasaPlaces.bySlug(cur) : null;
+  if (!isPurulia && pObj?.name) {
+    document.title = pObj.name + ' — Parishkar';
+  }
   document.querySelectorAll('.k-nav-links [data-side="leaderboard"], .k-nav-links a[href="ward.html"]').forEach(el => {
     el.classList.toggle('is-place-dim', !isPurulia);
     el.setAttribute('data-place-badge', '');
-    el.title = isPurulia ? 'Ward Leaderboard' : 'Ward Leaderboard (Purulia data)';
+    el.title = isPurulia ? 'Ward Leaderboard' : (pObj?.name ? pObj.name + ' Wards' : 'Ward Leaderboard');
   });
 }
 
@@ -3521,8 +3558,10 @@ function updateStats(){
   const open = all.filter(isUnresolved).length;
   const verified = all.filter(r => r.status === 'resolved' && r.resolution !== 'legacy_unverified').length;
   const fake = all.reduce((n, r) => n + r.rejectedClaims, 0);
+  const curPlace = window.KasaPlaces?.current || '';
+  const isHomeCity = !curPlace || curPlace === 'purulia' || curPlace === 'district:purulia';
   const allMap = primaries();
-  const showAll = all.length === 0 && allMap.length > 0;
+  const showAll = isHomeCity && all.length === 0 && allMap.length > 0;
   const pillAll = showAll ? allMap : all;
   const pillOpen = showAll ? allMap.filter(isUnresolved).length : open;
   countUp('k-pill-active', pillOpen);
@@ -8893,7 +8932,17 @@ init();
   function renderCommunities(){
     drawer.classList.remove('k-side-wide');
     document.body.classList.remove('k-side-lb-open');
+    const curSlug = window.KasaPlaces?.current || '';
+    const isHome = !curSlug || curSlug === 'purulia' || curSlug === 'district:purulia';
+    const curObj = !isHome && window.KasaPlaces?.bySlug ? window.KasaPlaces.bySlug(curSlug) : null;
+    const curName = curObj?.name || (curSlug ? curSlug.replace(/^district:/, '').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : 'Purulia');
     titleEl.textContent = 'Volunteer Communities';
+    if (!isHome) {
+      subEl.textContent = `Groups cleaning up ${curName}`;
+      bodyEl.innerHTML = `<div class="k-sd-card"><div class="k-sd-name">No communities registered in ${esc(curName)} yet</div><div class="k-sd-meta">${esc(curName)}</div><p class="k-sd-desc">Volunteer groups listed on the home pack belong to Purulia. Register the first local cleanup or civic group for ${esc(curName)}.</p><div class="k-sd-links"><a href="communities.html">All communities</a><a href="analytics.html?place=${encodeURIComponent(curSlug)}">Analytics</a></div></div>`;
+      footEl.innerHTML = `<a class="k-side-cta" href="communities.html#register">+ Register your community</a>`;
+      return;
+    }
     subEl.textContent = 'Groups cleaning up Purulia';
     bodyEl.innerHTML = [
       {
@@ -8989,6 +9038,19 @@ init();
   let lbMode = 'all';
   let lastSideTrigger = null;
   function renderLeaderboard(){
+    const curSlug = window.KasaPlaces?.current || '';
+    const isHome = !curSlug || curSlug === 'purulia' || curSlug === 'district:purulia';
+    if (!isHome) {
+      const curObj = window.KasaPlaces?.bySlug ? window.KasaPlaces.bySlug(curSlug) : null;
+      const curName = curObj?.name || curSlug.replace(/^district:/, '').replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      drawer.classList.remove('k-side-wide');
+      document.body.classList.remove('k-side-lb-open');
+      titleEl.textContent = `${curName} Wards`;
+      subEl.textContent = `Ward rankings for ${curName}`;
+      bodyEl.innerHTML = `<div class="k-sd-card"><div class="k-sd-name">Ward leaderboard not populated for ${esc(curName)} yet</div><div class="k-sd-meta">${esc(curName)}</div><p class="k-sd-desc">Councillor and ward-scorecard rankings are currently live for Purulia. Hover any ward on the ${esc(curName)} map to inspect its number, or report the first civic issue in your ward.</p><div class="k-sd-links"><a href="analytics.html?place=${encodeURIComponent(curSlug)}">${esc(curName)} Analytics</a><a href="kasa.html?pack=purulia">View Purulia pack</a></div></div>`;
+      footEl.innerHTML = `<a class="k-side-cta" href="analytics.html?place=${encodeURIComponent(curSlug)}">Open ${esc(curName)} analytics →</a>`;
+      return;
+    }
     drawer.classList.add('k-side-wide');
     document.body.classList.add('k-side-lb-open');
     titleEl.textContent = 'Ward Leaderboard';
