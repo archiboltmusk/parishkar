@@ -61,4 +61,11 @@ assert.ok(js.includes('function copyWhatsAppSummary('), 'Missing WhatsApp summar
 assert.ok(css.includes('html[data-theme="dark"] #kl-map'), 'Missing dark-mode basemap filter in kolkata.css');
 assert.ok(kasaJs.includes('Open Kolkata Hub →'), 'kasa.js non-home leaderboard should link to kolkata.html');
 
+
+assert.ok(html.includes('id="sec-br-compare"'), 'Missing Borough comparison table in kolkata.html');
+assert.ok(html.includes('id="kl-appeal-modal"'), 'Missing RTI 30-day First Appeal modal in kolkata.html');
+assert.ok(js.includes('function renderBoroughCompare('), 'Missing renderBoroughCompare in kolkata.js');
+assert.ok(js.includes('function openAppealModal('), 'Missing openAppealModal in kolkata.js');
+assert.ok(js.includes('AGENCIES_BN'), 'Missing Bengali agency translations in kolkata.js');
+
 console.log('kolkata-hub tests passed');

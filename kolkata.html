@@ -85,6 +85,7 @@
     <a href="#sec-helplines">Helplines</a>
     <a href="#sec-exec">KMC Executives</a>
     <a href="#sec-boroughs">Borough SPIOs (16)</a>
+    <a href="#sec-br-compare" data-i18n="nav_compare">Borough Compare</a>
     <a href="#sec-reps">MPs &amp; MLAs</a>
     <a href="#sec-wards">All 144 Wards</a>
     <a href="#sec-agencies" data-i18n="nav_agencies">Who Fixes What</a>
@@ -155,6 +156,29 @@
       </table>
     </div>
     <p class="kl-note">Borough XVI (Joka, Wards 142–144) is not yet listed on the KMC RTI SPIO table scraped for this dataset. Official borough office details are linked in the source header above.</p>
+  </section>
+
+  <section class="kl-box" id="sec-br-compare">
+    <div class="kl-h-row">
+      <h2 class="kl-h" data-i18n="compare_h">Borough-to-Borough Comparison (I–XVI)</h2>
+      <span class="kl-meta-note" data-i18n="compare_note">Computed live from 144 ward records — rankings stay gated until 10 reports / 3 wards</span>
+    </div>
+    <div class="kl-table-wrap">
+      <table class="kl-table" aria-label="Kolkata Borough Comparison Table">
+        <thead>
+          <tr>
+            <th data-i18n="th_borough">Borough</th>
+            <th data-i18n="th_wards">Wards</th>
+            <th data-i18n="th_parties">Party Split</th>
+            <th data-i18n="th_spio">SPIO Status</th>
+            <th data-i18n="th_action">Action</th>
+          </tr>
+        </thead>
+        <tbody id="kl-br-compare-body">
+          <tr><td colspan="5">Loading borough comparison…</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="kl-box" id="sec-reps">
@@ -295,6 +319,20 @@
     <a href="open-data.html">Open Data</a>
   </div>
 </main>
+
+<div class="kl-modal-backdrop" id="kl-appeal-modal" hidden role="dialog" aria-modal="true" aria-labelledby="kl-appeal-title">
+  <div class="kl-modal">
+    <div class="kl-modal-head">
+      <h3 id="kl-appeal-title" data-i18n="appeal_title">RTI 30-Day First Appeal Draft (Section 19(1))</h3>
+      <button type="button" class="kl-tbl-btn" id="kl-appeal-close" aria-label="Close modal">Close</button>
+    </div>
+    <pre class="kl-modal-pre" id="kl-appeal-text"></pre>
+    <div class="kl-ins-actions">
+      <button type="button" class="kl-copy-btn" id="kl-appeal-copy">Copy Letter</button>
+      <button type="button" id="kl-appeal-print">Print</button>
+    </div>
+  </div>
+</div>
 
 <script type="module" src="maplibre-global.mjs"></script>
 <script src="kolkata.js" defer></script>

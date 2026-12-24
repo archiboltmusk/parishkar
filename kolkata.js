@@ -35,6 +35,7 @@
     boroughFilter: 'ALL',
     partyFilter: 'ALL',
     acFilter: 'ALL',
+    lang: 'en',
     query: '',
     map: null,
     popup: null,
@@ -257,10 +258,12 @@
       <button type="button" id="kl-mw-show">Show on map</button>
       <a class="is-pri" href="kasa.html?place=kolkata#report">Report</a>
       <a href="${esc(buildRtiUrl(wNum, w))}">Draft RTI</a>
+      <button type="button" id="kl-mw-appeal">30-Day Appeal</button>
       ${br?.phone ? `<a href="tel:${esc(cleanTel(br.phone))}">Call SPIO</a>` : ''}
       <button type="button" id="kl-mw-clear">Unpin</button>
     `;
     document.getElementById('kl-mw-show')?.addEventListener('click', () => focusWardOnMap(wNum));
+    document.getElementById('kl-mw-appeal')?.addEventListener('click', () => openAppealModal(wNum));
     document.getElementById('kl-mw-clear')?.addEventListener('click', () => toggleSavedWard(wNum));
     wrap.hidden = false;
   }
@@ -366,6 +369,7 @@
     if (br?.phone) links.push(`<a href="tel:${esc(cleanTel(br.phone))}">Call SPIO</a>`);
     if (br?.email) links.push(`<a href="mailto:${esc(br.email)}?subject=${encodeURIComponent('Civic grievance / RTI — KMC Ward ' + wNum)}">Email SPIO</a>`);
     links.push(`<a href="${esc(buildRtiUrl(wNum, w))}">Draft RTI →</a>`);
+    links.push(`<button type="button" id="kl-appeal-btn">30-Day Appeal</button>`);
     links.push(`<button type="button" class="kl-copy-btn" id="kl-copy-ward">Copy link</button>`);
     const isPinned = getSavedWard() === Number(wNum);
     links.push(`<button type="button" class="kl-star-btn" id="kl-star-ward" aria-pressed="${isPinned}">${isPinned ? '★ My Ward' : '☆ Pin Ward'}</button>`);
@@ -375,6 +379,7 @@
     document.getElementById('kl-copy-ward')?.addEventListener('click', e => copyWardLink(wNum, e.currentTarget));
     document.getElementById('kl-star-ward')?.addEventListener('click', () => toggleSavedWard(wNum));
     document.getElementById('kl-wa-ward')?.addEventListener('click', e => copyWhatsAppSummary(wNum, e.currentTarget));
+    document.getElementById('kl-appeal-btn')?.addEventListener('click', () => openAppealModal(wNum));
     document.getElementById('kl-print-ward')?.addEventListener('click', () => window.print());
     document.querySelectorAll('.kl-ward-card').forEach(el => {
       el.classList.toggle('is-selected', Number(el.dataset.ward) === Number(wNum));
@@ -594,6 +599,15 @@
       facts_h: 'Kolkata District Profile',
       agencies_h: 'Who Actually Fixes This? — Kolkata Agency Splitter',
       coverage_h: 'Kolkata Dataset Coverage & Roadmap',
+      nav_compare: 'Borough Compare',
+      compare_h: 'Borough-to-Borough Comparison (I–XVI)',
+      compare_note: 'Computed live from 144 ward records — rankings stay gated until 10 reports / 3 wards',
+      th_borough: 'Borough',
+      th_wards: 'Wards',
+      th_parties: 'Party Split',
+      th_spio: 'SPIO Status',
+      th_action: 'Action',
+      appeal_title: 'RTI 30-Day First Appeal Draft (Section 19(1))',
       search_ph: 'Search ward #, councillor, borough (e.g. VIII), PIN (e.g. 700002), road, or party…'
     },
     bn: {
@@ -613,12 +627,22 @@
       facts_h: 'কলকাতা জেলার তথ্য',
       agencies_h: 'কোন দপ্তর দায়ী? — কলকাতা সংস্থা নির্দেশিকা',
       coverage_h: 'কলকাতা ডেটাসেট কভারেজ ও রোডম্যাপ',
+      nav_compare: 'বরো তুলনা',
+      compare_h: 'বরো ভিত্তিক তুলনা (I–XVI)',
+      compare_note: '১৪৪টি ওয়ার্ড তথ্য থেকে সরাসরি তৈরি — ১০টি রিপোর্ট / ৩টি ওয়ার্ড হলে র‍্যাঙ্কিং চালু হবে',
+      th_borough: 'বরো',
+      th_wards: 'ওয়ার্ড',
+      th_parties: 'দলীয় বিভাজন',
+      th_spio: 'এসপিআইও স্থিতি',
+      th_action: 'পদক্ষেপ',
+      appeal_title: 'আরটিআই ৩০-দিনের প্রথম আপিল খসড়া (ধারা ১৯(১))',
       search_ph: 'ওয়ার্ড নম্বর, কাউন্সিলর, বরো, পিন (যেমন 700002), রাস্তা বা দল খুঁজুন…'
     }
   };
 
   function applyLang(lang){
-    const dict = I18N[lang] || I18N.en;
+    state.lang = lang === 'bn' ? 'bn' : 'en';
+    const dict = I18N[state.lang] || I18N.en;
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const k = el.getAttribute('data-i18n');
       if (dict[k]) el.textContent = dict[k];
@@ -630,7 +654,9 @@
     document.querySelectorAll('.kl-lang-toggle button').forEach(b => {
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     });
-    try { localStorage.setItem('parishkar_kl_lang', lang); } catch {}
+    try { localStorage.setItem('parishkar_kl_lang', state.lang); } catch {}
+    renderAgencies(state.activeAgency || 'ALL');
+    renderBoroughCompare();
   }
 
   /* --- Agency Jurisdiction Splitter --- */
@@ -643,16 +669,28 @@
     { key:'border', label:'Salt Lake & New Town', agency:'BMC / NKDA', desc:'Bidhannagar (Salt Lake) is governed by BMC and New Town / Rajarhat by NKDA. Do not file those ward issues under KMC Borough offices.', action:'Select Bidhannagar / New Town on the Parishkar map.' }
   ];
 
+  const AGENCIES_BN = {
+    civic: { label:'রাস্তা, আবর্জনা, জল ও আলো', desc:'ওয়ার্ডের রাস্তা, দৈনন্দিন আবর্জনা সংগ্রহ, পানীয় জল, পথবাতি, বেআইনি নির্মাণ, নিকাশি এবং জন্ম/মৃত্যু শংসাপত্র।', action:'কল করুন ১৮০০ ৩৪৫ ৩৩৭৫, হোয়াটসঅ্যাপ ৮৩৩৫৯ ৮৮৮৮৮, অথবা বরো এসপিআইও আরটিআই।' },
+    power: { label:'বিদ্যুৎ বিভ্রাট ও ট্রান্সফরমার', desc:'মধ্য, উত্তর ও দক্ষিণ কলকাতার অধিকাংশ এলাকায় CESC বিদ্যুৎ সরবরাহ করে। কিছু প্রান্তিক এলাকায় WBSEDCL কাজ করে।', action:'অভিযোগের আগে আপনার বিদ্যুৎ বিলের শীর্ষে সংস্থার নাম দেখুন।' },
+    arterial: { label:'ফ্লাইওভার, ইএম বাইপাস ও খাল', desc:'বড় রাস্তা (ইএম বাইপাস, ফ্লাইওভার, রিভারফ্রন্ট) ও প্রধান খাল KMDA বা রাজ্য PWD রক্ষণাবেক্ষণ করে।', action:'KMDA বা PWD দপ্তরে আরটিআই / রাজ্য অভিযোগ পোর্টালে আবেদন করুন।' },
+    police: { label:'ট্রাফিক, পার্কিং ও জবরদখল', desc:'বেআইনি পার্কিং, ফুটপাত দখল, শব্দদূষণ ও খারাপ ট্রাফিক সিগন্যাল স্থানীয় থানা বা ট্রাফিক গার্ডের অধীন।', action:'সংশ্লিষ্ট কলকাতা পুলিশ থানায় অভিযোগ জানান বা জরুরি প্রয়োজনে ১১২ ডায়াল করুন।' },
+    health: { label:'ভুয়ো ক্লিনিক ও ওষুধ আইন লঙ্ঘন', desc:'অনিবন্ধিত ক্লিনিক, যোগ্যতাহীন চিকিৎসা বা অবৈধ ওষুধ বিক্রির ক্ষেত্রে সংবিধিবদ্ধ দপ্তরে অভিযোগ জরুরি।', action:'আনুষ্ঠানিক অভিযোগপত্র তৈরি করতে Parishkar-এর ক্লিনিক ও ডিগ্রি চেক ব্যবহার করুন।', cta:'ক্লিনিক চেক খুলুন →' },
+    border: { label:'সল্টলেক ও নিউ টাউন', desc:'বিধাননগর (সল্টলেক) BMC-এর অধীন এবং নিউ টাউন / রাজারহাট NKDA-এর অধীন — KMC নয়।', action:'Parishkar মানচিত্রে বিধাননগর বা নিউ টাউন নির্বাচন করুন।' }
+  };
+
   function renderAgencies(activeKey = 'ALL'){
     const tabs = document.getElementById('kl-agency-tabs');
     const grid = document.getElementById('kl-agency-grid');
     if (!tabs || !grid) return;
-    tabs.innerHTML = `<button type="button" class="kl-chip" data-ag="ALL" aria-pressed="${activeKey === 'ALL'}">All Agencies</button>` +
-      AGENCIES.map(a => `<button type="button" class="kl-chip" data-ag="${esc(a.key)}" aria-pressed="${activeKey === a.key}">${esc(a.label)}</button>`).join('');
+    state.activeAgency = activeKey;
+    const isBn = state.lang === 'bn';
+    const tx = a => (isBn && AGENCIES_BN[a.key]) ? { ...a, ...AGENCIES_BN[a.key] } : a;
+    tabs.innerHTML = `<button type="button" class="kl-chip" data-ag="ALL" aria-pressed="${activeKey === 'ALL'}">${isBn ? 'সব সংস্থা' : 'All Agencies'}</button>` +
+      AGENCIES.map(a => { const x = tx(a); return `<button type="button" class="kl-chip" data-ag="${esc(a.key)}" aria-pressed="${activeKey === a.key}">${esc(x.label)}</button>`; }).join('');
     tabs.querySelectorAll('[data-ag]').forEach(btn => {
       btn.addEventListener('click', () => renderAgencies(btn.dataset.ag));
     });
-    const list = activeKey === 'ALL' ? AGENCIES : AGENCIES.filter(a => a.key === activeKey);
+    const list = (activeKey === 'ALL' ? AGENCIES : AGENCIES.filter(a => a.key === activeKey)).map(tx);
     grid.innerHTML = list.map(a => `<div class="kl-card">
       <div class="kl-card-role">${esc(a.agency)}</div>
       <div class="kl-card-name">${esc(a.label)}</div>
@@ -807,6 +845,80 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  function renderBoroughCompare(){
+    const tbody = document.getElementById('kl-br-compare-body');
+    if (!tbody || !Object.keys(state.wards || {}).length) return;
+    const isBn = state.lang === 'bn';
+    tbody.innerHTML = BOROUGH_ORDER.map(b => {
+      const ws = Object.values(state.wards).filter(w => w.borough === b);
+      const pc = {};
+      for (const w of ws){
+        const k = w.party || 'Unknown';
+        const short = k === 'Trinamool Congress' ? 'TMC' : k === 'Indian National Congress' ? 'INC' : k === 'Communist Party of India (Marxist)' ? 'CPI(M)' : k === 'Communist Party of India' ? 'CPI' : k === 'Independent' ? 'IND' : k;
+        pc[short] = (pc[short] || 0) + 1;
+      }
+      const splitStr = Object.entries(pc).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${k}: ${v}`).join(' · ');
+      const hasSpio = Boolean(state.boroughs[b]);
+      const badge = hasSpio
+        ? `<span class="kl-badge is-live">${isBn ? 'যাচাইকৃত' : 'Verified'}</span>`
+        : `<span class="kl-badge is-pending">${isBn ? 'অপেক্ষমাণ' : 'Pending'}</span>`;
+      const swatch = `<span class="kl-party-dot" style="background:${BOROUGH_COLORS[b] || '#64748b'}"></span>`;
+      return `<tr>
+        <td><strong>${swatch}${isBn ? 'বরো' : 'Borough'} ${esc(b)}</strong></td>
+        <td>${ws.length}</td>
+        <td>${esc(splitStr || '—')}</td>
+        <td>${badge}</td>
+        <td><button type="button" class="kl-tbl-btn" data-jump-br="${esc(b)}">${isBn ? 'ওয়ার্ড দেখুন' : 'Filter wards'}</button></td>
+      </tr>`;
+    }).join('');
+    tbody.querySelectorAll('[data-jump-br]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const b = btn.dataset.jumpBr;
+        state.boroughFilter = b;
+        document.querySelectorAll('#kl-borough-chips [data-borough]').forEach(c => {
+          c.setAttribute('aria-pressed', String(c.dataset.borough === b));
+        });
+        renderWardGrid();
+        document.getElementById('sec-wards')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
+  function openAppealModal(wNum){
+    const modal = document.getElementById('kl-appeal-modal');
+    const pre = document.getElementById('kl-appeal-text');
+    if (!modal || !pre) return;
+    const w = state.wards[String(wNum)] || {};
+    const br = state.boroughs[w.borough] || {};
+    const ac = state.wardAc?.get(Number(wNum));
+    const today = new Date().toISOString().slice(0, 10);
+    const letter = [
+      `Date: ${today}`,
+      ``,
+      `To,`,
+      `The First Appellate Authority (FAA),`,
+      `Kolkata Municipal Corporation — Borough ${w.borough || '[Borough]'}`,
+      br.office ? br.office : '5, S.N. Banerjee Road, Kolkata 700 013',
+      ``,
+      `Subject: First Appeal under Section 19(1) of the Right to Information Act, 2005`,
+      `Ref: Original RTI Application dated [DD-MM-YYYY] (Ref No.: [Insert Ref / Postal Receipt])`,
+      ``,
+      `Sir / Madam,`,
+      ``,
+      `1. I filed an RTI application on [DD-MM-YYYY] addressed to the State Public Information Officer (SPIO)${br.name ? ` — ${br.name}, ${br.role || 'Ex. Engr. (Civil) / SPIO'}` : ''}${br.email ? ` (${br.email})` : ''} regarding KMC Ward ${wNum}${ac?.acInfo ? ` (AC ${ac.acNum} ${ac.acInfo.name})` : ''}.`,
+      `2. The statutory 30-day period under Section 7(1) of the RTI Act, 2005 has elapsed without receipt of a complete reply / information.`,
+      `3. Grounds for Appeal: Deemed refusal / failure to furnish requested information within the statutory time limit.`,
+      `4. Prayer: Kindly direct the concerned SPIO to supply the complete requested information free of cost under Section 7(6) of the Act, and pass an appropriate speaking order within 30 days (extendable to 45 days with recorded reasons).`,
+      ``,
+      `Appellant Name: [Your Full Name]`,
+      `Address: [Your Address & PIN]`,
+      `Phone / Email: [Optional Contact]`,
+      `Enclosures: Copy of original RTI application and proof of dispatch / fee payment.`
+    ].join('\n');
+    pre.textContent = letter;
+    modal.hidden = false;
+  }
+
   async function boot(){
     const searchEl = document.getElementById('kl-ward-q');
     document.getElementById('kl-near-me')?.addEventListener('click', e => findMyWard(e.currentTarget));
@@ -833,6 +945,21 @@
       const savedLang = localStorage.getItem('parishkar_kl_lang');
       if (savedLang === 'bn' || savedLang === 'en') applyLang(savedLang);
     } catch {}
+    const apModal = document.getElementById('kl-appeal-modal');
+    document.getElementById('kl-appeal-close')?.addEventListener('click', () => { if (apModal) apModal.hidden = true; });
+    apModal?.addEventListener('click', e => { if (e.target === apModal) apModal.hidden = true; });
+    document.getElementById('kl-appeal-print')?.addEventListener('click', () => window.print());
+    document.getElementById('kl-appeal-copy')?.addEventListener('click', e => {
+      const txt = document.getElementById('kl-appeal-text')?.textContent || '';
+      const btn = e.currentTarget;
+      const done = () => { const p = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = p; }, 1400); };
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done).catch(() => {});
+      else done();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && apModal && !apModal.hidden) apModal.hidden = true;
+    });
+
     renderAgencies('ALL');
     loadLiveKolkataCount();
 
@@ -858,6 +985,7 @@
       }
       renderHelplines(state.helplines);
       renderBoroughTable();
+      renderBoroughCompare();
       renderPartyBreakdown();
       if (geo.status === 'fulfilled'){
         state.geo = geo.value;

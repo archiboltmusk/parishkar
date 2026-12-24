@@ -724,3 +724,65 @@ html[data-theme="dark"] #kl-map .maplibregl-canvas{
   border-color: #d97706 !important;
   color: #b45309 !important;
 }
+
+/* RTI 30-Day First Appeal Modal */
+.kl-modal-backdrop{
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, .55);
+}
+.kl-modal-backdrop[hidden]{ display: none; }
+.kl-modal{
+  width: min(680px, 100%);
+  max-height: 88vh;
+  overflow: auto;
+  border-radius: 16px;
+  border: 1px solid var(--line, #cbd5e1);
+  background: var(--surface, #fff);
+  color: var(--ink, #0f172a);
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+}
+.kl-modal-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .75rem;
+}
+.kl-modal-head h3{
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.kl-modal-pre{
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .78rem;
+  line-height: 1.5;
+  background: var(--bg, #f8fafc);
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 12px;
+  padding: .85rem .95rem;
+  margin: 0 0 .85rem;
+}
+.kl-tbl-btn{
+  font-size: .74rem;
+  font-weight: 700;
+  padding: .24rem .58rem;
+  border-radius: 999px;
+  border: 1px solid var(--line, #cbd5e1);
+  background: var(--surface, #fff);
+  color: var(--ink, #0f172a);
+  cursor: pointer;
+}
+.kl-tbl-btn:hover{
+  border-color: var(--accent, #dc2626);
+  color: var(--accent, #dc2626);
+}
