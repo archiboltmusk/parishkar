@@ -95,6 +95,16 @@
   .pr-rti{background:transparent;border:1px solid var(--pk-border,var(--border));border-radius:999px;color:var(--text-hi);padding:.35rem .8rem;font-family:var(--mono);font-size:10.5px;cursor:pointer;transition:border-color .15s,color .15s;}
   .pr-rti:hover{border-color:var(--pk-accent);color:var(--pk-accent);}
   .pr-rti:focus-visible{outline:3px solid #DC2626;outline-offset:2px;}
+  .pr-ev.is-unverified{color:#9a3412;border-color:rgba(234,88,12,.45);background:rgba(234,88,12,.1);}
+  :root[data-theme="dark"] .pr-ev.is-unverified{color:#fdba74;border-color:rgba(251,146,60,.45);background:rgba(251,146,60,.14);}
+  .pr-fresh{display:inline-block;margin-left:.35rem;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;padding:.05rem .4rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));color:var(--text-lo);}
+  .pr-fresh.is-warn{color:#9a3412;border-color:rgba(234,88,12,.4);background:rgba(234,88,12,.08);}
+  .pr-fresh.is-ok{color:#15803d;border-color:rgba(21,128,61,.35);background:rgba(21,128,61,.07);}
+  :root[data-theme="dark"] .pr-fresh.is-warn{color:#fdba74;border-color:rgba(251,146,60,.4);}
+  :root[data-theme="dark"] .pr-fresh.is-ok{color:#86efac;border-color:rgba(134,239,172,.35);}
+  .pr-lang-tag{display:inline-block;margin-right:.35rem;font-family:var(--mono);font-size:9.5px;padding:.05rem .35rem;border-radius:4px;border:1px solid var(--pk-border,var(--border));color:var(--text-lo);vertical-align:middle;}
+  .pr-rti-box{margin-top:.6rem;border:1px solid var(--pk-border,var(--border));border-radius:10px;background:var(--pk-surface,rgba(var(--cream-rgb),.03));padding:.6rem .7rem;}
+  .pr-rti-box textarea{width:100%;min-height:170px;font-family:var(--mono);font-size:11.5px;line-height:1.45;background:var(--pk-surface-2,transparent);color:var(--text-hi);border:1px solid var(--pk-border,var(--border));border-radius:8px;padding:.5rem;}
   .pr-news{margin-top:.6rem;padding-top:.5rem;border-top:1px dashed var(--pk-border,var(--border));font-size:.84rem;}
   .pr-news a{display:block;color:var(--text-md);margin-top:.25rem;}
   .pr-news a:hover{color:var(--pk-accent);}
