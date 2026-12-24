@@ -2107,12 +2107,22 @@ function renderIndiaCard(el){
     <div class="k-area-crumbs">${crumbsDedup.map(c => crumb(c.lvl, c.g)).join('<span aria-hidden="true">›</span>')}</div>
     <div class="k-ward-title">${esc(areaName(f))}</div>
     <div class="k-ward-sub">${esc(sub)}</div>
+    ${(() => {
+      if (isDot(f)) return '';
+      const inside = primaries().filter(r => Number.isFinite(r.lat) && inBbox(f.bbox, [r.lng, r.lat]) && pointInPolygon([r.lng, r.lat], f.geometry));
+      if (!inside.length) return `<div class="k-ward-empty">${esc(t('ar_no_reports'))}</div>`;
+      const fixed = inside.filter(r => r.status === 'resolved').length;
+      const verifying = inside.filter(r => r.status === 'claimed').length;
+      const open = inside.length - fixed - verifying;
+      return `<div class="k-area-spark" role="img" aria-label="${esc(`${open} unresolved, ${verifying} verifying, ${fixed} fixed`)}"><i class="is-open" style="width:${(open / inside.length * 100).toFixed(1)}%"></i><i class="is-verify" style="width:${(verifying / inside.length * 100).toFixed(1)}%"></i><i class="is-fixed" style="width:${(fixed / inside.length * 100).toFixed(1)}%"></i></div><div class="k-ward-nums"><span>${esc(t('wc_reported', { n: inside.length }))}</span><span class="k-red">${esc(t('wc_open', { n: open }))}</span>${verifying ? `<span class="k-amber">${verifying} verifying</span>` : ''}<span class="k-green">${esc(t('wc_fixed', { n: fixed }))}</span></div>`;
+    })()}
     <div class="k-area-leaders">
       ${a.level === 'state' ? `<div data-in-exec-slot>${execHtml}</div>` : ''}
       ${reps}
     </div>
     <div class="k-ward-actions k-area-actions">
-      <button type="button" class="k-area-btn k-area-btn-secondary" data-area-share style="flex:1">${esc(t('ar_share'))}</button>
+      <button type="button" class="k-area-btn k-area-btn-primary" data-area-report>Report here</button>
+      <button type="button" class="k-area-btn k-area-btn-secondary" data-area-share>${esc(t('ar_share'))}</button>
     </div>
     <details class="k-area-more">
       <summary>${esc(t('ar_more'))}</summary>
@@ -2318,6 +2328,58 @@ function renderAreaCard(){
   records.addEventListener('toggle', () => {
     if (records.open && !content.childElementCount) intelligence?.evidence(a.india ? null : a.areas?.district?.properties?.slug, content);
   });
+  if (a.india){
+    const inStateName = a.areas?.state?.properties?.state || '';
+    const inDistName = a.areas?.district?.properties?.district || '';
+    if (inStateName){
+      const inDet = document.createElement('details');
+      inDet.className = 'k-area-more k-area-wbcs';
+      const inSum = document.createElement('summary');
+      inSum.textContent = inDistName ? `District Collector & IAS (${inDistName})` : `Serving IAS & IPS (${inStateName})`;
+      const inBody = document.createElement('div');
+      inBody.className = 'k-wbcs-wrap';
+      inBody.innerHTML = '<div class="k-counc-empty">Loading DoPT IAS posting registry…</div>';
+      inDet.append(inSum, inBody);
+      records.before(inDet);
+      let inLoaded = false;
+      inDet.addEventListener('toggle', () => {
+        if (!inDet.open || inLoaded) return;
+        inLoaded = true;
+        (window.__parishkarCadrePromise ||= fetch('places/in/ias_ips_officers.json').then(r => r.ok ? r.json() : null).catch(() => null)).then(data => {
+          if (!inDet.isConnected) return;
+          const all = data?.officers || [];
+          const normS = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+          const sn = normS(inStateName);
+          const dn = normS(inDistName);
+          const stateMatch = all.filter(o => {
+            const os = normS(o.state);
+            return os === sn || os.includes(sn) || sn.includes(os);
+          });
+          let matches = dn ? stateMatch.filter(o => {
+            const hay = normS(`${o.district || ''} ${o.placeOfPosting || ''} ${o.designation || ''}`);
+            return hay.includes(dn);
+          }) : stateMatch;
+          const rank = o => /collector|district magistrate|deputy commissioner/i.test(`${o.designation || ''} ${o.placeOfPosting || ''}`) ? 0 : o.service === 'IPS' ? 1 : 2;
+          matches.sort((x, y) => rank(x) - rank(y));
+          if (!matches.length) matches = stateMatch.filter(o => rank(o) === 0);
+          const shown = matches.slice(0, 12);
+          if (!shown.length){
+            inBody.innerHTML = `<div class="k-counc-empty">No matching IAS/IPS posting indexed yet. <a href="cadre.html">Browse all ${all.length.toLocaleString()} officers →</a></div>`;
+            return;
+          }
+          inBody.innerHTML = `<div class="k-wbcs-list">${shown.map(o => `<div class="k-wbcs-row">
+            <div class="k-wbcs-top"><b>${esc(o.name)}</b><span class="k-wbcs-cadre ${o.service === 'IAS' ? 'is-ias' : 'is-wbcs'}">${esc(o.service)}${o.batch ? ' ' + esc(o.batch) : ''}</span></div>
+            <div class="k-wbcs-desig">${esc(o.designation || '')}</div>
+            ${o.placeOfPosting ? `<div class="k-wbcs-office"><b>Posted at:</b> ${esc(o.placeOfPosting)}</div>` : ''}
+            <div class="k-counc-actions k-wbcs-actions">
+              ${o.verifiedDate ? `<span style="font-size:.72rem;color:var(--text-lo);">Since ${esc(o.verifiedDate)}</span>` : ''}
+              ${o.sourceUrl ? `<a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a>` : ''}
+            </div>
+          </div>`).join('')}</div><div class="k-counc-src">DoPT IAS Civil List (2026) &amp; WB official directories · <a href="cadre.html">Browse all ${(data?.summary?.total || all.length).toLocaleString()} officers →</a></div>`;
+        });
+      });
+    }
+  }
   const wbcsDistSlug = !a.india ? (a.areas?.district?.properties?.slug || '') : '';
   if (wbcsDistSlug){
     const wbcsDet = document.createElement('details');
