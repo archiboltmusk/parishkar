@@ -3223,3 +3223,92 @@ html[data-theme="dark"] body[data-app-layout] .k-dd-opt:hover,
 html[data-theme="dark"] body[data-app-layout] .k-dd-opt:focus-visible {
   background: #27272a;
 }
+
+/* --- Unified hover polish: bottom rail expansion, top-bar pills, and list row hover --- */
+@media (min-width: 900px) {
+  body[data-app-layout] .k-nav:hover .k-nav-right,
+  body[data-app-layout] .k-nav:focus-within .k-nav-right {
+    align-items: stretch !important;
+    width: 100% !important;
+  }
+  body[data-app-layout] .k-nav:hover .k-nav-right .k-rail-news,
+  body[data-app-layout] .k-nav:focus-within .k-nav-right .k-rail-news,
+  body[data-app-layout] .k-nav:hover .k-nav-right .k-lang-toggle,
+  body[data-app-layout] .k-nav:focus-within .k-nav-right .k-lang-toggle,
+  body[data-app-layout] .k-nav:hover .k-nav-right .k-rail-x,
+  body[data-app-layout] .k-nav:focus-within .k-nav-right .k-rail-x,
+  body[data-app-layout] .k-nav:hover .k-nav-right .k-nav-more,
+  body[data-app-layout] .k-nav:focus-within .k-nav-right .k-nav-more {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    padding: 0 10px !important;
+    gap: 12px !important;
+    border-radius: 10px !important;
+  }
+  body[data-app-layout] .k-nav .k-nav-right .k-rail-news,
+  body[data-app-layout] .k-nav .k-nav-right .k-lang-toggle,
+  body[data-app-layout] .k-nav .k-nav-right .k-rail-x,
+  body[data-app-layout] .k-nav .k-nav-right .k-nav-more {
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+  body[data-app-layout] .k-nav .k-nav-right .k-rail-news:hover,
+  body[data-app-layout] .k-nav .k-nav-right .k-lang-toggle:hover,
+  body[data-app-layout] .k-nav .k-nav-right .k-rail-x:hover,
+  body[data-app-layout] .k-nav .k-nav-right .k-nav-more:hover {
+    background: #f3f4f6 !important;
+    color: #111827 !important;
+  }
+  html[data-theme="dark"] body[data-app-layout] .k-nav .k-nav-right .k-rail-news:hover,
+  html[data-theme="dark"] body[data-app-layout] .k-nav .k-nav-right .k-lang-toggle:hover,
+  html[data-theme="dark"] body[data-app-layout] .k-nav .k-nav-right .k-rail-x:hover,
+  html[data-theme="dark"] body[data-app-layout] .k-nav .k-nav-right .k-nav-more:hover {
+    background: #27272a !important;
+    color: #f4f4f5 !important;
+  }
+}
+
+/* Smooth hover states for top-bar pills and Map/List toggle */
+body[data-app-layout] .k-filter-toggle,
+body[data-app-layout] .k-nearby-btn,
+body[data-app-layout] .k-track-shortcut,
+body[data-app-layout] .k-view-btn,
+body[data-app-layout] .k-map-pill {
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
+}
+body[data-app-layout] .k-filter-toggle:hover,
+body[data-app-layout] .k-nearby-btn:hover,
+body[data-app-layout] .k-track-shortcut:hover,
+body[data-app-layout] .k-map-pill:hover {
+  background: #f9fafb !important;
+  border-color: rgba(17, 24, 39, 0.22) !important;
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.11) !important;
+}
+body[data-app-layout] .k-view-btn:not(.k-view-active):hover {
+  background: rgba(17, 24, 39, 0.06) !important;
+  color: #111827 !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-filter-toggle:hover,
+html[data-theme="dark"] body[data-app-layout] .k-nearby-btn:hover,
+html[data-theme="dark"] body[data-app-layout] .k-track-shortcut:hover,
+html[data-theme="dark"] body[data-app-layout] .k-map-pill:hover {
+  background: rgba(39, 39, 42, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-view-btn:not(.k-view-active):hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+/* Report list row hover inside the floating right drawer */
+body[data-app-layout] .k-list .k-list-item {
+  transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+body[data-app-layout] .k-list .k-list-item:hover {
+  background: #f8fafc !important;
+  border-color: rgba(17, 24, 39, 0.18) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-list .k-list-item:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
