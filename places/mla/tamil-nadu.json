@@ -3663,8 +3663,8 @@
     "karur": {
       "ac": 135,
       "name": "Karur",
-      "person": "Senthilbalaji V",
-      "party": "DMK",
+      "person": "M. R. Vijayabhaskar",
+      "party": "AIADMK",
       "pcName": "Karur",
       "pcSlug": "karur",
       "mp": "Jothimani",
@@ -3688,7 +3688,9 @@
         "author": "MyNeta / ADR",
         "article": null,
         "source": "myneta"
-      }
+      },
+      "status": "resigned",
+      "resigned": "2026-06-29"
     },
     "krishnarayapuram": {
       "ac": 136,
