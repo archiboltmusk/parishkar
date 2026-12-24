@@ -37,7 +37,7 @@
   .hc-check input{margin-top:2px;accent-color:#DC2626;}
   .hc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;}
   .hc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid var(--border,#D1D5DB);background:var(--bg-surface,#FFFFFF);color:var(--text-primary,#111827);text-decoration:none;}
-  .hc-btn-primary{background:var(--accent-primary,#DC2626);border-color:var(--accent-primary,#DC2626);color:#FFFFFF;}
+  .hc-btn-primary,.hc-btn[data-hlang][aria-pressed="true"]{background:var(--accent-primary,#DC2626);border-color:var(--accent-primary,#DC2626);color:#FFFFFF;}
   .hc-route{border-radius:12px;padding:12px 14px;background:#EFF6FF;border:1px solid #93C5FD;color:#1E3A8A;font-size:12.5px;margin-bottom:12px;}
   .hc-ok{border-radius:12px;padding:10px 12px;background:#F0FDF4;border:1px solid #86EFAC;color:#14532D;font-size:12px;margin-top:8px;}
   .hc-pre{white-space:pre-wrap;background:var(--bg-canvas,#FAFAF7);border:1px solid var(--border,#D1D5DB);border-radius:10px;padding:13px;font-size:12px;line-height:1.5;margin:0;font-family:inherit;max-height:420px;overflow-y:auto;}
@@ -177,6 +177,14 @@
     <section class="hc-card" aria-labelledby="outputHeading">
       <h2 id="outputHeading">Step 3 · Statutory Routing &amp; Ready-to-File Letters</h2>
       <div id="hcRouteBox" class="hc-route"></div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;" class="no-print">
+        <span style="font-size:11.5px;font-weight:700;color:var(--text-secondary,#374151);">Letter Language:</span>
+        <div style="display:inline-flex;gap:5px;" role="group" aria-label="Letter language">
+          <button type="button" class="hc-btn" data-hlang="en" aria-pressed="true" style="padding:4px 10px;font-size:11.5px;">English</button>
+          <button type="button" class="hc-btn" data-hlang="bn" aria-pressed="false" style="padding:4px 10px;font-size:11.5px;">বাংলা</button>
+          <button type="button" class="hc-btn" data-hlang="hi" aria-pressed="false" style="padding:4px 10px;font-size:11.5px;">हिन्दी</button>
+        </div>
+      </div>
       <div class="hc-tabs no-print" role="tablist" aria-label="Letter type">
         <button type="button" class="hc-tab" role="tab" data-htab="complaint" aria-selected="true">Complaint Letter</button>
         <button type="button" class="hc-tab" role="tab" data-htab="rti" aria-selected="false">30-Day RTI Follow-Up</button>
@@ -262,6 +270,16 @@
   var $ = function (id) { return document.getElementById(id); };
   var scrubbedUrl = null;
   var tTimer = null;
+  var letterLang = 'en';
+  try {
+    var savedLang = localStorage.getItem('kasa_lang');
+    if (savedLang === 'en' || savedLang === 'bn' || savedLang === 'hi') letterLang = savedLang;
+  } catch (_) {}
+  function syncLangButtons() {
+    document.querySelectorAll('[data-hlang]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-hlang') === letterLang));
+    });
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -342,60 +360,172 @@
       '<strong>Applicable Law:</strong> ' + esc(r.law) + ' · <strong>SLA:</strong> ' + esc(r.sla) + '<br>' +
       '<a href="' + esc(r.portalHref) + '"' + extAttr + ' style="font-weight:700;color:inherit;text-decoration:underline;">' + esc(r.portalLabel) + '</a>';
 
-    var evLines = d.evidence.length ? d.evidence.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') : '1. [Attach redacted signboard / slip / screenshot evidence]';
+    var evLines = d.evidence.length
+      ? d.evidence.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n')
+      : (letterLang === 'bn'
+        ? '1. [রোগীর ব্যক্তিগত তথ্য ঢাকা সাইনবোর্ড / প্রেসক্রিপশন / স্ক্রিনশট প্রমাণ সংযুক্ত করুন]'
+        : letterLang === 'hi'
+          ? '1. [रोगी की निजी जानकारी ढकी हुई साइनबोर्ड / पर्ची / स्क्रीनशॉट साक्ष्य संलग्न करें]'
+          : '1. [Attach redacted signboard / slip / screenshot evidence]');
     var today = new Date().toISOString().slice(0, 10);
-    var complaint = [
-      'To,',
-      r.authority + ',',
-      d.district + ', ' + d.state,
-      '',
-      'Copy to: ' + r.copyTo,
-      'Date: ' + today,
-      'Subject: Request for statutory verification of healthcare establishment / practitioner credentials (' + d.district + ')',
-      '',
-      'Sir / Madam,',
-      '',
-      'I respectfully request a statutory verification under ' + r.law + ' regarding the following observation made on ' + d.date + ':',
-      '',
-      '- Establishment / Listing: ' + d.clinic,
-      '- Location: ' + d.district + ', ' + d.state,
-      '- Registration # displayed: ' + d.regNo,
-      '- Official register check (UPIR / IMR): ' + d.upirStatus,
-      '- Factual observation: ' + d.facts,
-      '',
-      'Supporting Evidence (patient personal details redacted where applicable):',
-      evLines,
-      '',
-      'This submission records observable facts solely to request official verification and does not make any legal allegation. Kindly verify registration status, inspect compliance with applicable clinical/drug/advertising rules, and intimate the action taken.',
-      '',
-      'Yours faithfully,',
-      '[Your Full Name]',
-      '[Your Postal Address / Contact — optional where anonymous grievance rules permit]'
-    ].join('\n');
-
-    var rti = [
-      'To,',
-      'The State Public Information Officer (SPIO / PIO),',
-      r.authority + ', ' + d.district + ', ' + d.state,
-      '',
-      'Date: ' + today,
-      'Subject: Application under Section 6(1) of the RTI Act, 2005 — Status of verification request dated ' + d.date,
-      '',
-      'Sir / Madam,',
-      '',
-      'Please provide certified copies of the following records regarding my verification request concerning "' + d.clinic + '" (' + d.district + '):',
-      '',
-      '1. Date of receipt, diary/file number, and name/designation of the officer to whom the complaint was marked.',
-      '2. Certified copy of any inspection report, notice issued, or verification note prepared pursuant to the complaint.',
-      '3. Whether the establishment/practitioner holds a valid registration under ' + r.law + ' as on date (certified copy of registration status or "not registered" confirmation).',
-      '4. If any portion relates to another office, kindly transfer under Section 6(3) of the RTI Act, 2005 within 5 days.',
-      '',
-      'Fee: Rs. 10/- enclosed (IPO / DD / online receipt; BPL exempt).',
-      '',
-      'Yours faithfully,',
-      '[Your Full Name]',
-      '[Your Full Postal Address]'
-    ].join('\n');
+    var complaint, rti;
+    if (letterLang === 'bn') {
+      complaint = [
+        'প্রতি,',
+        r.authority + ',',
+        d.district + ', ' + d.state,
+        '',
+        'অনুলিপি: ' + r.copyTo,
+        'তারিখ: ' + today,
+        'বিষয়: স্বাস্থ্য প্রতিষ্ঠান / চিকিৎসকের নিবন্ধন ও যোগ্যতা যাচাইয়ের জন্য আবেদন (' + d.district + ')',
+        '',
+        'মহাশয় / মহাশয়া,',
+        '',
+        'আমি ' + r.law + '-এর অধীনে ' + d.date + ' তারিখে পর্যবেক্ষিত নিম্নলিখিত তথ্যের সরকারি যাচাইয়ের জন্য বিনীত অনুরোধ জানাচ্ছি:',
+        '',
+        '- প্রতিষ্ঠান / সাইনবোর্ডের বিবরণ: ' + d.clinic,
+        '- অবস্থান: ' + d.district + ', ' + d.state,
+        '- প্রদর্শিত রেজিস্ট্রেশন নম্বর: ' + d.regNo,
+        '- সরকারি রেজিস্টার যাচাই (UPIR / IMR): ' + d.upirStatus,
+        '- তথ্যনিষ্ঠ পর্যবেক্ষণ: ' + d.facts,
+        '',
+        'সংযুক্ত প্রমাণ (রোগীর ব্যক্তিগত তথ্য ঢেকে রাখা হয়েছে):',
+        evLines,
+        '',
+        'এই আবেদনটি কেবলমাত্র পর্যবেক্ষিত তথ্য নথিভুক্ত করে সরকারি যাচাইয়ের অনুরোধ জানাচ্ছে এবং এতে কোনো আইনি অভিযোগ করা হচ্ছে না। অনুগ্রহ করে নিবন্ধন স্থিতি যাচাই করুন, প্রযোজ্য ক্লিনিক্যাল/ওষুধ/বিজ্ঞাপন বিধি মেনে চলা হচ্ছে কি না পরিদর্শন করুন এবং গৃহীত ব্যবস্থা সম্পর্কে অবগত করুন।',
+        '',
+        'বিনীত,',
+        '[আপনার পূর্ণ নাম]',
+        '[আপনার ডাক ঠিকানা / যোগাযোগ — বেনামী অভিযোগের ক্ষেত্রে ঐচ্ছিক]'
+      ].join('\n');
+      rti = [
+        'প্রতি,',
+        'রাজ্য জন তথ্য আধিকারিক (SPIO / PIO),',
+        r.authority + ', ' + d.district + ', ' + d.state,
+        '',
+        'তারিখ: ' + today,
+        'বিষয়: তথ্য জানার অধিকার আইন, ২০০৫-এর ধারা ৬(১) অনুযায়ী আবেদন — ' + d.date + ' তারিখের যাচাই আবেদনের স্থিতি',
+        '',
+        'মহাশয় / মহাশয়া,',
+        '',
+        '"' + d.clinic + '" (' + d.district + ') সংক্রান্ত আমার যাচাই আবেদনের বিষয়ে অনুগ্রহ করে নিম্নলিখিত নথির প্রত্যয়িত প্রতিলিপি প্রদান করুন:',
+        '',
+        '1. আবেদন প্রাপ্তির তারিখ, ডায়েরি/ফাইল নম্বর এবং যে আধিকারিকের কাছে বিষয়টি পাঠানো হয়েছে তাঁর নাম ও পদবি।',
+        '2. অভিযোগের ভিত্তিতে প্রস্তুত কোনো পরিদর্শন প্রতিবেদন, নোটিশ বা যাচাই নোটের প্রত্যয়িত প্রতিলিপি।',
+        '3. ' + r.law + '-এর অধীনে উক্ত প্রতিষ্ঠান/ব্যক্তির বর্তমান বৈধ নিবন্ধন আছে কি না (নিবন্ধন স্থিতি বা "নিবন্ধিত নয়" মর্মে প্রত্যয়িত তথ্য)।',
+        '4. কোনো অংশ অন্য দপ্তরের আওতাধীন হলে অনুগ্রহ করে ধারা ৬(৩) অনুযায়ী ৫ দিনের মধ্যে হস্তান্তর করুন।',
+        '',
+        'ফি: ১০/- টাকা সংযুক্ত (IPO / DD / অনলাইন রসিদ; BPL পরিবার ছাড়প্রাপ্ত)।',
+        '',
+        'বিনীত,',
+        '[আপনার পূর্ণ নাম]',
+        '[আপনার পূর্ণ ডাক ঠিকানা]'
+      ].join('\n');
+    } else if (letterLang === 'hi') {
+      complaint = [
+        'सेवा में,',
+        r.authority + ',',
+        d.district + ', ' + d.state,
+        '',
+        'प्रतिलिपि: ' + r.copyTo,
+        'दिनांक: ' + today,
+        'विषय: स्वास्थ्य संस्थान / चिकित्सक के पंजीकरण एवं योग्यता के वैधानिक सत्यापन हेतु अनुरोध (' + d.district + ')',
+        '',
+        'महोदय / महोदया,',
+        '',
+        'मैं ' + r.law + ' के अंतर्गत दिनांक ' + d.date + ' को देखे गए निम्नलिखित तथ्यों के आधिकारिक सत्यापन का विनम्र अनुरोध करता/करती हूँ:',
+        '',
+        '- संस्थान / साइनबोर्ड का विवरण: ' + d.clinic,
+        '- स्थान: ' + d.district + ', ' + d.state,
+        '- प्रदर्शित पंजीकरण संख्या: ' + d.regNo,
+        '- आधिकारिक रजिस्टर जांच (UPIR / IMR): ' + d.upirStatus,
+        '- तथ्यात्मक अवलोकन: ' + d.facts,
+        '',
+        'संलग्न साक्ष्य (जहाँ लागू हो रोगी का निजी विवरण ढका गया है):',
+        evLines,
+        '',
+        'यह आवेदन केवल देखे गए तथ्यों के आधार पर आधिकारिक सत्यापन हेतु प्रस्तुत है और इसमें कोई कानूनी आरोप नहीं लगाया गया है। कृपया पंजीकरण की स्थिति की जांच करें, लागू क्लिनिकल/दवा/विज्ञापन नियमों के अनुपालन का निरीक्षण करें और की गई कार्रवाई से अवगत कराएं।',
+        '',
+        'भवदीय,',
+        '[आपका पूरा नाम]',
+        '[आपका डाक पता / संपर्क — गुमनाम शिकायत की अनुमति होने पर वैकल्पिक]'
+      ].join('\n');
+      rti = [
+        'सेवा में,',
+        'राज्य लोक सूचना अधिकारी (SPIO / PIO),',
+        r.authority + ', ' + d.district + ', ' + d.state,
+        '',
+        'दिनांक: ' + today,
+        'विषय: सूचना का अधिकार अधिनियम, 2005 की धारा 6(1) के अंतर्गत आवेदन — दिनांक ' + d.date + ' के सत्यापन अनुरोध की स्थिति',
+        '',
+        'महोदय / महोदया,',
+        '',
+        'कृपया "' + d.clinic + '" (' + d.district + ') से संबंधित मेरे सत्यापन अनुरोध के विषय में निम्नलिखित अभिलेखों की प्रमाणित प्रतियां उपलब्ध कराएं:',
+        '',
+        '1. आवेदन प्राप्ति की तिथि, डायरी/फाइल संख्या तथा उस अधिकारी का नाम व पदनाम जिन्हें शिकायत सौंपी गई है।',
+        '2. शिकायत के आधार पर तैयार किसी भी निरीक्षण रिपोर्ट, जारी नोटिस या सत्यापन नोट की प्रमाणित प्रति।',
+        '3. क्या उक्त संस्थान/व्यक्ति के पास आज की तिथि में ' + r.law + ' के अंतर्गत वैध पंजीकरण है (पंजीकरण स्थिति की प्रमाणित प्रति या "पंजीकृत नहीं" की पुष्टि)।',
+        '4. यदि कोई भाग किसी अन्य कार्यालय से संबंधित हो, तो कृपया धारा 6(3) के अंतर्गत 5 दिनों में हस्तांतरित करें।',
+        '',
+        'शुल्क: रु. 10/- संलग्न (IPO / DD / ऑनलाइन रसीद; BPL परिवार को छूट)।',
+        '',
+        'भवदीय,',
+        '[आपका पूरा नाम]',
+        '[आपका पूरा डाक पता]'
+      ].join('\n');
+    } else {
+      complaint = [
+        'To,',
+        r.authority + ',',
+        d.district + ', ' + d.state,
+        '',
+        'Copy to: ' + r.copyTo,
+        'Date: ' + today,
+        'Subject: Request for statutory verification of healthcare establishment / practitioner credentials (' + d.district + ')',
+        '',
+        'Sir / Madam,',
+        '',
+        'I respectfully request a statutory verification under ' + r.law + ' regarding the following observation made on ' + d.date + ':',
+        '',
+        '- Establishment / Listing: ' + d.clinic,
+        '- Location: ' + d.district + ', ' + d.state,
+        '- Registration # displayed: ' + d.regNo,
+        '- Official register check (UPIR / IMR): ' + d.upirStatus,
+        '- Factual observation: ' + d.facts,
+        '',
+        'Supporting Evidence (patient personal details redacted where applicable):',
+        evLines,
+        '',
+        'This submission records observable facts solely to request official verification and does not make any legal allegation. Kindly verify registration status, inspect compliance with applicable clinical/drug/advertising rules, and intimate the action taken.',
+        '',
+        'Yours faithfully,',
+        '[Your Full Name]',
+        '[Your Postal Address / Contact — optional where anonymous grievance rules permit]'
+      ].join('\n');
+      rti = [
+        'To,',
+        'The State Public Information Officer (SPIO / PIO),',
+        r.authority + ', ' + d.district + ', ' + d.state,
+        '',
+        'Date: ' + today,
+        'Subject: Application under Section 6(1) of the RTI Act, 2005 — Status of verification request dated ' + d.date,
+        '',
+        'Sir / Madam,',
+        '',
+        'Please provide certified copies of the following records regarding my verification request concerning "' + d.clinic + '" (' + d.district + '):',
+        '',
+        '1. Date of receipt, diary/file number, and name/designation of the officer to whom the complaint was marked.',
+        '2. Certified copy of any inspection report, notice issued, or verification note prepared pursuant to the complaint.',
+        '3. Whether the establishment/practitioner holds a valid registration under ' + r.law + ' as on date (certified copy of registration status or "not registered" confirmation).',
+        '4. If any portion relates to another office, kindly transfer under Section 6(3) of the RTI Act, 2005 within 5 days.',
+        '',
+        'Fee: Rs. 10/- enclosed (IPO / DD / online receipt; BPL exempt).',
+        '',
+        'Yours faithfully,',
+        '[Your Full Name]',
+        '[Your Full Postal Address]'
+      ].join('\n');
+    }
 
     $('hcComplaintOut').textContent = complaint;
     $('hcRtiOut').textContent = rti;
@@ -499,8 +629,48 @@
     });
   });
 
+  document.querySelectorAll('[data-hlang]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var lang = btn.getAttribute('data-hlang');
+      if (lang !== 'en' && lang !== 'bn' && lang !== 'hi') return;
+      letterLang = lang;
+      try { localStorage.setItem('kasa_lang', letterLang); } catch (_) {}
+      syncLangButtons();
+      renderLetters();
+    });
+  });
+
+  function formatStateSlug(slug) {
+    return String(slug || '').split('-').filter(Boolean).map(function (w) {
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }).join(' ');
+  }
+  function prefillFromPack() {
+    var activeSlug = '';
+    try {
+      var params = new URLSearchParams(window.location.search);
+      activeSlug = (params.get('pack') || localStorage.getItem('pk_active_pack_v1') || '').trim().toLowerCase();
+    } catch (_) {}
+    if (!activeSlug || !window.fetch) return;
+    fetch('packs/index.json').then(function (res) {
+      return res.ok ? res.json() : null;
+    }).then(function (data) {
+      if (!data) return;
+      var packs = Array.isArray(data) ? data : (Array.isArray(data.packs) ? data.packs : []);
+      var match = packs.find(function (p) {
+        return p && (String(p.slug || p.id || '').toLowerCase() === activeSlug || String(p.name || '').toLowerCase() === activeSlug);
+      });
+      if (!match) return;
+      if (match.state && $('hcState')) $('hcState').value = formatStateSlug(match.state);
+      if (match.name && $('hcDistrict') && !$('hcDistrict').value.trim()) $('hcDistrict').value = match.name;
+      renderLetters();
+    }).catch(function () {});
+  }
+
+  syncLangButtons();
   renderLetters();
   renderQueue();
+  prefillFromPack();
 })();
 </script>
 </body>

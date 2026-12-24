@@ -191,7 +191,41 @@
         "department": "Dept. of Health & Family Welfare (GoWB) + CMOH Purulia",
         "officer": "SPIO, Office of the CMOH / Dy. CMOH, Purulia",
         "contact": "RTI Pending — verify via DDMP Purulia 2023–24",
-        "grievance_route": "CPGRAMS / Director of Health Services (FAA)"
+        "grievance_route": "CPGRAMS / Director of Health Services (FAA)",
+        "verification_routes": [
+          {
+            "id": "unregistered",
+            "scope": "Unregistered clinic / unverified practitioner credentials",
+            "authority": "Chief Medical Officer of Health (CMOH) & District Magistrate + Local Police",
+            "law": "Clinical Establishments (Registration and Regulation) Act / applicable State Act",
+            "sla_days": 21,
+            "rti_followup_days": 30
+          },
+          {
+            "id": "scope_misconduct",
+            "scope": "Registered practitioner — suspected outside-scope practice or misconduct",
+            "authority": "State Medical Council (e.g., WBMC) / NMC Ethics & Medical Registration Board",
+            "law": "National Medical Commission Act, 2019",
+            "sla_days": 30,
+            "rti_followup_days": 30
+          },
+          {
+            "id": "schedule_drugs",
+            "scope": "Illegal Schedule H, H1, or X drug dispensing without valid prescription",
+            "authority": "District Drug Control Officer (Drug Inspector)",
+            "law": "Drugs and Cosmetics Act, 1940 & Rules",
+            "sla_days": 21,
+            "rti_followup_days": 30
+          },
+          {
+            "id": "misleading_ad",
+            "scope": "Misleading online ads / guaranteed-cure claims",
+            "authority": "ASCI & Cyber Crime Cell (1930)",
+            "law": "Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954",
+            "sla_days": 7,
+            "rti_followup_days": 30
+          }
+        ]
       },
       "promise": {
         "text": "Strengthened rural PHCs, maternal/child nutrition, ₹200 cr ASHA/Anganwadi smartphones, and ₹25,530 cr Health budget in 2026–27 BE.",
