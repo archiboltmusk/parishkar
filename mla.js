@@ -428,7 +428,179 @@
     draw();
   }
 
-  const hit = acParam && seats.find(s => String(s.ac) === acParam.trim());
-  if (hit) renderProfile(hit);
-  else renderDirectory();
+  const stateParam = (q.get('state') || 'west-bengal').trim().toLowerCase();
+  const slugify = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  async function renderAllIndiaState(slug){
+    picker.hidden = true;
+    $('mla-back').href = 'kasa.html';
+    $('mla-back').textContent = '← Report map';
+    msg.hidden = false;
+    msg.textContent = 'Loading state MLAs…';
+    body.hidden = true;
+
+    const [idxData, execData, stateGeo] = await Promise.all([
+      fetch('places/in/index.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('places/in_executives.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('places/in/' + encodeURIComponent(slug) + '.geojson').then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+
+    msg.hidden = true;
+    body.hidden = false;
+
+    const stateList = buildStateList(idxData, execData);
+    const curStateObj = stateList.find(s => s.slug === slug);
+    const stateName = curStateObj ? curStateObj.name : slug.replace(/-/g, ' ').replace(/\b\w/g, m => m.toUpperCase());
+    document.title = `${stateName} MLAs — Parishkar`;
+
+    if (!stateGeo || !Array.isArray(stateGeo.features)){
+      body.innerHTML = `<div class="mla-ctl">${stateSelectHtml(stateList, slug)}</div><div class="mla-empty">Could not load assembly data for ${esc(stateName)}.</div>`;
+      bindStateSwitch();
+      return;
+    }
+
+    const acs = stateGeo.features
+      .map(f => f.properties || {})
+      .filter(p => p.kind === 'ac')
+      .map(p => ({
+        name: p.name || p.ac || 'Unknown',
+        mla: p.mla || '',
+        party: p.party || '',
+        pc: p.pc || '',
+        mp: p.mp || ''
+      }));
+
+    const sitting = acs.filter(a => a.mla).length;
+    const vacant = acs.length - sitting;
+    const parties = [...new Set(acs.map(a => a.party).filter(Boolean))].sort();
+    const execRow = execData ? [].concat(execData.states || [], execData.union_territories || []).find(x => x.slug === slug) : null;
+    const curQ = q.get('q') || '', curParty = q.get('party') || '', curSort = q.get('sort') || 'name';
+
+    body.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.35rem;">
+        <h1 class="mp-name" style="margin:0;">${esc(stateName)} MLAs</h1>
+        ${stateSelectHtml(stateList, slug)}
+      </div>
+      <p class="mp-sub" style="margin-top:0;">
+        ${execRow && execRow.cm ? `CM: <b>${esc(execRow.cm)}</b> (${esc(execRow.cm_party || '')}) · ` : ''}${execRow && execRow.governor ? `${esc(execRow.head_title || 'Governor')}: <b>${esc(execRow.governor)}</b>` : 'Sourced assembly constituency list.'}
+      </p>
+      <div class="mp-stats-4">
+        <div class="mp-stat is-accent"><b>${acs.length}</b><span>Seats</span></div>
+        <div class="mp-stat"><b>${sitting}</b><span>Sitting MLAs</span></div>
+        <div class="mp-stat is-warn"><b>${vacant}</b><span>Vacant</span></div>
+        <div class="mp-stat"><b>${parties.length}</b><span>Parties</span></div>
+      </div>
+      <div class="mla-ctl">
+        <input type="search" id="mla-in-q" value="${esc(curQ)}" placeholder="Search MLA, constituency, or MP…" aria-label="Search MLAs">
+        <select id="mla-in-party" aria-label="Filter by party"><option value="">All parties</option>${parties.map(p => `<option value="${esc(p)}"${p === curParty ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select>
+        <select id="mla-in-sort" aria-label="Sort MLAs">
+          <option value="name"${curSort === 'name' ? ' selected' : ''}>Sort: Constituency (A–Z)</option>
+          <option value="mla"${curSort === 'mla' ? ' selected' : ''}>Sort: MLA (A–Z)</option>
+          <option value="party"${curSort === 'party' ? ' selected' : ''}>Sort: Party</option>
+        </select>
+      </div>
+      <div class="mp-src" id="mla-in-count" style="margin:0 0 .7rem;"></div>
+      <div class="mla-grid" id="mla-in-grid"></div>`;
+
+    bindStateSwitch();
+
+    const drawIn = () => {
+      const term = $('mla-in-q').value.trim().toLowerCase();
+      const pf = $('mla-in-party').value;
+      const sf = $('mla-in-sort').value;
+      let list = acs.filter(a => {
+        if (pf && a.party !== pf) return false;
+        if (term && !(a.name + ' ' + a.mla + ' ' + a.party + ' ' + a.pc + ' ' + a.mp).toLowerCase().includes(term)) return false;
+        return true;
+      });
+      if (sf === 'mla') list.sort((a, b) => (a.mla || 'zzz').localeCompare(b.mla || 'zzz'));
+      else if (sf === 'party') list.sort((a, b) => (a.party || 'zzz').localeCompare(b.party || 'zzz') || a.name.localeCompare(b.name));
+      else list.sort((a, b) => a.name.localeCompare(b.name));
+
+      $('mla-in-count').textContent = `Showing ${list.length} of ${acs.length} constituencies`;
+      if (!list.length){
+        $('mla-in-grid').innerHTML = `<div class="mla-empty"><div>No constituencies match your filters.</div></div>`;
+        return;
+      }
+      $('mla-in-grid').innerHTML = list.map(a => {
+        const display = a.mla || 'Vacant';
+        const ini = esc(a.mla ? initials(a.mla) : '—');
+        const mpLink = a.mp && a.pc
+          ? `<a href="mp.html?state=${encodeURIComponent(slug)}&amp;seat=${encodeURIComponent(slugify(a.pc))}" style="color:var(--accent);text-decoration:none;font-weight:600;">MP: ${esc(a.mp)}</a>`
+          : (a.pc ? `<span>PC: ${esc(a.pc)}</span>` : '');
+        return `<div class="mla-card" style="cursor:default;">
+          <div class="mla-card-av" aria-hidden="true">${ini}</div>
+          <div style="min-width:0;">
+            <div class="mla-card-n">${esc(display)}</div>
+            <div class="mla-card-s">${esc(a.name)}${a.party ? ` · <span class="${partyClass(a.party)}">${esc(a.party)}</span>` : ''}</div>
+            ${mpLink ? `<div class="mla-card-s" style="margin-top:.12rem;">${mpLink}</div>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+    };
+
+    ['mla-in-q', 'mla-in-party', 'mla-in-sort'].forEach(id => $(id).addEventListener('input', drawIn));
+    drawIn();
+  }
+
+  function buildStateList(idxData, execData){
+    const out = [{ slug: 'west-bengal', name: 'West Bengal (294 full dossiers)' }];
+    const seen = new Set(['west-bengal']);
+    const states = (idxData && idxData.states) || {};
+    Object.keys(states).sort((a, b) => (states[a].name || a).localeCompare(states[b].name || b)).forEach(slug => {
+      if (seen.has(slug)) return;
+      const ex = execData ? [].concat(execData.states || [], execData.union_territories || []).find(x => x.slug === slug) : null;
+      if (ex && ex.type === 'ut' && !ex.cm) return; // skip UTs without legislative assemblies
+      seen.add(slug);
+      out.push({ slug, name: states[slug].name || slug });
+    });
+    return out;
+  }
+
+  function stateSelectHtml(list, cur){
+    return `<div class="mp-picker"><label for="mla-state-select">State / UT</label><select id="mla-state-select" aria-label="Select state or union territory">${list.map(s => `<option value="${esc(s.slug)}"${s.slug === cur ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div>`;
+  }
+
+  function bindStateSwitch(){
+    const stSel = $('mla-state-select');
+    if (!stSel) return;
+    stSel.addEventListener('change', () => {
+      const next = stSel.value;
+      const u = new URL(location.href);
+      u.searchParams.delete('ac'); u.searchParams.delete('q'); u.searchParams.delete('party'); u.searchParams.delete('dist'); u.searchParams.delete('flag'); u.searchParams.delete('sort');
+      if (next === 'west-bengal') u.searchParams.delete('state');
+      else u.searchParams.set('state', next);
+      location.href = u.toString();
+    });
+  }
+
+  // Also inject the State / UT switcher into the default West Bengal directory view
+  const origRenderDir = renderDirectory;
+  renderDirectory = async function(){
+    origRenderDir();
+    const h1 = body.querySelector('h1.mp-name');
+    if (!h1 || $('mla-state-select')) return;
+    const idxData = await fetch('places/in/index.json').then(r => r.ok ? r.json() : null).catch(() => null);
+    const execData = await fetch('places/in_executives.json').then(r => r.ok ? r.json() : null).catch(() => null);
+    const list = buildStateList(idxData, execData);
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.35rem;';
+    h1.parentNode.insertBefore(wrap, h1);
+    h1.style.margin = '0';
+    wrap.appendChild(h1);
+    const pickerWrap = document.createElement('div');
+    pickerWrap.innerHTML = stateSelectHtml(list, 'west-bengal');
+    wrap.appendChild(pickerWrap.firstElementChild);
+    bindStateSwitch();
+  };
+
+  if (acParam){
+    const hit = seats.find(s => String(s.ac) === acParam.trim());
+    if (hit) renderProfile(hit);
+    else renderDirectory();
+  } else if (stateParam && stateParam !== 'west-bengal'){
+    renderAllIndiaState(stateParam);
+  } else {
+    renderDirectory();
+  }
 })();
