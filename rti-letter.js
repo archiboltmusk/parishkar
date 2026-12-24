@@ -93,5 +93,59 @@
   form.addEventListener('input', render);
   var printBtn = document.getElementById('rl-print');
   if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
+  function icsDate(dt) {
+    return dt.getUTCFullYear() +
+      String(dt.getUTCMonth() + 1).padStart(2, '0') +
+      String(dt.getUTCDate()).padStart(2, '0');
+  }
+  function icsEsc(s) {
+    return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  }
+  var icsBtn = document.getElementById('rl-ics');
+  if (icsBtn) {
+    icsBtn.addEventListener('click', function () {
+      var f = read();
+      var base = f.date ? new Date(f.date + 'T00:00:00Z') : new Date();
+      if (isNaN(base.getTime())) base = new Date();
+      var d30 = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + 30));
+      var d31 = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + 31));
+      var d60 = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + 60));
+      var d61 = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + 61));
+      var label = (f.district || f.ls || f.authority || 'RTI application').trim();
+      var stamp = icsDate(new Date()) + 'T000000Z';
+      var ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Parishkar//RTI Deadline Reminder//EN',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:parishkar-rti-30-' + icsDate(base) + '@parishkar',
+        'DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + icsDate(d30),
+        'DTEND;VALUE=DATE:' + icsDate(d31),
+        'SUMMARY:' + icsEsc('RTI Reply Due (Day 30): ' + label),
+        'DESCRIPTION:' + icsEsc('Section 7(1) RTI Act 2005 deadline for PIO reply on ' + label + '. If no reply arrives, prepare First Appeal under Section 19(1).'),
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        'UID:parishkar-rti-60-' + icsDate(base) + '@parishkar',
+        'DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + icsDate(d60),
+        'DTEND;VALUE=DATE:' + icsDate(d61),
+        'SUMMARY:' + icsEsc('RTI First Appeal Window (Day 60): ' + label),
+        'DESCRIPTION:' + icsEsc('Section 19(1) First Appeal deadline (30 days after the PIO reply deadline) for ' + label + '.'),
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n') + '\r\n';
+      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'parishkar-rti-deadlines-' + icsDate(base) + '.ics';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+    });
+  }
   render();
 })();

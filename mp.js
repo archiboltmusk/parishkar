@@ -39,6 +39,7 @@
   var seatKey = q.get('seat') || (state === 'west-bengal' ? 'purulia' : '');
   if (!/^[a-z0-9-]+$/.test(state) || !/^[a-z0-9-]+$/.test(seatKey)) { fail('Pick an MP from the map to see their record.'); return; }
 
+  var IN_STATES = [["andaman-and-nicobar-islands", "Andaman and Nicobar Islands", 1], ["andhra-pradesh", "Andhra Pradesh", 25], ["arunachal-pradesh", "Arunachal Pradesh", 2], ["assam", "Assam", 14], ["bihar", "Bihar", 40], ["chandigarh", "Chandigarh", 1], ["chhattisgarh", "Chhattisgarh", 11], ["dadra-and-nagar-haveli-and-daman-and-diu", "Dadra and Nagar Haveli and Daman and Diu", 2], ["delhi", "Delhi", 7], ["goa", "Goa", 2], ["gujarat", "Gujarat", 26], ["haryana", "Haryana", 10], ["himachal-pradesh", "Himachal Pradesh", 4], ["jammu-and-kashmir", "Jammu and Kashmir", 5], ["jharkhand", "Jharkhand", 14], ["karnataka", "Karnataka", 28], ["kerala", "Kerala", 20], ["ladakh", "Ladakh", 1], ["lakshadweep", "Lakshadweep", 1], ["madhya-pradesh", "Madhya Pradesh", 29], ["maharashtra", "Maharashtra", 48], ["manipur", "Manipur", 2], ["meghalaya", "Meghalaya", 2], ["mizoram", "Mizoram", 1], ["nagaland", "Nagaland", 1], ["odisha", "Odisha", 21], ["puducherry", "Puducherry", 1], ["punjab", "Punjab", 13], ["rajasthan", "Rajasthan", 25], ["sikkim", "Sikkim", 1], ["tamil-nadu", "Tamil Nadu", 39], ["telangana", "Telangana", 17], ["tripura", "Tripura", 2], ["uttar-pradesh", "Uttar Pradesh", 80], ["uttarakhand", "Uttarakhand", 5], ["west-bengal", "West Bengal", 42]];
   var stateData = null;
   var activeSeatKey = seatKey;
   var initHash = (location.hash || '').replace(/^#/, '');
@@ -232,22 +233,60 @@
     if (el) el.innerHTML = assemblyChipsHtml(s);
   }
 
-  fetch('places/mp/' + state + '.json').then(function (r) {
-    if (!r.ok) throw new Error('no data');
-    return r.json();
-  }).then(function (d) {
-    stateData = d;
-    activeSeatKey = d.seats[seatKey] ? seatKey : Object.keys(d.seats)[0];
-    var s = d.seats[activeSeatKey];
-    if (!s) throw new Error('no seat');
-    populatePicker(d, activeSeatKey);
-    if (q.get('dir') === '1') renderMpDirectory(d);
-    else render(d, s);
-    msg.hidden = true; body.hidden = false;
-    loadMlaIndex();
-  }).catch(function () {
-    fail('No record for this seat yet.');
-  });
+  function initStatePicker() {
+    var sp = document.getElementById('mp-state-picker');
+    var ss = document.getElementById('mp-state-select');
+    if (!sp || !ss) return;
+    ss.innerHTML = IN_STATES.map(function (it) {
+      return '<option value="' + esc(it[0]) + '"' + (it[0] === state ? ' selected' : '') + '>' + esc(it[1]) + ' (' + it[2] + ')</option>';
+    }).join('');
+    sp.hidden = false;
+    ss.onchange = function () {
+      var nextState = ss.value;
+      if (!nextState || !/^[a-z0-9-]+$/.test(nextState)) return;
+      var inDir = new URLSearchParams(location.search).get('dir') === '1';
+      state = nextState;
+      seatKey = nextState === 'west-bengal' ? 'purulia' : '';
+      worksQuery = '';
+      worksFilter = 'all';
+      loadState(nextState, inDir, seatKey);
+    };
+  }
+
+  function loadState(slug, showDir, preferSeat) {
+    msg.textContent = 'Loading…';
+    msg.hidden = false;
+    body.hidden = true;
+    fetch('places/mp/' + slug + '.json').then(function (r) {
+      if (!r.ok) throw new Error('no data');
+      return r.json();
+    }).then(function (d) {
+      stateData = d;
+      var keys = Object.keys(d.seats || {});
+      activeSeatKey = (preferSeat && d.seats[preferSeat]) ? preferSeat : keys[0];
+      var s = d.seats[activeSeatKey];
+      if (!s) throw new Error('no seat');
+      populatePicker(d, activeSeatKey);
+      if (history.replaceState) {
+        try {
+          var u = new URL(location.href);
+          u.searchParams.set('state', slug);
+          if (showDir) { u.searchParams.set('dir', '1'); u.searchParams.delete('seat'); }
+          else { u.searchParams.delete('dir'); u.searchParams.set('seat', activeSeatKey); }
+          history.replaceState(null, '', u.pathname + u.search);
+        } catch (_) {}
+      }
+      if (showDir) renderMpDirectory(d);
+      else render(d, s);
+      msg.hidden = true; body.hidden = false;
+      loadMlaIndex();
+    }).catch(function () {
+      fail('No record for this seat yet.');
+    });
+  }
+
+  initStatePicker();
+  loadState(state, q.get('dir') === '1', seatKey);
 
   function row(label, value, sub) {
     return '<div class="mp-row"><div>' + esc(label) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div><div class="mp-val">' + value + '</div></div>';
