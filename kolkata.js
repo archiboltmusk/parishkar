@@ -238,12 +238,17 @@
       <div><small>Party</small>${esc(w.party || '—')}</div>
       <div><small>Borough SPIO / Ex. Engr. (Civil)</small>${br ? `${esc(br.name)}${br.phone ? ' · ' + esc(br.phone) : ''}` : 'Not yet listed in KMC RTI table'}</div>
       ${br?.office ? `<div><small>Borough Office</small>${esc(br.office)}</div>` : ''}
+      ${(() => {
+        const ac = state.wardAc?.get(Number(wNum));
+        if (!ac?.acInfo) return '';
+        return `<div><small>Assembly / Lok Sabha</small>AC ${esc(ac.acNum)} ${esc(ac.acInfo.name)} (${esc(ac.acInfo.person || '')})${ac.pcInfo ? '<br>PC ' + esc(ac.pcNum) + ' ' + esc(ac.pcInfo.name) + ' (' + esc(ac.pcInfo.person || '') + ')' : ''}</div>`;
+      })()}
     `;
     const acts = document.getElementById('kl-ins-actions');
     const links = [`<a class="is-pri" href="kasa.html?place=kolkata#report">Report in Ward ${esc(wNum)} →</a>`];
     if (br?.phone) links.push(`<a href="tel:${esc(cleanTel(br.phone))}">Call SPIO</a>`);
     if (br?.email) links.push(`<a href="mailto:${esc(br.email)}?subject=${encodeURIComponent('Civic grievance / RTI — KMC Ward ' + wNum)}">Email SPIO</a>`);
-    links.push(`<a href="rti-letter.html">Draft RTI</a>`);
+    links.push(`<a href="${esc(buildRtiUrl(wNum, w))}">Draft RTI →</a>`);
     acts.innerHTML = links.join('');
     document.querySelectorAll('.kl-ward-card').forEach(el => {
       el.classList.toggle('is-selected', Number(el.dataset.ward) === Number(wNum));
@@ -297,10 +302,15 @@
         </div>
         <div class="kl-ward-councillor">${esc(w.councillor || '—')}</div>
         <div class="kl-ward-party"><i class="kl-party-dot" style="background:${PARTY_COLORS[w.party] || '#64748b'}"></i>${esc(w.party || '—')}</div>
+        ${(() => {
+          const ac = state.wardAc?.get(n);
+          return ac?.acInfo ? `<div class="kl-ward-ac">AC ${esc(ac.acNum)} ${esc(ac.acInfo.name)}${ac.pcInfo ? ' · ' + esc(ac.pcInfo.name) : ''}</div>` : '';
+        })()}
         <div class="kl-ward-spio">${br ? `SPIO: ${esc(br.name)}${br.phone ? ' · ' + esc(br.phone) : ''}` : 'Borough SPIO not listed yet'}</div>
         <div class="kl-ward-acts">
           ${mapped ? `<button type="button" data-focus-ward="${n}">Show on map</button>` : '<span class="kl-meta-note">Polygon pending</span>'}
           <a href="kasa.html?place=kolkata#report">Report</a>
+          <a href="${esc(buildRtiUrl(n, w))}">Draft RTI</a>
           ${br?.phone ? `<a href="tel:${esc(cleanTel(br.phone))}">Call SPIO</a>` : ''}
         </div>
       </article>`;
@@ -428,6 +438,147 @@
     });
   }
 
+
+  /* --- Bilingual EN / বাংলা strings --- */
+  const I18N = {
+    en: {
+      kicker: 'Kolkata Municipal Corporation · Civic Hub',
+      gate_title: 'Ward Leaderboard Unlock Progress',
+      report_cta: 'Report in Kolkata →',
+      nav_agencies: 'Who Fixes What',
+      nav_coverage: 'Coverage Tracker',
+      nav_profile: 'City Profile',
+      agencies_h: 'Who Actually Fixes This? — Kolkata Agency Splitter',
+      coverage_h: 'Kolkata Dataset Coverage & Roadmap'
+    },
+    bn: {
+      kicker: 'কলকাতা পৌরসংস্থা · নাগরিক হাব',
+      gate_title: 'ওয়ার্ড লিডারবোর্ড আনলক অগ্রগতি',
+      report_cta: 'কলকাতায় অভিযোগ জানান →',
+      nav_agencies: 'কে সমাধান করবেন',
+      nav_coverage: 'ডেটা কভারেজ',
+      nav_profile: 'শহরের তথ্য',
+      agencies_h: 'কোন দপ্তর দায়ী? — কলকাতা সংস্থা নির্দেশিকা',
+      coverage_h: 'কলকাতা ডেটাসেট কভারেজ ও রোডম্যাপ'
+    }
+  };
+
+  function applyLang(lang){
+    const dict = I18N[lang] || I18N.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    document.querySelectorAll('.kl-lang-toggle button').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+    try { localStorage.setItem('parishkar_kl_lang', lang); } catch {}
+  }
+
+  /* --- Agency Jurisdiction Splitter --- */
+  const AGENCIES = [
+    { key:'civic', label:'Roads, Garbage, Water, Lights', agency:'KMC (Kolkata Municipal Corporation)', desc:'Internal ward roads, daily garbage collection, drinking water supply, street lights, building plan violations, drainage desilting, and birth/death certificates.', action:'Use KMC 1800 345 3375, WhatsApp 83359 88888, or Borough SPIO RTI.' },
+    { key:'power', label:'Power Cut & Street Transformers', agency:'CESC / WBSEDCL', desc:'Electricity supply in most of central, north, and south Kolkata is handled by CESC. Outlying southern/eastern pockets (parts of Jadavpur, Behala, New Town) fall under WBSEDCL.', action:'Check your electricity bill header before filing a grievance.' },
+    { key:'arterial', label:'Flyovers, EM Bypass & Canals', agency:'KMDA / State PWD', desc:'Major arterial corridors (EM Bypass, flyovers, riverfront stretches) and primary canals are maintained by KMDA or West Bengal PWD rather than local KMC ward offices.', action:'Route structural/flyover repairs to KMDA or PWD via RTI / West Bengal grievance portal.' },
+    { key:'police', label:'Traffic, Parking & Encroachment', agency:'Kolkata Police / Traffic Guard', desc:'Illegal parking, footpath encroachment blocking movement, noise pollution, and faulty traffic signals fall under the local Police Station or Traffic Guard.', action:'File directly with the jurisdictional Kolkata Police station or dial 112 in emergencies.' },
+    { key:'health', label:'Fake Clinics & Drug Violations', agency:'CMOH / WBMC / Drug Inspector', desc:'Unregistered clinics, scope-of-practice violations, or illegal Schedule H/H1/X dispensing require statutory escalation — not a municipal sanitation ticket.', action:'Use Parishkar’s Clinic & Degree Check flow to generate a formal statutory letter.', href:'health-check.html', cta:'Open Clinic Check →' },
+    { key:'border', label:'Salt Lake & New Town', agency:'BMC / NKDA', desc:'Bidhannagar (Salt Lake) is governed by BMC and New Town / Rajarhat by NKDA. Do not file those ward issues under KMC Borough offices.', action:'Select Bidhannagar / New Town on the Parishkar map.' }
+  ];
+
+  function renderAgencies(activeKey = 'ALL'){
+    const tabs = document.getElementById('kl-agency-tabs');
+    const grid = document.getElementById('kl-agency-grid');
+    if (!tabs || !grid) return;
+    tabs.innerHTML = `<button type="button" class="kl-chip" data-ag="ALL" aria-pressed="${activeKey === 'ALL'}">All Agencies</button>` +
+      AGENCIES.map(a => `<button type="button" class="kl-chip" data-ag="${esc(a.key)}" aria-pressed="${activeKey === a.key}">${esc(a.label)}</button>`).join('');
+    tabs.querySelectorAll('[data-ag]').forEach(btn => {
+      btn.addEventListener('click', () => renderAgencies(btn.dataset.ag));
+    });
+    const list = activeKey === 'ALL' ? AGENCIES : AGENCIES.filter(a => a.key === activeKey);
+    grid.innerHTML = list.map(a => `<div class="kl-card">
+      <div class="kl-card-role">${esc(a.agency)}</div>
+      <div class="kl-card-name">${esc(a.label)}</div>
+      <div class="kl-card-meta">${esc(a.desc)}<br><small style="display:block;margin-top:.3rem;font-weight:600">${esc(a.action)}</small></div>
+      ${a.href ? `<div class="kl-card-links"><a href="${esc(a.href)}">${esc(a.cta)}</a></div>` : ''}
+    </div>`).join('');
+  }
+
+  /* --- Point-in-polygon for Ward centroid → AC / PC lookup --- */
+  function pointInRing(pt, ring){
+    const x = pt[0], y = pt[1];
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++){
+      const xi = ring[i][0], yi = ring[i][1];
+      const xj = ring[j][0], yj = ring[j][1];
+      const intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-12) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+  function pointInGeom(pt, geom){
+    if (!geom) return false;
+    if (geom.type === 'Polygon') return pointInRing(pt, geom.coordinates[0] || []);
+    if (geom.type === 'MultiPolygon') return (geom.coordinates || []).some(p => pointInRing(pt, p[0] || []));
+    return false;
+  }
+  function mapWardsToAc(assemblyGeo, leaders){
+    state.wardAc = new Map();
+    const feats = (assemblyGeo?.features || []).filter(f => {
+      const ac = Number(f.properties?.ac);
+      return ac >= 158 && ac <= 168 || f.properties?.d === 'kolkata';
+    });
+    for (const [wNum, pt] of state.wardCenters.entries()){
+      const hit = feats.find(f => pointInGeom(pt, f.geometry));
+      if (!hit) continue;
+      const acNum = String(hit.properties?.ac || '');
+      const pcNum = String(hit.properties?.pc || '');
+      const acInfo = leaders?.ac?.[acNum] || null;
+      const pcInfo = leaders?.pc?.[pcNum] || null;
+      state.wardAc.set(wNum, { acNum, pcNum, acInfo, pcInfo });
+    }
+  }
+
+  function buildRtiUrl(wNum, w){
+    const ac = state.wardAc?.get(Number(wNum));
+    const params = new URLSearchParams({
+      state: 'West Bengal',
+      district: 'Kolkata',
+      place: `KMC Ward ${wNum}${w?.borough ? ' (Borough ' + w.borough + ')' : ''}`
+    });
+    if (ac?.pcInfo?.name) params.set('ls', ac.pcInfo.name);
+    if (ac?.acInfo?.name) params.set('ac', ac.acInfo.name);
+    return 'rti-letter.html?' + params.toString();
+  }
+
+  function updateGateStrip(reports){
+    const fill = document.getElementById('kl-gate-fill');
+    const meta = document.getElementById('kl-gate-meta');
+    if (!fill || !meta) return;
+    const count = reports.length;
+    const wards = new Set(reports.map(r => r.place_ward || r.ward).filter(Boolean)).size;
+    const pct = Math.min(100, Math.round((count / 10) * 100));
+    fill.style.width = pct + '%';
+    if (count >= 10 && wards >= 3){
+      meta.textContent = `${count} verified reports across ${wards} wards — Ward Leaderboard unlocked on the Kolkata map.`;
+    } else {
+      meta.textContent = `${count} / 10 verified reports · ${wards} / 3 wards — rankings stay hidden until Kolkata reaches local density.`;
+    }
+  }
+
+  async function loadLiveKolkataCount(){
+    try {
+      const cfg = window.KASA_CONFIG || window.CONFIG;
+      if (!cfg?.SUPABASE_URL || !cfg?.SUPABASE_ANON_KEY) return updateGateStrip([]);
+      const url = `${cfg.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/reports?select=id,ward,place_ward&place=eq.kolkata&limit=50`;
+      const r = await fetch(url, { headers: { apikey: cfg.SUPABASE_ANON_KEY, Authorization: `Bearer ${cfg.SUPABASE_ANON_KEY}` } });
+      if (!r.ok) return updateGateStrip([]);
+      const rows = await r.json();
+      updateGateStrip(Array.isArray(rows) ? rows : []);
+    } catch {
+      updateGateStrip([]);
+    }
+  }
+
   async function boot(){
     const searchEl = document.getElementById('kl-ward-q');
     searchEl?.addEventListener('input', e => {
@@ -435,12 +586,23 @@
       renderWardGrid();
     });
 
-    const [kc, geo, ulb, wl, df] = await Promise.allSettled([
+    document.querySelectorAll('.kl-lang-toggle button').forEach(btn => {
+      btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+    });
+    try {
+      const savedLang = localStorage.getItem('parishkar_kl_lang');
+      if (savedLang === 'bn' || savedLang === 'en') applyLang(savedLang);
+    } catch {}
+    renderAgencies('ALL');
+    loadLiveKolkataCount();
+
+    const [kc, geo, ulb, wl, df, acGeo] = await Promise.allSettled([
       getJson('places/kolkata_councillors.json'),
       getJson('places/kolkata_wards.geojson'),
       getJson('places/wb_ulb_executives.json'),
       getJson('places/wb_leaders.json'),
-      getJson('places/wb_district_facts.json')
+      getJson('places/wb_district_facts.json'),
+      getJson('places/wb_assembly.geojson')
     ]);
 
     if (kc.status === 'fulfilled'){
@@ -460,6 +622,9 @@
       if (geo.status === 'fulfilled'){
         state.geo = geo.value;
         initMap(geo.value);
+      }
+      if (acGeo.status === 'fulfilled' && wl.status === 'fulfilled'){
+        mapWardsToAc(acGeo.value, wl.value);
       }
       renderWardGrid();
     }

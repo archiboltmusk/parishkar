@@ -495,3 +495,103 @@
   color: #0f172a;
 }
 .kl-popup b{ font-size: .88rem; }
+
+/* Language toggle & top utility bar */
+.kl-topbar{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  margin-bottom: .35rem;
+}
+.kl-lang-toggle{
+  display: inline-flex;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface, #fff);
+}
+.kl-lang-toggle button{
+  font-size: .75rem;
+  font-weight: 700;
+  padding: .28rem .68rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted, #64748b);
+  cursor: pointer;
+}
+.kl-lang-toggle button[aria-pressed="true"]{
+  background: var(--accent, #dc2626);
+  color: #fff;
+}
+
+/* Density unlock strip */
+.kl-gate-strip{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.25rem;
+  padding: .85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface, #fff);
+  margin-bottom: 1.1rem;
+}
+.kl-gate-main{ flex: 1 1 280px; }
+.kl-gate-title{
+  font-size: .82rem;
+  font-weight: 800;
+  color: var(--ink, #0f172a);
+  margin-bottom: .28rem;
+}
+.kl-gate-bar{
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg, #e2e8f0);
+  overflow: hidden;
+}
+.kl-gate-fill{
+  display: block;
+  height: 100%;
+  background: var(--accent, #dc2626);
+  border-radius: 999px;
+  transition: width .25s ease;
+}
+.kl-gate-meta{
+  font-size: .76rem;
+  color: var(--muted, #64748b);
+  margin-top: .28rem;
+}
+
+/* Agency jurisdiction splitter & roadmap badges */
+.kl-badge{
+  display: inline-flex;
+  align-items: center;
+  font-size: .68rem;
+  font-weight: 700;
+  padding: .14rem .48rem;
+  border-radius: 999px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.kl-badge.is-live{
+  background: rgba(16, 185, 129, .14);
+  color: #047857;
+}
+.kl-badge.is-pending{
+  background: rgba(245, 158, 11, .15);
+  color: #b45309;
+}
+.kl-ward-ac{
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--ink, #334155);
+}
+.kl-agency-tabs{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-bottom: .75rem;
+}

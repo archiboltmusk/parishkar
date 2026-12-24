@@ -25,9 +25,15 @@
 </head>
 <body>
 <main class="kl-wrap">
-  <div class="kl-kicker">
-    <span>Kolkata Municipal Corporation · Civic Hub</span>
-    <span class="bn">কলকাতা পৌরসংস্থা · পরিষ্কার</span>
+  <div class="kl-topbar">
+    <div class="kl-kicker">
+      <span data-i18n="kicker">Kolkata Municipal Corporation · Civic Hub</span>
+      <span class="bn">কলকাতা পৌরসংস্থা · পরিষ্কার</span>
+    </div>
+    <div class="kl-lang-toggle" role="group" aria-label="Language toggle">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
+    </div>
   </div>
   <h1 class="kl-title">Parishkar — <em>Kolkata</em></h1>
   <p class="kl-sub">Every verified civic detail for Kolkata in one place: an interactive map of <strong>141 mapped KMC wards</strong>, the complete <strong>144-ward councillor directory</strong>, <strong>15 verified Borough RTI SPIOs</strong> (with direct phone, email, and office address), KMC senior executives, helplines, and elected MPs &amp; MLAs. Ward rankings unlock automatically once Kolkata reaches <strong>10 verified reports across 3 wards</strong>.</p>
@@ -49,6 +55,15 @@
     <div class="kl-stat"><b id="kl-st-lgd">—</b><span>LGD District Code</span></div>
   </div>
 
+  <div class="kl-gate-strip" id="kl-gate-strip" aria-live="polite">
+    <div class="kl-gate-main">
+      <div class="kl-gate-title" id="kl-gate-title" data-i18n="gate_title">Ward Leaderboard Unlock Progress</div>
+      <div class="kl-gate-bar"><span class="kl-gate-fill" id="kl-gate-fill" style="width:0%"></span></div>
+      <div class="kl-gate-meta" id="kl-gate-meta">0 / 10 verified reports · 0 / 3 wards — rankings stay hidden until Kolkata reaches local density.</div>
+    </div>
+    <a class="kl-btn is-pri" href="kasa.html?place=kolkata#report" data-i18n="report_cta">Report in Kolkata →</a>
+  </div>
+
   <nav class="kl-jump" aria-label="Jump to section">
     <a href="#sec-map">Ward Map (141)</a>
     <a href="#sec-helplines">Helplines</a>
@@ -56,7 +71,9 @@
     <a href="#sec-boroughs">Borough SPIOs (16)</a>
     <a href="#sec-reps">MPs &amp; MLAs</a>
     <a href="#sec-wards">All 144 Wards</a>
-    <a href="#sec-facts">City Profile</a>
+    <a href="#sec-agencies" data-i18n="nav_agencies">Who Fixes What</a>
+    <a href="#sec-coverage" data-i18n="nav_coverage">Coverage Tracker</a>
+    <a href="#sec-facts" data-i18n="nav_profile">City Profile</a>
   </nav>
 
   <section class="kl-box" id="sec-map">
@@ -162,6 +179,81 @@
     <div class="kl-chips" id="kl-borough-chips" role="group" aria-label="Filter by borough"></div>
     <div class="kl-chips" id="kl-party-chips" role="group" aria-label="Filter by party"></div>
     <div class="kl-ward-grid" id="kl-ward-grid"><p class="kl-note">Loading 144 KMC wards…</p></div>
+  </section>
+
+  <section class="kl-box" id="sec-agencies">
+    <div class="kl-h-row">
+      <h2 class="kl-h" data-i18n="agencies_h">Who Actually Fixes This? — Kolkata Agency Splitter</h2>
+      <span class="kl-meta-note">Avoid misfiled complaints across overlapping agencies</span>
+    </div>
+    <div class="kl-agency-tabs" id="kl-agency-tabs" role="group" aria-label="Filter civic issues by agency"></div>
+    <div class="kl-cards" id="kl-agency-grid"></div>
+    <p class="kl-note"><strong>Boundary reminder:</strong> Salt Lake / Bidhannagar falls under <strong>BMC (Bidhannagar Municipal Corporation)</strong> and New Town / Rajarhat falls under <strong>NKDA</strong> — not KMC.</p>
+  </section>
+
+  <section class="kl-box" id="sec-coverage">
+    <div class="kl-h-row">
+      <h2 class="kl-h" data-i18n="coverage_h">Kolkata Dataset Coverage &amp; Roadmap</h2>
+      <span class="kl-meta-note">Transparent status — zero placeholder numbers</span>
+    </div>
+    <div class="kl-table-wrap">
+      <table class="kl-table" aria-label="Kolkata dataset coverage status">
+        <thead>
+          <tr>
+            <th>Layer / Dataset</th>
+            <th>Status</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>KMC Wards 1–141 Polygons</strong></td>
+            <td><span class="kl-badge is-live">Live</span></td>
+            <td>DataMeet open boundary GeoJSON mapped with hover, labels &amp; borough colors.</td>
+          </tr>
+          <tr>
+            <td><strong>All 144 Councillors &amp; Parties</strong></td>
+            <td><span class="kl-badge is-live">Live</span></td>
+            <td>WB SEC Dec 2021 results; searchable by ward, councillor, borough, party &amp; AC.</td>
+          </tr>
+          <tr>
+            <td><strong>Borough RTI SPIOs (I–XV)</strong></td>
+            <td><span class="kl-badge is-live">Live</span></td>
+            <td>15 Executive Engineers (Civil) with phone, email, address &amp; pre-filled RTI handoff.</td>
+          </tr>
+          <tr>
+            <td><strong>Ward → AC &amp; PC Spatial Mapping</strong></td>
+            <td><span class="kl-badge is-live">Live</span></td>
+            <td>Computed client-side from ward centroids inside <code>wb_assembly.geojson</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Borough XVI (Joka, Wards 142–144)</strong></td>
+            <td><span class="kl-badge is-pending">Pending</span></td>
+            <td>Councillors are live; polygons &amp; SPIO office contact await official open release.</td>
+          </tr>
+          <tr>
+            <td><strong>UPHC Health Units &amp; SWM Compactors</strong></td>
+            <td><span class="kl-badge is-pending">Pending</span></td>
+            <td>Requires verified KMC health unit / compactor station directory with coordinates.</td>
+          </tr>
+          <tr>
+            <td><strong>Drainage Pumping Stations &amp; Waterlogging</strong></td>
+            <td><span class="kl-badge is-pending">Pending</span></td>
+            <td>Will be added once verified KMC pumping station GIS coordinates are sourced.</td>
+          </tr>
+          <tr>
+            <td><strong>KMC Budget, Tenders &amp; Ward Contracts</strong></td>
+            <td><span class="kl-badge is-pending">Pending</span></td>
+            <td>Tracks official .gov.in/.nic.in PDF sources only via <code>wb_budget_links.json</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Kolkata Police Station → Ward Map</strong></td>
+            <td><span class="kl-badge is-pending">Pending</span></td>
+            <td>Requires verified KP division &amp; police station polygon mapping for Wards 1–144.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="kl-box" id="sec-facts">

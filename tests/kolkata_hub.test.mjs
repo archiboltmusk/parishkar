@@ -30,4 +30,14 @@ for (const rel of [
 assert.ok(!html.includes('Kartick Chandra Manna'), 'kolkata.html should load councillor names dynamically, not hardcode them');
 assert.ok(kasaJs.includes('href="kolkata.html"'), 'kasa.js Places drawer should link to kolkata.html');
 
+
+// Upgraded features: EN/BN toggle, Agency Splitter, Coverage Matrix, AC/PC spatial mapping, pre-filled RTI handoff
+for (const id of ['kl-gate-strip', 'kl-agency-tabs', 'kl-agency-grid', 'sec-coverage']) {
+  assert.ok(html.includes(`id="${id}"`), `Missing #${id} in kolkata.html`);
+}
+assert.ok(js.includes('places/wb_assembly.geojson'), 'kolkata.js should load wb_assembly.geojson for Ward->AC mapping');
+assert.ok(js.includes('function buildRtiUrl('), 'kolkata.js should pre-fill RTI handoff URLs');
+assert.ok(js.includes('function renderAgencies('), 'kolkata.js should power the Agency Jurisdiction Splitter');
+assert.ok(js.includes('function applyLang('), 'kolkata.js should support EN/BN toggle');
+
 console.log('kolkata-hub tests passed');
