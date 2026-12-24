@@ -333,7 +333,11 @@
           "cadre": "WBHS",
           "scope": "district",
           "verifiedDate": "2026-11-13",
-          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "phone": "03564-257200",
+          "email": "cmohapd@gmail.com",
+          "office": "Babupara, Maya Talkies Road, Ward No-12, Alipurduar - 736121",
+          "contactSourceUrl": "https://cdn.s3waas.gov.in/s33636638817772e42b59d74cff571fbb3/uploads/2023/03/2023032760.pdf"
         },
         {
           "name": "Shri Saptarshi Nag",
@@ -1545,7 +1549,11 @@
           "cadre": "WBHS",
           "scope": "district",
           "verifiedDate": "2026-11-13",
-          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "phone": "0354-2254607",
+          "email": "cmoh-darj@wbhealth.gov.in",
+          "office": "R.N. Sinha Road, Lowis Jubilee Complex, 2nd Floor, Darjeeling Sadar - 734101",
+          "contactSourceUrl": "https://hr.wbhealth.gov.in/Files/MO%20NUHM.pdf"
         },
         {
           "name": "Sri Vikas Ruhela",
@@ -1697,7 +1705,9 @@
           "cadre": "WBHS",
           "scope": "district",
           "verifiedDate": "2026-11-13",
-          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "office": "DRS Building Campus, Beside Chinsurah Court Auto Stand, Chinsurah, Hooghly - 712101",
+          "contactSourceUrl": "https://cdn.s3waas.gov.in/s3aff1621254f7c1be92f64550478c56e6/uploads/2021/03/2021030435.pdf"
         },
         {
           "name": "Sri Anuj Pratap Singh",
@@ -1896,7 +1906,9 @@
           "cadre": "WBHS",
           "scope": "district",
           "verifiedDate": "2026-11-13",
-          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "phone": "033-26384326",
+          "contactSourceUrl": "https://swasthyasathi.gov.in/DistrictWiseHealth"
         },
         {
           "name": "Sri Arindam Biswas",
