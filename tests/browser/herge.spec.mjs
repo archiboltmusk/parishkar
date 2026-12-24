@@ -21,7 +21,7 @@ test('ward page tells the story in four chapters and draws the ward with report 
 
 test('empty ward page shows the guide', async ({ page, backend }) => {
   await page.goto('ward.html?block=Arsha');
-  await expect(page.locator('#wd-empty .mitu-guide')).toBeVisible();
+  await expect(page.locator('#wd-empty .pk-zero-card')).toBeVisible();
   if (SHOTS) await page.locator('#wd-empty').screenshot({ path: SHOTS + '/ward-empty.png' });
 });
 
