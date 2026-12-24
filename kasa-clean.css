@@ -214,7 +214,10 @@ html[data-theme="dark"] body[data-app-layout] .k-view-toggle {
   color: #f4f4f5 !important;
 }
 
-/* Active tab inside Map/List toggle: crisp charcoal instead of loud blue */
+/* Active tab inside Map/List toggle: crisp charcoal rounded pill */
+body[data-app-layout] .k-view-btn {
+  border-radius: 999px !important;
+}
 body[data-app-layout] .k-view-btn.k-view-active {
   background: #111827 !important;
   color: #ffffff !important;
@@ -1651,20 +1654,20 @@ html[data-theme="dark"] body[data-app-layout] .k-map-topbar #k-filter-toggle {
   body[data-app-layout] .k-map-pill {
     top: 66px !important;
     left: 12px !important;
-    width: fit-content !important;
-    min-width: 240px !important;
+    width: 304px !important;
+    min-width: 304px !important;
     max-width: 304px !important;
     max-height: none !important;
-    padding: 6px 8px 6px 12px !important;
+    padding: 8px 14px 12px !important;
     display: flex !important;
     flex-wrap: nowrap !important;
     justify-content: center !important;
     align-items: center !important;
-    gap: 2px !important;
+    gap: 4px !important;
     border-radius: 999px !important;
-    background: rgba(255, 255, 255, 0.99) !important;
+    background: #ffffff !important;
     border: 1px solid rgba(15, 23, 42, 0.08) !important;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.09) !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08) !important;
     overflow: visible !important;
     transition: border-radius 0.18s ease, box-shadow 0.18s ease !important;
   }
@@ -1686,9 +1689,10 @@ html[data-theme="dark"] body[data-app-layout] .k-map-topbar #k-filter-toggle {
     cursor: pointer !important;
   }
   body[data-app-layout] .k-map-pill .k-pill-num {
-    font-size: 0.96rem !important;
+    font-size: 1.02rem !important;
     font-weight: 800 !important;
-    letter-spacing: -0.01em !important;
+    letter-spacing: -0.02em !important;
+    font-variant-numeric: tabular-nums !important;
   }
   body[data-app-layout] .k-map-pill #k-pill-active { color: #dc2626 !important; }
   body[data-app-layout] .k-map-pill #k-pill-total { color: #334155 !important; }
@@ -1710,19 +1714,21 @@ html[data-theme="dark"] body[data-app-layout] .k-map-topbar #k-filter-toggle {
   body[data-app-layout] .k-map-pill #k-fixed-chip {
     display: none !important;
   }
-  /* Inline circular chevron button inside the stats pill */
+  /* Centered floating circular chevron overlapping the bottom edge of the stats pill */
   body[data-app-layout] .k-map-pill .k-pill-expand {
-    position: static !important;
-    transform: none !important;
+    position: absolute !important;
+    left: 50% !important;
+    bottom: -12px !important;
+    transform: translateX(-50%) !important;
     flex: 0 0 auto !important;
-    margin: 0 0 0 4px !important;
+    margin: 0 !important;
     width: 24px !important;
     height: 24px !important;
     border-radius: 50% !important;
-    border: 1px solid #e2e8f0 !important;
-    background: #f8fafc !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    background: #ffffff !important;
     color: #334155 !important;
-    box-shadow: none !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14) !important;
     z-index: 9 !important;
   }
   body[data-app-layout] .k-map-pill .k-pill-expand:hover {
@@ -2601,5 +2607,22 @@ html[data-theme="dark"] body[data-app-layout] .k-ward-card .k-ward-nums {
   body[data-app-layout] .k-map-topbar #k-filter-toggle {
     width: 38px !important;
     min-width: 38px !important;
+  }
+}
+
+/* NammaKasa-style compact single-line attribution on desktop */
+@media (min-width: 641px) {
+  body[data-app-layout] .maplibregl-ctrl-attrib {
+    max-width: 50vw !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-size: 10px !important;
+    background: rgba(255, 255, 255, 0.72) !important;
+    border-radius: 8px 0 0 0 !important;
+    padding: 1px 8px !important;
+  }
+  html[data-theme="dark"] body[data-app-layout] .maplibregl-ctrl-attrib {
+    background: rgba(24, 24, 27, 0.72) !important;
   }
 }

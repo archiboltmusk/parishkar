@@ -1937,16 +1937,16 @@ function addStateLocal(slug){
     mainMap.addLayer({ id: src + '-district-label', type: 'symbol', source: src + '-dist-lbl', minzoom: 6.5, maxzoom: 9,
       layout: { 'text-field': ['get', 'district'], 'text-size': 11, 'text-font': ['Noto Sans Regular'], 'text-padding': 10, 'text-allow-overlap': false },
       paint: { 'text-color': TXT_DISTRICT, 'text-opacity': LABEL_OP(.9), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
-    mainMap.addLayer({ id: src + '-ac-line', type: 'line', source: src, minzoom: 8, filter: kind('ac'),
-      paint: { 'line-color': '#6db88a', 'line-opacity': .3, 'line-width': .8, 'line-dasharray': [3, 2] } }, 'clusters');
+    mainMap.addLayer({ id: src + '-ac-line', type: 'line', source: src, minzoom: 9.5, filter: kind('ac'),
+      paint: { 'line-color': '#6db88a', 'line-opacity': .14, 'line-width': .7, 'line-dasharray': [3, 2] } }, 'clusters');
     mainMap.addSource(src + '-ac-lbl', { type: 'geojson', data: largestRingLabels(g, 'name', f => f.properties?.kind === 'ac') });
-    mainMap.addLayer({ id: src + '-ac-label', type: 'symbol', source: src + '-ac-lbl', minzoom: 9.5,
+    mainMap.addLayer({ id: src + '-ac-label', type: 'symbol', source: src + '-ac-lbl', minzoom: 11,
       layout: { 'text-field': ['get', 'name'], 'text-size': 10, 'text-font': ['Noto Sans Regular'], 'text-padding': 10, 'text-allow-overlap': false },
-      paint: { 'text-color': TXT_GREEN, 'text-opacity': LABEL_OP(.6), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
+      paint: { 'text-color': TXT_GREEN, 'text-opacity': LABEL_OP(.38), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
     // Towns with a ward map (Swachh Bharat Mission GIS): limits, or a dot; wards load from zoom 11.
     const pt = ['==', ['geometry-type'], 'Point'], amber = '#DD3333', town = ['all', kind('town'), ['!', pt]];
     mainMap.addLayer({ id: src + '-town-line', type: 'line', source: src, minzoom: 8, filter: town,
-      paint: { 'line-color': amber, 'line-opacity': .55, 'line-width': 1.2 } }, 'clusters');
+      paint: { 'line-color': amber, 'line-opacity': .32, 'line-width': .9 } }, 'clusters');
     mainMap.addLayer({ id: src + '-town-dot', type: 'circle', source: src, minzoom: 8, filter: ['all', kind('town'), pt],
       paint: { 'circle-radius': 5, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#DD3333', 'circle-stroke-width': 1.5, 'circle-stroke-opacity': .7 } }, 'clusters');
     mainMap.addLayer({ id: src + '-town-label', type: 'symbol', source: src, minzoom: 9, maxzoom: IN_WARD_ZOOM + 1.5, filter: kind('town'),
@@ -2278,7 +2278,7 @@ function setAreaMask(input){
   if (!mainMap.getSource('area-mask')){
     mainMap.addSource('area-mask', { type: 'geojson', data });
     mainMap.addLayer({ id: 'area-mask-fill', type: 'fill', source: 'area-mask',
-      paint: { 'fill-color': '#dc2626', 'fill-opacity': 0.11, 'fill-opacity-transition': { duration: 280 } } }, 'clusters');
+      paint: { 'fill-color': daylightMap ? '#64748b' : '#020617', 'fill-opacity': daylightMap ? 0.045 : 0.36, 'fill-opacity-transition': { duration: 280 } } }, 'clusters');
   } else {
     mainMap.getSource('area-mask').setData(data);
   }
@@ -2788,8 +2788,8 @@ function renderAreaCard(){
   if (!mainMap.getSource('area-sel')){
     const _before = mainMap.getLayer('clusters') ? 'clusters' : undefined;
     mainMap.addSource('area-sel', { type: 'geojson', data: f });
-    mainMap.addLayer({ id: 'area-sel-fill', type: 'fill', source: 'area-sel', paint: { 'fill-color': '#ffffff', 'fill-opacity': .06, 'fill-opacity-transition': { duration: 300 } } }, _before);
-    mainMap.addLayer({ id: 'area-sel-line', type: 'line', source: 'area-sel', paint: { 'line-color': '#DD3333', 'line-opacity': .88, 'line-width': 2 } }, _before);
+    mainMap.addLayer({ id: 'area-sel-fill', type: 'fill', source: 'area-sel', paint: { 'fill-color': '#dc2626', 'fill-opacity': .075, 'fill-opacity-transition': { duration: 300 } } }, _before);
+    mainMap.addLayer({ id: 'area-sel-line', type: 'line', source: 'area-sel', paint: { 'line-color': '#dc2626', 'line-opacity': .82, 'line-width': 1.8, 'line-dasharray': [4, 2.5] } }, _before);
   } else mainMap.getSource('area-sel').setData(f);
   setAreaMask(f);
 }
@@ -7183,7 +7183,7 @@ async function showSeatOnMap(kind, n){
   if (!mainMap.getSource('area-sel')){
     const _before = mainMap.getLayer('clusters') ? 'clusters' : undefined;
     mainMap.addSource('area-sel', { type: 'geojson', data });
-    mainMap.addLayer({ id: 'area-sel-fill', type: 'fill', source: 'area-sel', paint: { 'fill-color': '#ffffff', 'fill-opacity': .06 } }, _before);
+    mainMap.addLayer({ id: 'area-sel-fill', type: 'fill', source: 'area-sel', paint: { 'fill-color': '#dc2626', 'fill-opacity': .075 } }, _before);
     mainMap.addLayer({ id: 'area-sel-line', type: 'line', source: 'area-sel', paint: { 'line-color': '#DD3333', 'line-opacity': .88, 'line-width': 2 } }, _before);
   } else mainMap.getSource('area-sel').setData(data);
   setAreaMask(data);
