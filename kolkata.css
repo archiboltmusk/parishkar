@@ -1,0 +1,497 @@
+/* Parishkar Kolkata — Dedicated KMC Civic Hub
+   Uses tokens.css variables so light & dark themes stay 100% consistent. */
+
+.kl-wrap{
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.kl-kicker{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .85rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--accent, #dc2626);
+  margin-bottom: .4rem;
+}
+.kl-kicker .bn{
+  font-family: 'Noto Sans Bengali', sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: var(--muted, #64748b);
+}
+
+.kl-title{
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  margin: 0 0 .6rem;
+  color: var(--ink, #0f172a);
+}
+.kl-title em{
+  font-style: italic;
+  color: var(--accent, #dc2626);
+}
+
+.kl-sub{
+  font-size: .98rem;
+  line-height: 1.55;
+  color: var(--muted, #475569);
+  max-width: 72ch;
+  margin: 0 0 1.1rem;
+}
+
+.kl-cta-row{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-bottom: 1.25rem;
+}
+.kl-btn{
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .58rem .95rem;
+  border-radius: 999px;
+  font-size: .84rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid var(--line, #e2e8f0);
+  transition: transform .12s ease, border-color .12s ease, background .12s ease;
+}
+.kl-btn:hover{ transform: translateY(-1px); }
+.kl-btn.is-pri{
+  background: var(--accent, #dc2626);
+  color: #fff;
+  border-color: var(--accent, #dc2626);
+}
+.kl-btn.is-sec{
+  background: var(--surface, #fff);
+  color: var(--ink, #0f172a);
+}
+.kl-btn.is-sec:hover{ border-color: var(--accent, #dc2626); }
+
+.kl-stats{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: .65rem;
+  margin-bottom: 1.1rem;
+}
+.kl-stat{
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 14px;
+  padding: .85rem .95rem;
+}
+.kl-stat b{
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ink, #0f172a);
+  font-variant-numeric: tabular-nums;
+}
+.kl-stat span{
+  display: block;
+  font-size: .74rem;
+  color: var(--muted, #64748b);
+  margin-top: .15rem;
+}
+
+.kl-jump{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: 0 0 1.4rem;
+  padding: .5rem 0;
+  border-bottom: 1px solid var(--line, #e2e8f0);
+}
+.kl-jump a{
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--muted, #475569);
+  text-decoration: none;
+  padding: .35rem .7rem;
+  border-radius: 999px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #e2e8f0);
+}
+.kl-jump a:hover{
+  color: var(--accent, #dc2626);
+  border-color: var(--accent, #dc2626);
+}
+
+.kl-box{
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 18px;
+  padding: 1.2rem;
+  margin-bottom: 1.15rem;
+}
+.kl-h-row{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-bottom: .8rem;
+}
+.kl-h{
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--ink, #0f172a);
+  letter-spacing: -.015em;
+}
+.kl-meta-note{
+  font-size: .76rem;
+  color: var(--muted, #64748b);
+}
+.kl-meta-note a{ color: var(--accent, #dc2626); text-decoration: none; }
+.kl-meta-note a:hover{ text-decoration: underline; }
+
+/* Interactive Map + Side Inspector */
+.kl-map-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: .85rem;
+  align-items: stretch;
+}
+@media (max-width: 860px){
+  .kl-map-grid{ grid-template-columns: 1fr; }
+}
+.kl-map-shell{
+  position: relative;
+  min-height: 430px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--bg, #f1f5f9);
+}
+#kl-map{ width: 100%; height: 100%; min-height: 430px; }
+
+.kl-inspector{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 14px;
+  padding: 1rem;
+  background: var(--bg, #f8fafc);
+}
+.kl-ins-kicker{
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--accent, #dc2626);
+}
+.kl-ins-title{
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: .2rem 0 .15rem;
+  color: var(--ink, #0f172a);
+}
+.kl-ins-sub{
+  font-size: .84rem;
+  color: var(--muted, #64748b);
+  margin: 0 0 .7rem;
+}
+.kl-ins-kv{
+  display: grid;
+  gap: .45rem;
+  margin: .5rem 0 .85rem;
+  font-size: .83rem;
+}
+.kl-ins-kv div{
+  padding: .45rem .6rem;
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 10px;
+}
+.kl-ins-kv small{
+  display: block;
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: var(--muted, #64748b);
+  margin-bottom: .1rem;
+}
+.kl-ins-actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.kl-ins-actions a{
+  font-size: .78rem;
+  font-weight: 700;
+  padding: .4rem .68rem;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface, #fff);
+  color: var(--ink, #0f172a);
+}
+.kl-ins-actions a.is-pri{
+  background: var(--accent, #dc2626);
+  color: #fff;
+  border-color: var(--accent, #dc2626);
+}
+
+.kl-note{
+  font-size: .82rem;
+  color: var(--muted, #64748b);
+  line-height: 1.48;
+  margin: .65rem 0 0;
+}
+
+/* Helpline & Executive grids */
+.kl-cards{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: .65rem;
+}
+.kl-card{
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 14px;
+  padding: .85rem .95rem;
+  background: var(--bg, #f8fafc);
+}
+.kl-card-role{
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: var(--accent, #dc2626);
+  margin-bottom: .2rem;
+}
+.kl-card-name{
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--ink, #0f172a);
+  line-height: 1.32;
+  margin-bottom: .25rem;
+}
+.kl-card-meta{
+  font-size: .79rem;
+  color: var(--muted, #475569);
+  line-height: 1.4;
+}
+.kl-card-links{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .55rem;
+}
+.kl-card-links a{
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--accent, #dc2626);
+  text-decoration: none;
+  padding: .24rem .55rem;
+  border-radius: 999px;
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface, #fff);
+}
+.kl-card-links a:hover{ border-color: var(--accent, #dc2626); }
+
+/* Party composition bar */
+.kl-party-bar{
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg, #e2e8f0);
+  margin: .35rem 0 .7rem;
+}
+.kl-party-seg{ height: 100%; }
+.kl-party-legend{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .85rem;
+  font-size: .78rem;
+  color: var(--muted, #475569);
+}
+.kl-party-dot{
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: .32rem;
+  vertical-align: middle;
+}
+
+/* Filter chips & search */
+.kl-chips{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-bottom: .7rem;
+}
+.kl-chip{
+  font-size: .76rem;
+  font-weight: 700;
+  padding: .34rem .64rem;
+  border-radius: 999px;
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface, #fff);
+  color: var(--ink, #0f172a);
+  cursor: pointer;
+}
+.kl-chip[aria-pressed="true"]{
+  background: var(--accent, #dc2626);
+  color: #fff;
+  border-color: var(--accent, #dc2626);
+}
+.kl-search-row{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-bottom: .8rem;
+}
+.kl-search{
+  flex: 1 1 240px;
+  padding: .58rem .85rem;
+  border-radius: 12px;
+  border: 1px solid var(--line, #cbd5e1);
+  background: var(--surface, #fff);
+  color: var(--ink, #0f172a);
+  font-size: .88rem;
+}
+.kl-count-pill{
+  align-self: center;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--muted, #64748b);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Borough table & 144-ward grid */
+.kl-table-wrap{
+  overflow-x: auto;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 12px;
+}
+.kl-table{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .82rem;
+}
+.kl-table th, .kl-table td{
+  padding: .58rem .7rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line, #e2e8f0);
+  vertical-align: top;
+}
+.kl-table th{
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: var(--muted, #64748b);
+  background: var(--bg, #f8fafc);
+  font-weight: 700;
+}
+.kl-table tr:last-child td{ border-bottom: 0; }
+.kl-table a{ color: var(--accent, #dc2626); text-decoration: none; font-weight: 600; }
+.kl-table a:hover{ text-decoration: underline; }
+
+.kl-ward-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: .6rem;
+}
+.kl-ward-card{
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 12px;
+  padding: .75rem .85rem;
+  background: var(--bg, #f8fafc);
+  display: flex;
+  flex-direction: column;
+  gap: .28rem;
+}
+.kl-ward-card.is-selected{
+  border-color: var(--accent, #dc2626);
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, .15);
+}
+.kl-ward-top{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.kl-ward-num{
+  font-size: .92rem;
+  font-weight: 800;
+  color: var(--ink, #0f172a);
+}
+.kl-ward-br{
+  font-size: .71rem;
+  font-weight: 700;
+  padding: .15rem .45rem;
+  border-radius: 999px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #e2e8f0);
+  color: var(--muted, #475569);
+}
+.kl-ward-councillor{
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--ink, #0f172a);
+}
+.kl-ward-party{
+  font-size: .76rem;
+  color: var(--muted, #64748b);
+}
+.kl-ward-spio{
+  font-size: .74rem;
+  color: var(--muted, #64748b);
+  margin-top: .15rem;
+}
+.kl-ward-acts{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: .35rem;
+}
+.kl-ward-acts button, .kl-ward-acts a{
+  font-size: .72rem;
+  font-weight: 700;
+  padding: .24rem .52rem;
+  border-radius: 999px;
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface, #fff);
+  color: var(--ink, #0f172a);
+  text-decoration: none;
+  cursor: pointer;
+}
+.kl-ward-acts button:hover, .kl-ward-acts a:hover{
+  border-color: var(--accent, #dc2626);
+  color: var(--accent, #dc2626);
+}
+
+.kl-footer{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  padding-top: 1rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--line, #e2e8f0);
+  font-size: .82rem;
+}
+.kl-footer a{ color: var(--muted, #475569); text-decoration: none; font-weight: 600; }
+.kl-footer a:hover{ color: var(--accent, #dc2626); }
+
+/* MapLibre popup tweak */
+.kl-popup{
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: .8rem;
+  line-height: 1.38;
+  color: #0f172a;
+}
+.kl-popup b{ font-size: .88rem; }

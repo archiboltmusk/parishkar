@@ -9256,7 +9256,11 @@ init();
       ${!q && towns.length > shownTowns.length ? `<div class="k-pl-more-note">Type above to search all ${towns.length} municipalities</div>` : ''}`
       : (q && !filtPinned.length ? '<div class="k-pl-more-note">No matching towns found.</div>' : '')}
     <div class="k-pl-div"></div>
-    <a class="k-pl-add k-pl-hub" href="bengaluru.html">
+    <a class="k-pl-add k-pl-hub" href="kolkata.html">
+      <b>Open Parishkar — Kolkata →</b>
+      <small>144 KMC wards, 15 Borough SPIOs, executives, MPs &amp; MLAs.</small>
+    </a>
+    <a class="k-pl-add k-pl-hub" href="bengaluru.html" style="margin-top:.45rem">
       <b>Open Namma Kasa — Bengaluru →</b>
       <small>369 GBA 2025 wards, 4 MPs, 32 MLAs &amp; 521 MPLADS works.</small>
     </a>

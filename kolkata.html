@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kolkata Civic Hub — All 144 KMC Wards, 16 Borough SPIOs, Executives &amp; MLAs — Parishkar</title>
+<meta name="description" content="Complete Parishkar civic hub for Kolkata Municipal Corporation (KMC): interactive 141-ward map, all 144 elected councillors, 15 verified Borough RTI SPIOs, KMC senior executives, helplines, Lok Sabha MPs, and Assembly Constituencies.">
+<meta property="og:title" content="Kolkata Civic Hub — 144 KMC Wards, 16 Boroughs &amp; RTI SPIOs — Parishkar">
+<meta property="og:description" content="Interactive KMC ward map, complete 144-ward councillor directory, Borough RTI SPIO contacts, KMC executives, helplines, and elected representatives.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="vendor/maplibre-gl-6.14.0/maplibre-gl.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kolkata.css">
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="stylesheet" href="subpages-clean.css">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kolkata Civic Hub — 144 KMC Wards, 16 Boroughs &amp; RTI SPIOs — Parishkar">
+<meta name="twitter:description" content="Interactive KMC ward map, complete 144-ward councillor directory, Borough RTI SPIO contacts, KMC executives, helplines, and elected representatives.">
+</head>
+<body>
+<main class="kl-wrap">
+  <div class="kl-kicker">
+    <span>Kolkata Municipal Corporation · Civic Hub</span>
+    <span class="bn">কলকাতা পৌরসংস্থা · পরিষ্কার</span>
+  </div>
+  <h1 class="kl-title">Parishkar — <em>Kolkata</em></h1>
+  <p class="kl-sub">Every verified civic detail for Kolkata in one place: an interactive map of <strong>141 mapped KMC wards</strong>, the complete <strong>144-ward councillor directory</strong>, <strong>15 verified Borough RTI SPIOs</strong> (with direct phone, email, and office address), KMC senior executives, helplines, and elected MPs &amp; MLAs. Ward rankings unlock automatically once Kolkata reaches <strong>10 verified reports across 3 wards</strong>.</p>
+
+  <div class="kl-cta-row">
+    <a class="kl-btn is-pri" href="kasa.html?place=kolkata#report">Report in Kolkata →</a>
+    <a class="kl-btn is-sec" href="#sec-helplines">KMC Helplines &amp; Portal</a>
+    <a class="kl-btn is-sec" href="rti-letter.html">Draft RTI Letter →</a>
+    <a class="kl-btn is-sec" href="health-check.html">Clinic &amp; Degree Check</a>
+    <a class="kl-btn is-sec" href="analytics.html?place=kolkata">Kolkata Analytics</a>
+  </div>
+
+  <div class="kl-stats" aria-label="Kolkata civic data summary">
+    <div class="kl-stat"><b id="kl-st-wards">144</b><span>KMC wards (141 mapped)</span></div>
+    <div class="kl-stat"><b id="kl-st-boroughs">16</b><span>Boroughs (15 SPIOs verified)</span></div>
+    <div class="kl-stat"><b id="kl-st-pop">—</b><span>Census 2011 population</span></div>
+    <div class="kl-stat"><b id="kl-st-hh">—</b><span>Households (2011)</span></div>
+    <div class="kl-stat"><b id="kl-st-area">—</b><span>District area (km²)</span></div>
+    <div class="kl-stat"><b id="kl-st-lgd">—</b><span>LGD District Code</span></div>
+  </div>
+
+  <nav class="kl-jump" aria-label="Jump to section">
+    <a href="#sec-map">Ward Map (141)</a>
+    <a href="#sec-helplines">Helplines</a>
+    <a href="#sec-exec">KMC Executives</a>
+    <a href="#sec-boroughs">Borough SPIOs (16)</a>
+    <a href="#sec-reps">MPs &amp; MLAs</a>
+    <a href="#sec-wards">All 144 Wards</a>
+    <a href="#sec-facts">City Profile</a>
+  </nav>
+
+  <section class="kl-box" id="sec-map">
+    <div class="kl-h-row">
+      <h2 class="kl-h">Interactive KMC Ward Map (Boroughs I–XVI)</h2>
+      <span class="kl-meta-note">Boundary data: DataMeet Municipal Spatial Data (CC BY-SA 2.5 IN)</span>
+    </div>
+    <div class="kl-map-grid">
+      <div class="kl-map-shell">
+        <div id="kl-map" role="region" aria-label="Interactive Kolkata Municipal Corporation ward map"></div>
+      </div>
+      <aside class="kl-inspector" id="kl-inspector" aria-live="polite">
+        <div>
+          <div class="kl-ins-kicker" id="kl-ins-kicker">Ward Inspector</div>
+          <div class="kl-ins-title" id="kl-ins-title">Hover or click any ward</div>
+          <p class="kl-ins-sub" id="kl-ins-sub">See the ward's borough, elected councillor, party, and verified Borough SPIO Executive Engineer contact.</p>
+          <div class="kl-ins-kv" id="kl-ins-kv"></div>
+        </div>
+        <div class="kl-ins-actions" id="kl-ins-actions">
+          <a class="is-pri" href="kasa.html?place=kolkata#report">Report Civic Issue →</a>
+          <a href="rti-letter.html">Draft RTI</a>
+        </div>
+      </aside>
+    </div>
+    <p class="kl-note"><strong>Coverage note:</strong> Wards <strong>142–144 (Joka)</strong>, added to KMC in 2015, are not included in DataMeet's open boundary GeoJSON yet. All three wards and their elected councillors are included in the searchable 144-ward directory below.</p>
+  </section>
+
+  <section class="kl-box" id="sec-helplines">
+    <div class="kl-h-row">
+      <h2 class="kl-h">KMC Helplines &amp; Official Complaint Desk</h2>
+      <span class="kl-meta-note" id="kl-hl-meta">Loading verified KMC contacts…</span>
+    </div>
+    <div class="kl-cards" id="kl-helplines"><p class="kl-note">Loading helplines…</p></div>
+  </section>
+
+  <section class="kl-box" id="sec-exec">
+    <div class="kl-h-row">
+      <h2 class="kl-h">KMC Senior Executives &amp; Department Heads</h2>
+      <span class="kl-meta-note" id="kl-exec-meta">Source: SUDA West Bengal</span>
+    </div>
+    <div class="kl-cards" id="kl-exec-grid"><p class="kl-note">Loading KMC executives…</p></div>
+  </section>
+
+  <section class="kl-box" id="sec-boroughs">
+    <div class="kl-h-row">
+      <h2 class="kl-h">Borough Offices &amp; RTI State Public Information Officers (SPIOs)</h2>
+      <span class="kl-meta-note" id="kl-br-meta">Source: KMC RTI SPIO List</span>
+    </div>
+    <div class="kl-table-wrap">
+      <table class="kl-table" aria-label="Kolkata Municipal Corporation Borough SPIO Directory">
+        <thead>
+          <tr>
+            <th>Borough</th>
+            <th>Wards</th>
+            <th>SPIO / Ex. Engr. (Civil)</th>
+            <th>Phone &amp; Email</th>
+            <th>Office Address</th>
+          </tr>
+        </thead>
+        <tbody id="kl-borough-body">
+          <tr><td colspan="5">Loading borough SPIO directory…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="kl-note">Borough XVI (Joka, Wards 142–144) is not yet listed on the KMC RTI SPIO table scraped for this dataset. Official borough office details are linked in the source header above.</p>
+  </section>
+
+  <section class="kl-box" id="sec-reps">
+    <div class="kl-h-row">
+      <h2 class="kl-h">Elected Representatives — Lok Sabha MPs &amp; Assembly Constituencies</h2>
+      <span class="kl-meta-note" id="kl-reps-meta">Source: wb_leaders.json</span>
+    </div>
+    <div class="kl-cards" id="kl-pcs-grid" style="margin-bottom:.8rem"></div>
+    <div class="kl-table-wrap">
+      <table class="kl-table" aria-label="Kolkata Assembly Constituencies">
+        <thead>
+          <tr>
+            <th>AC #</th>
+            <th>Constituency</th>
+            <th>Representative</th>
+            <th>Party</th>
+          </tr>
+        </thead>
+        <tbody id="kl-acs-body">
+          <tr><td colspan="4">Loading Assembly Constituencies…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kl-box" id="sec-wards">
+    <div class="kl-h-row">
+      <h2 class="kl-h">Complete 144-Ward Councillor Directory</h2>
+      <span class="kl-meta-note" id="kl-wards-meta">Loading 144 wards…</span>
+    </div>
+    <div class="kl-party-bar" id="kl-party-bar" aria-label="KMC party composition"></div>
+    <div class="kl-party-legend" id="kl-party-legend" style="margin-bottom:.85rem"></div>
+
+    <div class="kl-search-row">
+      <input type="search" class="kl-search" id="kl-ward-q" placeholder="Search ward #, councillor name, borough (e.g. VIII), or party…" aria-label="Search KMC wards">
+      <span class="kl-count-pill" id="kl-ward-count">144 of 144</span>
+    </div>
+    <div class="kl-chips" id="kl-borough-chips" role="group" aria-label="Filter by borough"></div>
+    <div class="kl-chips" id="kl-party-chips" role="group" aria-label="Filter by party"></div>
+    <div class="kl-ward-grid" id="kl-ward-grid"><p class="kl-note">Loading 144 KMC wards…</p></div>
+  </section>
+
+  <section class="kl-box" id="sec-facts">
+    <div class="kl-h-row">
+      <h2 class="kl-h">Kolkata District Profile</h2>
+      <span class="kl-meta-note">Census 2011 · LGD 315</span>
+    </div>
+    <p class="kl-sub" id="kl-about" style="margin-bottom:.6rem">Loading district profile…</p>
+    <div class="kl-cards" id="kl-facts-grid"></div>
+  </section>
+
+  <div class="kl-footer">
+    <a href="kasa.html?place=kolkata">Kolkata Report Map</a>
+    <a href="kasa.html">Purulia Report Map</a>
+    <a href="bengaluru.html">Bengaluru Hub</a>
+    <a href="districts.html">All WB Districts</a>
+    <a href="analytics.html?place=kolkata">Kolkata Analytics</a>
+    <a href="health-check.html">Clinic &amp; Degree Check</a>
+    <a href="rti-letter.html">Draft RTI</a>
+    <a href="open-data.html">Open Data</a>
+  </div>
+</main>
+
+<script type="module" src="maplibre-global.mjs"></script>
+<script src="kolkata.js" defer></script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>

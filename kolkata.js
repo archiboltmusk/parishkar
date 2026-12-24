@@ -1,0 +1,476 @@
+/* Parishkar Kolkata Civic Hub — Interactive 141-ward map + 144-ward directory.
+   All names, phones, emails, addresses, and figures are loaded live from verified JSON datasets. */
+(function(){
+  'use strict';
+
+  const ESC_MAP = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ESC_MAP[ch]);
+  const fmtNum = n => (typeof n === 'number' && isFinite(n)) ? n.toLocaleString('en-IN') : '—';
+  const cleanTel = s => String(s || '').replace(/[^\d+]/g, '');
+
+  const BOROUGH_ORDER = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI'];
+  const BOROUGH_COLORS = {
+    I:'#ef4444', II:'#f97316', III:'#f59e0b', IV:'#eab308',
+    V:'#84cc16', VI:'#22c55e', VII:'#10b981', VIII:'#14b8a6',
+    IX:'#06b6d4', X:'#0ea5e9', XI:'#3b82f6', XII:'#6366f1',
+    XIII:'#8b5cf6', XIV:'#a855f7', XV:'#d946ef', XVI:'#ec4899'
+  };
+  const PARTY_COLORS = {
+    'Trinamool Congress': '#0d9488',
+    'BJP': '#f97316',
+    'Independent': '#64748b',
+    'Indian National Congress': '#2563eb',
+    'Communist Party of India': '#dc2626',
+    'Communist Party of India (Marxist)': '#991b1b'
+  };
+
+  let state = {
+    wards: {},
+    boroughs: {},
+    boroughSourceUrl: '',
+    boroughChecked: '',
+    helplines: {},
+    geo: null,
+    selectedWard: null,
+    boroughFilter: 'ALL',
+    partyFilter: 'ALL',
+    query: '',
+    map: null,
+    popup: null,
+    wardCenters: new Map(),
+    mappedSet: new Set()
+  };
+
+  const getJson = async url => {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+    return r.json();
+  };
+
+  function geomBounds(geom){
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    const walk = c => {
+      if (!Array.isArray(c)) return;
+      if (typeof c[0] === 'number' && typeof c[1] === 'number'){
+        if (c[0] < minX) minX = c[0]; if (c[0] > maxX) maxX = c[0];
+        if (c[1] < minY) minY = c[1]; if (c[1] > maxY) maxY = c[1];
+      } else c.forEach(walk);
+    };
+    walk(geom?.coordinates);
+    return isFinite(minX) ? [[minX, minY], [maxX, maxY]] : null;
+  }
+
+  function renderHelplines(hl){
+    const grid = document.getElementById('kl-helplines');
+    const meta = document.getElementById('kl-hl-meta');
+    if (meta && hl.sourceUrl){
+      meta.innerHTML = `Source: <a href="${esc(hl.sourceUrl)}" target="_blank" rel="noopener">kmcgov.in KmcContact.jsp</a>`;
+    }
+    const items = [
+      hl.callCentre ? { role:'24×7 Toll-Free Call Centre', name: hl.callCentre, meta:'KMC citizen grievance line', href:`tel:${cleanTel(hl.callCentre)}`, label:'Call now' } : null,
+      hl.whatsapp ? { role:'WhatsApp Grievance Desk', name: hl.whatsapp, meta:'Send photo & location directly to KMC', href:`https://wa.me/91${cleanTel(hl.whatsapp)}`, label:'Open WhatsApp', ext:true } : null,
+      { role:'WhatsApp Chatbot', name:'83359 99111', meta:'Automated KMC status & services bot', href:'https://wa.me/918335999111', label:'Open Chatbot', ext:true },
+      hl.controlRoom ? { role:'Control Room', name: hl.controlRoom, meta:'Emergency civic dispatch & drainage', href:`tel:${cleanTel(hl.controlRoom)}`, label:'Call Control Room' } : null,
+      hl.officePhone ? { role:'KMC HQ Switchboard', name: hl.officePhone, meta: hl.hq || 'KMC Headquarters', href:`tel:${cleanTel(hl.officePhone)}`, label:'Call HQ' } : null,
+      { role:'Online Portal', name:'KMC Complaint Form', meta:'Official ticketed filing on kmcgov.in', href:'https://www.kmcgov.in/KMCPortal/ComplaintFormAction.do', label:'File Complaint ↗', ext:true }
+    ].filter(Boolean);
+    grid.innerHTML = items.map(it => `<div class="kl-card">
+      <div class="kl-card-role">${esc(it.role)}</div>
+      <div class="kl-card-name">${esc(it.name)}</div>
+      <div class="kl-card-meta">${esc(it.meta)}</div>
+      <div class="kl-card-links"><a href="${esc(it.href)}"${it.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(it.label)}</a></div>
+    </div>`).join('');
+  }
+
+  function renderExecutives(ulb){
+    const grid = document.getElementById('kl-exec-grid');
+    const meta = document.getElementById('kl-exec-meta');
+    const kmc = ulb?.ulbs?.kolkata;
+    if (!kmc){
+      grid.innerHTML = '<p class="kl-note">KMC executive record unavailable.</p>';
+      return;
+    }
+    if (meta){
+      meta.innerHTML = `Source: <a href="${esc(kmc.sourceUrl || 'https://sudawb.org/ULB-FOEO')}" target="_blank" rel="noopener">SUDA West Bengal</a>${kmc.updated ? ' · Updated ' + esc(kmc.updated) : ''}`;
+    }
+    const officers = kmc.officers || [];
+    grid.innerHTML = officers.map(o => `<div class="kl-card">
+      <div class="kl-card-role">${esc(o.label || o.role)}</div>
+      <div class="kl-card-name">${esc(o.name)}</div>
+      ${o.phone ? `<div class="kl-card-links"><a href="tel:${esc(cleanTel(o.phone))}">Call ${esc(o.phone)}</a></div>` : '<div class="kl-card-meta">Phone not listed on SUDA record</div>'}
+    </div>`).join('');
+  }
+
+  function renderBoroughTable(){
+    const tbody = document.getElementById('kl-borough-body');
+    const meta = document.getElementById('kl-br-meta');
+    if (meta && state.boroughSourceUrl){
+      meta.innerHTML = `Source: <a href="${esc(state.boroughSourceUrl)}" target="_blank" rel="noopener">KMC RTI SPIO List</a>${state.boroughChecked ? ' · Checked ' + esc(state.boroughChecked) : ''}`;
+    }
+    const rows = BOROUGH_ORDER.map(b => {
+      const info = state.boroughs[b];
+      const wards = Object.entries(state.wards).filter(([, w]) => w.borough === b).map(([n]) => Number(n)).sort((a, c) => a - c);
+      const swatch = `<span class="kl-party-dot" style="background:${BOROUGH_COLORS[b] || '#64748b'}"></span>`;
+      if (!info){
+        return `<tr>
+          <td><strong>${swatch}Borough ${esc(b)}</strong></td>
+          <td>${wards.join(', ') || '—'}</td>
+          <td colspan="3"><em>Not yet listed in scraped KMC RTI SPIO table.</em></td>
+        </tr>`;
+      }
+      const contact = [
+        info.phone ? `<a href="tel:${esc(cleanTel(info.phone))}">${esc(info.phone)}</a>` : '',
+        info.email ? `<a href="mailto:${esc(info.email)}">${esc(info.email)}</a>` : ''
+      ].filter(Boolean).join('<br>');
+      return `<tr>
+        <td><strong>${swatch}Borough ${esc(b)}</strong></td>
+        <td>${wards.join(', ')}</td>
+        <td><strong>${esc(info.name)}</strong><br><span class="kl-meta-note">${esc(info.role || 'SPIO')}</span></td>
+        <td>${contact || '—'}</td>
+        <td>${esc(info.office || '—')}</td>
+      </tr>`;
+    }).join('');
+    tbody.innerHTML = rows;
+  }
+
+  function renderRepresentatives(wl){
+    const pcsGrid = document.getElementById('kl-pcs-grid');
+    const acsBody = document.getElementById('kl-acs-body');
+    const meta = document.getElementById('kl-reps-meta');
+    if (meta){
+      meta.textContent = `Checked ${wl?.checked || '—'} · Source: wb_leaders.json`;
+    }
+    const pcKeys = ['23', '24'];
+    pcsGrid.innerHTML = pcKeys.map(k => {
+      const pc = wl?.pc?.[k];
+      if (!pc) return '';
+      return `<div class="kl-card">
+        <div class="kl-card-role">Lok Sabha PC #${esc(k)}</div>
+        <div class="kl-card-name">${esc(pc.name)} — ${esc(pc.person)}</div>
+        <div class="kl-card-meta">${esc(pc.party || '')}</div>
+      </div>`;
+    }).join('');
+
+    const acKeys = [];
+    for (let i = 158; i <= 168; i++) acKeys.push(String(i));
+    acsBody.innerHTML = acKeys.map(k => {
+      const ac = wl?.ac?.[k];
+      if (!ac) return '';
+      return `<tr>
+        <td><strong>${esc(k)}</strong></td>
+        <td>${esc(ac.name)}</td>
+        <td>${esc(ac.person)}</td>
+        <td>${esc(ac.party || '—')}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function renderDistrictFacts(df){
+    const d = df?.districts?.kolkata;
+    if (!d) return;
+    const c = d.census2011 || {};
+    document.getElementById('kl-st-pop').textContent = fmtNum(c.population);
+    document.getElementById('kl-st-hh').textContent = fmtNum(c.households);
+    document.getElementById('kl-st-area').textContent = d.area_km2 != null ? String(d.area_km2) : '—';
+    document.getElementById('kl-st-lgd').textContent = d.lgd != null ? String(d.lgd) : '—';
+    if (d.about?.text){
+      document.getElementById('kl-about').textContent = d.about.text;
+    }
+    const grid = document.getElementById('kl-facts-grid');
+    grid.innerHTML = [
+      { role:'Population (Male)', name: fmtNum(c.male), meta:'Census 2011' },
+      { role:'Population (Female)', name: fmtNum(c.female), meta:'Census 2011' },
+      { role:'Urban Share', name: c.population ? '100%' : '—', meta:`Rural: ${fmtNum(c.rural)}` },
+      { role:'District HQ', name: d.hq || 'Kolkata', meta:`LGD code ${d.lgd || '—'}` }
+    ].map(it => `<div class="kl-card"><div class="kl-card-role">${esc(it.role)}</div><div class="kl-card-name">${esc(it.name)}</div><div class="kl-card-meta">${esc(it.meta)}</div></div>`).join('');
+  }
+
+  function renderPartyBreakdown(){
+    const counts = {};
+    const vals = Object.values(state.wards);
+    for (const w of vals){
+      const p = w.party || 'Unknown';
+      counts[p] = (counts[p] || 0) + 1;
+    }
+    const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const total = vals.length || 1;
+    document.getElementById('kl-party-bar').innerHTML = sorted.map(([p, n]) =>
+      `<span class="kl-party-seg" title="${esc(p)}: ${n}" style="width:${(n / total * 100).toFixed(2)}%;background:${PARTY_COLORS[p] || '#64748b'}"></span>`
+    ).join('');
+    document.getElementById('kl-party-legend').innerHTML = sorted.map(([p, n]) =>
+      `<span><i class="kl-party-dot" style="background:${PARTY_COLORS[p] || '#64748b'}"></i>${esc(p)} (${n})</span>`
+    ).join('');
+
+    const pChips = document.getElementById('kl-party-chips');
+    pChips.innerHTML = `<button type="button" class="kl-chip" data-party="ALL" aria-pressed="${state.partyFilter === 'ALL'}">All Parties (${vals.length})</button>` +
+      sorted.map(([p, n]) => `<button type="button" class="kl-chip" data-party="${esc(p)}" aria-pressed="${state.partyFilter === p}">${esc(p)} (${n})</button>`).join('');
+    pChips.querySelectorAll('[data-party]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.partyFilter = btn.dataset.party;
+        pChips.querySelectorAll('[data-party]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderWardGrid();
+      });
+    });
+
+    const bChips = document.getElementById('kl-borough-chips');
+    bChips.innerHTML = `<button type="button" class="kl-chip" data-borough="ALL" aria-pressed="${state.boroughFilter === 'ALL'}">All Boroughs</button>` +
+      BOROUGH_ORDER.map(b => `<button type="button" class="kl-chip" data-borough="${esc(b)}" aria-pressed="${state.boroughFilter === b}">Br ${esc(b)}</button>`).join('');
+    bChips.querySelectorAll('[data-borough]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.boroughFilter = btn.dataset.borough;
+        bChips.querySelectorAll('[data-borough]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderWardGrid();
+      });
+    });
+  }
+
+  function updateInspector(wNum){
+    const w = state.wards[String(wNum)];
+    if (!w) return;
+    state.selectedWard = Number(wNum);
+    const br = state.boroughs[w.borough];
+    document.getElementById('kl-ins-kicker').textContent = `Borough ${w.borough || '—'}${state.mappedSet.has(Number(wNum)) ? '' : ' · Unmapped polygon'}`;
+    document.getElementById('kl-ins-title').textContent = `Ward ${wNum}`;
+    document.getElementById('kl-ins-sub').textContent = `${w.councillor || 'Unknown'} · ${w.party || '—'}`;
+    const kv = document.getElementById('kl-ins-kv');
+    kv.innerHTML = `
+      <div><small>Elected Councillor</small>${esc(w.councillor || '—')}</div>
+      <div><small>Party</small>${esc(w.party || '—')}</div>
+      <div><small>Borough SPIO / Ex. Engr. (Civil)</small>${br ? `${esc(br.name)}${br.phone ? ' · ' + esc(br.phone) : ''}` : 'Not yet listed in KMC RTI table'}</div>
+      ${br?.office ? `<div><small>Borough Office</small>${esc(br.office)}</div>` : ''}
+    `;
+    const acts = document.getElementById('kl-ins-actions');
+    const links = [`<a class="is-pri" href="kasa.html?place=kolkata#report">Report in Ward ${esc(wNum)} →</a>`];
+    if (br?.phone) links.push(`<a href="tel:${esc(cleanTel(br.phone))}">Call SPIO</a>`);
+    if (br?.email) links.push(`<a href="mailto:${esc(br.email)}?subject=${encodeURIComponent('Civic grievance / RTI — KMC Ward ' + wNum)}">Email SPIO</a>`);
+    links.push(`<a href="rti-letter.html">Draft RTI</a>`);
+    acts.innerHTML = links.join('');
+    document.querySelectorAll('.kl-ward-card').forEach(el => {
+      el.classList.toggle('is-selected', Number(el.dataset.ward) === Number(wNum));
+    });
+  }
+
+  function focusWardOnMap(wNum){
+    const c = state.wardCenters.get(Number(wNum));
+    updateInspector(wNum);
+    if (state.map && c){
+      try {
+        state.map.flyTo({ center: c, zoom: Math.max(state.map.getZoom(), 13.4), duration: 700 });
+        document.getElementById('sec-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch {}
+    }
+  }
+
+  function renderWardGrid(){
+    const q = state.query.trim().toLowerCase();
+    const numQ = q.replace(/^ward\s*/, '');
+    const allNums = Object.keys(state.wards).map(Number).sort((a, b) => a - b);
+    const filtered = allNums.filter(n => {
+      const w = state.wards[String(n)];
+      if (state.boroughFilter !== 'ALL' && w.borough !== state.boroughFilter) return false;
+      if (state.partyFilter !== 'ALL' && (w.party || 'Unknown') !== state.partyFilter) return false;
+      if (!q) return true;
+      const br = state.boroughs[w.borough];
+      return String(n) === numQ
+        || String(n).includes(numQ)
+        || (w.councillor || '').toLowerCase().includes(q)
+        || (w.party || '').toLowerCase().includes(q)
+        || (w.borough || '').toLowerCase() === q
+        || ('borough ' + (w.borough || '')).toLowerCase().includes(q)
+        || (br?.name || '').toLowerCase().includes(q);
+    });
+    document.getElementById('kl-ward-count').textContent = `${filtered.length} of ${allNums.length}`;
+    const grid = document.getElementById('kl-ward-grid');
+    if (!filtered.length){
+      grid.innerHTML = '<p class="kl-note">No wards match your filter.</p>';
+      return;
+    }
+    grid.innerHTML = filtered.map(n => {
+      const w = state.wards[String(n)];
+      const br = state.boroughs[w.borough];
+      const mapped = state.mappedSet.has(n);
+      const sel = state.selectedWard === n ? ' is-selected' : '';
+      return `<article class="kl-ward-card${sel}" data-ward="${n}">
+        <div class="kl-ward-top">
+          <span class="kl-ward-num">Ward ${n}</span>
+          <span class="kl-ward-br">Br ${esc(w.borough || '—')}</span>
+        </div>
+        <div class="kl-ward-councillor">${esc(w.councillor || '—')}</div>
+        <div class="kl-ward-party"><i class="kl-party-dot" style="background:${PARTY_COLORS[w.party] || '#64748b'}"></i>${esc(w.party || '—')}</div>
+        <div class="kl-ward-spio">${br ? `SPIO: ${esc(br.name)}${br.phone ? ' · ' + esc(br.phone) : ''}` : 'Borough SPIO not listed yet'}</div>
+        <div class="kl-ward-acts">
+          ${mapped ? `<button type="button" data-focus-ward="${n}">Show on map</button>` : '<span class="kl-meta-note">Polygon pending</span>'}
+          <a href="kasa.html?place=kolkata#report">Report</a>
+          ${br?.phone ? `<a href="tel:${esc(cleanTel(br.phone))}">Call SPIO</a>` : ''}
+        </div>
+      </article>`;
+    }).join('');
+    grid.querySelectorAll('[data-focus-ward]').forEach(btn => {
+      btn.addEventListener('click', () => focusWardOnMap(Number(btn.dataset.focusWard)));
+    });
+  }
+
+  function initMap(geo){
+    if (!window.maplibregl || !geo?.features?.length) return;
+    const labelPoints = [];
+    for (const f of geo.features){
+      const wNum = Number(f.properties?.ward);
+      if (!wNum) continue;
+      state.mappedSet.add(wNum);
+      const w = state.wards[String(wNum)];
+      f.properties.borough = w?.borough || '';
+      f.properties.councillor = w?.councillor || '';
+      f.properties.party = w?.party || '';
+      f.properties.fill = BOROUGH_COLORS[w?.borough] || '#64748b';
+      const b = geomBounds(f.geometry);
+      if (b){
+        const c = [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2];
+        state.wardCenters.set(wNum, c);
+        labelPoints.push({
+          type: 'Feature',
+          properties: { ward: String(wNum) },
+          geometry: { type: 'Point', coordinates: c }
+        });
+      }
+    }
+
+    const map = new maplibregl.Map({
+      container: 'kl-map',
+      style: {
+        version: 8,
+        sources: {
+          osm: {
+            type: 'raster',
+            tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            attribution: '© OpenStreetMap · DataMeet'
+          }
+        },
+        layers: [{ id: 'osm', type: 'raster', source: 'osm' }]
+      },
+      center: [88.3639, 22.55],
+      zoom: 11.2,
+      minZoom: 10,
+      maxZoom: 17
+    });
+    state.map = map;
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 8 });
+    state.popup = popup;
+
+    map.on('load', () => {
+      map.addSource('kmc-wards', { type: 'geojson', data: geo });
+      map.addSource('kmc-labels', { type: 'geojson', data: { type: 'FeatureCollection', features: labelPoints } });
+
+      map.addLayer({
+        id: 'kmc-fill',
+        type: 'fill',
+        source: 'kmc-wards',
+        paint: {
+          'fill-color': ['get', 'fill'],
+          'fill-opacity': 0.24
+        }
+      });
+      map.addLayer({
+        id: 'kmc-line',
+        type: 'line',
+        source: 'kmc-wards',
+        paint: {
+          'line-color': ['get', 'fill'],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 10, 0.8, 13, 1.8]
+        }
+      });
+      map.addLayer({
+        id: 'kmc-hover',
+        type: 'line',
+        source: 'kmc-wards',
+        filter: ['==', ['get', 'ward'], -1],
+        paint: { 'line-color': '#111827', 'line-width': 2.6 }
+      });
+      map.addLayer({
+        id: 'kmc-lbl',
+        type: 'symbol',
+        source: 'kmc-labels',
+        minzoom: 11.8,
+        layout: {
+          'text-field': ['get', 'ward'],
+          'text-size': 11,
+          'text-allow-overlap': false
+        },
+        paint: {
+          'text-color': '#0f172a',
+          'text-halo-color': '#ffffff',
+          'text-halo-width': 1.5
+        }
+      });
+
+      map.on('mousemove', 'kmc-fill', e => {
+        const f = e.features?.[0];
+        if (!f) return;
+        const p = f.properties || {};
+        map.getCanvas().style.cursor = 'pointer';
+        map.setFilter('kmc-hover', ['==', ['get', 'ward'], Number(p.ward)]);
+        popup.setLngLat(e.lngLat).setHTML(
+          `<div class="kl-popup"><b>Ward ${esc(p.ward)}</b> · Borough ${esc(p.borough || '—')}<br>${esc(p.councillor || '—')}<br><small>${esc(p.party || '')}</small></div>`
+        ).addTo(map);
+      });
+      map.on('mouseleave', 'kmc-fill', () => {
+        map.getCanvas().style.cursor = '';
+        map.setFilter('kmc-hover', ['==', ['get', 'ward'], -1]);
+        popup.remove();
+      });
+      map.on('click', 'kmc-fill', e => {
+        const f = e.features?.[0];
+        if (!f) return;
+        const wNum = Number(f.properties?.ward);
+        if (wNum) updateInspector(wNum);
+      });
+    });
+  }
+
+  async function boot(){
+    const searchEl = document.getElementById('kl-ward-q');
+    searchEl?.addEventListener('input', e => {
+      state.query = e.target.value;
+      renderWardGrid();
+    });
+
+    const [kc, geo, ulb, wl, df] = await Promise.allSettled([
+      getJson('places/kolkata_councillors.json'),
+      getJson('places/kolkata_wards.geojson'),
+      getJson('places/wb_ulb_executives.json'),
+      getJson('places/wb_leaders.json'),
+      getJson('places/wb_district_facts.json')
+    ]);
+
+    if (kc.status === 'fulfilled'){
+      const data = kc.value;
+      state.wards = data.wards || {};
+      state.boroughs = data.boroughContacts?.boroughs || {};
+      state.boroughSourceUrl = data.boroughContacts?.sourceUrl || '';
+      state.boroughChecked = data.boroughContacts?.checked || '';
+      state.helplines = data.helplines || {};
+      const meta = document.getElementById('kl-wards-meta');
+      if (meta){
+        meta.innerHTML = `Elected ${esc(data.elected || 'December 2021')} · Source: <a href="${esc(data.sourceUrl || '#')}" target="_blank" rel="noopener">WB SEC / Wikipedia</a>`;
+      }
+      renderHelplines(state.helplines);
+      renderBoroughTable();
+      renderPartyBreakdown();
+      if (geo.status === 'fulfilled'){
+        state.geo = geo.value;
+        initMap(geo.value);
+      }
+      renderWardGrid();
+    }
+    if (ulb.status === 'fulfilled') renderExecutives(ulb.value);
+    if (wl.status === 'fulfilled') renderRepresentatives(wl.value);
+    if (df.status === 'fulfilled') renderDistrictFacts(df.value);
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();

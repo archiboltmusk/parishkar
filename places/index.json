@@ -78,7 +78,7 @@
         "wardsGeojson": "places/kolkata_wards.geojson",
         "councillors": "places/kolkata_councillors.json"
       },
-      "page": "kasa.html?place=kolkata"
+      "page": "kolkata.html"
     },
     {
       "slug": "bengaluru",
