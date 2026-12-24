@@ -58,4 +58,27 @@ assert.equal(classifyTier({ hasLiveExif: true, disputed: true }).tier, 'disputed
 assert.deepEqual({ ...normalizeRedactBox(120, 90, 40, 20, 500, 400) }, { x: 40, y: 20, w: 80, h: 70 });
 assert.deepEqual({ ...normalizeRedactBox(-15, -10, 620, 510, 500, 400) }, { x: 0, y: 0, w: 500, h: 400 });
 
-console.log('kasa-upgrades PII, tier & redact tests passed');
+// Duplicate-radius clustering (haversineMeters + findNearbyDuplicates)
+const { haversineMeters, findNearbyDuplicates, checkResolutionProof } = ctx.KasaSafety;
+assert.ok(haversineMeters(23.3320, 86.3654, 23.3320, 86.3654) < 0.01);
+const near = findNearbyDuplicates(
+  { id: 'new', lat: 23.3320, lng: 86.3654, category: 'garbage' },
+  [
+    { id: 'r1', lat: 23.3323, lng: 86.3654, category: 'garbage', status: 'open' }, // ~33 m
+    { id: 'r2', lat: 23.3321, lng: 86.3654, category: 'drain', status: 'open' },   // different category
+    { id: 'r3', lat: 23.3321, lng: 86.3654, category: 'garbage', status: 'resolved' }, // already fixed
+    { id: 'r4', lat: 23.3350, lng: 86.3654, category: 'garbage', status: 'open' }  // >300 m away
+  ],
+  75
+);
+assert.equal(near.length, 1);
+assert.equal(near[0].id, 'r1');
+assert.ok(near[0].distanceM >= 25 && near[0].distanceM <= 45);
+
+// Resolution photo diff checks
+assert.equal(checkResolutionProof({ status: 'open', hasBeforePhoto: true, hasAfterPhoto: false }).flag, 'open');
+assert.equal(checkResolutionProof({ status: 'resolved', hasBeforePhoto: true, hasAfterPhoto: false }).flag, 'no_after_photo');
+assert.equal(checkResolutionProof({ status: 'resolved', hasBeforePhoto: true, hasAfterPhoto: true, verifiedCount: 0 }).flag, 'awaiting_confirm');
+assert.equal(checkResolutionProof({ status: 'resolved', hasBeforePhoto: true, hasAfterPhoto: true, verifiedCount: 2 }).flag, 'diff_verified');
+
+console.log('kasa-upgrades PII, tier, redact, cluster & proof tests passed');

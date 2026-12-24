@@ -88,7 +88,69 @@
     };
   }
 
-  root.KasaSafety = { scrubPII, classifyTier, normalizeRedactBox };
+  function haversineMeters(aLat, aLng, bLat, bLng) {
+    const la1 = Number(aLat), lo1 = Number(aLng), la2 = Number(bLat), lo2 = Number(bLng);
+    if (![la1, lo1, la2, lo2].every(Number.isFinite)) return Infinity;
+    const rad = (n) => n * Math.PI / 180;
+    const dLat = rad(la2 - la1);
+    const dLng = rad(lo2 - lo1);
+    const s = Math.sin(dLat / 2) ** 2 + Math.cos(rad(la1)) * Math.cos(rad(la2)) * Math.sin(dLng / 2) ** 2;
+    return 6371000 * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
+  }
+
+  function findNearbyDuplicates(candidate, reports, radiusMeters) {
+    const c = candidate || {};
+    const radius = Number.isFinite(Number(radiusMeters)) ? Number(radiusMeters) : 75;
+    if (!Number.isFinite(Number(c.lat)) || !Number.isFinite(Number(c.lng))) return [];
+    const cat = c.category ? String(c.category).toLowerCase() : "";
+    const out = [];
+    for (const r of (Array.isArray(reports) ? reports : [])) {
+      if (!r || r.duplicate) continue;
+      if (c.id != null && String(r.id) === String(c.id)) continue;
+      if (r.status === "resolved") continue;
+      if (cat && r.category && String(r.category).toLowerCase() !== cat) continue;
+      const d = haversineMeters(c.lat, c.lng, r.lat, r.lng);
+      if (d <= radius) out.push({ id: r.id, distanceM: Math.round(d), category: r.category, status: r.status });
+    }
+    out.sort((a, b) => a.distanceM - b.distanceM);
+    return out;
+  }
+
+  function checkResolutionProof(opts) {
+    const o = opts || {};
+    const isResolved = /fix|resolv|closed/i.test(String(o.status || ""));
+    if (!isResolved) {
+      return { verified: false, flag: "open", label: "Unresolved" };
+    }
+    if (!o.hasAfterPhoto) {
+      return {
+        verified: false,
+        flag: "no_after_photo",
+        label: "Marked fixed — no after-photo attached"
+      };
+    }
+    if (o.hasBeforePhoto && Number(o.verifiedCount || 0) >= 1) {
+      return {
+        verified: true,
+        flag: "diff_verified",
+        label: "Before / after proof confirmed"
+      };
+    }
+    return {
+      verified: false,
+      flag: "awaiting_confirm",
+      label: "After-photo attached — awaiting confirmation"
+    };
+  }
+
+  root.KasaSafety = {
+    scrubPII,
+    classifyTier,
+    normalizeRedactBox,
+    haversineMeters,
+    findNearbyDuplicates,
+    checkResolutionProof
+  };
   if (typeof document === "undefined") return;
 
   function loadMeToo() {
@@ -426,6 +488,25 @@
         firstHeading.insertAdjacentElement("afterend", bar);
       } else {
         sheet.insertBefore(bar, sheet.firstChild);
+      }
+
+      // Resolution photo before/after diff check (prevents silent "fixed on paper" closures)
+      if (/^fixed\b|^resolved\b|marked fixed|status.*resolved/i.test((sheet.querySelector(".k-sheet-state") || {}).textContent || "")) {
+        const hasDiffSlider = !!sheet.querySelector(".k-ba-slider, .ku-compare");
+        const hasBeforeImg = !!sheet.querySelector(".k-gallery img, .k-ba-slider img");
+        const confirmMatch = text.match(/(\d+)\s*(?:confirm|verified\s+by)/i);
+        const proof = checkResolutionProof({
+          status: "resolved",
+          hasBeforePhoto: hasBeforeImg,
+          hasAfterPhoto: hasDiffSlider,
+          verifiedCount: confirmMatch ? parseInt(confirmMatch[1], 10) : 0
+        });
+        if (!sheet.querySelector(".ku-proof-note")) {
+          const note = document.createElement("div");
+          note.className = "ku-proof-note is-" + proof.flag;
+          note.textContent = proof.label;
+          bar.insertAdjacentElement("afterend", note);
+        }
       }
     } finally {
       delete sheet.dataset.kuEnhancing;
