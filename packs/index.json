@@ -22,6 +22,17 @@
       ],
       "radiusKm": 65,
       "file": "packs/bengaluru.json"
+    },
+    {
+      "slug": "kolkata",
+      "name": "Kolkata",
+      "state": "west-bengal",
+      "center": [
+        22.5726,
+        88.3639
+      ],
+      "radiusKm": 45,
+      "file": "packs/kolkata.json"
     }
   ]
 }

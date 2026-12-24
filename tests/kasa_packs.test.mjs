@@ -18,7 +18,7 @@ assert.equal(resolvePackSlug('?foo=1&pack=my_town'), 'my-town');
 assert.equal(resolvePackSlug('?pack=../../etc'), 'purulia');
 
 // Validate both shipped packs
-for (const slug of ['purulia', 'bengaluru']) {
+for (const slug of ['purulia', 'bengaluru', 'kolkata']) {
   const pack = JSON.parse(fs.readFileSync(new URL(`../packs/${slug}.json`, import.meta.url), 'utf8'));
   assert.equal(pack.slug, slug);
   assert.ok(Array.isArray(pack.center) && pack.center.length === 2);
@@ -71,7 +71,7 @@ assert.equal(buildShareViewUrl('kasa.html#map', 'bengaluru', NaN, NaN, NaN), 'ka
 
 // Validate packs/index.json
 const idx = JSON.parse(fs.readFileSync(new URL('../packs/index.json', import.meta.url), 'utf8'));
-assert.ok(Array.isArray(idx.packs) && idx.packs.length >= 2);
+assert.ok(Array.isArray(idx.packs) && idx.packs.length >= 3);
 for (const entry of idx.packs) {
   assert.ok(fs.existsSync(new URL(`../${entry.file}`, import.meta.url)), `Missing pack file ${entry.file}`);
 }

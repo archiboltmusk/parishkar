@@ -1,0 +1,73 @@
+{
+  "slug": "kolkata",
+  "name": "Kolkata",
+  "state": "west-bengal",
+  "district_slug": "kolkata",
+  "ulb_id": "kmc",
+  "ac_slug": null,
+  "pc_slug": "kolkata-uttar",
+  "mla_file": "places/mla/west-bengal.json",
+  "center": [
+    22.5726,
+    88.3639
+  ],
+  "zoom": 12,
+  "languages": [
+    "en",
+    "bn",
+    "hi"
+  ],
+  "boundaries": {
+    "wards": null,
+    "blocks": null,
+    "towns": null
+  },
+  "routing": {
+    "garbage": {
+      "primary_body": "KMC Solid Waste Management",
+      "escalation_body": "KMC Municipal Commissioner"
+    },
+    "drain": {
+      "primary_body": "KMC Sewerage & Drainage",
+      "escalation_body": "KMC Municipal Commissioner"
+    },
+    "road": {
+      "primary_body": "KMC Roads Department",
+      "escalation_body": "KMC Municipal Commissioner"
+    },
+    "water": {
+      "primary_body": "KMC Water Supply",
+      "escalation_body": "KMC Municipal Commissioner"
+    },
+    "streetlight": {
+      "primary_body": "KMC Lighting / CESC",
+      "escalation_body": "KMC Municipal Commissioner"
+    }
+  },
+  "sla_days": {
+    "garbage": 2,
+    "drain": 4,
+    "road": 10,
+    "water": 3,
+    "streetlight": 4
+  },
+  "seasonal_anchors": [
+    {
+      "id": "monsoon-waterlogging",
+      "label": "Monsoon Waterlogging & Drainage Audit",
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "puja-sanitation",
+      "label": "Swachh Pandal & Waste Check",
+      "months": [
+        10
+      ]
+    }
+  ]
+}

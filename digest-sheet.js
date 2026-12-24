@@ -67,7 +67,7 @@
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: body.toString(),
     }).then(
-      r => r.ok ? r.json() : r.json().catch(() => ({})).then(j => Promise.reject(new Error(j.message || r.statusText))),
+      r => r.ok ? r.json() : r.json().catch(() => ({})).then(j => { const e = new Error(j.message || r.statusText); e.code = j.code || ''; e.status = r.status; return Promise.reject(e); }),
       err => retry === false ? Promise.reject(Object.assign(err, { network: true }))
                              : new Promise(ok => setTimeout(ok, 800)).then(() => rpc(fn, args, false))
     );
@@ -120,6 +120,11 @@
         .then(d => {
           if (!d || !d.success) throw new Error(d && d.message);
           store(HIDE_KEY, 'subscribed');
+          try {
+            const pm = String(location.search || '').match(/[?&]pack=([a-zA-Z0-9_-]+)/);
+            const activePack = pm ? pm[1].toLowerCase().replace(/_/g, '-') : (store('pk_active_pack_v1') || 'purulia');
+            store('pk_digest_pack_v1', activePack);
+          } catch (e) {}
           document.querySelectorAll('.dgs-banner').forEach(b => { b.hidden = true; });
           if (d.total_subscribers != null) setCount(d.total_subscribers);
           form.outerHTML = `<div class="dgs-done"><p class="dgs-done-big">✓ ${esc(t('done'))}</p><p>${esc(t('done_sub'))}</p></div>`;
@@ -127,7 +132,7 @@
         .catch(err => {
           btn.disabled = false; btn.textContent = t('btn');
           msg.className = 'dgs-msg err';
-          msg.textContent = (err && err.message && !err.network && err.message !== 'not configured') ? err.message : t('fail');
+          msg.textContent = classifySubscribeError(err);
         });
     });
     return email;
@@ -197,6 +202,28 @@
     else if (location.hash === '#subscribe') open();
     rpc('kasa_digest_subscriber_count').then(setCount).catch(() => {});
   }
-  window.KasaDigest = { open, close };
+  function classifySubscribeError(err) {
+    if (!err) return t('fail');
+    const code = String(err.code || '');
+    const status = Number(err.status || 0);
+    const raw = String(err.message || '').toLowerCase();
+    if (code === '23505' || raw.includes('duplicate') || raw.includes('already subscribed')) {
+      return "You're already subscribed to the Monday digest.";
+    }
+    if (code === '22P02' || raw.includes('invalid email')) {
+      return 'Please enter a valid email address.';
+    }
+    if (status === 401 || status === 403 || code === '42501') {
+      return 'Subscription is temporarily unavailable. Please try again shortly.';
+    }
+    if (raw === 'not configured') {
+      return 'Digest sign-up is not configured on this preview.';
+    }
+    if (err.network || raw.includes('failed to fetch') || raw.includes('load failed')) {
+      return t('fail');
+    }
+    return err.message ? String(err.message) : t('fail');
+  }
+  window.KasaDigest = { open, close, classifySubscribeError };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
