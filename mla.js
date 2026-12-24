@@ -429,7 +429,214 @@
   }
 
   const stateParam = (q.get('state') || 'west-bengal').trim().toLowerCase();
+  const seatParam = (q.get('seat') || '').trim().toLowerCase();
   const slugify = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  async function renderAllIndiaMlaProfile(slug, seatSlug){
+    picker.hidden = true;
+    msg.hidden = false;
+    msg.textContent = 'Loading MLA profile…';
+    body.hidden = true;
+
+    const [idxData, execData, stateGeo, mpData] = await Promise.all([
+      fetch('places/in/index.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('places/in_executives.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('places/in/' + encodeURIComponent(slug) + '.geojson').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('places/mp/' + encodeURIComponent(slug) + '.json').then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+
+    msg.hidden = true;
+    body.hidden = false;
+
+    const stateList = buildStateList(idxData, execData);
+    const curStateObj = stateList.find(s => s.slug === slug);
+    const stateName = curStateObj ? curStateObj.name : slug.replace(/-/g, ' ').replace(/\b\w/g, m => m.toUpperCase());
+    const stMeta = (idxData && idxData.states && idxData.states[slug]) || {};
+    const execRow = execData ? [].concat(execData.states || [], execData.union_territories || []).find(x => x.slug === slug) : null;
+
+    if (!stateGeo || !Array.isArray(stateGeo.features)){
+      $('mla-back').href = 'mla.html?state=' + encodeURIComponent(slug);
+      $('mla-back').textContent = `← ${stateName} MLAs`;
+      body.innerHTML = `<div class="mla-empty">Could not load assembly data for ${esc(stateName)}.</div>`;
+      return;
+    }
+
+    const acs = stateGeo.features
+      .map(f => f.properties || {})
+      .filter(p => p.kind === 'ac')
+      .map(p => ({
+        ac: p.ac != null ? p.ac : '',
+        name: p.name || p.ac || 'Unknown',
+        mla: p.mla || '',
+        party: p.mla_party || p.party || '',
+        pc: p.pc || '',
+        mp: p.mp || '',
+        mpParty: p.mp_party || '',
+        vacant: !!p.mla_vacant || !p.mla
+      }))
+      .sort((a, b) => (Number(a.ac) || 9999) - (Number(b.ac) || 9999) || a.name.localeCompare(b.name));
+
+    const hit = acs.find(a => slugify(a.name) === seatSlug || (a.ac !== '' && String(a.ac) === seatSlug));
+    if (!hit){
+      renderAllIndiaState(slug);
+      return;
+    }
+
+    const renderOne = (a) => {
+      const display = a.mla || 'Vacant';
+      const ini = esc(a.mla ? initials(a.mla) : '—');
+      const acLabel = a.ac !== '' ? `AC ${a.ac}` : 'Assembly constituency';
+      const acRti = a.ac !== '' ? `${a.ac} - ${a.name}` : a.name;
+      const pcSlug = a.pc ? slugify(a.pc) : '';
+      const rtiHref = `rti-letter.html?state=${encodeURIComponent(stateName)}&ls=${encodeURIComponent(a.pc || '')}&ac=${encodeURIComponent(acRti)}`;
+      const promisesHref = `promises.html?${a.mla ? 'who=' + encodeURIComponent(a.mla) + '&' : ''}state=${encodeURIComponent(stateName)}`;
+
+      picker.hidden = false;
+      sel.innerHTML = `<option value="">All ${esc(stateName)} MLAs…</option>` + acs.map(x => {
+        const sVal = slugify(x.name);
+        return `<option value="${esc(sVal)}"${sVal === slugify(a.name) ? ' selected' : ''}>${x.ac !== '' ? esc(x.ac) + '. ' : ''}${esc(x.name)} — ${esc(x.mla || 'Vacant')}</option>`;
+      }).join('');
+      sel.onchange = () => {
+        const nextSlug = sel.value;
+        if (!nextSlug){
+          location.href = `mla.html?state=${encodeURIComponent(slug)}`;
+          return;
+        }
+        const nextHit = acs.find(x => slugify(x.name) === nextSlug);
+        if (nextHit){
+          renderOne(nextHit);
+          if (history.replaceState) history.replaceState(null, '', `mla.html?state=${encodeURIComponent(slug)}&seat=${encodeURIComponent(nextSlug)}`);
+          window.scrollTo(0, 0);
+        }
+      };
+
+      $('mla-back').href = `mla.html?state=${encodeURIComponent(slug)}`;
+      $('mla-back').textContent = `← ${stateName} MLAs`;
+      document.title = `${display} — MLA, ${a.name} (${stateName}) — Parishkar`;
+
+      const chips = [
+        a.ac !== '' ? `<span class="mp-chip">${esc(acLabel)}</span>` : '',
+        `<span class="mp-chip">${esc(stateName)}</span>`,
+        a.vacant ? `<span class="mp-chip is-warn">Seat vacant</span>` : `<span class="mp-chip">Sitting MLA</span>`
+      ].filter(Boolean).join('');
+
+      let mpPhoto = '';
+      if (mpData && mpData.seats){
+        const mpArr = Array.isArray(mpData.seats) ? mpData.seats : Object.values(mpData.seats);
+        const mpRec = mpArr.find(m => slugify(m.name || m.pc || m.constituency || '') === pcSlug);
+        if (mpRec && mpRec.photo && mpRec.photo.url) mpPhoto = mpRec.photo.url;
+      }
+      if (!mpPhoto && slug === 'west-bengal' && pcSlug && MP_PHOTOS[pcSlug]) mpPhoto = MP_PHOTOS[pcSlug];
+      const mpIni = esc(initials(a.mp || 'MP'));
+      const mpAv = mpPhoto
+        ? `<img class="mp-link-av" src="${esc(mpPhoto)}" alt="${esc(a.mp || '')}" onerror="var d=document.createElement('div');d.className='mp-link-av';d.textContent='${mpIni}';this.replaceWith(d);">`
+        : `<div class="mp-link-av" aria-hidden="true">${mpIni}</div>`;
+
+      const mpHtml = a.pc ? `
+        <h2 class="mp-h">Lok Sabha MP for this constituency</h2>
+        <div class="mp-box">
+          <div class="mp-link-card">
+            <div class="mp-link-who">
+              ${mpAv}
+              <div>
+                <div style="font-weight:700;font-size:.98rem;">${esc(a.mp || 'Vacant')}</div>
+                <div style="font-size:.82rem;color:var(--mute);margin-top:.12rem;">${esc(a.pc)}${a.mpParty ? ' · <span class="' + partyClass(a.mpParty) + '">' + esc(a.mpParty) + '</span>' : ''}</div>
+              </div>
+            </div>
+            <a class="mp-btn mp-btn-sec" href="mp.html?state=${encodeURIComponent(slug)}&amp;seat=${encodeURIComponent(pcSlug)}">View MP →</a>
+          </div>
+        </div>` : '';
+
+      const execHtml = execRow ? `
+        <h2 class="mp-h">State executive context (${esc(stateName)})</h2>
+        <div class="mp-box">
+          ${execRow.cm ? `<div class="mp-row"><div>Chief Minister</div><div class="mp-val" style="white-space:normal;">${esc(execRow.cm)}${execRow.cm_party ? ` <span class="${partyClass(execRow.cm_party)}">${esc(execRow.cm_party)}</span>` : ''}</div></div>` : ''}
+          ${execRow.governor ? `<div class="mp-row"><div>${esc(execRow.head_title || 'Governor')}</div><div class="mp-val" style="white-space:normal;">${esc(execRow.governor)}</div></div>` : ''}
+          <p class="mp-src"><a href="offices.html?state=${encodeURIComponent(slug)}">View full ${esc(stateName)} offices &amp; executive directory →</a></p>
+        </div>` : '';
+
+      const contactHtml = `
+        <h2 class="mp-h">Assembly contact &amp; official directory</h2>
+        <div class="mp-box">
+          <div class="mp-row"><div>Full assembly dossier</div><div class="mp-val" style="color:var(--mute);font-weight:500;font-size:.9rem;">Not indexed yet</div></div>
+          <p class="mp-src" style="margin-top:.5rem;">Detailed phone, email, and legislative-question tabs for ${esc(stateName)} are not yet indexed in Parishkar. Use the verified public sources below:</p>
+          <div class="mp-actions" style="margin-top:.65rem;">
+            ${stMeta.mla_list ? `<a class="mp-btn mp-btn-sec" href="${esc(stMeta.mla_list)}" target="_blank" rel="noopener">Official MLA list ↗</a>` : ''}
+            <a class="mp-btn mp-btn-sec" href="offices.html?state=${encodeURIComponent(slug)}">Offices &amp; PIO Directory →</a>
+            <a class="mp-btn mp-btn-sec" href="${esc(rtiHref)}">Draft Section 6(1) RTI →</a>
+          </div>
+        </div>`;
+
+      const affHtml = `
+        <h2 class="mp-h">Sworn election affidavit (MyNeta / ADR)</h2>
+        <div class="mp-box">
+          <div class="mp-row"><div>Assets, liabilities &amp; cases</div><div class="mp-val" style="color:var(--mute);font-weight:500;font-size:.9rem;">Not indexed yet</div></div>
+          <p class="mp-src" style="margin-top:.5rem;">Sworn Election Commission affidavits for ${esc(stateName)} assembly seats are not yet indexed here. We do not display unverified figures.</p>
+          <div class="mp-actions" style="margin-top:.65rem;">
+            ${stMeta.mla_list ? `<a class="mp-btn mp-btn-sec" href="${esc(stMeta.mla_list)}" target="_blank" rel="noopener">Official MLA list ↗</a>` : ''}
+            <a class="mp-btn mp-btn-sec" href="https://rtionline.gov.in/" target="_blank" rel="noopener">Central RTI Online ↗</a>
+          </div>
+        </div>`;
+
+      body.innerHTML = `
+        <section class="mp-head">
+          <div class="mp-av is-initials" aria-hidden="true">${ini}</div>
+          <div>
+            <h1 class="mp-name">${esc(display)}</h1>
+            <div class="mp-sub">MLA · ${esc(a.name)}${a.ac !== '' ? ` (AC ${esc(a.ac)})` : ''} · ${esc(stateName)}${a.party ? ` · <span class="${partyClass(a.party)}">${esc(a.party)}</span>` : ''}</div>
+            <div class="mp-chips">${chips}</div>
+          </div>
+        </section>
+        <div class="mp-actions-primary">
+          <button class="mp-btn" type="button" id="mla-share">${ICON_SHARE}<span>Share profile</span></button>
+          <a class="mp-btn mp-btn-sec" href="${esc(rtiHref)}">Draft RTI →</a>
+        </div>
+        <div class="mp-actions">
+          <button class="mp-btn mp-btn-sec" type="button" id="mla-copy-brief">Copy brief</button>
+          <button class="mp-btn mp-btn-sec" type="button" onclick="window.print()">${ICON_PRINT}<span>Print</span></button>
+          <a class="mp-btn mp-btn-sec" href="${esc(promisesHref)}">Promises →</a>
+          <a class="mp-btn mp-btn-sec" href="offices.html?state=${encodeURIComponent(slug)}">Offices →</a>
+          <a class="mp-btn mp-btn-sec" href="kasa.html" target="_top">Show on map</a>
+          ${stMeta.mla_list ? `<a class="mp-btn mp-btn-sec" href="${esc(stMeta.mla_list)}" target="_blank" rel="noopener">Official list ↗</a>` : ''}
+        </div>
+        ${contactHtml}
+        ${affHtml}
+        ${mpHtml}
+        ${execHtml}`;
+
+      const copyBriefBtn = $('mla-copy-brief');
+      if (copyBriefBtn){
+        copyBriefBtn.addEventListener('click', async () => {
+          const lines = [
+            `${display} — MLA, ${a.name}${a.ac !== '' ? ` (AC ${a.ac})` : ''}, ${stateName}${a.party ? ` (${a.party})` : ''}`,
+            a.pc ? `Lok Sabha MP: ${a.mp || 'Vacant'} (${a.pc}${a.mpParty ? ', ' + a.mpParty : ''})` : '',
+            execRow && execRow.cm ? `CM: ${execRow.cm} (${execRow.cm_party || ''})` : '',
+            location.href.split('#')[0]
+          ].filter(Boolean).join('\n');
+          try {
+            await navigator.clipboard.writeText(lines);
+            copyBriefBtn.textContent = 'Brief copied';
+            setTimeout(() => { copyBriefBtn.textContent = 'Copy brief'; }, 1800);
+          } catch (_) { prompt('Copy brief:', lines); }
+        });
+      }
+      const shareBtn = $('mla-share');
+      if (shareBtn){
+        shareBtn.addEventListener('click', async () => {
+          const url = location.href;
+          const text = `${display} — MLA, ${a.name} (${stateName}), Parishkar`;
+          if (navigator.share) { navigator.share({ title: text, text, url }).catch(() => {}); return; }
+          try {
+            await navigator.clipboard.writeText(url);
+            shareBtn.innerHTML = `${ICON_SHARE}<span>Link copied</span>`;
+            setTimeout(() => { shareBtn.innerHTML = `${ICON_SHARE}<span>Share profile</span>`; }, 1800);
+          } catch (_) { prompt('Copy link:', url); }
+        });
+      }
+    };
+
+    renderOne(hit);
+  }
 
   async function renderAllIndiaState(slug){
     picker.hidden = true;
@@ -463,11 +670,13 @@
       .map(f => f.properties || {})
       .filter(p => p.kind === 'ac')
       .map(p => ({
+        ac: p.ac != null ? p.ac : '',
         name: p.name || p.ac || 'Unknown',
         mla: p.mla || '',
-        party: p.party || '',
+        party: p.mla_party || p.party || '',
         pc: p.pc || '',
-        mp: p.mp || ''
+        mp: p.mp || '',
+        mpParty: p.mp_party || ''
       }));
 
     if (!acs.length){
@@ -555,17 +764,18 @@
       $('mla-in-grid').innerHTML = list.map(a => {
         const display = a.mla || 'Vacant';
         const ini = esc(a.mla ? initials(a.mla) : '—');
-        const mpLink = a.mp && a.pc
-          ? `<a href="mp.html?state=${encodeURIComponent(slug)}&amp;seat=${encodeURIComponent(slugify(a.pc))}" style="color:var(--accent);text-decoration:none;font-weight:600;">MP: ${esc(a.mp)}</a>`
-          : (a.pc ? `<span>PC: ${esc(a.pc)}</span>` : '');
-        return `<div class="mla-card" style="cursor:default;">
+        const acHref = `mla.html?state=${encodeURIComponent(slug)}&amp;seat=${encodeURIComponent(slugify(a.name))}`;
+        const mpText = a.mp
+          ? `MP: ${esc(a.mp)}${a.pc ? ` (${esc(a.pc)})` : ''}`
+          : (a.pc ? `PC: ${esc(a.pc)}` : '');
+        return `<a class="mla-card" href="${acHref}">
           <div class="mla-card-av" aria-hidden="true">${ini}</div>
           <div style="min-width:0;">
             <div class="mla-card-n">${esc(display)}</div>
-            <div class="mla-card-s">${esc(a.name)}${a.party ? ` · <span class="${partyClass(a.party)}">${esc(a.party)}</span>` : ''}</div>
-            ${mpLink ? `<div class="mla-card-s" style="margin-top:.12rem;">${mpLink}</div>` : ''}
+            <div class="mla-card-s">${a.ac !== '' ? esc(a.ac) + '. ' : ''}${esc(a.name)}${a.party ? ` · <span class="${partyClass(a.party)}">${esc(a.party)}</span>` : ''}</div>
+            ${mpText ? `<div class="mla-card-s" style="margin-top:.12rem;">${mpText}</div>` : ''}
           </div>
-        </div>`;
+        </a>`;
       }).join('');
     };
 
@@ -669,18 +879,18 @@
       $('mla-all-grid').innerHTML = shown.map(r => {
         const display = r.m || 'Vacant';
         const ini = esc(r.m ? initials(r.m) : '—');
-        const mpLink = r.mp && r.pcs
-          ? `<a href="mp.html?state=${encodeURIComponent(r.s)}&amp;seat=${encodeURIComponent(r.pcs)}" style="color:var(--accent);text-decoration:none;font-weight:600;">MP: ${esc(r.mp)}</a>`
-          : (r.mp ? `<span>MP: ${esc(r.mp)}</span>` : (r.pc ? `<span>PC: ${esc(r.pc)}</span>` : ''));
+        const mpText = r.mp
+          ? `MP: ${esc(r.mp)}${r.pc ? ` (${esc(r.pc)})` : ''}`
+          : (r.pc ? `PC: ${esc(r.pc)}` : '');
         const inner = `<div class="mla-card-av" aria-hidden="true">${ini}</div>
           <div style="min-width:0;">
             <div class="mla-card-n">${esc(display)}</div>
             <div class="mla-card-s">${esc(r.n)}, ${esc(r.sn)}${r.p ? ` · <span class="${partyClass(r.p)}">${esc(r.p)}</span>` : ''}</div>
-            ${mpLink ? `<div class="mla-card-s" style="margin-top:.12rem;">${mpLink}</div>` : ''}
+            ${mpText ? `<div class="mla-card-s" style="margin-top:.12rem;">${mpText}</div>` : ''}
           </div>`;
         return r.wb && r.ac
           ? `<a class="mla-card" href="mla.html?ac=${r.ac}">${inner}</a>`
-          : `<div class="mla-card" style="cursor:default;">${inner}</div>`;
+          : `<a class="mla-card" href="mla.html?state=${encodeURIComponent(r.s)}&amp;seat=${encodeURIComponent(slugify(r.n))}">${inner}</a>`;
       }).join('');
 
       $('mla-all-more').innerHTML = list.length > shown.length
@@ -721,7 +931,7 @@
     stSel.addEventListener('change', () => {
       const next = stSel.value;
       const u = new URL(location.href);
-      u.searchParams.delete('ac'); u.searchParams.delete('q'); u.searchParams.delete('party'); u.searchParams.delete('dist'); u.searchParams.delete('flag'); u.searchParams.delete('sort');
+      u.searchParams.delete('ac'); u.searchParams.delete('seat'); u.searchParams.delete('q'); u.searchParams.delete('party'); u.searchParams.delete('dist'); u.searchParams.delete('flag'); u.searchParams.delete('sort');
       if (next === 'west-bengal') u.searchParams.delete('state');
       else u.searchParams.set('state', next);
       location.href = u.toString();
@@ -754,6 +964,8 @@
     else renderDirectory();
   } else if (stateParam === 'all'){
     renderAllIndiaAll();
+  } else if (stateParam && stateParam !== 'west-bengal' && seatParam){
+    renderAllIndiaMlaProfile(stateParam, seatParam);
   } else if (stateParam && stateParam !== 'west-bengal'){
     renderAllIndiaState(stateParam);
   } else {

@@ -2006,7 +2006,7 @@ function renderIndiaCard(el){
     if (mp) reps += row(t('ar_mp', { c: mp.name }), mp.person ? esc(mp.person) : esc(t('in_vacant')), mp.person ? t('ar_elected', { p: mp.party, y: 2024 }) : '');
     else if (!I.seats) reps += row(t('in_mps', { n: I.mps }), link(inIndexCache?.sources.mp || '', t('in_mp_list', { s: sname })));
   }
-  if (sslug && (I.seats || I.mla_list || ac)) recordLinks.push(link(`mla.html?state=${encodeURIComponent(sslug)}`, "MLA's record →"));
+  if (sslug && (I.seats || I.mla_list || ac)) recordLinks.push(link(ac && P.name ? `mla.html?state=${encodeURIComponent(sslug)}&seat=${encodeURIComponent(slugOf(P.name))}` : `mla.html?state=${encodeURIComponent(sslug)}`, "MLA's record →"));
   recordLinks.push(link(`promises.html?state=${encodeURIComponent(sname)}`, 'Promises →'));
   if (recordLinks.length) reps += `<div class="k-area-row" style="display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:4px">${recordLinks.join('')}</div>`;
   el.innerHTML = `
