@@ -3430,3 +3430,227 @@ html[data-theme="dark"] body[data-app-layout] .k-map-topbar.k-filters-open .k-fi
     width: auto !important;
   }
 }
+
+/* --- Minimal floating rounded #k-drawer popover anchored beside bottom-left Info button --- */
+@media (min-width: 900px) {
+  body[data-app-layout] #k-drawer.k-drawer {
+    top: auto !important;
+    bottom: 16px !important;
+    left: 68px !important;
+    right: auto !important;
+    width: min(352px, calc(100vw - 84px)) !important;
+    max-width: calc(100vw - 84px) !important;
+    height: auto !important;
+    max-height: calc(100dvh - 32px) !important;
+    border-radius: 18px !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 52px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    transform: translateY(8px) scale(0.98) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease, visibility 0.18s !important;
+  }
+  body[data-app-layout] #k-drawer.k-drawer.k-drawer-open,
+  body[data-app-layout] #k-drawer.k-drawer[aria-hidden="false"] {
+    transform: translateY(0) scale(1) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  html[data-theme="dark"] body[data-app-layout] #k-drawer.k-drawer {
+    background: rgba(24, 24, 27, 0.97) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.55) !important;
+  }
+}
+@media (max-width: 899px) {
+  body[data-app-layout] #k-drawer.k-drawer {
+    top: auto !important;
+    bottom: 12px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: 82dvh !important;
+    border-radius: 18px !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    box-shadow: 0 20px 52px rgba(15, 23, 42, 0.22) !important;
+    transform: translateY(16px) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease, visibility 0.2s !important;
+  }
+  body[data-app-layout] #k-drawer.k-drawer.k-drawer-open,
+  body[data-app-layout] #k-drawer.k-drawer[aria-hidden="false"] {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}
+
+/* Softer header & circular ghost close button */
+body[data-app-layout] #k-drawer .k-drawer-head {
+  padding: 14px 16px 12px !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
+}
+html[data-theme="dark"] body[data-app-layout] #k-drawer .k-drawer-head {
+  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+body[data-app-layout] #k-drawer .k-drawer-close {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 999px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #6b7280 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background 0.14s ease, color 0.14s ease !important;
+}
+body[data-app-layout] #k-drawer .k-drawer-close:hover {
+  background: #f3f4f6 !important;
+  color: #111827 !important;
+}
+html[data-theme="dark"] body[data-app-layout] #k-drawer .k-drawer-close {
+  color: #a1a1aa !important;
+}
+html[data-theme="dark"] body[data-app-layout] #k-drawer .k-drawer-close:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f4f4f5 !important;
+}
+
+/* Calm sans-serif footer, side-by-side download pills, and muted sentence-case links */
+body[data-app-layout] #k-drawer .k-footer {
+  padding: 14px 16px 16px !important;
+  border-top: 0 !important;
+  gap: 12px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif !important;
+  color: #374151 !important;
+}
+html[data-theme="dark"] body[data-app-layout] #k-drawer .k-footer {
+  color: #d4d4d8 !important;
+}
+body[data-app-layout] #k-drawer .k-footer [data-i18n="footer_left"] {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  color: #6b7280 !important;
+  margin-top: 4px !important;
+}
+body[data-app-layout] #k-drawer .k-footer-legal {
+  font-family: inherit !important;
+  font-size: 12.5px !important;
+  line-height: 1.48 !important;
+  color: #6b7280 !important;
+  margin: 8px 0 0 !important;
+}
+html[data-theme="dark"] body[data-app-layout] #k-drawer .k-footer-legal,
+html[data-theme="dark"] body[data-app-layout] #k-drawer .k-footer [data-i18n="footer_left"] {
+  color: #a1a1aa !important;
+}
+body[data-app-layout] #k-drawer .k-footer-downloads {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  margin: 12px 0 10px !important;
+}
+body[data-app-layout] #k-drawer .k-footer-data {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 36px !important;
+  padding: 0 10px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  background: #f9fafb !important;
+  color: #111827 !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  transition: background 0.14s ease, border-color 0.14s ease !important;
+}
+body[data-app-layout] #k-drawer .k-footer-data:hover {
+  background: #f3f4f6 !important;
+  border-color: rgba(15, 23, 42, 0.24) !important;
+}
+html[data-theme="dark"] body[data-app-layout] #k-drawer .k-footer-data {
+  background: #27272a !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f4f4f5 !important;
+}
+html[data-theme="dark"] body[data-app-layout] #k-drawer .k-footer-data:hover {
+  background: #3f3f46 !important;
+}
+body[data-app-layout] #k-drawer .k-footer-social {
+  font-family: inherit !important;
+  font-size: 12.5px !important;
+  color: #6b7280 !important;
+  margin: 6px 0 0 !important;
+}
+body[data-app-layout] #k-drawer .k-footer-social a {
+  color: #111827 !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+body[data-app-layout] #k-drawer .k-footer-social a:hover {
+  color: #dc2626 !important;
+}
+html[data-theme="dark"] body[data-app-layout] #k-drawer .k-footer-social a {
+  color: #f4f4f5 !important;
+}
+body[data-app-layout] #k-drawer .k-footer-links {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px 12px !important;
+  padding-top: 10px !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
+}
+html[data-theme="dark"] body[data-app-layout] #k-drawer .k-footer-links {
+  border-top-color: rgba(255, 255, 255, 0.1) !important;
+}
+body[data-app-layout] #k-drawer .k-footer-links a {
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: #6b7280 !important;
+  text-decoration: none !important;
+  transition: color 0.14s ease !important;
+}
+body[data-app-layout] #k-drawer .k-footer-links a:hover {
+  color: #111827 !important;
+  text-decoration: underline !important;
+}
+html[data-theme="dark"] body[data-app-layout] #k-drawer .k-footer-links a {
+  color: #a1a1aa !important;
+}
+html[data-theme="dark"] body[data-app-layout] #k-drawer .k-footer-links a:hover {
+  color: #f4f4f5 !important;
+}
+body[data-app-layout] #k-drawer .k-drawer-version {
+  align-self: flex-end !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  font-size: 11px !important;
+  color: #9ca3af !important;
+  text-decoration: none !important;
+  margin-top: -2px !important;
+}
+body[data-app-layout] #k-drawer .k-drawer-version:hover {
+  color: #374151 !important;
+}
