@@ -1178,7 +1178,22 @@ Mobile/Email (optional): [Your Phone / Email]</pre>
   };
 
   var st = { clang: 'en', portal: 'gst', log: [] };
-  try { var saved = localStorage.getItem('parishkar_billscan_log'); if (saved) st.log = JSON.parse(saved); } catch (e) {}
+  try {
+    var saved = localStorage.getItem('parishkar_billscan_log');
+    if (saved) {
+      var parsedLog = JSON.parse(saved);
+      if (Array.isArray(parsedLog)) {
+        st.log = parsedLog.filter(function (it) { return it && typeof it === 'object'; }).map(function (it) {
+          it.sub = Number(it.sub) || 0;
+          it.cgst = Number(it.cgst) || 0;
+          it.sgst = Number(it.sgst) || 0;
+          it.tax = Number(it.tax) || 0;
+          it.over = Number(it.over) || 0;
+          return it;
+        });
+      }
+    }
+  } catch (e) {}
 
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
@@ -1409,12 +1424,9 @@ Mobile/Email (optional): [Your Phone / Email]</pre>
       _lawBtn.dataset.bound = '1';
       _lawBtn.addEventListener('click', function () {
         var txt = ($('scLawNote').textContent || '') + ' | ' + ($('scCashierMeta').textContent || '') + ' | Helpline: 1915 (Consumer) / 1930 (Cyber)';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(function () {
-            var old = _lawBtn.textContent; _lawBtn.textContent = 'Copied!';
-            setTimeout(function () { _lawBtn.textContent = old; }, 1600);
-          }).catch(function () {});
-        }
+        copyStr(txt, 'Legal citation copied.');
+        var old = _lawBtn.textContent; _lawBtn.textContent = 'Copied!';
+        setTimeout(function () { _lawBtn.textContent = old; }, 1600);
       });
     }
     $('scLetterOut').textContent = buildLetter(d, v, st.portal);

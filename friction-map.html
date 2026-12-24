@@ -265,24 +265,46 @@
       });
     }
 
+    const scrub = s => String(s || '')
+      .replace(/\b(?:\+?91[\s-]?)?[6-9]\d{9}\b/g, '[redacted-phone]')
+      .replace(/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g, '[redacted-id]')
+      .replace(/\b[A-Z]{5}\d{4}[A-Z]\b/gi, '[redacted-pan]')
+      .replace(/\b[A-Z]{2}[\s-]?\d{1,2}[\s-]?[A-Z]{1,3}[\s-]?\d{4}\b/gi, '[redacted-plate]')
+      .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[redacted-email]')
+      .replace(/\b[a-z0-9._-]{2,}@(?:upi|ybl|okaxis|okhdfcbank|okicici|oksbi|paytm|ibl|axl)\b/gi, '[redacted-upi]');
+    const VALID_CATS = new Set(['paid_extra', 'resisted', 'honest_service', 'avoided_clear']);
+    const VALID_EVS = new Set(['receipt_memo', 'board_missing', 'verbal_only']);
+    const cleanEntry = raw => {
+      const off = Number(raw.official);
+      const ask = Number(raw.asked);
+      return {
+        cat: VALID_CATS.has(raw.cat) ? raw.cat : 'paid_extra',
+        ev: VALID_EVS.has(raw.ev) ? raw.ev : 'verbal_only',
+        dept: scrub(String(raw.dept || '').trim()).slice(0, 80),
+        proc: scrub(String(raw.proc || '').trim()).slice(0, 120),
+        loc: scrub(String(raw.loc || '').trim()).slice(0, 120),
+        month: /^\d{4}-\d{2}$/.test(String(raw.month || '')) ? String(raw.month) : '',
+        official: Number.isFinite(off) && off >= 0 ? Math.min(off, 1e9) : 0,
+        asked: Number.isFinite(ask) && ask >= 0 ? Math.min(ask, 1e9) : 0,
+        note: scrub(String(raw.note || '').trim()).slice(0, 320),
+        logged_at: typeof raw.logged_at === 'string' ? raw.logged_at.slice(0, 32) : new Date().toISOString()
+      };
+    };
+
     document.getElementById('fm-form').addEventListener('submit', e => {
       e.preventDefault();
-      const scrub = s => String(s || '')
-        .replace(/\b(?:\+?91[\s-]?)?[6-9]\d{9}\b/g, '[redacted-phone]')
-        .replace(/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g, '[redacted-id]')
-        .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[redacted-email]');
-      const entry = {
+      const entry = cleanEntry({
         cat: document.getElementById('fm-cat').value,
         ev: document.getElementById('fm-ev').value,
         dept: document.getElementById('fm-dept').value,
-        proc: scrub(document.getElementById('fm-proc').value.trim()),
-        loc: scrub(document.getElementById('fm-loc').value.trim()),
+        proc: document.getElementById('fm-proc').value,
+        loc: document.getElementById('fm-loc').value,
         month: document.getElementById('fm-month').value,
-        official: Math.max(0, Number(document.getElementById('fm-official').value || 0)),
-        asked: Math.max(0, Number(document.getElementById('fm-asked').value || 0)),
-        note: scrub(document.getElementById('fm-note').value.trim()),
+        official: document.getElementById('fm-official').value,
+        asked: document.getElementById('fm-asked').value,
+        note: document.getElementById('fm-note').value,
         logged_at: new Date().toISOString()
-      };
+      });
       if (!entry.proc || !entry.loc) return;
       const rows = load();
       rows.push(entry);
@@ -311,11 +333,15 @@
       if (!file) return;
       try {
         const parsed = JSON.parse(await file.text());
-        const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.entries) ? parsed.entries : []);
-        const valid = incoming.filter(x => x && typeof x.dept === 'string' && typeof x.proc === 'string');
+        const incoming = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.entries) ? parsed.entries : []);
+        const valid = incoming
+          .filter(x => x && typeof x.dept === 'string' && typeof x.proc === 'string')
+          .slice(0, 500)
+          .map(cleanEntry)
+          .filter(x => x.dept && x.proc);
         const rows = load().concat(valid);
         save(rows);
-        msgEl.textContent = `Imported ${valid.length} entries (${rows.length} total in local storage).`;
+        msgEl.textContent = `Imported ${valid.length} sanitized entries (${rows.length} total in local storage).`;
         render();
       } catch (_) {
         msgEl.textContent = 'Could not read that JSON file.';

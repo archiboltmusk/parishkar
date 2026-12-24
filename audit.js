@@ -3,6 +3,8 @@
 (async function () {
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeHttpUrl = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
+  const safeHref = h => { const s = String(h || '').trim(); return (/^(?:https?:\/\/|\/|[a-z0-9._-]+\.html)/i.test(s) && !/^javascript:/i.test(s)) ? s : '#'; };
   const shortInr = n => {
     if (n == null || isNaN(n)) return '—';
     const v = Number(n), abs = Math.abs(v), sign = v < 0 ? '−' : '';
@@ -109,7 +111,7 @@
         <td class="au-num">${r.pa != null ? `${esc(shortInr(r.pa))}${r.pe ? `<div style="font-size:.72rem;color:var(--text-lo);">${esc(r.pe)}</div>` : ''}` : '—'}</td>
         <td class="au-num">${r.pct != null ? `<span class="au-badge${pctCls}">${esc(fmtPct(r.pct))}</span><div style="font-size:.72rem;color:var(--text-lo);margin-top:.12rem;">${esc(shortInr(r.d))}</div>` : '—'}</td>
         <td class="au-num"><b>${r.cs}</b>${serBadge}</td>
-        <td style="white-space:nowrap;font-size:.82rem;"><a href="${esc(r.h)}">Dossier →</a>${r.u ? ` · <a href="${esc(r.u)}" target="_blank" rel="noopener">MyNeta ↗</a>` : ''}</td>
+        <td style="white-space:nowrap;font-size:.82rem;"><a href="${esc(safeHref(r.h))}">Dossier →</a>${safeHttpUrl(r.u) ? ` · <a href="${esc(safeHttpUrl(r.u))}" target="_blank" rel="noopener noreferrer">MyNeta ↗</a>` : ''}</td>
       </tr>`;
     }).join('');
 
@@ -145,7 +147,11 @@
   const csvBtn = $('au-csv');
   if (csvBtn) {
     csvBtn.addEventListener('click', () => {
-      const cell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      const cell = v => {
+        let s = String(v == null ? '' : v);
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return '"' + s.replace(/"/g, '""') + '"';
+      };
       const header = 'role,name,party,state,constituency,assets_inr,liabilities_inr,prev_assets_inr,prev_election,pct_change,abs_delta_inr,criminal_cases,serious_adr,myneta_url';
       const lines = lastFiltered.map(r => [
         cell(r.r), cell(r.n), cell(r.p), cell(r.sn), cell(r.c),
