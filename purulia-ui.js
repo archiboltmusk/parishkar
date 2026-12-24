@@ -104,9 +104,107 @@
     header.insertAdjacentElement("afterend", nav);
   }
 
+  function formatPlaceLabel(raw) {
+    const cleaned = String(raw || "")
+      .replace(/^(wb|in|dist|district|town|block)[:/_-]+/i, "")
+      .replace(/[_-]+/g, " ")
+      .trim();
+    if (!cleaned) return "";
+    return cleaned.replace(/\b\w/g, (c) => c.toUpperCase());
+  }
+
+  function injectBaselineBanner() {
+    if (document.querySelector(".pk-baseline-banner")) return;
+    let raw = "";
+    try {
+      raw = localStorage.getItem("parishkar_place") || "";
+    } catch (e) {
+      return;
+    }
+    if (!raw || /purulia|puruliya/i.test(raw)) return;
+    try {
+      if (sessionStorage.getItem("pk_baseline_dismissed") === raw) return;
+    } catch (e) {}
+    const label = formatPlaceLabel(raw);
+    if (!label) return;
+    const isBn = (document.documentElement.lang || localStorage.getItem("jago_lang") || "en") === "bn";
+    const banner = document.createElement("div");
+    banner.className = "pk-baseline-banner no-print";
+    banner.setAttribute("role", "status");
+    banner.style.cssText = [
+      "display:flex",
+      "flex-wrap:wrap",
+      "align-items:center",
+      "justify-content:space-between",
+      "gap:8px 14px",
+      "padding:8px 14px",
+      "margin:0 auto",
+      "max-width:1100px",
+      "font-size:13px",
+      "line-height:1.4",
+      "color:var(--pk-text,var(--text-hi,#111))",
+      "background:var(--pk-surface,rgba(127,127,127,.08))",
+      "border-bottom:1px solid var(--pk-border,rgba(127,127,127,.22))"
+    ].join(";");
+    const msg = document.createElement("span");
+    const q = encodeURIComponent(label);
+    msg.innerHTML = isBn
+      ? `এখন <strong>পুরুলিয়া বেসলাইন</strong> তথ্য দেখানো হচ্ছে। <strong>${label.replace(/[<>&"]/g, "")}</strong> দেখতে <a href="kasa.html" style="color:var(--pk-accent,#DC2626);font-weight:600;text-decoration:underline;">ম্যাপ</a> বা <a href="cadre.html?q=${q}" style="color:var(--pk-accent,#DC2626);font-weight:600;text-decoration:underline;">IAS/IPS ডিরেক্টরি</a> খুলুন।`
+      : `Showing <strong>Purulia baseline</strong> data. For <strong>${label.replace(/[<>&"]/g, "")}</strong>, open <a href="kasa.html" style="color:var(--pk-accent,#DC2626);font-weight:600;text-decoration:underline;">Map</a> or <a href="cadre.html?q=${q}" style="color:var(--pk-accent,#DC2626);font-weight:600;text-decoration:underline;">IAS/IPS Directory</a>.`;
+    const close = document.createElement("button");
+    close.type = "button";
+    close.textContent = "×";
+    close.setAttribute("aria-label", isBn ? "বার্তা বন্ধ করুন" : "Dismiss notice");
+    close.style.cssText = "border:0;background:transparent;color:inherit;font-size:18px;line-height:1;cursor:pointer;padding:0 4px;opacity:.7;";
+    close.addEventListener("click", () => {
+      try { sessionStorage.setItem("pk_baseline_dismissed", raw); } catch (e) {}
+      banner.remove();
+    });
+    banner.appendChild(msg);
+    banner.appendChild(close);
+    const anchor = document.querySelector(".pk-subnav") || document.querySelector("header, .topbar");
+    if (anchor) {
+      anchor.insertAdjacentElement("afterend", banner);
+    } else if (document.body.firstChild) {
+      document.body.insertBefore(banner, document.body.firstChild);
+    }
+  }
+
+  function injectShareBtn() {
+    const actions = document.querySelector(".topbar-actions");
+    if (!actions || actions.querySelector(".pk-share-btn, [data-share]")) return;
+    const isBn = (document.documentElement.lang || localStorage.getItem("jago_lang") || "en") === "bn";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pk-theme-btn pk-share-btn no-print";
+    btn.textContent = "↗";
+    btn.title = isBn ? "লিঙ্ক শেয়ার করুন" : "Share this page";
+    btn.setAttribute("aria-label", btn.title);
+    btn.addEventListener("click", async () => {
+      const url = location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, url });
+          return;
+        } catch (e) {
+          if (e && e.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        const prev = btn.textContent;
+        btn.textContent = "✓";
+        setTimeout(() => { btn.textContent = prev; }, 1400);
+      } catch (e) {}
+    });
+    actions.insertBefore(btn, actions.firstChild);
+  }
+
   function init() {
     injectThemeToggle();
+    injectShareBtn();
     injectSubNav();
+    injectBaselineBanner();
     injectBottomNav();
   }
 
