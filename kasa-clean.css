@@ -3764,3 +3764,76 @@ html[data-theme="dark"] body[data-app-layout] .k-lb-map-box {
   border: 0 !important;
   background: rgba(255, 255, 255, 0.04) !important;
 }
+
+/* --- Fix #k-drawer right-edge clipping + lock rail at 56px for ALL open panels --- */
+body[data-app-layout] #k-drawer,
+body[data-app-layout] #k-drawer * {
+  box-sizing: border-box !important;
+}
+body[data-app-layout] #k-drawer.k-drawer {
+  width: min(368px, calc(100vw - 84px)) !important;
+}
+body[data-app-layout] #k-drawer .k-footer > div,
+body[data-app-layout] #k-drawer .k-footer-legal,
+body[data-app-layout] #k-drawer .k-footer-social,
+body[data-app-layout] #k-drawer .k-footer-links {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  overflow-wrap: break-word !important;
+}
+body[data-app-layout] #k-drawer .k-footer-downloads {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+body[data-app-layout] #k-drawer .k-footer-data {
+  flex: 1 1 130px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 0 12px !important;
+}
+body[data-app-layout] #k-drawer .k-drawer-version {
+  padding-right: 2px !important;
+}
+
+/* Lock left rail at 56px whenever Info popover (#k-drawer) or slideout (#k-slideout) is open */
+@media (min-width: 900px) {
+  body[data-app-layout]:has(#k-drawer[aria-hidden="false"]) .k-nav:hover,
+  body[data-app-layout]:has(#k-drawer[aria-hidden="false"]) .k-nav:focus-within,
+  body[data-app-layout]:has(#k-slideout.is-open) .k-nav:hover,
+  body[data-app-layout]:has(#k-slideout.is-open) .k-nav:focus-within {
+    width: 56px !important;
+    align-items: center !important;
+    padding: 14px 8px !important;
+    box-shadow: none !important;
+  }
+  body[data-app-layout]:has(#k-drawer[aria-hidden="false"]) .k-nav:hover .k-rail-txt,
+  body[data-app-layout]:has(#k-drawer[aria-hidden="false"]) .k-nav:focus-within .k-rail-txt,
+  body[data-app-layout]:has(#k-slideout.is-open) .k-nav:hover .k-rail-txt,
+  body[data-app-layout]:has(#k-slideout.is-open) .k-nav:focus-within .k-rail-txt,
+  body[data-app-layout]:has(#k-drawer[aria-hidden="false"]) .k-nav:hover .k-wordmark-first,
+  body[data-app-layout]:has(#k-drawer[aria-hidden="false"]) .k-nav:hover .k-wordmark-second,
+  body[data-app-layout]:has(#k-slideout.is-open) .k-nav:hover .k-wordmark-first,
+  body[data-app-layout]:has(#k-slideout.is-open) .k-nav:hover .k-wordmark-second {
+    display: none !important;
+  }
+  body[data-app-layout]:has(#k-drawer[aria-hidden="false"]) .k-nav:hover .k-nav-links a,
+  body[data-app-layout]:has(#k-slideout.is-open) .k-nav:hover .k-nav-links a,
+  body[data-app-layout]:has(#k-drawer[aria-hidden="false"]) .k-nav:hover .k-nav-right .k-rail-news,
+  body[data-app-layout]:has(#k-drawer[aria-hidden="false"]) .k-nav:hover .k-nav-right .k-lang-toggle,
+  body[data-app-layout]:has(#k-drawer[aria-hidden="false"]) .k-nav:hover .k-nav-right .k-rail-x,
+  body[data-app-layout]:has(#k-drawer[aria-hidden="false"]) .k-nav:hover .k-nav-right .k-nav-more,
+  body[data-app-layout]:has(#k-slideout.is-open) .k-nav:hover .k-nav-right .k-rail-news,
+  body[data-app-layout]:has(#k-slideout.is-open) .k-nav:hover .k-nav-right .k-lang-toggle,
+  body[data-app-layout]:has(#k-slideout.is-open) .k-nav:hover .k-nav-right .k-rail-x,
+  body[data-app-layout]:has(#k-slideout.is-open) .k-nav:hover .k-nav-right .k-nav-more {
+    width: 40px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+}
