@@ -38,7 +38,15 @@
     "changelog.html": { title: "What's new", mode: "narrow" },
     "verify.html": { title: "Verify before you share", mode: "narrow" },
     "bengaluru.html": { title: "Namma Kasa — Bengaluru", mode: "wide" },
-    "municipality.html": { title: "Who runs the municipality", mode: "wide" }
+    "municipality.html": { title: "Who runs the municipality", mode: "wide" },
+    "faq.html": { title: "FAQ", mode: "narrow" },
+    "how-it-works.html": { title: "How it works", mode: "narrow" },
+    "rules.html": { title: "Rules & policies", mode: "narrow" },
+    "partner.html": { title: "Partner with us", mode: "narrow" },
+    "mcc-timeline.html": { title: "MCC timeline", mode: "narrow" },
+    "accountability.html": { title: "Accountability", mode: "wide" },
+    "scams.html": { title: "Common scams", mode: "wide" },
+    "ward-playbook.html": { title: "Ward playbook", mode: "wide" }
   };
 
   var drawer = null;
