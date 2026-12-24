@@ -71,27 +71,30 @@ def get_text(url, timeout=15):
 
 
 def check_commons_licence(filename):
-    """Fetch Commons File: page and return (ok, licence_str, author_str)."""
-    page = COMMONS + urllib.parse.quote(filename.replace(' ', '_'), safe='')
-    st, body = get_text(page)
+    """Query Commons imageinfo extmetadata API and return (ok, licence_str, author_str)."""
+    api_url = (
+        'https://commons.wikimedia.org/w/api.php?action=query&titles='
+        + urllib.parse.quote('File:' + filename.replace(' ', '_'), safe='')
+        + '&prop=imageinfo&iiprop=extmetadata&format=json'
+    )
+    st, body = get_text(api_url)
     if st != 200 or not body:
         return False, None, None
-    m_lic = re.search(r'class="licensetpl_short"[^>]*>([^<]+)<', body)
-    lic = clean(htmllib.unescape(m_lic.group(1))) if m_lic else ''
+    try:
+        data = json.loads(body)
+        pages = (data.get('query') or {}).get('pages') or {}
+        page_obj = next(iter(pages.values()), {})
+        ii = (page_obj.get('imageinfo') or [{}])[0]
+        meta = ii.get('extmetadata') or {}
+    except Exception:
+        return False, None, None
+    lic = clean(re.sub(r'<[^>]+>', ' ', htmllib.unescape((meta.get('LicenseShortName') or {}).get('value') or '')))
     if not lic:
-        m_lic2 = re.search(r'Creative Commons[^<]{0,40}', body)
-        lic = clean(htmllib.unescape(m_lic2.group(0))) if m_lic2 else ''
+        lic = clean(re.sub(r'<[^>]+>', ' ', htmllib.unescape((meta.get('UsageTerms') or {}).get('value') or '')))
     if not OPEN_LICENCE.search(lic):
         return False, lic or None, None
-    m_auth = re.search(
-        r'id="fileinfotpl_aut"[^>]*>.*?<td[^>]*>(.*?)</td>',
-        body,
-        re.S | re.I,
-    )
-    author = None
-    if m_auth:
-        txt = re.sub(r'<[^>]+>', ' ', m_auth.group(1))
-        author = clean(htmllib.unescape(txt))[:120] or None
+    raw_auth = (meta.get('Artist') or {}).get('value') or ''
+    author = clean(re.sub(r'<[^>]+>', ' ', htmllib.unescape(raw_auth)))[:120] or None
     return True, lic, author
 
 
