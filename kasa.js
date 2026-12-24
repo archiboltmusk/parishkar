@@ -1635,13 +1635,13 @@ function initMainMapNow(){
           hasSevere: ['+', ['case', ['==', ['get', 'sevRank'], 2], 1, 0]]
         }
       });
-      const clusterBaseRadius = ['step', ['get', 'point_count'], 18, 10, 24, 30, 30];
+      const clusterBaseRadius = ['step', ['get', 'point_count'], 19, 10, 25, 30, 31];
       mainMap.addLayer({ id: 'clusters', type: 'circle', source: 'reports', filter: ['has', 'point_count'], paint: {
         'circle-color': ['case',
           ['==', ['get', 'openCount'], 0], '#16a34a',
           ['>', ['get', 'hasCritical'], 0], '#7f1d1d',
-          ['>', ['get', 'hasSevere'], 0], '#dc2626',
-          '#d97706'
+          ['>', ['get', 'point_count'], 10], '#7f1d1d',
+          '#991b1b'
         ],
         'circle-stroke-color': daylightMap ? 'rgba(255,255,255,0.85)' : 'rgba(10,10,10,0.45)',
         'circle-stroke-width': ['step', ['get', 'point_count'], 1.2, 10, 0],
@@ -1753,7 +1753,7 @@ function addWardLayers(){
     paint: { 'fill-color': '#dc2626', 'fill-opacity': .11 } }, _before);
   mainMap.addLayer({ id: 'wards-selected', type: 'fill', source: 'wards', filter: ['==', ['get', 'ward'], -1],
     paint: { 'fill-color': '#dc2626', 'fill-opacity': .22 } }, _before);
-  mainMap.addLayer({ id: 'wards-line', type: 'line', source: 'wards', paint: { 'line-color': '#dc2626', 'line-opacity': .55, 'line-width': 1.1 } }, _before);
+  mainMap.addLayer({ id: 'wards-line', type: 'line', source: 'wards', paint: { 'line-color': '#dc2626', 'line-opacity': .28, 'line-width': 0.85 } }, _before);
   mainMap.addLayer({ id: 'wards-hover-line', type: 'line', source: 'wards', filter: ['==', ['get', 'ward'], -1],
     paint: { 'line-color': '#dc2626', 'line-opacity': .95, 'line-width': 2.5 } }, _before);
   mainMap.on('mousemove', 'wards-fill', e => {
@@ -1827,7 +1827,7 @@ async function addDistrictLayers(){
     if (pop) f.properties.pop = pop;
   }
   mainMap.addSource('wb-districts', { type: 'geojson', data: g,
-    attribution: 'District outlines: Local Government Directory, via india-geodata (CC0). Population: Census of India 2011 (Wikidata, CC0)' });
+    attribution: 'LGD · Census 2011 (CC0)' });
   mainMap.addLayer({ id: 'wb-districts-fill', type: 'fill', source: 'wb-districts',
     filter: ['has', 'pop'],
     paint: { 'fill-color': ['step', ['get', 'pop'], '#ebe8e2', 2500000, '#d3cec5', 3500000, '#b5ada1', 5000000, '#8c8377', 7000000, '#5b5249'], 'fill-opacity': .3 } }, 'clusters');
