@@ -69,6 +69,31 @@
         "School Education",
         "Education"
       ]
+    },
+    "general_admin": {
+      "label": "General Administration (DM / ADM / SDO)",
+      "portfolioHints": [
+        "Personnel",
+        "Administrative Reforms",
+        "Home"
+      ]
+    },
+    "panchayat_rd": {
+      "label": "Panchayat, Rural Dev. & Blocks (ZP / BDO)",
+      "portfolioHints": [
+        "Panchayats",
+        "Rural Development"
+      ]
+    },
+    "agriculture_econ": {
+      "label": "Agriculture, Fisheries, Labour & Industry",
+      "portfolioHints": [
+        "Agriculture",
+        "Fisheries",
+        "Labour",
+        "Industry",
+        "Horticulture"
+      ]
     }
   },
   "stateHeads": {
@@ -152,6 +177,130 @@
   },
   "districts": {
     "alipurduar": {
+      "education": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "di_secondary",
+          "designation": "District Inspector of Schools (Secondary Education), Alipurduar",
+          "scope": "district",
+          "email": "dissealipurduar@gmail.com",
+          "office": "P.O. Alipurduar Court, Dist. Alipurduar - 736122",
+          "sourceUrl": "https://alipurduar.gov.in/school-education-department/"
+        }
+      ],
+      "general_admin": [
+        {
+          "name": "Ms. Mayuri Vasu",
+          "job": "dm",
+          "designation": "District Magistrate & Collector",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "03564-255062",
+          "email": "dmapd20@gmail.com",
+          "office": "Office of the District , Magistrate, Alipurduar “DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+        },
+        {
+          "name": "Dr. Shubham Maurya",
+          "job": "adm",
+          "designation": "Additional District Magistrate (General)",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "email": "admapd20@gmail.com",
+          "office": "Office of the District Magistrate, Alipurduar DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+        },
+        {
+          "name": "Smt. Debjani Ojha",
+          "job": "adm",
+          "designation": "Addl. District Magistrate (Dev.)",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "admdapd@gmail.com",
+          "office": "Office of the District , Magistrate, Alipurduar DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+        },
+        {
+          "name": "Smt. Smreeta Subba",
+          "job": "sdo",
+          "designation": "Sub-Divisional Officer, Alipurduar",
+          "scope": "subdivision",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "sdoalipurduar21@gmail.com",
+          "office": "AlipurduarCourt , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+        },
+        {
+          "name": "Ganga Chhetri",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "shgseapd@gmail.com",
+          "office": "Office of the District , Magistrate, Alipurduar DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+        },
+        {
+          "name": "Shri. Bapi Dhar",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "deoalipurduar@gmail.com",
+          "office": "Office of the District Magistrate, Alipurduar “DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+        },
+        {
+          "name": "Shri. Rajdeep Shankar Gautam",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "ndcapd20@gmail.com",
+          "office": "Office of the District Magistrate, Alipurduar “DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+        },
+        {
+          "name": "Shri Arnab Mukhopadhyay",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "falakatamunicipality2021@gmail.com",
+          "office": "Office of the District Magistrate, Alipurduar “DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+        },
+        {
+          "name": "Md Mosarraf Hossain",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "mgnrega.apd@gmail.com",
+          "office": "Office of the District Magistrate, Alipurduar “DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+        },
+        {
+          "name": "Smt. Sangay Uden Bhutia",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "municipalapd20@gmail.com",
+          "office": "Office of the District Magistrate, Alipurduar DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+        },
+        {
+          "name": "Shri. Shubham Mishra",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Office of the District , Magistrate, Alipurduar DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Sumit Ganguly",
@@ -185,6 +334,128 @@
           "cadre": "WBCS (Exe.)",
           "email": "apd.dllro@gmail.com",
           "office": "Office of the District , Magistrate, Alipurduar DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+        },
+        {
+          "name": "Shri Subhra Nandi",
+          "job": "other",
+          "designation": "Spl. LAO, Alipurduar",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "la.apd2018@gmail.com",
+          "office": "Office of the District Magistrate, Alipurduar “DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+        }
+      ],
+      "panchayat_rd": [
+        {
+          "name": "Smt. Uton Sherpa",
+          "job": "adm",
+          "designation": "Additional District Magistrate (ZP)",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "aeoalipurduar@gmail.com",
+          "office": "Alipurduar Zilla Parishad, Babupara , P.O-Alipurduar, Dist- Alipurduar Pin-736121"
+        },
+        {
+          "name": "Smt. Pema Chuki Tshering",
+          "job": "adm",
+          "designation": "PD,DRDC,ALIPURDUAR",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "drdcapd@gmail.com",
+          "office": "Office of the District , Magistrate, Alipurduar DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+        },
+        {
+          "name": "Shri Anirban Dutta",
+          "job": "other",
+          "designation": "Secretary, Alipurduar Zilla Parishad, Alipurduar",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "aeoalipurduar@gmail.com",
+          "office": "Alipurduar Zilla Parishad, Maya Talkies Road, Dist-Alipurduar, Pin-736121"
+        },
+        {
+          "name": "Shri Mathias Lepcha",
+          "job": "other",
+          "designation": "DPLO",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "dploapd20@gmail.com",
+          "office": "Office of the District Magistrate, Alipurduar “DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+        },
+        {
+          "name": "Shri Shubhodeep Goswami",
+          "job": "other",
+          "designation": "Dy.Secretary Alipurduar Zilla Parishad, Alipurduar",
+          "scope": "district",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "aeoalipurduar@gmail.com",
+          "office": "Alipurduar Zilla Parishad, Maya Talkies Road, Dist-Alipurduar, Pin-736121"
+        },
+        {
+          "name": "Sri Arijit Das",
+          "job": "bdo",
+          "designation": "Block Development Officer, Alipurduar-I , Block",
+          "scope": "block",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdoapd@gmail.com",
+          "office": "Office of the Block Development Officer, Alipurduar-I Development Block , P.O-Panchkolguri, Dist- Alipurduar"
+        },
+        {
+          "name": "Shri Tshering Dhonden Bhutia",
+          "job": "bdo",
+          "designation": "Block Development Officer, Alipurduar-II, Block",
+          "scope": "block",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdo.apd2@gmail.com",
+          "office": "Office of the Block Development Officer, Alipurduar-II Development Block , P.O- Jasodanga , Dist- Alipurduar"
+        },
+        {
+          "name": "Smt Adrita Samadder",
+          "job": "bdo",
+          "designation": "Block Development Officer, Falakata, Block",
+          "scope": "block",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdofalakata@rediffmail.com",
+          "office": "Office of the Block Development Officer,Falakata, Falakata , Dist- Alipurduar"
+        },
+        {
+          "name": "Shri. Sandip Dhara",
+          "job": "bdo",
+          "designation": "Block Development Officer, Kumargram, Block",
+          "scope": "block",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdo.kumargram.jal@gmail.com",
+          "office": "Office of the Block Development Officer,Kumargram Development Block ,P.O-Kumargram, Dist- Alipurduar"
+        },
+        {
+          "name": "Shri Biswarup Biswas",
+          "job": "bdo",
+          "designation": "Block Development Officer, Kalchini, Block",
+          "scope": "block",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "kalchinibdo@gmail.com",
+          "office": "Office of the Block Development Officer,Kalchini , Kalchini , Dist- Alipurduar"
+        },
+        {
+          "name": "Smt. Dalaki Lama",
+          "job": "bdo",
+          "designation": "Block Development Officer,Madarihat- Birpara, Block",
+          "scope": "block",
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdo.madarihat@gmail.com",
+          "office": "Office of the Block Development Officer,Madarihat-Birpara Development Block , Madarihat, Dist- Alipurduar"
         }
       ],
       "power": [
@@ -199,20 +470,53 @@
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ],
-      "education": [
+      "welfare_food": [
         {
-          "name": "",
-          "officeOnly": true,
-          "job": "di_secondary",
-          "designation": "District Inspector of Schools (Secondary Education), Alipurduar",
+          "name": "Smt. Tshering Choden Dukpa",
+          "job": "other",
+          "designation": "DOMA",
           "scope": "district",
-          "email": "dissealipurduar@gmail.com",
-          "office": "P.O. Alipurduar Court, Dist. Alipurduar - 736122",
-          "sourceUrl": "https://alipurduar.gov.in/school-education-department/"
+          "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "Minority.apd@gmail.com",
+          "office": "(i) Minority Bhawan, Office of the District Magistrate, Alipurduar, Pin: 736122 (ii) Dooars Kanya, Office of the District Magistrate, Alipurduar, Pin: 736122"
         }
       ]
     },
     "bankura": {
+      "general_admin": [
+        {
+          "name": "Shri Aneesh Dasgupta",
+          "job": "dm",
+          "designation": "District Magistrate & Collector",
+          "scope": "district",
+          "sourceUrl": "https://bankura.gov.in/whos-who/",
+          "cadre": "IAS",
+          "phone": "03242-250304",
+          "email": "dm-bank@nic.in",
+          "office": "Administrative Building, Bankura Collectorate, Bankura, West Bengal 722101"
+        },
+        {
+          "name": "Shri Chirantan Pramanik",
+          "job": "adm",
+          "designation": "Additional District Magistrate (General), Bankura",
+          "scope": "district",
+          "sourceUrl": "https://bankura.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03242-250355",
+          "email": "admg.bnk@gmail.com"
+        },
+        {
+          "name": "Shri Chanchal Majumdar",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Development), Bankura",
+          "scope": "district",
+          "sourceUrl": "https://bankura.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03242-250587",
+          "email": "admd.bnk@gmail.com"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Shymal Saren",
@@ -248,6 +552,216 @@
           "email": "dllrobku@gmail.com"
         }
       ],
+      "panchayat_rd": [
+        {
+          "name": "Shri Soumen Maity",
+          "job": "adm",
+          "designation": "Additional District Magistrate - Zilla Parishad, & Addl. Exe. Officer, Bankura",
+          "scope": "district",
+          "sourceUrl": "https://bankura.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03242-255450",
+          "email": "aeozp-bnk@nic.in"
+        },
+        {
+          "name": "Shri Sumanta Bhowmick",
+          "job": "bdo",
+          "designation": "Block Development Officer, Indpur",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348942366"
+        },
+        {
+          "name": "Shri Uday Narayan De",
+          "job": "bdo",
+          "designation": "Block Development Officer, Raipur",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9073938589"
+        },
+        {
+          "name": "Shri Manas Chakraborty",
+          "job": "bdo",
+          "designation": "Block Development Officer, Simlapal",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373052843"
+        },
+        {
+          "name": "Smt. Anisha Jash",
+          "job": "bdo",
+          "designation": "Block Development Officer, Ranibandh",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7044204635"
+        },
+        {
+          "name": "Shri Tirthankar Ghosh",
+          "job": "bdo",
+          "designation": "Block Development Officer, Taldangra",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9073938593"
+        },
+        {
+          "name": "Shri Pradipta Ghosh",
+          "job": "bdo",
+          "designation": "Block Development Officer, Hirbandh",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373052839"
+        },
+        {
+          "name": "Shri Tamal Kanti Sarkar",
+          "job": "bdo",
+          "designation": "Block Development Officer, Sarenga",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9330048645"
+        },
+        {
+          "name": "Shri Debjit Roy",
+          "job": "bdo",
+          "designation": "Block Development Officer, Khatra",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9474003839"
+        },
+        {
+          "name": "Shri Nilotpal Chakraborty",
+          "job": "bdo",
+          "designation": "Block Development Officer, Sonamukhi",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9475900080"
+        },
+        {
+          "name": "Shri Sourendranath Pati",
+          "job": "bdo",
+          "designation": "Block Development Officer, Indas",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9475900083"
+        },
+        {
+          "name": "Shri Debraj Ghosh",
+          "job": "bdo",
+          "designation": "Block Development Officer, Kotalpur",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9475900076"
+        },
+        {
+          "name": "Shri Debjyoti Patra",
+          "job": "bdo",
+          "designation": "Block Development Officer, Joypur",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9475900075"
+        },
+        {
+          "name": "Sri Subhash Biswas",
+          "job": "bdo",
+          "designation": "Block Development Officer, Patrasayer",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9475900082"
+        },
+        {
+          "name": "Shri Somsankar Mandal",
+          "job": "bdo",
+          "designation": "Block Development Officer, Bishnupur",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9163378024"
+        },
+        {
+          "name": "Shri Mrinmoyee Chatterjee",
+          "job": "bdo",
+          "designation": "Block Development Officer, G. Ghati",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9748330608"
+        },
+        {
+          "name": "Md. Mosarraf Hossain",
+          "job": "bdo",
+          "designation": "Block Development Officer, Onda",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9475900064"
+        },
+        {
+          "name": "Shri Soumalya Ghosh",
+          "job": "bdo",
+          "designation": "Block Development Officer, Saltora",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373052833"
+        },
+        {
+          "name": "Shri Kartik Chandra Roy",
+          "job": "bdo",
+          "designation": "Block Development Officer, Barjora",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373052836"
+        },
+        {
+          "name": "Shri Anjan Das",
+          "job": "bdo",
+          "designation": "Block Development Officer, Mejhia",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9475900062"
+        },
+        {
+          "name": "Shri Sourab Dhalla",
+          "job": "bdo",
+          "designation": "Block Development Officer, Chhatna",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9475900059"
+        },
+        {
+          "name": "Shahid Ali",
+          "job": "bdo",
+          "designation": "Block Development Officer, Bankura-II",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9475900058"
+        },
+        {
+          "name": "Smt. Rituparna Chatterjee",
+          "job": "bdo",
+          "designation": "Block Development Officer, Bankura-I",
+          "scope": "block",
+          "sourceUrl": "https://bankura.gov.in/department/block-development-officers/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9475943854"
+        }
+      ],
       "power": [
         {
           "name": "Sri Sourav Mondal",
@@ -262,6 +776,79 @@
       ]
     },
     "birbhum": {
+      "education": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "di_primary",
+          "designation": "District Inspector of Schools (Primary Education), Birbhum",
+          "scope": "district",
+          "phone": "03462-256122",
+          "email": "dispebirbhum@gmail.com",
+          "office": "Rabindrapally, P.O. Suri, Birbhum - 731101",
+          "sourceUrl": "https://birbhum.gov.in/district-inspector-of-schoolsprimary-education/"
+        }
+      ],
+      "general_admin": [
+        {
+          "name": "Shri Dhaval Jain",
+          "job": "dm",
+          "designation": "District Magistrate",
+          "scope": "district",
+          "sourceUrl": "https://birbhum.gov.in/whos-who/",
+          "cadre": "IAS",
+          "email": "dm-bir@nic.in",
+          "office": "Prashasan Bhavan, Suri, Birbhum"
+        },
+        {
+          "name": "Shri Kaushik Chattopadhyay",
+          "job": "adm",
+          "designation": "Additional District Magistrate (General)",
+          "scope": "district",
+          "sourceUrl": "https://birbhum.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "admg-bir@nic.in",
+          "office": "Prashasan Bhavan, Suri, Birbhum"
+        },
+        {
+          "name": "Dr. Bulbul Bakchi",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Development)",
+          "scope": "district",
+          "sourceUrl": "https://birbhum.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "admd-bir@nic.in",
+          "office": "Prashasan Bhavan, Suri, Birbhum"
+        },
+        {
+          "name": "Shri Rathod Ashwin Babusingh",
+          "job": "sdo",
+          "designation": "Sub-Divisional Officer, Rampurhat",
+          "scope": "subdivision",
+          "sourceUrl": "https://birbhum.gov.in/whos-who/",
+          "cadre": "IAS",
+          "email": "sdmrph@gmail.com"
+        },
+        {
+          "name": "Shri Debdulal Biswas",
+          "job": "sdo",
+          "designation": "Sub-Divisional Officer, Sadar",
+          "scope": "subdivision",
+          "sourceUrl": "https://birbhum.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "sdo.suri@gmail.com",
+          "office": "Prashasan Bhavan, Suri, Birbhum"
+        },
+        {
+          "name": "Smt Nirmita Saha",
+          "job": "sdo",
+          "designation": "Sub-Divisional Officer, Bolpur",
+          "scope": "subdivision",
+          "sourceUrl": "https://birbhum.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "sdoblp@gmail.com"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Subhabrata Ghosh",
@@ -297,6 +884,18 @@
           "office": "Office of ADM & DL & LRO, Suri, Birbhum"
         }
       ],
+      "panchayat_rd": [
+        {
+          "name": "Shri Prasenjit Ghosh",
+          "job": "adm",
+          "designation": "Additional District Magistrate (ZP)",
+          "scope": "district",
+          "sourceUrl": "https://birbhum.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "aeozp-bir@nic.in",
+          "office": "Zilla Parisad Bhavan, Suri, Birbhum"
+        }
+      ],
       "police": [
         {
           "name": "Shri Vidit Raj Bhundesh",
@@ -318,19 +917,6 @@
           "email": "rgro.birbhum@wbsedcl.in",
           "office": "Super Market Complex, 2nd Floor, Suri, Birbhum - 731101",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
-        }
-      ],
-      "education": [
-        {
-          "name": "",
-          "officeOnly": true,
-          "job": "di_primary",
-          "designation": "District Inspector of Schools (Primary Education), Birbhum",
-          "scope": "district",
-          "phone": "03462-256122",
-          "email": "dispebirbhum@gmail.com",
-          "office": "Rabindrapally, P.O. Suri, Birbhum - 731101",
-          "sourceUrl": "https://birbhum.gov.in/district-inspector-of-schoolsprimary-education/"
         }
       ],
       "roads_pwd": [
@@ -360,6 +946,119 @@
       ]
     },
     "cooch-behar": {
+      "education": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "di_secondary",
+          "designation": "District Inspector of Schools (Secondary Education), Cooch Behar",
+          "scope": "district",
+          "phone": "03582-227766",
+          "email": "rmsacoob@gmail.com",
+          "office": "Sagar Dighi Square, P.O. & Dist. Cooch Behar - 736101",
+          "sourceUrl": "https://coochbehar.gov.in/di-se/"
+        },
+        {
+          "name": "Shri Rana Karmakar",
+          "job": "adm",
+          "designation": "A.D.M. (Education) & Project Director, DRDC",
+          "scope": "district",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03582-222478",
+          "email": "pddrdc-cbr@nic.in",
+          "office": "District Rural Development Cell Zilla Parishad Cooch Behar"
+        }
+      ],
+      "general_admin": [
+        {
+          "name": "Shri. Jitin Yadav",
+          "job": "dm",
+          "designation": "District Magistrate & Collector",
+          "scope": "district",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "03582-227101",
+          "email": "dm-cbr@nic.in",
+          "office": "District Magistrate’s Office, Cooch Behar, 736101"
+        },
+        {
+          "name": "Shri Pritam Limboo",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Development)",
+          "scope": "district",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03582-227103",
+          "email": "admdev-wb.cbr@coochbehar.gov.in",
+          "office": "District Magistrate’s Office, Cooch Behar, 736101"
+        },
+        {
+          "name": "Shri Indra Kumar Naskar",
+          "job": "adm",
+          "designation": "Additional District Magistrate (General)",
+          "scope": "district",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03582-227102",
+          "email": "admgen-wb.cbr@coochbehar.gov.in",
+          "office": "District Magistrate’s Office, Cooch Behar, 736101"
+        },
+        {
+          "name": "Shri. Gobinda Nandi",
+          "job": "sdo",
+          "designation": "Sub-Divisional Officer, Cooch Behar (Sadar)",
+          "scope": "subdivision",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03582-227105",
+          "email": "sdo.sadar.cbr@gmail.com",
+          "office": "Sub-Divisional Office, Cooch Behar (Sadar), 736101"
+        },
+        {
+          "name": "Shri. Bharat Singh",
+          "job": "sdo",
+          "designation": "Sub-Divisional Officer, Dinhata",
+          "scope": "subdivision",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "03581-255001",
+          "email": "sdodinhata@gmail.com",
+          "office": "Sub-Divisional Office, Dinhata, 736135"
+        },
+        {
+          "name": "Shri. Susovan Mandal",
+          "job": "sdo",
+          "designation": "Sub-Divisional Officer, Mathabhanga",
+          "scope": "subdivision",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03583-255287",
+          "email": "sdomtbdeo@gmail.com",
+          "office": "Sub-Divisional Office, Mathabhanga, 736146"
+        },
+        {
+          "name": "Shri. Lopsang Tamang",
+          "job": "sdo",
+          "designation": "Sub-Divisional Officer, Mekhliganj",
+          "scope": "subdivision",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "phone": "9046268014",
+          "email": "sdomekhliganj@gmail.com",
+          "office": "Sub-Divisional Office, Mekhliganj, 735304"
+        },
+        {
+          "name": "Shri. Santanu Karmakar",
+          "job": "sdo",
+          "designation": "Sub-Divisional Officer, Tufanganj",
+          "scope": "subdivision",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03582-244220",
+          "email": "sdotufanganj@gmail.com",
+          "office": "Sub-Divisional Office, Tufanganj, 736159"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Himadri Kr Ari",
@@ -383,6 +1082,164 @@
           "cadre": "IAS"
         }
       ],
+      "land_revenue": [
+        {
+          "name": "Ms. Jameel Fathima Zeba",
+          "job": "adm_lr",
+          "designation": "A.D.M. (L.R.) & District Land & Land Reforms Officer",
+          "scope": "district",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "03582-228490",
+          "email": "admlro-wb.cbr@coochbehar.gov.in",
+          "office": "D.L.. & L.R. Office, Cooch Behar, 736101"
+        }
+      ],
+      "panchayat_rd": [
+        {
+          "name": "Shri Sajal Tamang",
+          "job": "adm",
+          "designation": "A.D.M. & A.E.O., Zilla Parishad",
+          "scope": "district",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03582-222527",
+          "email": "admzp-wb@coochbehar.gov.in",
+          "office": "Zilla Parishad, cooch Behar, 736101"
+        },
+        {
+          "name": "Shri. Arindam Mondal",
+          "job": "bdo",
+          "designation": "Block Development Officer, Cooch Behar-I",
+          "scope": "block",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03582-274555",
+          "email": "bdo_cob1@yahoo.com",
+          "office": "Dhaluabari (Dinhata Main Road), P.O. – Ghughumari, Cooch Behar – 736101"
+        },
+        {
+          "name": "Shri. Amit Tamang",
+          "job": "bdo",
+          "designation": "Block Development Officer, Cooch Behar-II",
+          "scope": "block",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03582-270221",
+          "email": "bdo.coochbeharii@gmail.com",
+          "office": "P.O. – Pundibari, Cooch Behar – 736165"
+        },
+        {
+          "name": "Shri. Bishakh Bhattacharyya",
+          "job": "bdo",
+          "designation": "Block Development Officer, Dinhata-I",
+          "scope": "block",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03581-255045",
+          "email": "bdodin1@rediffmail.com",
+          "office": "Dinhata, Cooch Behar – 736135"
+        },
+        {
+          "name": "Shri. Lhamu Y Wangdi",
+          "job": "bdo",
+          "designation": "Block Development Officer, Dinhata-II",
+          "scope": "block",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03581-244201",
+          "email": "dinhata2bdo@gmail.com",
+          "office": "P.O. - Sahebganj, Cooch Behar - 736176"
+        },
+        {
+          "name": "Shri. Kartick Chandra Chakraborty",
+          "job": "bdo",
+          "designation": "Block Development Officer, Sitai",
+          "scope": "block",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03583-245231",
+          "email": "bdositai@gmail.com",
+          "office": "P.O. – Sitai, Cooch Behar – 736167"
+        },
+        {
+          "name": "Shri. Shubhajit Mandal",
+          "job": "bdo",
+          "designation": "Block Development Officer, Mathabhanga-I",
+          "scope": "block",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03583-255260",
+          "email": "mtb1.bdo@gmail.com",
+          "office": "Vill. – Shikarpur, P.O. – Mathabhanga, Cooch Behar – 736146"
+        },
+        {
+          "name": "Shri. Arnab Mukhopadhayay",
+          "job": "bdo",
+          "designation": "Block Development Officer, Mathabhanga-II",
+          "scope": "block",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03583-255257",
+          "email": "bdomtb2block@gmail.com",
+          "office": "P.O. – Mathabhanga BDO Office, Cooch Behar – 736146"
+        },
+        {
+          "name": "Smt. Anindita Sinha",
+          "job": "bdo",
+          "designation": "Block Development Officer, Sitalkuchi",
+          "scope": "block",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03583-263231",
+          "email": "bdositalkuchi@yahoo.co.in",
+          "office": "P.O. – Sitalkuchi, Cooch Behar – 736158"
+        },
+        {
+          "name": "Shri. Nareshraj Rai",
+          "job": "bdo",
+          "designation": "Block Development Officer, Mekhliganj",
+          "scope": "block",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03584-244045",
+          "email": "bdomekhliganj2018@gmail.com",
+          "office": "P.O. – Changrabanda, Cooch Behar – 735301"
+        },
+        {
+          "name": "Shri. Sanjay Ghising",
+          "job": "bdo",
+          "designation": "Block Development Officer, Tufanganj-I",
+          "scope": "block",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03582-244231",
+          "email": "bdotfg1new@gmail.com",
+          "office": "Tufanganj Main Road, P.O. – Tufanganj, Cooch Behar – 736159"
+        },
+        {
+          "name": "Shri. Ajay Kumar Dandapat",
+          "job": "bdo",
+          "designation": "Block Development Officer, Tufanganj-II",
+          "scope": "block",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03582-263224",
+          "email": "bdotufanganj2@gmail.com",
+          "office": "B.D.O. Office Road, P.O. – Boxirhat, Cooch Behar – 736131"
+        },
+        {
+          "name": "Shri. Mrityunjoy Dutta",
+          "job": "bdo",
+          "designation": "Block Development Officer, Haldibari",
+          "scope": "block",
+          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03561-263241",
+          "email": "bdohaldibari@gmail.com",
+          "office": "P.O. – Haldibari, Melarmath, Cooch Behar – 735122"
+        }
+      ],
       "police": [
         {
           "name": "Shri Jaspreet Singh",
@@ -397,19 +1254,6 @@
           "sourceUrl": "https://coochbehar.gov.in/police/"
         }
       ],
-      "land_revenue": [
-        {
-          "name": "Ms. Jameel Fathima Zeba",
-          "job": "adm_lr",
-          "designation": "A.D.M. (L.R.) & District Land & Land Reforms Officer",
-          "scope": "district",
-          "sourceUrl": "https://coochbehar.gov.in/about-district/whos-who/",
-          "cadre": "IAS",
-          "phone": "03582-228490",
-          "email": "admlro-wb.cbr@coochbehar.gov.in",
-          "office": "D.L.. & L.R. Office, Cooch Behar, 736101"
-        }
-      ],
       "power": [
         {
           "name": "Sri Utpal Das",
@@ -420,19 +1264,6 @@
           "email": "rgro.coochbehar@wbsedcl.in",
           "office": "N.N. Road by Lane, opposite to N.N. Park, Cooch Behar - 736101",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
-        }
-      ],
-      "education": [
-        {
-          "name": "",
-          "officeOnly": true,
-          "job": "di_secondary",
-          "designation": "District Inspector of Schools (Secondary Education), Cooch Behar",
-          "scope": "district",
-          "phone": "03582-227766",
-          "email": "rmsacoob@gmail.com",
-          "office": "Sagar Dighi Square, P.O. & Dist. Cooch Behar - 736101",
-          "sourceUrl": "https://coochbehar.gov.in/di-se/"
         }
       ]
     },
@@ -460,6 +1291,80 @@
           "cadre": "IAS"
         }
       ],
+      "panchayat_rd": [
+        {
+          "name": "Shri Amit Deb Mondal",
+          "job": "bdo",
+          "designation": "BDO, Hili",
+          "scope": "block",
+          "sourceUrl": "https://ddinajpur.nic.in/bdo-list/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373069033"
+        },
+        {
+          "name": "Shri Anuj Sikder",
+          "job": "bdo",
+          "designation": "BDO, Balurghat",
+          "scope": "block",
+          "sourceUrl": "https://ddinajpur.nic.in/bdo-list/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9734025317"
+        },
+        {
+          "name": "Shri Chhewang Tamang",
+          "job": "bdo",
+          "designation": "BDO, Kumarganj",
+          "scope": "block",
+          "sourceUrl": "https://ddinajpur.nic.in/bdo-list/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9434054205"
+        },
+        {
+          "name": "Shri Thirthankar Ghosh",
+          "job": "bdo",
+          "designation": "BDO, Tapan",
+          "scope": "block",
+          "sourceUrl": "https://ddinajpur.nic.in/bdo-list/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373069031"
+        },
+        {
+          "name": "Shri Amarjyoti Sarkar",
+          "job": "bdo",
+          "designation": "BDO, Kushmandi",
+          "scope": "block",
+          "sourceUrl": "https://ddinajpur.nic.in/bdo-list/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8240477394"
+        },
+        {
+          "name": "Shri Dawa Sherpa",
+          "job": "bdo",
+          "designation": "BDO, Gangarampur",
+          "scope": "block",
+          "sourceUrl": "https://ddinajpur.nic.in/bdo-list/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7872907081"
+        },
+        {
+          "name": "Smt. Sudeshna Paul",
+          "job": "bdo",
+          "designation": "BDO, Banshihari",
+          "scope": "block",
+          "sourceUrl": "https://ddinajpur.nic.in/bdo-list/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373069036"
+        },
+        {
+          "name": "Smt. Pavitra Lama",
+          "job": "bdo",
+          "designation": "BDO, Harirampur",
+          "scope": "block",
+          "sourceUrl": "https://ddinajpur.nic.in/bdo-list/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373069037"
+        }
+      ],
       "power": [
         {
           "name": "Sri Shubhadip Banerjee",
@@ -474,6 +1379,125 @@
       ]
     },
     "darjeeling": {
+      "agriculture_econ": [
+        {
+          "name": "The Officer in charge, Sub Dic, Siliguri",
+          "job": "dy_magistrate",
+          "designation": "The Officer in charge, Sub DIC, Siliguri",
+          "scope": "district",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "email": "gmdjlg.msme-wb@nic.in"
+        }
+      ],
+      "education": [
+        {
+          "name": "Shri. Suresh Kumar Jagat",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Education)",
+          "scope": "district",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "IAS"
+        }
+      ],
+      "general_admin": [
+        {
+          "name": "Shri Harishanker Panicker",
+          "job": "dm",
+          "designation": "District Magistrate",
+          "scope": "district",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "email": "dm-darj@nic.in"
+        },
+        {
+          "name": "Shri. Sumit Kumar Rai",
+          "job": "adm",
+          "designation": "Additional District Magistrate(General)",
+          "scope": "district",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "IAS"
+        },
+        {
+          "name": "Sk. Rakibur Rahman",
+          "job": "adm",
+          "designation": "Additional District Magistrate(Development)",
+          "scope": "district",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Adm (Siliguri)",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Siliguri)",
+          "scope": "district",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/"
+        },
+        {
+          "name": "Sri Sanjib Ghosh",
+          "job": "other",
+          "designation": "DMDC, Darjeeling",
+          "scope": "district",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Amit Kumar Gayan",
+          "job": "other",
+          "designation": "DMDC, Darjeeling",
+          "scope": "district",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Devarshi Mukherjee",
+          "job": "sdo",
+          "designation": "DMDC, O/O SDO, Siliguri",
+          "scope": "subdivision",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/"
+        },
+        {
+          "name": "Shreyoshi Ghosh",
+          "job": "sdo",
+          "designation": "DMDC, O/O SDO, Siliguri",
+          "scope": "subdivision",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/"
+        },
+        {
+          "name": "Dr. Banomali Roy",
+          "job": "sdo",
+          "designation": "SDO(Sadar)",
+          "scope": "subdivision",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "sdodarjeeling2012@gmail.com"
+        },
+        {
+          "name": "Shri. Vikas Ruhela",
+          "job": "sdo",
+          "designation": "SDO(Siliguri)",
+          "scope": "subdivision",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "IAS"
+        },
+        {
+          "name": "Shri. Pema Sherpa",
+          "job": "sdo",
+          "designation": "SDO(Kurseong)",
+          "scope": "subdivision",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "sdokurseong@gmail.com"
+        },
+        {
+          "name": "Smt. Sangay Pema Bhutia",
+          "job": "sdo",
+          "designation": "SDO(Mirik)",
+          "scope": "subdivision",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "sdomirik@gmail.com"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Tulsi Pramanik",
@@ -507,6 +1531,89 @@
           "cadre": "WBCS (Exe.)"
         }
       ],
+      "panchayat_rd": [
+        {
+          "name": "Smt. Banani Majumder",
+          "job": "bdo",
+          "designation": "The Block Development Officer, Phansidewa",
+          "scope": "block",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdophansidewa@gmail.com"
+        },
+        {
+          "name": "Shri Biswajit Das",
+          "job": "bdo",
+          "designation": "The Block Development Officer, Matigara",
+          "scope": "block",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "matigarablock@gmail.com"
+        },
+        {
+          "name": "Shri Debottom Sarkar",
+          "job": "bdo",
+          "designation": "The Block Development Officer, Mirik",
+          "scope": "block",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdomirik@gmail.com"
+        },
+        {
+          "name": "Shri Arghya Guha",
+          "job": "bdo",
+          "designation": "The Block Development Officer, Jorebunglow – Sukhia Pokhri",
+          "scope": "block",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdosukhiapokhri@yahoo.in"
+        },
+        {
+          "name": "Shri Pranab Chattaraj",
+          "job": "bdo",
+          "designation": "The Block Development Officer, Naxalbari",
+          "scope": "block",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "naxalbaribdo@gmail.com"
+        },
+        {
+          "name": "Smt Dipti Shaw",
+          "job": "bdo",
+          "designation": "The Block Development Officer, Khoribari",
+          "scope": "block",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdokharibari@gmail.com"
+        },
+        {
+          "name": "Shri Koushik Chakraborty",
+          "job": "bdo",
+          "designation": "The Block Development Officer, Kurseong",
+          "scope": "block",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdokurseong@gmail.com"
+        },
+        {
+          "name": "Shri Manoj Kumar Pahari",
+          "job": "bdo",
+          "designation": "The Block Development Officer, Darjeeling – Rangli Rangliot",
+          "scope": "block",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdotakdah@gmail.com"
+        },
+        {
+          "name": "Shri Lalkpa Wangchu Sherpa",
+          "job": "bdo",
+          "designation": "The Block Development Officer, Darjeeling – PulBazar",
+          "scope": "block",
+          "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "darj.pul.dev.block@gmail.com"
+        }
+      ],
       "power": [
         {
           "name": "Sri Pema Sherpa",
@@ -532,6 +1639,17 @@
       ]
     },
     "hooghly": {
+      "general_admin": [
+        {
+          "name": "Vivek Pankaj",
+          "job": "adm",
+          "designation": "Additional District Magistrate, Hooghly",
+          "scope": "district",
+          "sourceUrl": "https://thesecretariat.in/bureautrack/vivek-pankaj-01wb120x12",
+          "cadre": "IAS",
+          "office": "Office of the District Magistrate, Hooghly"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Mriganka Mouli Kar",
@@ -553,6 +1671,17 @@
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
           "cadre": "IAS"
+        },
+        {
+          "name": "Anindya Bhattacharya",
+          "job": "dy_magistrate",
+          "designation": "District Nodal Officer (Swasthya Sathi), Office of the DM, Hooghly",
+          "scope": "district",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "WBCS (Exe.)",
+          "phone": "26802612",
+          "email": "swasthyasathihooghly@gmail.com",
+          "office": "Office of the District Magistrate, Hooghly"
         }
       ],
       "power": [
@@ -569,6 +1698,157 @@
       ]
     },
     "howrah": {
+      "agriculture_econ": [
+        {
+          "name": "Sri Ashish Sarkar",
+          "job": "dy_magistrate",
+          "designation": "Officer In Charge, Office of the Deputy Labour Commissioner",
+          "scope": "district",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "email": "dlcofhowrah@gmail.com"
+        },
+        {
+          "name": "Sri Soumyajit Chowdhury",
+          "job": "dy_magistrate",
+          "designation": "Officer In Charge, Howrah Zilla Regulated Market Committee",
+          "scope": "district",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "email": "hzillarmc@gmail.com"
+        },
+        {
+          "name": "Sri Swarup Bakshi",
+          "job": "dy_magistrate",
+          "designation": "Officer In Charge, Animal Resource Development",
+          "scope": "district",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "email": "ddardhowrah@darahwb.org"
+        }
+      ],
+      "education": [
+        {
+          "name": "Sri Santanu Kumar Sinha",
+          "job": "di_secondary",
+          "designation": "Officer In Charge, DI of Schools (Secondary Education), Howrah",
+          "scope": "district",
+          "email": "di.se.howrah@gmail.com",
+          "sourceUrl": "https://howrah.gov.in/divisions/line-departments/"
+        },
+        {
+          "name": "Sri Dipankar Roy",
+          "job": "di_primary",
+          "designation": "Officer In Charge, DI of Schools (Primary Education), Howrah",
+          "scope": "district",
+          "email": "dipe.howrah2013@gmail.com",
+          "sourceUrl": "https://howrah.gov.in/divisions/line-departments/"
+        }
+      ],
+      "general_admin": [
+        {
+          "name": "Dr. (Ms.) P. Deepap Priya",
+          "job": "dm",
+          "designation": "District Magistrate & Collector",
+          "scope": "district",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "cadre": "IAS",
+          "phone": "033-2641-2024",
+          "email": "dm-how-wb@nic.in",
+          "office": "Office of the District Magistrate & Collector, Howrah, 3rd Floor, New Collectorate Building, 6, Rishi Bankim Chandra Road, Post + PS + District – Howrah, Pin – 711 101."
+        },
+        {
+          "name": "Smt. Shinjan Shekhar",
+          "job": "adm",
+          "designation": "Additional District Magistrate (General)",
+          "scope": "district",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "cadre": "IAS",
+          "phone": "033-2641-4721",
+          "email": "admghowrah@gmail.com",
+          "office": "Office of the District Magistrate & Collector, Howrah, 3rd Floor, New Collectorate Building,6,Rishi Bankim Chandra Road, Post + PS + District – Howrah, Pin – 711 101."
+        },
+        {
+          "name": "Shri Abhra Adhikary",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Development)",
+          "scope": "district",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "033-2638-3529",
+          "email": "admdcon.how@gmail.com",
+          "office": "Office of the District Magistrate & Collector, Howrah, 5th Floor, New Collectorate Building, 6, Rishi Bankim Chandra Road, Post + PS + District – Howrah, Pin – 711 101."
+        },
+        {
+          "name": "Sri Dibyendu Sekhar Das",
+          "job": "adm",
+          "designation": "Project Director, District Rural Development Cell",
+          "scope": "district",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03326414480",
+          "email": "howrah.drdc@gmail.com"
+        },
+        {
+          "name": "Sri Ranjan Kumar Pal",
+          "job": "dy_magistrate",
+          "designation": "DM & DC, OC Certificate",
+          "scope": "district",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03326380006"
+        },
+        {
+          "name": "Smt Sukla Das Ganguly",
+          "job": "dy_magistrate",
+          "designation": "DM & DC, OC RM",
+          "scope": "district",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03326410447"
+        },
+        {
+          "name": "Smt. Nasreen Bari",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03326412039"
+        },
+        {
+          "name": "Sri Shoham Teberiwal",
+          "job": "sdo",
+          "designation": "S.D.O, Uluberia",
+          "scope": "subdivision",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "cadre": "IAS",
+          "phone": "03326613133",
+          "email": "sdoulu.dev@gmail.com"
+        },
+        {
+          "name": "Sri Shantanu Das",
+          "job": "sdo",
+          "designation": "S.D.O, Sadar",
+          "scope": "subdivision",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "phone": "03326404068",
+          "email": "sdohwh@gmail.com",
+          "office": "Office of the District Magistrate & Collector, Howrah, 5th Floor, New Collectorate Building, 6, Rishi Bankim Chandra Road, Post + PS + District – Howrah, Pin – 711 101."
+        },
+        {
+          "name": "Sri Sarvodaya Kr Saha",
+          "job": "dy_magistrate",
+          "designation": "Officer In Charge, fisheries",
+          "scope": "district",
+          "sourceUrl": "https://howrah.gov.in/whos-who/"
+        },
+        {
+          "name": "Sri Aloke Kumar Mondal",
+          "job": "dy_magistrate",
+          "designation": "Officer In Charge, Horticulture Department",
+          "scope": "district",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "email": "dlcofhowrah@gmail.com"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Kisalay Dutta",
@@ -604,6 +1884,81 @@
           "email": "dllrohowrah2017@gmail.com"
         }
       ],
+      "panchayat_rd": [
+        {
+          "name": "Shri Suman Mazumder",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Panchayat)",
+          "scope": "district",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "033-2638-6474",
+          "email": "aeohwhzp@gmail.com"
+        },
+        {
+          "name": "Smt. Adrita Samaddar",
+          "job": "bdo",
+          "designation": "Block Development Officer, Amta-I",
+          "scope": "block",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "phone": "03214260022",
+          "email": "bdoamta1@gmail.com"
+        },
+        {
+          "name": "Sri Niladri Sekhar De",
+          "job": "bdo",
+          "designation": "Block Development Officer, Uluberia-I",
+          "scope": "block",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "phone": "03326610200",
+          "email": "uluberia1_bdo@rediffmail.com"
+        },
+        {
+          "name": "Bdo, Jbpur",
+          "job": "bdo",
+          "designation": "The Block Development Officer, Jagatballavpur",
+          "scope": "block",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "phone": "03214232910",
+          "email": "bdojbpur@yahoo.co.in"
+        },
+        {
+          "name": "Naziruddin Sarkar",
+          "job": "bdo",
+          "designation": "The Block Development Officer, Sankrail",
+          "scope": "block",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "phone": "9903669883",
+          "email": "bdosankrail365@gmail.com"
+        },
+        {
+          "name": "Dr. Esha Ghosh",
+          "job": "bdo",
+          "designation": "Block Development Officer, Panchla",
+          "scope": "block",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "panchlabdo@gmail.com"
+        },
+        {
+          "name": "Smt Gargi Das",
+          "job": "bdo",
+          "designation": "Block Development Officer, Domjur",
+          "scope": "block",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "phone": "03326700134"
+        },
+        {
+          "name": "Shri Sanjay Kumar Guchhait",
+          "job": "bdo",
+          "designation": "The Block Development Officer, Bally Jagacha",
+          "scope": "block",
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03326512015",
+          "email": "bally_jagacha@yahoo.co.in"
+        }
+      ],
       "power": [
         {
           "name": "Sri Amlan Kanti Nath",
@@ -616,26 +1971,117 @@
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ],
-      "education": [
+      "welfare_food": [
         {
-          "name": "Sri Santanu Kumar Sinha",
-          "job": "di_secondary",
-          "designation": "Officer In Charge, DI of Schools (Secondary Education), Howrah",
+          "name": "Smt. Mahua Bandhopadhay",
+          "job": "other",
+          "designation": "DM & DC, DOMA",
           "scope": "district",
-          "email": "di.se.howrah@gmail.com",
-          "sourceUrl": "https://howrah.gov.in/divisions/line-departments/"
-        },
-        {
-          "name": "Sri Dipankar Roy",
-          "job": "di_primary",
-          "designation": "Officer In Charge, DI of Schools (Primary Education), Howrah",
-          "scope": "district",
-          "email": "dipe.howrah2013@gmail.com",
-          "sourceUrl": "https://howrah.gov.in/divisions/line-departments/"
+          "sourceUrl": "https://howrah.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03326382301"
         }
       ]
     },
     "jalpaiguri": {
+      "forests": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "dfo",
+          "designation": "Divisional Forest Officer (DFO), Jalpaiguri Division",
+          "scope": "district",
+          "email": "dfojalpaiguri@gmail.com",
+          "verifiedDate": "2025-06-10",
+          "sourceUrl": "https://jalpaiguri.gov.in/line-department/"
+        }
+      ],
+      "general_admin": [
+        {
+          "name": "Smt. Aditi Chaudhary",
+          "job": "dm",
+          "designation": "District Magistrate",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "IAS",
+          "phone": "03561-230127",
+          "email": "dm-jlp@nic.in",
+          "office": "Collectorate Building, Office of the District Magistrate, Jalpaiguri"
+        },
+        {
+          "name": "Smt. Sonam Doma Bhutia",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Monitoring)",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Himadri Sarkar",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Development)",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "adm.dev-wb@jalpaiguri.gov.in"
+        },
+        {
+          "name": "Shri Buddhadev Pan",
+          "job": "adm",
+          "designation": "Additional District Magistrate (General)",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "adm.gen-wb@jalpaiguri.gov.in"
+        },
+        {
+          "name": "Janab Moin Ahamd",
+          "job": "sdo",
+          "designation": "Sub-Divisional Officer, Sadar",
+          "scope": "subdivision",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "IAS",
+          "phone": "03561-232017",
+          "email": "sdosadarjal@gmail.com",
+          "office": "SDO Office, Jalpaiguri, West Bengal 735101"
+        },
+        {
+          "name": "Shri Utkarsh Khandal",
+          "job": "sdo",
+          "designation": "SDO & SDM, Malbazer",
+          "scope": "subdivision",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "IAS",
+          "office": "Malbazer,Jalpaiguri"
+        },
+        {
+          "name": "Smt. Shraddha Subba",
+          "job": "sdo",
+          "designation": "Sub-Divisional Officer Dhupguri",
+          "scope": "subdivision",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "SDO Office, Dhupguri, Jalpaiguri"
+        },
+        {
+          "name": "Smt Suma Boral",
+          "job": "other",
+          "designation": "DM & DC",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "DM office"
+        },
+        {
+          "name": "Shri Ramal Singh Birdi",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "DM Office"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Asim Haldar",
@@ -657,6 +2103,16 @@
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
           "cadre": "IAS"
+        },
+        {
+          "name": "Smt. Lakpa Doma Bhutia",
+          "job": "other",
+          "designation": "DMDC & O/C Health",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7797862400",
+          "office": "DM Office"
         }
       ],
       "land_revenue": [
@@ -671,6 +2127,143 @@
           "office": "Collectorate Building, Office of the District Magistrate, Jalpaiguri"
         }
       ],
+      "panchayat_rd": [
+        {
+          "name": "Shri Pankaj Tamang",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Zilla Parishad)",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Abhinandan Ghosh",
+          "job": "bdo",
+          "designation": "BDO Matiali",
+          "scope": "block",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7797864500",
+          "email": "bdo.matiali@gmail.com",
+          "office": "Matiali, Jalpaiguri"
+        },
+        {
+          "name": "Shri Rashmidipta Biswas",
+          "job": "bdo",
+          "designation": "BDO, Mal",
+          "scope": "block",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "malbazer, jalpaiguri"
+        },
+        {
+          "name": "Shri Prosenjit Kundu",
+          "job": "bdo",
+          "designation": "BDO,Maynaguri",
+          "scope": "block",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7797863700",
+          "email": "maynaguribdo@gmail.com",
+          "office": "Maynaguri, Jalpaiguri"
+        },
+        {
+          "name": "Shri Niranjan Barman",
+          "job": "bdo",
+          "designation": "BDO,Banarhat",
+          "scope": "block",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7318858006",
+          "email": "bdobnht2020@gmail.com",
+          "office": "Banarhat"
+        },
+        {
+          "name": "Shri Mihir Karmakar",
+          "job": "bdo",
+          "designation": "BDO Sadar",
+          "scope": "block",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7797863500",
+          "email": "sadarbdo.jal@gmail.com",
+          "office": "GPR9+V7H, Rajbari Para, Jalpaiguri, West Bengal 735101"
+        },
+        {
+          "name": "Shri Rimil Soren",
+          "job": "bdo",
+          "designation": "BDO,Kranti.",
+          "scope": "block",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8927509215",
+          "email": "krantibdo@gmail.com",
+          "office": "Kranti, Jalpaiguri"
+        },
+        {
+          "name": "Shri Pankaj Konnar",
+          "job": "bdo",
+          "designation": "BDO,Nagrakata",
+          "scope": "block",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Nagrakata, Jalpaiguri"
+        },
+        {
+          "name": "Shri Sharon Tamang",
+          "job": "bdo",
+          "designation": "BDO Dhupguri.",
+          "scope": "block",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Dhupguri,Jalpaiguri."
+        },
+        {
+          "name": "Md. Samsur Rahman",
+          "job": "other",
+          "designation": "PD,DRDC",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7477714944",
+          "office": "DM office"
+        },
+        {
+          "name": "Shri Somnath Biswas",
+          "job": "other",
+          "designation": "Secretary, ZP.",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Jalpaiguri"
+        },
+        {
+          "name": "Shri Raju Lama",
+          "job": "other",
+          "designation": "Secretary, ZP.",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Jalpaiguri"
+        },
+        {
+          "name": "Shri George Lepcha",
+          "job": "other",
+          "designation": "DP & RDO",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Dhendup Bhutia",
+          "job": "other",
+          "designation": "DPLO",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "DM OFFICE"
+        }
+      ],
       "police": [
         {
           "name": "",
@@ -681,6 +2274,18 @@
           "email": "spjpgwb@gmail.com",
           "verifiedDate": "2025-06-10",
           "sourceUrl": "https://jalpaiguri.gov.in/line-department/"
+        }
+      ],
+      "power": [
+        {
+          "name": "Kaustav Das",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (E) — Jalpaiguri Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "03561-257840 / 9332789136",
+          "email": "rgro.jalpaiguri@wbsedcl.in",
+          "office": "SJDA Complex, P.O. Denguajhar, Jalpaiguri - 735121",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ],
       "roads_pwd": [
@@ -717,30 +2322,6 @@
           "sourceUrl": "https://jalpaiguri.gov.in/line-department/"
         }
       ],
-      "power": [
-        {
-          "name": "Kaustav Das",
-          "job": "rm_rgro",
-          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (E) — Jalpaiguri Regional Office, WBSEDCL",
-          "scope": "district",
-          "phone": "03561-257840 / 9332789136",
-          "email": "rgro.jalpaiguri@wbsedcl.in",
-          "office": "SJDA Complex, P.O. Denguajhar, Jalpaiguri - 735121",
-          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
-        }
-      ],
-      "forests": [
-        {
-          "name": "",
-          "officeOnly": true,
-          "job": "dfo",
-          "designation": "Divisional Forest Officer (DFO), Jalpaiguri Division",
-          "scope": "district",
-          "email": "dfojalpaiguri@gmail.com",
-          "verifiedDate": "2025-06-10",
-          "sourceUrl": "https://jalpaiguri.gov.in/line-department/"
-        }
-      ],
       "welfare_food": [
         {
           "name": "",
@@ -771,10 +2352,73 @@
           "email": "dswo_jalpaiguri@yahoo.com",
           "verifiedDate": "2025-06-10",
           "sourceUrl": "https://jalpaiguri.gov.in/line-department/"
+        },
+        {
+          "name": "Sri Mrinal Kanti Biswas",
+          "job": "other",
+          "designation": "DYO, Youth & Sports Affairs",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Sri Sanjoy Pandit",
+          "job": "other",
+          "designation": "DOMA",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Phurba Dorjee Sherpa",
+          "job": "other",
+          "designation": "District Manager, SC/ST/ OBC & Finance Corporation.",
+          "scope": "district",
+          "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "DM OFFICE"
         }
       ]
     },
     "jhargram": {
+      "general_admin": [
+        {
+          "name": "Smt. Akanksha Bhaskar",
+          "job": "dm",
+          "designation": "District Magistrate",
+          "scope": "district",
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "03221-257915"
+        },
+        {
+          "name": "Sri Gobinda Dutta",
+          "job": "adm",
+          "designation": "Addl. District Magistrate (General)",
+          "scope": "district",
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03221-256516"
+        },
+        {
+          "name": "Sri Santiram Gorai",
+          "job": "adm",
+          "designation": "Addl. District Magistrate (Dev)",
+          "scope": "district",
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03221-259716"
+        },
+        {
+          "name": "Smt. Anindita Roy Choudhury",
+          "job": "sdo",
+          "designation": "Sub Divisional Officer, Jhargram Sadar, Jhargram",
+          "scope": "subdivision",
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691722"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Bhuban Chandra Hansda",
@@ -839,6 +2483,118 @@
           "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/page/2/"
         }
       ],
+      "panchayat_rd": [
+        {
+          "name": "Sri Sudipta Santra",
+          "job": "adm",
+          "designation": "Addl. District Magistrate (ZP)",
+          "scope": "district",
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03221-259718"
+        },
+        {
+          "name": "Sri Suman Poddar",
+          "job": "other",
+          "designation": "PD, DRDC, Jhargram",
+          "scope": "district",
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7076900224"
+        },
+        {
+          "name": "Sri Bijay Sarkar",
+          "job": "other",
+          "designation": "DPLO, Jhargram",
+          "scope": "district",
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719364502"
+        },
+        {
+          "name": "Sri Bidyut Kumar Majhi",
+          "job": "bdo",
+          "designation": "BDO, Binpur-I",
+          "scope": "block",
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691757"
+        },
+        {
+          "name": "Sri Monimoy Paul",
+          "job": "bdo",
+          "designation": "BDO, Binpur-II",
+          "scope": "block",
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691758"
+        },
+        {
+          "name": "Sri Prasun Kumar Pramanik",
+          "job": "bdo",
+          "designation": "BDO, Gopiballavpur-I",
+          "scope": "block",
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691753"
+        },
+        {
+          "name": "Sri Rahul Biswas",
+          "job": "bdo",
+          "designation": "BDO, Gopiballvapur-II",
+          "scope": "block",
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691754"
+        },
+        {
+          "name": "Sri Debabrata Jana",
+          "job": "bdo",
+          "designation": "BDO, Jamboni",
+          "scope": "block",
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691755"
+        },
+        {
+          "name": "Sri Arnab Das",
+          "job": "bdo",
+          "designation": "BDO, Jhargram",
+          "scope": "block",
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719364428"
+        },
+        {
+          "name": "Sri Santanu Sarkar",
+          "job": "bdo",
+          "designation": "BDO, Nayagram",
+          "scope": "block",
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691752"
+        },
+        {
+          "name": "Sri Abhisek Ghosh",
+          "job": "bdo",
+          "designation": "BDO, Sankrail",
+          "scope": "block",
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719364427"
+        }
+      ],
+      "police": [
+        {
+          "name": "Sri Chandrakanta Sen",
+          "job": "vigilance_si",
+          "designation": "SI of Police, Anti Corruption Unit, Jhargram District Vigilance Office",
+          "scope": "district",
+          "phone": "8637020238",
+          "verifiedDate": "2026-12-18",
+          "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/page/4/"
+        }
+      ],
       "power": [
         {
           "name": "Sri Rajesh Kundu",
@@ -898,21 +2654,116 @@
           "phone": "7719364418",
           "verifiedDate": "2026-12-18",
           "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/page/2/"
-        }
-      ],
-      "police": [
+        },
         {
-          "name": "Sri Chandrakanta Sen",
-          "job": "vigilance_si",
-          "designation": "SI of Police, Anti Corruption Unit, Jhargram District Vigilance Office",
+          "name": "Sri Nisith Kumar Mahato",
+          "job": "other",
+          "designation": "District Youth Officer, Jhargram",
           "scope": "district",
-          "phone": "8637020238",
-          "verifiedDate": "2026-12-18",
-          "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/page/4/"
+          "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9732950658"
         }
       ]
     },
     "kalimpong": {
+      "agriculture_econ": [
+        {
+          "name": "Shri Abner Bhutia",
+          "job": "other",
+          "designation": "RTO",
+          "scope": "district",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "rtokalimpong2020@gmail.com"
+        }
+      ],
+      "general_admin": [
+        {
+          "name": "Smt. Kuhuk Bhushan",
+          "job": "dm",
+          "designation": "District Magistrate",
+          "scope": "district",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "03552-255009",
+          "email": "dmkalimpong2017@gmail.com"
+        },
+        {
+          "name": "Shri Sudipta Das",
+          "job": "adm",
+          "designation": "ADM (Development)",
+          "scope": "district",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Smt. Maitree Chakroborty",
+          "job": "adm",
+          "designation": "ADM(Panchyat)",
+          "scope": "district",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Subhendu Roy",
+          "job": "adm",
+          "designation": "ADM (General)",
+          "scope": "district",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Birupakshya Mitra",
+          "job": "other",
+          "designation": "PO cum DWO",
+          "scope": "district",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri, Norbu Chawang Sherpa",
+          "job": "other",
+          "designation": "Spl. L.A.O",
+          "scope": "district",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Kesang Dhendup Bhutia",
+          "job": "other",
+          "designation": "Sr. DM & DC",
+          "scope": "district",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Shahbaz Sohail",
+          "job": "other",
+          "designation": "DM & DC",
+          "scope": "district",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "ndckalimpong@gmail.com"
+        },
+        {
+          "name": "Shri Nripen Bishwas",
+          "job": "other",
+          "designation": "DM & DC",
+          "scope": "district",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Soumyo Ghosh",
+          "job": "sdo",
+          "designation": "SDO Kalimpong",
+          "scope": "subdivision",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "sdokalimpong@gmail.com"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Supriya Mitra",
@@ -944,6 +2795,56 @@
           "scope": "district",
           "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
           "cadre": "IAS"
+        }
+      ],
+      "panchayat_rd": [
+        {
+          "name": "Shri Maghphone Dhendup Lama",
+          "job": "other",
+          "designation": "DPLO",
+          "scope": "district",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Smt Anuradha Lama",
+          "job": "dy_magistrate",
+          "designation": "DPRDO",
+          "scope": "district",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Sovan Das",
+          "job": "bdo",
+          "designation": "BDO Gorubathan",
+          "scope": "block",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Smt Bharti Chik Baraik",
+          "job": "bdo",
+          "designation": "BDO LAVA",
+          "scope": "block",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Swapnil Chakraborty",
+          "job": "bdo",
+          "designation": "BDO Pedong",
+          "scope": "block",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Prashanta Roy",
+          "job": "bdo",
+          "designation": "BDO Kalimpong",
+          "scope": "block",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
         }
       ],
       "police": [
@@ -1012,9 +2913,61 @@
           "office": "10th Mile, Tirpai Road, Power House Campus, Kalimpong",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
+      ],
+      "welfare_food": [
+        {
+          "name": "Smt Lendup Choden Lepcha",
+          "job": "other",
+          "designation": "District Officer, SHE & SE and DOMA (in-charge)",
+          "scope": "district",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Sanjay Subba",
+          "job": "other",
+          "designation": "District Youth Officer",
+          "scope": "district",
+          "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        }
       ]
     },
     "kolkata": {
+      "general_admin": [
+        {
+          "name": "Sri Krishnendu Basak",
+          "job": "dm",
+          "designation": "Collector of Kolkata (Stamp & Revenue)",
+          "scope": "district",
+          "sourceUrl": "https://kolkatacollectorate.wb.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "6293695354",
+          "email": "collectorkolkatawb@gmail.com",
+          "office": "11, Netaji Subhas. Road, PS- Hare Street, Kolkata-700001"
+        },
+        {
+          "name": "Prithwiman Mitra",
+          "job": "adm",
+          "designation": "Additional Collector of Kolkata (Stamp & Revenue)",
+          "scope": "district",
+          "sourceUrl": "https://kolkatacollectorate.wb.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "6293695355",
+          "email": "collectorkolkatawb@gmail.com",
+          "office": "11 Netaji Subhas Road, Kolkata- 700001"
+        },
+        {
+          "name": "Smt. Mallika Sengupta Mazumder",
+          "job": "dy_magistrate",
+          "designation": "Probate Deputy Collector",
+          "scope": "district",
+          "sourceUrl": "https://kolkatacollectorate.wb.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "collectorkolkatawb@gmail.com",
+          "office": "11, Netaji Subhas. Road, PS- Hare Street, Kolkata-700001"
+        }
+      ],
       "health": [
         {
           "name": "Sri Jyotirmoy Tanti",
@@ -1042,6 +2995,116 @@
       ]
     },
     "malda": {
+      "agriculture_econ": [
+        {
+          "name": "Shri Saptarshi Nag",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Treasury)",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Collectorate Building, Malda, West Bengal, 732101"
+        }
+      ],
+      "education": [
+        {
+          "name": "Shri Aniruddha Nandi",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Education)",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Collectorate Building, Malda, West Bengal, 732101"
+        }
+      ],
+      "general_admin": [
+        {
+          "name": "Shri Rajanvir Singh Kapur",
+          "job": "dm",
+          "designation": "District Magistrate & Collector, Malda",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "03512252381",
+          "email": "dm-malda@nic.in",
+          "office": "Room Number-101,Collectorate Building , Malda , West Bengal, 732101"
+        },
+        {
+          "name": "Shri Anindya Sarkar",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Development)",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03512253049",
+          "office": "Collectorate Building, Malda, West Bengal, 732101"
+        },
+        {
+          "name": "Shri Sombhudwip Sarkar",
+          "job": "sdo",
+          "designation": "SDO (Malda Sadar)",
+          "scope": "subdivision",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719360707",
+          "office": "Collectorate Building, Malda, West Bengal, 732101"
+        },
+        {
+          "name": "Shri Debarshi Nag",
+          "job": "sdo",
+          "designation": "SDO (Chanchal)",
+          "scope": "subdivision",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719360708",
+          "office": "Chanchal SDO Office, Singia, Chanchal, Malda West Bengal, 732123"
+        },
+        {
+          "name": "Shri Sandip Roy",
+          "job": "other",
+          "designation": "District Officer, SHG & SE",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Collectorate Building, Malda, West Bengal, 732101"
+        },
+        {
+          "name": "Shri Anjan Chowdhury",
+          "job": "other",
+          "designation": "District Manager, WB SCs, STs and OBS Dev & Finance Corporation, Malda",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Collectorate Building, Malda, West Bengal, 732101"
+        },
+        {
+          "name": "Shri Sarbeswar Mondal",
+          "job": "dy_magistrate",
+          "designation": "Dy, Project Director(WD), OC Election Section",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Collectorate Building, Malda, West Bengal, 732101"
+        },
+        {
+          "name": "Smt Swati Chakraborty",
+          "job": "other",
+          "designation": "DM & DC",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Collectorate Building, Malda, West Bengal, 732101"
+        },
+        {
+          "name": "Shri Rajat Ranjan Das",
+          "job": "other",
+          "designation": "Spl. L.A.O in Charge",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Collectorate Building, Malda, West Bengal, 732101"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Sudipta Bhaduri",
@@ -1065,6 +3128,180 @@
           "cadre": "IAS"
         }
       ],
+      "panchayat_rd": [
+        {
+          "name": "Shri Bhaskar Mazumder",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Zilla Parishad)",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03512252328",
+          "office": "Zilla Parishad Building, Malda, West Bengal, 732101"
+        },
+        {
+          "name": "Shri Amalendu Samadder",
+          "job": "other",
+          "designation": "PD, DRDC",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Gram Unnayan Bhavan, Malda, West Bengal, 732101"
+        },
+        {
+          "name": "Shri Nitish Bala",
+          "job": "other",
+          "designation": "Dy. P.D. DRDC (Monitoring) , P.O Cum DWO in Charge",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Collectorate Building, Malda, West Bengal, 732101"
+        },
+        {
+          "name": "Shri Madhab Bisai",
+          "job": "other",
+          "designation": "Secretary, Malda Zilla Parishad",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Zilla Parishad Building, Malda, West Bengal, 732101"
+        },
+        {
+          "name": "Shri Arijit Mukhopadhyay",
+          "job": "other",
+          "designation": "DPLO",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Collectorate Building, Malda, West Bengal, 732101"
+        },
+        {
+          "name": "Shri Prodyut Kumar Halder",
+          "job": "other",
+          "designation": "Dy. Secretary, Malda Zilla Parishad",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Zilla Parishad Building, Malda, West Bengal, 732101"
+        },
+        {
+          "name": "Shri Anuj Sikder",
+          "job": "dy_magistrate",
+          "designation": "DP & RDO, Senior Deputy Collector",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Collectorate Building, Malda, West Bengal, 732101"
+        },
+        {
+          "name": "Shri Shyamal Mondal",
+          "job": "bdo",
+          "designation": "BDO RATUA - II",
+          "scope": "block",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719360736"
+        },
+        {
+          "name": "Ramij Raja Sk",
+          "job": "bdo",
+          "designation": "BDO ENGLISH BAZAR",
+          "scope": "block",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719360742"
+        },
+        {
+          "name": "Shri Shivabroto Banerjee",
+          "job": "bdo",
+          "designation": "BDO KALIACHAK - I",
+          "scope": "block",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719360743"
+        },
+        {
+          "name": "Shri Kailash Prasad",
+          "job": "bdo",
+          "designation": "BDO KALIACHAK - II",
+          "scope": "block",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719360744"
+        },
+        {
+          "name": "Shri Bapi Haldar",
+          "job": "bdo",
+          "designation": "BDO KALIACHAK - III",
+          "scope": "block",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719360745"
+        },
+        {
+          "name": "Shri Angsuman Datta",
+          "job": "bdo",
+          "designation": "BDO HABIBPUR",
+          "scope": "block",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719360740"
+        },
+        {
+          "name": "Shri Anik Ray",
+          "job": "bdo",
+          "designation": "BDO OLD MALDA",
+          "scope": "block",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719360741"
+        },
+        {
+          "name": "Shri Dhrubashis Samanta",
+          "job": "bdo",
+          "designation": "BDO HARISHCHANDRAPUR-I",
+          "scope": "block",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719360731"
+        },
+        {
+          "name": "Shri Raja Adak",
+          "job": "bdo",
+          "designation": "BDO HARISHCHANDRAPUR -II",
+          "scope": "block",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719360732"
+        },
+        {
+          "name": "Smt. Poushali Chakraborty",
+          "job": "bdo",
+          "designation": "BDO CHANCHAL -I",
+          "scope": "block",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719360733"
+        },
+        {
+          "name": "Shri Santanu Chakrabarti",
+          "job": "bdo",
+          "designation": "BDO CHANCHAL -II",
+          "scope": "block",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719360734"
+        },
+        {
+          "name": "Shri Koushik Pramanik",
+          "job": "bdo",
+          "designation": "BDO RATUA - I",
+          "scope": "block",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719360735"
+        }
+      ],
       "power": [
         {
           "name": "Sri Santanu Roy",
@@ -1076,9 +3313,150 @@
           "office": "Malda Regional Office, 1st Floor, Administrative Building (WBSEDCL), Rabindra Avenue, Malda - 732101",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
+      ],
+      "welfare_food": [
+        {
+          "name": "Shri Raju Mandal",
+          "job": "dy_magistrate",
+          "designation": "Officer-in-Charge, Disaster Management Section",
+          "scope": "district",
+          "sourceUrl": "https://malda.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Collectorate Building, Malda, West Bengal, 732101"
+        }
       ]
     },
     "murshidabad": {
+      "general_admin": [
+        {
+          "name": "Shri R Arjun",
+          "job": "dm",
+          "designation": "District Magistrate",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "03482251650",
+          "office": "District Magistrate & Collector Murshidabad"
+        },
+        {
+          "name": "Shri Krishanu Roy",
+          "job": "adm",
+          "designation": "DM & DC, DNO, MGNREGA, KARMASHREE",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Office of The District Magistrate & Collector ,Berhampore"
+        },
+        {
+          "name": "Shri Achintya Kumar Hajra",
+          "job": "adm",
+          "designation": "Addl. District Magistrate (GENL)",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03482250147",
+          "office": "Office of the District Magistrate & Collector ,Berhampore ,Murshidabad"
+        },
+        {
+          "name": "Shri Anabil Dutta",
+          "job": "adm",
+          "designation": "Addl. District Magistrate(DEV)",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Office of the District Magistrate & Collector ,Berhampore ,Murshidabad"
+        },
+        {
+          "name": "Shri Gaddam Sudheer Kumar Reddy",
+          "job": "sdo",
+          "designation": "SDO",
+          "scope": "subdivision",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "office": "SDO Jangipur"
+        },
+        {
+          "name": "Shri Subhankar Bala",
+          "job": "sdo",
+          "designation": "SDO",
+          "scope": "subdivision",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "office": "SDO Domkal"
+        },
+        {
+          "name": "Shri Samiran Barik",
+          "job": "sdo",
+          "designation": "SDO",
+          "scope": "subdivision",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "SDO Sadar"
+        },
+        {
+          "name": "Smt Pooja Meena",
+          "job": "sdo",
+          "designation": "SDO",
+          "scope": "subdivision",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "office": "SDO Lalbagh"
+        },
+        {
+          "name": "Ms Madhusree",
+          "job": "sdo",
+          "designation": "SDO",
+          "scope": "subdivision",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "office": "SDO Kandi"
+        },
+        {
+          "name": "Shri Biplab Sarkar",
+          "job": "other",
+          "designation": "ESTATE MANAGER",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Office of The District Magistrate & Collectorate Berhampore"
+        },
+        {
+          "name": "Shri Sarvodaya Kr. Saha",
+          "job": "other",
+          "designation": "PO cum DWO",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Office of The District Magistrate & Collectorate Berhampore"
+        },
+        {
+          "name": "Shri Biswajit Dhang",
+          "job": "other",
+          "designation": "DM & DC, SR.DC, SHG & SE",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Office of The District Magistrate & Collectorate Berhampore"
+        },
+        {
+          "name": "Shri Tapas Kumar Hajra",
+          "job": "other",
+          "designation": "DM & DC",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Domkal SDO"
+        },
+        {
+          "name": "Shri Bipul Kumar Mandal",
+          "job": "other",
+          "designation": "DM & DC",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "SDO KANDI"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Sandip Sanyal",
@@ -1100,6 +3478,172 @@
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
           "cadre": "IAS"
+        }
+      ],
+      "land_revenue": [
+        {
+          "name": "Shri Aditya Vikram Hirani",
+          "job": "adm_lr",
+          "designation": "Addl. District Magistrate(LR)",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "office": "Office of the District Magistrate & Collector ,Berhampore ,Murshidabad"
+        },
+        {
+          "name": "Shri Achintya Singha",
+          "job": "adm_lr",
+          "designation": "DY. DL & LRO",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Office of The District Magistrate & Collectorate Berhampore"
+        },
+        {
+          "name": "Shri Chittajit Basu",
+          "job": "other",
+          "designation": "SPL. LAO",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Office of The District Magistrate & Collectorate Berhampore"
+        }
+      ],
+      "panchayat_rd": [
+        {
+          "name": "Shri Mrinal Kanti Guin",
+          "job": "adm",
+          "designation": "Addl. District Magistrate(ZP)",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Office of the District Magistrate & Collector ,Berhampore ,Murshidabad"
+        },
+        {
+          "name": "Shri Manik Kumar Sinha Mahapatra",
+          "job": "other",
+          "designation": "DY. PD (W), DRDC",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Office of The District Magistrate & Collectorate Berhampore"
+        },
+        {
+          "name": "Shri Narottam Biswas",
+          "job": "other",
+          "designation": "DY PD (MONITORING) DRDC",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Office of The District Magistrate & Collector ,Berhampore"
+        },
+        {
+          "name": "Shri Satyajit Kumar",
+          "job": "other",
+          "designation": "DPLO",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Office of The District Magistrate & Collectorate Berhampore"
+        },
+        {
+          "name": "Smt Soma Shaw",
+          "job": "other",
+          "designation": "PD DRDC",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Office of The District Magistrate & Collectorate Berhampore"
+        },
+        {
+          "name": "Smt. Ipsita Bhattacharya",
+          "job": "bdo",
+          "designation": "BDO",
+          "scope": "block",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "NABAGRAM"
+        },
+        {
+          "name": "Shri Manas Kumar Bag",
+          "job": "bdo",
+          "designation": "BDO",
+          "scope": "block",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "MURSHIDABAD JIAGANJ"
+        },
+        {
+          "name": "Shri Abhisek Biswas",
+          "job": "bdo",
+          "designation": "BDO",
+          "scope": "block",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "LALGOLA"
+        },
+        {
+          "name": "Shri Raman Butta",
+          "job": "bdo",
+          "designation": "BDO",
+          "scope": "block",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "RANINAGAR II"
+        },
+        {
+          "name": "Shri Saikat Biswas",
+          "job": "bdo",
+          "designation": "BDO",
+          "scope": "block",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "RANINAGAR I"
+        },
+        {
+          "name": "Shri Biplab Ball",
+          "job": "bdo",
+          "designation": "BDO",
+          "scope": "block",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "JALANGI"
+        },
+        {
+          "name": "Shri Pemba Narubu Sherpa",
+          "job": "bdo",
+          "designation": "BDO",
+          "scope": "block",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Domkal"
+        },
+        {
+          "name": "Kahekashan Parveen",
+          "job": "bdo",
+          "designation": "BDO",
+          "scope": "block",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "BHAGAWANGOLA II"
+        },
+        {
+          "name": "Smt. Dickey Sherpa",
+          "job": "bdo",
+          "designation": "BDO",
+          "scope": "block",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "KHARGRAM"
+        },
+        {
+          "name": "Shri Mintu Ghosal",
+          "job": "bdo",
+          "designation": "BDO",
+          "scope": "block",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Kandi"
         }
       ],
       "police": [
@@ -1124,26 +3668,6 @@
           "sourceUrl": "https://murshidabad.gov.in/police/"
         }
       ],
-      "land_revenue": [
-        {
-          "name": "Shri Aditya Vikram Hirani",
-          "job": "adm_lr",
-          "designation": "Addl. District Magistrate(LR)",
-          "scope": "district",
-          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
-          "cadre": "IAS",
-          "office": "Office of the District Magistrate & Collector ,Berhampore ,Murshidabad"
-        },
-        {
-          "name": "Shri Achintya Singha",
-          "job": "adm_lr",
-          "designation": "DY. DL & LRO",
-          "scope": "district",
-          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
-          "cadre": "WBCS (Exe.)",
-          "office": "Office of The District Magistrate & Collectorate Berhampore"
-        }
-      ],
       "power": [
         {
           "name": "Sumit Sen",
@@ -1155,9 +3679,123 @@
           "office": "Cantonment Road, opp. Ritwik Sadan, Murshidabad - 742101",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
+      ],
+      "welfare_food": [
+        {
+          "name": "Shri Jahangir Mollick",
+          "job": "other",
+          "designation": "DIST. MANAGER, SC/ST & OBC DEV. & FIN. CORP.",
+          "scope": "district",
+          "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "office": "Office of The District Magistrate & Collectorate Berhampore"
+        }
       ]
     },
     "nadia": {
+      "education": [
+        {
+          "name": "Ms. Archana Pandharinath Wankhede",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Education)",
+          "scope": "district",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "email": "admedunadia@gmail.com"
+        }
+      ],
+      "general_admin": [
+        {
+          "name": "Dr. Srikanth Palli",
+          "job": "dm",
+          "designation": "District Magistrate",
+          "scope": "district",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "email": "dm-ndi@nic.in"
+        },
+        {
+          "name": "Sri Bharat Singh",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Gen.)",
+          "scope": "district",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "email": "admg-ndi@nic.in"
+        },
+        {
+          "name": "Sri Debojit Bose",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Dev.)",
+          "scope": "district",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "admd-ndi@nic.in"
+        },
+        {
+          "name": "Sri Aranya Banerjee",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Zila Parishad)",
+          "scope": "district",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "aeozp.nadia@gmail.com"
+        },
+        {
+          "name": "Smt. Anamika Bera Saha",
+          "job": "dy_magistrate",
+          "designation": "Nezarath Deputy Collector",
+          "scope": "district",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "ndc.nadia12@gmail.com"
+        },
+        {
+          "name": "Sri Saptarshi Ghosh",
+          "job": "dy_magistrate",
+          "designation": "District Planning Officer",
+          "scope": "district",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "dplo.nadia@gmail.com"
+        },
+        {
+          "name": "Smt. Mouli Sanyal",
+          "job": "sdo",
+          "designation": "Sub Divisional Officer, Sadar",
+          "scope": "subdivision",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "sdo.sadar.nadia@gmail.com"
+        },
+        {
+          "name": "Mohd. Suboor Khan",
+          "job": "sdo",
+          "designation": "Sub Divisional Officer, Ranaghat",
+          "scope": "subdivision",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "email": "sdorgt01@rediffmail.com"
+        },
+        {
+          "name": "Sri Nilanjan Tarafdar",
+          "job": "sdo",
+          "designation": "Sub Divisional Officer, Kalyani",
+          "scope": "subdivision",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "sdokly123@gmail.com"
+        },
+        {
+          "name": "Sri Abhijit Ray",
+          "job": "sdo",
+          "designation": "Sub Divisional Officer, Tehatta",
+          "scope": "subdivision",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "email": "sdonadiatehatta@gmail.com"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Jyotish Chandra Das",
@@ -1190,6 +3828,134 @@
           "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "email": "admlrnadia@gmail.com"
+        }
+      ],
+      "panchayat_rd": [
+        {
+          "name": "Sri Anupam Chakraborty",
+          "job": "other",
+          "designation": "Secretary, Nadia Zilla Parishad",
+          "scope": "district",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "secretaryzpnadia@gmail.com"
+        },
+        {
+          "name": "Sri Dipankar Das",
+          "job": "dy_magistrate",
+          "designation": "District Panchayat & Rural Development Officer",
+          "scope": "district",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "dprdonadia@gmail.com"
+        },
+        {
+          "name": "Debdatta Chakraborty",
+          "job": "bdo",
+          "designation": "Block Development Officer, Karimpur-I",
+          "scope": "block",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdo_krp1@rediffmail.com"
+        },
+        {
+          "name": "Supratik Majumdar",
+          "job": "bdo",
+          "designation": "Block Development Officer, Karimpur-II",
+          "scope": "block",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "karimpur2bdo@rediffmail.com"
+        },
+        {
+          "name": "Sanjib Sen",
+          "job": "bdo",
+          "designation": "Block Development Officer, Tehatta-I",
+          "scope": "block",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "tehatta1bdo@yahoo.co.in"
+        },
+        {
+          "name": "Dhruvankur Thakur",
+          "job": "bdo",
+          "designation": "Block Development Officer, Tehatta-II",
+          "scope": "block",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdotehatta_2@yahoo.co.in"
+        },
+        {
+          "name": "Anjan Choudhury",
+          "job": "bdo",
+          "designation": "Block Development Officer, Kaliganj",
+          "scope": "block",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdo_k@yahoo.com"
+        },
+        {
+          "name": "Snehasis Dutta",
+          "job": "bdo",
+          "designation": "Block Development Officer, Nakashipara",
+          "scope": "block",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdonakashipara@gmail.com"
+        },
+        {
+          "name": "Samir Ranjan Manna",
+          "job": "bdo",
+          "designation": "Block Development Officer, Chapra",
+          "scope": "block",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdochapra@yahoo.co.in"
+        },
+        {
+          "name": "Ranjan Sardar",
+          "job": "bdo",
+          "designation": "Block Development Officer, Krishnagar-I",
+          "scope": "block",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdo.krishnagar1@gmail.com"
+        },
+        {
+          "name": "Anuj Sikder",
+          "job": "bdo",
+          "designation": "Block Development Officer, Krishnagar-II",
+          "scope": "block",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdo.kgr2@gmail.com"
+        },
+        {
+          "name": "Manish Nandy",
+          "job": "bdo",
+          "designation": "Block Development Officer, Nabadwip",
+          "scope": "block",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdonabadwip@yahoo.com"
+        },
+        {
+          "name": "Sougata Kumar Saha",
+          "job": "bdo",
+          "designation": "Block Development Officer, Krishnaganj",
+          "scope": "block",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "bdo_knj@rediffmail.com"
+        },
+        {
+          "name": "Jay Deb Mandal",
+          "job": "bdo",
+          "designation": "Block Development Officer, Ranaghat-I",
+          "scope": "block",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "ranaghat1@yahoo.co.in"
         }
       ],
       "power": [
@@ -1273,10 +4039,75 @@
           "office": "Khadya Bhaban, Krishnagar, Nadia",
           "verifiedDate": "2026-05-12",
           "sourceUrl": "https://cdn.s3waas.gov.in/s33c7781a36bcd6cf08c11a970fbe0e2a6/uploads/2026/05/17790864915264.pdf"
+        },
+        {
+          "name": "Sri Biplab Kumar Mondal",
+          "job": "other",
+          "designation": "District Officer Minority Affairs",
+          "scope": "district",
+          "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "domanadia@gmail.com"
         }
       ]
     },
     "north-24-parganas": {
+      "agriculture_econ": [
+        {
+          "name": "Shri Kalyan Kumar Das",
+          "job": "adm",
+          "designation": "Additional District Magistrate Treasury",
+          "scope": "district",
+          "sourceUrl": "https://north24parganas.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "3325846210",
+          "email": "admt-nprg@nic.in",
+          "office": "Office of the District Magistrate, North 24 Parganas, Kolkata- 700124"
+        }
+      ],
+      "general_admin": [
+        {
+          "name": "Smt. Shilpa Gourisaria",
+          "job": "dm",
+          "designation": "District Magistrate",
+          "scope": "district",
+          "sourceUrl": "https://north24parganas.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "03325846200",
+          "email": "dm-bar-wb@nic.in",
+          "office": "Office of the District Magistrate, North 24 Parganas, Kolkata- 700124"
+        },
+        {
+          "name": "Shri Vishnu Das",
+          "job": "adm",
+          "designation": "Additional District Magistrate General",
+          "scope": "district",
+          "sourceUrl": "https://north24parganas.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "3325846206",
+          "email": "admgn24p@gmail.com",
+          "office": "Office of the District Magistrate, North 24 Parganas, Kolkata- 700124"
+        },
+        {
+          "name": "Ms.Ahinsa Jain",
+          "job": "adm",
+          "designation": "Addl. District Magistrate (MV.)",
+          "scope": "district",
+          "sourceUrl": "https://north24parganas.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "office": "Office of the District Magistrate, North 24 Parganas, Kolkata- 700124"
+        },
+        {
+          "name": "Shri Anjan Ghosh",
+          "job": "adm",
+          "designation": "Additional District Magistrate Development",
+          "scope": "district",
+          "sourceUrl": "https://north24parganas.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "admd-nprg@nic.in",
+          "office": "Office of the District Magistrate, North 24 Parganas, Kolkata- 700124"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Samudra Sengupta",
@@ -1313,6 +4144,217 @@
           "office": "Office of the District Magistrate, North 24 Parganas, Kolkata- 700124"
         }
       ],
+      "panchayat_rd": [
+        {
+          "name": "Shri Sujoy Kumar Sikder",
+          "job": "adm",
+          "designation": "Additional District Magistrate ZP",
+          "scope": "district",
+          "sourceUrl": "https://north24parganas.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "3325846357",
+          "email": "aeozp-nprg@nic.in",
+          "office": "Zilla Parishad, North 24 Parganas, Kolkata- 700124"
+        },
+        {
+          "name": "Avijit Roy",
+          "job": "bdo",
+          "designation": "Block Development Officer, Amdanga",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "8336959173",
+          "office": "NH 12, Rafipur, Amdanga, North 24 Parganas, West Bengal 743221"
+        },
+        {
+          "name": "Abijit Das",
+          "job": "bdo",
+          "designation": "Block Development Officer, Barasat-I",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "9836667322",
+          "office": "BDO Office Rd, Barasat, Bamangachi, Chhota Jagulia, West Bengal 743294"
+        },
+        {
+          "name": "Sankar Pramanik",
+          "job": "bdo",
+          "designation": "Block Development Officer, Barasat-II",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "8586942959",
+          "office": "Bagband-Saiberia, North 24 Parganas, West Bengal 700128"
+        },
+        {
+          "name": "Md. Nazmul Arefin Middya",
+          "job": "bdo",
+          "designation": "Block Development Officer, Deganga",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "8336959174",
+          "office": "Berachampa / Debalaya, Deganga, North 24 Parganas, West Bengal 743424"
+        },
+        {
+          "name": "Subir Kumar Dandapath",
+          "job": "bdo",
+          "designation": "Block Development Officer, Habra-I",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "9073331913",
+          "office": "NH 112, Bokavhoda, Habra, West Bengal 743223"
+        },
+        {
+          "name": "Soumyadeep Bera",
+          "job": "bdo",
+          "designation": "Block Development Officer, Habra-II",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "8336959171",
+          "office": "Guma Rajibpur Road, Bara Bamonia, Guma, North 24 Parganas, West Bengal 743704"
+        },
+        {
+          "name": "Sudipta Biswas",
+          "job": "bdo",
+          "designation": "Block Development Officer, Rajarhat",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "8336959172",
+          "office": "Bishnupur Road, Chotto Chandpur, Bishnupur, Rajarhat, Kolkata, West Bengal 700135"
+        },
+        {
+          "name": "Parimal Kr. Das",
+          "job": "bdo",
+          "designation": "Block Development Officer, Barrackpore-I",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "7439311972/8371816971",
+          "office": "Bhatpara, West Bengal 743126 (Headquarters at Panpur)"
+        },
+        {
+          "name": "Barnali Mitra",
+          "job": "bdo",
+          "designation": "Block Development Officer, Barrackpore-II",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "8336959189",
+          "office": "17, Barasat Rd, Kushari Abasan, Anandanagar, Natagarh, Barrackpore, West Bengal 700110"
+        },
+        {
+          "name": "Sarmistha Karmakar",
+          "job": "bdo",
+          "designation": "Block Development Officer, Baduria",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "8336959176",
+          "office": "Berachampa Baduria Rd, Iswarigacha, Baduria, North 24 Parganas, West Bengal 743401"
+        },
+        {
+          "name": "Samir Kumar Halder",
+          "job": "bdo",
+          "designation": "Block Development Officer, Basirhat-I",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "7584945514",
+          "office": "Itinda Rd, Itinda, Basirhat, North 24 Parganas, West Bengal 743411"
+        },
+        {
+          "name": "Biplab Basak",
+          "job": "bdo",
+          "designation": "Block Development Officer, Basirhat-II",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "8336959178",
+          "office": "Mathurapur, Kholapota, West Bengal 743428"
+        },
+        {
+          "name": "Sudeshna Chakraborty",
+          "job": "bdo",
+          "designation": "Block Development Officer, Haroa",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "9800601160",
+          "office": "Piyara, Khasbalanda, Haroa, North 24 Parganas, West Bengal 743425"
+        },
+        {
+          "name": "Samir Mondal",
+          "job": "bdo",
+          "designation": "Block Development Officer, Hasnabad",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "8336959179",
+          "office": "Hasnabad, Taki, North 24 Parganas, West Bengal 743426"
+        },
+        {
+          "name": "Debdas Ganguly",
+          "job": "bdo",
+          "designation": "Block Development Officer, Hingalganj",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "8336959182",
+          "office": "Hingalganj Lebukhali Road, Hingalganj, North 24 Parganas, West Bengal 743435"
+        },
+        {
+          "name": "Mainak Jha",
+          "job": "bdo",
+          "designation": "Block Development Officer, Minakhan",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "6294477923",
+          "office": "Kolkata-Malancha Rd, Kushangra, Minakhan, North 24 Parganas, West Bengal 743425"
+        },
+        {
+          "name": "Hirak Biswas",
+          "job": "bdo",
+          "designation": "Block Development Officer, Sandeshkhali-I",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "8336959183",
+          "office": "Nazat, North 24 Parganas, West Bengal 743442"
+        },
+        {
+          "name": "Mudita Bansal",
+          "job": "bdo",
+          "designation": "Block Development Officer, Sandeshkhali-II",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "9733815148",
+          "office": "Sandeshkhali, North 24 Parganas, West Bengal 743446"
+        },
+        {
+          "name": "Dhruba Jyoti Roy",
+          "job": "bdo",
+          "designation": "Block Development Officer, Swarupnagar",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "8336959175",
+          "office": "Hatalganj, P.O. Banglani, Basirhat, North 24 Parganas, West Bengal 743286"
+        },
+        {
+          "name": "Akhi Mandal",
+          "job": "bdo",
+          "designation": "Block Development Officer, Bagdah",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "9073331916",
+          "office": "Bagdah New Market, B.D.O Mor, Bagdah, North 24 Parganas, West Bengal 743232"
+        },
+        {
+          "name": "Ratnesh Gupta",
+          "job": "bdo",
+          "designation": "Block Development Officer, Bongaon",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "8336959186",
+          "office": "Paikpara, Bongaon, North 24 Parganas, West Bengal 743235"
+        },
+        {
+          "name": "Keya Sarkar",
+          "job": "bdo",
+          "designation": "Block Development Officer, Gaighata",
+          "scope": "block",
+          "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/",
+          "phone": "8336959187",
+          "office": "BDO Office, NH 35, Chandpara, North 24 Parganas, West Bengal 743245"
+        }
+      ],
       "power": [
         {
           "name": "Smt. Priyangbada Sarkar",
@@ -1337,6 +4379,28 @@
       ]
     },
     "paschim-bardhaman": {
+      "general_admin": [
+        {
+          "name": "Shri Ponnambalam S.",
+          "job": "dm",
+          "designation": "District Magistrate & District Collector",
+          "scope": "district",
+          "sourceUrl": "https://paschimbardhaman.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "0341-2254545",
+          "email": "dmpaschimbardhaman@gmail.com"
+        },
+        {
+          "name": "Shri Mithun Biswas",
+          "job": "adm",
+          "designation": "Additional District Magistrate(General), Paschim Bardhaman",
+          "scope": "district",
+          "sourceUrl": "https://paschimbardhaman.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "0341-2250066",
+          "email": "admg.psbdn-wb@gov.in"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Sk Md Yunus",
@@ -1373,6 +4437,191 @@
       ]
     },
     "paschim-medinipur": {
+      "general_admin": [
+        {
+          "name": "Shri Bijin Krishna",
+          "job": "dm",
+          "designation": "District Magistrate & Collector",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "email": "dmpmid@gmail.com"
+        },
+        {
+          "name": "Sri Subhankar Bala",
+          "job": "adm",
+          "designation": "A.D.M. (General)",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "email": "admg09@gmail.com"
+        },
+        {
+          "name": "Saurav Pandey",
+          "job": "adm",
+          "designation": "A.D.M. (L.R.)",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "email": "dllro.mid@gmail.com"
+        },
+        {
+          "name": "Sri Samrat Mandal",
+          "job": "adm",
+          "designation": "A.D.M. (Dev.)",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "admpmid@gmail.com"
+        },
+        {
+          "name": "Sri Amitava Sarkar",
+          "job": "adm",
+          "designation": "A.D.M. (Edn.)",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "admpmid@gmail.com"
+        },
+        {
+          "name": "Sri Bhuvana Pranith Pappula",
+          "job": "sdo",
+          "designation": "SDO,Kharagpur",
+          "scope": "subdivision",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "8348691721",
+          "email": "kharagpursdo@gmail.com"
+        },
+        {
+          "name": "Sri Ananya Jana",
+          "job": "sdo",
+          "designation": "SDO, Ghatal",
+          "scope": "subdivision",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691724",
+          "email": "sdoghatal123@gmail.com"
+        },
+        {
+          "name": "Md. Marghoob Ilmi",
+          "job": "sdo",
+          "designation": "SDO, Midnapore Sadar",
+          "scope": "subdivision",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691720",
+          "email": "medinipursadar@gmail.com"
+        },
+        {
+          "name": "Sri Deep Chatterjee",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7059154988"
+        },
+        {
+          "name": "Arikul Islam",
+          "job": "other",
+          "designation": "DM&DC",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691901"
+        },
+        {
+          "name": "Sri Shanku Biswas",
+          "job": "other",
+          "designation": "DM&DC",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9732607447"
+        },
+        {
+          "name": "Sri Saugata Chowdhury",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Sri Amitava Biswas",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Sri Sayantan Guin",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7602137743"
+        },
+        {
+          "name": "Sri Abhijit Pandey",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9474363835"
+        },
+        {
+          "name": "Sri Barendra Nath Bandyopadhyay",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9732236838"
+        },
+        {
+          "name": "Sri Ranajit Kr. Halder",
+          "job": "dy_magistrate",
+          "designation": "District Planning Officer",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691708",
+          "email": "dplopaschimmedinipur@gmail.com"
+        },
+        {
+          "name": "Sri Asit Kumar Biswas",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9614519792",
+          "email": "secy_pmzp@rediffmail.com"
+        },
+        {
+          "name": "Sri Arnab Chakraborty",
+          "job": "other",
+          "designation": "DM&DC",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7980890641"
+        },
+        {
+          "name": "Sri Anirban Sahu",
+          "job": "other",
+          "designation": "DMDC",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9635810621"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Saumyasankar Sarangi",
@@ -1405,6 +4654,276 @@
           "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
           "cadre": "WBCS (Exe.)",
           "phone": "8001347744"
+        },
+        {
+          "name": "Sri Biplab Kumar Roy",
+          "job": "other",
+          "designation": "Special Land Acquisition Officer",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691723",
+          "email": "spllaopasmid@gmail.com"
+        }
+      ],
+      "panchayat_rd": [
+        {
+          "name": "Sri Gobinda Halder",
+          "job": "adm",
+          "designation": "A.D.M. (Zilla Parishad)",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "email": "aeopasmidzp@gmail.com"
+        },
+        {
+          "name": "Sri Swarnava Halder",
+          "job": "bdo",
+          "designation": "Block Development Officer, Salboni Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348323457",
+          "email": "bdosalboni@gmail.com"
+        },
+        {
+          "name": "Sri Bibhas Biswas",
+          "job": "bdo",
+          "designation": "Block Development Officer, Keshpur Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9932032596",
+          "email": "keshpurbdo@gmail.com"
+        },
+        {
+          "name": "Masud Raihan",
+          "job": "bdo",
+          "designation": "Block Development Officer, Medinipur Sadar Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691735",
+          "email": "midsadarbdo@gmail.com"
+        },
+        {
+          "name": "Sri Nihar Ranjan Mandal",
+          "job": "bdo",
+          "designation": "Block Development Officer, Garhbeta-I Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691738",
+          "email": "bdo.garh1@yahoo.com"
+        },
+        {
+          "name": "Md. Mamun Akhtar",
+          "job": "bdo",
+          "designation": "Block Development Officer, Garhbeta-II Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691739",
+          "email": "garhbeta2@gmail.com"
+        },
+        {
+          "name": "Sri Dipanjan Bhattacharyya",
+          "job": "bdo",
+          "designation": "Block Development Officer, Garhbeta-III Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691740",
+          "email": "bdogarhbeta3@gmail.com"
+        },
+        {
+          "name": "Md. Sariful Islam",
+          "job": "bdo",
+          "designation": "Block Development Officer, Kharagpur-I Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9434005909",
+          "email": "kgp1ps@gmail.com"
+        },
+        {
+          "name": "Sri Subhadip Tikader",
+          "job": "bdo",
+          "designation": "Block Development Officer, Kharagpur-II Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691742",
+          "email": "kgp2.madpur@gmail.com"
+        },
+        {
+          "name": "Sri Priyabrata Rarhi",
+          "job": "bdo",
+          "designation": "Block Development Officer, Debra Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9434030727",
+          "email": "bdodebrablock@gmail.com"
+        },
+        {
+          "name": "Sri Roman Mondal",
+          "job": "bdo",
+          "designation": "Block Development Officer, Sabang Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9883840549"
+        },
+        {
+          "name": "Lakpa Wanchu Sherpa",
+          "job": "bdo",
+          "designation": "Block Development Officer, Pingla Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9002010896"
+        },
+        {
+          "name": "Sri Tapas Biswas",
+          "job": "bdo",
+          "designation": "Block Development Officer, Narayangarh Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9434403232",
+          "email": "bdosabang@gmail.com"
+        },
+        {
+          "name": "Sri Utpal Sarder",
+          "job": "bdo",
+          "designation": "Block Development Officer, Dantan-I Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9434060611",
+          "email": "bdo@dantan1.in"
+        },
+        {
+          "name": "Sri Abhirup Bhattacharjee",
+          "job": "bdo",
+          "designation": "Block Development Officer, Dantan-II Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9433024040",
+          "email": "bdodan2@gmail.com"
+        },
+        {
+          "name": "Khandaker Al Mahamud",
+          "job": "bdo",
+          "designation": "Block Development Officer, Keshiary Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9932638009",
+          "email": "bdokeshiary@gmail.com"
+        },
+        {
+          "name": "Sri Jayanata Saha",
+          "job": "bdo",
+          "designation": "Block Development Officer, Mohanpur Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9733559848",
+          "email": "bdo_mohanpur@rediffmail.com"
+        },
+        {
+          "name": "Sri Avik Biswas",
+          "job": "bdo",
+          "designation": "Block Development Officer, Ghatal Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691759",
+          "email": "bdoghatal9@gmail.com"
+        },
+        {
+          "name": "Sri Krishnendu Biswas",
+          "job": "bdo",
+          "designation": "Block Development Officer, Chandrakona - I Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691762",
+          "email": "chandrakona1@gmail.com"
+        },
+        {
+          "name": "Shri Utpal Paik",
+          "job": "bdo",
+          "designation": "Block Development Officer, Chandrakona-II Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691763",
+          "email": "bdockn2@gmail.com"
+        },
+        {
+          "name": "Sri Dipankar Biswas",
+          "job": "bdo",
+          "designation": "Block Development Officer, Daspur-I Block",
+          "scope": "block",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691760",
+          "email": "bdodaspur1@gmail.com"
+        },
+        {
+          "name": "Sri Sudhangshu Paik",
+          "job": "other",
+          "designation": "Secretary ZIlla Parishad",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691713",
+          "email": "secy_pmzp@rediffmail.com"
+        },
+        {
+          "name": "Sri Arun Kumar Sengupta",
+          "job": "other",
+          "designation": "PD, DRDC",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7719372771",
+          "email": "anandadhara@gmail.com"
+        },
+        {
+          "name": "Masudur Rahaman",
+          "job": "other",
+          "designation": "Deputy Secretary, Zilla Parishad",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8348691707",
+          "email": "secy_pmzp@rediffmail.com"
+        },
+        {
+          "name": "Dr. Esha Ghosh",
+          "job": "other",
+          "designation": "DP & RDO",
+          "scope": "district",
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9836643657",
+          "email": "dprdo_wm@yahoo.co.in"
+        }
+      ],
+      "police": [
+        {
+          "name": "Smt. Papiya Sultana",
+          "job": "sp",
+          "designation": "Superintendent of Police (SP), Paschim Medinipur",
+          "cadre": "IPS",
+          "scope": "district",
+          "verifiedDate": "2026-04-22",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s319ca14e7ea6328a42e0eb13d585e4c22/uploads/2026/04/17768701171436.pdf"
         }
       ],
       "power": [
@@ -1419,19 +4938,103 @@
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ],
-      "police": [
+      "welfare_food": [
         {
-          "name": "Smt. Papiya Sultana",
-          "job": "sp",
-          "designation": "Superintendent of Police (SP), Paschim Medinipur",
-          "cadre": "IPS",
+          "name": "Md. Josimuddin Mondal",
+          "job": "other",
+          "designation": "DOMA",
           "scope": "district",
-          "verifiedDate": "2026-04-22",
-          "sourceUrl": "https://cdn.s3waas.gov.in/s319ca14e7ea6328a42e0eb13d585e4c22/uploads/2026/04/17768701171436.pdf"
+          "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9007297866"
         }
       ]
     },
     "purba-bardhaman": {
+      "education": [
+        {
+          "name": "Prateek Singh",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Education & ZP)",
+          "scope": "district",
+          "sourceUrl": "https://purbabardhaman.nic.in/divisions/additional-district-magistrate/",
+          "cadre": "IAS",
+          "phone": "0342-2662443",
+          "email": "admprbdn.edu-wb@gov.in"
+        }
+      ],
+      "general_admin": [
+        {
+          "name": "Smt. Sweta Agarwal",
+          "job": "dm",
+          "designation": "District Magistrate & Collector",
+          "scope": "district",
+          "sourceUrl": "https://purbabardhaman.nic.in/divisions/district-magistrate-en/",
+          "cadre": "IAS",
+          "phone": "0342-2662428",
+          "email": "dm-burd@nic.in"
+        },
+        {
+          "name": "Anup Kumar Dutta",
+          "job": "adm",
+          "designation": "Additional District Magistrate (General)",
+          "scope": "district",
+          "sourceUrl": "https://purbabardhaman.nic.in/divisions/additional-district-magistrate/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "0342-2662364",
+          "email": "admprbdn.gnl-wb@gov.in"
+        },
+        {
+          "name": "Shri Anirban Chatterjee",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Development)",
+          "scope": "district",
+          "sourceUrl": "https://purbabardhaman.nic.in/divisions/additional-district-magistrate/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "0342-2663335",
+          "email": "admdbwn@gmail.com"
+        },
+        {
+          "name": "Shri Loknath Sarkar",
+          "job": "sdo",
+          "designation": "SDO (North)",
+          "scope": "subdivision",
+          "sourceUrl": "https://purbabardhaman.nic.in/divisions/subdivisional-officer/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "0342-2664301",
+          "email": "sdosadarn@gmail.com"
+        },
+        {
+          "name": "Smt. Suchetana Das",
+          "job": "sdo",
+          "designation": "SDO (South)",
+          "scope": "subdivision",
+          "sourceUrl": "https://purbabardhaman.nic.in/divisions/subdivisional-officer/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "0342-2662353",
+          "email": "sdobwns@gmail.com"
+        },
+        {
+          "name": "Shri Vinayak Kumar",
+          "job": "sdo",
+          "designation": "SDO (Kalna)",
+          "scope": "subdivision",
+          "sourceUrl": "https://purbabardhaman.nic.in/divisions/subdivisional-officer/",
+          "cadre": "IAS",
+          "phone": "03454-255028",
+          "email": "sdokalna@gmail.com"
+        },
+        {
+          "name": "Smt. Rina Ghosh",
+          "job": "sdo",
+          "designation": "SDO (Katwa)",
+          "scope": "subdivision",
+          "sourceUrl": "https://purbabardhaman.nic.in/divisions/subdivisional-officer/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03453-255550",
+          "email": "sdokatwa@gmail.com"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Jayram Hembram",
@@ -1455,18 +5058,6 @@
           "cadre": "WBCS (Exe.)"
         }
       ],
-      "police": [
-        {
-          "name": "Pushpa",
-          "job": "sp",
-          "designation": "Superintendent of Police (SP), Purba Bardhaman",
-          "cadre": "IPS",
-          "scope": "district",
-          "office": "Office of the Superintendent of Police, Purba Bardhaman",
-          "verifiedDate": "2026-06-08",
-          "sourceUrl": "https://www.thehansindia.com/news/national/massive-reshuffle-in-bengal-police-179-ips-officers-transferred-1084127"
-        }
-      ],
       "land_revenue": [
         {
           "name": "Malay Ray",
@@ -1477,6 +5068,18 @@
           "cadre": "WBCS (Exe.)",
           "phone": "0342-2634085",
           "email": "dlropurbabardhaman@gmail.com"
+        }
+      ],
+      "police": [
+        {
+          "name": "Pushpa",
+          "job": "sp",
+          "designation": "Superintendent of Police (SP), Purba Bardhaman",
+          "cadre": "IPS",
+          "scope": "district",
+          "office": "Office of the Superintendent of Police, Purba Bardhaman",
+          "verifiedDate": "2026-06-08",
+          "sourceUrl": "https://www.thehansindia.com/news/national/massive-reshuffle-in-bengal-police-179-ips-officers-transferred-1084127"
         }
       ],
       "power": [
@@ -1493,6 +5096,165 @@
       ]
     },
     "purba-medinipur": {
+      "general_admin": [
+        {
+          "name": "Shri Niranjan Kumar",
+          "job": "dm",
+          "designation": "District Magistrate & Collector",
+          "scope": "district",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "03228-262098",
+          "email": "dmpurb-wb@nic.in"
+        },
+        {
+          "name": "Smt.Taneeya Parveen",
+          "job": "adm",
+          "designation": "Additional District Magistrate (General)",
+          "scope": "district",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373063001",
+          "email": "admg-purb-wb@nic.in"
+        },
+        {
+          "name": "Shri Samarjeet Chakraborty",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Development)",
+          "scope": "district",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373063003",
+          "email": "admd-purb-wb@nic.in"
+        },
+        {
+          "name": "Shri Dhumal Pratik Ashok",
+          "job": "adm",
+          "designation": "Additional District Magistrate, Purba Medinipur and CEO, DSDA",
+          "scope": "district",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "7501420600"
+        },
+        {
+          "name": "Shri Karmveer Keshav",
+          "job": "sdo",
+          "designation": "Sub Divisional Officer, Egra",
+          "scope": "subdivision",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "8373063009",
+          "email": "sdoegra-purb-wb@nic.in"
+        },
+        {
+          "name": "Shri Rohit Tyagi",
+          "job": "sdo",
+          "designation": "Sub Divisional Officer, Contai",
+          "scope": "subdivision",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "8373063008",
+          "email": "sdocontai-purb-wb@nic.in"
+        },
+        {
+          "name": "Ms. Surbhi Singla",
+          "job": "sdo",
+          "designation": "Sub Divisional Officer, Haldia",
+          "scope": "subdivision",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "8373063007",
+          "email": "sdohaldia-purb-wb@nic.in"
+        },
+        {
+          "name": "Shri Manas Kumar Panda",
+          "job": "sdo",
+          "designation": "Sub Divisional Officer, Tamluk",
+          "scope": "subdivision",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373063006",
+          "email": "sdotamluk-purb-wb@nic.in"
+        },
+        {
+          "name": "Shri Debasis Kr. Barman",
+          "job": "dy_magistrate",
+          "designation": "Dy. Magistrate & Dy. Collector",
+          "scope": "district",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9933348912"
+        },
+        {
+          "name": "Shri Koushis Roy",
+          "job": "dy_magistrate",
+          "designation": "Dy. Magistrate & Dy. Collector,Haldia",
+          "scope": "district",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "7477715442"
+        },
+        {
+          "name": "Shri Krishna Nirmalya Bhattacharya",
+          "job": "dy_magistrate",
+          "designation": "Dy. Magistrate & Dy. Collector",
+          "scope": "district",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "9474573135"
+        },
+        {
+          "name": "Smt. Saswati Das",
+          "job": "dy_magistrate",
+          "designation": "Dy. Magistrate & Dy. Collector",
+          "scope": "district",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8967396799"
+        },
+        {
+          "name": "Md. Junaid Ahmed",
+          "job": "dy_magistrate",
+          "designation": "Dy. Magistrate & Dy. Collector",
+          "scope": "district",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373063022"
+        },
+        {
+          "name": "Shri Sourabh Mitra",
+          "job": "dy_magistrate",
+          "designation": "Dy. Magistrate & Dy. Collector",
+          "scope": "district",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373063017"
+        },
+        {
+          "name": "Shri Raju Kundu",
+          "job": "dy_magistrate",
+          "designation": "Dy. Magistrate & Dy. Collector",
+          "scope": "district",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Surajit Pandit",
+          "job": "dy_magistrate",
+          "designation": "Dy. Magistrate & Dy. Collector",
+          "scope": "district",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        },
+        {
+          "name": "Shri Nilanjan Mondal",
+          "job": "eo",
+          "designation": "EO, DSDA",
+          "scope": "district",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Bibhas Roy",
@@ -1514,6 +5276,90 @@
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
           "cadre": "WBCS (Exe.)"
+        }
+      ],
+      "land_revenue": [
+        {
+          "name": "Smt. Archana Pandharinath Wankhede",
+          "job": "adm_lr",
+          "designation": "Additional District Magistrate (LR)",
+          "scope": "district",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "8373063002",
+          "email": "admlr-purb-wb@nic.in"
+        }
+      ],
+      "panchayat_rd": [
+        {
+          "name": "Shri Chitradip Sen",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Zilla Parishad)",
+          "scope": "district",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373063004",
+          "email": "admaeozppm@gmail.com"
+        },
+        {
+          "name": "Shri Arijit Goswami",
+          "job": "bdo",
+          "designation": "Block Development Officer, Egra-II",
+          "scope": "block",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373063057",
+          "email": "bdoegra2-purb-wb@nic.in"
+        },
+        {
+          "name": "Shrimati Debalina Sen",
+          "job": "bdo",
+          "designation": "Block Development Officer, Egra-I",
+          "scope": "block",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373063056",
+          "email": "bdoegra1-purb-wb@nic.in"
+        },
+        {
+          "name": "Shri Arnab Acharya",
+          "job": "bdo",
+          "designation": "Block Development Officer, Bhagwanpur-I",
+          "scope": "block",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373063060",
+          "email": "bdobhagwanpur1-purb-wb@nic.in"
+        },
+        {
+          "name": "Shri Chiranjit Roy",
+          "job": "bdo",
+          "designation": "Block Development Officer, Patashpur-II",
+          "scope": "block",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373063059",
+          "email": "bdopatashpur2-purb-wb@nic.in"
+        },
+        {
+          "name": "Md. Karimul Islam",
+          "job": "bdo",
+          "designation": "Block Development Officer, Patashpur-I",
+          "scope": "block",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373063058",
+          "email": "bdopatashpur1-purb-wb@nic.in"
+        },
+        {
+          "name": "Shri Shubhadeep Bhar",
+          "job": "bdo",
+          "designation": "Block Development Officer, Ramnagar-II",
+          "scope": "block",
+          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373063052",
+          "email": "bdoramnagar2-purb-wb@nic.in"
         }
       ],
       "police": [
@@ -1592,18 +5438,6 @@
           "sourceUrl": "https://www.purbamedinipurpolice.gov.in/contact/"
         }
       ],
-      "land_revenue": [
-        {
-          "name": "Smt. Archana Pandharinath Wankhede",
-          "job": "adm_lr",
-          "designation": "Additional District Magistrate (LR)",
-          "scope": "district",
-          "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
-          "cadre": "IAS",
-          "phone": "8373063002",
-          "email": "admlr-purb-wb@nic.in"
-        }
-      ],
       "power": [
         {
           "name": "Sri Rabi Kumar",
@@ -1618,6 +5452,152 @@
       ]
     },
     "purulia": {
+      "forests": [
+        {
+          "name": "Sri Viswanath Pratap N",
+          "job": "dfo",
+          "designation": "Divisional Forest Officer (DFO), Kangsabati North Division",
+          "cadre": "IFS",
+          "scope": "district",
+          "email": "dfokn-wb@nic.in",
+          "office": "Raghabpur More, P.O. & Dist. Purulia - 723101",
+          "verifiedDate": "2026-11-30",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s343ec517d68b6edd3015b3edc9a11367b/uploads/2026/11/17950725829382.pdf",
+          "phone": "03252-222231"
+        },
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "dfo",
+          "designation": "Divisional Forest Officer (DFO), Kangsabati South Division",
+          "scope": "district",
+          "office": "Directorate of Forests, Purulia",
+          "verifiedDate": "2026-11-20",
+          "sourceUrl": "https://purulia.nic.in/past-notices/tenders",
+          "phone": "03252-222604"
+        },
+        {
+          "name": "Anjan Guha",
+          "officeOnly": false,
+          "job": "dfo",
+          "designation": "Divisional Forest Officer (DFO), Purulia Division",
+          "scope": "district",
+          "office": "Ranchi Road, Near Bus Stand, Purulia",
+          "verifiedDate": "2026-11-27",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s343ec517d68b6edd3015b3edc9a11367b/uploads/2026/11/17951813432940.pdf",
+          "cadre": "IFS",
+          "phone": "03252-222329"
+        }
+      ],
+      "general_admin": [
+        {
+          "name": "Shri Sudhir Kontham",
+          "job": "dm",
+          "designation": "District Magistrate",
+          "scope": "district",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "IAS",
+          "phone": "03252222490",
+          "email": "dm-pur-wb@nic.in",
+          "office": "Old Collectorate Building, Purulia , West Bengal 723101"
+        },
+        {
+          "name": "Shri Utkarsh Singh",
+          "job": "adm",
+          "designation": "Addl. District Magistrate(G)",
+          "scope": "district",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "IAS",
+          "phone": "03252223130",
+          "email": "admg-prl@nic.in",
+          "office": "Collectorate compound Purulia"
+        },
+        {
+          "name": "Shri Debasish Chowdhury",
+          "job": "adm",
+          "designation": "Addl. District Magistrate(Dev.)",
+          "scope": "district",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03252223259",
+          "email": "admd-prl@nic.in",
+          "office": "Purulia Collectorate"
+        },
+        {
+          "name": "Shri Akashdeep",
+          "job": "sdo",
+          "designation": "SDO Raghunathpur",
+          "scope": "subdivision",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "IAS",
+          "phone": "8373068608",
+          "email": "sdo_raghunathpur@nic.in",
+          "office": "Raghunathpur"
+        },
+        {
+          "name": "Shri Sudarshan Chowdhury",
+          "job": "sdo",
+          "designation": "SDO Sadar",
+          "scope": "subdivision",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068640",
+          "email": "sdo_sadar-prl@nic.in",
+          "office": "Purulia Collectorate"
+        },
+        {
+          "name": "Shri Deepak Meena",
+          "job": "sdo",
+          "designation": "SDO Manbazar",
+          "scope": "subdivision",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "IAS",
+          "phone": "8373068630",
+          "email": "sdomanbazar@gmail.com",
+          "office": "Manbazar"
+        },
+        {
+          "name": "Shri Umasankar Das",
+          "job": "sdo",
+          "designation": "SDO Jhalda",
+          "scope": "subdivision",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068610",
+          "email": "sdojhalda6417@gmail.com",
+          "office": "Jhalda"
+        },
+        {
+          "name": "Sri Sanjay Biswas",
+          "job": "dy_magistrate",
+          "designation": "OC Election",
+          "scope": "district",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068623",
+          "office": "Collectorate Purulia"
+        },
+        {
+          "name": "Smt. Debolina Das",
+          "job": "dy_magistrate",
+          "designation": "Dy PD (M)",
+          "scope": "district",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068615",
+          "office": "Collectorate Purulia"
+        },
+        {
+          "name": "Sri Rathindra Nath Sarkar",
+          "job": "dy_magistrate",
+          "designation": "R.T.O",
+          "scope": "district",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068614",
+          "office": "Collectorate, Purulia"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Saikat Pradhan",
@@ -1672,6 +5652,184 @@
           "office": "Office of the District Magistrate, Purulia",
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Sri Ganga Chhetri",
+          "job": "dy_magistrate",
+          "designation": "OC Health",
+          "scope": "district",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068625",
+          "office": "Collectorate Purulia"
+        }
+      ],
+      "land_revenue": [
+        {
+          "name": "Shri Patil Yogesh Ashokrao",
+          "job": "adm_lr",
+          "designation": "Addl. District Magistrate (Land & Land Reforms) / DL&LRO",
+          "cadre": "IAS",
+          "scope": "district",
+          "phone": "03252222560",
+          "email": "admlr-prl@nic.in",
+          "office": "Ranchi Road, Purulia",
+          "sourceUrl": "https://purulia.gov.in/whos-who/"
+        },
+        {
+          "name": "Sri Avijit Saha",
+          "job": "dy_magistrate",
+          "designation": "Dy. DL&LRO, SPL. LAO",
+          "scope": "district",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03252222554",
+          "email": "speciallao.prl@gmail.com",
+          "office": "DM Office Purulia"
+        }
+      ],
+      "panchayat_rd": [
+        {
+          "name": "Shri Samik Kumar Ghosh",
+          "job": "adm",
+          "designation": "Additional District Magistrate (ZP)",
+          "scope": "district",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068603",
+          "email": "aeozp-prl@nic.in",
+          "office": "Purulia Zilla Parishad"
+        },
+        {
+          "name": "Sri Tamal Barun Dakua",
+          "job": "dy_magistrate",
+          "designation": "Dy. Secretary, ZP",
+          "scope": "district",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068612",
+          "office": "Collectorate Purulia"
+        },
+        {
+          "name": "Shri Kamal Chandra Dey",
+          "job": "dy_magistrate",
+          "designation": "PD, DRDC",
+          "scope": "district",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03252222294",
+          "email": "pddrdc-prl@nic.in",
+          "office": "DRDC Building"
+        },
+        {
+          "name": "Smt. Sutapa Naskar",
+          "job": "dy_magistrate",
+          "designation": "DP&RDO, Sr. DC",
+          "scope": "district",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068611",
+          "email": "nrega.purulia@gmail.com",
+          "office": "Purulia Zilla Parishod"
+        },
+        {
+          "name": "Shri Partha Ghosh",
+          "job": "bdo",
+          "designation": "BDO Arsha",
+          "scope": "block",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068636",
+          "email": "arshablock@gmail.com",
+          "office": "Arsha"
+        },
+        {
+          "name": "Arya Tah",
+          "job": "bdo",
+          "designation": "BDO Baghmundi",
+          "scope": "block",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03252250207",
+          "email": "bdo.baghmundi@gmail.com",
+          "office": "Baghmundi"
+        },
+        {
+          "name": "Shri Kishor Mandal",
+          "job": "bdo",
+          "designation": "BDO, Balarampur",
+          "scope": "block",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068637",
+          "email": "bdo.balarampurnew@gmail.com",
+          "office": "Balarampur"
+        },
+        {
+          "name": "Shri Samit Ranjan Mandal",
+          "job": "bdo",
+          "designation": "BDO, Barabazar",
+          "scope": "block",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068631",
+          "email": "bdo.barabazar@gmail.com",
+          "office": "Barabazar"
+        },
+        {
+          "name": "Rudrashis Banerjee",
+          "job": "bdo",
+          "designation": "BDO Bandwan",
+          "scope": "block",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03253257202",
+          "email": "bdo.bundwan@gmail.com",
+          "office": "Bundwan"
+        },
+        {
+          "name": "Shri Siladitya Jana",
+          "job": "bdo",
+          "designation": "BDO Hura",
+          "scope": "block",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068642",
+          "email": "bdo.hura@gmail.com",
+          "office": "Hura"
+        },
+        {
+          "name": "Shri Soumya Sasmal",
+          "job": "bdo",
+          "designation": "BDO Jhalda-I",
+          "scope": "block",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068641",
+          "email": "bdo.jhalda1@gmail.com",
+          "office": "Jhalda-I"
+        },
+        {
+          "name": "Avisek Chakraborty",
+          "job": "bdo",
+          "designation": "BDO Jhalda-II",
+          "scope": "block",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03254260555",
+          "email": "bdojhalda2prlwb@gmail.com",
+          "office": "Jhalda-II"
+        },
+        {
+          "name": "Shri Joy Majumdar",
+          "job": "bdo",
+          "designation": "BDO Joypur",
+          "scope": "block",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068609",
+          "email": "bdo.joypur@gmail.com",
+          "office": "Joypur"
         }
       ],
       "police": [
@@ -1686,41 +5844,16 @@
           "sourceUrl": "https://www.thehansindia.com/news/national/massive-reshuffle-in-bengal-police-179-ips-officers-transferred-1084127"
         }
       ],
-      "forests": [
+      "power": [
         {
-          "name": "Sri Viswanath Pratap N",
-          "job": "dfo",
-          "designation": "Divisional Forest Officer (DFO), Kangsabati North Division",
-          "cadre": "IFS",
+          "name": "Sri Chanchal Mondal",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (E) — Purulia Regional Office, WBSEDCL",
           "scope": "district",
-          "email": "dfokn-wb@nic.in",
-          "office": "Raghabpur More, P.O. & Dist. Purulia - 723101",
-          "verifiedDate": "2026-11-30",
-          "sourceUrl": "https://cdn.s3waas.gov.in/s343ec517d68b6edd3015b3edc9a11367b/uploads/2026/11/17950725829382.pdf",
-          "phone": "03252-222231"
-        },
-        {
-          "name": "",
-          "officeOnly": true,
-          "job": "dfo",
-          "designation": "Divisional Forest Officer (DFO), Kangsabati South Division",
-          "scope": "district",
-          "office": "Directorate of Forests, Purulia",
-          "verifiedDate": "2026-11-20",
-          "sourceUrl": "https://purulia.nic.in/past-notices/tenders",
-          "phone": "03252-222604"
-        },
-        {
-          "name": "Anjan Guha",
-          "officeOnly": false,
-          "job": "dfo",
-          "designation": "Divisional Forest Officer (DFO), Purulia Division",
-          "scope": "district",
-          "office": "Ranchi Road, Near Bus Stand, Purulia",
-          "verifiedDate": "2026-11-27",
-          "sourceUrl": "https://cdn.s3waas.gov.in/s343ec517d68b6edd3015b3edc9a11367b/uploads/2026/11/17951813432940.pdf",
-          "cadre": "IFS",
-          "phone": "03252-222329"
+          "phone": "03252-255361 / 9332793054",
+          "email": "rgro.purulia@wbsedcl.in",
+          "office": "Office of the Regional Manager, Tarit Bhavan, 1st Floor, Deshbandhu Road, Purulia - 723101",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ],
       "roads_pwd": [
@@ -1760,31 +5893,6 @@
           "sourceUrl": "https://app1.wbphed.gov.in/phed_v3_view/DWF00001/print.html?Par_Location=Purulia%20Division,Office%20of%20the%20Executive%20Engineer%20Purulia%20Division%20PHE%20Dte.%20Ranchi%20Road,%20P.H.E%20complex,%20Purulia&Par_RepId=SMR00205&Par_LvlRefCd=000070&Par_DistCd=340&Par_YrMonth=202109"
         }
       ],
-      "power": [
-        {
-          "name": "Sri Chanchal Mondal",
-          "job": "rm_rgro",
-          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (E) — Purulia Regional Office, WBSEDCL",
-          "scope": "district",
-          "phone": "03252-255361 / 9332793054",
-          "email": "rgro.purulia@wbsedcl.in",
-          "office": "Office of the Regional Manager, Tarit Bhavan, 1st Floor, Deshbandhu Road, Purulia - 723101",
-          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
-        }
-      ],
-      "land_revenue": [
-        {
-          "name": "Shri Patil Yogesh Ashokrao",
-          "job": "adm_lr",
-          "designation": "Addl. District Magistrate (Land & Land Reforms) / DL&LRO",
-          "cadre": "IAS",
-          "scope": "district",
-          "phone": "03252222560",
-          "email": "admlr-prl@nic.in",
-          "office": "Ranchi Road, Purulia",
-          "sourceUrl": "https://purulia.gov.in/whos-who/"
-        }
-      ],
       "welfare_food": [
         {
           "name": "",
@@ -1805,10 +5913,52 @@
           "office": "District ICDS Cell, Purulia",
           "verifiedDate": "2026-01-09",
           "sourceUrl": "https://www.tendershark.com/details/west-bengal-tender/district-magistrate/26d99b09-2226-4e4e-b42f-d448913958dd"
+        },
+        {
+          "name": "Sri Partha Chakraborty",
+          "job": "dy_magistrate",
+          "designation": "DOMA, OC Minority",
+          "scope": "district",
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "8373068639",
+          "office": "Collectorate Purulia"
         }
       ]
     },
     "south-24-parganas": {
+      "general_admin": [
+        {
+          "name": "Sri Abhishek Kumar Tiwary",
+          "job": "dm",
+          "designation": "District Magistrate and District Collector",
+          "scope": "district",
+          "sourceUrl": "https://s24pgs.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "033-24499944",
+          "email": "dm-ali@nic.in"
+        },
+        {
+          "name": "Sri Manjeet Kumar Yadav",
+          "job": "adm",
+          "designation": "Additional District Magistrate(General)",
+          "scope": "district",
+          "sourceUrl": "https://s24pgs.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "2479-1469",
+          "email": "admgs24p@gmail.com"
+        },
+        {
+          "name": "Smt. Smita Sanyal Shukla",
+          "job": "adm",
+          "designation": "Additional District Magistrate(Development)",
+          "scope": "district",
+          "sourceUrl": "https://s24pgs.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "2479-1233",
+          "email": "admds24pgs@gmail.com"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Muktisadhan Maity",
@@ -1842,6 +5992,28 @@
           "cadre": "IAS",
           "phone": "2479-2196",
           "email": "dllro.s24pgs@gmail.com"
+        },
+        {
+          "name": "Ms. Tamil Oviya S.",
+          "job": "adm",
+          "designation": "Additional District Magistrate(Land Acquition)",
+          "scope": "district",
+          "sourceUrl": "https://s24pgs.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "2479-1215",
+          "email": "admlasouth24p@gmail.com"
+        }
+      ],
+      "panchayat_rd": [
+        {
+          "name": "Sri Nilanjan Paul",
+          "job": "adm",
+          "designation": "Additional District Magistrate(Zilla Parishad)",
+          "scope": "district",
+          "sourceUrl": "https://s24pgs.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "2479-1096",
+          "email": "admzp.south24pgs@gmail.com"
         }
       ],
       "power": [
@@ -1858,6 +6030,75 @@
       ]
     },
     "uttar-dinajpur": {
+      "education": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "di_primary",
+          "designation": "District Inspector of Schools (Primary Education), Uttar Dinajpur",
+          "scope": "district",
+          "phone": "03523-246095",
+          "office": "Karnajora Road, Raiganj, Uttar Dinajpur",
+          "sourceUrl": "https://uttardinajpur.gov.in/district-inspector-of-schools-primary-education/"
+        }
+      ],
+      "general_admin": [
+        {
+          "name": "Shri. Shevale Abhijit Tukaram",
+          "job": "dm",
+          "designation": "District Magistrate & Collector",
+          "scope": "district",
+          "sourceUrl": "https://uttardinajpur.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "03523-246025",
+          "email": "dm-rgj-wb@nic.in",
+          "office": "Karnajora, Raiganj"
+        },
+        {
+          "name": "Shri. Vandavasi Teja Deepak",
+          "job": "adm",
+          "designation": "Additional District Magistrate, DL and L R O",
+          "scope": "district",
+          "sourceUrl": "https://uttardinajpur.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "03523-246455",
+          "email": "admlrudi@gmail.com",
+          "office": "Karnajora, Raiganj"
+        },
+        {
+          "name": "Shri. Ananta Chandra Sarkar.",
+          "job": "adm",
+          "designation": "Additional District Magistrate (Development)",
+          "scope": "district",
+          "sourceUrl": "https://uttardinajpur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03523-246474",
+          "email": "admd.udi@gmail.com",
+          "office": "Karnajora, Raiganj"
+        },
+        {
+          "name": "Shri. Tanmay Banerjee",
+          "job": "sdo",
+          "designation": "Sub-Divisional Officer, Raiganj",
+          "scope": "subdivision",
+          "sourceUrl": "https://uttardinajpur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03523-246444",
+          "email": "sdo.raiganj.sadar@gmail.com",
+          "office": "Karnajora, Raiganj"
+        },
+        {
+          "name": "Smt. Rushali Kler",
+          "job": "sdo",
+          "designation": "Sub-Divisional Officer, Islampur",
+          "scope": "subdivision",
+          "sourceUrl": "https://uttardinajpur.gov.in/about-district/whos-who/",
+          "cadre": "IAS",
+          "phone": "03526-256001",
+          "email": "sdo.islampur@gmail.com",
+          "office": "Islampur, Uttar Dinajpur"
+        }
+      ],
       "health": [
         {
           "name": "Dr. Sukanta Biswas",
@@ -1881,6 +6122,19 @@
           "cadre": "IAS"
         }
       ],
+      "panchayat_rd": [
+        {
+          "name": "Janab Azmal Hossain",
+          "job": "adm",
+          "designation": "AEO, UDZP and Additional District Magistrate (Panchayat)",
+          "scope": "district",
+          "sourceUrl": "https://uttardinajpur.gov.in/about-district/whos-who/",
+          "cadre": "WBCS (Exe.)",
+          "phone": "03523-246276",
+          "email": "aeozp-udi@nic.in",
+          "office": "Karnajora, Raiganj"
+        }
+      ],
       "power": [
         {
           "name": "Sidhartha Sahoo",
@@ -1892,37 +6146,29 @@
           "office": "Administrative Building, WBSEDCL, Shivbari, Mohanbati, Raiganj - 733134",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
-      ],
-      "education": [
-        {
-          "name": "",
-          "officeOnly": true,
-          "job": "di_primary",
-          "designation": "District Inspector of Schools (Primary Education), Uttar Dinajpur",
-          "scope": "district",
-          "phone": "03523-246095",
-          "office": "Karnajora Road, Raiganj, Uttar Dinajpur",
-          "sourceUrl": "https://uttardinajpur.gov.in/district-inspector-of-schools-primary-education/"
-        }
       ]
     }
   },
   "summary": {
     "districts_covered": 23,
     "districts_total": 23,
-    "district_desks_total": 153,
-    "district_desks_named": 130,
+    "sectors_total": 12,
+    "district_desks_total": 587,
+    "district_desks_named": 564,
     "state_heads_total": 7,
     "by_sector": {
-      "education": 6,
+      "agriculture_econ": 7,
+      "education": 11,
       "forests": 4,
-      "health": 48,
-      "land_revenue": 21,
+      "general_admin": 179,
+      "health": 51,
+      "land_revenue": 26,
+      "panchayat_rd": 222,
       "police": 24,
       "power": 23,
       "roads_pwd": 10,
       "water_phe": 5,
-      "welfare_food": 12
+      "welfare_food": 25
     }
   }
 }
