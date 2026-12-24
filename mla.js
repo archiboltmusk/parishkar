@@ -83,6 +83,22 @@
     }
   });
 
+  function mountExecCounterpart(slotId, stName, distName){
+    const slot = $(slotId);
+    if (!slot || !stName) return;
+    (window.__parishkarCadrePromise ||= fetch('places/in/ias_ips_officers.json').then(r => r.ok ? r.json() : null).catch(() => null)).then(cd => {
+      if (!slot.isConnected || !cd?.officers) return;
+      const norm = x => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      const sn = norm(stName), dn = norm(distName);
+      const stRows = cd.officers.filter(o => { const os = norm(o.state); return os === sn || os.includes(sn) || sn.includes(os); });
+      const isDm = o => /collector|district magistrate|deputy commissioner/i.test(`${o.designation || ''} ${o.placeOfPosting || ''}`);
+      let hits = dn ? stRows.filter(o => isDm(o) && norm(`${o.district || ''} ${o.placeOfPosting || ''}`).includes(dn)) : [];
+      if (!hits.length && dn) hits = stRows.filter(o => norm(`${o.district || ''} ${o.placeOfPosting || ''}`).includes(dn));
+      if (!hits.length) return;
+      slot.innerHTML = `<h2 class="mp-h">Executive counterpart (IAS / IPS)</h2><div class="mp-box">${hits.slice(0, 3).map(o => `<div class="mp-row" style="align-items:flex-start;"><div><b>${esc(o.name)}</b> <span class="mp-chip" style="font-size:11px;padding:1px 7px;">${esc(o.service)}${o.batch ? ' ' + esc(o.batch) : ''}</span><div class="mp-src" style="margin:2px 0 0;">${esc(o.designation || '')}${o.placeOfPosting ? ' · Posted at: ' + esc(o.placeOfPosting) : ''}${o.verifiedDate ? ' · Since ' + esc(o.verifiedDate) : ''}</div></div><div class="mp-val">${o.sourceUrl ? `<a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a>` : ''}</div></div>`).join('')}<p class="mp-src" style="margin:8px 0 0;"><a href="cadre.html">Browse all ${(cd.summary?.total || cd.officers.length).toLocaleString()} serving IAS &amp; IPS officers →</a></p></div>`;
+    });
+  }
+
   function renderProfile(s){
     picker.hidden = false;
     sel.value = String(s.ac);
@@ -250,6 +266,8 @@
         <button class="mp-btn mp-btn-sec" type="button" id="mla-copy-brief">Copy brief</button>
         <button class="mp-btn mp-btn-sec" type="button" onclick="window.print()">${ICON_PRINT}<span>Print</span></button>
         ${nv.mobile || nv.email ? `<a class="mp-btn mp-btn-sec" href="${esc(rtiHref)}">Draft RTI</a>` : ''}
+        <a class="mp-btn mp-btn-sec" href="mlalad.html">MLA/MP Funds →</a>
+        <a class="mp-btn mp-btn-sec" href="audit.html">Audit →</a>
         <a class="mp-btn mp-btn-sec" href="kasa.html" target="_top">Show on map</a>
         ${s.ac === 242 ? '<a class="mp-btn mp-btn-sec" href="ward.html">Purulia town wards →</a>' : ''}
       </div>
@@ -260,6 +278,7 @@
         </div>` : ''}
       <div id="mla-pane-overview">
         ${diffWarn}
+        <div id="mla-exec-slot"></div>
         ${contactHtml}
         ${bioHtml}
         ${minHtml}
@@ -301,6 +320,8 @@
         else window.ParishkarRepReports.load().then(rows => { cachedReports = rows; apply(rows); });
       }
     }
+
+    mountExecCounterpart('mla-exec-slot', 'West Bengal', s.district || s.name || '');
 
     const copyBriefBtn = $('mla-copy-brief');
     if (copyBriefBtn) {
@@ -615,6 +636,8 @@
         <div class="mp-actions">
           <button class="mp-btn mp-btn-sec" type="button" id="mla-copy-brief">Copy brief</button>
           <button class="mp-btn mp-btn-sec" type="button" onclick="window.print()">${ICON_PRINT}<span>Print</span></button>
+          <a class="mp-btn mp-btn-sec" href="mlalad.html">MLA/MP Funds →</a>
+          <a class="mp-btn mp-btn-sec" href="audit.html">Audit →</a>
           <a class="mp-btn mp-btn-sec" href="${esc(promisesHref)}">Promises →</a>
           <a class="mp-btn mp-btn-sec" href="offices.html?state=${encodeURIComponent(slug)}">Offices →</a>
           <a class="mp-btn mp-btn-sec" href="kasa.html" target="_top">Show on map</a>
@@ -622,8 +645,11 @@
         </div>
         ${contactHtml}
         ${affHtml}
+        <div id="mla-exec-slot"></div>
         ${mpHtml}
         ${execHtml}`;
+
+      mountExecCounterpart('mla-exec-slot', stateName, a.district || a.name || '');
 
       const copyBriefBtn = $('mla-copy-brief');
       if (copyBriefBtn){
