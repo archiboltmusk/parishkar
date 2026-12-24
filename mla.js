@@ -28,6 +28,44 @@
   const ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
   const ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>';
   const ICON_PRINT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
+  const ICON_MAP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+
+  function acCenterZoom(feature){
+    if (!feature) return null;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    if (Array.isArray(feature.bbox) && feature.bbox.length === 4){
+      [x0, y0, x1, y1] = feature.bbox;
+    } else if (feature.geometry){
+      const walk = c => {
+        if (!Array.isArray(c) || !c.length) return;
+        if (typeof c[0] === 'number' && typeof c[1] === 'number'){
+          if (c[0] < x0) x0 = c[0]; if (c[0] > x1) x1 = c[0];
+          if (c[1] < y0) y0 = c[1]; if (c[1] > y1) y1 = c[1];
+        } else c.forEach(walk);
+      };
+      walk(feature.geometry.coordinates);
+    }
+    if (![x0, y0, x1, y1].every(Number.isFinite)) return null;
+    const lat = Number(((y0 + y1) / 2).toFixed(4));
+    const lng = Number(((x0 + x1) / 2).toFixed(4));
+    const span = Math.max(Math.abs(y1 - y0), Math.abs(x1 - x0));
+    const zoom = span > 1.2 ? 9 : span > 0.6 ? 10 : span > 0.25 ? 11 : 12;
+    return { lat, lng, zoom };
+  }
+  function wireMapBtn(btn, info){
+    if (!btn || !info) return;
+    const q = new URLSearchParams({ at: `${info.lat},${info.lng},${info.zoom}` });
+    if (info.ac != null && info.ac !== '') q.set('ac', String(info.ac));
+    btn.href = `kasa.html?${q.toString()}`;
+    if (btn.dataset.mapWired === '1') return;
+    btn.dataset.mapWired = '1';
+    btn.addEventListener('click', e => {
+      if (window.parent && window.parent !== window){
+        e.preventDefault();
+        window.parent.postMessage({ type: 'parishkar:focus-map', lat: info.lat, lng: info.lng, zoom: info.zoom, ac: info.ac, state: info.state || '' }, location.origin);
+      }
+    });
+  }
 
   function tokens(s){
     const stop = new Set(['dr','smt','shri','sri','sk','md','mr','mrs','ms','adv','prof','chandra','kumar','kumari','ram','roy','ray','das','dey','mondal','mandal','singh','singha']);
@@ -92,8 +130,14 @@
       const sn = norm(stName), dn = norm(distName);
       const stRows = cd.officers.filter(o => { const os = norm(o.state); return os === sn || os.includes(sn) || sn.includes(os); });
       const isDm = o => /collector|district magistrate|deputy commissioner/i.test(`${o.designation || ''} ${o.placeOfPosting || ''}`);
-      let hits = dn ? stRows.filter(o => isDm(o) && norm(`${o.district || ''} ${o.placeOfPosting || ''}`).includes(dn)) : [];
-      if (!hits.length && dn) hits = stRows.filter(o => norm(`${o.district || ''} ${o.placeOfPosting || ''}`).includes(dn));
+      const strictDist = o => {
+        const op = norm(o.placeOfPosting);
+        if (op) return op.includes(dn);
+        return norm(o.district).includes(dn);
+      };
+      const dnRows = dn ? stRows.filter(strictDist) : [];
+      let hits = dnRows.filter(isDm);
+      if (!hits.length) hits = dnRows;
       if (!hits.length) return;
       slot.innerHTML = `<h2 class="mp-h">Executive counterpart (IAS / IPS)</h2><div class="mp-box">${hits.slice(0, 3).map(o => `<div class="mp-row" style="align-items:flex-start;"><div><b>${esc(o.name)}</b> <span class="mp-chip" style="font-size:11px;padding:1px 7px;">${esc(o.service)}${o.batch ? ' ' + esc(o.batch) : ''}</span><div class="mp-src" style="margin:2px 0 0;">${esc(o.designation || '')}${o.placeOfPosting ? ' · Posted at: ' + esc(o.placeOfPosting) : ''}${o.verifiedDate ? ' · Since ' + esc(o.verifiedDate) : ''}</div></div><div class="mp-val">${o.sourceUrl ? `<a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a>` : ''}</div></div>`).join('')}<p class="mp-src" style="margin:8px 0 0;"><a href="cadre.html">Browse all ${(cd.summary?.total || cd.officers.length).toLocaleString()} serving IAS &amp; IPS officers →</a></p></div>`;
     });
@@ -266,9 +310,9 @@
         <button class="mp-btn mp-btn-sec" type="button" id="mla-copy-brief">Copy brief</button>
         <button class="mp-btn mp-btn-sec" type="button" onclick="window.print()">${ICON_PRINT}<span>Print</span></button>
         ${nv.mobile || nv.email ? `<a class="mp-btn mp-btn-sec" href="${esc(rtiHref)}">Draft RTI</a>` : ''}
+        <a class="mp-btn mp-btn-sec" id="mla-show-map" href="kasa.html" target="_top">${ICON_MAP}<span>Show on map</span></a>
         <a class="mp-btn mp-btn-sec" href="mlalad.html">MLA/MP Funds →</a>
         <a class="mp-btn mp-btn-sec" href="audit.html">Audit →</a>
-        <a class="mp-btn mp-btn-sec" href="kasa.html" target="_top">Show on map</a>
         ${s.ac === 242 ? '<a class="mp-btn mp-btn-sec" href="ward.html">Purulia town wards →</a>' : ''}
       </div>
       ${hasPuruliaReports ? `
@@ -322,6 +366,15 @@
     }
 
     mountExecCounterpart('mla-exec-slot', 'West Bengal', s.district || s.name || '');
+    const mapBtn = $('mla-show-map');
+    if (mapBtn){
+      (window.__parishkarWbAcPromise ||= fetch('places/wb_assembly.geojson').then(r => r.ok ? r.json() : null).catch(() => null)).then(geo => {
+        if (!mapBtn.isConnected || !geo?.features) return;
+        const feat = geo.features.find(f => Number(f.properties?.ac) === Number(s.ac));
+        const cz = acCenterZoom(feat);
+        if (cz) wireMapBtn(mapBtn, { ...cz, ac: s.ac, state: 'West Bengal' });
+      });
+    }
 
     const copyBriefBtn = $('mla-copy-brief');
     if (copyBriefBtn) {
@@ -484,18 +537,21 @@
     }
 
     const acs = stateGeo.features
-      .map(f => f.properties || {})
-      .filter(p => p.kind === 'ac')
-      .map(p => ({
-        ac: p.ac != null ? p.ac : '',
-        name: p.name || p.ac || 'Unknown',
-        mla: p.mla || '',
-        party: p.mla_party || p.party || '',
-        pc: p.pc || '',
-        mp: p.mp || '',
-        mpParty: p.mp_party || '',
-        vacant: !!p.mla_vacant || !p.mla
-      }))
+      .filter(f => f && f.properties && f.properties.kind === 'ac')
+      .map(f => {
+        const p = f.properties;
+        return {
+          ac: p.ac != null ? p.ac : '',
+          name: p.name || p.ac || 'Unknown',
+          mla: p.mla || '',
+          party: p.mla_party || p.party || '',
+          pc: p.pc || '',
+          mp: p.mp || '',
+          mpParty: p.mp_party || '',
+          vacant: !!p.mla_vacant || !p.mla,
+          feature: f
+        };
+      })
       .sort((a, b) => (Number(a.ac) || 9999) - (Number(b.ac) || 9999) || a.name.localeCompare(b.name));
 
     const hit = acs.find(a => slugify(a.name) === seatSlug || (a.ac !== '' && String(a.ac) === seatSlug));
@@ -636,11 +692,11 @@
         <div class="mp-actions">
           <button class="mp-btn mp-btn-sec" type="button" id="mla-copy-brief">Copy brief</button>
           <button class="mp-btn mp-btn-sec" type="button" onclick="window.print()">${ICON_PRINT}<span>Print</span></button>
+          <a class="mp-btn mp-btn-sec" id="mla-show-map" href="kasa.html" target="_top">${ICON_MAP}<span>Show on map</span></a>
           <a class="mp-btn mp-btn-sec" href="mlalad.html">MLA/MP Funds →</a>
           <a class="mp-btn mp-btn-sec" href="audit.html">Audit →</a>
           <a class="mp-btn mp-btn-sec" href="${esc(promisesHref)}">Promises →</a>
           <a class="mp-btn mp-btn-sec" href="offices.html?state=${encodeURIComponent(slug)}">Offices →</a>
-          <a class="mp-btn mp-btn-sec" href="kasa.html" target="_top">Show on map</a>
           ${stMeta.mla_list ? `<a class="mp-btn mp-btn-sec" href="${esc(stMeta.mla_list)}" target="_blank" rel="noopener">Official list ↗</a>` : ''}
         </div>
         ${contactHtml}
@@ -650,6 +706,8 @@
         ${execHtml}`;
 
       mountExecCounterpart('mla-exec-slot', stateName, a.district || a.name || '');
+      const cz = acCenterZoom(a.feature);
+      if (cz) wireMapBtn($('mla-show-map'), { ...cz, ac: a.ac, state: stateName });
 
       const copyBriefBtn = $('mla-copy-brief');
       if (copyBriefBtn){

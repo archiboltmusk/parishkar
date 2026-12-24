@@ -442,6 +442,21 @@ async function init(){
       userMovedMap = true;
       mapReady.then(() => { mainMap.jumpTo({ center: [at[1], at[0]], zoom: at[2] }); openArea(at[0], at[1]); });
     }
+    // Instant in-place map focus from slideout iframes (e.g. mla.html "Show on map").
+    window.addEventListener('message', e => {
+      if (e.origin !== location.origin || !e.data || e.data.type !== 'parishkar:focus-map') return;
+      const lat = Number(e.data.lat), lng = Number(e.data.lng);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+      const rawZ = Number(e.data.zoom);
+      const zoom = Number.isFinite(rawZ) ? Math.min(18, Math.max(3.5, rawZ)) : 10;
+      userMovedMap = true;
+      if (window.innerWidth <= 640 && window.KasaSlideout) window.KasaSlideout.close();
+      mapReady.then(() => {
+        if (!mainMap) return;
+        mainMap.flyTo({ center: [lng, lat], zoom, essential: true });
+        openArea(lat, lng);
+      });
+    });
     const jumpToStart = () => {
       const start = KasaPlaces.fromUrl();
       if (!start?.center || jumpToStart.done) return;
