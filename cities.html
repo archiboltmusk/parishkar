@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Hubs Directory — All-India Local-First Civic Maps — Parishkar</title>
+<meta name="description" content="Explore active Parishkar city civic hubs across India (Purulia, Kolkata, Bengaluru) — each scoped strictly to its own wards, officials, RTI SPIOs, and local density threshold.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kolkata.css">
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="stylesheet" href="subpages-clean.css">
+</head>
+<body>
+<main class="kl-wrap">
+  <div class="kl-kicker">
+    <span>Parishkar · All-India Civic Network</span>
+    <span class="bn">স্থানীয় প্রথম · পরিষ্কার</span>
+  </div>
+  <h1 class="kl-title">Active <em>City Hubs</em></h1>
+  <p class="kl-sub">People care about their own street and ward first. Every Parishkar city hub loads its own ward boundaries, officials, and RTI SPIOs — and keeps leaderboards hidden until a city clears <strong>10 verified reports across 3 wards</strong>.</p>
+
+  <div class="kl-cta-row">
+    <a class="kl-btn is-pri" href="add-town.html">+ Add Your City / Ward Map</a>
+    <a class="kl-btn is-sec" href="districts.html">All West Bengal Districts</a>
+    <a class="kl-btn is-sec" href="open-data.html">Open Data</a>
+  </div>
+
+  <div class="kl-stats" id="ct-stats" aria-label="City hub summary">
+    <div class="kl-stat"><b id="ct-st-hubs">—</b><span>Active city hubs</span></div>
+    <div class="kl-stat"><b id="ct-st-wards">—</b><span>Mapped wards total</span></div>
+    <div class="kl-stat"><b id="ct-st-gate">10 / 3</b><span>Reports / wards gate</span></div>
+  </div>
+
+  <section class="kl-box" id="sec-active">
+    <div class="kl-h-row">
+      <h2 class="kl-h">Live City Hubs</h2>
+      <span class="kl-meta-note">Loaded live from <code>places/index.json</code></span>
+    </div>
+    <div class="kl-cards" id="ct-hub-grid"><p class="kl-note">Loading active city hubs…</p></div>
+  </section>
+
+  <section class="kl-box" id="sec-planned">
+    <div class="kl-h-row">
+      <h2 class="kl-h">Next Metro Pack Roadmap</h2>
+      <span class="kl-meta-note">Uses the shared <code>city-hub-utils.js</code> engine</span>
+    </div>
+    <div class="kl-table-wrap">
+      <table class="kl-table" aria-label="Planned city hubs">
+        <thead>
+          <tr>
+            <th>City / Municipal Body</th>
+            <th>Status</th>
+            <th>Required Pack Files</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mumbai (BMC)</strong></td>
+            <td><span class="kl-badge is-pending">Planned</span></td>
+            <td>Ward GeoJSON, corporator roster, ward office SPIO list &amp; entry in <code>places/index.json</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Delhi (MCD)</strong></td>
+            <td><span class="kl-badge is-pending">Planned</span></td>
+            <td>MCD ward boundaries, zonal office RTI contacts &amp; councillor roster.</td>
+          </tr>
+          <tr>
+            <td><strong>Chennai (GCC)</strong></td>
+            <td><span class="kl-badge is-pending">Planned</span></td>
+            <td>Zone &amp; ward GeoJSON, councillor list &amp; Greater Chennai Corporation grievance links.</td>
+          </tr>
+          <tr>
+            <td><strong>Hyderabad (GHMC)</strong></td>
+            <td><span class="kl-badge is-pending">Planned</span></td>
+            <td>Circle &amp; ward boundaries, corporator directory &amp; GHMC SPIO contacts.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="kl-footer">
+    <a href="kasa.html">Report Map</a>
+    <a href="kolkata.html">Kolkata Hub</a>
+    <a href="bengaluru.html">Bengaluru Hub</a>
+    <a href="districts.html">WB Districts</a>
+    <a href="add-town.html">Add a Town</a>
+    <a href="open-data.html">Open Data</a>
+  </div>
+</main>
+
+<script src="city-hub-utils.js" defer></script>
+<script src="cities.js" defer></script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>
