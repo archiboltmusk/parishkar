@@ -20,7 +20,7 @@
       nav_home: 'Home', nav_money: 'Who runs the municipality',
       title: 'Who promised <em>what</em>, and what was delivered',
       sub: 'Promises made to Purulia by its MP, MLAs, the municipality and the state government. Every promise links to where and when it was said. A promise is only marked in progress, delivered or broken with a link that shows it. News links are added automatically every morning.',
-      tile_all: 'Promises', st_promised: 'Nothing shown yet', st_in_progress: 'In progress', st_delivered: 'Delivered', st_broken: 'Broken',
+      tile_all: 'Promises', st_promised: 'Nothing shown yet', st_in_progress: 'In progress', st_delivered: 'Delivered', st_broken: 'Broken', st_stalled: 'Stalled (180d+)', ev_rti: 'RTI reply', ev_official: 'Official order / tender', ev_photo: 'On-site photo', ev_news: 'News / statement', ev_none: 'No proof linked', days_since: '{n}d elapsed', chain_h: 'Accountability chain', chain_min: 'Minister', chain_state: 'State', chain_dist: 'District', draft_rti: 'Draft RTI', rti_copied: 'RTI draft copied', rti_fail: 'Could not copy RTI draft',
       list_h: 'Promises', all_people: 'Everyone', search_ph: 'Search promises', all_status: 'All', loading: 'Loading…',
       news_h: 'Latest news',
       news_sub: "Headlines about Purulia and the people above, collected automatically every morning from Google News. They link to the original reports. They are not checked by us and never change a promise's status on their own.",
@@ -56,7 +56,7 @@
       nav_home: 'হোম', nav_money: 'পুরসভা কে চালায়',
       title: 'কে <em>কী</em> প্রতিশ্রুতি দিয়েছিলেন, কী হয়েছে',
       sub: 'পুরুলিয়ার সাংসদ, বিধায়ক, পুরসভা ও রাজ্য সরকারের দেওয়া প্রতিশ্রুতি। প্রতিটি প্রতিশ্রুতির সঙ্গে কোথায় ও কবে বলা হয়েছিল তার লিঙ্ক আছে। প্রমাণের লিঙ্ক ছাড়া কোনও প্রতিশ্রুতিকে "কাজ চলছে", "পূরণ হয়েছে" বা "ভাঙা" বলা হয় না। খবরের লিঙ্ক প্রতিদিন সকালে নিজে থেকেই যোগ হয়।',
-      tile_all: 'প্রতিশ্রুতি', st_promised: 'এখনও কিছু দেখা যায়নি', st_in_progress: 'কাজ চলছে', st_delivered: 'পূরণ হয়েছে', st_broken: 'ভাঙা',
+      tile_all: 'প্রতিশ্রুতি', st_promised: 'এখনও কিছু দেখা যায়নি', st_in_progress: 'কাজ চলছে', st_delivered: 'পূরণ হয়েছে', st_broken: 'ভাঙা', st_stalled: 'থমকে আছে (১৮০+ দিন)', ev_rti: 'RTI উত্তর', ev_official: 'সরকারি নির্দেশ / টেন্ডার', ev_photo: 'ঘটনাস্থলের ছবি', ev_news: 'খবর / বক্তব্য', ev_none: 'প্রমাণ যুক্ত নেই', days_since: '{n} দিন পার', chain_h: 'দায়বদ্ধতার শৃঙ্খল', chain_min: 'মন্ত্রী', chain_state: 'রাজ্য', chain_dist: 'জেলা', draft_rti: 'RTI খসড়া', rti_copied: 'RTI খসড়া কপি হয়েছে', rti_fail: 'RTI খসড়া কপি করা যায়নি',
       list_h: 'প্রতিশ্রুতি', all_people: 'সবাই', search_ph: 'প্রতিশ্রুতি খুঁজুন', all_status: 'সব', loading: 'লোড হচ্ছে…',
       news_h: 'সাম্প্রতিক খবর',
       news_sub: 'পুরুলিয়া ও ওপরের মানুষদের নিয়ে খবরের শিরোনাম, প্রতিদিন সকালে Google News থেকে নিজে থেকে সংগ্রহ করা। লিঙ্কগুলি মূল খবরে নিয়ে যায়। আমরা এগুলি যাচাই করি না, আর এগুলি নিজে থেকে কোনও প্রতিশ্রুতির অবস্থা বদলায় না।',
@@ -92,7 +92,7 @@
       nav_home: 'होम', nav_money: 'नगरपालिका कौन चलाता है',
       title: 'किसने <em>क्या</em> वादा किया, और क्या पूरा हुआ',
       sub: 'पुरुलिया के सांसद, विधायकों, नगरपालिका और राज्य सरकार के वादे। हर वादे के साथ लिंक है कि वह कहाँ और कब कहा गया। सबूत के लिंक के बिना किसी वादे को "काम जारी", "पूरा" या "टूटा" नहीं कहा जाता। ख़बरों के लिंक हर सुबह अपने-आप जुड़ते हैं।',
-      tile_all: 'वादे', st_promised: 'अभी कुछ नहीं दिखा', st_in_progress: 'काम जारी', st_delivered: 'पूरा हुआ', st_broken: 'टूटा',
+      tile_all: 'वादे', st_promised: 'अभी कुछ नहीं दिखा', st_in_progress: 'काम जारी', st_delivered: 'पूरा हुआ', st_broken: 'टूटा', st_stalled: 'अटका हुआ (180+ दिन)', ev_rti: 'RTI जवाब', ev_official: 'सरकारी आदेश / टेंडर', ev_photo: 'मौके की फोटो', ev_news: 'ख़बर / बयान', ev_none: 'सबूत लिंक नहीं', days_since: '{n} दिन बीते', chain_h: 'जवाबदेही श्रृंखला', chain_min: 'मंत्री', chain_state: 'राज्य', chain_dist: 'ज़िला', draft_rti: 'RTI ड्राफ्ट', rti_copied: 'RTI ड्राफ्ट कॉपी हुआ', rti_fail: 'RTI ड्राफ्ट कॉपी नहीं हुआ',
       list_h: 'वादे', all_people: 'सभी', search_ph: 'वादे खोजें', all_status: 'सभी', loading: 'लोड हो रहा है…',
       news_h: 'ताज़ा ख़बरें',
       news_sub: 'पुरुलिया और ऊपर के लोगों से जुड़ी सुर्ख़ियाँ, हर सुबह Google News से अपने-आप जुटाई गईं। लिंक मूल ख़बर पर ले जाते हैं। हम इन्हें नहीं जाँचते, और ये अपने-आप किसी वादे की स्थिति नहीं बदलतीं।',
@@ -139,7 +139,7 @@
     return isNaN(+x) ? '' : x.toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' });
   };
 
-  const state = { promises: [], news: [], reps: [], checked: null, who: '', status: '', q: '', updateOf: null, loaded: false, failed: false };
+  const state = { promises: [], news: [], reps: [], checked: null, who: '', status: '', q: '', updateOf: null, loaded: false, failed: false, sectors: null, ministers: null };
 
   function applyStatic(){
     document.documentElement.lang = lang;
@@ -177,6 +177,120 @@
     return shownNews().filter(n => (n.who && n.who === who) || (n.title || '').toLowerCase().includes(w)).slice(0, 3);
   }
 
+  const SECTOR_KEYWORDS = {
+    roads_pwd: ['road', 'bridge', 'highway', 'culvert', 'flyover', 'pwd', 'pavement', 'street', 'bypass', 'drain', 'রাস্তা', 'সেতু', 'পুল', 'সড়ক'],
+    water_phe: ['water', 'tap', 'drinking', 'phe', 'pipeline', 'irrigation', 'dam', 'pond', 'well', 'borewell', 'sanitation', 'toilet', 'জল', 'পানীয়', 'নল'],
+    health: ['hospital', 'clinic', 'health', 'phc', 'medical', 'doctor', 'ambulance', 'medicine', 'blood', 'bed', 'হাসপাতাল', 'স্বাস্থ্য', 'ডাক্তার'],
+    education: ['school', 'college', 'university', 'teacher', 'classroom', 'student', 'library', 'education', 'স্কুল', 'কলেজ', 'বিশ্ববিদ্যালয়', 'শিক্ষা'],
+    power: ['electric', 'power', 'substation', 'transformer', 'light', 'solar', 'wbsedcl', 'বিদ্যুৎ', 'আলো'],
+    police: ['police', 'crime', 'station', 'safety', 'law', 'cctv', 'security', 'traffic', 'পুলিশ', 'থানা'],
+    forests: ['forest', 'tree', 'elephant', 'wildlife', 'environment', 'park', 'green', 'বন', 'হাতি', 'গাছ'],
+    land_revenue: ['land', 'patta', 'deed', 'mutation', 'boundary', 'survey', 'revenue', 'জমি', 'পাট্টা'],
+    welfare_food: ['ration', 'pension', 'welfare', 'tribal', 'icds', 'anganwadi', 'housing', 'awas', 'scholarship', 'food', 'রেশন', 'আবাস', 'ভাতা'],
+    agriculture_econ: ['farmer', 'crop', 'seed', 'fertilizer', 'market', 'mandi', 'industry', 'factory', 'job', 'employment', 'fish', 'tourism', 'train', 'rail', 'airport', 'কৃষি', 'চাকরি', 'শিল্প', 'রেল'],
+    panchayat_rd: ['panchayat', 'gram', 'village', 'block', 'bdo', 'rural', 'mgnrega', '100 day', 'পঞ্চায়েত', 'গ্রাম'],
+    general_admin: ['district', 'office', 'municipal', 'municipality', 'ward', 'town', 'city', 'civic']
+  };
+
+  function daysSince(d){
+    if (!d) return null;
+    const t0 = Date.parse(String(d).slice(0, 10));
+    if (Number.isNaN(t0)) return null;
+    return Math.max(0, Math.floor((Date.now() - t0) / 86400000));
+  }
+
+  function lastActivityDate(p){
+    return (p.status !== 'promised' && p.status_date) ? p.status_date : p.made_on;
+  }
+
+  function isStalled(p){
+    if (p.status === 'delivered' || p.status === 'broken') return false;
+    const today = new Date().toISOString().slice(0, 10);
+    if (p.due_by && p.due_by < today) return true;
+    const age = daysSince(lastActivityDate(p));
+    return age !== null && age > 180;
+  }
+
+  function evidenceTier(p){
+    const raw = String(p.evidence_type || p.verification_tier || '').toLowerCase();
+    if (raw.includes('rti')) return 'rti';
+    if (raw.includes('official') || raw.includes('tender') || raw.includes('sanction')) return 'official';
+    if (raw.includes('photo')) return 'photo';
+    const u = String(p.status_source_url || '').toLowerCase();
+    const note = String(p.status_note || '').toLowerCase();
+    if (!u) return 'none';
+    if (u.includes('rti') || note.includes('rti reply') || note.includes('under rti')) return 'rti';
+    if (/\.(gov|nic)\.in\b|wbtenders|wb\.gov|\.pdf($|\?)/.test(u) || /tender|sanction|work order|gazette|memo no/.test(note)) return 'official';
+    if (/photo|image|ground|on-site|verified on/.test(note)) return 'photo';
+    return 'news';
+  }
+
+  function detectSector(p){
+    if (p.sector && state.sectors && state.sectors.sectors && state.sectors.sectors[p.sector]) return p.sector;
+    const hay = [p.promise, p.role, p.area, p.status_note].filter(Boolean).join(' ').toLowerCase();
+    for (const [k, words] of Object.entries(SECTOR_KEYWORDS)){
+      if (words.some(w => hay.includes(w))) return k;
+    }
+    return 'general_admin';
+  }
+
+  function matchMinisters(sectorKey){
+    const meta = state.sectors && state.sectors.sectors && state.sectors.sectors[sectorKey];
+    const mins = state.ministers && state.ministers.ministers;
+    if (!meta || !meta.portfolioHints || !Array.isArray(mins)) return [];
+    const hints = meta.portfolioHints.map(h => h.toLowerCase());
+    return mins.filter(m => Array.isArray(m.portfolios) && m.portfolios.some(pf => {
+      const lp = String(pf).toLowerCase();
+      return hints.some(h => lp.includes(h));
+    }));
+  }
+
+  function chainFor(p){
+    if (!state.sectors) return null;
+    const sectorKey = detectSector(p);
+    const meta = (state.sectors.sectors && state.sectors.sectors[sectorKey]) || { label: sectorKey };
+    const dist = (state.sectors.districts && state.sectors.districts[place.slug]) || {};
+    const distList = Array.isArray(dist[sectorKey]) ? dist[sectorKey] : [];
+    const distOfficer = distList.find(o => !o.officeOnly && o.name) || distList[0] || null;
+    const stateList = (state.sectors.stateHeads && Array.isArray(state.sectors.stateHeads[sectorKey])) ? state.sectors.stateHeads[sectorKey] : [];
+    const stateHead = stateList[0] || null;
+    const minister = matchMinisters(sectorKey)[0] || null;
+    if (!minister && !stateHead && !distOfficer) return null;
+    return { sectorKey, sectorLabel: meta.label, minister, stateHead, districtOfficer: distOfficer };
+  }
+
+  function buildRtiDraft(p, chain){
+    const target = chain && chain.districtOfficer ? chain.districtOfficer : null;
+    const addTo = target
+      ? `${target.designation}${target.name ? ' (' + target.name + ')' : ''}${target.office ? ', ' + target.office : ''}`
+      : `District Magistrate / Public Information Officer, ${place.name || 'District'}`;
+    const today = new Date();
+    const replyBy = new Date(today.getTime() + 30 * 86400000).toISOString().slice(0, 10);
+    const made = p.made_on ? String(p.made_on).slice(0, 10) : 'date on record';
+    return [
+      'Application under Section 6(1) of the Right to Information Act, 2005',
+      '',
+      `To: State Public Information Officer (SPIO)`,
+      `Office: ${addTo}`,
+      `District: ${place.name || 'West Bengal'}`,
+      `Date: ${today.toISOString().slice(0, 10)} (Statutory 30-day reply deadline: ${replyBy})`,
+      '',
+      `Subject: Status and expenditure details regarding public commitment by ${p.who}${p.role ? ' (' + p.role + ')' : ''}`,
+      '',
+      `Commitment on record (${made}): "${p.promise}"`,
+      p.source_url ? `Public source: ${p.source_url}` : '',
+      '',
+      'Please provide the following information:',
+      '1. Current status of this project/commitment (not started / DPR stage / sanctioned / in progress / completed).',
+      '2. Administrative approval / DPR / sanction order number and date.',
+      '3. Total funds sanctioned, released, and actually utilised to date (with scheme head: MPLAD/MLALAD/State/Central).',
+      '4. Name of the executing agency/contractor, work order date, and stipulated completion deadline.',
+      '5. If delayed or not started, file notings/reasons recorded for the delay.',
+      '',
+      'Statutory fee of Rs. 10 attached as per WB RTI Rules. If any part pertains to another public authority, please transfer under Section 6(3) within 5 days.'
+    ].filter((l, i, arr) => l !== '' || arr[i - 1] !== '').join('\n');
+  }
+
   function renderTiles(){
     const c = { promised: 0, in_progress: 0, delivered: 0, broken: 0 };
     state.promises.forEach(p => { c[p.status] = (c[p.status] || 0) + 1; });
@@ -197,7 +311,8 @@
     if (!state.loaded) return;
     if (!state.promises.length){ el.innerHTML = `<li class="an-empty">${esc(t(place.slug === 'purulia' ? 'none_yet' : 'empty_d'))}</li>`; return; }
     const q = state.q.toLowerCase();
-    const rows = state.promises.filter(p => (!state.who || p.who === state.who) && (!state.status || p.status === state.status) &&
+    const rows = state.promises.filter(p => (!state.who || p.who === state.who) &&
+      (!state.status || (state.status === 'stalled' ? isStalled(p) : p.status === state.status)) &&
       (!q || [p.who, p.role, p.promise, p.area].join(' ').toLowerCase().includes(q)));
     renderStrip(rows);
     if (!rows.length){ el.innerHTML = `<li class="an-empty">${esc(t('none'))}</li>`; return; }
@@ -205,21 +320,39 @@
     el.innerHTML = rows.map(p => {
       const news = newsFor(p.who);
       const late = p.due_by && p.due_by < today && p.status !== 'delivered';
+      const stalled = isStalled(p);
+      const age = daysSince(lastActivityDate(p));
+      const ev = evidenceTier(p);
+      const chain = chainFor(p);
+      const chainHtml = chain ? `<div class="pr-chain">
+          <div class="pr-chain-h">${esc(t('chain_h'))} · ${esc(chain.sectorLabel)}</div>
+          ${chain.minister ? `<div class="pr-chain-row">${esc(t('chain_min'))}: <b>${esc(chain.minister.name)}</b></div>` : ''}
+          ${chain.stateHead ? `<div class="pr-chain-row">${esc(t('chain_state'))}: <b>${esc(chain.stateHead.name || chain.stateHead.designation)}</b>${chain.stateHead.name ? ` · ${esc(chain.stateHead.designation)}` : ''}</div>` : ''}
+          ${chain.districtOfficer ? `<div class="pr-chain-row">${esc(t('chain_dist'))}: <b>${esc(chain.districtOfficer.name || chain.districtOfficer.designation)}</b>${chain.districtOfficer.name ? ` · ${esc(chain.districtOfficer.designation)}` : ''}${chain.districtOfficer.phone ? ` · ${esc(chain.districtOfficer.phone)}` : ''}</div>` : ''}
+        </div>` : '';
       return `<li class="pr-item" id="p-${esc(p.id)}">
-        <span class="pr-status pr-s-${esc(p.status)}">${esc(t('st_' + p.status))}</span>
+        <div class="pr-badges">
+          <span class="pr-status pr-s-${esc(p.status)}">${esc(t('st_' + p.status))}</span>
+          ${stalled ? `<span class="pr-status pr-s-stalled">${esc(t('st_stalled'))}</span>` : ''}
+          <span class="pr-ev is-${esc(ev)}">${esc(t('ev_' + ev))}</span>
+        </div>
         <div class="pr-who">${esc(p.who)}</div>
         ${p.role || p.area ? `<div class="pr-role">${esc([p.role, p.area].filter(Boolean).join(' · '))}</div>` : ''}
         <div class="pr-text">${esc(p.promise)}</div>
         <div class="pr-meta">
-          ${esc(t('said_on', { d: fmtDate(p.made_on) }))} · <a href="${esc(safeUrl(p.source_url))}" target="_blank" rel="noopener nofollow">${esc(p.source_name || t('source'))} ↗</a>
+          ${esc(t('said_on', { d: fmtDate(p.made_on) }))}${age !== null && p.status !== 'delivered' ? ` · ${esc(t('days_since', { n: age }))}` : ''} · <a href="${esc(safeUrl(p.source_url))}" target="_blank" rel="noopener nofollow">${esc(p.source_name || t('source'))} ↗</a>
           ${p.due_by ? ` · ${esc(t('due', { d: fmtDate(p.due_by) }))}${late ? ` (${esc(t('overdue'))})` : ''}` : ''}
           ${p.status !== 'promised' && p.status_source_url ? `<br>${esc(t('status_on', { s: t('st_' + p.status), d: fmtDate(p.status_date) }))} · <a href="${esc(safeUrl(p.status_source_url))}" target="_blank" rel="noopener nofollow">${esc(t('evidence'))} ↗</a>${p.status_note ? ` · ${esc(p.status_note)}` : ''}` : ''}
         </div>
+        ${chainHtml}
         ${p.history && p.history.length ? `<details class="pr-hist"><summary class="pr-meta">${esc(t('earlier', { n: p.history.length }))}</summary><ul>${p.history.map(h =>
           `<li class="pr-meta">${esc(t('status_on', { s: t('st_' + h.status), d: fmtDate(h.status_date) }))} · <a href="${esc(safeUrl(h.status_source_url))}" target="_blank" rel="noopener nofollow">${esc(t('evidence'))} ↗</a>${h.status_note ? ` · ${esc(h.status_note)}` : ''}</li>`).join('')}</ul></details>` : ''}
         ${news.length ? `<div class="pr-news"><span class="pr-meta">${esc(t('in_news'))}</span>${news.map(n =>
           `<a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener nofollow">${esc(n.title)}${n.source ? ` — ${esc(n.source)}` : ''}</a>`).join('')}</div>` : ''}
-        <button type="button" class="pr-upd" data-upd="${esc(p.id)}">${esc(t('suggest_update'))}</button>
+        <div class="pr-card-acts">
+          <button type="button" class="pr-upd" data-upd="${esc(p.id)}">${esc(t('suggest_update'))}</button>
+          <button type="button" class="pr-rti" data-rti="${esc(p.id)}">${esc(t('draft_rti'))}</button>
+        </div>
       </li>`;
     }).join('');
   }
@@ -349,7 +482,13 @@
     if (place.slug !== 'purulia' && PF) state.reps = await localReps(place.slug, await PF.reps(place.slug));
     applyStatic(); renderReps();
     try {
-      const d = await rpc('kasa_promises');
+      const [d, secData, minData] = await Promise.all([
+        rpc('kasa_promises'),
+        fetch('places/wb_sector_officials.json').then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch('places/wb_ministers.json').then(r => r.ok ? r.json() : null).catch(() => null)
+      ]);
+      state.sectors = secData;
+      state.ministers = minData;
       const keep = PF && PF.data ? await promiseFilter(place.slug) : () => true;
       state.promises = ((d && d.promises) || []).filter(keep);
       // The daily news check searches Purulia; elsewhere keep only headlines about the people shown.
@@ -385,6 +524,23 @@
     renderList();
   }));
   document.getElementById('pr-list').addEventListener('click', e => {
+    const rb = e.target.closest('[data-rti]');
+    if (rb){
+      const p = state.promises.find(x => String(x.id) === String(rb.dataset.rti));
+      if (!p) return;
+      const text = buildRtiDraft(p, chainFor(p));
+      const orig = rb.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(() => {
+          rb.textContent = t('rti_copied');
+          setTimeout(() => { rb.textContent = orig; }, 2200);
+        }).catch(() => { rb.textContent = t('rti_fail'); setTimeout(() => { rb.textContent = orig; }, 2200); });
+      } else {
+        rb.textContent = t('rti_fail');
+        setTimeout(() => { rb.textContent = orig; }, 2200);
+      }
+      return;
+    }
     const b = e.target.closest('[data-upd]');
     if (!b) return;
     state.updateOf = b.dataset.upd;

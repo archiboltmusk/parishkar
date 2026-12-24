@@ -76,6 +76,25 @@
   .pr-s-broken{color:#DC2626;border-color:rgba(220,38,38,.45);background:rgba(220,38,38,.08);}
   :root[data-theme="dark"] .pr-s-delivered{color:#6fbf73;border-color:rgba(111,191,115,.45);}
   :root[data-theme="dark"] .pr-s-broken{color:#F87171;border-color:rgba(248,113,113,.45);}
+  .pr-badges{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.45rem;}
+  .pr-badges .pr-status{margin-bottom:0;}
+  .pr-s-stalled{color:#9a3412;border-color:rgba(234,88,12,.45);background:rgba(234,88,12,.09);}
+  :root[data-theme="dark"] .pr-s-stalled{color:#fdba74;border-color:rgba(251,146,60,.45);background:rgba(251,146,60,.12);}
+  .pr-ev{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));color:var(--text-md);}
+  .pr-ev.is-rti,.pr-ev.is-official{color:#15803d;border-color:rgba(21,128,61,.4);background:rgba(21,128,61,.08);}
+  .pr-ev.is-photo{color:#0369a1;border-color:rgba(3,105,161,.4);background:rgba(3,105,161,.08);}
+  .pr-ev.is-none{color:var(--text-lo);}
+  :root[data-theme="dark"] .pr-ev.is-rti,:root[data-theme="dark"] .pr-ev.is-official{color:#86efac;border-color:rgba(134,239,172,.35);background:rgba(134,239,172,.1);}
+  :root[data-theme="dark"] .pr-ev.is-photo{color:#7dd3fc;border-color:rgba(125,211,252,.35);background:rgba(125,211,252,.1);}
+  .pr-chain{margin-top:.65rem;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,rgba(var(--cream-rgb),.03));font-size:.82rem;line-height:1.45;display:grid;gap:.2rem;}
+  .pr-chain-h{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-lo);margin-bottom:.1rem;}
+  .pr-chain-row{color:var(--text-md);}
+  .pr-chain-row b{color:var(--pk-text);font-weight:600;}
+  .pr-card-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem;align-items:center;}
+  .pr-card-acts .pr-upd{margin-top:0;}
+  .pr-rti{background:transparent;border:1px solid var(--pk-border,var(--border));border-radius:999px;color:var(--text-hi);padding:.35rem .8rem;font-family:var(--mono);font-size:10.5px;cursor:pointer;transition:border-color .15s,color .15s;}
+  .pr-rti:hover{border-color:var(--pk-accent);color:var(--pk-accent);}
+  .pr-rti:focus-visible{outline:3px solid #DC2626;outline-offset:2px;}
   .pr-news{margin-top:.6rem;padding-top:.5rem;border-top:1px dashed var(--pk-border,var(--border));font-size:.84rem;}
   .pr-news a{display:block;color:var(--text-md);margin-top:.25rem;}
   .pr-news a:hover{color:var(--pk-accent);}
@@ -179,6 +198,7 @@
         <button type="button" class="pr-chip" data-status="in_progress" aria-pressed="false" data-t="st_in_progress">In progress</button>
         <button type="button" class="pr-chip" data-status="promised" aria-pressed="false" data-t="st_promised">Nothing shown yet</button>
         <button type="button" class="pr-chip" data-status="broken" aria-pressed="false" data-t="st_broken">Broken</button>
+        <button type="button" class="pr-chip" data-status="stalled" aria-pressed="false" data-t="st_stalled">Stalled (180d+)</button>
       </div>
       <div class="pr-strip" id="pr-strip" hidden></div>
       <ul class="pr-list" id="pr-list"><li class="an-empty" data-t="loading">Loading…</li></ul>
