@@ -1,19 +1,19 @@
 {
- "source": "West Bengal District Who's Who Portals (*.gov.in / ddinajpur.nic.in / kolkatacollectorate.wb.gov.in)",
- "checked": "2026-12-23",
+ "source": "West Bengal District Who's Who & BDO Directories (*.gov.in / *.nic.in)",
+ "checked": "2026-12-24",
  "summary": {
-  "districts_fetched": 21,
+  "districts_fetched": 22,
   "districts_total": 23,
-  "officers_total": 402,
-  "wbcs_tagged": 317,
+  "officers_total": 455,
+  "wbcs_tagged": 345,
   "by_job": {
-   "adm": 86,
-   "bdo": 131,
-   "dm": 20,
+   "adm": 90,
+   "bdo": 175,
+   "dm": 21,
    "dy_magistrate": 37,
    "eo": 1,
    "other": 81,
-   "sdo": 46
+   "sdo": 50
   }
  },
  "districts": {
@@ -265,6 +265,182 @@
      "cadre": "WBCS (Exe.)",
      "phone": "03242-255450",
      "email": "aeozp-bnk@nic.in"
+    },
+    {
+     "name": "Shri Sumanta Bhowmick",
+     "job": "bdo",
+     "designation": "Block Development Officer, Indpur",
+     "cadre": "WBCS (Exe.)",
+     "phone": "8348942366",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Uday Narayan De",
+     "job": "bdo",
+     "designation": "Block Development Officer, Raipur",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9073938589",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Manas Chakraborty",
+     "job": "bdo",
+     "designation": "Block Development Officer, Simlapal",
+     "cadre": "WBCS (Exe.)",
+     "phone": "8373052843",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Smt. Anisha Jash",
+     "job": "bdo",
+     "designation": "Block Development Officer, Ranibandh",
+     "cadre": "WBCS (Exe.)",
+     "phone": "7044204635",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Tirthankar Ghosh",
+     "job": "bdo",
+     "designation": "Block Development Officer, Taldangra",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9073938593",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Pradipta Ghosh",
+     "job": "bdo",
+     "designation": "Block Development Officer, Hirbandh",
+     "cadre": "WBCS (Exe.)",
+     "phone": "8373052839",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Tamal Kanti Sarkar",
+     "job": "bdo",
+     "designation": "Block Development Officer, Sarenga",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9330048645",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Debjit Roy",
+     "job": "bdo",
+     "designation": "Block Development Officer, Khatra",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9474003839",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Nilotpal Chakraborty",
+     "job": "bdo",
+     "designation": "Block Development Officer, Sonamukhi",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9475900080",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Sourendranath Pati",
+     "job": "bdo",
+     "designation": "Block Development Officer, Indas",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9475900083",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Debraj Ghosh",
+     "job": "bdo",
+     "designation": "Block Development Officer, Kotalpur",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9475900076",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Debjyoti Patra",
+     "job": "bdo",
+     "designation": "Block Development Officer, Joypur",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9475900075",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Sri Subhash Biswas",
+     "job": "bdo",
+     "designation": "Block Development Officer, Patrasayer",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9475900082",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Somsankar Mandal",
+     "job": "bdo",
+     "designation": "Block Development Officer, Bishnupur",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9163378024",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Mrinmoyee Chatterjee",
+     "job": "bdo",
+     "designation": "Block Development Officer, G. Ghati",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9748330608",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Md. Mosarraf Hossain",
+     "job": "bdo",
+     "designation": "Block Development Officer, Onda",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9475900064",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Soumalya Ghosh",
+     "job": "bdo",
+     "designation": "Block Development Officer, Saltora",
+     "cadre": "WBCS (Exe.)",
+     "phone": "8373052833",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Kartik Chandra Roy",
+     "job": "bdo",
+     "designation": "Block Development Officer, Barjora",
+     "cadre": "WBCS (Exe.)",
+     "phone": "8373052836",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Anjan Das",
+     "job": "bdo",
+     "designation": "Block Development Officer, Mejhia",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9475900062",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shri Sourab Dhalla",
+     "job": "bdo",
+     "designation": "Block Development Officer, Chhatna",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9475900059",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Shahid Ali",
+     "job": "bdo",
+     "designation": "Block Development Officer, Bankura-II",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9475900058",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
+    },
+    {
+     "name": "Smt. Rituparna Chatterjee",
+     "job": "bdo",
+     "designation": "Block Development Officer, Bankura-I",
+     "cadre": "WBCS (Exe.)",
+     "phone": "9475943854",
+     "sourceUrl": "https://bankura.gov.in/department/block-development-officers/"
     }
    ]
   },
@@ -2190,6 +2366,182 @@
      "cadre": "WBCS (Exe.)",
      "email": "admd-nprg@nic.in",
      "office": "Office of the District Magistrate, North 24 Parganas, Kolkata- 700124"
+    },
+    {
+     "name": "Avijit Roy",
+     "job": "bdo",
+     "designation": "Block Development Officer, Amdanga",
+     "phone": "8336959173",
+     "office": "NH 12, Rafipur, Amdanga, North 24 Parganas, West Bengal 743221",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Abijit Das",
+     "job": "bdo",
+     "designation": "Block Development Officer, Barasat-I",
+     "phone": "9836667322",
+     "office": "BDO Office Rd, Barasat, Bamangachi, Chhota Jagulia, West Bengal 743294",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Sankar Pramanik",
+     "job": "bdo",
+     "designation": "Block Development Officer, Barasat-II",
+     "phone": "8586942959",
+     "office": "Bagband-Saiberia, North 24 Parganas, West Bengal 700128",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Md. Nazmul Arefin Middya",
+     "job": "bdo",
+     "designation": "Block Development Officer, Deganga",
+     "phone": "8336959174",
+     "office": "Berachampa / Debalaya, Deganga, North 24 Parganas, West Bengal 743424",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Subir Kumar Dandapath",
+     "job": "bdo",
+     "designation": "Block Development Officer, Habra-I",
+     "phone": "9073331913",
+     "office": "NH 112, Bokavhoda, Habra, West Bengal 743223",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Soumyadeep Bera",
+     "job": "bdo",
+     "designation": "Block Development Officer, Habra-II",
+     "phone": "8336959171",
+     "office": "Guma Rajibpur Road, Bara Bamonia, Guma, North 24 Parganas, West Bengal 743704",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Sudipta Biswas",
+     "job": "bdo",
+     "designation": "Block Development Officer, Rajarhat",
+     "phone": "8336959172",
+     "office": "Bishnupur Road, Chotto Chandpur, Bishnupur, Rajarhat, Kolkata, West Bengal 700135",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Parimal Kr. Das",
+     "job": "bdo",
+     "designation": "Block Development Officer, Barrackpore-I",
+     "phone": "7439311972/8371816971",
+     "office": "Bhatpara, West Bengal 743126 (Headquarters at Panpur)",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Barnali Mitra",
+     "job": "bdo",
+     "designation": "Block Development Officer, Barrackpore-II",
+     "phone": "8336959189",
+     "office": "17, Barasat Rd, Kushari Abasan, Anandanagar, Natagarh, Barrackpore, West Bengal 700110",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Sarmistha Karmakar",
+     "job": "bdo",
+     "designation": "Block Development Officer, Baduria",
+     "phone": "8336959176",
+     "office": "Berachampa Baduria Rd, Iswarigacha, Baduria, North 24 Parganas, West Bengal 743401",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Samir Kumar Halder",
+     "job": "bdo",
+     "designation": "Block Development Officer, Basirhat-I",
+     "phone": "7584945514",
+     "office": "Itinda Rd, Itinda, Basirhat, North 24 Parganas, West Bengal 743411",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Biplab Basak",
+     "job": "bdo",
+     "designation": "Block Development Officer, Basirhat-II",
+     "phone": "8336959178",
+     "office": "Mathurapur, Kholapota, West Bengal 743428",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Sudeshna Chakraborty",
+     "job": "bdo",
+     "designation": "Block Development Officer, Haroa",
+     "phone": "9800601160",
+     "office": "Piyara, Khasbalanda, Haroa, North 24 Parganas, West Bengal 743425",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Samir Mondal",
+     "job": "bdo",
+     "designation": "Block Development Officer, Hasnabad",
+     "phone": "8336959179",
+     "office": "Hasnabad, Taki, North 24 Parganas, West Bengal 743426",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Debdas Ganguly",
+     "job": "bdo",
+     "designation": "Block Development Officer, Hingalganj",
+     "phone": "8336959182",
+     "office": "Hingalganj Lebukhali Road, Hingalganj, North 24 Parganas, West Bengal 743435",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Mainak Jha",
+     "job": "bdo",
+     "designation": "Block Development Officer, Minakhan",
+     "phone": "6294477923",
+     "office": "Kolkata-Malancha Rd, Kushangra, Minakhan, North 24 Parganas, West Bengal 743425",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Hirak Biswas",
+     "job": "bdo",
+     "designation": "Block Development Officer, Sandeshkhali-I",
+     "phone": "8336959183",
+     "office": "Nazat, North 24 Parganas, West Bengal 743442",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Mudita Bansal",
+     "job": "bdo",
+     "designation": "Block Development Officer, Sandeshkhali-II",
+     "phone": "9733815148",
+     "office": "Sandeshkhali, North 24 Parganas, West Bengal 743446",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Dhruba Jyoti Roy",
+     "job": "bdo",
+     "designation": "Block Development Officer, Swarupnagar",
+     "phone": "8336959175",
+     "office": "Hatalganj, P.O. Banglani, Basirhat, North 24 Parganas, West Bengal 743286",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Akhi Mandal",
+     "job": "bdo",
+     "designation": "Block Development Officer, Bagdah",
+     "phone": "9073331916",
+     "office": "Bagdah New Market, B.D.O Mor, Bagdah, North 24 Parganas, West Bengal 743232",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Ratnesh Gupta",
+     "job": "bdo",
+     "designation": "Block Development Officer, Bongaon",
+     "phone": "8336959186",
+     "office": "Paikpara, Bongaon, North 24 Parganas, West Bengal 743235",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
+    },
+    {
+     "name": "Keya Sarkar",
+     "job": "bdo",
+     "designation": "Block Development Officer, Gaighata",
+     "phone": "8336959187",
+     "office": "BDO Office, NH 35, Chandpara, North 24 Parganas, West Bengal 743245",
+     "sourceUrl": "https://north24parganas.gov.in/administrative-blocks/"
     }
    ]
   },
@@ -2578,6 +2930,92 @@
      "designation": "DMDC",
      "cadre": "WBCS (Exe.)",
      "phone": "9635810621"
+    }
+   ]
+  },
+  "purba-bardhaman": {
+   "sourceUrl": "https://purbabardhaman.nic.in/divisions/district-magistrate-en/",
+   "officers": [
+    {
+     "name": "Smt. Sweta Agarwal",
+     "job": "dm",
+     "designation": "District Magistrate & Collector",
+     "cadre": "IAS",
+     "phone": "0342-2662428",
+     "email": "dm-burd@nic.in",
+     "sourceUrl": "https://purbabardhaman.nic.in/divisions/district-magistrate-en/"
+    },
+    {
+     "name": "Anup Kumar Dutta",
+     "job": "adm",
+     "designation": "Additional District Magistrate (General)",
+     "cadre": "WBCS (Exe.)",
+     "phone": "0342-2662364",
+     "email": "admprbdn.gnl-wb@gov.in",
+     "sourceUrl": "https://purbabardhaman.nic.in/divisions/additional-district-magistrate/"
+    },
+    {
+     "name": "Prateek Singh",
+     "job": "adm",
+     "designation": "Additional District Magistrate (Education & ZP)",
+     "cadre": "IAS",
+     "phone": "0342-2662443",
+     "email": "admprbdn.edu-wb@gov.in",
+     "sourceUrl": "https://purbabardhaman.nic.in/divisions/additional-district-magistrate/"
+    },
+    {
+     "name": "Shri Anirban Chatterjee",
+     "job": "adm",
+     "designation": "Additional District Magistrate (Development)",
+     "cadre": "WBCS (Exe.)",
+     "phone": "0342-2663335",
+     "email": "admdbwn@gmail.com",
+     "sourceUrl": "https://purbabardhaman.nic.in/divisions/additional-district-magistrate/"
+    },
+    {
+     "name": "Malay Ray",
+     "job": "adm",
+     "designation": "Additional District Magistrate (DL & LRO)",
+     "cadre": "WBCS (Exe.)",
+     "phone": "0342-2634085",
+     "email": "dlropurbabardhaman@gmail.com",
+     "sourceUrl": "https://purbabardhaman.nic.in/divisions/additional-district-magistrate/"
+    },
+    {
+     "name": "Shri Loknath Sarkar",
+     "job": "sdo",
+     "designation": "SDO (North)",
+     "cadre": "WBCS (Exe.)",
+     "phone": "0342-2664301",
+     "email": "sdosadarn@gmail.com",
+     "sourceUrl": "https://purbabardhaman.nic.in/divisions/subdivisional-officer/"
+    },
+    {
+     "name": "Smt. Suchetana Das",
+     "job": "sdo",
+     "designation": "SDO (South)",
+     "cadre": "WBCS (Exe.)",
+     "phone": "0342-2662353",
+     "email": "sdobwns@gmail.com",
+     "sourceUrl": "https://purbabardhaman.nic.in/divisions/subdivisional-officer/"
+    },
+    {
+     "name": "Shri Vinayak Kumar",
+     "job": "sdo",
+     "designation": "SDO (Kalna)",
+     "cadre": "IAS",
+     "phone": "03454-255028",
+     "email": "sdokalna@gmail.com",
+     "sourceUrl": "https://purbabardhaman.nic.in/divisions/subdivisional-officer/"
+    },
+    {
+     "name": "Smt. Rina Ghosh",
+     "job": "sdo",
+     "designation": "SDO (Katwa)",
+     "cadre": "WBCS (Exe.)",
+     "phone": "03453-255550",
+     "email": "sdokatwa@gmail.com",
+     "sourceUrl": "https://purbabardhaman.nic.in/divisions/subdivisional-officer/"
     }
    ]
   },

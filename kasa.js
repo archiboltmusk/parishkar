@@ -2228,7 +2228,8 @@ function renderAreaCard(){
         const matchBadge = highlighted ? '<span class="k-wbcs-match">This block</span>' : '';
         const actions = [
           primaryPhone ? `<a class="k-counc-call" href="tel:${esc(telHref)}" aria-label="Call ${esc(o.name)}">Call</a><button type="button" class="k-counc-copy" data-copy-phone="${esc(primaryPhone)}" title="Copy ${esc(primaryPhone)}" aria-label="Copy phone number">Copy</button>` : '',
-          o.email ? `<a class="k-counc-copy" href="mailto:${esc(o.email)}">Email</a>` : ''
+          o.email ? `<a class="k-counc-copy" href="mailto:${esc(o.email)}">Email</a>` : '',
+          (o.sourceUrl && o.sourceUrl !== dObj?.sourceUrl) ? `<a class="k-counc-rowsrc" href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a>` : ''
         ].filter(Boolean).join('');
         const officeLine = o.office ? `<div class="k-wbcs-office">${esc(o.office)}</div>` : '';
         const q = esc([o.name, o.designation, o.cadre, o.job, o.phone, o.email, o.office].filter(Boolean).join(' ').toLowerCase());
