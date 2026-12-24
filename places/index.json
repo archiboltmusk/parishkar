@@ -1,0 +1,110 @@
+{
+  "schema": "parishkar-places-index/v1",
+  "generated": "2026-12-25",
+  "defaultZoomScope": {
+    "street": [
+      14,
+      18
+    ],
+    "city": [
+      11,
+      13
+    ],
+    "district": [
+      7,
+      10
+    ],
+    "stateOrIndia": [
+      4,
+      6
+    ]
+  },
+  "leaderboardGate": {
+    "minReports": 10,
+    "minWards": 3
+  },
+  "hubs": [
+    {
+      "slug": "purulia",
+      "name": "Purulia",
+      "state": "west-bengal",
+      "district": "purulia",
+      "body": "Purulia Municipality",
+      "status": "active",
+      "home": true,
+      "center": [
+        86.3652,
+        23.3322
+      ],
+      "zoom": 13,
+      "bbox": {
+        "min_lat": 23.285,
+        "max_lat": 23.375,
+        "min_lng": 86.31,
+        "max_lng": 86.425
+      },
+      "wardsMapped": 23,
+      "wardsTotal": 23,
+      "blocksTotal": 20,
+      "packFiles": {
+        "officials": "places/wb_officials.json",
+        "councillorsDir": "places/councillors"
+      },
+      "page": "kasa.html?pack=purulia"
+    },
+    {
+      "slug": "kolkata",
+      "name": "Kolkata",
+      "state": "west-bengal",
+      "district": "kolkata",
+      "body": "Kolkata Municipal Corporation",
+      "status": "active",
+      "home": false,
+      "center": [
+        88.3639,
+        22.5726
+      ],
+      "zoom": 11,
+      "bbox": {
+        "min_lat": 22.45,
+        "max_lat": 22.633,
+        "min_lng": 88.242,
+        "max_lng": 88.459
+      },
+      "wardsMapped": 141,
+      "wardsTotal": 144,
+      "complaintUrl": "https://www.kmcgov.in/KMCPortal/ComplaintFormAction.do",
+      "packFiles": {
+        "wardsGeojson": "places/kolkata_wards.geojson",
+        "councillors": "places/kolkata_councillors.json"
+      },
+      "page": "kasa.html?place=kolkata"
+    },
+    {
+      "slug": "bengaluru",
+      "name": "Bengaluru",
+      "state": "karnataka",
+      "district": "bengaluru-urban",
+      "body": "Greater Bengaluru Authority (GBA 2025)",
+      "status": "active",
+      "home": false,
+      "center": [
+        77.5946,
+        12.9716
+      ],
+      "zoom": 10.5,
+      "bbox": {
+        "min_lat": 12.734,
+        "max_lat": 13.173,
+        "min_lng": 77.379,
+        "max_lng": 77.784
+      },
+      "wardsMapped": 369,
+      "wardsTotal": 369,
+      "packFiles": {
+        "wards": "places/bengaluru_gba_2025.json"
+      },
+      "page": "bengaluru.html"
+    }
+  ]
+}

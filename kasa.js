@@ -9039,6 +9039,8 @@ init();
     return `<svg class="k-lb-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Purulia wards ranked by open reports">${paths}${pins}</svg>`;
   }
 
+  const LB_MIN_REPORTS = 10;
+  const LB_MIN_WARDS = 3;
   let lbFilterQuery = '';
   let lbMode = 'all';
   let lastSideTrigger = null;
@@ -9052,7 +9054,10 @@ init();
       document.body.classList.remove('k-side-lb-open');
       titleEl.textContent = `${curName} Wards`;
       subEl.textContent = `Ward rankings for ${curName}`;
-      bodyEl.innerHTML = `<div class="k-sd-card"><div class="k-sd-name">Ward leaderboard not populated for ${esc(curName)} yet</div><div class="k-sd-meta">${esc(curName)}</div><p class="k-sd-desc">Councillor and ward-scorecard rankings are currently live for Purulia. Hover any ward on the ${esc(curName)} map to inspect its number, or report the first civic issue in your ward.</p><div class="k-sd-links"><a href="analytics.html?place=${encodeURIComponent(curSlug)}">${esc(curName)} Analytics</a><a href="kasa.html?pack=purulia">View Purulia pack</a></div></div>`;
+      const localReports = (state.reports || []).filter(r => (r.place || null) === curSlug);
+      const localWards = new Set(localReports.map(r => r.placeWard || r.ward).filter(Boolean)).size;
+      const gatePct = Math.min(100, Math.round((localReports.length / LB_MIN_REPORTS) * 100));
+      bodyEl.innerHTML = `<div class="k-sd-card"><div class="k-sd-name">Ward leaderboard not populated for ${esc(curName)} yet</div><div class="k-sd-meta">${esc(curName)} · ${localReports.length}/${LB_MIN_REPORTS} reports · ${localWards}/${LB_MIN_WARDS} wards to unlock</div><div class="k-lb-bar" style="margin:.55rem 0"><span class="k-lb-bar-fill" style="width:${gatePct}%"></span></div><p class="k-sd-desc">Rankings unlock automatically once ${esc(curName)} reaches ${LB_MIN_REPORTS} verified reports across ${LB_MIN_WARDS} wards—so one test pin never looks like a citywide rank. Hover any ward on the ${esc(curName)} map to inspect it, or pin the first civic issue in your area.</p><div class="k-sd-links"><a href="kasa.html?place=${encodeURIComponent(curSlug)}#report">Report in ${esc(curName)}</a><a href="analytics.html?place=${encodeURIComponent(curSlug)}">${esc(curName)} Analytics</a></div></div>`;
       footEl.innerHTML = `<a class="k-side-cta" href="analytics.html?place=${encodeURIComponent(curSlug)}">Open ${esc(curName)} analytics →</a>`;
       return;
     }
@@ -9083,6 +9088,11 @@ init();
       return q ? base.filter(row => String(row.ward).includes(numQ) || (state.wards[row.ward]?.councillor_name || '').toLowerCase().includes(rawQ)).sort((a, b) => b.open - a.open || a.ward - b.ward) : base;
     };
     const rows = allWards(rawQ);
+    const totalReports = allSorted.reduce((n, r) => n + r.total, 0);
+    const belowGate = !rawQ && totalReports > 0 && (totalReports < LB_MIN_REPORTS || allSorted.length < LB_MIN_WARDS);
+    const gateNote = belowGate
+      ? `<div class="k-sd-card" style="margin-bottom:.65rem"><div class="k-sd-meta">Early data · ${totalReports}/${LB_MIN_REPORTS} reports · ${allSorted.length}/${LB_MIN_WARDS} wards</div><p class="k-sd-desc">Showing local wards in progress. Rankings stabilize once ${LB_MIN_REPORTS} reports span ${LB_MIN_WARDS} wards.</p></div>`
+      : '';
     const listHtml = !rows.length
       ? `<div class="k-sd-card"><p class="k-sd-desc">${rawQ ? 'No ward matches your search.' : lbMode === 'missed' ? 'No missed door-to-door pickup reports on record yet.' : 'Loading live ward report counts from Purulia…'}</p></div>`
       : rows.slice(0, rawQ ? 23 : 10).map(row => {
@@ -9102,7 +9112,7 @@ init();
       <div class="k-lb-left">
         <div class="k-lb-an-link">See more data on <a href="analytics.html">Analytics</a></div>
         <div class="k-lb-kicker">${lbMode === 'missed' ? 'Missed door-to-door pickup' : 'Worst wards by unresolved reports'}</div>
-        <div class="k-lb-list-wrap">${listHtml}</div>
+        <div class="k-lb-list-wrap">${gateNote}${listHtml}</div>
       </div>
       <div class="k-lb-right">
         <div class="k-lb-search-row">
