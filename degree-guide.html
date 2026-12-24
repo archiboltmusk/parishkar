@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Degree &amp; Title Guide — Healthcare Accountability — Parishkar</title>
+<meta name="description" content="Simple multilingual visual guide in English, Bengali, and Hindi explaining MBBS, BDS, BAMS, BHMS, BUMS, BPT, Pharmacy, Nursing titles, common clinic red flags, and 1-click UPIR/IMR checks.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="page-kit.css">
+<link rel="stylesheet" href="site-shell.css">
+<link rel="stylesheet" href="subpages-clean.css">
+<style>
+  .dg-wrap{max-width:1120px;margin:0 auto;padding:28px 18px 88px;color:var(--text-primary,#111827);font-family:var(--pk-font-sans);}
+  .dg-kicker{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-primary,#DC2626);margin:0 0 8px;}
+  .dg-h1{font-size:clamp(1.85rem,3.8vw,2.6rem);line-height:1.12;margin:0 0 10px;font-weight:800;}
+  .dg-sub{font-size:.98rem;color:var(--text-secondary,#374151);margin:0 0 16px;max-width:74ch;line-height:1.58;}
+  .dg-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;}
+  .dg-langs{display:inline-flex;gap:6px;}
+  .dg-chip{border:1px solid var(--border,#D1D5DB);background:var(--bg-surface,#FFFFFF);color:var(--text-primary,#111827);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;}
+  .dg-chip[aria-pressed="true"]{background:var(--accent-primary,#DC2626);border-color:var(--accent-primary,#DC2626);color:#FFFFFF;}
+  .dg-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid var(--border,#D1D5DB);background:var(--bg-surface,#FFFFFF);color:var(--text-primary,#111827);text-decoration:none;}
+  .dg-btn-primary{background:var(--accent-primary,#DC2626);border-color:var(--accent-primary,#DC2626);color:#FFFFFF;}
+  .dg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:13px;margin-bottom:20px;}
+  .dg-card{background:var(--bg-surface,#FFFFFF);border:1px solid var(--border,#D1D5DB);border-radius:15px;padding:16px;}
+  .dg-badge{display:inline-block;padding:3px 9px;border-radius:999px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;font-weight:700;margin-bottom:8px;border:1px solid currentColor;}
+  .dg-b-mod{color:#15803D;background:#F0FDF4;}
+  .dg-b-ayush{color:#1D4ED8;background:#EFF6FF;}
+  .dg-b-allied{color:#B45309;background:#FFFBEB;}
+  .dg-b-warn{color:#B91C1C;background:#FEF2F2;}
+  .dg-card h3{margin:0 0 6px;font-size:1.08rem;font-weight:800;}
+  .dg-card p{margin:0 0 8px;font-size:.88rem;line-height:1.5;color:var(--text-secondary,#374151);}
+  .dg-scope{font-size:12px;padding:8px 10px;border-radius:9px;background:var(--bg-canvas,#FAFAF7);border:1px solid var(--border,#D1D5DB);line-height:1.45;}
+  .dg-section{background:var(--bg-surface,#FFFFFF);border:1px solid var(--border,#D1D5DB);border-radius:16px;padding:18px 20px;margin-bottom:16px;}
+  .dg-section h2{margin:0 0 10px;font-size:1.2rem;font-weight:800;}
+  .dg-flags{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;}
+  .dg-flag{background:#FEF2F2;border:1px solid #FCA5A5;color:#7F1D1D;border-radius:11px;padding:11px 12px;font-size:13px;line-height:1.45;}
+  [data-theme="dark"] .dg-card,[data-theme="dark"] .dg-section,[data-theme="dark"] .dg-btn,[data-theme="dark"] .dg-chip{background:#141923;border-color:rgba(255,255,255,.14);color:#F1F5F9;}
+  [data-theme="dark"] .dg-scope{background:#0D1117;border-color:rgba(255,255,255,.12);color:#E2E8F0;}
+  [data-theme="dark"] .dg-flag{background:rgba(127,29,29,.25);border-color:rgba(252,165,165,.35);color:#FEE2E2;}
+  [data-theme="dark"] .dg-b-mod{background:rgba(21,128,61,.2);color:#86EFAC;}
+  [data-theme="dark"] .dg-b-ayush{background:rgba(29,78,216,.2);color:#93C5FD;}
+  [data-theme="dark"] .dg-b-allied{background:rgba(180,83,9,.2);color:#FCD34D;}
+  [data-theme="dark"] .dg-b-warn{background:rgba(185,28,28,.2);color:#FCA5A5;}
+  [data-theme="dark"] .dg-btn-primary,[data-theme="dark"] .dg-chip[aria-pressed="true"]{background:#ef4444;border-color:#ef4444;color:#090D16;}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Degree &amp; Title Guide — Healthcare Accountability — Parishkar">
+<meta property="og:description" content="Understand MBBS, BDS, BAMS, BHMS, BUMS, BPT, Pharmacy, and Nursing scopes in English, Bengali, and Hindi before visiting or reporting a clinic.">
+</head>
+<body>
+<main id="main-content" class="dg-wrap">
+  <header>
+    <p class="dg-kicker">PARISHKAR · LEARN · EN / বাংলা / हिन्दी</p>
+    <h1 class="dg-h1" id="dgTitle">Medical Degree &amp; Title Guide</h1>
+    <p class="dg-sub" id="dgSub">Know what each common signboard abbreviation means, what treatments are inside its legal scope, and how to verify a registration number in 30 seconds.</p>
+  </header>
+
+  <div class="dg-top">
+    <div class="dg-langs" role="group" aria-label="Language">
+      <button type="button" class="dg-chip" data-dlang="en" aria-pressed="true">English</button>
+      <button type="button" class="dg-chip" data-dlang="bn" aria-pressed="false">বাংলা</button>
+      <button type="button" class="dg-chip" data-dlang="hi" aria-pressed="false">हिन्दी</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <a class="dg-btn" href="https://upir.nmc.org.in/search-doctor" target="_blank" rel="noopener noreferrer">UPIR Check ↗</a>
+      <a class="dg-btn" href="https://nmc.org.in/information-desk/indian-medical-register" target="_blank" rel="noopener noreferrer">IMR ↗</a>
+      <a class="dg-btn dg-btn-primary" href="health-check.html" id="dgReportCta">Check &amp; Report a Clinic →</a>
+    </div>
+  </div>
+
+  <div id="dgCards" class="dg-grid"></div>
+
+  <section class="dg-section" aria-labelledby="dgFlagsHeading">
+    <h2 id="dgFlagsHeading">Common Red Flags to Check Before Taking Treatment</h2>
+    <div id="dgFlags" class="dg-flags"></div>
+  </section>
+</main>
+
+<script src="site-shell.js" defer></script>
+<script>
+(function () {
+  var COPY = {
+    en: {
+      title: 'Medical Degree & Title Guide',
+      sub: 'Know what each common signboard abbreviation means, what treatments are inside its legal scope, and how to verify a registration number in 30 seconds.',
+      cta: 'Check & Report a Clinic →',
+      flagsHeading: 'Common Red Flags to Check Before Taking Treatment',
+      flags: [
+        'No council registration number displayed on the signboard or prescription slip.',
+        'Handing out loose, unlabelled pills or mixed powders without a printed medicine name.',
+        'Recommending IV drips ("saline") routinely for simple viral fever, cold, or mild fatigue.',
+        'Claiming "100% guaranteed cure" for cancer, diabetes, kidney failure, or infertility.',
+        'Dispensing Schedule H, H1, or X prescription drugs directly without a valid doctor’s prescription.',
+        'Using "Dr." on social media ads or clinic boards without mentioning the actual degree and council.'
+      ],
+      cards: [
+        { cls: 'dg-b-mod', tag: 'MODERN MEDICINE', name: 'MBBS / MD / MS / DM / MCh', desc: 'Bachelor of Medicine & Surgery (and postgraduate specializations) regulated by NMC / State Medical Councils.', scope: 'Legal scope: Modern allopathic diagnosis, surgery, and prescribing Schedule H/H1/X medicines.' },
+        { cls: 'dg-b-mod', tag: 'DENTAL', name: 'BDS / MDS', desc: 'Bachelor / Master of Dental Surgery regulated by the Dental Council of India / State Dental Councils.', scope: 'Legal scope: Dental and oral conditions. Cannot independently practice general internal medicine.' },
+        { cls: 'dg-b-ayush', tag: 'AYUSH', name: 'BAMS (Ayurveda)', desc: 'Bachelor of Ayurvedic Medicine and Surgery regulated by NCISM / State Ayurveda Councils.', scope: 'Legal scope: Ayurvedic practice under respective state rules; verify state authorization before modern allopathic prescriptions.' },
+        { cls: 'dg-b-ayush', tag: 'AYUSH', name: 'BHMS (Homeopathy)', desc: 'Bachelor of Homeopathic Medicine and Surgery regulated by NCH / State Homeopathy Councils.', scope: 'Legal scope: Homeopathic practice. Cannot perform modern allopathic surgery or independent emergency ICU care.' },
+        { cls: 'dg-b-ayush', tag: 'AYUSH', name: 'BUMS (Unani)', desc: 'Bachelor of Unani Medicine and Surgery regulated by NCISM / State Unani Boards.', scope: 'Legal scope: Unani system of medicine under respective state council registration.' },
+        { cls: 'dg-b-allied', tag: 'PHYSIOTHERAPY', name: 'BPT / MPT', desc: 'Bachelor / Master of Physiotherapy (allied rehabilitation professional).', scope: 'Legal scope: Physical therapy, mobility & rehab. Does not grant authority to prescribe Schedule H/H1/X drugs.' },
+        { cls: 'dg-b-allied', tag: 'PHARMACY', name: 'D.Pharm / B.Pharm', desc: 'Diploma / Bachelor in Pharmacy regulated by the Pharmacy Council of India.', scope: 'Legal scope: Dispensing medicines against a valid prescription and counselling. Cannot diagnose or prescribe.' },
+        { cls: 'dg-b-allied', tag: 'NURSING', name: 'GNM / B.Sc Nursing', desc: 'Registered Nurse / Midwife regulated by Nursing Councils.', scope: 'Legal scope: Nursing care, administering prescribed injections/IVs under doctor’s orders.' },
+        { cls: 'dg-b-warn', tag: 'VERIFY CAREFULLY', name: 'No Reg # / Informal Titles', desc: 'Signboards listing only "RMP", "Doctor", or short unrecognised certificates without a State/National Council number.', scope: 'Action: Check UPIR/IMR first; if unverified, request statutory verification via CMOH/DM using Check & Report.' }
+      ]
+    },
+    bn: {
+      title: 'চিকিৎসা ডিগ্রি ও পদবি নির্দেশিকা',
+      sub: 'সাইনবোর্ডে লেখা সাধারণ ডিগ্রির অর্থ, আইনি চিকিৎসার পরিধি এবং ৩০ সেকেন্ডে রেজিস্ট্রেশন নম্বর যাচাইয়ের সহজ নিয়ম জানুন।',
+      cta: 'ক্লিনিক যাচাই ও রিপোর্ট করুন →',
+      flagsHeading: 'চিকিৎসা নেওয়ার আগে যে সতর্কতা চিহ্নগুলো দেখবেন',
+      flags: [
+        'সাইনবোর্ড বা প্রেসক্রিপশনে কোনো কাউন্সিল রেজিস্ট্রেশন নম্বর না থাকা।',
+        'ওষুধের নাম ছাড়া খোলা, লেবেলবিহীন ট্যাবলেট বা মিশ্র গুঁড়ো দেওয়া।',
+        'সাধারণ জ্বর, সর্দি বা দুর্বলতার জন্য অকারণে স্যালাইন / IV ড্রিপ দেওয়া।',
+        'ক্যান্সার, ডায়াবেটিস বা কিডনি রোগে "১০০% নিশ্চিত আরোগ্য" দাবি করা।',
+        'বৈধ প্রেসক্রিপশন ছাড়া Schedule H, H1 বা X ওষুধ বিক্রি বা দেওয়া।',
+        'ডিগ্রি ও কাউন্সিল নম্বর না লিখে শুধু "Dr." ব্যবহার করে অনলাইন বিজ্ঞাপন দেওয়া।'
+      ],
+      cards: [
+        { cls: 'dg-b-mod', tag: 'আধুনিক চিকিৎসা', name: 'MBBS / MD / MS / DM / MCh', desc: 'NMC ও রাজ্য মেডিকেল কাউন্সিল দ্বারা নিয়ন্ত্রিত আধুনিক অ্যালোপ্যাথিক চিকিৎসা ডিগ্রি।', scope: 'আইনি পরিধি: আধুনিক রোগ নির্ণয়, অস্ত্রোপচার এবং Schedule H/H1/X ওষুধ লেখার অধিকার।' },
+        { cls: 'dg-b-mod', tag: 'দাঁতের চিকিৎসা', name: 'BDS / MDS', desc: 'ডেন্টাল কাউন্সিল দ্বারা নিয়ন্ত্রিত দন্ত ও মুখগহ্বর চিকিৎসা ডিগ্রি।', scope: 'আইনি পরিধি: দাঁত ও মুখের চিকিৎসা; সাধারণ ইন্টারনাল মেডিসিন প্র্যাকটিস নয়।' },
+        { cls: 'dg-b-ayush', tag: 'আয়ুষ', name: 'BAMS (আয়ুর্বেদ)', desc: 'NCISM / রাজ্য আয়ুর্বেদ কাউন্সিল দ্বারা নিয়ন্ত্রিত ডিগ্রি।', scope: 'আইনি পরিধি: সংশ্লিষ্ট রাজ্যের নিয়ম অনুযায়ী আয়ুর্বেদ চিকিৎসা।' },
+        { cls: 'dg-b-ayush', tag: 'আয়ুষ', name: 'BHMS (হোমিওপ্যাথি)', desc: 'NCH / রাজ্য হোমিওপ্যাথি কাউন্সিল দ্বারা নিয়ন্ত্রিত ডিগ্রি।', scope: 'আইনি পরিধি: হোমিওপ্যাথিক চিকিৎসা; আধুনিক অস্ত্রোপচার নয়।' },
+        { cls: 'dg-b-ayush', tag: 'আয়ুষ', name: 'BUMS (ইউনানি)', desc: 'NCISM / রাজ্য ইউনানি বোর্ড দ্বারা নিয়ন্ত্রিত ডিগ্রি।', scope: 'আইনি পরিধি: সংশ্লিষ্ট রাজ্যের নিবন্ধন অনুযায়ী ইউনানি চিকিৎসা।' },
+        { cls: 'dg-b-allied', tag: 'ফিজিওথেরাপি', name: 'BPT / MPT', desc: 'শারীরিক পুনর্বাসন ও ফিজিওথেরাপি পেশাদার।', scope: 'আইনি পরিধি: ফিজিওথেরাপি ও ব্যায়াম পুনর্বাসন; ওষুধ লেখার অধিকার নেই।' },
+        { cls: 'dg-b-allied', tag: 'ফার্মেসি', name: 'D.Pharm / B.Pharm', desc: 'ফার্মেসি কাউন্সিল অফ ইন্ডিয়া দ্বারা নিয়ন্ত্রিত।', scope: 'আইনি পরিধি: বৈধ প্রেসক্রিপশন অনুযায়ী ওষুধ সরবরাহ; রোগ নির্ণয় বা প্রেসক্রাইব করা নয়।' },
+        { cls: 'dg-b-allied', tag: 'নার্সিং', name: 'GNM / B.Sc Nursing', desc: 'নার্সিং কাউন্সিল নিবন্ধিত নার্স / মিডওয়াইফ।', scope: 'আইনি পরিধি: চিকিৎসকের নির্দেশে নার্সিং সেবা ও ইনজেকশন/স্যালাইন দেওয়া।' },
+        { cls: 'dg-b-warn', tag: 'সতর্কতার সাথে যাচাই', name: 'রেজিস্ট্রেশন নম্বরহীন সাইনবোর্ড', desc: 'কাউন্সিল নম্বর ছাড়া শুধু "RMP" বা অননুমোদিত সার্টিফিকেট লেখা।', scope: 'করণীয়: আগে UPIR/IMR যাচাই করুন; না মিললে CMOH/DM-এর কাছে যাচাইয়ের আবেদন করুন।' }
+      ]
+    },
+    hi: {
+      title: 'मेडिकल डिग्री व पदवी मार्गदर्शिका',
+      sub: 'साइनबोर्ड पर लिखी आम डिग्रियों का अर्थ, उनका कानूनी दायरा और 30 सेकंड में रजिस्ट्रेशन नंबर जाँचने का आसान तरीका जानें।',
+      cta: 'क्लिनिक जाँचें व रिपोर्ट करें →',
+      flagsHeading: 'इलाज लेने से पहले ये चेतावनी संकेत ज़रूर देखें',
+      flags: [
+        'साइनबोर्ड या पर्चे पर किसी मेडिकल काउंसिल का रजिस्ट्रेशन नंबर न होना।',
+        'बिना नाम/लेबल वाली खुली गोलियाँ या पुड़िया देना।',
+        'सामान्य बुखार या सर्दी-ज़ुकाम में बेवजह IV ड्रिप (सलाइन) लगाना।',
+        'कैंसर, डायबिटीज़ या किडनी रोग में "100% पक्के इलाज" का दावा करना।',
+        'वैध पर्चे के बिना Schedule H, H1 या X दवाएँ देना या बेचना।',
+        'असली डिग्री व काउंसिल बताए बिना सोशल मीडिया पर "Dr." लिखकर विज्ञापन करना।'
+      ],
+      cards: [
+        { cls: 'dg-b-mod', tag: 'आधुनिक चिकित्सा', name: 'MBBS / MD / MS / DM / MCh', desc: 'NMC और राज्य मेडिकल काउंसिल द्वारा नियंत्रित आधुनिक एलोपैथिक डिग्री।', scope: 'कानूनी दायरा: निदान, सर्जरी और Schedule H/H1/X दवाएँ लिखने का अधिकार।' },
+        { cls: 'dg-b-mod', tag: 'दंत चिकित्सा', name: 'BDS / MDS', desc: 'डेंटल काउंसिल द्वारा नियंत्रित दंत व मुख रोग विशेषज्ञ डिग्री।', scope: 'कानूनी दायरा: दाँत और मुँह से जुड़ी बीमारियाँ; सामान्य इंटरनल मेडिसिन नहीं।' },
+        { cls: 'dg-b-ayush', tag: 'आयुष', name: 'BAMS (आयुर्वेद)', desc: 'NCISM / राज्य आयुर्वेद काउंसिल द्वारा नियंत्रित डिग्री।', scope: 'कानूनी दायरा: संबंधित राज्य के नियमों के तहत आयुर्वेदिक चिकित्सा।' },
+        { cls: 'dg-b-ayush', tag: 'आयुष', name: 'BHMS (होम्योपैथी)', desc: 'NCH / राज्य होम्योपैथी काउंसिल द्वारा नियंत्रित डिग्री।', scope: 'कानूनी दायरा: होम्योपैथिक चिकित्सा; आधुनिक सर्जरी नहीं।' },
+        { cls: 'dg-b-ayush', tag: 'आयुष', name: 'BUMS (यूनानी)', desc: 'NCISM / राज्य यूनानी बोर्ड द्वारा नियंत्रित डिग्री।', scope: 'कानूनी दायरा: राज्य पंजीकरण के अनुसार यूनानी चिकित्सा।' },
+        { cls: 'dg-b-allied', tag: 'फिज़ियोथेरेपी', name: 'BPT / MPT', desc: 'भौतिक चिकित्सा व पुनर्वास (रिहैबिलिटेशन) पेशेवर।', scope: 'कानूनी दायरा: फिज़ियोथेरेपी और रिहैब; दवाएँ लिखने का अधिकार नहीं।' },
+        { cls: 'dg-b-allied', tag: 'फार्मेसी', name: 'D.Pharm / B.Pharm', desc: 'फार्मेसी काउंसिल ऑफ इंडिया द्वारा नियंत्रित।', scope: 'कानूनी दायरा: वैध पर्चे पर दवा देना; रोग निदान या दवा लिखना नहीं।' },
+        { cls: 'dg-b-allied', tag: 'नर्सिंग', name: 'GNM / B.Sc Nursing', desc: 'नर्सिंग काउंसिल पंजीकृत नर्स / मिडवाइफ।', scope: 'कानूनी दायरा: डॉक्टर के निर्देश पर नर्सिंग सेवा व इंजेक्शन/ड्रिप लगाना।' },
+        { cls: 'dg-b-warn', tag: 'ध्यान से जाँचें', name: 'बिना रजिस्ट्रेशन नंबर वाले बोर्ड', desc: 'काउंसिल नंबर के बिना केवल "RMP" या अपंजीकृत प्रमाणपत्र दिखाना।', scope: 'क्या करें: पहले UPIR/IMR जाँचें; न मिलने पर CMOH/DM से वैधानिक जाँच का अनुरोध करें।' }
+      ]
+    }
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function render(lang) {
+    var d = COPY[lang] || COPY.en;
+    document.getElementById('dgTitle').textContent = d.title;
+    document.getElementById('dgSub').textContent = d.sub;
+    document.getElementById('dgReportCta').textContent = d.cta;
+    document.getElementById('dgFlagsHeading').textContent = d.flagsHeading;
+    document.getElementById('dgCards').innerHTML = d.cards.map(function (c) {
+      return '<article class="dg-card">' +
+        '<span class="dg-badge ' + esc(c.cls) + '">' + esc(c.tag) + '</span>' +
+        '<h3>' + esc(c.name) + '</h3>' +
+        '<p>' + esc(c.desc) + '</p>' +
+        '<div class="dg-scope">' + esc(c.scope) + '</div>' +
+      '</article>';
+    }).join('');
+    document.getElementById('dgFlags').innerHTML = d.flags.map(function (f) {
+      return '<div class="dg-flag">• ' + esc(f) + '</div>';
+    }).join('');
+    document.querySelectorAll('[data-dlang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-dlang') === lang));
+    });
+    try { localStorage.setItem('kasa_lang', lang); } catch (_) {}
+  }
+
+  document.querySelectorAll('[data-dlang]').forEach(function (btn) {
+    btn.addEventListener('click', function () { render(btn.getAttribute('data-dlang')); });
+  });
+  var init = 'en';
+  try { var sv = localStorage.getItem('kasa_lang'); if (sv && COPY[sv]) init = sv; } catch (_) {}
+  render(init);
+})();
+</script>
+</body>
+</html>

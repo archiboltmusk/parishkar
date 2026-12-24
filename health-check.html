@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check &amp; Report a Clinic / Practitioner — Parishkar</title>
+<meta name="description" content="Verify practitioner registration on UPIR/IMR, scrub EXIF/patient details locally, and generate a factual statutory complaint letter for CMOH, State Medical Council, Drug Inspector, or ASCI/Cyber Cell.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="page-kit.css">
+<link rel="stylesheet" href="site-shell.css">
+<link rel="stylesheet" href="subpages-clean.css">
+<style>
+  .hc-wrap{max-width:1160px;margin:0 auto;padding:28px 18px 88px;color:var(--text-primary,#111827);font-family:var(--pk-font-sans);}
+  .hc-kicker{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-primary,#DC2626);margin:0 0 8px;}
+  .hc-h1{font-size:clamp(1.85rem,3.8vw,2.6rem);line-height:1.12;margin:0 0 10px;font-weight:800;}
+  .hc-sub{font-size:.98rem;color:var(--text-secondary,#374151);margin:0 0 18px;max-width:74ch;line-height:1.58;}
+  .hc-card{background:var(--bg-surface,#FFFFFF);border:1px solid var(--border,#D1D5DB);border-radius:16px;padding:18px 20px;margin-bottom:16px;}
+  .hc-shield{border-left:4px solid var(--accent-primary,#DC2626);}
+  .hc-card h2{margin:0 0 6px;font-size:1.18rem;font-weight:800;}
+  .hc-muted{font-size:.86rem;color:var(--text-secondary,#374151);line-height:1.55;margin:0 0 10px;}
+  .hc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:16px;align-items:start;}
+  @media(max-width:900px){.hc-grid{grid-template-columns:1fr;}}
+  .hc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
+  .hc-field{display:flex;flex-direction:column;gap:4px;}
+  .hc-field.is-wide{grid-column:1 / -1;}
+  .hc-field label{font-size:11.5px;font-weight:700;color:var(--text-secondary,#374151);}
+  .hc-input,.hc-select,.hc-textarea{border:1px solid var(--border,#D1D5DB);border-radius:9px;padding:8px 11px;font-size:13.5px;background:var(--bg-canvas,#FAFAF7);color:var(--text-primary,#111827);font-family:inherit;box-sizing:border-box;}
+  .hc-textarea{min-height:76px;resize:vertical;}
+  .hc-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:7px;margin-top:4px;}
+  .hc-check{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.4;background:var(--bg-canvas,#FAFAF7);border:1px solid var(--border,#D1D5DB);border-radius:9px;padding:7px 9px;cursor:pointer;}
+  .hc-check input{margin-top:2px;accent-color:#DC2626;}
+  .hc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;}
+  .hc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;border:1px solid var(--border,#D1D5DB);background:var(--bg-surface,#FFFFFF);color:var(--text-primary,#111827);text-decoration:none;}
+  .hc-btn-primary{background:var(--accent-primary,#DC2626);border-color:var(--accent-primary,#DC2626);color:#FFFFFF;}
+  .hc-route{border-radius:12px;padding:12px 14px;background:#EFF6FF;border:1px solid #93C5FD;color:#1E3A8A;font-size:12.5px;margin-bottom:12px;}
+  .hc-ok{border-radius:12px;padding:10px 12px;background:#F0FDF4;border:1px solid #86EFAC;color:#14532D;font-size:12px;margin-top:8px;}
+  .hc-pre{white-space:pre-wrap;background:var(--bg-canvas,#FAFAF7);border:1px solid var(--border,#D1D5DB);border-radius:10px;padding:13px;font-size:12px;line-height:1.5;margin:0;font-family:inherit;max-height:420px;overflow-y:auto;}
+  .hc-tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--border,#D1D5DB);margin-bottom:10px;}
+  .hc-tab{border:0;border-bottom:2px solid transparent;background:transparent;padding:8px 11px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--text-secondary,#374151);}
+  .hc-tab[aria-selected="true"]{border-bottom-color:var(--accent-primary,#DC2626);color:var(--accent-primary,#DC2626);}
+  .hc-hidden{display:none!important;}
+  .hc-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px;}
+  .hc-step{background:var(--bg-canvas,#FAFAF7);border:1px solid var(--border,#D1D5DB);border-radius:12px;padding:12px;}
+  .hc-step strong{display:block;font-size:13px;margin-bottom:4px;}
+  .hc-log-item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border,#D1D5DB);border-radius:10px;background:var(--bg-canvas,#FAFAF7);font-size:12.5px;}
+  .hc-toast{position:fixed;bottom:20px;right:20px;z-index:10000;background:#111827;color:#FFFFFF;padding:10px 14px;border-radius:10px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;}
+  .hc-toast.show{opacity:1;}
+  [data-theme="dark"] .hc-card,[data-theme="dark"] .hc-btn{background:#141923;border-color:rgba(255,255,255,.14);color:#F1F5F9;}
+  [data-theme="dark"] .hc-input,[data-theme="dark"] .hc-select,[data-theme="dark"] .hc-textarea,[data-theme="dark"] .hc-pre,[data-theme="dark"] .hc-step,[data-theme="dark"] .hc-check,[data-theme="dark"] .hc-log-item{background:#0D1117;border-color:rgba(255,255,255,.12);color:#F1F5F9;}
+  [data-theme="dark"] .hc-route{background:rgba(30,58,138,.25);border-color:rgba(147,197,253,.4);color:#DBEAFE;}
+  [data-theme="dark"] .hc-ok{background:rgba(20,83,45,.25);border-color:rgba(134,239,172,.35);color:#DCFCE7;}
+  [data-theme="dark"] .hc-btn-primary{background:#ef4444;border-color:#ef4444;color:#090D16;}
+  @media print{.no-print{display:none!important;}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Check &amp; Report a Clinic / Practitioner — Parishkar">
+<meta property="og:description" content="Verify practitioner credentials, scrub EXIF and patient details locally, and generate factual statutory complaints for CMOH, State Medical Council, Drug Control, or Cyber Cell.">
+</head>
+<body>
+<main id="main-content" class="hc-wrap">
+  <header>
+    <p class="hc-kicker">PARISHKAR · HEALTHCARE ACCOUNTABILITY TRACK</p>
+    <h1 class="hc-h1">Check &amp; Report a Clinic / Practitioner</h1>
+    <p class="hc-sub">Verify registration numbers against official registries before reporting, strip EXIF/GPS metadata from evidence photos locally, and generate a factual, statutory complaint letter addressed to the exact authority with jurisdiction — plus a 30-day Section 6(1) RTI follow-up.</p>
+  </header>
+
+  <section class="hc-card hc-shield" aria-label="Legal and privacy safeguards">
+    <h2>Privacy &amp; Defamation-Safe Verification Rules (DPDP Act 2023 Aligned)</h2>
+    <p class="hc-muted" style="margin:0;"><strong>No unverified public pins.</strong> Entries on this page are stored <strong>only in your browser</strong> (<code>parishkar_health_intake_v1</code>) — nothing is auto-published publicly. Use strictly factual wording (e.g., <em>"Registration number not found on signboard / UPIR; requesting statutory verification"</em>) rather than accusations, and blur patient names, phone numbers, and personal diagnoses on any prescription photo before uploading.</p>
+  </section>
+
+  <section class="hc-card" aria-labelledby="verifyStepHeading">
+    <h2 id="verifyStepHeading">Step 1 · Verify Registration &amp; Titles First</h2>
+    <p class="hc-muted">Always check the signboard or prescription slip against official medical registers before filing a complaint.</p>
+    <div class="hc-steps">
+      <div class="hc-step">
+        <strong>1. Check NMC UPIR / IMR</strong>
+        <p class="hc-muted" style="margin:0 0 8px;">Search by practitioner name, State Medical Council, or registration number.</p>
+        <div class="hc-actions" style="margin:0;">
+          <a class="hc-btn hc-btn-primary" href="https://upir.nmc.org.in/search-doctor" target="_blank" rel="noopener noreferrer">Open UPIR ↗</a>
+          <a class="hc-btn" href="https://nmc.org.in/information-desk/indian-medical-register" target="_blank" rel="noopener noreferrer">IMR ↗</a>
+        </div>
+      </div>
+      <div class="hc-step">
+        <strong>2. Understand Titles (EN / BN / HI)</strong>
+        <p class="hc-muted" style="margin:0 0 8px;">Compare MBBS vs BPT, BAMS, BHMS, BUMS, BDS, and Pharmacy scopes before escalating.</p>
+        <a class="hc-btn" href="degree-guide.html">Open Degree &amp; Title Guide →</a>
+      </div>
+      <div class="hc-step">
+        <strong>3. Check State Directory &amp; Desks</strong>
+        <p class="hc-muted" style="margin:0 0 8px;">Need local CMOH, DM, SPIO/PIO, or escalation contacts for your district?</p>
+        <a class="hc-btn" href="offices.html">Open Offices &amp; PIO Directory →</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="hc-grid">
+    <section class="hc-card" aria-labelledby="intakeHeading">
+      <h2 id="intakeHeading">Step 2 · Build Factual Evidence Packet (Local Only)</h2>
+      <form id="hcForm" class="hc-form">
+        <div class="hc-field is-wide">
+          <label for="hcIssue">Statutory Category (Auto-Routes Authority)</label>
+          <select id="hcIssue" class="hc-select" required>
+            <option value="unregistered">Unregistered clinic / registration number not verifiable on UPIR/IMR</option>
+            <option value="scope_misconduct">Registered practitioner — suspected outside-scope practice or misconduct</option>
+            <option value="schedule_drugs">Illegal dispensing / sale of Schedule H, H1, or X drugs without prescription</option>
+            <option value="misleading_ad">Misleading online ad / social media "Dr." claim / guaranteed-cure claim</option>
+          </select>
+        </div>
+        <div class="hc-field">
+          <label for="hcState">State / UT</label>
+          <input id="hcState" type="text" class="hc-input" value="West Bengal" required>
+        </div>
+        <div class="hc-field">
+          <label for="hcDistrict">District / Block / Ward</label>
+          <input id="hcDistrict" type="text" class="hc-input" placeholder="e.g. Ward 5 / Block name" required>
+        </div>
+        <div class="hc-field">
+          <label for="hcClinic">Clinic / Establishment Label (optional)</label>
+          <input id="hcClinic" type="text" class="hc-input" placeholder="Signboard text (no patient names)">
+        </div>
+        <div class="hc-field">
+          <label for="hcRegNo">Registration # on Signboard / Slip</label>
+          <input id="hcRegNo" type="text" class="hc-input" placeholder="e.g. Not displayed / SMC-XXXXX">
+        </div>
+        <div class="hc-field">
+          <label for="hcDate">Date Observed</label>
+          <input id="hcDate" type="date" class="hc-input" required>
+        </div>
+        <div class="hc-field">
+          <label for="hcUpirStatus">UPIR / IMR Lookup Status</label>
+          <select id="hcUpirStatus" class="hc-select">
+            <option value="No registration number displayed on signboard or slip">No registration number displayed</option>
+            <option value="Registration number entered on UPIR/IMR returned no match">Number not found on UPIR / IMR</option>
+            <option value="Verified on register — reporting suspected scope/conduct concern">Verified — scope or conduct concern</option>
+            <option value="Not yet checked">Not yet checked</option>
+          </select>
+        </div>
+        <div class="hc-field is-wide">
+          <label>Evidence Checklist (tick what you have captured)</label>
+          <div class="hc-checks">
+            <label class="hc-check"><input type="checkbox" value="Clinic signboard photo (clear exterior)"><span>Clinic signboard photo</span></label>
+            <label class="hc-check"><input type="checkbox" value="Prescription slip (patient name, phone &amp; diagnosis blurred)"><span>Redacted prescription slip</span></label>
+            <label class="hc-check"><input type="checkbox" value="Loose / unlabelled pills or IV drip photo"><span>Loose pills / IV drip photo</span></label>
+            <label class="hc-check"><input type="checkbox" value="Cash bill / fee receipt (personal details redacted)"><span>Bill / fee receipt</span></label>
+            <label class="hc-check"><input type="checkbox" value="Online ad / social media screenshot with URL &amp; date"><span>Ad / social media screenshot</span></label>
+            <label class="hc-check"><input type="checkbox" value="UPIR / IMR search screenshot showing result"><span>UPIR / IMR check screenshot</span></label>
+          </div>
+        </div>
+        <div class="hc-field is-wide">
+          <label for="hcFacts">Observable Facts Only (auto-scrubs phone, email, ID, PAN, plate)</label>
+          <textarea id="hcFacts" class="hc-textarea" maxlength="700" placeholder="Example: Signboard lists 'General Physician' with no council registration number visible. Checked UPIR on date above with no matching entry. Requesting statutory verification by the competent authority."></textarea>
+          <div id="hcLint" style="font-size:12px;"></div>
+        </div>
+        <div class="hc-field is-wide no-print">
+          <label for="hcPhoto">Optional Photo Preview (Auto-Strips EXIF / GPS Locally)</label>
+          <input id="hcPhoto" type="file" accept="image/*" class="hc-input">
+          <div id="hcPhotoWrap" class="hc-hidden" style="margin-top:8px;text-align:center;">
+            <img id="hcPhotoPreview" alt="EXIF-scrubbed evidence preview" style="max-height:170px;max-width:100%;border-radius:8px;border:1px solid var(--border,#D1D5DB);">
+            <div id="hcPhotoStats" style="font-size:11.5px;margin-top:4px;font-family:'JetBrains Mono',ui-monospace,monospace;"></div>
+            <button type="button" id="hcDownloadPhoto" class="hc-btn" style="margin-top:6px;">Download Scrubbed JPEG</button>
+          </div>
+        </div>
+        <div class="hc-actions is-wide no-print">
+          <button type="submit" class="hc-btn hc-btn-primary">Save to Private Local Queue</button>
+          <span style="font-size:11.5px;color:var(--text-secondary,#374151);">Never auto-published.</span>
+        </div>
+      </form>
+    </section>
+
+    <section class="hc-card" aria-labelledby="outputHeading">
+      <h2 id="outputHeading">Step 3 · Statutory Routing &amp; Ready-to-File Letters</h2>
+      <div id="hcRouteBox" class="hc-route"></div>
+      <div class="hc-tabs no-print" role="tablist" aria-label="Letter type">
+        <button type="button" class="hc-tab" role="tab" data-htab="complaint" aria-selected="true">Complaint Letter</button>
+        <button type="button" class="hc-tab" role="tab" data-htab="rti" aria-selected="false">30-Day RTI Follow-Up</button>
+        <button type="button" class="hc-tab" role="tab" data-htab="queue" aria-selected="false">Private Queue (<span id="hcQueueCount">0</span>)</button>
+      </div>
+
+      <div id="hc-panel-complaint">
+        <div class="hc-actions no-print" style="margin:0 0 8px;">
+          <button type="button" id="hcCopyComplaint" class="hc-btn hc-btn-primary">Copy Letter</button>
+          <button type="button" id="hcDownloadComplaint" class="hc-btn">Download .txt</button>
+          <button type="button" id="hcPrintBtn" class="hc-btn">Print / PDF</button>
+        </div>
+        <pre id="hcComplaintOut" class="hc-pre"></pre>
+      </div>
+
+      <div id="hc-panel-rti" class="hc-hidden">
+        <p class="hc-muted" style="margin:0 0 8px;">Use this Section 6(1) RTI if the authority does not acknowledge or act within 30 days (enclose ₹10 IPO/DD or online fee; BPL exempt).</p>
+        <div class="hc-actions no-print" style="margin:0 0 8px;">
+          <button type="button" id="hcCopyRti" class="hc-btn hc-btn-primary">Copy RTI Draft</button>
+          <a class="hc-btn" href="rti-letter.html">Full RTI Builder →</a>
+        </div>
+        <pre id="hcRtiOut" class="hc-pre"></pre>
+      </div>
+
+      <div id="hc-panel-queue" class="hc-hidden">
+        <p class="hc-muted" style="margin:0 0 8px;">Local-only intake lifecycle: <strong>submitted → verified → escalated → action taken</strong>. Nothing leaves this browser unless you file it.</p>
+        <div id="hcQueueList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div class="hc-actions no-print">
+          <button type="button" id="hcClearQueue" class="hc-btn">Clear Local Queue</button>
+        </div>
+      </div>
+
+      <div class="hc-ok" style="margin-top:12px;">
+        <strong>Emergency &amp; Official Portals:</strong> Medical Emergency <strong>108</strong> · Police <strong>112</strong> · Cyber Crime (online fraud / fake ads) <strong>1930</strong> · Consumer Helpline <strong>1915</strong>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="hcToast" class="hc-toast" role="status" aria-live="polite"></div>
+
+<script src="site-shell.js" defer></script>
+<script>
+(function () {
+  var KEY = 'parishkar_health_intake_v1';
+  var STATUSES = ['submitted', 'verified', 'escalated', 'action taken'];
+  var ACCUSATORY = /\b(quack|fraud|scammer|killer|criminal|fake\s+doctor|corrupt|guilty|thief|butcher)\b/gi;
+  var ROUTES = {
+    unregistered: {
+      authority: 'Chief Medical Officer of Health (CMOH) & District Magistrate',
+      copyTo: 'Officer-in-Charge, Local Police Station',
+      law: 'Clinical Establishments (Registration and Regulation) Act / applicable State Clinical Establishments Act',
+      sla: 'Local verification · 21d CPGRAMS · 30d RTI follow-up',
+      portalLabel: 'Offices & PIO Directory →',
+      portalHref: 'offices.html'
+    },
+    scope_misconduct: {
+      authority: 'Registrar, State Medical Council (e.g., WBMC) / NMC Ethics & Medical Registration Board',
+      copyTo: 'Chief Medical Officer of Health (CMOH)',
+      law: 'National Medical Commission Act, 2019 & Registered Medical Practitioner (Professional Conduct) Regulations',
+      sla: 'Council inquiry · 30d RTI status check',
+      portalLabel: 'NMC UPIR Registry ↗',
+      portalHref: 'https://upir.nmc.org.in/search-doctor'
+    },
+    schedule_drugs: {
+      authority: 'Assistant Director / District Drug Control Officer (Drug Inspector)',
+      copyTo: 'Chief Medical Officer of Health (CMOH)',
+      law: 'Drugs and Cosmetics Act, 1940 & Rules (Schedule H, H1, and X dispensing restrictions)',
+      sla: 'Inspection request · 21d CPGRAMS · 30d RTI follow-up',
+      portalLabel: 'Helplines & Desks →',
+      portalHref: 'helplines.html'
+    },
+    misleading_ad: {
+      authority: 'Advertising Standards Council of India (ASCI) & Cyber Crime Cell (1930)',
+      copyTo: 'State Medical Council / District Drug Inspector (if drugs promoted)',
+      law: 'Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954 & Consumer Protection Act, 2019',
+      sla: 'Online takedown complaint · Call 1930 for financial fraud',
+      portalLabel: 'Cyber Crime Portal ↗',
+      portalHref: 'https://cybercrime.gov.in'
+    }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var scrubbedUrl = null;
+  var tTimer = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function toast(msg) {
+    var el = $('hcToast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(tTimer); tTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+  function scrubPii(s) {
+    return String(s || '')
+      .replace(/\b(?:\+?91[\s-]?)?[6-9]\d{9}\b/g, '[redacted-phone]')
+      .replace(/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g, '[redacted-id]')
+      .replace(/\b[A-Z]{5}\d{4}[A-Z]\b/gi, '[redacted-pan]')
+      .replace(/\b[A-Z]{2}[\s-]?\d{1,2}[\s-]?[A-Z]{1,3}[\s-]?\d{4}\b/gi, '[redacted-plate]')
+      .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[redacted-email]')
+      .replace(/\b[a-z0-9._-]{2,}@(?:upi|ybl|okaxis|okhdfcbank|okicici|oksbi|paytm|ibl|axl)\b/gi, '[redacted-upi]');
+  }
+  function lintFacts(txt) {
+    var found = [];
+    ACCUSATORY.lastIndex = 0;
+    var m;
+    while ((m = ACCUSATORY.exec(txt || '')) !== null) {
+      var w = m[1].toLowerCase();
+      if (found.indexOf(w) < 0) found.push(w);
+    }
+    return found;
+  }
+  function loadQueue() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+  function saveQueue(rows) {
+    try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (_) {}
+  }
+  function copyText(txt, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { toast(msg); }).catch(function () { fallbackCopy(txt, msg); });
+    } else {
+      fallbackCopy(txt, msg);
+    }
+  }
+  function fallbackCopy(txt, msg) {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(msg); } catch (_) { toast('Please copy manually.'); }
+    ta.remove();
+  }
+  function checkedEvidence() {
+    return Array.from(document.querySelectorAll('#hcForm .hc-check input:checked')).map(function (c) { return c.value; });
+  }
+  function formData() {
+    var issue = $('hcIssue').value;
+    return {
+      issue: issue,
+      route: ROUTES[issue] || ROUTES.unregistered,
+      state: scrubPii($('hcState').value.trim()) || '[State]',
+      district: scrubPii($('hcDistrict').value.trim()) || '[District / Block / Ward]',
+      clinic: scrubPii($('hcClinic').value.trim()) || '[Establishment / Listing Description]',
+      regNo: scrubPii($('hcRegNo').value.trim()) || 'Not displayed',
+      date: $('hcDate').value || new Date().toISOString().slice(0, 10),
+      upirStatus: $('hcUpirStatus').value,
+      evidence: checkedEvidence(),
+      facts: scrubPii($('hcFacts').value.trim()) || 'Registration number could not be verified on the signboard / official register. Requesting statutory verification.'
+    };
+  }
+  function renderLetters() {
+    var d = formData();
+    var r = d.route;
+    var extAttr = /^https?:\/\//i.test(r.portalHref) ? ' target="_blank" rel="noopener noreferrer"' : '';
+    $('hcRouteBox').innerHTML =
+      '<strong>Statutory Desk:</strong> ' + esc(r.authority) + '<br>' +
+      '<strong>Copy To:</strong> ' + esc(r.copyTo) + '<br>' +
+      '<strong>Applicable Law:</strong> ' + esc(r.law) + ' · <strong>SLA:</strong> ' + esc(r.sla) + '<br>' +
+      '<a href="' + esc(r.portalHref) + '"' + extAttr + ' style="font-weight:700;color:inherit;text-decoration:underline;">' + esc(r.portalLabel) + '</a>';
+
+    var evLines = d.evidence.length ? d.evidence.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') : '1. [Attach redacted signboard / slip / screenshot evidence]';
+    var today = new Date().toISOString().slice(0, 10);
+    var complaint = [
+      'To,',
+      r.authority + ',',
+      d.district + ', ' + d.state,
+      '',
+      'Copy to: ' + r.copyTo,
+      'Date: ' + today,
+      'Subject: Request for statutory verification of healthcare establishment / practitioner credentials (' + d.district + ')',
+      '',
+      'Sir / Madam,',
+      '',
+      'I respectfully request a statutory verification under ' + r.law + ' regarding the following observation made on ' + d.date + ':',
+      '',
+      '- Establishment / Listing: ' + d.clinic,
+      '- Location: ' + d.district + ', ' + d.state,
+      '- Registration # displayed: ' + d.regNo,
+      '- Official register check (UPIR / IMR): ' + d.upirStatus,
+      '- Factual observation: ' + d.facts,
+      '',
+      'Supporting Evidence (patient personal details redacted where applicable):',
+      evLines,
+      '',
+      'This submission records observable facts solely to request official verification and does not make any legal allegation. Kindly verify registration status, inspect compliance with applicable clinical/drug/advertising rules, and intimate the action taken.',
+      '',
+      'Yours faithfully,',
+      '[Your Full Name]',
+      '[Your Postal Address / Contact — optional where anonymous grievance rules permit]'
+    ].join('\n');
+
+    var rti = [
+      'To,',
+      'The State Public Information Officer (SPIO / PIO),',
+      r.authority + ', ' + d.district + ', ' + d.state,
+      '',
+      'Date: ' + today,
+      'Subject: Application under Section 6(1) of the RTI Act, 2005 — Status of verification request dated ' + d.date,
+      '',
+      'Sir / Madam,',
+      '',
+      'Please provide certified copies of the following records regarding my verification request concerning "' + d.clinic + '" (' + d.district + '):',
+      '',
+      '1. Date of receipt, diary/file number, and name/designation of the officer to whom the complaint was marked.',
+      '2. Certified copy of any inspection report, notice issued, or verification note prepared pursuant to the complaint.',
+      '3. Whether the establishment/practitioner holds a valid registration under ' + r.law + ' as on date (certified copy of registration status or "not registered" confirmation).',
+      '4. If any portion relates to another office, kindly transfer under Section 6(3) of the RTI Act, 2005 within 5 days.',
+      '',
+      'Fee: Rs. 10/- enclosed (IPO / DD / online receipt; BPL exempt).',
+      '',
+      'Yours faithfully,',
+      '[Your Full Name]',
+      '[Your Full Postal Address]'
+    ].join('\n');
+
+    $('hcComplaintOut').textContent = complaint;
+    $('hcRtiOut').textContent = rti;
+
+    var hits = lintFacts($('hcFacts').value);
+    $('hcLint').innerHTML = hits.length
+      ? '<span style="color:#B91C1C;font-weight:700;">Replace accusatory wording with neutral facts: ' + esc(hits.join(', ')) + '</span>'
+      : '<span style="color:#15803D;font-weight:700;">Neutral, factual wording check passed.</span>';
+  }
+  function renderQueue() {
+    var rows = loadQueue();
+    $('hcQueueCount').textContent = String(rows.length);
+    if (!rows.length) {
+      $('hcQueueList').innerHTML = '<div style="font-size:12.5px;color:#6B7280;padding:12px;border:1px dashed var(--border,#D1D5DB);border-radius:10px;">No private drafts saved yet.</div>';
+      return;
+    }
+    $('hcQueueList').innerHTML = rows.map(function (item, idx) {
+      return '<div class="hc-log-item">' +
+        '<div><strong>' + esc(item.clinic) + '</strong> · ' + esc(item.district) + '<br><span style="font-size:11.5px;color:var(--text-secondary,#374151);">' + esc(item.date) + ' · ' + esc(item.authority) + '</span></div>' +
+        '<div style="display:flex;gap:6px;align-items:center;">' +
+        '<select class="hc-select" data-qidx="' + idx + '" style="padding:4px 8px;font-size:11.5px;">' +
+        STATUSES.map(function (st) { return '<option value="' + st + '"' + (item.status === st ? ' selected' : '') + '>' + st + '</option>'; }).join('') +
+        '</select></div></div>';
+    }).join('');
+    $('hcQueueList').querySelectorAll('select[data-qidx]').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        var all = loadQueue();
+        var i = Number(sel.getAttribute('data-qidx'));
+        if (all[i]) { all[i].status = sel.value; saveQueue(all); toast('Updated status to ' + sel.value + '.'); }
+      });
+    });
+  }
+
+  $('hcDate').value = new Date().toISOString().slice(0, 10);
+  ['input', 'change'].forEach(function (ev) { $('hcForm').addEventListener(ev, renderLetters); });
+
+  $('hcPhoto').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, 1600 / img.width);
+        var cv = document.createElement('canvas');
+        cv.width = Math.round(img.width * scale); cv.height = Math.round(img.height * scale);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        scrubbedUrl = cv.toDataURL('image/jpeg', 0.85);
+        $('hcPhotoPreview').src = scrubbedUrl;
+        $('hcPhotoStats').textContent = 'EXIF/GPS stripped locally · ' + cv.width + '×' + cv.height + ' clean JPEG (ensure patient details are blurred)';
+        $('hcPhotoWrap').classList.remove('hc-hidden');
+        toast('Photo EXIF/GPS scrubbed locally.');
+      };
+      img.src = ev.target.result;
+    };
+    r.readAsDataURL(f);
+  });
+  $('hcDownloadPhoto').addEventListener('click', function () {
+    if (!scrubbedUrl) return;
+    var a = document.createElement('a');
+    a.download = 'parishkar-health-scrubbed-' + Date.now() + '.jpg';
+    a.href = scrubbedUrl; a.click();
+  });
+
+  $('hcForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var hits = lintFacts($('hcFacts').value);
+    if (hits.length) { toast('Please remove accusatory words first: ' + hits.join(', ')); return; }
+    var d = formData();
+    var rows = loadQueue();
+    rows.unshift({
+      clinic: d.clinic, district: d.district, state: d.state, date: d.date,
+      authority: d.route.authority, status: 'submitted', saved_at: new Date().toISOString()
+    });
+    if (rows.length > 50) rows.pop();
+    saveQueue(rows);
+    renderQueue();
+    toast('Saved privately to local intake queue.');
+  });
+
+  $('hcCopyComplaint').addEventListener('click', function () { copyText($('hcComplaintOut').textContent, 'Complaint letter copied.'); });
+  $('hcCopyRti').addEventListener('click', function () { copyText($('hcRtiOut').textContent, 'RTI follow-up copied.'); });
+  $('hcDownloadComplaint').addEventListener('click', function () {
+    var blob = new Blob([$('hcComplaintOut').textContent + '\n'], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.download = 'health-verification-complaint-' + new Date().toISOString().slice(0, 10) + '.txt';
+    a.href = url; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast('Downloaded complaint letter (.txt).');
+  });
+  $('hcPrintBtn').addEventListener('click', function () { window.print(); });
+  $('hcClearQueue').addEventListener('click', function () {
+    localStorage.removeItem(KEY); renderQueue(); toast('Private local queue cleared.');
+  });
+
+  document.querySelectorAll('.hc-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var t = btn.getAttribute('data-htab');
+      document.querySelectorAll('.hc-tab').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-htab') === t)); });
+      ['complaint', 'rti', 'queue'].forEach(function (id) { $('hc-panel-' + id).classList.toggle('hc-hidden', id !== t); });
+    });
+  });
+
+  renderLetters();
+  renderQueue();
+})();
+</script>
+</body>
+</html>

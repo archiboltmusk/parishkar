@@ -21,7 +21,7 @@
       t_wards: 'Wards', t_municipality: 'Municipality', t_mp: 'MP & MLA', t_offices: 'Offices',
       t_promises: 'Promises', t_sector_audit: 'Sector Radar', t_works: 'Public Works', t_money: 'Tax & Spending', t_mlalad: 'MLA / MP Funds', t_rtivault: 'RTI Vault', t_demands12: '12 Demands', t_events: 'Events', t_jago: 'Jago', t_pdigest: 'Purulia Digest',
       t_overview: 'Overview', t_districts: 'Districts', t_bengaluru: 'Bengaluru', t_profile: 'District Profile', t_record: 'Public Record', t_opendata: 'Open Data',
-      t_case: 'Track Case', t_escalate: 'Escalate', t_rtiletter: 'Draft RTI', t_rti: 'RTI Tracker', t_helplines: 'Helplines', t_scams: 'Scams in India', t_radar: 'Audit Radar', t_friction: 'Friction Map',
+      t_case: 'Track Case', t_escalate: 'Escalate', t_rtiletter: 'Draft RTI', t_rti: 'RTI Tracker', t_helplines: 'Helplines', t_scams: 'Scams in India', t_radar: 'Audit Radar', t_friction: 'Friction Map', t_healthcheck: 'Clinic Check', t_degreeguide: 'Degree Guide',
       t_groups: 'Groups', t_demands: 'Public Demands', t_adopt: 'Adopt a Spot', t_playbook: 'Ward Playbook', t_digest: 'Weekly Digest', t_calendar: 'Civic Calendar',
       t_allreports: 'All Reports', t_toilets: 'Public Toilets', t_waste: 'Waste', t_schools: 'Schools', t_addtown: 'Add Your Town',
       t_mod: 'Moderation', t_partner: 'Partner Queue',
@@ -42,7 +42,7 @@
       t_wards: 'ওয়ার্ড', t_municipality: 'পৌরসভা', t_mp: 'সাংসদ ও বিধায়ক', t_offices: 'দপ্তর',
       t_promises: 'প্রতিশ্রুতি', t_sector_audit: 'খাতভিত্তিক জবাবদিহি', t_works: 'সরকারি কাজ', t_money: 'কর ও ব্যয়', t_mlalad: 'বিধায়ক/সাংসদ তহবিল', t_rtivault: 'RTI ভল্ট', t_demands12: '১২ দফা দাবি', t_events: 'অনুষ্ঠান', t_jago: 'জাগো', t_pdigest: 'পুরুলিয়া ডাইজেস্ট',
       t_overview: 'সারসংক্ষেপ', t_districts: 'জেলা তুলনা', t_bengaluru: 'বেঙ্গালুরু মানচিত্র', t_profile: 'জেলা তথ্য', t_record: 'সরকারি নথি', t_opendata: 'ওপেন ডেটা',
-      t_case: 'কেস ট্র্যাক', t_escalate: 'ঊর্ধ্বতন অভিযোগ', t_rtiletter: 'RTI চিঠি', t_rti: 'RTI ট্র্যাকার', t_helplines: 'হেল্পলাইন', t_scams: 'ভারতের প্রতারণা', t_radar: 'অডিট রাডার', t_friction: 'ঘর্ষণ মানচিত্র',
+      t_case: 'কেস ট্র্যাক', t_escalate: 'ঊর্ধ্বতন অভিযোগ', t_rtiletter: 'RTI চিঠি', t_rti: 'RTI ট্র্যাকার', t_helplines: 'হেল্পলাইন', t_scams: 'ভারতের প্রতারণা', t_radar: 'অডিট রাডার', t_friction: 'ঘর্ষণ মানচিত্র', t_healthcheck: 'ক্লিনিক যাচাই', t_degreeguide: 'ডিগ্রি নির্দেশিকা',
       t_groups: 'দলসমূহ', t_demands: 'নাগরিক দাবি', t_adopt: 'এলাকা দত্তক', t_playbook: 'ওয়ার্ড প্লেবুক', t_digest: 'সাপ্তাহিক সারাংশ', t_calendar: 'নাগরিক ক্যালেন্ডার',
       t_allreports: 'সব রিপোর্ট', t_toilets: 'পাবলিক টয়লেট', t_waste: 'বর্জ্য ব্যবস্থাপনা', t_schools: 'বিদ্যালয়', t_addtown: 'শহর যোগ করুন',
       t_mod: 'মডারেশন', t_partner: 'অফিসার কিউ',
@@ -63,7 +63,7 @@
       t_wards: 'वार्ड', t_municipality: 'नगरपालिका', t_mp: 'सांसद और विधायक', t_offices: 'कार्यालय',
       t_promises: 'वादे', t_sector_audit: 'सेक्टर जवाबदेही', t_works: 'सरकारी काम', t_money: 'कर और खर्च', t_mlalad: 'विधायक/सांसद निधि', t_rtivault: 'RTI वॉल्ट', t_demands12: '12 मांगें', t_events: 'कार्यक्रम', t_jago: 'जागो', t_pdigest: 'पुरुलिया डाइजेस्ट',
       t_overview: 'सारांश', t_districts: 'ज़िले', t_bengaluru: 'बेंगलुरु नक्शा', t_profile: 'ज़िला प्रोफ़ाइल', t_record: 'सार्वजनिक रिकॉर्ड', t_opendata: 'ओपन डेटा',
-      t_case: 'केस ट्रैक', t_escalate: 'उच्च शिकायत', t_rtiletter: 'RTI पत्र', t_rti: 'RTI ट्रैकर', t_helplines: 'हेल्पलाइन', t_scams: 'भारत के घोटाले', t_radar: 'ऑडिट राडार', t_friction: 'घर्षण मानचित्र',
+      t_case: 'केस ट्रैक', t_escalate: 'उच्च शिकायत', t_rtiletter: 'RTI पत्र', t_rti: 'RTI ट्रैकर', t_helplines: 'हेल्पलाइन', t_scams: 'भारत के घोटाले', t_radar: 'ऑडिट राडार', t_friction: 'घर्षण मानचित्र', t_healthcheck: 'क्लिनिक जाँच', t_degreeguide: 'डिग्री गाइड',
       t_groups: 'समूह', t_demands: 'जन मांगें', t_adopt: 'स्थान गोद लें', t_playbook: 'वार्ड प्लेबुक', t_digest: 'साप्ताहिक सार', t_calendar: 'नागरिक कैलेंडर',
       t_allreports: 'सभी रिपोर्ट', t_toilets: 'सार्वजनिक शौचालय', t_waste: 'कचरा प्रबंधन', t_schools: 'स्कूल', t_addtown: 'शहर जोड़ें',
       t_mod: 'मॉडरेशन', t_partner: 'अधिकारी कतार',
@@ -137,7 +137,9 @@
         { href: 'helplines.html', k: 't_helplines' },
         { href: 'scams.html', k: 't_scams' },
         { href: 'radar.html', k: 't_radar' },
-        { href: 'friction-map.html', k: 't_friction' }
+        { href: 'friction-map.html', k: 't_friction' },
+        { href: 'health-check.html', k: 't_healthcheck' },
+        { href: 'degree-guide.html', k: 't_degreeguide' }
       ]
     },
     community: {
@@ -235,6 +237,8 @@
         { href: 'scams.html', k: 't_scams', sub: 'BillScan GST verifier & common scams' },
         { href: 'radar.html', k: 't_radar', sub: 'Local audit checks & photo verification' },
         { href: 'friction-map.html', k: 't_friction', sub: 'Log delays & red tape privately' },
+        { href: 'health-check.html', k: 't_healthcheck', sub: 'Verify UPIR/IMR & draft CMOH complaints' },
+        { href: 'degree-guide.html', k: 't_degreeguide', sub: 'EN/BN/HI medical title & scope guide' },
         { href: 'ward-playbook.html', k: 't_playbook', sub: '5-step weekly ward coordinator checklist' },
         { href: 'add-town.html', k: 't_addtown', sub: 'Expand Parishkar to a new town' }
       ]
