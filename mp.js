@@ -384,7 +384,8 @@
       '<button type="button" class="mp-btn mp-btn-sec" onclick="window.print()">' + ICON_PRINT + '<span>Print</span></button>' +
       '<a class="mp-btn mp-btn-sec" href="' + esc(rtiHref) + '">Draft RTI</a>' +
       '<a class="mp-btn mp-btn-sec" href="mlalad.html">MLA/MP Funds →</a>' +
-      '<a class="mp-btn mp-btn-sec" href="promises.html">Promises →</a>' +
+      '<a class="mp-btn mp-btn-sec" href="promises.html?state=' + encodeURIComponent(d.state || state) + '">Promises →</a>' +
+      '<a class="mp-btn mp-btn-sec" href="audit.html">Audit →</a>' +
       '<a class="mp-btn mp-btn-sec" href="mla.html?state=' + encodeURIComponent(state) + '">All MLAs →</a></div>';
 
     h += '<div class="rr-tabs" role="tablist" aria-label="MP profile views">' +
@@ -473,6 +474,7 @@
         (p && p.url ? ' <a href="' + esc(p.url) + '" target="_blank" rel="noopener">PRS profile →</a>' : '') + '</div>';
     }
 
+    h += '<div id="mp-exec-slot"></div>';
     h += '<div class="mp-h">Sworn affidavit (ADR / MyNeta)</div>';
     if (a) {
       var assetDiff = (a.assets != null && a.prevAssets != null) ? (a.assets - a.prevAssets) : null;
@@ -581,6 +583,28 @@
       '<a href="' + esc(d.sources.affidavit) + '" target="_blank" rel="noopener">MyNeta</a> · checked ' + esc(d.checked) + '</div>';
 
     body.innerHTML = h;
+    (function (stName, seatName) {
+      var slot = document.getElementById('mp-exec-slot');
+      if (!slot) return;
+      (window.__parishkarCadrePromise || (window.__parishkarCadrePromise = fetch('places/in/ias_ips_officers.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }))).then(function (cd) {
+        if (!slot.isConnected || !cd || !cd.officers) return;
+        var norm = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+        var sn = norm(stName), dn = norm(seatName);
+        var stRows = cd.officers.filter(function (o) { var os = norm(o.state); return os === sn || os.includes(sn) || sn.includes(os); });
+        var isDm = function (o) { return /collector|district magistrate|deputy commissioner/i.test((o.designation || '') + ' ' + (o.placeOfPosting || '')); };
+        var hits = dn ? stRows.filter(function (o) { return isDm(o) && norm((o.district || '') + ' ' + (o.placeOfPosting || '')).includes(dn); }) : [];
+        if (!hits.length && dn) hits = stRows.filter(function (o) { return norm((o.district || '') + ' ' + (o.placeOfPosting || '')).includes(dn); });
+        if (!hits.length) return;
+        var top = hits.slice(0, 3);
+        slot.innerHTML = '<div class="mp-h">Executive counterpart (IAS / IPS)</div><div class="mp-box">' +
+          top.map(function (o) {
+            return '<div class="mp-row" style="align-items:flex-start;"><div><b>' + esc(o.name) + '</b> <span class="mp-chip" style="font-size:11px;padding:1px 7px;">' + esc(o.service) + (o.batch ? ' ' + esc(o.batch) : '') + '</span>' +
+              '<div class="mp-src" style="margin:2px 0 0;">' + esc(o.designation || '') + (o.placeOfPosting ? ' · Posted at: ' + esc(o.placeOfPosting) : '') + (o.verifiedDate ? ' · Since ' + esc(o.verifiedDate) : '') + '</div></div>' +
+              '<div class="mp-val">' + (o.sourceUrl ? '<a href="' + esc(o.sourceUrl) + '" target="_blank" rel="noopener">Source ↗</a>' : '') + '</div></div>';
+          }).join('') +
+          '<p class="mp-src" style="margin:8px 0 0;"><a href="cadre.html">Browse all ' + (cd.summary && cd.summary.total ? cd.summary.total.toLocaleString() : cd.officers.length.toLocaleString()) + ' serving IAS &amp; IPS officers →</a></p></div>';
+      });
+    })(d.state || state, s.name || '');
     renderWorksList(s);
     if (fromReportId && window.ParishkarRepReports) {
       window.ParishkarRepReports.renderFromBanner(document.getElementById('mp-from-banner'), fromReportId, mp.name, '');
