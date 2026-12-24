@@ -2,9 +2,9 @@
   "schema": "parishkar-open-data-manifest/v1",
   "license": "CC BY 4.0",
   "generated": "2026-12-24",
-  "datasetCount": 68,
-  "totalRecords": 15580,
-  "totalBytes": 20263408,
+  "datasetCount": 71,
+  "totalRecords": 16276,
+  "totalBytes": 20526373,
   "datasets": [
     {
       "name": "bengaluru_gba_2025.json",
@@ -50,8 +50,8 @@
       "name": "in/source_coverage.json",
       "url": "places/in/source_coverage.json",
       "records": 36,
-      "bytes": 14873,
-      "sha256": "6406190e448eb1adbdd95b29aadbcfd3465b2d7e35c6bf598550955dd14a032c",
+      "bytes": 14867,
+      "sha256": "1357473c3c1b1ac955879477aea303e0a06660412d4b3ca2b149e0a4061f82e1",
       "updated": "2026-12-24"
     },
     {
@@ -103,11 +103,35 @@
       "updated": "2026-12-24"
     },
     {
+      "name": "mla/bihar.json",
+      "url": "places/mla/bihar.json",
+      "records": 241,
+      "bytes": 90764,
+      "sha256": "4b99768676335ead48f798fd87817434f417fb4e5ffcc252555b2aa884734da7",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "mla/karnataka.json",
+      "url": "places/mla/karnataka.json",
+      "records": 224,
+      "bytes": 86181,
+      "sha256": "9309ca9a77a3e819a1409610cdb630489e85671d229dac567706470409bb1bf7",
+      "updated": "2026-12-24"
+    },
+    {
       "name": "mla/maharashtra.json",
       "url": "places/mla/maharashtra.json",
       "records": 287,
       "bytes": 116758,
       "sha256": "8cadbf8a5e83ac8b544708756aab6f93d2afb32cdc556a87b2fcbe31d0482bde",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "mla/tamil-nadu.json",
+      "url": "places/mla/tamil-nadu.json",
+      "records": 231,
+      "bytes": 86026,
+      "sha256": "ad99f3f5ce32c80375cd738529564afc6c530127e2067623cb54a613fab5e5f6",
       "updated": "2026-12-24"
     },
     {
