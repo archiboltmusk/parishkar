@@ -4,39 +4,98 @@
   "sectors": {
     "health": {
       "label": "Health & Family Welfare",
-      "portfolioHints": ["Health", "Family Welfare"]
+      "portfolioHints": [
+        "Health",
+        "Family Welfare"
+      ]
     },
     "police": {
       "label": "Police & Law and Order",
-      "portfolioHints": ["Home", "Police"]
+      "portfolioHints": [
+        "Home",
+        "Police"
+      ]
     },
     "forests": {
       "label": "Forests & Environment",
-      "portfolioHints": ["Forest", "Environment"]
+      "portfolioHints": [
+        "Forest",
+        "Environment"
+      ]
     },
     "roads_pwd": {
       "label": "Roads & Public Works (PWD)",
-      "portfolioHints": ["Public Works", "PWD", "Roads"]
+      "portfolioHints": [
+        "Public Works",
+        "PWD",
+        "Roads"
+      ]
     },
     "water_phe": {
       "label": "Water & Sanitation (PHE)",
-      "portfolioHints": ["Public Health Engineering", "PHE", "Water"]
+      "portfolioHints": [
+        "Public Health Engineering",
+        "PHE",
+        "Water"
+      ]
     },
     "power": {
       "label": "Electricity (WBSEDCL)",
-      "portfolioHints": ["Power", "Electricity"]
+      "portfolioHints": [
+        "Power",
+        "Electricity"
+      ]
     },
     "land_revenue": {
       "label": "Land & Land Reforms",
-      "portfolioHints": ["Land", "Land Reforms"]
+      "portfolioHints": [
+        "Land",
+        "Land Reforms"
+      ]
     },
     "welfare_food": {
       "label": "Welfare, ICDS & Tribal Dev.",
-      "portfolioHints": ["Women", "Child", "Backward", "Tribal", "Social Welfare"]
+      "portfolioHints": [
+        "Women",
+        "Child",
+        "Backward",
+        "Tribal",
+        "Social Welfare"
+      ]
     }
   },
   "stateHeads": {
     "health": [
+      {
+        "name": "Dr. Swapan Saren",
+        "job": "dhs",
+        "designation": "Director of Health Services (DHS), West Bengal & Chairman, SST",
+        "cadre": "WBHS",
+        "scope": "state",
+        "office": "Swasthya Bhawan, Salt Lake, Kolkata",
+        "verifiedDate": "2026-11-13",
+        "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+      },
+      {
+        "name": "Prof. (Dr.) Indrajit Saha",
+        "job": "dme",
+        "designation": "Director of Medical Education (DME), West Bengal & Co-Chairman, SST",
+        "cadre": "WBMES",
+        "scope": "state",
+        "office": "Swasthya Bhawan, Salt Lake, Kolkata",
+        "verifiedDate": "2026-11-13",
+        "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+      },
+      {
+        "name": "Shri Indranil Mukhopadhyay",
+        "job": "special_secretary",
+        "designation": "Special Secretary, Swasthya Sathi (H&FW)",
+        "cadre": "WBCS (Exe.)",
+        "scope": "state",
+        "office": "Swasthya Bhawan, GN29, Sec-V, Salt Lake, Kolkata-91",
+        "verifiedDate": "2026-11-13",
+        "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+      },
       {
         "name": "Shri Narayan Swarup Nigam",
         "job": "principal_secretary",
@@ -47,21 +106,523 @@
         "email": "prin.secy.wbhealth@gmail.com",
         "office": "Swasthya Bhawan, Kolkata",
         "sourceUrl": "https://mcc.admissions.nic.in/Counseling/Handler/ViewInstituteProfileDetailsDynamic.ashx?boardId=140012521&InstituteId=701273"
-      },
+      }
+    ],
+    "forests": [
       {
-        "name": "Prof. Dr. Debasis Bhattacharya",
-        "job": "dme",
-        "designation": "Director of Medical Education (DME)",
-        "cadre": "WBMES",
+        "name": "Rana Datta",
+        "job": "cf",
+        "designation": "Conservator of Forests, In-Charge of South-West Circle, WB",
+        "cadre": "IFS",
         "scope": "state",
-        "phone": "033-23330407",
-        "email": "dme.wbhealth@gmail.com",
-        "office": "Swasthya Bhawan, Kolkata",
-        "sourceUrl": "https://mcc.admissions.nic.in/Counseling/Handler/ViewInstituteProfileDetailsDynamic.ashx?boardId=140012521&InstituteId=701273"
+        "office": "South-West Circle, Directorate of Forests, WB",
+        "verifiedDate": "2026-11-17",
+        "sourceUrl": "https://cdn.s3waas.gov.in/s343ec517d68b6edd3015b3edc9a11367b/uploads/2026/11/17938576467348.pdf"
       }
     ]
   },
   "districts": {
+    "alipurduar": {
+      "health": [
+        {
+          "name": "Dr. Sumit Ganguly",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Alipurduar",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Shri Saptarshi Nag",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Alipurduar",
+          "scope": "district",
+          "phone": "9046176903",
+          "email": "admdapd@gmail.com",
+          "office": "Office of the District Magistrate, Alipurduar",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "WBCS (Exe.)"
+        }
+      ]
+    },
+    "bankura": {
+      "health": [
+        {
+          "name": "Dr. Shymal Saren",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Bankura",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Shri Sanjoy Paul",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Bankura",
+          "scope": "district",
+          "phone": "03242-240017",
+          "email": "aeozp-bnk@nic.in",
+          "office": "Office of the District Magistrate, Bankura",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "WBCS (Exe.)"
+        }
+      ]
+    },
+    "birbhum": {
+      "health": [
+        {
+          "name": "Dr. Subhabrata Ghosh",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Birbhum",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Shri Shouvik Chattopadhyay",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Birbhum",
+          "scope": "district",
+          "phone": "03462-255272",
+          "email": "admg-bir@nic.in",
+          "office": "Office of the District Magistrate, Birbhum",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "WBCS (Exe.)"
+        }
+      ]
+    },
+    "cooch-behar": {
+      "health": [
+        {
+          "name": "Dr. Himadri Kr Ari",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Cooch Behar",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Shri Shantanu Bala",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Cooch Behar",
+          "scope": "district",
+          "phone": "9046268003",
+          "email": "admgen.cbr@gmail.com",
+          "office": "Office of the District Magistrate, Cooch Behar",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "IAS"
+        }
+      ]
+    },
+    "dakshin-dinajpur": {
+      "health": [
+        {
+          "name": "Dr. Sudip Das",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Dakshin Dinajpur",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Sri Naveen Kumar Chandra",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Dakshin Dinajpur",
+          "scope": "district",
+          "phone": "9083260602",
+          "email": "admzpdd@gmail.com",
+          "office": "Office of the District Magistrate, Dakshin Dinajpur",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "IAS"
+        }
+      ]
+    },
+    "darjeeling": {
+      "health": [
+        {
+          "name": "Dr. Tulsi Pramanik",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Darjeeling",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Sri Vikas Ruhela",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Darjeeling",
+          "scope": "district",
+          "phone": "0353-2510162",
+          "email": "siliguri.sdo1@gmail.com",
+          "office": "Office of the District Magistrate, Darjeeling",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "IAS"
+        }
+      ]
+    },
+    "hooghly": {
+      "health": [
+        {
+          "name": "Dr. Mriganka Mouli Kar",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Hooghly",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Sri Anuj Pratap Singh",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Hooghly",
+          "scope": "district",
+          "phone": "26803266",
+          "email": "sshooghly2022@gmail.com",
+          "office": "Office of the District Magistrate, Hooghly",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "IAS"
+        }
+      ]
+    },
+    "howrah": {
+      "health": [
+        {
+          "name": "Dr. Kisalay Dutta",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Howrah",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Sri Arindam Biswas",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Howrah",
+          "scope": "district",
+          "phone": "9830336475",
+          "email": "howrahswasthyasathi@gmail.com",
+          "office": "Office of the District Magistrate, Howrah",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "WBCS (Exe.)"
+        }
+      ]
+    },
+    "jalpaiguri": {
+      "health": [
+        {
+          "name": "Dr. Asim Haldar",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Jalpaiguri",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Shri Dhiman Baroi",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Jalpaiguri",
+          "scope": "district",
+          "phone": "7797860200",
+          "email": "admg.jalpaiguri@gmail.com",
+          "office": "Office of the District Magistrate, Jalpaiguri",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "IAS"
+        }
+      ]
+    },
+    "jhargram": {
+      "health": [
+        {
+          "name": "Dr. Bhuban Chandra Hansda",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Jhargram",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Sri Dileep Mishra",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Jhargram",
+          "scope": "district",
+          "phone": "9732382281",
+          "email": "aeojhargramzp@gmail.com",
+          "office": "Office of the District Magistrate, Jhargram",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "IAS"
+        }
+      ]
+    },
+    "kalimpong": {
+      "health": [
+        {
+          "name": "Dr. Supriya Mitra",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Kalimpong",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Smt. Maitree Chakraborty",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Kalimpong",
+          "scope": "district",
+          "phone": "8250966305",
+          "email": "admhealthkalimpong@gmail.com",
+          "office": "Office of the District Magistrate, Kalimpong",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "WBCS (Exe.)"
+        }
+      ]
+    },
+    "kolkata": {
+      "health": [
+        {
+          "name": "Sri Jyotirmoy Tanti",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi), Kolkata",
+          "cadre": "WBCS (Exe.)",
+          "scope": "district",
+          "email": "jmc_dev@kmcgov.in",
+          "office": "Kolkata Municipal Corporation",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        }
+      ]
+    },
+    "malda": {
+      "health": [
+        {
+          "name": "Dr. Sudipta Bhaduri",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Malda",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Mr. Shaikh Ansar Ahamad",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Malda",
+          "scope": "district",
+          "phone": "7719360704",
+          "email": "aeomaldazp@gmail.com",
+          "office": "Office of the District Magistrate, Malda",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "IAS"
+        }
+      ]
+    },
+    "murshidabad": {
+      "health": [
+        {
+          "name": "Dr. Sandip Sanyal",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Murshidabad",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Shri P. Promoth",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Murshidabad",
+          "scope": "district",
+          "phone": "9434770001",
+          "email": "dllromsd@gmail.com",
+          "office": "Office of the District Magistrate, Murshidabad",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "IAS"
+        }
+      ]
+    },
+    "nadia": {
+      "health": [
+        {
+          "name": "Dr. Jyotish Chandra Das",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Nadia",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Shri Ashish Kumar",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Nadia",
+          "scope": "district",
+          "phone": "8373050635",
+          "email": "admd-ndi@nic.in",
+          "office": "Office of the District Magistrate, Nadia",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "IAS"
+        }
+      ]
+    },
+    "north-24-parganas": {
+      "health": [
+        {
+          "name": "Dr. Samudra Sengupta",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — North 24 Parganas",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Shri Pralay Ray Chaudhuri",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — North 24 Parganas",
+          "scope": "district",
+          "phone": "7596015145",
+          "email": "swasthyasathin2022@gmail.com",
+          "office": "Office of the District Magistrate, North 24 Parganas",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "WBCS (Exe.)"
+        }
+      ]
+    },
+    "paschim-bardhaman": {
+      "health": [
+        {
+          "name": "Dr. Sk Md Yunus",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Paschim Bardhaman",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Sri Kaushik Sinha",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Paschim Bardhaman",
+          "scope": "district",
+          "phone": "0341225313",
+          "email": "admdpsbdn@gmail.com",
+          "office": "Office of the District Magistrate, Paschim Bardhaman",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        }
+      ]
+    },
+    "paschim-medinipur": {
+      "health": [
+        {
+          "name": "Dr. Saumyasankar Sarangi",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Paschim Medinipur",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Shri Navneet Mittal",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Paschim Medinipur",
+          "scope": "district",
+          "phone": "03222-275071",
+          "email": "aeopasmidzp@gmail.com",
+          "office": "Office of the District Magistrate, Paschim Medinipur",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "IAS"
+        }
+      ]
+    },
+    "purba-bardhaman": {
+      "health": [
+        {
+          "name": "Dr. Jayram Hembram",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Purba Bardhaman",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Anirban Chatterjee",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Purba Bardhaman",
+          "scope": "district",
+          "phone": "8695618500",
+          "email": "admd.bdn@gmail.com",
+          "office": "Office of the District Magistrate, Purba Bardhaman",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "WBCS (Exe.)"
+        }
+      ],
+      "police": [
+        {
+          "name": "Pushpa",
+          "job": "sp",
+          "designation": "Superintendent of Police (SP), Purba Bardhaman",
+          "cadre": "IPS",
+          "scope": "district",
+          "office": "Office of the Superintendent of Police, Purba Bardhaman",
+          "verifiedDate": "2026-06-08",
+          "sourceUrl": "https://www.thehansindia.com/news/national/massive-reshuffle-in-bengal-police-179-ips-officers-transferred-1084127"
+        }
+      ]
+    },
+    "purba-medinipur": {
+      "health": [
+        {
+          "name": "Dr. Bibhas Roy",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Purba Medinipur",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Shri Manas Mandal",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Purba Medinipur",
+          "scope": "district",
+          "phone": "8373063004",
+          "email": "dmpmhealth39@gmail.com",
+          "office": "Office of the District Magistrate, Purba Medinipur",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "WBCS (Exe.)"
+        }
+      ]
+    },
     "purulia": {
       "health": [
         {
@@ -105,6 +666,18 @@
           "office": "Deben Mahato Govt. Medical College & Hospital, Purulia",
           "verifiedDate": "2026-12-03",
           "sourceUrl": "https://purulia.nic.in/past-notices/tenders"
+        },
+        {
+          "name": "Sri Sudip Pal",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Purulia",
+          "cadre": "WBCS (Exe.)",
+          "scope": "district",
+          "phone": "8373068605",
+          "email": "admd.prl@gmail.com",
+          "office": "Office of the District Magistrate, Purulia",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
         }
       ],
       "police": [
@@ -129,7 +702,8 @@
           "email": "dfokn-wb@nic.in",
           "office": "Raghabpur More, P.O. & Dist. Purulia - 723101",
           "verifiedDate": "2026-11-30",
-          "sourceUrl": "https://cdn.s3waas.gov.in/s343ec517d68b6edd3015b3edc9a11367b/uploads/2026/11/17950725829382.pdf"
+          "sourceUrl": "https://cdn.s3waas.gov.in/s343ec517d68b6edd3015b3edc9a11367b/uploads/2026/11/17950725829382.pdf",
+          "phone": "03252-222231"
         },
         {
           "name": "",
@@ -139,17 +713,20 @@
           "scope": "district",
           "office": "Directorate of Forests, Purulia",
           "verifiedDate": "2026-11-20",
-          "sourceUrl": "https://purulia.nic.in/past-notices/tenders"
+          "sourceUrl": "https://purulia.nic.in/past-notices/tenders",
+          "phone": "03252-222604"
         },
         {
-          "name": "",
-          "officeOnly": true,
+          "name": "Anjan Guha",
+          "officeOnly": false,
           "job": "dfo",
           "designation": "Divisional Forest Officer (DFO), Purulia Division",
           "scope": "district",
-          "office": "Directorate of Forests, Purulia",
-          "verifiedDate": "2026-11-20",
-          "sourceUrl": "https://purulia.nic.in/past-notices/tenders"
+          "office": "Ranchi Road, Near Bus Stand, Purulia",
+          "verifiedDate": "2026-11-27",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s343ec517d68b6edd3015b3edc9a11367b/uploads/2026/11/17951813432940.pdf",
+          "cadre": "IFS",
+          "phone": "03252-222329"
         }
       ],
       "roads_pwd": [
@@ -237,6 +814,63 @@
           "sourceUrl": "https://www.tendershark.com/details/west-bengal-tender/district-magistrate/26d99b09-2226-4e4e-b42f-d448913958dd"
         }
       ]
+    },
+    "south-24-parganas": {
+      "health": [
+        {
+          "name": "Dr. Muktisadhan Maity",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — South 24 Parganas",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Prashant Raj Sukla",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — South 24 Parganas",
+          "scope": "district",
+          "phone": "8697719555",
+          "email": "admlasouth24p@gmail.com",
+          "office": "Office of the District Magistrate, South 24 Parganas",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "IAS"
+        }
+      ]
+    },
+    "uttar-dinajpur": {
+      "health": [
+        {
+          "name": "Dr. Sukanta Biswas",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) — Uttar Dinajpur",
+          "cadre": "WBHS",
+          "scope": "district",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        },
+        {
+          "name": "Smt. Priyanka Singh Mehta",
+          "job": "dkm_health",
+          "designation": "District Key Manager (Swasthya Sathi) — Uttar Dinajpur",
+          "scope": "district",
+          "phone": "9733055992",
+          "email": "ud.admg@gmail.com",
+          "office": "Office of the District Magistrate, Uttar Dinajpur",
+          "verifiedDate": "2026-11-13",
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "cadre": "IAS"
+        }
+      ]
     }
+  },
+  "summary": {
+    "districts_covered": 23,
+    "districts_total": 23,
+    "district_desks_total": 60,
+    "district_desks_named": 52,
+    "state_heads_total": 5
   }
 }

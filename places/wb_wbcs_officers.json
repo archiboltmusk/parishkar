@@ -2,15 +2,15 @@
  "source": "West Bengal District Who's Who & BDO Directories (*.gov.in / *.nic.in)",
  "checked": "2026-12-24",
  "summary": {
-  "districts_fetched": 22,
+  "districts_fetched": 23,
   "districts_total": 23,
-  "officers_total": 455,
-  "wbcs_tagged": 345,
+  "officers_total": 457,
+  "wbcs_tagged": 346,
   "by_job": {
-   "adm": 90,
+   "adm": 91,
    "bdo": 175,
    "dm": 21,
-   "dy_magistrate": 37,
+   "dy_magistrate": 38,
    "eo": 1,
    "other": 81,
    "sdo": 50
@@ -3571,6 +3571,31 @@
      "phone": "03526-256001",
      "email": "sdo.islampur@gmail.com",
      "office": "Islampur, Uttar Dinajpur"
+    }
+   ]
+  },
+  "hooghly": {
+   "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+   "officers": [
+    {
+     "name": "Sri Anuj Pratap Singh",
+     "job": "adm",
+     "designation": "District Key Manager (Swasthya Sathi), Office of the DM, Hooghly",
+     "cadre": "IAS",
+     "phone": "26803266",
+     "email": "sshooghly2022@gmail.com",
+     "office": "Office of the District Magistrate, Hooghly",
+     "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+    },
+    {
+     "name": "Anindya Bhattacharya",
+     "job": "dy_magistrate",
+     "designation": "District Nodal Officer (Swasthya Sathi), Office of the DM, Hooghly",
+     "cadre": "WBCS (Exe.)",
+     "phone": "26802612",
+     "email": "swasthyasathihooghly@gmail.com",
+     "office": "Office of the District Magistrate, Hooghly",
+     "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
     }
    ]
   }
