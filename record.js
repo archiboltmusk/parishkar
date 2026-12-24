@@ -223,3 +223,84 @@
     $('rc-updated').textContent = '';
   }
 })();
+
+
+// Standalone sworn Form 26 asset comparison table (reads places/wb_affidavits.json)
+(() => {
+  const card = document.getElementById('rc-aff-card');
+  const tbody = document.getElementById('rc-aff-body');
+  if (!card || !tbody) return;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
+  const fmtInr = n => {
+    if (n == null || Number.isNaN(n)) return '—';
+    const sign = n < 0 ? '−' : '';
+    const a = Math.abs(n);
+    if (a >= 1e7) return `${sign}₹${(a / 1e7).toFixed(2)} Cr`;
+    if (a >= 1e5) return `${sign}₹${(a / 1e5).toFixed(2)} L`;
+    return `${sign}₹${Math.round(a).toLocaleString('en-IN')}`;
+  };
+  let rows = [];
+  const qEl = document.getElementById('rc-aff-q');
+  const partyEl = document.getElementById('rc-aff-party');
+  const sortEl = document.getElementById('rc-aff-sort');
+  const metaEl = document.getElementById('rc-aff-meta');
+
+  function render(){
+    const q = (qEl.value || '').trim().toLowerCase();
+    const party = partyEl.value;
+    const sortKey = sortEl.value;
+    const filtered = rows.filter(r => (!party || r.party === party) && (!q || (r.person + ' ' + r.party).toLowerCase().includes(q)));
+    filtered.sort((a, b) => {
+      const av = a[sortKey], bv = b[sortKey];
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return bv - av;
+    });
+    tbody.innerHTML = filtered.map(r => {
+      const pct = r.assetChangePct != null ? `${r.assetChangePct > 0 ? '+' : ''}${r.assetChangePct}%` : '—';
+      const chg = r.assetChange != null ? `${r.assetChange > 0 ? '+' : ''}${fmtInr(r.assetChange)}` : '—';
+      const rem = r.growthRemarks ? ` <small class="rc-muted">(${esc(r.growthRemarks)})</small>` : '';
+      return `<tr style="border-bottom:1px solid var(--pk-border,var(--border));">
+        <td style="padding:.55rem .5rem;"><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener nofollow" style="color:var(--pk-accent);font-weight:600;text-decoration:none;">${esc(r.person)}</a> <span class="rc-muted">(${esc(r.party)})</span>${rem}</td>
+        <td style="padding:.55rem .5rem;text-align:right;font-variant-numeric:tabular-nums;">${fmtInr(r.prevAssets)}</td>
+        <td style="padding:.55rem .5rem;text-align:right;font-variant-numeric:tabular-nums;">${fmtInr(r.assets)}</td>
+        <td style="padding:.55rem .5rem;text-align:right;font-variant-numeric:tabular-nums;">${fmtInr(r.liab)}</td>
+        <td style="padding:.55rem .5rem;text-align:right;font-variant-numeric:tabular-nums;">${fmtInr(r.net)}</td>
+        <td style="padding:.55rem .5rem;text-align:right;font-variant-numeric:tabular-nums;">${chg}</td>
+        <td style="padding:.55rem .5rem;text-align:right;font-variant-numeric:tabular-nums;">${pct}</td>
+        <td style="padding:.55rem .5rem;text-align:right;font-variant-numeric:tabular-nums;">${r.cases != null ? esc(r.cases) : '—'}</td>
+      </tr>`;
+    }).join('');
+    if (metaEl){
+      const cmp = rows.filter(r => r.assetChange != null).length;
+      metaEl.textContent = `${filtered.length} shown · ${cmp}/${rows.length} with 2019→2024 comparison`;
+    }
+  }
+
+  fetch('places/wb_affidavits.json').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !d.pc) return;
+    rows = Object.entries(d.pc).map(([pc, v]) => ({
+      pc,
+      person: v.person || '',
+      party: v.party || '',
+      assets: v.assets ?? null,
+      prevAssets: v.prevAssets ?? null,
+      liab: v.liab ?? null,
+      net: (v.assets != null && v.liab != null) ? (v.assets - v.liab) : null,
+      assetChange: v.assetChange ?? ((v.assets != null && v.prevAssets != null) ? (v.assets - v.prevAssets) : null),
+      assetChangePct: v.assetChangePct ?? null,
+      cases: v.cases ?? null,
+      growthRemarks: v.growthRemarks || '',
+      url: v.url || ''
+    }));
+    const parties = [...new Set(rows.map(r => r.party).filter(Boolean))].sort();
+    partyEl.innerHTML = '<option value="">All parties</option>' + parties.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+    card.hidden = false;
+    qEl.addEventListener('input', render);
+    partyEl.addEventListener('change', render);
+    sortEl.addEventListener('change', render);
+    render();
+  }).catch(() => {});
+})();

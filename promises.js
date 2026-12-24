@@ -390,7 +390,13 @@
           ${stalled ? `<span class="pr-status pr-s-stalled">${esc(t('st_stalled'))}</span>` : ''}
           <span class="pr-ev is-${esc(ev)}">${esc(t('ev_' + ev))}</span>
         </div>
-        <div class="pr-who">${esc(p.who)}</div>
+        <div class="pr-who">${(() => {
+          const hit = state.reps.find(r => (r.name || '').trim().toLowerCase() === String(p.who || '').trim().toLowerCase());
+          if (!hit) return esc(p.who);
+          const href = hit.kind === 'ac' && hit.key ? `mla.html?ac=${encodeURIComponent(String(hit.key).replace(/^ac:/, ''))}`
+            : hit.kind === 'pc' && hit.slug ? `mp.html?mp=${encodeURIComponent(hit.slug)}` : '';
+          return href ? `<a href="${esc(href)}" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">${esc(p.who)} ↗</a>` : esc(p.who);
+        })()}</div>
         ${p.role || p.area ? `<div class="pr-role">${esc([p.role, p.area].filter(Boolean).join(' · '))}</div>` : ''}
         <div class="pr-text">${esc(p.promise)}</div>
         <div class="pr-meta">
@@ -554,7 +560,17 @@
       const who = (new URLSearchParams(location.search).get('who') || '').trim().toLowerCase();
       const hit = who && state.promises.find(p => (p.who || '').trim().toLowerCase() === who);
       if (hit) state.who = hit.who;
-    } catch (e){ state.failed = true; }
+    } catch (e){
+      const snap = await fetch('places/wb_promises_snapshot.json').then(r => r.ok ? r.json() : null).catch(() => null);
+      if (snap && Array.isArray(snap.promises)){
+        state.promises = snap.promises;
+        state.news = Array.isArray(snap.news) ? snap.news : [];
+        state.checked = snap.news_checked_at || snap.checked || null;
+        state.loaded = true;
+      } else {
+        state.failed = true;
+      }
+    }
     renderAll();
     if (location.hash.startsWith('#p-')){ const el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
   }
