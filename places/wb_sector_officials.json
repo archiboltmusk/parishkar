@@ -62,6 +62,13 @@
         "Tribal",
         "Social Welfare"
       ]
+    },
+    "education": {
+      "label": "Education (DI of Schools)",
+      "portfolioHints": [
+        "School Education",
+        "Education"
+      ]
     }
   },
   "stateHeads": {
@@ -300,6 +307,32 @@
           "office": "Super Market Complex, 2nd Floor, Suri, Birbhum - 731101",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
+      ],
+      "education": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "di_primary",
+          "designation": "District Inspector of Schools (Primary Education), Birbhum",
+          "scope": "district",
+          "phone": "03462-256122",
+          "email": "dispebirbhum@gmail.com",
+          "office": "Rabindrapally, P.O. Suri, Birbhum - 731101",
+          "sourceUrl": "https://birbhum.gov.in/district-inspector-of-schoolsprimary-education/"
+        }
+      ],
+      "roads_pwd": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "ee",
+          "designation": "Executive Engineer, Birbhum Electrical Division, PWD",
+          "scope": "district",
+          "phone": "03462-259015",
+          "email": "eebiredpwd@wb.gov.in",
+          "office": "Suri, Birbhum",
+          "sourceUrl": "https://birbhum.gov.in/executive-engineer-birbhum-electrical-division-pwd/"
+        }
       ]
     },
     "cooch-behar": {
@@ -447,6 +480,17 @@
           "email": "rgro.darjeeling@wbsedcl.in",
           "office": "3rd Floor, Administrative Building, Power House Campus, 2nd Mile, Sevoke Road, Siliguri - 734001",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+        }
+      ],
+      "roads_pwd": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "ee",
+          "designation": "Executive Engineer, PWD, Darjeeling Division",
+          "scope": "district",
+          "email": "pwddarjeeling@gmail.com",
+          "sourceUrl": "https://darjeeling.gov.in/whoswho/the-executive-engineer-pwd-darjeeling-division/"
         }
       ]
     },
@@ -1013,6 +1057,64 @@
           "email": "rgro.nadia@wbsedcl.in",
           "office": "Administrative Building, Power House Complex, Bejikhali, Krishnanagar - 741101",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+        }
+      ],
+      "roads_pwd": [
+        {
+          "name": "Sri Anshuman Chattaraj",
+          "job": "ee",
+          "designation": "Executive Engineer (PWD), Nadia Division",
+          "scope": "district",
+          "sourceUrl": "https://nadia.gov.in/divisions/public-works-department/"
+        },
+        {
+          "name": "Sri Narayan Chandra Pal",
+          "job": "ee",
+          "designation": "Executive Engineer (PWD Social Sector), Krishnagar",
+          "scope": "district",
+          "email": "eesspwdkng@gmail.com",
+          "sourceUrl": "https://nadia.gov.in/divisions/public-works-department/"
+        },
+        {
+          "name": "Sri Sanjoy Kr. Singh",
+          "job": "ee",
+          "designation": "Executive Engineer (PWD-Roads), Nadia Highway Division No.-I",
+          "scope": "district",
+          "email": "executiveengineer.nhd.i@gmail.com",
+          "sourceUrl": "https://nadia.gov.in/divisions/public-works-department/"
+        },
+        {
+          "name": "Sri Prabir Kumar Bagchi",
+          "job": "ee",
+          "designation": "Executive Engineer (PWD-Roads), Nadia Highway Division No.-II",
+          "scope": "district",
+          "email": "nadiahighwaydivision2@gmail.com",
+          "sourceUrl": "https://nadia.gov.in/divisions/public-works-department/"
+        }
+      ],
+      "water_phe": [
+        {
+          "name": "Sri Sourav Bose",
+          "job": "ee",
+          "designation": "Executive Engineer (PHE), Kalyani",
+          "scope": "subdivision",
+          "sourceUrl": "https://nadia.gov.in/divisions/public-works-department/"
+        },
+        {
+          "name": "Sri Abhijit Chatterjee",
+          "job": "ee",
+          "designation": "Executive Engineer, Nadia Arsenic Civil Division No.-I",
+          "scope": "district",
+          "email": "nadiaarsenic@gmail.com",
+          "sourceUrl": "https://nadia.gov.in/divisions/public-works-department/"
+        },
+        {
+          "name": "Sri Rupam Ghosh",
+          "job": "ee",
+          "designation": "Executive Engineer, Nadia Arsenic Civil Division No.-II",
+          "scope": "district",
+          "email": "ee_nad_ars2@wbphed.gov.in",
+          "sourceUrl": "https://nadia.gov.in/divisions/public-works-department/"
         }
       ]
     },
@@ -1621,23 +1723,36 @@
           "office": "Administrative Building, WBSEDCL, Shivbari, Mohanbati, Raiganj - 733134",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
+      ],
+      "education": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "di_primary",
+          "designation": "District Inspector of Schools (Primary Education), Uttar Dinajpur",
+          "scope": "district",
+          "phone": "03523-246095",
+          "office": "Karnajora Road, Raiganj, Uttar Dinajpur",
+          "sourceUrl": "https://uttardinajpur.gov.in/district-inspector-of-schools-primary-education/"
+        }
       ]
     }
   },
   "summary": {
     "districts_covered": 23,
     "districts_total": 23,
-    "district_desks_total": 126,
-    "district_desks_named": 111,
+    "district_desks_total": 137,
+    "district_desks_named": 118,
     "state_heads_total": 7,
     "by_sector": {
+      "education": 2,
       "forests": 4,
       "health": 48,
       "land_revenue": 18,
       "police": 22,
       "power": 23,
-      "roads_pwd": 4,
-      "water_phe": 2,
+      "roads_pwd": 10,
+      "water_phe": 5,
       "welfare_food": 5
     }
   }
