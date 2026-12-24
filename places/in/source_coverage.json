@@ -5,9 +5,9 @@
     "states_and_uts": 36,
     "lok_sabha_seats": 543,
     "mplads_covered": 542,
-    "prs_covered": 483,
+    "prs_covered": 486,
     "affidavit_covered": 483,
-    "itemized_works": 106641,
+    "itemized_works": 106779,
     "mla_seats": 3866,
     "mla_full_dossier_states": 1,
     "union_ministers": 67,
@@ -16,7 +16,7 @@
   },
   "gap_counts": {
     "mplads": 1,
-    "prs": 3,
+    "prs": 0,
     "affidavit": 0
   },
   "gaps": {
@@ -27,23 +27,7 @@
         "seat": "Khadoor Sahib"
       }
     ],
-    "prs": [
-      {
-        "state": "Andaman and Nicobar Islands",
-        "slug": "andaman-and-nicobar-islands",
-        "seat": "Andaman and Nicobar Islands"
-      },
-      {
-        "state": "Dadra and Nagar Haveli and Daman and Diu",
-        "slug": "dadra-and-nagar-haveli-and-daman-and-diu",
-        "seat": "Dadra and Nagar Haveli"
-      },
-      {
-        "state": "Dadra and Nagar Haveli and Daman and Diu",
-        "slug": "dadra-and-nagar-haveli-and-daman-and-diu",
-        "seat": "Daman and Diu"
-      }
-    ],
+    "prs": [],
     "affidavit": []
   },
   "states": [
@@ -55,9 +39,9 @@
       "has_governor": true,
       "lok_sabha_seats": 1,
       "mplads_covered": 1,
-      "prs_covered": 0,
+      "prs_covered": 1,
       "affidavit_covered": 1,
-      "itemized_works": 0,
+      "itemized_works": 35,
       "mla_seats": 0,
       "mla_tier": "no_legislature",
       "officials_count": 2,
@@ -167,9 +151,9 @@
       "has_governor": true,
       "lok_sabha_seats": 2,
       "mplads_covered": 2,
-      "prs_covered": 0,
+      "prs_covered": 2,
       "affidavit_covered": 2,
-      "itemized_works": 0,
+      "itemized_works": 103,
       "mla_seats": 0,
       "mla_tier": "no_legislature",
       "officials_count": 3,

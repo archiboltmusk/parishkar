@@ -4,7 +4,7 @@
   "generated": "2026-12-24",
   "datasetCount": 66,
   "totalRecords": 14891,
-  "totalBytes": 19968677,
+  "totalBytes": 19991237,
   "datasets": [
     {
       "name": "bengaluru_gba_2025.json",
@@ -50,8 +50,8 @@
       "name": "in/source_coverage.json",
       "url": "places/in/source_coverage.json",
       "records": 36,
-      "bytes": 15385,
-      "sha256": "b4ff6a5640810a8d3b4410ce9d7302f2a29243a72fed2ef4ad2e75e556dff2ea",
+      "bytes": 14877,
+      "sha256": "b0501201412c9e6197340862c1af409a9bf42269270d0979e8c6cad6e93f0272",
       "updated": "2026-12-24"
     },
     {
@@ -122,8 +122,8 @@
       "name": "mp/andaman-and-nicobar-islands.json",
       "url": "places/mp/andaman-and-nicobar-islands.json",
       "records": 1,
-      "bytes": 995,
-      "sha256": "4488fc947f070fce2d7f928e314fabc4baf18764e33dc21608717bedc32def53",
+      "bytes": 7544,
+      "sha256": "1454da6f919dfdf32aebfa775d88e57dc951b2320ffd357757cc798483bad9f2",
       "updated": "2026-10-15"
     },
     {
@@ -178,8 +178,8 @@
       "name": "mp/dadra-and-nagar-haveli-and-daman-and-diu.json",
       "url": "places/mp/dadra-and-nagar-haveli-and-daman-and-diu.json",
       "records": 2,
-      "bytes": 1613,
-      "sha256": "6d7b4ad91fe6683aa0ae689091b1cc9a411e244e1644733ed9ed1ef7a01d1f3e",
+      "bytes": 18132,
+      "sha256": "f748fcbaba23f95c3d310c8f57c55d35a9cf290aa0f28bca8dbf7de1e0dabce2",
       "updated": "2026-10-15"
     },
     {
