@@ -603,7 +603,8 @@ body[data-app-layout] .k-hubs-slot .ps-hub-card {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding: 11px 12px;
+  min-height: 44px;
+  padding: 12px 13px;
   border-radius: 12px;
   border: 1px solid rgba(17, 24, 39, 0.1);
   background: #f9fafb;
@@ -700,7 +701,8 @@ body[data-app-layout] .k-hubs-slot .k-hubs-more {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 12px;
+  min-height: 44px;
+  padding: 10px 13px;
   border-radius: 10px;
   border: 1px solid rgba(17, 24, 39, 0.08);
   background: transparent;

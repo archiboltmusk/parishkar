@@ -220,8 +220,8 @@
         { href: 'power-tree.html', k: 't_powertree', sub: '3-step ladder for any civic problem' },
         { href: 'cadre.html', k: 't_cadre', sub: 'Serving officers & place of posting' },
         { href: 'audit.html', k: 't_audit', sub: 'Affidavit & serious-case audit' },
-        { href: 'rti-ledger.html', k: 't_rtiledger', sub: 'SLA timelines & overdue requests' },
-        { href: 'mlalad.html', k: 't_mlalad_short', sub: 'Track funds & generate 1-click RTI' },
+        { href: 'rti-ledger.html', k: 't_rtiledger', sub: 'Pending & overdue RTI requests' },
+        { href: 'mlalad.html', k: 't_mlalad_short', sub: 'MLA & MP area funds + easy RTI' },
         { href: 'rti-vault.html', k: 't_rtivault_short', sub: 'Read & upload signed RTI replies' },
         { href: 'purulia-digest.html', k: 't_whatsapp_card', sub: 'Download 1080×1080 PNG briefing' }
       ]
@@ -233,8 +233,8 @@
         { href: 'waste.html', k: 't_waste', sub: 'Where the town’s waste goes' },
         { href: 'schools.html', k: 't_schools', sub: 'Resident-verified school checks' },
         { href: 'scams.html', k: 't_scams', sub: 'BillScan GST verifier & common scams' },
-        { href: 'radar.html', k: 't_radar', sub: '5-layer public-audit radar & EXIF-safe ground checks' },
-        { href: 'friction-map.html', k: 't_friction', sub: 'Anonymous procedure friction logger (local-only)' },
+        { href: 'radar.html', k: 't_radar', sub: 'Local audit checks & photo verification' },
+        { href: 'friction-map.html', k: 't_friction', sub: 'Log delays & red tape privately' },
         { href: 'ward-playbook.html', k: 't_playbook', sub: '5-step weekly ward coordinator checklist' },
         { href: 'add-town.html', k: 't_addtown', sub: 'Expand Parishkar to a new town' }
       ]
@@ -246,7 +246,7 @@
         { href: 'how-it-works.html', k: 't_lifecycle', sub: '5-step photo-to-fix lifecycle' },
         { href: 'methodology.html', k: 't_how', sub: 'Verification & SLA rules' },
         { href: 'faq.html', k: 't_faq', sub: 'GPS, photos, SLA & appeals' },
-        { href: 'accessibility.html', k: 't_accessibility', sub: 'WCAG 2.1 AA & GIGW 3.0 statement' },
+        { href: 'accessibility.html', k: 't_accessibility', sub: 'Screen reader, contrast & access help' },
         { href: 'rules.html', k: 't_rules', sub: 'Community rules, Privacy & Terms' },
         { href: 'changelog.html', k: 't_changelog', sub: 'Release & feature history' }
       ]
