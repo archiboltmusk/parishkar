@@ -20,7 +20,7 @@
       hub_community: 'Community', hub_layers: 'Civic Layers', hub_admin: 'Operations', hub_about: 'About',
       t_wards: 'Wards', t_municipality: 'Municipality', t_mp: 'MP & MLA', t_offices: 'Offices',
       t_promises: 'Promises', t_sector_audit: 'Sector Radar', t_works: 'Public Works', t_money: 'Tax & Spending', t_mlalad: 'MLA / MP Funds', t_rtivault: 'RTI Vault', t_demands12: '12 Demands', t_events: 'Events', t_jago: 'Jago', t_pdigest: 'Purulia Digest',
-      t_overview: 'Overview', t_districts: 'Districts', t_bengaluru: 'Bengaluru Map', t_profile: 'District Profile', t_record: 'Public Record', t_opendata: 'Open Data',
+      t_overview: 'Overview', t_districts: 'Districts', t_bengaluru: 'Bengaluru', t_profile: 'District Profile', t_record: 'Public Record', t_opendata: 'Open Data',
       t_case: 'Track Case', t_escalate: 'Escalate', t_rtiletter: 'Draft RTI', t_rti: 'RTI Tracker', t_helplines: 'Helplines', t_scams: 'Scams in India', t_radar: 'Audit Radar', t_friction: 'Friction Map',
       t_groups: 'Groups', t_demands: 'Public Demands', t_adopt: 'Adopt a Spot', t_playbook: 'Ward Playbook', t_digest: 'Weekly Digest', t_calendar: 'Civic Calendar',
       t_allreports: 'All Reports', t_toilets: 'Public Toilets', t_waste: 'Waste', t_schools: 'Schools', t_addtown: 'Add Your Town',
@@ -28,7 +28,7 @@
       t_blueprint: 'Blueprint', t_how: 'Methodology', t_lifecycle: 'How It Works', t_faq: 'Help & FAQ', t_accessibility: 'Accessibility', t_rules: 'Rules', t_grievance: 'Grievance', t_privacy: 'Privacy', t_terms: 'Terms', t_changelog: 'Changelog',
       bc_home: 'Home',
       case_title: 'Still unresolved past the fix date?', case_sub: 'Take official next steps using this case record.',
-      grp_layers: 'Civic Layers', grp_about: 'About & Governance', util_h: 'Share or verify this page', util_wa: 'WhatsApp', util_copy: 'Copy link', util_copied: 'Copied', util_print: 'Print', util_verify: 'Verify claims', util_fix: 'Report an error'
+      grp_tools: 'Directories & RTI', grp_layers: 'Civic Layers', grp_about: 'About & Governance', t_powertree: 'Who do I call?', t_cadre: 'IAS & IPS Directory', t_audit: 'Asset-Jump Audit', t_rtiledger: 'RTI Ledger', t_mlalad_short: 'MLALAD & MPLADS', t_rtivault_short: 'Public RTI Reply Vault', t_demands_charter: 'Demands Charter', t_events_pulse: 'Pulse Events', t_jago_short: 'Jago Purulia', t_whatsapp_card: 'Weekly WhatsApp Card', util_h: 'Share or verify this page', util_wa: 'WhatsApp', util_copy: 'Copy link', util_copied: 'Copied', util_print: 'Print', util_verify: 'Verify claims', util_fix: 'Report an error'
     },
     bn: {
       brand: 'পরিষ্কার',
@@ -70,7 +70,13 @@
       t_blueprint: 'ब्लूप्रिंट', t_how: 'पद्धति', t_lifecycle: 'कैसे काम करता है', t_faq: 'सहायता और FAQ', t_accessibility: 'अभिगम्यता', t_rules: 'नियम', t_grievance: 'शिकायत अधिकारी', t_privacy: 'गोपनीयता', t_terms: 'शर्तें', t_changelog: 'बदलाव लॉग',
       bc_home: 'होम',
       case_title: 'तय तारीख के बाद भी समाधान नहीं हुआ?', case_sub: 'इस रिकॉर्ड के साथ अगला आधिकारिक कदम उठाएं।',
-      grp_layers: 'नागरिक सेवाएं', grp_about: 'परिचय और नियम', util_h: 'इस पेज को शेयर या जांचें', util_wa: 'WhatsApp', util_copy: 'लिंक कॉपी', util_copied: 'कॉपी हुआ', util_print: 'प्रिंट', util_verify: 'दावे जांचें', util_fix: 'गलती बताएं'
+      grp_tools: 'निर्देशिका और RTI', grp_layers: 'नागरिक सेवाएं', grp_about: 'परिचय और नियम', util_h: 'इस पेज को शेयर या जांचें', util_wa: 'WhatsApp', util_copy: 'लिंक कॉपी', util_copied: 'कॉपी हुआ', util_print: 'प्रिंट', util_verify: 'दावे जांचें', util_fix: 'गलती बताएं'
+    },
+    sat: {
+      brand: 'ᱯᱚᱨᱤᱥᱠᱟᱨ',
+      drawer_title: 'ᱯᱚᱨᱤᱥᱠᱟᱨ ᱦᱚᱵᱽᱥ',
+      hub_accountability: 'ᱫᱟᱭᱤᱛᱣᱚ', hub_stats: 'ᱰᱮᱴᱟ ᱟᱨ ᱞᱮᱠᱷᱟ', hub_action: 'ᱴᱨᱮᱠ ᱟᱨ ᱮᱥᱠᱮᱞᱮᱴ',
+      hub_community: 'ᱜᱟᱶᱛᱟ', grp_tools: 'ᱰᱤᱨᱮᱠᱴᱚᱨᱤ ᱟᱨ RTI', grp_layers: 'ᱱᱟᱜᱚᱨᱤᱠ ᱥᱮᱵᱟ', grp_about: 'ᱵᱟᱵᱚᱛ ᱟᱨ ᱱᱤᱭᱚᱢ'
     }
   };
 
@@ -198,13 +204,28 @@
   var activeHubKey = findActiveHub(path);
 
   var DRAWER_HUB_CARDS = [
-    { href: 'ward.html', icon: '📊', k: 'hub_accountability', sub: 'Wards, MP, Works, Money' },
-    { href: 'analytics.html', icon: '📈', k: 'hub_stats', sub: 'Districts, Record, Open Data' },
-    { href: 'escalate.html', icon: '⚖️', k: 'hub_action', sub: 'Escalate, RTI, Helplines' },
-    { href: 'communities.html', icon: '🤝', k: 'hub_community', sub: 'Groups, Demands, Digest' }
+    { href: 'ward.html', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>', k: 'hub_accountability', sub: 'Wards, MP, Works, Money' },
+    { href: 'analytics.html', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>', k: 'hub_stats', sub: 'Districts, Record, Open Data' },
+    { href: 'escalate.html', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h18"/></svg>', k: 'hub_action', sub: 'Escalate, RTI, Helplines' },
+    { href: 'communities.html', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>', k: 'hub_community', sub: 'Groups, Demands, Digest' }
   ];
 
   var DRAWER_GROUPS = [
+    {
+      k: 'grp_tools',
+      items: [
+        { href: 'events.html', k: 't_events_pulse', sub: 'Runs, builders, cleanups & RSVP' },
+        { href: 'jago.html', k: 't_jago_short', sub: 'Gaps, 20 BDOs, free skills & clubs' },
+        { href: 'demands.html', k: 't_demands_charter', sub: '12-point printable govt memorandum' },
+        { href: 'power-tree.html', k: 't_powertree', sub: '3-step ladder for any civic problem' },
+        { href: 'cadre.html', k: 't_cadre', sub: 'Serving officers & place of posting' },
+        { href: 'audit.html', k: 't_audit', sub: 'Affidavit & serious-case audit' },
+        { href: 'rti-ledger.html', k: 't_rtiledger', sub: 'SLA timelines & overdue requests' },
+        { href: 'mlalad.html', k: 't_mlalad_short', sub: 'Track funds & generate 1-click RTI' },
+        { href: 'rti-vault.html', k: 't_rtivault_short', sub: 'Read & upload signed RTI replies' },
+        { href: 'purulia-digest.html', k: 't_whatsapp_card', sub: 'Download 1080×1080 PNG briefing' }
+      ]
+    },
     {
       k: 'grp_layers',
       items: [
@@ -244,7 +265,7 @@
     } catch (e) {}
     var btn = document.getElementById('psThemeBtn');
     if (btn) {
-      btn.textContent = next === 'dark' ? '☀️' : '🌙';
+      btn.innerHTML = next === 'dark' ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
       btn.setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
       btn.title = next === 'dark' ? 'Light mode' : 'Dark mode';
     }
@@ -264,8 +285,40 @@
     }
   }
 
+  function renderHubsHtml() {
+    var cards = '<div class="ps-hub-cards">' + DRAWER_HUB_CARDS.map(function (c) {
+      return '<a class="ps-hub-card" href="' + c.href + '">' +
+        '<span class="ps-hub-card-icon" aria-hidden="true">' + c.icon + '</span>' +
+        '<span class="ps-hub-card-title" data-ps-i18n="' + c.k + '">' + tr(c.k) + '</span>' +
+        '<span class="ps-hub-card-sub">' + c.sub + '</span>' +
+      '</a>';
+    }).join('') + '</div>';
+    var groups = DRAWER_GROUPS.map(function (g) {
+      var items = g.items.map(function (it) {
+        var active = it.href === path ? ' aria-current="page"' : '';
+        return '<a class="ps-drawer-link" href="' + it.href + '"' + active + '>' +
+          '<span class="ps-drawer-link-main">' +
+            '<span class="ps-drawer-link-title" data-ps-i18n="' + it.k + '">' + tr(it.k) + '</span>' +
+            '<span class="ps-drawer-link-sub">' + it.sub + '</span>' +
+          '</span>' +
+          '<span aria-hidden="true">›</span>' +
+        '</a>';
+      }).join('');
+      return '<div class="ps-group-wrap"><p class="ps-group-label" data-ps-i18n="' + g.k + '">' + tr(g.k) + '</p><div class="ps-group-list">' + items + '</div></div>';
+    }).join('');
+    return cards + groups;
+  }
+
+  window.ParishkarHubs = { renderHtml: renderHubsHtml, cards: DRAWER_HUB_CARDS, groups: DRAWER_GROUPS, applyLang: applyShellLang };
+
   function mount() {
     if (!document.body) return;
+    // Map view (kasa.html) mounts the shared Parishkar Hubs content inside its left drawer instead of a top nav bar.
+    var slot = document.getElementById('k-hubs-slot');
+    if (document.body.hasAttribute('data-app-layout') || slot) {
+      if (slot) slot.innerHTML = renderHubsHtml();
+      return;
+    }
     document.body.classList.add('ps-mounted');
 
     // 1. Top Liquid Glass Navigation Bar
@@ -280,7 +333,7 @@
       return '<a class="ps-link" href="' + item.href + '"' + active + ' data-ps-i18n="' + item.k + '">' + tr(item.k) + '</a>';
     }).join('');
 
-    var themeIcon = currentTheme() === 'dark' ? '☀️' : '🌙';
+    var themeIcon = currentTheme() === 'dark' ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
     nav.innerHTML =
       '<a class="ps-brand" href="kasa.html" aria-label="Parishkar Map">' +
         '<span class="ps-brand-dot" aria-hidden="true"></span>' +
@@ -372,7 +425,8 @@
       langBox.innerHTML =
         '<button type="button" data-ps-lang="en">EN</button>' +
         '<button type="button" data-ps-lang="bn">বাংলা</button>' +
-        '<button type="button" data-ps-lang="hi">हिं</button>';
+        '<button type="button" data-ps-lang="hi">हिं</button>' +
+        '<button type="button" data-ps-lang="sat" title="ᱥᱟᱱᱛᱟᱲᱤ (Santali)">ᱥᱟᱱ</button>';
       langBox.addEventListener('click', function (e) {
         var b = e.target.closest('button[data-ps-lang]');
         if (!b) return;
@@ -395,10 +449,10 @@
           '<p class="ps-action-strip-sub" data-ps-i18n="case_sub">' + tr('case_sub') + '</p>' +
         '</div>' +
         '<div class="ps-action-pills">' +
-          '<a class="ps-action-pill" href="escalate.html">⚖️ <span data-ps-i18n="t_escalate">' + tr('t_escalate') + '</span></a>' +
-          '<a class="ps-action-pill" href="rti-letter.html">📝 <span data-ps-i18n="t_rtiletter">' + tr('t_rtiletter') + '</span></a>' +
-          '<a class="ps-action-pill" href="rti.html">📋 <span data-ps-i18n="t_rti">' + tr('t_rti') + '</span></a>' +
-          '<a class="ps-action-pill" href="helplines.html">📞 <span data-ps-i18n="t_helplines">' + tr('t_helplines') + '</span></a>' +
+          '<a class="ps-action-pill" href="escalate.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h18"/></svg> <span data-ps-i18n="t_escalate">' + tr('t_escalate') + '</span></a>' +
+          '<a class="ps-action-pill" href="rti-letter.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> <span data-ps-i18n="t_rtiletter">' + tr('t_rtiletter') + '</span></a>' +
+          '<a class="ps-action-pill" href="rti.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> <span data-ps-i18n="t_rti">' + tr('t_rti') + '</span></a>' +
+          '<a class="ps-action-pill" href="helplines.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span data-ps-i18n="t_helplines">' + tr('t_helplines') + '</span></a>' +
         '</div>';
       (document.querySelector('main') || document.body).appendChild(strip);
     }
