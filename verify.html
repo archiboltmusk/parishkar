@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify Before You Share — Parishkar</title>
+<meta name="description" content="A practical, non-partisan 5-step checklist to verify viral forwards, political claims, and election ads using official public records before sharing.">
+<meta property="og:title" content="Verify Before You Share — Parishkar">
+<meta property="og:description" content="Five quick checks to separate verified public records from viral forwards, out-of-context clips, and unlabeled ads.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root{--accent:#DC2626;--text-main:#111827;--mute:#6b7280;--line:#e5e7eb;--panel:#ffffff;--soft:#f1f5f9;--ok:#15803d;--warn:#b45309;}
+  :root[data-theme="dark"]{--accent:#EF4444;--text-main:#f4f4f5;--mute:#a1a1aa;--line:rgba(255,255,255,.11);--panel:#111114;--soft:#18181b;--ok:#4ade80;--warn:#fbbf24;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#EF4444;--text-main:#f4f4f5;--mute:#a1a1aa;--line:rgba(255,255,255,.11);--panel:#111114;--soft:#18181b;--ok:#4ade80;--warn:#fbbf24;}}
+  body{margin:0;background:var(--pk-bg,#f8fafc);color:var(--pk-text,var(--text-main));font-family:var(--pk-font-sans,"Plus Jakarta Sans",system-ui,sans-serif);}
+  .vf-wrap{max-width:860px;margin:0 auto;padding:2.2rem clamp(1rem,3vw,2rem) 5rem;}
+  .vf-back{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;font-weight:600;}
+  .vf-back:hover{text-decoration:underline;}
+  .vf-title{margin:.7rem 0 .45rem;font-size:clamp(1.9rem,4vw,2.65rem);font-weight:800;letter-spacing:-.025em;line-height:1.1;color:var(--text-main);}
+  .vf-title em{font-style:italic;color:var(--accent);}
+  .vf-sub{margin:0;color:var(--mute);line-height:1.6;max-width:700px;font-size:.96rem;}
+  .vf-box{margin-top:1.25rem;background:var(--pk-surface,var(--panel));border:1px solid var(--pk-border,var(--line));border-radius:16px;padding:1.2rem 1.3rem;}
+  .vf-h{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .65rem;font-weight:700;}
+  .vf-prog-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mute);}
+  .vf-track{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin:.45rem 0 .9rem;}
+  .vf-fill{height:100%;width:0%;border-radius:999px;background:var(--ok);transition:width .2s ease;}
+  .vf-list{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;}
+  .vf-item{display:flex;gap:.75rem;align-items:flex-start;border:1px solid var(--pk-border,var(--line));border-radius:12px;padding:.8rem .9rem;background:var(--soft);cursor:pointer;transition:border-color .15s;}
+  .vf-item:hover{border-color:var(--accent);}
+  .vf-item.is-done{border-color:rgba(21,128,61,.45);background:rgba(21,128,61,.06);}
+  :root[data-theme="dark"] .vf-item.is-done{border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.08);}
+  .vf-item input{margin-top:.2rem;width:18px;height:18px;accent-color:var(--ok);flex:0 0 18px;cursor:pointer;}
+  .vf-item b{display:block;font-size:.94rem;color:var(--text-main);margin-bottom:.15rem;}
+  .vf-item span{display:block;font-size:.83rem;color:var(--mute);line-height:1.48;}
+  .vf-verdict{margin-top:.85rem;font-size:.86rem;font-weight:600;color:var(--mute);}
+  .vf-verdict.is-ready{color:var(--ok);}
+  .vf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem;margin-top:.7rem;}
+  .vf-linkcard{display:block;border:1px solid var(--pk-border,var(--line));border-radius:12px;padding:.85rem .95rem;background:var(--soft);text-decoration:none;color:inherit;transition:border-color .15s;}
+  .vf-linkcard:hover{border-color:var(--accent);}
+  .vf-linkcard b{display:block;font-size:.92rem;color:var(--text-main);margin-bottom:.2rem;}
+  .vf-linkcard span{display:block;font-size:.8rem;color:var(--mute);line-height:1.45;}
+  .vf-reset{background:transparent;border:1px solid var(--pk-border,var(--line));border-radius:999px;padding:.32rem .75rem;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--mute);cursor:pointer;}
+  .vf-reset:hover{border-color:var(--accent);color:var(--accent);}
+  .vf-note{margin:.5rem 0 0;color:var(--mute);font-size:.86rem;line-height:1.58;}
+  .vf-footer{margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid var(--pk-border,var(--line));display:flex;flex-wrap:wrap;gap:1rem 1.25rem;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .vf-footer a{color:var(--accent);text-decoration:none;}
+  .vf-footer a:hover{text-decoration:underline;}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="stylesheet" href="subpages-clean.css">
+</head>
+<body>
+<main class="vf-wrap">
+  <a class="vf-back" href="promises.html">← Promise tracker</a>
+  <h1 class="vf-title">Verify <em>before</em> you share</h1>
+  <p class="vf-sub">A fast, non-partisan 5-step checklist for checking viral forwards, political claims, and social media graphics before passing them on. It runs privately in your browser — nothing you tick is sent anywhere.</p>
+
+  <section class="vf-box">
+    <h2 class="vf-h">5-step forward check</h2>
+    <div class="vf-prog-head">
+      <span id="vf-count">0 of 5 checks completed</span>
+      <button type="button" class="vf-reset" id="vf-reset">Reset</button>
+    </div>
+    <div class="vf-track" aria-hidden="true"><div class="vf-fill" id="vf-fill"></div></div>
+    <ul class="vf-list" id="vf-list">
+      <li><label class="vf-item"><input type="checkbox"><div><b>1. Pause on emotional hooks</b><span>Notice if the message pushes outrage, fear, urgency ("share immediately"), or worship instead of specific, testable numbers or dates.</span></div></label></li>
+      <li><label class="vf-item"><input type="checkbox"><div><b>2. Trace past the screenshot or forward</b><span>A relative sending a forward is social proof, not verification. Look for an original news report, Gazette order, or official press release URL — not a cropped screenshot.</span></div></label></li>
+      <li><label class="vf-item"><input type="checkbox"><div><b>3. Check the date, place, and context</b><span>Old photos, speeches, and unrelated clips are routinely recycled during campaigns. Confirm the exact year, state, and event before trusting a caption.</span></div></label></li>
+      <li><label class="vf-item"><input type="checkbox"><div><b>4. Cross-check with official records</b><span>Compare the claim against ECI's Myth vs Reality register, parliamentary records (PRS), MPLADS fund data, or state finance PDFs — regardless of which party made it.</span></div></label></li>
+      <li><label class="vf-item"><input type="checkbox"><div><b>5. Separate announcements from funded facts</b><span>A promise or press statement is not a completed project. Check whether there is a budget line, work order, or verified spending figure linked to it.</span></div></label></li>
+    </ul>
+    <p class="vf-verdict" id="vf-verdict">Tick the checks above as you review a claim. If you can't verify steps 2–4, wait before forwarding.</p>
+  </section>
+
+  <section class="vf-box">
+    <h2 class="vf-h">Official verification tools</h2>
+    <div class="vf-grid">
+      <a class="vf-linkcard" href="https://mythvsreality.eci.gov.in/index" target="_blank" rel="noopener nofollow">
+        <b>ECI Myth vs Reality ↗</b>
+        <span>Official Election Commission register of verified and debunked election-related claims.</span>
+      </a>
+      <a class="vf-linkcard" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2242903&reg=3&lang=1" target="_blank" rel="noopener nofollow">
+        <b>MCMC Ad Pre-Certification ↗</b>
+        <span>ECI rules requiring political parties and candidates to pre-certify digital ads and declare official social media accounts.</span>
+      </a>
+      <a class="vf-linkcard" href="promises.html">
+        <b>Parishkar Promise Tracker →</b>
+        <span>Filter promises by evidence tier and whether an official budget line is linked.</span>
+      </a>
+      <a class="vf-linkcard" href="mcc-timeline.html">
+        <b>Pre-MCC Timing Timeline →</b>
+        <span>Check scheme approval and disbursal dates relative to MCC announcements.</span>
+      </a>
+      <a class="vf-linkcard" href="mp.html">
+        <b>MP Mid-Term Scorecard →</b>
+        <span>Compare MPLADS spending and PRS attendance against elapsed term time.</span>
+      </a>
+      <a class="vf-linkcard" href="rti-letter.html">
+        <b>Draft an RTI →</b>
+        <span>Ask the public authority directly when a claim lacks an official order or expenditure record.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="vf-box">
+    <h2 class="vf-h">Why Parishkar doesn't trace private chats</h2>
+    <p class="vf-note">In India, mandatory first-originator traceability under Rule 4(2) of the IT Rules (2021) remains contested over end-to-end encryption, privacy, and free expression (Articles 19(1)(a) and 21). Rather than reading or tracing private messages, this guide focuses on public-record verification that applies equally to claims from every political party.</p>
+  </section>
+
+  <div class="vf-footer">
+    <a href="kasa.html">Report map</a>
+    <a href="promises.html">Promises</a>
+    <a href="mcc-timeline.html">Pre-MCC timing</a>
+    <a href="mp.html">MP Profile</a>
+    <a href="mla.html">All 294 MLAs</a>
+    <a href="rti-letter.html">Draft RTI</a>
+    <a href="open-data.html">Open Data</a>
+  </div>
+</main>
+<script>
+(function () {
+  var list = document.getElementById('vf-list');
+  var countEl = document.getElementById('vf-count');
+  var fillEl = document.getElementById('vf-fill');
+  var verdictEl = document.getElementById('vf-verdict');
+  var resetBtn = document.getElementById('vf-reset');
+  function update() {
+    var boxes = list.querySelectorAll('input[type="checkbox"]');
+    var done = 0;
+    boxes.forEach(function (cb) {
+      var row = cb.closest('.vf-item');
+      if (cb.checked) { done++; if (row) row.classList.add('is-done'); }
+      else { if (row) row.classList.remove('is-done'); }
+    });
+    var total = boxes.length;
+    countEl.textContent = done + ' of ' + total + ' checks completed';
+    fillEl.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+    if (done === total) {
+      verdictEl.textContent = 'All 5 checks done. If every source matches official records, you have verified context before sharing.';
+      verdictEl.className = 'vf-verdict is-ready';
+    } else {
+      verdictEl.textContent = 'Tick the checks above as you review a claim. If you can\'t verify steps 2–4, wait before forwarding.';
+      verdictEl.className = 'vf-verdict';
+    }
+  }
+  list.addEventListener('change', update);
+  resetBtn.addEventListener('click', function () {
+    list.querySelectorAll('input[type="checkbox"]').forEach(function (cb) { cb.checked = false; });
+    update();
+  });
+})();
+</script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>
