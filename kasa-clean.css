@@ -3654,3 +3654,113 @@ body[data-app-layout] #k-drawer .k-drawer-version {
 body[data-app-layout] #k-drawer .k-drawer-version:hover {
   color: #374151 !important;
 }
+
+/* --- Fix bottom rail hover icons, lock rail when side drawer open, polish Ward Leaderboard --- */
+@media (min-width: 900px) {
+  /* Lock left rail at 56px while Ward Leaderboard or Communities drawer is open so text is never clipped */
+  body[data-app-layout].k-side-open .k-nav:hover,
+  body[data-app-layout].k-side-open .k-nav:focus-within,
+  body[data-app-layout].k-side-lb-open .k-nav:hover,
+  body[data-app-layout].k-side-lb-open .k-nav:focus-within {
+    width: 56px !important;
+    align-items: center !important;
+    padding: 14px 8px !important;
+    box-shadow: none !important;
+  }
+  body[data-app-layout].k-side-open .k-nav:hover .k-rail-txt,
+  body[data-app-layout].k-side-open .k-nav:focus-within .k-rail-txt,
+  body[data-app-layout].k-side-lb-open .k-nav:hover .k-rail-txt,
+  body[data-app-layout].k-side-lb-open .k-nav:focus-within .k-rail-txt,
+  body[data-app-layout].k-side-open .k-nav:hover .k-wordmark-first,
+  body[data-app-layout].k-side-open .k-nav:hover .k-wordmark-second,
+  body[data-app-layout].k-side-lb-open .k-nav:hover .k-wordmark-first,
+  body[data-app-layout].k-side-lb-open .k-nav:hover .k-wordmark-second {
+    display: none !important;
+  }
+  body[data-app-layout].k-side-open .k-nav:hover .k-nav-links a,
+  body[data-app-layout].k-side-lb-open .k-nav:hover .k-nav-links a,
+  body[data-app-layout].k-side-open .k-nav:hover .k-nav-right .k-rail-news,
+  body[data-app-layout].k-side-open .k-nav:hover .k-nav-right .k-lang-toggle,
+  body[data-app-layout].k-side-open .k-nav:hover .k-nav-right .k-rail-x,
+  body[data-app-layout].k-side-open .k-nav:hover .k-nav-right .k-nav-more,
+  body[data-app-layout].k-side-lb-open .k-nav:hover .k-nav-right .k-rail-news,
+  body[data-app-layout].k-side-lb-open .k-nav:hover .k-nav-right .k-lang-toggle,
+  body[data-app-layout].k-side-lb-open .k-nav:hover .k-nav-right .k-rail-x,
+  body[data-app-layout].k-side-lb-open .k-nav:hover .k-nav-right .k-nav-more {
+    width: 40px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+
+  /* Ensure all 4 bottom-rail items always show crisp icon + label row when expanded */
+  body[data-app-layout]:not(.k-side-open):not(.k-side-lb-open) .k-nav:hover .k-nav-right .k-rail-news,
+  body[data-app-layout]:not(.k-side-open):not(.k-side-lb-open) .k-nav:focus-within .k-nav-right .k-rail-news,
+  body[data-app-layout]:not(.k-side-open):not(.k-side-lb-open) .k-nav:hover .k-nav-right .k-lang-toggle,
+  body[data-app-layout]:not(.k-side-open):not(.k-side-lb-open) .k-nav:focus-within .k-nav-right .k-lang-toggle,
+  body[data-app-layout]:not(.k-side-open):not(.k-side-lb-open) .k-nav:hover .k-nav-right .k-rail-x,
+  body[data-app-layout]:not(.k-side-open):not(.k-side-lb-open) .k-nav:focus-within .k-nav-right .k-rail-x,
+  body[data-app-layout]:not(.k-side-open):not(.k-side-lb-open) .k-nav:hover .k-nav-right .k-nav-more,
+  body[data-app-layout]:not(.k-side-open):not(.k-side-lb-open) .k-nav:focus-within .k-nav-right .k-nav-more {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    height: 40px !important;
+    padding: 0 10px !important;
+    gap: 12px !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+  }
+  body[data-app-layout] .k-nav .k-nav-right .k-rail-news svg,
+  body[data-app-layout] .k-nav .k-nav-right .k-lang-toggle svg,
+  body[data-app-layout] .k-nav .k-nav-right .k-rail-x svg,
+  body[data-app-layout] .k-nav .k-nav-right .k-nav-more .k-rail-info-ico {
+    display: block !important;
+    flex-shrink: 0 !important;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+  }
+  body[data-app-layout] .k-nav .k-nav-right .k-nav-more .k-menu-icon,
+  body[data-app-layout] .k-nav .k-nav-right .k-nav-more .k-nav-more-label {
+    display: none !important;
+  }
+}
+
+/* Ward Leaderboard calm NammaKasa polish */
+body[data-app-layout] .k-lb-row.is-top3 .k-lb-count {
+  color: #111827 !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-lb-row.is-top3 .k-lb-count {
+  color: #f4f4f5 !important;
+}
+body[data-app-layout] .k-lb-search-row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  margin-bottom: 10px !important;
+}
+body[data-app-layout] .k-lb-search-row .k-lb-search {
+  width: 100% !important;
+  margin-bottom: 0 !important;
+}
+body[data-app-layout] .k-lb-search-row .k-lb-near-btn {
+  align-self: flex-start !important;
+}
+body[data-app-layout] .k-lb-map-box {
+  border: 0 !important;
+  background: #f8fafc !important;
+  border-radius: 14px !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-lb-map-box {
+  border: 0 !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+}
