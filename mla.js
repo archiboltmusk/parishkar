@@ -508,6 +508,12 @@
       <p class="mp-sub" style="margin-top:0;">
         ${execRow && execRow.cm ? `CM: <b>${esc(execRow.cm)}</b> (${esc(execRow.cm_party || '')}) · ` : ''}${execRow && execRow.governor ? `${esc(execRow.head_title || 'Governor')}: <b>${esc(execRow.governor)}</b>` : 'Sourced assembly constituency list.'}
       </p>
+      <div class="mp-actions" style="margin:.45rem 0 .25rem;">
+        <a class="mp-btn mp-btn-sec" href="mp.html?state=${encodeURIComponent(slug)}">MPs →</a>
+        <a class="mp-btn mp-btn-sec" href="mlalad.html?state=${encodeURIComponent(slug)}">MPLADS →</a>
+        <a class="mp-btn mp-btn-sec" href="offices.html?state=${encodeURIComponent(slug)}">Offices →</a>
+        <a class="mp-btn mp-btn-sec" href="promises.html?state=${encodeURIComponent(stateName)}">Promises →</a>
+      </div>
       <div class="mp-stats-4">
         <div class="mp-stat is-accent"><b>${acs.length}</b><span>Seats</span></div>
         <div class="mp-stat"><b>${sitting}</b><span>Sitting MLAs</span></div>
@@ -606,6 +612,12 @@
         ${stateSelectHtml(stateList, 'all')}
       </div>
       <p class="mp-sub" style="margin-top:0;">Searchable nationwide index across ${c.states || stateOpts.length} states &amp; UTs. Updated ${esc(allData.updated || '—')}.</p>
+      <div class="mp-actions" style="margin:.45rem 0 .25rem;">
+        <a class="mp-btn mp-btn-sec" href="offices.html">Offices &amp; Executives →</a>
+        <a class="mp-btn mp-btn-sec" href="mlalad.html">MPLADS Explorer →</a>
+        <a class="mp-btn mp-btn-sec" href="promises.html">All Officials (4,737) →</a>
+        <a class="mp-btn mp-btn-sec" href="rti-letter.html">Draft RTI →</a>
+      </div>
       <div class="mp-stats-4">
         <div class="mp-stat is-accent"><b>${(c.total || rows.length).toLocaleString('en-IN')}</b><span>Seats</span></div>
         <div class="mp-stat"><b>${(c.sitting || 0).toLocaleString('en-IN')}</b><span>Sitting MLAs</span></div>
