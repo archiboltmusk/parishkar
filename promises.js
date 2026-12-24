@@ -624,15 +624,7 @@
       const hit = who && state.promises.find(p => (p.who || '').trim().toLowerCase() === who);
       if (hit) state.who = hit.who;
     } catch (e){
-      const snap = await fetch('places/wb_promises_snapshot.json').then(r => r.ok ? r.json() : null).catch(() => null);
-      if (snap && Array.isArray(snap.promises)){
-        state.promises = snap.promises;
-        state.news = Array.isArray(snap.news) ? snap.news : [];
-        state.checked = snap.news_checked_at || snap.checked || null;
-        state.loaded = true;
-      } else {
-        state.failed = true;
-      }
+      state.failed = true;
     }
     renderAll();
     if (location.hash.startsWith('#p-')){ const el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }

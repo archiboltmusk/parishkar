@@ -103,7 +103,21 @@
     const place = area.kind === 'ward' ? `Ward ${area.id}` : `${area.id} block`;
 
     document.title = `${place}, on the record — Parishkar Bengal`;
+    const pct = mine.length ? Math.round((fixed.length / mine.length) * 100) : null;
     set('wd-place', place);
+    const placeEl = $('wd-place');
+    if (placeEl && pct !== null){
+      let pill = document.getElementById('wd-pct-pill');
+      if (!pill){
+        pill = document.createElement('span');
+        pill.id = 'wd-pct-pill';
+        pill.style.cssText = 'display:inline-block;margin-left:.6rem;padding:.18rem .58rem;border-radius:999px;font-size:.78rem;font-weight:700;vertical-align:middle;';
+        placeEl.insertAdjacentElement('afterend', pill);
+      }
+      pill.textContent = `${pct}% resolved`;
+      pill.style.background = pct >= 50 ? 'rgba(22,163,74,.14)' : 'rgba(220,38,38,.12)';
+      pill.style.color = pct >= 50 ? '#15803d' : '#dc2626';
+    }
     set('an-updated', 'Updated ' + new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }));
 
     if (area.kind === 'ward'){

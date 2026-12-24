@@ -320,7 +320,7 @@
       data = { leaders, affidavits, officials };
       render();
     } catch (e) {
-      $("mlaGrid").innerHTML = `<p class="sec-sub">${lang === "en" ? "Could not load live MLA records." : "লাইভ MLA তথ্য লোড হয়নি।"}</p>`;
+      $("mlaGrid").innerHTML = `<div class="sec-sub" role="alert" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;"><span>Something went wrong loading MLA records. কিছু ভুল হয়েছে।</span><button type="button" class="btn btn-ghost btn-sm" onclick="location.reload()">Reload</button></div>`;
       $("rtiPreview").textContent = buildRtiLetter(selectedAc);
     }
   }
@@ -464,7 +464,7 @@
       stateJson = d;
       draw();
     }).catch(() => {
-      grid.innerHTML = `<p class="sec-sub">Could not load MPLADS data for this state.</p>`;
+      grid.innerHTML = `<div class="sec-sub" role="alert" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;"><span>Something went wrong loading MPLADS data. কিছু ভুল হয়েছে।</span><button type="button" class="btn btn-ghost btn-sm" onclick="location.reload()">Reload</button></div>`;
     });
   }
 
