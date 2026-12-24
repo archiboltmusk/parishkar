@@ -111,6 +111,24 @@
     </div>
   </div>
 
+  <section class="an-card" id="mu-india-bridge" aria-label="All-India state navigation" style="margin-bottom:1.4rem;padding:1.1rem 1.3rem;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem;">
+      <div>
+        <span style="display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#DC2626;border:1px solid rgba(220,38,38,.4);border-radius:999px;padding:.18rem .58rem;margin-bottom:.35rem;">Purulia District (WB) · Municipal Pilot</span>
+        <p class="an-card-sub" style="margin:0;">Ward-level municipal budgets are currently documented for Purulia Municipality below. Outside West Bengal, check city finances on <a href="https://www.cityfinance.in/" target="_blank" rel="noopener noreferrer">CityFinance ↗</a> or jump to your state's public records:</p>
+      </div>
+      <select id="mu-in-state" aria-label="Choose state or union territory" style="font:inherit;font-size:.86rem;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface-2,transparent);color:var(--text-hi);cursor:pointer;">
+        <option value="">Jump to any State / UT…</option>
+      </select>
+    </div>
+    <div class="mu-actions" id="mu-in-links" style="margin-top:.7rem;">
+      <a href="offices.html" class="ws-btn ws-btn-sec">All-India Offices →</a>
+      <a href="mlalad.html" class="ws-btn ws-btn-sec">MPLADS Explorer →</a>
+      <a href="promises.html" class="ws-btn ws-btn-sec">All Officials (4,737) →</a>
+      <a href="rti-letter.html" class="ws-btn ws-btn-sec">Draft RTI →</a>
+    </div>
+  </section>
+
   <div class="an-tiles" aria-label="Municipality governance snapshot">
     <div class="an-tile">
       <div class="an-tile-n">Elected Board</div>
@@ -251,6 +269,56 @@ Date:</div>
     try { await navigator.clipboard.writeText(document.getElementById('mu-rti-text').textContent); e.target.textContent = 'Copied'; }
     catch (_) { e.target.textContent = 'Select the text above and copy it'; }
   });
+
+  (function () {
+    var sel = document.getElementById('mu-in-state');
+    var links = document.getElementById('mu-in-links');
+    if (!sel || !links) return;
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    var places = [];
+    function updateLinks(slug) {
+      var p = places.find(function (x) { return x.slug === slug; });
+      if (p) {
+        var sQ = encodeURIComponent(p.slug);
+        var nQ = encodeURIComponent(p.name);
+        links.innerHTML =
+          '<a href="offices.html?state=' + sQ + '" class="ws-btn">' + esc(p.name) + ' Offices →</a>' +
+          '<a href="mp.html?state=' + sQ + '" class="ws-btn ws-btn-sec">MPs →</a>' +
+          '<a href="mlalad.html?state=' + sQ + '" class="ws-btn ws-btn-sec">MPLADS →</a>' +
+          '<a href="promises.html?state=' + nQ + '" class="ws-btn ws-btn-sec">Promises →</a>' +
+          '<a href="rti-letter.html?state=' + nQ + '" class="ws-btn ws-btn-sec">Draft RTI →</a>';
+      } else {
+        links.innerHTML =
+          '<a href="offices.html" class="ws-btn ws-btn-sec">All-India Offices →</a>' +
+          '<a href="mlalad.html" class="ws-btn ws-btn-sec">MPLADS Explorer →</a>' +
+          '<a href="promises.html" class="ws-btn ws-btn-sec">All Officials (4,737) →</a>' +
+          '<a href="rti-letter.html" class="ws-btn ws-btn-sec">Draft RTI →</a>';
+      }
+    }
+    sel.addEventListener('change', function () { updateLinks(sel.value || ''); });
+    fetch('places/in_executives.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        places = (data.states || []).concat(data.union_territories || []);
+        sel.innerHTML = '<option value="">Jump to any State / UT (' + places.length + ')…</option>' +
+          places.map(function (p) {
+            return '<option value="' + esc(p.slug || '') + '">' + esc(p.name) + '</option>';
+          }).join('');
+        var q = (new URLSearchParams(location.search).get('state') || '').trim().toLowerCase();
+        if (q) {
+          var match = places.find(function (x) {
+            return (x.slug || '').toLowerCase() === q || (x.name || '').toLowerCase() === q;
+          });
+          if (match) { sel.value = match.slug; updateLinks(match.slug); }
+        }
+      })
+      .catch(function () {});
+  })();
 </script>
   <script src="site-shell.js" defer></script>
 </body>
