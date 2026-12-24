@@ -958,10 +958,99 @@
     }
   }
 
+  function initMobileDropdowns() {
+    const selects = [
+      document.getElementById("k-filter-severity"),
+      document.getElementById("k-filter-status")
+    ].filter(Boolean);
+    if (!selects.length) return;
+
+    const closeAll = (except) => {
+      document.querySelectorAll(".ku-dd-wrap").forEach((w) => {
+        if (w !== except) {
+          w.classList.remove("is-open");
+          const b = w.querySelector(".ku-dd-btn");
+          if (b) b.setAttribute("aria-expanded", "false");
+        }
+      });
+    };
+
+    selects.forEach((sel) => {
+      if (sel.dataset.kuDdBound) return;
+      sel.dataset.kuDdBound = "1";
+
+      const wrap = document.createElement("div");
+      wrap.className = "ku-dd-wrap";
+      wrap.dataset.kuFor = sel.id;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ku-dd-btn";
+      btn.setAttribute("aria-haspopup", "listbox");
+      btn.setAttribute("aria-expanded", "false");
+
+      const lbl = document.createElement("span");
+      lbl.className = "ku-dd-label";
+      const chev = document.createElement("span");
+      chev.className = "ku-dd-chev";
+      chev.setAttribute("aria-hidden", "true");
+      chev.innerHTML = '<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>';
+      btn.appendChild(lbl);
+      btn.appendChild(chev);
+
+      const menu = document.createElement("div");
+      menu.className = "ku-dd-menu";
+      menu.setAttribute("role", "listbox");
+
+      const sync = () => {
+        const cur = sel.options[sel.selectedIndex] || sel.options[0];
+        lbl.textContent = cur ? cur.textContent.trim() : "";
+        menu.innerHTML = "";
+        Array.from(sel.options).forEach((opt) => {
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "ku-dd-opt" + (opt.value === sel.value ? " is-active" : "");
+          item.setAttribute("role", "option");
+          item.setAttribute("aria-selected", opt.value === sel.value ? "true" : "false");
+          item.textContent = opt.textContent.trim();
+          item.addEventListener("click", (e) => {
+            e.stopPropagation();
+            sel.value = opt.value;
+            sel.dispatchEvent(new Event("change", { bubbles: true }));
+            sync();
+            closeAll(null);
+          });
+          menu.appendChild(item);
+        });
+      };
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !wrap.classList.contains("is-open");
+        closeAll(wrap);
+        if (willOpen) sync();
+        wrap.classList.toggle("is-open", willOpen);
+        btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      });
+
+      sel.addEventListener("change", sync);
+      sel.insertAdjacentElement("afterend", wrap);
+      wrap.appendChild(btn);
+      wrap.appendChild(menu);
+      sync();
+    });
+
+    document.addEventListener("click", () => closeAll(null));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAll(null);
+    });
+  }
+
   function init() {
     ensureActivePack();
     injectFab();
     initMobileBottomBar();
+    initMobileDropdowns();
     enhanceListItems();
     attachPiiGuards();
     enhancePhotoPreview();
