@@ -615,6 +615,7 @@
 
 (function () {
   var PRIMARY = { '': 1, garbage: 1, drain: 1, road: 1, streetlight: 1, water: 1 };
+  var SHORT_LABEL = { '': 'All', garbage: 'Garbage', drain: 'Drain', road: 'Road', streetlight: 'Streetlight', water: 'Water' };
   var showMore = false;
 
   function cleanLabel(txt) {
@@ -665,7 +666,7 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'k-chip' + (o.value === catSel.value ? ' is-active' : '');
-        b.textContent = o.value === '' ? 'All' : cleanLabel(o.textContent);
+        b.textContent = SHORT_LABEL[o.value] || cleanLabel(o.textContent);
         b.setAttribute('aria-pressed', o.value === catSel.value ? 'true' : 'false');
         b.addEventListener('click', function () {
           if (catSel.value === o.value) return;
@@ -688,6 +689,25 @@
         chipBox.appendChild(more);
       }
       updateReset();
+    }
+
+
+    var barEl = document.getElementById('k-filter-bar');
+    function positionPopover() {
+      if (!barEl || !toggleBtn || window.innerWidth < 900) return;
+      var r = toggleBtn.getBoundingClientRect();
+      var w = barEl.offsetWidth || 332;
+      var left = Math.min(Math.max(68, Math.round(r.left)), window.innerWidth - w - 16);
+      barEl.style.setProperty('top', Math.round(r.bottom + 10) + 'px', 'important');
+      barEl.style.setProperty('left', left + 'px', 'important');
+    }
+    if (toggleBtn && barEl) {
+      toggleBtn.addEventListener('click', function () {
+        requestAnimationFrame(positionPopover);
+      });
+      window.addEventListener('resize', function () {
+        if (topbar && topbar.classList.contains('k-filters-open')) positionPopover();
+      });
     }
 
     if (closeBtn && topbar) {
