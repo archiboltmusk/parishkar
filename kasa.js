@@ -118,7 +118,7 @@ const ISSUE_GROUPS = [
 ];
 const ISSUES = Object.fromEntries(ISSUE_GROUPS.flatMap(([g, , list]) =>
   list.map(([key, icon, cat, kw]) => [key, { icon, cat, kw, group: g }])));
-const COLORS = { minor: '#facc15', severe: '#f59e0b', critical: '#dc2626', claimed: '#8b5cf6', resolved: '#16a34a', pending: '#71717a' };
+const COLORS = { minor: '#d97706', severe: '#b91c1c', critical: '#991b1b', claimed: '#8b5cf6', resolved: '#16a34a', pending: '#71717a' };
 
 /* Issue types. `chain` picks who is responsible; `review` means a moderator
    approves it before it is public (enforced on the server). */

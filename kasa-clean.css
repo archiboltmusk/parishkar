@@ -74,7 +74,7 @@ html[data-theme="dark"] body[data-app-layout] .k-map-section {
     left: 0 !important;
     bottom: 0 !important;
     right: auto !important;
-    width: 48px !important;
+    width: 56px !important;
     height: 100dvh !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -179,8 +179,8 @@ html[data-theme="dark"] body[data-app-layout] .k-map-section {
     display: none !important;
   }
   body[data-app-layout] .k-map-section {
-    margin-left: 48px !important;
-    width: calc(100% - 48px) !important;
+    margin-left: 56px !important;
+    width: calc(100% - 56px) !important;
     height: 100dvh !important;
   }
 }
@@ -678,9 +678,9 @@ html[data-theme="dark"] body[data-app-layout] .k-list img {
 
 /* Re-anchored menu/info drawer (left side, matching .k-side-drawer; no right-edge drawer) */
 body[data-app-layout] .k-drawer {
-  left: 48px;
+  left: 56px;
   right: auto;
-  width: min(420px, calc(100vw - 48px));
+  width: min(420px, calc(100vw - 56px));
   background: #ffffff;
   color: #111827;
   border-left: none;
@@ -868,9 +868,9 @@ body[data-app-layout] .k-side-drawer {
   position: fixed;
   top: 0;
   bottom: 0;
-  left: 48px;
+  left: 56px;
   width: 320px;
-  max-width: calc(100vw - 48px);
+  max-width: calc(100vw - 56px);
   background: #ffffff;
   color: #111827;
   border-right: 1px solid rgba(17, 24, 39, 0.1);
@@ -1015,7 +1015,7 @@ html[data-theme="dark"] body[data-app-layout] .k-side-drawer {
 @media (min-width: 900px) {
   body[data-app-layout] .k-side-drawer.k-side-wide {
     width: 632px !important;
-    max-width: calc(100vw - 48px) !important;
+    max-width: calc(100vw - 56px) !important;
   }
   body[data-app-layout].k-side-lb-open .k-map-topbar,
   body[data-app-layout].k-side-lb-open .k-map-pill {
@@ -1194,11 +1194,11 @@ html[data-theme="dark"] body[data-app-layout] .k-side-drawer {
     position: fixed !important;
     top: 0 !important;
     bottom: 0 !important;
-    left: 48px !important;
+    left: 56px !important;
     transform: none !important;
     animation: none !important;
     width: 372px !important;
-    max-width: calc(100vw - 48px) !important;
+    max-width: calc(100vw - 56px) !important;
     height: 100dvh !important;
     max-height: 100dvh !important;
     margin: 0 !important;
@@ -1782,10 +1782,10 @@ body[data-app-layout] .k-slideout {
   position: fixed !important;
   top: 0 !important;
   bottom: 0 !important;
-  left: 48px !important;
+  left: 56px !important;
   z-index: 950 !important;
   width: 390px;
-  max-width: calc(100vw - 48px) !important;
+  max-width: calc(100vw - 56px) !important;
   height: 100dvh !important;
   transform: none !important;
   background: #ffffff !important;
@@ -1796,7 +1796,7 @@ body[data-app-layout] .k-slideout {
   overflow: hidden !important;
 }
 body[data-app-layout] .k-slideout[hidden] { display: none !important; }
-body[data-app-layout] .k-slideout[data-mode="wide"] { width: min(720px, calc(100vw - 48px)) !important; }
+body[data-app-layout] .k-slideout[data-mode="wide"] { width: min(720px, calc(100vw - 56px)) !important; }
 body[data-app-layout] .k-slideout-head {
   flex: 0 0 auto;
   display: flex;
@@ -2961,5 +2961,29 @@ html[data-theme="dark"] body[data-app-layout] .k-ward-card .k-ward-nums {
   }
   html[data-theme="dark"] body[data-app-layout] .maplibregl-ctrl-attrib {
     background: rgba(24, 24, 27, 0.72) !important;
+  }
+}
+
+/* Calm 56px rail rhythm & balanced top-left bar gutters */
+@media (min-width: 900px) {
+  body[data-app-layout] .k-nav .k-nav-links {
+    gap: 10px !important;
+  }
+  body[data-app-layout] .k-nav .k-nav-links a,
+  body[data-app-layout] .k-nav .k-nav-links .k-rail-btn {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 10px !important;
+  }
+  body[data-app-layout] .k-map-pill {
+    margin-top: 4px !important;
+  }
+  body[data-app-layout] .maplibregl-ctrl-attrib {
+    max-width: 44vw !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-size: 10px !important;
+    opacity: 0.78;
   }
 }
