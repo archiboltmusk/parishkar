@@ -4,58 +4,76 @@
 <script src="theme-init.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Power Tree — India’s Government, Untangled | Parishkar</title>
-<meta name="description" content="Interactive guide to who actually controls what in India: Centre, State, Local offices, IAS, IPS, MPs, MLAs, Ministers, and Independent Courts — inspired by dark.netflix.io.">
-<meta property="og:title" content="Power Tree — India’s Government, Untangled | Parishkar">
-<meta property="og:description" content="Pick a civic problem to dim everything else and light up only the exact chain of command that can fix it.">
+<title>Who Do I Call? — India’s Government Made Simple | Parishkar</title>
+<meta name="description" content="Pick your problem to see the exact 3-step ladder of who to contact in India — no jargon, no confusion between MP, MLA, DM, Police, and Courts.">
+<meta property="og:title" content="Who Do I Call? — India’s Government Made Simple | Parishkar">
+<meta property="og:description" content="Stop getting bounced between offices. Pick a problem to see Step 1, Step 2, and Step 3 in plain English.">
 <meta name="theme-color" content="#DC2626">
 <link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="kasa.css">
 <style>
-  .pt-wrap{max-width:1240px;margin:0 auto;padding:2.6rem clamp(1.1rem,4vw,2.6rem) 5.5rem;color:var(--text-hi);}
-  .pt-wrap h1{font-family:var(--serif);font-size:clamp(2.1rem,4.4vw,3.2rem);color:var(--pk-text);line-height:1.05;letter-spacing:-.02em;margin:0;}
+  .pt-wrap{max-width:780px;margin:0 auto;padding:2.4rem clamp(1.1rem,4vw,2rem) 5.5rem;color:var(--text-hi);}
+  .pt-wrap h1{font-family:var(--serif);font-size:clamp(2.1rem,5vw,3.1rem);color:var(--pk-text);line-height:1.06;letter-spacing:-.02em;margin:0;}
   .pt-wrap h1 em{color:var(--pk-accent);font-style:italic;}
-  .pt-sub{margin:.7rem 0 1.2rem;max-width:740px;line-height:1.58;color:var(--text-md);}
-  .pt-pills{display:flex;flex-wrap:wrap;gap:.48rem;margin:1rem 0 1.1rem;}
-  .pt-pill{background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));color:var(--text-hi);border-radius:999px;padding:.46rem .92rem;font:600 .83rem/1.2 inherit;cursor:pointer;transition:all .16s ease;}
-  .pt-pill:hover{border-color:var(--pk-accent);color:var(--pk-accent);}
-  .pt-pill.is-on{background:var(--pk-accent);border-color:var(--pk-accent);color:#fff;}
-  .pt-banner{background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));border-left:4px solid var(--pk-accent);border-radius:14px;padding:1rem 1.2rem;margin-bottom:1.3rem;display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;justify-content:space-between;}
-  .pt-banner-txt b{display:block;font-size:.98rem;color:var(--pk-text);margin-bottom:.2rem;}
-  .pt-banner-txt span{font-size:.86rem;color:var(--text-md);line-height:1.45;}
-  .pt-banner-cta{background:var(--pk-accent);color:#fff;text-decoration:none;border-radius:999px;padding:.46rem 1rem;font-size:.82rem;font-weight:600;white-space:nowrap;}
-  .pt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;align-items:start;}
-  .pt-lane{background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1rem;}
-  .pt-lane.is-court{border-color:rgba(29,78,216,.38);}
-  .pt-lane-h{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--text-md);margin:0 0 .25rem;}
-  .pt-lane-sub{font-size:.78rem;color:var(--text-lo);margin:0 0 .85rem;}
-  .pt-nodes{display:flex;flex-direction:column;gap:.65rem;}
-  .pt-node{width:100%;text-align:left;background:var(--pk-surface-2,var(--pk-surface));border:1px solid var(--pk-border,var(--border));border-radius:12px;padding:.78rem .88rem;color:var(--text-hi);cursor:pointer;position:relative;transition:opacity .22s ease,transform .18s ease,border-color .18s ease,box-shadow .18s ease;}
-  .pt-node:hover{border-color:var(--pk-accent);transform:translateY(-1px);}
-  .pt-node.is-dim{opacity:.2;}
-  .pt-node.is-lit{border-color:var(--pk-accent);box-shadow:0 0 0 2px rgba(220,38,38,.22);opacity:1;}
-  .pt-node.is-sel{border-color:var(--pk-accent);box-shadow:0 0 0 3px rgba(220,38,38,.32);}
-  .pt-step{position:absolute;top:-8px;right:10px;background:var(--pk-accent);color:#fff;font-family:var(--mono);font-size:10px;font-weight:700;border-radius:999px;padding:.1rem .48rem;display:none;}
-  .pt-node.is-lit .pt-step{display:inline-block;}
-  .pt-n-tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--pk-accent);margin-bottom:.18rem;}
-  .pt-lane.is-court .pt-n-tag{color:#1d4ed8;}
-  .pt-n-title{font-weight:700;font-size:.94rem;line-height:1.25;color:var(--pk-text);}
-  .pt-n-mini{font-size:.79rem;color:var(--text-md);margin-top:.22rem;line-height:1.35;}
-  .pt-detail{margin-top:1.4rem;background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.35rem 1.45rem;}
-  .pt-detail h2{font-family:var(--serif);font-size:1.4rem;color:var(--pk-text);margin:0 0 .35rem;}
-  .pt-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem;margin-top:.9rem;}
-  .pt-box{background:var(--pk-surface-2,var(--pk-surface));border:1px solid var(--pk-border,var(--border));border-radius:12px;padding:.85rem 1rem;}
-  .pt-box b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--text-md);margin-bottom:.3rem;}
-  .pt-box p{margin:0;font-size:.86rem;line-height:1.48;color:var(--text-hi);}
-  .pt-links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem;}
-  .pt-links a{background:var(--pk-surface-2,var(--pk-surface));border:1px solid var(--pk-border,var(--border));color:var(--text-hi);text-decoration:none;border-radius:999px;padding:.42rem .92rem;font-size:.82rem;font-weight:600;}
-  .pt-links a:hover{border-color:var(--pk-accent);color:var(--pk-accent);}
-  .pt-links a.is-pri{background:var(--pk-accent);border-color:var(--pk-accent);color:#fff;}
-  .pt-footer{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1.1rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .pt-sub{margin:.65rem 0 1.6rem;font-size:1.02rem;line-height:1.5;color:var(--text-md);}
+
+  /* Step 1: Big friendly problem buttons */
+  .pt-q{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-lo);margin:0 0 .7rem;}
+  .pt-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.55rem;margin-bottom:2rem;}
+  .pt-pick{background:var(--pk-surface);border:1.5px solid var(--pk-border,var(--border));border-radius:14px;padding:.85rem .9rem;text-align:left;color:var(--text-hi);cursor:pointer;font:inherit;transition:border-color .15s,background .15s,transform .12s;}
+  .pt-pick:hover{border-color:var(--pk-accent);transform:translateY(-1px);}
+  .pt-pick.is-on{background:var(--pk-accent);border-color:var(--pk-accent);color:#fff;}
+  .pt-pick-ico{display:block;font-size:1.25rem;line-height:1;margin-bottom:.38rem;}
+  .pt-pick-lbl{display:block;font-weight:700;font-size:.9rem;line-height:1.2;}
+
+  /* Step 2: ONE vertical 1 -> 2 -> 3 ladder */
+  .pt-ladder-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 1rem;margin-bottom:1rem;}
+  .pt-ladder-head h2{font-family:var(--serif);font-size:1.55rem;color:var(--pk-text);margin:0;line-height:1.15;}
+  .pt-scope{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:.24rem .62rem;border-radius:999px;background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));color:var(--text-md);}
+  .pt-scope.is-centre{color:#1d4ed8;border-color:rgba(29,78,216,.35);}
+  .pt-scope.is-state{color:#b45309;border-color:rgba(180,83,9,.35);}
+  .pt-scope.is-local{color:#047857;border-color:rgba(4,120,87,.35);}
+
+  .pt-steps{display:flex;flex-direction:column;gap:0;}
+  .pt-step-card{background:var(--pk-surface);border:1.5px solid var(--pk-border,var(--border));border-radius:16px;padding:1.15rem 1.25rem;}
+  .pt-step-card.is-first{border-color:var(--pk-accent);}
+  .pt-step-card.is-court{border-color:rgba(29,78,216,.45);}
+  .pt-step-top{display:flex;align-items:center;gap:.55rem;margin-bottom:.42rem;}
+  .pt-step-num{width:24px;height:24px;border-radius:50%;background:var(--pk-accent);color:#fff;font-family:var(--mono);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+  .pt-step-card.is-court .pt-step-num{background:#1d4ed8;}
+  .pt-step-when{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-lo);}
+  .pt-step-title{font-size:1.12rem;font-weight:700;color:var(--pk-text);margin:0 0 .25rem;line-height:1.25;}
+  .pt-step-why{margin:0;font-size:.92rem;color:var(--text-md);line-height:1.48;}
+  .pt-step-cta{display:inline-flex;align-items:center;gap:.3rem;margin-top:.75rem;background:var(--pk-surface-2,var(--pk-surface));border:1px solid var(--pk-border,var(--border));color:var(--text-hi);text-decoration:none;border-radius:999px;padding:.38rem .88rem;font-size:.82rem;font-weight:600;}
+  .pt-step-card.is-first .pt-step-cta{background:var(--pk-accent);border-color:var(--pk-accent);color:#fff;}
+  .pt-step-cta:hover{border-color:var(--pk-accent);color:var(--pk-accent);}
+  .pt-step-card.is-first .pt-step-cta:hover{color:#fff;opacity:.92;}
+  .pt-arrow{text-align:center;color:var(--text-lo);font-size:1rem;line-height:1;padding:.38rem 0;user-select:none;}
+  .pt-arrow span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;margin-left:.3rem;}
+
+  /* 3-line cheat sheet */
+  .pt-rules{margin-top:2.2rem;background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.25rem 1.35rem;}
+  .pt-rules h3{font-family:var(--serif);font-size:1.22rem;margin:0 0 .75rem;color:var(--pk-text);}
+  .pt-rule-list{display:flex;flex-direction:column;gap:.65rem;margin:0;padding:0;list-style:none;}
+  .pt-rule-list li{font-size:.92rem;line-height:1.48;color:var(--text-md);padding-left:.85rem;border-left:3px solid var(--pk-border,var(--border));}
+  .pt-rule-list strong{color:var(--pk-text);}
+
+  /* Optional collapsed glossary for curious readers */
+  .pt-more{margin-top:1.2rem;background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1rem 1.35rem;}
+  .pt-more summary{cursor:pointer;font-weight:700;font-size:.94rem;color:var(--pk-text);list-style:none;display:flex;justify-content:space-between;align-items:center;}
+  .pt-more summary::-webkit-details-marker{display:none;}
+  .pt-more summary::after{content:'+';font-family:var(--mono);font-size:1.1rem;color:var(--pk-accent);}
+  .pt-more[open] summary::after{content:'−';}
+  .pt-gloss{margin-top:1rem;display:grid;gap:.65rem;}
+  .pt-g-row{padding:.75rem .9rem;border-radius:12px;background:var(--pk-surface-2,var(--pk-surface));border:1px solid var(--pk-border,var(--border));}
+  .pt-g-row b{display:block;font-size:.94rem;color:var(--pk-text);margin-bottom:.15rem;}
+  .pt-g-row span{display:block;font-size:.86rem;color:var(--text-md);line-height:1.45;}
+  .pt-g-boss{margin-top:.22rem;font-family:var(--mono);font-size:11px;color:var(--text-lo);}
+
+  .pt-footer{margin-top:2.4rem;padding-top:1.3rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1rem 1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;}
   .pt-footer a{color:var(--pk-accent);text-decoration:none;}
-  @media(max-width:980px){.pt-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-  @media(max-width:600px){.pt-grid{grid-template-columns:1fr;}}
+  @media(max-width:520px){.pt-picks{grid-template-columns:1fr 1fr;}}
 </style>
 <script src="bug-report.js"></script>
 <link rel="stylesheet" href="site-shell.css">
@@ -76,22 +94,27 @@
 </nav>
 
 <main class="pt-wrap">
-  <h1>India’s Government, <em>Untangled</em></h1>
-  <p class="pt-sub">Stop guessing who blames whom. Pick a real-life problem below to dim everything else and light up only the exact offices that can fix it — or click any role to see who actually works under them and who does not.</p>
+  <h1>Who do I actually <em>call?</em></h1>
+  <p class="pt-sub">Indian government looks like a maze. Ignore the titles — just pick what is wrong, and follow the 3 steps from top to bottom.</p>
 
-  <div class="pt-pills" id="pt-pills" role="tablist" aria-label="Filter by civic problem"></div>
+  <p class="pt-q">1. What is your problem?</p>
+  <div class="pt-picks" id="pt-picks" role="tablist" aria-label="Choose your problem"></div>
 
-  <div class="pt-banner" id="pt-banner">
-    <div class="pt-banner-txt">
-      <b id="pt-b-title">Full map — 4 separate layers</b>
-      <span id="pt-b-desc">MPs and MLAs are lawmakers (they do not command officers). Ministers and IAS/IPS run departments. Courts are independent referees.</span>
-    </div>
-    <a href="rti-letter.html" class="pt-banner-cta" id="pt-b-cta">Draft RTI →</a>
-  </div>
+  <section id="pt-ladder" aria-live="polite"></section>
 
-  <div class="pt-grid" id="pt-grid"></div>
+  <section class="pt-rules" aria-label="Three simple rules">
+    <h3>The only 3 rules you need to remember</h3>
+    <ul class="pt-rule-list">
+      <li><strong>MPs &amp; MLAs are lawmakers.</strong> They vote on laws and suggest projects. They do <em>not</em> boss around the DM, police, or town workers.</li>
+      <li><strong>Officers (DM, BDO, Police) do the actual work.</strong> They report up to State Ministers — not to your local MLA or MP.</li>
+      <li><strong>Courts are independent referees.</strong> If police or officials refuse to do their job, a judge can order them to act.</li>
+    </ul>
+  </section>
 
-  <section class="pt-detail" id="pt-detail" aria-live="polite"></section>
+  <details class="pt-more">
+    <summary>Still curious? What each title means in 1 line</summary>
+    <div class="pt-gloss" id="pt-gloss"></div>
+  </details>
 
   <div class="pt-footer">
     <a href="kasa.html">Report map</a>
