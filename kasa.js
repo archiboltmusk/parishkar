@@ -4630,7 +4630,8 @@ function openContact(spec){
       if (displayName) parts.push(`<strong>${esc(displayName)}</strong>`);
       if (official && official.phone) parts.push(`<a class="k-ct-phone" href="tel:${esc(String(official.phone).replace(/[^\d+]/g, ''))}">${esc(official.phone)}</a>`);
       if (official && official.source_url) parts.push(`<a class="k-ct-src" href="${esc(official.source_url)}" target="_blank" rel="noopener">Source ↗</a>`);
-      officialHtml = `<div class="k-ct-official">${parts.join('<span aria-hidden="true"> · </span>')}</div>`;
+      officialHtml = `<div class="k-ct-official">${parts.join('<span aria-hidden="true"> · </span>')}</div>` +
+        `<div class="k-ct-fix" style="font-size:11.5px;color:var(--mute,#64748b);margin-top:4px;">Spotted a wrong name, number, or source? <a href="grievance.html" style="color:var(--accent,#dc2626);text-decoration:none;font-weight:600;">Report a correction →</a></div>`;
     }
     const police = ['ps', 'sdpo', 'sp'].includes(key);
     if (police) actions.push(['k-ct-call', 'tel:112', '📞 ' + t('ct_call112'), false]);
