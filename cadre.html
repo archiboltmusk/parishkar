@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAS &amp; IPS Place of Posting Directory — Parishkar</title>
+<meta name="description" content="Public-record directory of serving IAS and IPS officers with their place of posting, cadre, designation, and official source links.">
+<meta property="og:title" content="IAS &amp; IPS Place of Posting Directory — Parishkar">
+<meta property="og:description" content="Search IAS and IPS officers by name, cadre, state, district, designation, and place of posting.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kasa.css">
+<style>
+  .au-wrap{max-width:1160px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;color:var(--text-hi);}
+  .au-wrap h1{font-family:var(--serif);font-size:clamp(2.1rem,4.5vw,3.3rem);color:var(--pk-text);line-height:1.06;letter-spacing:-.02em;margin:0;}
+  .au-wrap h1 em{color:var(--pk-accent);font-style:italic;}
+  .au-sub{margin-top:.8rem;max-width:760px;line-height:1.6;color:var(--text-md);}
+  .au-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem;}
+  .au-btn{background:var(--pk-accent);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.5rem 1.05rem;font:inherit;font-size:.84rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;transition:opacity .15s,border-color .15s;}
+  .au-btn:hover{opacity:.92;color:#ffffff;}
+  .au-btn.is-sec{background:var(--pk-surface,rgba(var(--cream-rgb),.04));color:var(--text-hi);border-color:var(--pk-border,var(--border));}
+  .au-btn.is-sec:hover{opacity:1;border-color:var(--pk-accent);color:var(--pk-accent);}
+  .au-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1px;background:var(--pk-border,var(--border));border:1px solid var(--pk-border,var(--border));border-radius:16px;overflow:hidden;margin:1.6rem 0 1.4rem;}
+  .au-tile{background:var(--pk-surface);padding:1.15rem 1.25rem;}
+  .au-tile-n{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:700;color:var(--pk-text);line-height:1.1;}
+  .au-tile-l{margin-top:.4rem;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-md);}
+  .au-tile-s{margin-top:.25rem;font-size:.78rem;color:var(--text-lo);}
+  .au-card{background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.35rem 1.45rem;margin-top:1.3rem;}
+  .au-card h2{font-family:var(--serif);font-size:1.32rem;color:var(--pk-text);margin:0 0 .5rem;}
+  .au-ctl{display:flex;flex-wrap:wrap;gap:.55rem;margin:.85rem 0 .6rem;align-items:center;}
+  .au-ctl input,.au-ctl select{background:var(--pk-surface-2,var(--pk-surface));border:1px solid var(--pk-border,var(--border));border-radius:999px;color:var(--text-hi);padding:.44rem .88rem;font:inherit;font-size:.85rem;}
+  .au-ctl input[type=search]{flex:1 1 240px;min-width:190px;}
+  .au-scroll{overflow-x:auto;}
+  .au-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.45rem;}
+  .au-table th,.au-table td{padding:.62rem .55rem;border-bottom:1px solid var(--pk-border,var(--border));text-align:left;vertical-align:top;color:var(--text-hi);}
+  .au-table th{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--text-md);font-weight:500;white-space:nowrap;}
+  .au-badge{display:inline-block;padding:.12rem .48rem;border-radius:999px;font-size:.72rem;font-weight:600;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface-2,rgba(var(--cream-rgb),.04));color:var(--text-md);white-space:nowrap;}
+  .au-badge.is-ias{color:var(--pk-accent);border-color:rgba(220,38,38,.35);}
+  .au-badge.is-ips{color:#1d4ed8;border-color:rgba(29,78,216,.35);background:rgba(29,78,216,.07);}
+  .au-meta{font-family:var(--mono);font-size:11px;color:var(--text-lo);margin:.4rem 0;}
+  .au-table a{color:var(--pk-accent);text-decoration:none;font-weight:600;}
+  .au-table a:hover{text-decoration:underline;}
+  .au-footer{margin-top:2.8rem;padding-top:1.5rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .au-footer a{color:var(--pk-accent);text-decoration:none;}
+  .au-footer a:hover{text-decoration:underline;}
+  @media(max-width:640px){.au-tiles{grid-template-columns:1fr 1fr;}.au-card{padding:1.05rem .95rem;}}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="subpages-clean.css">
+</head>
+<body>
+<nav class="k-nav">
+  <a href="index.html" class="k-nav-logo k-wordmark" aria-label="Parishkar home"><img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24"><span class="k-wordmark-first">Parishkar</span></a>
+  <div class="k-nav-links">
+    <a href="index.html">Home</a>
+    <a href="analytics.html">Numbers</a>
+    <a href="kasa.html">Parishkar</a>
+  </div>
+  <div class="k-nav-right"><a href="kasa.html" class="k-nav-cta">Report →</a></div>
+</nav>
+
+<main class="au-wrap">
+  <h1>IAS &amp; IPS <em>Place of Posting</em> Directory</h1>
+  <div class="legal-callout nk-inshort" style="margin:1rem 0 1.2rem;">
+    <div class="nk-inshort-label">Coverage &amp; verification notice</div>
+    <p>Every entry below is sourced directly from official public records (district Who's Who portals, state department directories, DoPT IAS Civil List, and MHA IPS Civil List). Unverified officers or guessed postings are <strong>never</strong> added. Currently <strong>West Bengal (97 verified IAS &amp; IPS officers)</strong> is loaded inline; run <code>tools/build-india-civil-services.py --ias-csv ... --postings-csv ... --ips-csv ...</code> to merge full nationwide Civil List exports.</p>
+  </div>
+  <p class="au-sub">Search serving IAS and IPS officers by name, designation, cadre, state, district, or place of posting — and open the official source record or draft a Section 6(1) RTI directly.</p>
+  <div class="au-actions">
+    <a href="#cd-list" class="au-btn">Browse Officers ↓</a>
+    <button type="button" id="cd-csv" class="au-btn is-sec">Export Filtered CSV ↓</button>
+    <a href="audit.html" class="au-btn is-sec">Asset-Jump Audit →</a>
+    <a href="offices.html" class="au-btn is-sec">Offices Directory →</a>
+    <a href="open-data.html" class="au-btn is-sec">Open Data →</a>
+  </div>
+
+  <div class="au-tiles" aria-label="Directory summary">
+    <div class="au-tile"><div class="au-tile-n" id="cd-t-total">—</div><div class="au-tile-l">Total Officers</div><div class="au-tile-s" id="cd-t-gen">Loading…</div></div>
+    <div class="au-tile"><div class="au-tile-n" id="cd-t-ias">—</div><div class="au-tile-l">IAS Officers</div><div class="au-tile-s">Administrative Service</div></div>
+    <div class="au-tile"><div class="au-tile-n" id="cd-t-ips">—</div><div class="au-tile-l">IPS Officers</div><div class="au-tile-s">Police Service</div></div>
+    <div class="au-tile"><div class="au-tile-n" id="cd-t-post">—</div><div class="au-tile-l">With Posting</div><div class="au-tile-s">Verified place of posting</div></div>
+    <div class="au-tile"><div class="au-tile-n" id="cd-t-states">—</div><div class="au-tile-l">States / Cadres</div><div class="au-tile-s">Currently indexed</div></div>
+  </div>
+
+  <section class="au-card" id="cd-list">
+    <h2>Officer Posting Registry</h2>
+    <div class="au-ctl">
+      <input type="search" id="cd-q" placeholder="Search name, posting, district, designation, office…" aria-label="Search officers">
+      <select id="cd-service" aria-label="Filter by service">
+        <option value="all">All Services (IAS &amp; IPS)</option>
+        <option value="IAS">IAS only</option>
+        <option value="IPS">IPS only</option>
+      </select>
+      <select id="cd-state" aria-label="Filter by state or cadre">
+        <option value="all">All States / Cadres</option>
+      </select>
+    </div>
+    <div class="au-meta" id="cd-meta">Loading officers…</div>
+    <div class="au-scroll">
+      <table class="au-table">
+        <thead>
+          <tr>
+            <th>Officer</th>
+            <th>Service</th>
+            <th>Designation</th>
+            <th>Place of Posting</th>
+            <th>State / District</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody id="cd-body"><tr><td colspan="6" style="color:var(--text-lo);">Loading registry…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="au-footer">
+    <a href="kasa.html">Report map</a>
+    <a href="audit.html">Asset-Jump Audit</a>
+    <a href="mla.html?state=all">All India MLAs</a>
+    <a href="mp.html">Lok Sabha MPs</a>
+    <a href="rti-ledger.html">RTI Ledger</a>
+    <a href="rti-letter.html">Draft RTI</a>
+    <a href="open-data.html">Open data</a>
+  </div>
+</main>
+<script src="cadre.js" defer></script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>
