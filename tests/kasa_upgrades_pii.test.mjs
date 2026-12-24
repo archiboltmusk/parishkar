@@ -81,4 +81,15 @@ assert.equal(checkResolutionProof({ status: 'resolved', hasBeforePhoto: true, ha
 assert.equal(checkResolutionProof({ status: 'resolved', hasBeforePhoto: true, hasAfterPhoto: true, verifiedCount: 0 }).flag, 'awaiting_confirm');
 assert.equal(checkResolutionProof({ status: 'resolved', hasBeforePhoto: true, hasAfterPhoto: true, verifiedCount: 2 }).flag, 'diff_verified');
 
-console.log('kasa-upgrades PII, tier, redact, cluster & proof tests passed');
+// Ward scorecard stat parser
+const { parseWardStatsText } = ctx.KasaSafety;
+assert.deepEqual(
+  { ...parseWardStatsText('14 reported 9 open 5 fixed 2 fake') },
+  { reported: 14, open: 9, fixed: 5, fake: 2 }
+);
+assert.deepEqual(
+  { ...parseWardStatsText('3 reported 3 unresolved 0 resolved') },
+  { reported: 3, open: 3, fixed: 0, fake: 0 }
+);
+
+console.log('kasa-upgrades PII, tier, redact, cluster, proof & ward card tests passed');

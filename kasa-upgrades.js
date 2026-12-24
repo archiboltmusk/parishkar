@@ -143,13 +143,28 @@
     };
   }
 
+  function parseWardStatsText(text) {
+    const raw = String(text || "");
+    const grab = (re) => {
+      const m = raw.match(re);
+      return m ? parseInt(m[1], 10) : 0;
+    };
+    return {
+      reported: grab(/(\d+)\s*reported/i),
+      open: grab(/(\d+)\s*(?:open|unresolved)/i),
+      fixed: grab(/(\d+)\s*(?:fixed|resolved)/i),
+      fake: grab(/(\d+)\s*(?:fake|rejected)/i)
+    };
+  }
+
   root.KasaSafety = {
     scrubPII,
     classifyTier,
     normalizeRedactBox,
     haversineMeters,
     findNearbyDuplicates,
-    checkResolutionProof
+    checkResolutionProof,
+    parseWardStatsText
   };
   if (typeof document === "undefined") return;
 
@@ -781,12 +796,132 @@
     // kasa.html already has its own native bottom-right Report button (.k-map-report-btn).
   }
 
+  function downloadWardCard(info) {
+    const pack = activePack || DEFAULT_PACK;
+    const anchor = (root.KasaPacks && typeof root.KasaPacks.activeSeasonalAnchor === "function")
+      ? root.KasaPacks.activeSeasonalAnchor(pack, new Date().getMonth() + 1)
+      : null;
+
+    const c = document.createElement("canvas");
+    c.width = 1200;
+    c.height = 630;
+    const ctx = c.getContext("2d");
+
+    ctx.fillStyle = "#09090b";
+    ctx.fillRect(0, 0, 1200, 630);
+
+    const g = ctx.createLinearGradient(0, 0, 1200, 0);
+    g.addColorStop(0, "#DC2626");
+    g.addColorStop(1, "#f87171");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 1200, 14);
+
+    ctx.fillStyle = "#f87171";
+    ctx.font = "700 22px 'JetBrains Mono', monospace";
+    ctx.fillText(`PARISHKAR. · ${(pack.name || "PURULIA").toUpperCase()} · WARD SCORECARD`, 64, 72);
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "600 18px 'JetBrains Mono', monospace";
+    const scopeText = [pack.district_slug, pack.ulb_id].filter(Boolean).join(" · ");
+    ctx.fillText(scopeText.toUpperCase().slice(0, 64), 64, 104);
+
+    const cleanTitle = scrubPII(info.title || "Ward Scorecard").text;
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "800 54px 'Plus Jakarta Sans', system-ui, sans-serif";
+    ctx.fillText(cleanTitle.slice(0, 32), 64, 182);
+
+    if (info.sub) {
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "600 26px 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.fillText(scrubPII(info.sub).text.slice(0, 56), 64, 228);
+    }
+
+    const stats = info.stats || { reported: 0, open: 0, fixed: 0, fake: 0 };
+    const tiles = [
+      { label: "OPEN", val: String(stats.open), bg: "rgba(248, 113, 113, 0.16)", color: "#f87171" },
+      { label: "FIXED", val: String(stats.fixed), bg: "rgba(52, 211, 153, 0.16)", color: "#34d399" },
+      { label: "REPORTED", val: String(stats.reported), bg: "rgba(148, 163, 184, 0.16)", color: "#f8fafc" }
+    ];
+    tiles.forEach((t, i) => {
+      const x = 64 + i * 366;
+      ctx.fillStyle = t.bg;
+      ctx.fillRect(x, 282, 340, 156);
+      ctx.fillStyle = t.color;
+      ctx.font = "800 66px 'JetBrains Mono', monospace";
+      ctx.fillText(t.val, x + 28, 368);
+      ctx.font = "700 20px 'JetBrains Mono', monospace";
+      ctx.fillText(t.label, x + 28, 412);
+    });
+
+    if (stats.fake > 0) {
+      ctx.fillStyle = "rgba(251, 191, 36, 0.18)";
+      ctx.fillRect(64, 462, 340, 48);
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "700 20px 'JetBrains Mono', monospace";
+      ctx.fillText(`${stats.fake} FAKE CLAIM(S) REJECTED`, 84, 493);
+    } else if (anchor && anchor.label) {
+      ctx.fillStyle = "rgba(220, 38, 38, 0.16)";
+      ctx.fillRect(64, 462, 1072, 48);
+      ctx.fillStyle = "#fca5a5";
+      ctx.font = "700 20px 'JetBrains Mono', monospace";
+      ctx.fillText(`AUDIT ANCHOR · ${anchor.label.toUpperCase().slice(0, 56)}`, 84, 493);
+    }
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "600 20px 'JetBrains Mono', monospace";
+    const wardNum = (cleanTitle.match(/(\d+)/) || [])[1];
+    const params = [];
+    if (pack.slug && pack.slug !== "purulia") params.push(`pack=${encodeURIComponent(pack.slug)}`);
+    if (wardNum) params.push(`ward=${encodeURIComponent(wardNum)}`);
+    const suffix = params.length ? `?${params.join("&")}` : "";
+    ctx.fillText(`archiboltmusk.github.io/parishkar/kasa.html${suffix}`, 64, 572);
+
+    const a = document.createElement("a");
+    a.download = `parishkar-${pack.slug || "purulia"}-ward-${wardNum || "card"}-og.png`;
+    a.href = c.toDataURL("image/png");
+    a.click();
+    showToast("Ward OG card downloaded!");
+  }
+
+  function enhanceWardCard() {
+    const wc = document.getElementById("k-ward-card");
+    if (!wc || wc.hidden || !wc.classList.contains("is-pinned")) return;
+    const actions = wc.querySelector(".k-ward-actions");
+    if (!actions || actions.querySelector(".ku-ward-png-btn")) return;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "k-ward-filter ku-ward-png-btn";
+    btn.textContent = "Export OG PNG";
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const title = (wc.querySelector(".k-ward-title") || {}).textContent || "Ward";
+      const sub = (wc.querySelector(".k-ward-sub") || {}).textContent || "";
+      const numsText = (wc.querySelector(".k-ward-nums") || {}).textContent || "";
+      downloadWardCard({
+        title: title.trim(),
+        sub: sub.trim(),
+        stats: parseWardStatsText(numsText)
+      });
+    });
+    actions.appendChild(btn);
+  }
+
   function init() {
     ensureActivePack();
     injectFab();
     enhanceListItems();
     attachPiiGuards();
     enhancePhotoPreview();
+    enhanceWardCard();
+    const wardCard = document.getElementById("k-ward-card");
+    if (wardCard && window.MutationObserver) {
+      new MutationObserver(enhanceWardCard).observe(wardCard, {
+        childList: true,
+        attributes: true,
+        attributeFilter: ["hidden", "class"]
+      });
+    }
     const photoPreview = document.getElementById("k-photo-preview");
     if (photoPreview && window.MutationObserver) {
       new MutationObserver(enhancePhotoPreview).observe(photoPreview, {
