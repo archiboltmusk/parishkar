@@ -1,0 +1,314 @@
+{
+  "updated": "2026-12-24",
+  "sources": [
+    "https://www.britannica.com/topic/List-of-current-Indian-chief-ministers",
+    "https://en.wikipedia.org/wiki/Template:Current_Indian_chief_ministers",
+    "https://www.bookofexams.in/notes/list-of-governors-and-chief-ministers-of-indian-states-2026/"
+  ],
+  "counts": {
+    "states": 28,
+    "union_territories": 8,
+    "chief_ministers": 31,
+    "governors_and_administrators": 36
+  },
+  "states": [
+    {
+      "name": "Andhra Pradesh",
+      "slug": "andhra-pradesh",
+      "type": "state",
+      "cm": "N. Chandrababu Naidu",
+      "cm_party": "TDP",
+      "governor": "Justice (Retd.) S. Abdul Nazeer"
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "slug": "arunachal-pradesh",
+      "type": "state",
+      "cm": "Pema Khandu",
+      "cm_party": "BJP",
+      "governor": "Lt Gen (Retd.) Kaiwalya Trivikram Parnaik"
+    },
+    {
+      "name": "Assam",
+      "slug": "assam",
+      "type": "state",
+      "cm": "Himanta Biswa Sarma",
+      "cm_party": "BJP",
+      "governor": "Lakshman Prasad Acharya"
+    },
+    {
+      "name": "Bihar",
+      "slug": "bihar",
+      "type": "state",
+      "cm": "Samrat Choudhary",
+      "cm_party": "BJP",
+      "governor": "Lt Gen (Retd.) Syed Ata Hasnain"
+    },
+    {
+      "name": "Chhattisgarh",
+      "slug": "chhattisgarh",
+      "type": "state",
+      "cm": "Vishnu Deo Sai",
+      "cm_party": "BJP",
+      "governor": "Ramen Deka"
+    },
+    {
+      "name": "Goa",
+      "slug": "goa",
+      "type": "state",
+      "cm": "Pramod Sawant",
+      "cm_party": "BJP",
+      "governor": "Pusapati Ashok Gajapathi Raju"
+    },
+    {
+      "name": "Gujarat",
+      "slug": "gujarat",
+      "type": "state",
+      "cm": "Bhupendra Patel",
+      "cm_party": "BJP",
+      "governor": "Acharya Devvrat"
+    },
+    {
+      "name": "Haryana",
+      "slug": "haryana",
+      "type": "state",
+      "cm": "Nayab Singh Saini",
+      "cm_party": "BJP",
+      "governor": "Prof. Ashim Kumar Ghosh"
+    },
+    {
+      "name": "Himachal Pradesh",
+      "slug": "himachal-pradesh",
+      "type": "state",
+      "cm": "Sukhvinder Singh Sukhu",
+      "cm_party": "INC",
+      "governor": "Kavinder Gupta"
+    },
+    {
+      "name": "Jharkhand",
+      "slug": "jharkhand",
+      "type": "state",
+      "cm": "Hemant Soren",
+      "cm_party": "JMM",
+      "governor": "Santosh Kumar Gangwar"
+    },
+    {
+      "name": "Karnataka",
+      "slug": "karnataka",
+      "type": "state",
+      "cm": "D. K. Shivakumar",
+      "cm_party": "INC",
+      "governor": "Dr. Sudha Yadav"
+    },
+    {
+      "name": "Kerala",
+      "slug": "kerala",
+      "type": "state",
+      "cm": "V. D. Satheesan",
+      "cm_party": "INC",
+      "governor": "Om Prakash Mathur"
+    },
+    {
+      "name": "Madhya Pradesh",
+      "slug": "madhya-pradesh",
+      "type": "state",
+      "cm": "Mohan Yadav",
+      "cm_party": "BJP",
+      "governor": "Mangubhai Chhaganbhai Patel"
+    },
+    {
+      "name": "Maharashtra",
+      "slug": "maharashtra",
+      "type": "state",
+      "cm": "Devendra Fadnavis",
+      "cm_party": "BJP",
+      "governor": "Jishnu Dev Varma"
+    },
+    {
+      "name": "Manipur",
+      "slug": "manipur",
+      "type": "state",
+      "cm": "Yumnam Khemchand Singh",
+      "cm_party": "BJP",
+      "governor": "Ajay Kumar Bhalla"
+    },
+    {
+      "name": "Meghalaya",
+      "slug": "meghalaya",
+      "type": "state",
+      "cm": "Conrad Sangma",
+      "cm_party": "NPP",
+      "governor": "C. H. Vijayashankar"
+    },
+    {
+      "name": "Mizoram",
+      "slug": "mizoram",
+      "type": "state",
+      "cm": "Lalduhoma",
+      "cm_party": "ZPM",
+      "governor": "Gen (Dr.) Vijay Kumar Singh (Retd.)"
+    },
+    {
+      "name": "Nagaland",
+      "slug": "nagaland",
+      "type": "state",
+      "cm": "Neiphiu Rio",
+      "cm_party": "NPF",
+      "governor": "Nand Kishore Yadav"
+    },
+    {
+      "name": "Odisha",
+      "slug": "odisha",
+      "type": "state",
+      "cm": "Mohan Charan Majhi",
+      "cm_party": "BJP",
+      "governor": "Braj Mohan Ram"
+    },
+    {
+      "name": "Punjab",
+      "slug": "punjab",
+      "type": "state",
+      "cm": "Bhagwant Mann",
+      "cm_party": "AAP",
+      "governor": "Gulab Chand Kataria"
+    },
+    {
+      "name": "Rajasthan",
+      "slug": "rajasthan",
+      "type": "state",
+      "cm": "Bhajan Lal Sharma",
+      "cm_party": "BJP",
+      "governor": "Haribhau Kisanrao Bagde"
+    },
+    {
+      "name": "Sikkim",
+      "slug": "sikkim",
+      "type": "state",
+      "cm": "Prem Singh Tamang",
+      "cm_party": "SKM",
+      "governor": "Dushyant Gautam"
+    },
+    {
+      "name": "Tamil Nadu",
+      "slug": "tamil-nadu",
+      "type": "state",
+      "cm": "C. Joseph Vijay",
+      "cm_party": "TVK",
+      "governor": "Rajendra Vishwanath Arlekar"
+    },
+    {
+      "name": "Telangana",
+      "slug": "telangana",
+      "type": "state",
+      "cm": "A. Revanth Reddy",
+      "cm_party": "INC",
+      "governor": "Shiv Pratap Shukla"
+    },
+    {
+      "name": "Tripura",
+      "slug": "tripura",
+      "type": "state",
+      "cm": "Manik Saha",
+      "cm_party": "BJP",
+      "governor": "N. Indrasena Reddy"
+    },
+    {
+      "name": "Uttar Pradesh",
+      "slug": "uttar-pradesh",
+      "type": "state",
+      "cm": "Yogi Adityanath",
+      "cm_party": "BJP",
+      "governor": "Anandiben Patel"
+    },
+    {
+      "name": "Uttarakhand",
+      "slug": "uttarakhand",
+      "type": "state",
+      "cm": "Pushkar Singh Dhami",
+      "cm_party": "BJP",
+      "governor": "Dr. Dhal Singh Bisen"
+    },
+    {
+      "name": "West Bengal",
+      "slug": "west-bengal",
+      "type": "state",
+      "cm": "Suvendu Adhikari",
+      "cm_party": "BJP",
+      "governor": "R. N. Ravi"
+    }
+  ],
+  "union_territories": [
+    {
+      "name": "Andaman and Nicobar Islands",
+      "slug": "andaman-and-nicobar-islands",
+      "type": "ut",
+      "cm": null,
+      "cm_party": null,
+      "head_title": "Lieutenant Governor",
+      "governor": "Dinesh Sharma"
+    },
+    {
+      "name": "Chandigarh",
+      "slug": "chandigarh",
+      "type": "ut",
+      "cm": null,
+      "cm_party": null,
+      "head_title": "Administrator",
+      "governor": "Gulab Chand Kataria"
+    },
+    {
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "slug": "dadra-and-nagar-haveli-and-daman-and-diu",
+      "type": "ut",
+      "cm": null,
+      "cm_party": null,
+      "head_title": "Administrator",
+      "governor": "Praful Khoda Patel"
+    },
+    {
+      "name": "Delhi (NCT)",
+      "slug": "delhi",
+      "type": "ut",
+      "cm": "Rekha Gupta",
+      "cm_party": "BJP",
+      "head_title": "Lieutenant Governor",
+      "governor": "Taranjit Singh Sandhu"
+    },
+    {
+      "name": "Jammu and Kashmir",
+      "slug": "jammu-and-kashmir",
+      "type": "ut",
+      "cm": "Omar Abdullah",
+      "cm_party": "JKNC",
+      "head_title": "Lieutenant Governor",
+      "governor": "Manoj Sinha"
+    },
+    {
+      "name": "Ladakh",
+      "slug": "ladakh",
+      "type": "ut",
+      "cm": null,
+      "cm_party": null,
+      "head_title": "Lieutenant Governor",
+      "governor": "Vinai Kumar Saxena"
+    },
+    {
+      "name": "Lakshadweep",
+      "slug": "lakshadweep",
+      "type": "ut",
+      "cm": null,
+      "cm_party": null,
+      "head_title": "Administrator",
+      "governor": "Praful Khoda Patel"
+    },
+    {
+      "name": "Puducherry",
+      "slug": "puducherry",
+      "type": "ut",
+      "cm": "N. Rangasamy",
+      "cm_party": "AINRC",
+      "head_title": "Lieutenant Governor",
+      "governor": "K. Kailashnathan"
+    }
+  ]
+}
