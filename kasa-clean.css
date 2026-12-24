@@ -5780,3 +5780,19 @@ html[data-theme="dark"] .ku-launch-sub {
     font-size: 0.76rem;
   }
 }
+
+/* #3 Adaptive single-column Leaderboard stack when <= 4 wards have open reports */
+@media (min-width: 900px) {
+  body[data-app-layout] .k-lb-split.is-sparse {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  body[data-app-layout] .k-lb-split.is-sparse .k-lb-right {
+    order: -1;
+  }
+  body[data-app-layout] .k-lb-split.is-sparse .k-lb-map-box {
+    max-width: 380px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}

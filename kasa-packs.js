@@ -3,12 +3,13 @@
 (function (root) {
   const SAFE_SLUG = /^[a-z0-9-]+$/;
   const STORAGE_KEY = "pk_active_pack_v1";
+  const DEFAULT_SLUG = "purulia";
 
   function resolvePackSlug(search) {
     const q = String(search || "");
     const m = q.match(/[?&]pack=([a-zA-Z0-9_-]+)/);
     const slug = m ? m[1].toLowerCase().replace(/_/g, "-") : "purulia";
-    return SAFE_SLUG.test(slug) ? slug : "purulia";
+    return SAFE_SLUG.test(slug) ? slug : DEFAULT_SLUG;
   }
 
   function hasExplicitPack(search) {
@@ -27,7 +28,7 @@
   function savePackSlug(slug) {
     const clean = SAFE_SLUG.test(String(slug || "")) ? String(slug) : "purulia";
     try {
-      if (clean === "purulia") localStorage.removeItem(STORAGE_KEY);
+      if (clean === DEFAULT_SLUG) localStorage.removeItem(STORAGE_KEY);
       else localStorage.setItem(STORAGE_KEY, clean);
     } catch (_) {}
     return clean;
@@ -45,6 +46,23 @@
     if (!/\.html(?:\?|$)/i.test(base)) return raw;
     const sep = base.includes("?") ? "&" : "?";
     return `${base}${sep}pack=${encodeURIComponent(clean)}${hash}`;
+  }
+
+  function buildShareViewUrl(href, slug, lat, lng, zoom) {
+    const raw = String(href || "kasa.html");
+    const base = raw.split("#")[0].split("?")[0] || "kasa.html";
+    const hash = raw.includes("#") ? raw.slice(raw.indexOf("#")) : "";
+    const params = [];
+    const cleanSlug = SAFE_SLUG.test(String(slug || "")) ? String(slug) : "";
+    if (cleanSlug && cleanSlug !== DEFAULT_SLUG) params.push("pack=" + encodeURIComponent(cleanSlug));
+    const la = Number(lat), ln = Number(lng), zm = Number(zoom);
+    if (Number.isFinite(la) && Number.isFinite(ln)) {
+      const at = Number.isFinite(zm)
+        ? `${la.toFixed(4)},${ln.toFixed(4)},${Math.round(zm)}`
+        : `${la.toFixed(4)},${ln.toFixed(4)}`;
+      params.push("at=" + at);
+    }
+    return base + (params.length ? "?" + params.join("&") : "") + hash;
   }
 
   function hydratePackDom(pack, doc) {
@@ -237,6 +255,7 @@
     resolvePackPageDataUrl,
     loadPackPageData,
     mountPackNotice,
+    buildShareViewUrl,
     loadPack
   };
 })(typeof globalThis !== "undefined" ? globalThis : window);

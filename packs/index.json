@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "slug": "purulia",
+      "name": "Purulia",
+      "state": "west-bengal",
+      "center": [
+        23.3321,
+        86.3655
+      ],
+      "radiusKm": 55,
+      "file": "packs/purulia.json"
+    },
+    {
+      "slug": "bengaluru",
+      "name": "Bengaluru",
+      "state": "karnataka",
+      "center": [
+        12.9716,
+        77.5946
+      ],
+      "radiusKm": 65,
+      "file": "packs/bengaluru.json"
+    }
+  ]
+}

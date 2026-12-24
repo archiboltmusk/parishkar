@@ -63,4 +63,17 @@ ctx.fetch = async () => ({ ok: true, json: async () => ({ items: [] }) });
 const found = await loadPackPageData('bengaluru', 'offices');
 assert.deepEqual(found, { items: [] });
 
+// Share view URL preservation (?pack= + ?at=)
+const { buildShareViewUrl } = ctx.KasaPacks;
+assert.equal(buildShareViewUrl('kasa.html', 'bengaluru', 12.9947, 77.6577, 11.4), 'kasa.html?pack=bengaluru&at=12.9947,77.6577,11');
+assert.equal(buildShareViewUrl('kasa.html', 'purulia', 23.3321, 86.3655, 13), 'kasa.html?at=23.3321,86.3655,13');
+assert.equal(buildShareViewUrl('kasa.html#map', 'bengaluru', NaN, NaN, NaN), 'kasa.html?pack=bengaluru#map');
+
+// Validate packs/index.json
+const idx = JSON.parse(fs.readFileSync(new URL('../packs/index.json', import.meta.url), 'utf8'));
+assert.ok(Array.isArray(idx.packs) && idx.packs.length >= 2);
+for (const entry of idx.packs) {
+  assert.ok(fs.existsSync(new URL(`../${entry.file}`, import.meta.url)), `Missing pack file ${entry.file}`);
+}
+
 console.log('kasa-packs tests passed');

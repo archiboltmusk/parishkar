@@ -1438,67 +1438,139 @@
 
   function initViewportPackSync() {
     if (typeof document === "undefined" || typeof location === "undefined") return;
-    const m = String(location.search || "").match(/[?&]at=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,\d+(?:\.\d+)?)?/);
-    if (!m) return;
+    const baseTitle = document.title;
     const activeSlug = (root.KasaPacks && typeof root.KasaPacks.resolvePackSlug === "function")
       ? root.KasaPacks.resolvePackSlug(location.search)
       : "";
-    const match = detectViewportPack(parseFloat(m[1]), parseFloat(m[2]), activeSlug);
-    if (!match) return;
+    let centers = PACK_CENTERS.slice();
+    let currentMatch = null;
+    let dismissedSlug = "";
+    let lbObs = null;
 
-    // 1. Keep browser tab title honest for the viewed city
-    document.title = match.name + " — Parishkar";
-
-    // 2. Scope badge on floating stat pill
-    const pill = document.querySelector(".k-map-pill");
-    if (pill && !pill.querySelector(".k-pill-scope")) {
-      const badge = document.createElement("span");
-      badge.className = "k-pill-scope";
-      badge.textContent = "Home pack";
-      badge.title = "These totals reflect the default city pack, not " + match.name;
-      pill.insertBefore(badge, pill.firstChild);
+    function clearMismatchUi() {
+      currentMatch = null;
+      document.title = baseTitle;
+      document.getElementById("k-viewport-pack-pill")?.remove();
+      document.querySelector(".k-pill-scope")?.remove();
+      document.querySelector(".k-lb-scope-note")?.remove();
     }
 
-    // 3. Dismissible floating "Switch to <City> pack" pill
-    if (!document.getElementById("k-viewport-pack-pill")) {
-      const bar = document.createElement("div");
-      bar.id = "k-viewport-pack-pill";
-      bar.className = "k-viewport-pack-pill";
-      bar.setAttribute("role", "status");
-      const txt = document.createElement("span");
-      txt.textContent = "Viewing " + match.name;
-      const link = document.createElement("a");
-      link.href = "kasa.html?pack=" + encodeURIComponent(match.slug);
-      link.textContent = "Switch to " + match.name + " pack →";
-      const closeBtn = document.createElement("button");
-      closeBtn.type = "button";
-      closeBtn.setAttribute("aria-label", "Dismiss");
-      closeBtn.textContent = "×";
-      closeBtn.addEventListener("click", function () { bar.remove(); });
-      bar.appendChild(txt);
-      bar.appendChild(link);
-      bar.appendChild(closeBtn);
-      document.body.appendChild(bar);
-    }
-
-    // 4. Add mismatch note inside Ward Leaderboard when opened
     function injectLbNote() {
+      if (!currentMatch) return;
       const split = document.querySelector(".k-lb-split");
       if (!split || split.previousElementSibling?.classList?.contains("k-lb-scope-note")) return;
       const note = document.createElement("div");
       note.className = "k-lb-scope-note";
       const msg = document.createElement("span");
-      msg.textContent = "Map is focused on " + match.name + ", while rankings below are from the default pack.";
+      msg.textContent = "Map is focused on " + currentMatch.name + ", while rankings below are from the default pack.";
       const a = document.createElement("a");
-      a.href = "kasa.html?pack=" + encodeURIComponent(match.slug);
+      a.href = "kasa.html?pack=" + encodeURIComponent(currentMatch.slug);
       a.textContent = "Switch pack →";
       note.appendChild(msg);
       note.appendChild(a);
       split.parentNode.insertBefore(note, split);
     }
-    injectLbNote();
-    const obs = new MutationObserver(injectLbNote);
-    obs.observe(document.body, { childList: true, subtree: true });
+
+    function evaluateLatLng(lat, lng) {
+      const match = detectViewportPack(lat, lng, activeSlug, centers);
+      if (!match) {
+        if (currentMatch) clearMismatchUi();
+        return;
+      }
+      if (currentMatch && currentMatch.slug === match.slug) return;
+      currentMatch = match;
+      document.title = match.name + " — Parishkar";
+
+      const pill = document.querySelector(".k-map-pill");
+      if (pill && !pill.querySelector(".k-pill-scope")) {
+        const badge = document.createElement("span");
+        badge.className = "k-pill-scope";
+        badge.textContent = "Home pack";
+        badge.title = "These totals reflect the default city pack, not " + match.name;
+        pill.insertBefore(badge, pill.firstChild);
+      }
+
+      document.getElementById("k-viewport-pack-pill")?.remove();
+      if (dismissedSlug !== match.slug) {
+        const bar = document.createElement("div");
+        bar.id = "k-viewport-pack-pill";
+        bar.className = "k-viewport-pack-pill";
+        bar.setAttribute("role", "status");
+        const txt = document.createElement("span");
+        txt.textContent = "Viewing " + match.name;
+        const link = document.createElement("a");
+        link.href = "kasa.html?pack=" + encodeURIComponent(match.slug);
+        link.textContent = "Switch to " + match.name + " pack →";
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.setAttribute("aria-label", "Dismiss");
+        closeBtn.textContent = "×";
+        closeBtn.addEventListener("click", function () {
+          dismissedSlug = match.slug;
+          bar.remove();
+        });
+        bar.appendChild(txt);
+        bar.appendChild(link);
+        bar.appendChild(closeBtn);
+        document.body.appendChild(bar);
+      }
+
+      injectLbNote();
+      if (!lbObs) {
+        lbObs = new MutationObserver(injectLbNote);
+        lbObs.observe(document.body, { childList: true, subtree: true });
+      }
+    }
+
+    function checkFromSearch() {
+      const m = String(location.search || "").match(/[?&]at=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,\d+(?:\.\d+)?)?/);
+      if (m) evaluateLatLng(parseFloat(m[1]), parseFloat(m[2]));
+    }
+
+    function bindMapMove() {
+      let tries = 0;
+      const timer = setInterval(function () {
+        tries += 1;
+        const mapObj = root.map || root._kasaMap || null;
+        if (mapObj && typeof mapObj.on === "function" && typeof mapObj.getCenter === "function") {
+          clearInterval(timer);
+          let debounce = null;
+          mapObj.on("moveend", function () {
+            clearTimeout(debounce);
+            debounce = setTimeout(function () {
+              const c = mapObj.getCenter();
+              if (c) evaluateLatLng(c.lat, c.lng);
+            }, 220);
+          });
+        } else if (tries >= 20) {
+          clearInterval(timer);
+        }
+      }, 500);
+    }
+
+    checkFromSearch();
+    bindMapMove();
+
+    if (typeof fetch === "function") {
+      fetch("packs/index.json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.packs)) return;
+          centers = data.packs
+            .filter(function (p) { return p && p.slug && Array.isArray(p.center) && p.center.length === 2; })
+            .map(function (p) {
+              return {
+                slug: String(p.slug),
+                name: String(p.name || p.slug),
+                lat: Number(p.center[0]),
+                lng: Number(p.center[1]),
+                radiusKm: Number(p.radiusKm) || 60
+              };
+            });
+          checkFromSearch();
+        })
+        .catch(function () {});
+    }
   }
 
   if (typeof document !== "undefined") {

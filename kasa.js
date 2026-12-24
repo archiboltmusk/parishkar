@@ -9031,7 +9031,7 @@ init();
           </a>`;
         }).join('');
     const mapSvg = buildWardChoroplethSvg(byWard, rankByWard);
-    bodyEl.innerHTML = `<div class="k-lb-split">
+    bodyEl.innerHTML = `<div class="k-lb-split${rows.length <= 4 ? ' is-sparse' : ''}">
       <div class="k-lb-left">
         <div class="k-lb-an-link">See more data on <a href="analytics.html">Analytics</a></div>
         <div class="k-lb-kicker">${lbMode === 'missed' ? 'Missed door-to-door pickup' : 'Worst wards by unresolved reports'}</div>
