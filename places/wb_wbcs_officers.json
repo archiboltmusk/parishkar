@@ -4,10 +4,10 @@
  "summary": {
   "districts_fetched": 23,
   "districts_total": 23,
-  "officers_total": 457,
+  "officers_total": 458,
   "wbcs_tagged": 346,
   "by_job": {
-   "adm": 91,
+   "adm": 92,
    "bdo": 175,
    "dm": 21,
    "dy_magistrate": 38,
@@ -3577,6 +3577,14 @@
   "hooghly": {
    "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
    "officers": [
+    {
+     "name": "Vivek Pankaj",
+     "job": "adm",
+     "designation": "Additional District Magistrate, Hooghly",
+     "cadre": "IAS",
+     "office": "Office of the District Magistrate, Hooghly",
+     "sourceUrl": "https://thesecretariat.in/bureautrack/vivek-pankaj-01wb120x12"
+    },
     {
      "name": "Sri Anuj Pratap Singh",
      "job": "adm",
