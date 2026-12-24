@@ -1,0 +1,242 @@
+{
+  "source": "Official West Bengal district notices, department portals, WBSEDCL, MCC & Purulia District Who's Who",
+  "checked": "2026-12-24",
+  "sectors": {
+    "health": {
+      "label": "Health & Family Welfare",
+      "portfolioHints": ["Health", "Family Welfare"]
+    },
+    "police": {
+      "label": "Police & Law and Order",
+      "portfolioHints": ["Home", "Police"]
+    },
+    "forests": {
+      "label": "Forests & Environment",
+      "portfolioHints": ["Forest", "Environment"]
+    },
+    "roads_pwd": {
+      "label": "Roads & Public Works (PWD)",
+      "portfolioHints": ["Public Works", "PWD", "Roads"]
+    },
+    "water_phe": {
+      "label": "Water & Sanitation (PHE)",
+      "portfolioHints": ["Public Health Engineering", "PHE", "Water"]
+    },
+    "power": {
+      "label": "Electricity (WBSEDCL)",
+      "portfolioHints": ["Power", "Electricity"]
+    },
+    "land_revenue": {
+      "label": "Land & Land Reforms",
+      "portfolioHints": ["Land", "Land Reforms"]
+    },
+    "welfare_food": {
+      "label": "Welfare, ICDS & Tribal Dev.",
+      "portfolioHints": ["Women", "Child", "Backward", "Tribal", "Social Welfare"]
+    }
+  },
+  "stateHeads": {
+    "health": [
+      {
+        "name": "Shri Narayan Swarup Nigam",
+        "job": "principal_secretary",
+        "designation": "Principal Secretary, Health & Family Welfare Dept.",
+        "cadre": "IAS",
+        "scope": "state",
+        "phone": "033-23330403",
+        "email": "prin.secy.wbhealth@gmail.com",
+        "office": "Swasthya Bhawan, Kolkata",
+        "sourceUrl": "https://mcc.admissions.nic.in/Counseling/Handler/ViewInstituteProfileDetailsDynamic.ashx?boardId=140012521&InstituteId=701273"
+      },
+      {
+        "name": "Prof. Dr. Debasis Bhattacharya",
+        "job": "dme",
+        "designation": "Director of Medical Education (DME)",
+        "cadre": "WBMES",
+        "scope": "state",
+        "phone": "033-23330407",
+        "email": "dme.wbhealth@gmail.com",
+        "office": "Swasthya Bhawan, Kolkata",
+        "sourceUrl": "https://mcc.admissions.nic.in/Counseling/Handler/ViewInstituteProfileDetailsDynamic.ashx?boardId=140012521&InstituteId=701273"
+      }
+    ]
+  },
+  "districts": {
+    "purulia": {
+      "health": [
+        {
+          "name": "Dr. Saikat Pradhan",
+          "job": "cmoh",
+          "designation": "Chief Medical Officer of Health (CMOH) & Secretary, DH&FWS",
+          "cadre": "WBHS",
+          "scope": "district",
+          "email": "cmohpur@gmail.com",
+          "office": "Zilla Swasthya Bhawan Campus, Ranchi Road, Purulia",
+          "verifiedDate": "2026-12-09",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s343ec517d68b6edd3015b3edc9a11367b/uploads/2026/12/17968190909260.pdf"
+        },
+        {
+          "name": "Prof. Dr. Sabyasachi Das",
+          "job": "principal",
+          "designation": "Principal, Deben Mahato Govt. Medical College & Hospital",
+          "cadre": "WBMES",
+          "scope": "district",
+          "phone": "03252-222474",
+          "email": "prinpuruliagmch@gmail.com",
+          "office": "Hatuara, Gurguria / Main Road near SP Office, Purulia",
+          "sourceUrl": "https://mcc.admissions.nic.in/Counseling/Handler/ViewInstituteProfileDetailsDynamic.ashx?boardId=140012521&InstituteId=701273"
+        },
+        {
+          "name": "Debrishi Chatterjee",
+          "job": "nodal_officer",
+          "designation": "Nodal / Reporting Official, DMGMCH",
+          "scope": "district",
+          "phone": "7584005058",
+          "email": "prinpuruliagmch@gmail.com",
+          "office": "Deben Mahato Govt. Medical College & Hospital, Purulia",
+          "sourceUrl": "https://mcc.admissions.nic.in/Counseling/Handler/ViewInstituteProfileDetailsDynamic.ashx?boardId=140012521&InstituteId=701273"
+        },
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "msvp",
+          "designation": "Medical Superintendent cum Vice Principal (MSVP), DMGMCH",
+          "scope": "district",
+          "office": "Deben Mahato Govt. Medical College & Hospital, Purulia",
+          "verifiedDate": "2026-12-03",
+          "sourceUrl": "https://purulia.nic.in/past-notices/tenders"
+        }
+      ],
+      "police": [
+        {
+          "name": "Kumar Sunny Raj",
+          "job": "sp",
+          "designation": "Superintendent of Police (SP), Purulia",
+          "cadre": "IPS",
+          "scope": "district",
+          "office": "Office of the Superintendent of Police, Purulia",
+          "verifiedDate": "2026-06-08",
+          "sourceUrl": "https://www.thehansindia.com/news/national/massive-reshuffle-in-bengal-police-179-ips-officers-transferred-1084127"
+        }
+      ],
+      "forests": [
+        {
+          "name": "Sri Viswanath Pratap N",
+          "job": "dfo",
+          "designation": "Divisional Forest Officer (DFO), Kangsabati North Division",
+          "cadre": "IFS",
+          "scope": "district",
+          "email": "dfokn-wb@nic.in",
+          "office": "Raghabpur More, P.O. & Dist. Purulia - 723101",
+          "verifiedDate": "2026-11-30",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s343ec517d68b6edd3015b3edc9a11367b/uploads/2026/11/17950725829382.pdf"
+        },
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "dfo",
+          "designation": "Divisional Forest Officer (DFO), Kangsabati South Division",
+          "scope": "district",
+          "office": "Directorate of Forests, Purulia",
+          "verifiedDate": "2026-11-20",
+          "sourceUrl": "https://purulia.nic.in/past-notices/tenders"
+        },
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "dfo",
+          "designation": "Divisional Forest Officer (DFO), Purulia Division",
+          "scope": "district",
+          "office": "Directorate of Forests, Purulia",
+          "verifiedDate": "2026-11-20",
+          "sourceUrl": "https://purulia.nic.in/past-notices/tenders"
+        }
+      ],
+      "roads_pwd": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "ee",
+          "designation": "Executive Engineer, Purulia Electrical Division, PWD",
+          "scope": "district",
+          "phone": "03252-224456",
+          "email": "eeprledpwd@wb.gov.in",
+          "office": "Ranchi Road, P.O. Purulia - 723101",
+          "verifiedDate": "2026-12-11",
+          "sourceUrl": "https://www.tenderfiles.com/tenderdocuments/122026/12/598c6574-a4ae-4c18-ab5a-5f1860d43d3a?FileName=Tendernotice_1.pdf"
+        },
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "ee",
+          "designation": "Executive Engineer, Purulia Highway Division, PW (Roads) Dte.",
+          "scope": "district",
+          "phone": "03252-223104",
+          "email": "eephdpurulia@gmail.com",
+          "office": "Ranchi Road, Purulia",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s343ec517d68b6edd3015b3edc9a11367b/uploads/2023/07/2023072523.pdf"
+        }
+      ],
+      "water_phe": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "ee",
+          "designation": "Executive Engineer, Purulia Division, PHE Directorate",
+          "scope": "district",
+          "office": "Ranchi Road, P.H.E. Complex, Purulia",
+          "verifiedDate": "2026-12-23",
+          "sourceUrl": "https://app1.wbphed.gov.in/phed_v3_view/DWF00001/print.html?Par_Location=Purulia%20Division,Office%20of%20the%20Executive%20Engineer%20Purulia%20Division%20PHE%20Dte.%20Ranchi%20Road,%20P.H.E%20complex,%20Purulia&Par_RepId=SMR00205&Par_LvlRefCd=000070&Par_DistCd=340&Par_YrMonth=202109"
+        }
+      ],
+      "power": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "rm_rgro",
+          "designation": "Regional Manager / Regional Grievance Redressal Officer (WBSEDCL)",
+          "scope": "district",
+          "phone": "03252-255361",
+          "email": "rgro.purulia@wbsedcl.in",
+          "office": "Tarit Bhavan, First Floor, Deshbandhu Road, Purulia - 723101",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+        }
+      ],
+      "land_revenue": [
+        {
+          "name": "Shri Patil Yogesh Ashokrao",
+          "job": "adm_lr",
+          "designation": "Addl. District Magistrate (Land & Land Reforms) / DL&LRO",
+          "cadre": "IAS",
+          "scope": "district",
+          "phone": "03252222560",
+          "email": "admlr-prl@nic.in",
+          "office": "Ranchi Road, Purulia",
+          "sourceUrl": "https://purulia.gov.in/whos-who/"
+        }
+      ],
+      "welfare_food": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "po_dwo",
+          "designation": "Project Officer cum District Welfare Officer (BCW & TD)",
+          "scope": "district",
+          "office": "BCW & Tribal Development, Purulia",
+          "verifiedDate": "2026-11-27",
+          "sourceUrl": "https://purulia.nic.in/past-notices/tenders"
+        },
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "dpo_icds",
+          "designation": "District Programme Officer (ICDS)",
+          "scope": "district",
+          "office": "District ICDS Cell, Purulia",
+          "verifiedDate": "2026-01-09",
+          "sourceUrl": "https://www.tendershark.com/details/west-bengal-tender/district-magistrate/26d99b09-2226-4e4e-b42f-d448913958dd"
+        }
+      ]
+    }
+  }
+}

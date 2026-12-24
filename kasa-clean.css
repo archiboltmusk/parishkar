@@ -2451,3 +2451,12 @@ html[data-theme="dark"] .k-wbcs-match {
   background: rgba(220, 38, 38, 0.26);
   color: #fca5a5;
 }
+
+.k-wbcs-row.is-state {
+  background: rgba(37, 99, 235, 0.06);
+  border-color: rgba(37, 99, 235, 0.22);
+}
+html[data-theme="dark"] .k-wbcs-row.is-state {
+  background: rgba(37, 99, 235, 0.14);
+  border-color: rgba(96, 165, 250, 0.32);
+}

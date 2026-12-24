@@ -2276,6 +2276,88 @@ function renderAreaCard(){
         });
       });
     });
+    const secDet = document.createElement('details');
+    secDet.className = 'k-area-more k-area-sectors';
+    const secSum = document.createElement('summary');
+    secSum.textContent = 'Sector accountability chain';
+    const secBody = document.createElement('div');
+    secBody.className = 'k-wbcs-wrap k-sector-wrap';
+    secBody.innerHTML = '<div class="k-counc-empty">Loading sector offices…</div>';
+    secDet.append(secSum, secBody);
+    records.before(secDet);
+    let secLoaded = false;
+    secDet.addEventListener('toggle', () => {
+      if (!secDet.open || secLoaded) return;
+      secLoaded = true;
+      loadSectorOfficials().then(data => {
+        if (!secDet.isConnected) return;
+        const distSectors = data?.districts?.[wbcsDistSlug];
+        if (!distSectors){
+          secDet.hidden = true;
+          return;
+        }
+        const meta = data.sectors || {};
+        const stateHeads = data.stateHeads || {};
+        const keys = Object.keys(distSectors).filter(k => (distSectors[k] || []).length);
+        if (!keys.length){
+          secDet.hidden = true;
+          return;
+        }
+        let total = 0, named = 0;
+        const rowHtml = (o, isState) => {
+          const isNamed = !!o.name && !o.officeOnly;
+          if (!isState){ total++; if (isNamed) named++; }
+          const q = `${o.name||''} ${o.designation||''} ${o.cadre||''} ${o.office||''} ${o.phone||''} ${o.email||''}`.toLowerCase();
+          const phClean = o.phone ? String(o.phone).replace(/[^0-9+]/g, '') : '';
+          const cadreCls = o.cadre && /ias/i.test(o.cadre) ? 'is-ias' : o.cadre && /wbcs|wbhs|wbmes|ips|ifs/i.test(o.cadre) ? 'is-wbcs' : '';
+          const badge = isState ? '<span class="k-wbcs-cadre is-ias">State head</span>' : (o.cadre ? `<span class="k-wbcs-cadre ${cadreCls}">${esc(o.cadre)}</span>` : (!isNamed ? '<span class="k-wbcs-cadre">Office desk</span>' : ''));
+          const title = isNamed ? esc(o.name) : 'Name not yet published';
+          const actions = [
+            phClean ? `<a href="tel:${esc(phClean)}">${esc(o.phone)}</a>` : '',
+            phClean ? `<button type="button" data-copy-phone="${esc(phClean)}">Copy</button>` : '',
+            o.email ? `<a href="mailto:${esc(o.email)}">Email</a>` : '',
+            o.sourceUrl ? `<a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a>` : ''
+          ].filter(Boolean).join('');
+          return `<div class="k-wbcs-row${isState ? ' is-state' : ''}" data-sec-q="${esc(q)}">
+            <div class="k-wbcs-top"><b>${title}</b>${badge}</div>
+            <div class="k-wbcs-desig">${esc(o.designation || '')}</div>
+            ${o.office ? `<div class="k-wbcs-office">${esc(o.office)}${o.verifiedDate ? ` · verified ${esc(o.verifiedDate)}` : ''}</div>` : ''}
+            ${actions ? `<div class="k-counc-actions k-wbcs-actions">${actions}</div>` : ''}
+          </div>`;
+        };
+        const groupsHtml = keys.map(k => {
+          const label = meta[k]?.label || k;
+          const items = (distSectors[k] || []).map(o => rowHtml(o, false));
+          const stateItems = (stateHeads[k] || []).map(o => rowHtml(o, true));
+          return `<div class="k-wbcs-group" data-sec-group="${esc(k)}"><div class="k-wbcs-group-h">${esc(label)} (${items.length})</div>${items.join('')}${stateItems.join('')}</div>`;
+        });
+        secSum.textContent = `Sector accountability chain (${named}/${total} named)`;
+        const srcHtml = `<div class="k-counc-src">Official notices & portals · checked ${esc(data.checked || '')} · missing names flagged as office desk</div>`;
+        secBody.innerHTML = `<input type="search" class="k-counc-search k-wbcs-search" placeholder="Filter sector, office, officer or phone" aria-label="Filter sector offices" autocomplete="off"><div class="k-wbcs-list">${groupsHtml.join('')}</div>${srcHtml}`;
+        const sinp = secBody.querySelector('.k-wbcs-search');
+        sinp?.addEventListener('input', () => {
+          const q = sinp.value.trim().toLowerCase();
+          secBody.querySelectorAll('.k-wbcs-group').forEach(grp => {
+            let any = false;
+            grp.querySelectorAll('.k-wbcs-row').forEach(row => {
+              const hide = !!q && !row.dataset.secQ.includes(q);
+              row.hidden = hide;
+              if (!hide) any = true;
+            });
+            grp.hidden = !any;
+          });
+        });
+        secBody.querySelectorAll('[data-copy-phone]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ph = btn.dataset.copyPhone;
+            navigator.clipboard?.writeText(ph).then(() => {
+              btn.textContent = 'Copied';
+              setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+            }).catch(() => {});
+          });
+        });
+      });
+    });
   }
   const activeTown = !a.india && a.level === 'town' ? a.areas?.town?.properties : null;
   if (activeTown){
@@ -2893,6 +2975,14 @@ function loadWbcsOfficers(){
     wbcsOfficersPromise = fetch('places/wb_wbcs_officers.json').then(r => r.ok ? r.json() : null).catch(() => null);
   }
   return wbcsOfficersPromise;
+}
+
+let sectorOfficialsPromise = null;
+function loadSectorOfficials(){
+  if (!sectorOfficialsPromise){
+    sectorOfficialsPromise = fetch('places/wb_sector_officials.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  }
+  return sectorOfficialsPromise;
 }
 
 function loadTownCouncillors(slug){
