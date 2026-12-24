@@ -539,12 +539,15 @@ body[data-app-layout] .k-rail-btn { display: none; }
 
 /* Minimal one-screen About & Parishkar Hub launcher inside #k-drawer (DOM IDs stay intact for JS/tests) */
 body[data-app-layout] #k-drawer .k-drawer-main,
+body[data-app-layout] #k-drawer .k-drawer-lang,
 body[data-app-layout] #k-drawer .k-hero,
-body[data-app-layout] #k-drawer #k-stats,
+body[data-app-layout] #k-drawer .k-ticker,
+body[data-app-layout] #k-drawer .k-stats,
 body[data-app-layout] #k-drawer #k-fixed,
 body[data-app-layout] #k-drawer #k-trust,
 body[data-app-layout] #k-drawer #k-lb,
 body[data-app-layout] #k-drawer #k-chain-sec,
+body[data-app-layout] #k-drawer #k-auth-sec,
 body[data-app-layout] #k-drawer .k-drawer-more {
   display: none !important;
 }
