@@ -231,6 +231,17 @@
           "email": "dllro-bir@birbhum.gov.in",
           "office": "Office of ADM & DL & LRO, Suri, Birbhum"
         }
+      ],
+      "police": [
+        {
+          "name": "Shri Vidit Raj Bhundesh",
+          "job": "sp",
+          "designation": "Superintendent of Police (SP), Birbhum",
+          "cadre": "IPS",
+          "scope": "district",
+          "verifiedDate": "2026-11-02",
+          "sourceUrl": "https://birbhum.gov.in/collectorate/"
+        }
       ]
     },
     "cooch-behar": {
@@ -442,6 +453,109 @@
           "email": "adm.lr-wb@jalpaiguri.gov.in",
           "office": "Collectorate Building, Office of the District Magistrate, Jalpaiguri"
         }
+      ],
+      "police": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "sp",
+          "designation": "Superintendent of Police (SP), Jalpaiguri",
+          "scope": "district",
+          "email": "spjpgwb@gmail.com",
+          "verifiedDate": "2025-06-10",
+          "sourceUrl": "https://jalpaiguri.gov.in/line-department/"
+        }
+      ],
+      "roads_pwd": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "ee",
+          "designation": "Executive Engineer, PWD Jalpaiguri Division",
+          "scope": "district",
+          "email": "eepwdjpgd@gmail.com",
+          "verifiedDate": "2025-06-10",
+          "sourceUrl": "https://jalpaiguri.gov.in/line-department/"
+        },
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "ee",
+          "designation": "Executive Engineer, PW (Roads) Dte. Jalpaiguri Highway Division",
+          "scope": "district",
+          "email": "jalpaiguri.highway@gmail.com",
+          "verifiedDate": "2025-06-10",
+          "sourceUrl": "https://jalpaiguri.gov.in/line-department/"
+        }
+      ],
+      "water_phe": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "ee",
+          "designation": "Executive Engineer, PHE Dte., Jalpaiguri Division",
+          "scope": "district",
+          "email": "ee_jlp@wbphed.gov.in",
+          "verifiedDate": "2025-06-10",
+          "sourceUrl": "https://jalpaiguri.gov.in/line-department/"
+        }
+      ],
+      "power": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "rm_rgro",
+          "designation": "Superintending Engineer & Regional Manager, WBSEDCL, Jalpaiguri",
+          "scope": "district",
+          "email": "rmjpgwbsedcl@gmail.com",
+          "office": "SJDA Complex, Jalpaiguri",
+          "verifiedDate": "2025-06-10",
+          "sourceUrl": "https://jalpaiguri.gov.in/line-department/"
+        }
+      ],
+      "forests": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "dfo",
+          "designation": "Divisional Forest Officer (DFO), Jalpaiguri Division",
+          "scope": "district",
+          "email": "dfojalpaiguri@gmail.com",
+          "verifiedDate": "2025-06-10",
+          "sourceUrl": "https://jalpaiguri.gov.in/line-department/"
+        }
+      ],
+      "welfare_food": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "dcfs",
+          "designation": "District Controller, Food & Supplies Dept., Jalpaiguri",
+          "scope": "district",
+          "email": "dcfs.jpg.wb2017@gmail.com",
+          "verifiedDate": "2025-06-10",
+          "sourceUrl": "https://jalpaiguri.gov.in/line-department/"
+        },
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "dpo_icds",
+          "designation": "District Programme Officer (ICDS), Jalpaiguri",
+          "scope": "district",
+          "email": "dpo.icds.jlpg@gmail.com",
+          "verifiedDate": "2025-06-10",
+          "sourceUrl": "https://jalpaiguri.gov.in/line-department/"
+        },
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "dswo",
+          "designation": "District Social Welfare Officer, Jalpaiguri",
+          "scope": "district",
+          "email": "dswo_jalpaiguri@yahoo.com",
+          "verifiedDate": "2025-06-10",
+          "sourceUrl": "https://jalpaiguri.gov.in/line-department/"
+        }
       ]
     },
     "jhargram": {
@@ -512,6 +626,61 @@
           "scope": "district",
           "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
           "cadre": "IAS"
+        }
+      ],
+      "police": [
+        {
+          "name": "Smt. Aparijita Rai",
+          "job": "sp",
+          "designation": "Superintendent of Police (SP), Kalimpong",
+          "cadre": "IPS",
+          "scope": "district",
+          "phone": "03552-255741",
+          "verifiedDate": "2026-05-27",
+          "sourceUrl": "https://kalimpong.gov.in/police-3/"
+        },
+        {
+          "name": "Ms. Shubhanwita Upadhayay",
+          "job": "addl_sp",
+          "designation": "Additional Superintendent of Police, Kalimpong",
+          "cadre": "IPS",
+          "scope": "district",
+          "phone": "03552-255359",
+          "verifiedDate": "2026-05-27",
+          "sourceUrl": "https://kalimpong.gov.in/police-3/"
+        },
+        {
+          "name": "Shri Bhanu Rai",
+          "job": "dy_sp",
+          "designation": "Dy. SP (HQ), Kalimpong",
+          "scope": "district",
+          "verifiedDate": "2026-05-27",
+          "sourceUrl": "https://kalimpong.gov.in/police-3/"
+        },
+        {
+          "name": "Smt. Sarita Pariyar",
+          "job": "dy_sp",
+          "designation": "Dy. SP (DIB), Kalimpong",
+          "scope": "district",
+          "phone": "03552255312",
+          "verifiedDate": "2026-05-27",
+          "sourceUrl": "https://kalimpong.gov.in/police-3/"
+        },
+        {
+          "name": "Shri Kalyan Gurung",
+          "job": "dy_sp",
+          "designation": "Dy. SP (DEB), Kalimpong",
+          "scope": "district",
+          "verifiedDate": "2026-05-27",
+          "sourceUrl": "https://kalimpong.gov.in/police-3/"
+        },
+        {
+          "name": "Shri Vikramjit Lama",
+          "job": "sdpo",
+          "designation": "SDPO, Gorubathan",
+          "scope": "subdivision",
+          "verifiedDate": "2026-05-27",
+          "sourceUrl": "https://kalimpong.gov.in/police-3/"
         }
       ]
     },
@@ -1188,18 +1357,18 @@
   "summary": {
     "districts_covered": 23,
     "districts_total": 23,
-    "district_desks_total": 89,
-    "district_desks_named": 81,
+    "district_desks_total": 105,
+    "district_desks_named": 88,
     "state_heads_total": 5,
     "by_sector": {
-      "forests": 3,
+      "forests": 4,
       "health": 48,
       "land_revenue": 18,
-      "police": 14,
-      "power": 1,
-      "roads_pwd": 2,
-      "water_phe": 1,
-      "welfare_food": 2
+      "police": 22,
+      "power": 2,
+      "roads_pwd": 4,
+      "water_phe": 2,
+      "welfare_food": 5
     }
   }
 }
