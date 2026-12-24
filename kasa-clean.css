@@ -1569,10 +1569,10 @@ body[data-app-layout] .k-map-topbar #k-filter-status { order: 2 !important; }
 body[data-app-layout] .k-map-topbar #k-filter-severity,
 body[data-app-layout] .k-map-topbar #k-filter-status {
   height: 44px !important;
-  padding: 0 2.1rem 0 1.05rem !important;
+  padding: 0 2.35rem 0 1.05rem !important;
   border-radius: 999px !important;
   border: 1px solid rgba(15, 23, 42, 0.09) !important;
-  background-color: rgba(255, 255, 255, 0.97) !important;
+  background-color: rgba(255, 255, 255, 0.99) !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2364748b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
   background-position: right 0.85rem center !important;
@@ -1586,7 +1586,7 @@ body[data-app-layout] .k-map-topbar #k-filter-status {
 }
 html[data-theme="dark"] body[data-app-layout] .k-map-topbar #k-filter-severity,
 html[data-theme="dark"] body[data-app-layout] .k-map-topbar #k-filter-status {
-  background-color: rgba(24, 24, 27, 0.94) !important;
+  background-color: rgba(24, 24, 27, 0.98) !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a1a1aa' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
   color: #f4f4f5 !important;
@@ -1634,19 +1634,19 @@ html[data-theme="dark"] body[data-app-layout] .k-map-topbar #k-filter-toggle {
 /* 2. Unified Stats Card directly below Search (same 272px width, bottom-center overlapping chevron) */
 @media (min-width: 641px) {
   body[data-app-layout] .k-map-pill {
-    top: 64px !important;
+    top: 66px !important;
     left: 12px !important;
     width: 304px !important;
     max-width: 304px !important;
     max-height: none !important;
-    padding: 10px 16px 15px !important;
+    padding: 9px 16px 14px !important;
     display: flex !important;
     flex-wrap: wrap !important;
     justify-content: center !important;
     align-items: center !important;
     gap: 0 !important;
     border-radius: 999px !important;
-    background: rgba(255, 255, 255, 0.97) !important;
+    background: rgba(255, 255, 255, 0.99) !important;
     border: 1px solid rgba(15, 23, 42, 0.08) !important;
     box-shadow: 0 4px 16px rgba(15, 23, 42, 0.09) !important;
     overflow: visible !important;
@@ -1696,7 +1696,7 @@ html[data-theme="dark"] body[data-app-layout] .k-map-topbar #k-filter-toggle {
   body[data-app-layout] .k-map-pill .k-pill-expand {
     position: absolute !important;
     left: 50% !important;
-    bottom: -12px !important;
+    bottom: -13px !important;
     transform: translateX(-50%) !important;
     margin: 0 !important;
     width: 24px !important;
@@ -2046,9 +2046,12 @@ body[data-app-layout] .k-reset-ctrl[hidden] { display: none !important; }
     bottom: 6px !important;
     right: auto !important;
     margin: 0 !important;
-    padding: 0 6px !important;
+    padding: 2px 7px !important;
     min-height: 0 !important;
-    background: transparent !important;
+    border-radius: 6px !important;
+    background: rgba(255, 255, 255, 0.84) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
     box-shadow: none !important;
     border: 0 !important;
     pointer-events: auto !important;
@@ -2067,9 +2070,12 @@ body[data-app-layout] .k-reset-ctrl[hidden] { display: none !important; }
   body[data-app-layout] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner a {
     color: rgba(71, 85, 105, 0.82) !important;
   }
+  html[data-theme="dark"] body[data-app-layout] .maplibregl-ctrl-attrib.maplibregl-compact {
+    background: rgba(24, 24, 27, 0.78) !important;
+  }
   html[data-theme="dark"] body[data-app-layout] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner,
   html[data-theme="dark"] body[data-app-layout] .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner a {
-    color: rgba(161, 161, 170, 0.78) !important;
+    color: rgba(161, 161, 170, 0.86) !important;
     text-shadow: none;
   }
 }

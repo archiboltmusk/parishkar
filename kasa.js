@@ -1437,7 +1437,9 @@ function boostRoadLabels(map){
   // Prevent repeating minor place labels (e.g. multipolygon village names) in both light & dark styles.
   try {
     for (const lyr of (map.getStyle()?.layers || [])){
-      if (lyr.type === 'symbol' && /place|label_other|label_village|label_town|hamlet|suburb/i.test(lyr.id)){
+      if (lyr.type === 'symbol' && lyr.id !== 'in-states-label' && /(^|[-_])state([-_]|$)|place[_-]state|label[_-]state/i.test(lyr.id)){
+        try { map.setLayoutProperty(lyr.id, 'visibility', 'none'); } catch {}
+      } else if (lyr.type === 'symbol' && /place|label_other|label_village|label_town|hamlet|suburb/i.test(lyr.id)){
         try { map.setLayoutProperty(lyr.id, 'text-padding', 36); } catch {}
         try { map.setLayoutProperty(lyr.id, 'text-allow-overlap', false); } catch {}
       }
@@ -1829,7 +1831,7 @@ async function addIndiaLayers(){
   mainMap.addLayer({ id: 'in-states-line', type: 'line', source: 'in-states',
     paint: { 'line-color': '#e8d9b8', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 3.5, .5, 8, .3], 'line-width': 1.3 } }, 'clusters');
   mainMap.addLayer({ id: 'in-states-label', type: 'symbol', source: 'in-states', minzoom: 3.5, maxzoom: 6.5,
-    layout: { 'text-field': ['get', 'state'], 'text-size': 13, 'text-font': ['Noto Sans Bold'], 'text-letter-spacing': .15, 'text-transform': 'uppercase' },
+    layout: { 'text-field': ['get', 'state'], 'text-size': 12.5, 'text-font': ['Noto Sans Bold'], 'text-letter-spacing': .14, 'text-transform': 'uppercase', 'text-padding': 14, 'text-allow-overlap': false, 'text-optional': true, 'symbol-avoid-edges': true },
     paint: { 'text-color': TXT_STATE, 'text-opacity': 1, 'text-halo-color': HALO, 'text-halo-width': 2 } }, 'clusters');
   mainMap.on('moveend', loadIndiaInView);
   mainMap.on('moveend', loadWardsInView);
