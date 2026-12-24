@@ -219,6 +219,12 @@ body[data-app-layout] .k-view-btn.k-view-active {
   background: #111827 !important;
   color: #ffffff !important;
 }
+html[data-theme="dark"] body[data-app-layout] .k-view-btn {
+  color: #d4d4d8 !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-view-btn:hover {
+  color: #ffffff !important;
+}
 html[data-theme="dark"] body[data-app-layout] .k-view-btn.k-view-active {
   background: #f4f4f5 !important;
   color: #09090b !important;
@@ -1564,6 +1570,9 @@ body[data-app-layout] .k-map-topbar .k-find-input::placeholder {
 html[data-theme="dark"] body[data-app-layout] .k-map-topbar .k-find-input {
   background-color: rgba(24, 24, 27, 0.94) !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: 0.95rem center !important;
+  background-size: 16px 16px !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
   color: #f4f4f5 !important;
 }
@@ -1591,6 +1600,9 @@ html[data-theme="dark"] body[data-app-layout] .k-map-topbar #k-filter-severity,
 html[data-theme="dark"] body[data-app-layout] .k-map-topbar #k-filter-status {
   background-color: rgba(24, 24, 27, 0.98) !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a1a1aa' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.85rem center !important;
+  background-size: 13px 13px !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
   color: #f4f4f5 !important;
 }
@@ -2550,4 +2562,20 @@ html[data-theme="dark"] .k-wbcs-cadre.is-minister {
 html[data-theme="dark"] .k-wbcs-row.is-minister {
   background: rgba(124, 58, 237, 0.14);
   border-color: rgba(167, 139, 250, 0.34);
+}
+
+/* High-contrast dark-mode text inside floating Ward card */
+html[data-theme="dark"] body[data-app-layout] .k-ward-card {
+  color: #f4f4f5 !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-ward-card .k-ward-title {
+  color: #f4f4f5 !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-ward-card .k-ward-sub,
+html[data-theme="dark"] body[data-app-layout] .k-ward-card .k-ward-empty,
+html[data-theme="dark"] body[data-app-layout] .k-ward-card .k-ward-close {
+  color: #a1a1aa !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-ward-card .k-ward-nums {
+  color: #e4e4e7 !important;
 }
