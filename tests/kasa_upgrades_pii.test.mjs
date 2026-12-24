@@ -108,4 +108,10 @@ assert.equal(assessGpsAccuracy(18).status, 'locked');
 assert.equal(assessGpsAccuracy(42).status, 'settling');
 assert.equal(assessGpsAccuracy(95).status, 'weak');
 
+// Viewport pack detection
+const { detectViewportPack } = ctx.KasaSafety;
+assert.equal(detectViewportPack(12.9947, 77.6577, 'purulia').slug, 'bengaluru');
+assert.equal(detectViewportPack(12.9947, 77.6577, 'bengaluru'), null);
+assert.equal(detectViewportPack(23.332, 86.364, 'purulia'), null);
+
 console.log('kasa-upgrades PII, tier, redact, cluster, proof, ward card, brightness & GPS tests passed');

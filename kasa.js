@@ -9023,7 +9023,7 @@ init();
           const pct = row.total ? Math.round((row.fixed / row.total) * 100) : 0;
           const top3 = rank > 0 && rank <= 3 ? ' is-top3' : '';
           const cName = state.wards[row.ward]?.councillor_name || '';
-          const sub = `${cName ? esc(cName) + ' · ' : ''}${row.total} report${row.total === 1 ? '' : 's'} · ${pct}% resolved`;
+          const sub = `${cName ? esc(cName) + ' · ' : ''}${row.total} report${row.total === 1 ? '' : 's'} · ${pct}% fixed`;
           return `<a class="k-lb-row${top3}" data-ward="${row.ward}" href="ward.html?ward=${row.ward}">
             <span class="k-lb-rank">${rank || '—'}</span>
             <span><div class="k-lb-name">Ward ${row.ward}</div><div class="k-lb-sub">${sub}</div></span>

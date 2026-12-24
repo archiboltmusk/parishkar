@@ -192,6 +192,28 @@
     return { isDark: false, level: "ok", hint: "" };
   }
 
+  const PACK_CENTERS = [
+    { slug: "bengaluru", name: "Bengaluru", lat: 12.9716, lng: 77.5946, radiusKm: 65 }
+  ];
+
+  function detectViewportPack(lat, lng, activeSlug, extraCenters) {
+    const la = Number(lat), ln = Number(lng);
+    if (!Number.isFinite(la) || !Number.isFinite(ln)) return null;
+    const current = String(activeSlug || "").toLowerCase();
+    const list = Array.isArray(extraCenters) && extraCenters.length ? extraCenters : PACK_CENTERS;
+    let best = null, bestDist = Infinity;
+    for (const c of list) {
+      if (!c || !c.slug || c.slug === current) continue;
+      const d = haversineMeters(la, ln, c.lat, c.lng) / 1000;
+      const lim = Number(c.radiusKm) || 60;
+      if (d <= lim && d < bestDist) {
+        best = c;
+        bestDist = d;
+      }
+    }
+    return best;
+  }
+
   function assessGpsAccuracy(meters) {
     const m = Number(meters);
     if (!Number.isFinite(m) || m <= 0) {
@@ -217,7 +239,8 @@
     extractSheetMetrics,
     buildRtiLetterUrl,
     assessPhotoBrightness,
-    assessGpsAccuracy
+    assessGpsAccuracy,
+    detectViewportPack
   };
   if (typeof document === "undefined") return;
 
@@ -1411,5 +1434,75 @@
         if (a && (a.id === "k-place-search" || a.id === "k-list-search" || a.classList.contains("k-find-input"))) a.blur();
       }
     });
+  }
+
+  function initViewportPackSync() {
+    if (typeof document === "undefined" || typeof location === "undefined") return;
+    const m = String(location.search || "").match(/[?&]at=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,\d+(?:\.\d+)?)?/);
+    if (!m) return;
+    const activeSlug = (root.KasaPacks && typeof root.KasaPacks.resolvePackSlug === "function")
+      ? root.KasaPacks.resolvePackSlug(location.search)
+      : "";
+    const match = detectViewportPack(parseFloat(m[1]), parseFloat(m[2]), activeSlug);
+    if (!match) return;
+
+    // 1. Keep browser tab title honest for the viewed city
+    document.title = match.name + " — Parishkar";
+
+    // 2. Scope badge on floating stat pill
+    const pill = document.querySelector(".k-map-pill");
+    if (pill && !pill.querySelector(".k-pill-scope")) {
+      const badge = document.createElement("span");
+      badge.className = "k-pill-scope";
+      badge.textContent = "Home pack";
+      badge.title = "These totals reflect the default city pack, not " + match.name;
+      pill.insertBefore(badge, pill.firstChild);
+    }
+
+    // 3. Dismissible floating "Switch to <City> pack" pill
+    if (!document.getElementById("k-viewport-pack-pill")) {
+      const bar = document.createElement("div");
+      bar.id = "k-viewport-pack-pill";
+      bar.className = "k-viewport-pack-pill";
+      bar.setAttribute("role", "status");
+      const txt = document.createElement("span");
+      txt.textContent = "Viewing " + match.name;
+      const link = document.createElement("a");
+      link.href = "kasa.html?pack=" + encodeURIComponent(match.slug);
+      link.textContent = "Switch to " + match.name + " pack →";
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.setAttribute("aria-label", "Dismiss");
+      closeBtn.textContent = "×";
+      closeBtn.addEventListener("click", function () { bar.remove(); });
+      bar.appendChild(txt);
+      bar.appendChild(link);
+      bar.appendChild(closeBtn);
+      document.body.appendChild(bar);
+    }
+
+    // 4. Add mismatch note inside Ward Leaderboard when opened
+    function injectLbNote() {
+      const split = document.querySelector(".k-lb-split");
+      if (!split || split.previousElementSibling?.classList?.contains("k-lb-scope-note")) return;
+      const note = document.createElement("div");
+      note.className = "k-lb-scope-note";
+      const msg = document.createElement("span");
+      msg.textContent = "Map is focused on " + match.name + ", while rankings below are from the default pack.";
+      const a = document.createElement("a");
+      a.href = "kasa.html?pack=" + encodeURIComponent(match.slug);
+      a.textContent = "Switch pack →";
+      note.appendChild(msg);
+      note.appendChild(a);
+      split.parentNode.insertBefore(note, split);
+    }
+    injectLbNote();
+    const obs = new MutationObserver(injectLbNote);
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initViewportPackSync);
+    else initViewportPackSync();
   }
 })(typeof globalThis !== "undefined" ? globalThis : window);

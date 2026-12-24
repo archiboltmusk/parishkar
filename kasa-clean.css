@@ -5658,3 +5658,125 @@ html[data-theme="dark"] .ku-launch-sub {
 .ku-launch-btn:hover {
   background: #b91c1c;
 }
+
+/* === Viewport pack sync & leaderboard polish (v518) === */
+@media (min-width: 900px) {
+  /* #3a Compact P. monogram in narrow desktop left rail */
+  body[data-app-layout] .k-nav .k-nav-logo .k-logo-stage {
+    display: none !important;
+  }
+  body[data-app-layout] .k-nav .k-nav-logo .k-mark-svg {
+    display: block !important;
+    width: 30px !important;
+    height: 30px !important;
+    margin: 0 auto !important;
+  }
+  /* #3b Keep map attribution clear of open slide-out drawers */
+  body[data-app-layout].k-side-open .maplibregl-ctrl-bottom-left {
+    left: 436px !important;
+    transition: left 0.18s ease;
+  }
+  body[data-app-layout].k-side-lb-open .maplibregl-ctrl-bottom-left {
+    left: 696px !important;
+    transition: left 0.18s ease;
+  }
+}
+
+/* #2 Tighter leaderboard rows & crisp two-way hover sync */
+.k-lb-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.k-lb-row.is-lb-hover {
+  background: #fef2f2 !important;
+  border-radius: 8px;
+  box-shadow: inset 3px 0 0 #dc2626;
+}
+.k-lb-poly.is-lb-hover path {
+  stroke: #111827 !important;
+  stroke-width: 2.2 !important;
+  opacity: 1 !important;
+}
+.k-lb-pin.is-lb-hover {
+  transform: scale(1.12);
+}
+.k-lb-scope-note {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(220, 38, 38, 0.22);
+  border-left: 3px solid #dc2626;
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+.k-lb-scope-note a {
+  color: #991b1b;
+  font-weight: 700;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+/* #1 & #3c Floating viewport switch-pack pill + stat pill scope badge */
+.k-viewport-pack-pill {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 42;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #111827;
+  color: #ffffff;
+  font: 600 0.8rem/1.2 system-ui, -apple-system, sans-serif;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.24);
+  max-width: calc(100vw - 32px);
+}
+.k-viewport-pack-pill a {
+  color: #fca5a5;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.k-viewport-pack-pill a:hover {
+  text-decoration: underline;
+}
+.k-viewport-pack-pill button {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.k-pill-scope {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  margin-right: 4px;
+  border-radius: 999px;
+  background: rgba(220, 38, 38, 0.1);
+  color: #b91c1c;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .k-viewport-pack-pill {
+    bottom: 84px;
+    font-size: 0.76rem;
+  }
+}
