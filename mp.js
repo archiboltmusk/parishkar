@@ -241,8 +241,12 @@
     fetch('places/union_ministers.json').then(function (r) {
       return r.ok ? r.json() : null;
     }).then(function (data) {
-      if (!data || !Array.isArray(data.ministers)) return;
-      data.ministers.forEach(function (m) {
+      if (!data) return;
+      (data.former_ministers_2026 || []).forEach(function (m) {
+        var k = normPerson(m.name);
+        if (k) unionMinistersByKey[k] = { name: m.name, rank: m.rank, portfolio: m.portfolio, left_office: m.left_office, former: true };
+      });
+      (data.ministers || []).forEach(function (m) {
         var k = normPerson(m.name);
         if (k) unionMinistersByKey[k] = m;
       });
@@ -349,12 +353,19 @@
       '&district=' + encodeURIComponent(s.name || '') +
       '&ls=' + encodeURIComponent(s.name || '');
 
+    var ministerInfo = !s.vacant ? unionMinistersByKey[normPerson(mp.name)] : null;
+    var ministerBadge = ministerInfo
+      ? (ministerInfo.former ? 'Former Union Minister' : 'Union Minister') + (ministerInfo.rank ? ' (' + ministerInfo.rank + ')' : '') +
+        (ministerInfo.portfolio ? ' · ' + ministerInfo.portfolio : '') +
+        (ministerInfo.left_office ? ' · until ' + ministerInfo.left_office : '')
+      : '';
     h += '<div class="mp-head">' + avHtml + '<div>' +
       '<h1 class="mp-name">' + esc(s.vacant ? 'Seat vacant' : (mp.name || NR)) + '</h1>' +
       '<div class="mp-sub">' + (s.vacant
         ? 'Vacant since ' + esc(s.vacant)
         : 'MP · ' + esc(s.name) + ' (Lok Sabha) · <span class="' + partyClass(mp.party) + '">' + esc(mp.party || NR) + '</span>') +
       '</div>' +
+      (ministerBadge ? '<div class="mp-meta" style="color:var(--accent);font-weight:600;">' + esc(ministerBadge) + '</div>' : '') +
       (assemblyCount ? '<div class="mp-meta">' + assemblyCount + ' Assembly constituencies</div>' : '') +
       '</div></div>';
 
@@ -401,7 +412,9 @@
           '<div class="mp-progress">' +
           (recPct != null ? '<div class="mp-progress-rec" style="width:' + recPct + '%"></div>' : '') +
           '<div class="mp-progress-spent" style="width:' + spentPct + '%"></div></div></div>' : '') +
-        '<p class="mp-text">Works worth ' + inr(m.recommended) + ' recommended. Official MPLADS figures, via ' +
+        '<p class="mp-text">Works worth ' + inr(m.recommended) + ' recommended' +
+        (worksTotal > 0 && totalWorks != null && worksTotal !== totalWorks ? ' (' + worksTotal + ' itemized works listed in the Funds tab)' : '') +
+        '. Official MPLADS figures, via ' +
         '<a href="' + esc(d.sources.mplads) + '" target="_blank" rel="noopener">Empowered Indian</a>.</p>';
     } else {
       h += '<p class="mp-nr">' + NR + ' for this MP.</p>';
@@ -411,9 +424,10 @@
     h += '<div class="mp-h">Assembly seats in this constituency</div><div class="mp-chips" id="mp-assembly-chips">' + assemblyChipsHtml(s) + '</div>';
 
     h += '<div class="mp-h">Work in the Lok Sabha</div>';
-    var ministerInfo = !s.vacant ? unionMinistersByKey[normPerson(mp.name)] : null;
+    var stateShort = d.state === 'West Bengal' ? 'WB' : (d.state || 'State');
+    var isMinisterPrsZero = !!(ministerInfo && p && (Number(p.attendance) || 0) === 0 && (Number(p.debates) || 0) === 0 && (Number(p.questions) || 0) === 0 && p.bills == null);
     var hasAnyPrs = p && (p.attendance != null || p.debates != null || p.questions != null || p.bills != null);
-    if (p && hasAnyPrs) {
+    if (p && hasAnyPrs && !isMinisterPrsZero) {
       var avg = p.avg || {}, nat = avg.national || {}, st = avg.state || {};
       var mpAtt = p.attendance != null ? Math.min(100, Math.round(p.attendance)) : null;
       var stAtt = st.attendance != null ? Math.min(100, Math.round(st.attendance)) : null;
@@ -425,7 +439,7 @@
         '<div><b>' + num(p.bills) + '</b><span>Private bills</span></div></div>' +
         (mpAtt != null ? '<div class="mp-bars">' +
           '<div class="mp-bar-row"><label>This MP</label><div class="mp-bar-track"><div class="mp-bar-fill" style="width:' + mpAtt + '%"></div></div><span class="mp-bar-val">' + mpAtt + '%</span></div>' +
-          (stAtt != null ? '<div class="mp-bar-row"><label>WB avg</label><div class="mp-bar-track"><div class="mp-bar-fill is-state" style="width:' + stAtt + '%"></div></div><span class="mp-bar-val">' + stAtt + '%</span></div>' : '') +
+          (stAtt != null ? '<div class="mp-bar-row"><label>' + esc(stateShort) + ' avg</label><div class="mp-bar-track"><div class="mp-bar-fill is-state" style="width:' + stAtt + '%"></div></div><span class="mp-bar-val">' + stAtt + '%</span></div>' : '') +
           (natAtt != null ? '<div class="mp-bar-row"><label>India avg</label><div class="mp-bar-track"><div class="mp-bar-fill is-nat" style="width:' + natAtt + '%"></div></div><span class="mp-bar-val">' + natAtt + '%</span></div>' : '') +
           '</div>' : '') +
         (function () {
@@ -442,14 +456,17 @@
               '<span>' + x.label + '</span>' +
               '<strong>' + num(x.val) + '</strong>' +
               '<div class="mp-prs-mini"><i style="width:' + pct + '%"></i></div>' +
-              '<span>' + (x.stV != null ? 'WB ' + x.stV : '') + (x.stV != null && x.natV != null ? ' · ' : '') + (x.natV != null ? 'India ' + x.natV : '') + '</span>' +
+              '<span>' + (x.stV != null ? esc(stateShort) + ' ' + x.stV : '') + (x.stV != null && x.natV != null ? ' · ' : '') + (x.natV != null ? 'India ' + x.natV : '') + '</span>' +
             '</div>';
           }).join('') + '</div>';
         })() +
         '</div>' +
         '<p class="mp-text">Period ' + esc(p.from || '?') + ' to ' + esc(p.to || '?') + '. Figures from <a href="' + esc(p.url) + '" target="_blank" rel="noopener">PRS Legislative Research</a>.</p>';
     } else if (ministerInfo) {
-      h += '<div class="mp-prs-notice"><strong>Union Minister (' + esc(ministerInfo.rank || 'Minister') + ')</strong> · ' + esc(ministerInfo.portfolio || '') + '. PRS does not track ministerial attendance, questions, or private member bills the same way as non-minister MPs.' +
+      h += '<div class="mp-prs-notice"><strong>' + (ministerInfo.former ? 'Former Union Minister' : 'Union Minister') + ' (' + esc(ministerInfo.rank || 'Minister') + ')</strong>' +
+        (ministerInfo.portfolio ? ' · ' + esc(ministerInfo.portfolio) : '') +
+        (ministerInfo.left_office ? ' (until ' + esc(ministerInfo.left_office) + ')' : '') +
+        '. Union Ministers do not sign the Lok Sabha attendance register or ask parliamentary questions / introduce private member bills, so PRS records zeros during ministerial tenure rather than backbench participation.' +
         (p && p.url ? ' <a href="' + esc(p.url) + '" target="_blank" rel="noopener">PRS profile →</a>' : '') + '</div>';
     } else {
       h += '<div class="mp-prs-notice">Lok Sabha participation metrics (attendance, debates, questions, private bills) are not on record on PRS yet.' +
@@ -512,17 +529,23 @@
     } else {
       cards.push('<div class="mp-midterm-card"><small>MPLADS vs. term</small><b>No data</b><span>Fund figures not on record yet</span></div>');
     }
-    if (p && p.attendance != null) {
-      cards.push('<div class="mp-midterm-card' + (mtNat.attendance != null && p.attendance < mtNat.attendance ? ' is-warn' : mtNat.attendance != null ? ' is-ok' : '') + '"><small>Attendance</small><b>' + Math.round(p.attendance) + '%</b><span>' + esc(attCmp || 'PRS record') + '</span></div>');
-    }
-    if (p && (p.questions != null || p.debates != null)) {
-      cards.push('<div class="mp-midterm-card"><small>House interventions</small><b>' + num(p.questions) + ' Q · ' + num(p.debates) + ' D</b><span>' + esc([qCmp, dCmp].filter(Boolean).join(' · ') || 'PRS record') + '</span></div>');
+    if (isMinisterPrsZero) {
+      cards.push('<div class="mp-midterm-card"><small>Attendance</small><b>Exempt</b><span>Ministerial tenure</span></div>');
+      cards.push('<div class="mp-midterm-card"><small>House interventions</small><b>Exempt</b><span>Ministers do not ask Qs</span></div>');
+    } else {
+      if (p && p.attendance != null) {
+        cards.push('<div class="mp-midterm-card' + (mtNat.attendance != null && p.attendance < mtNat.attendance ? ' is-warn' : mtNat.attendance != null ? ' is-ok' : '') + '"><small>Attendance</small><b>' + Math.round(p.attendance) + '%</b><span>' + esc(attCmp || 'PRS record') + '</span></div>');
+      }
+      if (p && (p.questions != null || p.debates != null)) {
+        cards.push('<div class="mp-midterm-card"><small>House interventions</small><b>' + num(p.questions) + ' Q · ' + num(p.debates) + ' D</b><span>' + esc([qCmp, dCmp].filter(Boolean).join(' · ') || 'PRS record') + '</span></div>');
+      }
     }
 
     h += '<div class="mp-h">Mid-term accountability scorecard</div><div class="mp-box">' +
       '<div class="mp-midterm-grid">' + cards.join('') + '</div>' +
       (mtSpentPct != null
-        ? '<div class="mp-term-track" aria-label="Term elapsed vs MPLADS spent"><div class="mp-term-fill" style="width:' + termPct + '%"></div><div class="mp-term-spent" style="width:' + mtSpentPct + '%"></div></div>' +
+        ? '<div class="mp-progress-head" style="margin:.45rem 0 .2rem;font-size:.76rem;color:var(--mute);"><span>' + mtSpentPct + '% MPLADS spent</span><span>' + termPct + '% term elapsed</span></div>' +
+          '<div class="mp-term-track" aria-label="Term elapsed vs MPLADS spent"><div class="mp-term-fill" style="width:' + termPct + '%"></div><div class="mp-term-spent" style="width:' + mtSpentPct + '%"></div></div>' +
           '<p class="mp-term-note">Red bar: MPLADS spent (' + mtSpentPct + '%). Dark bar: 18th Lok Sabha term elapsed (' + termPct + '%). Figures from official MPLADS &amp; PRS records; missing items are shown as not on record.</p>'
         : '<p class="mp-term-note">Compares official MPLADS &amp; PRS outputs against elapsed 18th Lok Sabha term time (' + termPct + '%).</p>') +
       '<p class="mp-text" style="margin:.45rem 0 0;">Promises, resident questions, and official replies from this MP are not on record yet. India currently has no constitutional Right to Recall for MPs or MLAs, so mid-term accountability relies on public records, promise tracking, and RTI filings.</p>' +

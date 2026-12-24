@@ -254,7 +254,7 @@ body.ps-mounted .ps-top-btn {
 .ps-footer-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 18px clamp(14px, 3vw, 28px);
+  padding: 18px clamp(14px, 3vw, 28px) 62px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
