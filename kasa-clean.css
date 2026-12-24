@@ -4995,3 +4995,189 @@ html[data-theme="dark"] body[data-app-layout] #k-filter-bar .k-chip-more {
     color: #f4f4f5 !important;
   }
 }
+
+/* === Report Sheet Refresh & Escalation Age Card === */
+.ku-photo-wrap {
+  position: relative !important;
+}
+.ku-photo-overlay-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.96);
+  color: #dc2626;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+  z-index: 4;
+}
+.ku-photo-overlay-btn.is-on {
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+.ku-anon-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  margin: 8px 0 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #15803d;
+}
+html[data-theme="dark"] .ku-anon-note {
+  color: #4ade80;
+}
+.ku-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+}
+html[data-theme="dark"] .ku-stat-strip {
+  background: #18181b;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.ku-stat-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ku-stat-cell + .ku-stat-cell {
+  border-left: 1px solid #e2e8f0;
+  padding-left: 10px;
+}
+html[data-theme="dark"] .ku-stat-cell + .ku-stat-cell {
+  border-left-color: rgba(255, 255, 255, 0.1);
+}
+.ku-stat-cell b {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-theme="dark"] .ku-stat-cell b {
+  color: #f4f4f5;
+}
+.ku-stat-cell span {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+.ku-esc-card {
+  margin: 10px 0 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+html[data-theme="dark"] .ku-esc-card {
+  background: rgba(220, 38, 38, 0.12);
+  border-color: rgba(220, 38, 38, 0.32);
+}
+.ku-esc-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #dc2626;
+  margin-bottom: 4px;
+}
+html[data-theme="dark"] .ku-esc-title {
+  color: #f87171;
+}
+.ku-esc-sub {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #334155;
+}
+html[data-theme="dark"] .ku-esc-sub {
+  color: #d4d4d8;
+}
+.ku-esc-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ku-esc-btn {
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.ku-esc-x {
+  background: #0f172a;
+  color: #ffffff !important;
+}
+.ku-esc-outline {
+  background: #ffffff;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0;
+}
+html[data-theme="dark"] .ku-esc-outline {
+  background: #18181b;
+  color: #f4f4f5 !important;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.ku-letter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  text-decoration: none;
+  color: #0f172a !important;
+}
+html[data-theme="dark"] .ku-letter-row {
+  background: #18181b;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f4f4f5 !important;
+}
+.ku-letter-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #dc2626;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.ku-letter-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ku-letter-txt b {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.ku-letter-txt small {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+.ku-letter-arr {
+  font-size: 1.2rem;
+  color: #94a3b8;
+}

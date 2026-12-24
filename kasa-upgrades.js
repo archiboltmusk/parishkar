@@ -157,6 +157,28 @@
     };
   }
 
+  function extractSheetMetrics(text) {
+    const raw = String(text || "");
+    const daysMatch = raw.match(/(\d+)\s*days?\s*(?:open|ago|unresolved|pending)/i);
+    const seenMatch = raw.match(/(\d+)\s*(?:people\s*saw|person\s*saw|saw\s*this|seen|neighbours|neighbors)/i);
+    const wardMatch = raw.match(/\bward\s*(?:no\.?\s*)?#?(\d+)/i);
+    return {
+      daysOpen: daysMatch ? parseInt(daysMatch[1], 10) : null,
+      peopleSaw: seenMatch ? parseInt(seenMatch[1], 10) : null,
+      wardNum: wardMatch ? wardMatch[1] : ""
+    };
+  }
+
+  function buildRtiLetterUrl(info) {
+    const o = info || {};
+    const params = new URLSearchParams();
+    if (o.issue) params.set("issue", String(o.issue).slice(0, 120));
+    if (o.ward) params.set("ward", String(o.ward));
+    if (o.days != null && Number.isFinite(Number(o.days))) params.set("days", String(o.days));
+    const qs = params.toString();
+    return qs ? `rti-letter.html?${qs}` : "rti-letter.html";
+  }
+
   root.KasaSafety = {
     scrubPII,
     classifyTier,
@@ -164,7 +186,9 @@
     haversineMeters,
     findNearbyDuplicates,
     checkResolutionProof,
-    parseWardStatsText
+    parseWardStatsText,
+    extractSheetMetrics,
+    buildRtiLetterUrl
   };
   if (typeof document === "undefined") return;
 
@@ -505,8 +529,85 @@
         sheet.insertBefore(bar, sheet.firstChild);
       }
 
+      // Floating "I saw this too" overlay pill on report photo + anonymous trust note
+      const gallery = sheet.querySelector(".k-gallery");
+      if (gallery && gallery.querySelector("img") && !gallery.querySelector(".ku-photo-overlay-btn")) {
+        gallery.classList.add("ku-photo-wrap");
+        const ovBtn = document.createElement("button");
+        ovBtn.type = "button";
+        const syncOv = (active) => {
+          ovBtn.className = "ku-photo-overlay-btn" + (active ? " is-on" : "");
+          ovBtn.textContent = active ? "✓ I saw this too" : "👍 I saw this too";
+        };
+        syncOv(loadMeToo().has(idAttr));
+        ovBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const cur = loadMeToo();
+          if (cur.has(idAttr)) cur.delete(idAttr);
+          else cur.add(idAttr);
+          saveMeToo(cur);
+          const nowOn = cur.has(idAttr);
+          syncOv(nowOn);
+          meTooBtn.classList.toggle("is-on", nowOn);
+          meTooBtn.innerHTML = nowOn ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M20 6 9 17l-5-5"/></svg> Confirmed (+1)' : "+1 Me Too";
+          showToast(nowOn ? "Confirmed on this device!" : "Removed confirmation");
+        });
+        gallery.appendChild(ovBtn);
+        if (!sheet.querySelector(".ku-anon-note")) {
+          const anon = document.createElement("div");
+          anon.className = "ku-anon-note";
+          anon.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>All reports are anonymous</span>';
+          gallery.insertAdjacentElement("afterend", anon);
+        }
+      }
+
+      // 3-column summary strip (real extracted values only; "—" when unavailable)
+      const metrics = extractSheetMetrics(text);
+      const isResolvedState = /^fixed\b|^resolved\b|marked fixed|status.*resolved/i.test((sheet.querySelector(".k-sheet-state") || {}).textContent || "");
+      if (!sheet.querySelector(".ku-stat-strip") && (metrics.peopleSaw != null || metrics.daysOpen != null)) {
+        const strip = document.createElement("div");
+        strip.className = "ku-stat-strip";
+        const cells = [
+          { val: metrics.peopleSaw != null ? String(metrics.peopleSaw) : "—", lbl: "People saw it" },
+          { val: metrics.daysOpen != null ? String(metrics.daysOpen) : "—", lbl: "Days open" },
+          { val: heading.trim().slice(0, 18) || "Civic Issue", lbl: "Issue" }
+        ];
+        strip.innerHTML = cells.map((c) => `<div class="ku-stat-cell"><b>${c.val.replace(/</g, "&lt;")}</b><span>${c.lbl}</span></div>`).join("");
+        bar.insertAdjacentElement("afterend", strip);
+      }
+
+      // Escalation age card + pre-filled formal complaint letter handoff (open reports >= 7 days)
+      if (!isResolvedState && metrics.daysOpen != null && metrics.daysOpen >= 7 && !sheet.querySelector(".ku-esc-card")) {
+        const pack = activePack || DEFAULT_PACK;
+        const wardLabel = metrics.wardNum ? `Ward ${metrics.wardNum}` : (pack.name || "Purulia");
+        const tweetText = `${heading.trim()} (${wardLabel}) has been open for ${metrics.daysOpen} days on Parishkar.`;
+        const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent(window.location.href)}`;
+        const rtiUrl = buildRtiLetterUrl({
+          issue: heading.trim(),
+          ward: metrics.wardNum,
+          days: metrics.daysOpen
+        });
+        const escCard = document.createElement("div");
+        escCard.className = "ku-esc-card";
+        escCard.innerHTML = `
+          <div class="ku-esc-title">${metrics.daysOpen} days open</div>
+          <p class="ku-esc-sub">Past expected turnaround. Public escalation and formal letters reach officials faster.</p>
+          <div class="ku-esc-actions">
+            <a class="ku-esc-btn ku-esc-x" href="${tweetUrl}" target="_blank" rel="noopener">Post on X</a>
+            <a class="ku-esc-btn ku-esc-outline" href="escalate.html">Escalate</a>
+          </div>
+          <a class="ku-letter-row" href="${rtiUrl}">
+            <span class="ku-letter-ico" aria-hidden="true">✉</span>
+            <span class="ku-letter-txt"><b>Write a formal complaint letter</b><small>Pre-filled for ${wardLabel}</small></span>
+            <span class="ku-letter-arr" aria-hidden="true">›</span>
+          </a>
+        `;
+        const anchorEl = sheet.querySelector(".ku-stat-strip") || bar;
+        anchorEl.insertAdjacentElement("afterend", escCard);
+      }
+
       // Resolution photo before/after diff check (prevents silent "fixed on paper" closures)
-      if (/^fixed\b|^resolved\b|marked fixed|status.*resolved/i.test((sheet.querySelector(".k-sheet-state") || {}).textContent || "")) {
+      if (isResolvedState) {
         const hasDiffSlider = !!sheet.querySelector(".k-ba-slider, .ku-compare");
         const hasBeforeImg = !!sheet.querySelector(".k-gallery img, .k-ba-slider img");
         const confirmMatch = text.match(/(\d+)\s*(?:confirm|verified\s+by)/i);
