@@ -3,7 +3,7 @@
    ══════════════════════════════════════════════════════════ */
 
 :root{
-  --amber:var(--amber); --amber2:#EF4444;
+  --amber:#DC2626; --amber2:#EF4444;
   --green:#6db88a; --red:#e8524a; --orange:#e88a4a; --violet:#8f7ae6;
   --mono:'JetBrains Mono',ui-monospace,monospace;
   --serif:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
@@ -81,7 +81,7 @@ img{display:block;max-width:100%;}
 .k-nav-active{color:var(--amber)!important;}
 .k-nav-right{display:flex;align-items:center;gap:.8rem;}
 .k-lang-switch{display:flex;background:rgba(250,204,21,.08);border-radius:2px;padding:2px;}
-.k-lang-btn{padding:.35rem .55rem;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--text-lo);transition:color .2s,background-color .2s,border-color .2s,box-shadow .2s,opacity .2s,transform .2s;border-radius:2px;}
+.k-lang-btn{padding:.35rem .55rem;font-family:var(--mono),'Noto Sans Ol Chiki',sans-serif;font-size:11px;letter-spacing:.08em;color:var(--text-lo);transition:color .2s,background-color .2s,border-color .2s,box-shadow .2s,opacity .2s,transform .2s;border-radius:2px;}
 .k-lang-btn:hover{color:var(--amber);}
 .k-lang-active{background:var(--amber);color:var(--ink)!important;}
 .k-lang-toggle{min-height:44px;min-width:44px;padding:.4rem .7rem;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--cream);background:rgba(250,204,21,.08);border-radius:2px;transition:color .2s,background-color .2s;}
@@ -326,8 +326,8 @@ body[data-app-layout] .maplibregl-ctrl-attrib a{color:#374151!important;}
 .k-footer > div:first-child{text-transform:uppercase;max-width:560px;}
 .k-footer-legal{text-transform:none;letter-spacing:.02em;font-size:11px;line-height:1.6;margin-top:.6rem;color:var(--text-lo);}
 .k-footer-legal a{color:var(--amber);}
-.k-footer-data{margin-top:.9rem;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);border:1px solid var(--border2);padding:.5rem .8rem;border-radius:3px;}
-.k-footer-data+.k-footer-data{margin-left:.5rem;}
+.k-footer-downloads{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;}
+.k-footer-data{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);border:1px solid var(--border2);padding:.5rem .8rem;border-radius:3px;}
 .k-footer-social{margin-top:.7rem;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:none;color:var(--text-lo);}
 .k-footer-social a{color:var(--amber);}
 .k-footer-social a:hover{text-decoration:underline;}
@@ -850,7 +850,8 @@ body:has(#k-map){touch-action:pan-x pan-y;}
 }
 
 .k-drawer-backdrop{position:fixed;inset:0;z-index:949;background:rgba(0,0,0,.5);animation:kFade .2s ease;}
-.k-drawer{position:fixed;top:0;right:0;bottom:0;z-index:950;width:min(460px,100%);background:var(--ink);border-left:1px solid var(--border2);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform var(--motion-move) var(--ease-out);visibility:hidden;display:flex;flex-direction:column;}
+.k-drawer{position:fixed;top:0;left:48px;right:auto;bottom:0;z-index:950;width:min(420px,calc(100vw - 48px));background:var(--ink);border-left:none;border-right:1px solid rgba(17,24,39,.1);box-shadow:6px 0 24px rgba(17,24,39,.12);overflow-y:auto;overscroll-behavior:contain;transform:translateX(calc(-100% - 48px));transition:transform var(--motion-move) var(--ease-out);visibility:hidden;display:flex;flex-direction:column;}
+@media(max-width:899px){.k-drawer{left:0;top:52px;width:100vw;max-width:100vw;transform:translateX(-100%);}}
 .k-drawer.open{transform:none;visibility:visible;}
 .k-drawer-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1rem;background:var(--ink);border-bottom:1px solid var(--border);}
 .k-drawer-close{font-size:1.2rem;padding:.3rem .6rem;color:var(--text-md);background:none;border:0;cursor:pointer;}
@@ -1171,7 +1172,7 @@ body[data-app-layout] .k-nav-links,body[data-app-layout] .k-nav-right > .k-lang-
    the dark brown. --amber stays as the accent token name so the rules above still apply. ── */
 body[data-app-layout]{
   --serif:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
-  --amber:var(--amber); --amber2:#B91C1C;
+  --amber:#DC2626; --amber2:#B91C1C;
   --green:#166534; --red:#B91C1C; --orange:#B45309; --violet:#4b5563;
   --ink:#ffffff; --ink2:#f3f4f6; --ink3:#e5e7eb; --ink4:#d1d5db;
   --cream:#1f2937;

@@ -537,6 +537,56 @@ body[data-app-layout] .k-rail-btn { display: none; }
   }
 }
 
+/* Re-anchored menu/info drawer (left side, matching .k-side-drawer; no right-edge drawer) */
+body[data-app-layout] .k-drawer {
+  left: 48px;
+  right: auto;
+  width: min(420px, calc(100vw - 48px));
+  background: #ffffff;
+  color: #111827;
+  border-left: none;
+  border-right: 1px solid rgba(17, 24, 39, 0.1);
+  box-shadow: 6px 0 24px rgba(17, 24, 39, 0.12);
+}
+html[data-theme="dark"] body[data-app-layout] .k-drawer {
+  background: #111114;
+  color: #f4f4f5;
+  border-right-color: rgba(255, 255, 255, 0.1);
+}
+@media (max-width: 899px) {
+  body[data-app-layout] .k-drawer {
+    left: 0;
+    top: 52px;
+    width: 100vw;
+    max-width: 100vw;
+  }
+}
+body[data-app-layout] .k-drawer-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--text-md);
+}
+body[data-app-layout] .k-drawer-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+body[data-app-layout] .k-drawer-rupee {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: currentColor;
+}
+body[data-app-layout] .k-footer-brand img {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+
 /* Slide-out left drawer over live map */
 body[data-app-layout] .k-side-drawer {
   position: fixed;

@@ -1333,7 +1333,7 @@ function setDrawer(open){
   document.getElementById('k-drawer-backdrop').hidden = !open;
   document.getElementById('k-more-btn').setAttribute('aria-expanded', String(open));
   document.getElementById('k-fab-menu').setAttribute('aria-expanded', String(open));
-  if (open) { if (window.KasaSlideout) window.KasaSlideout.close(); document.getElementById('k-drawer-close').focus(); }
+  if (open) { if (window.KasaSlideout) window.KasaSlideout.close(); if (window.KasaSide) window.KasaSide.close(); document.getElementById('k-drawer-close').focus(); }
   else if (drawer.contains(document.activeElement)) document.getElementById('k-fab-menu').focus();
 }
 
