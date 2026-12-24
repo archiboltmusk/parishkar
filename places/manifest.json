@@ -4,7 +4,7 @@
   "generated": "2026-12-24",
   "datasetCount": 66,
   "totalRecords": 14891,
-  "totalBytes": 19968602,
+  "totalBytes": 19968677,
   "datasets": [
     {
       "name": "bengaluru_gba_2025.json",
@@ -50,8 +50,8 @@
       "name": "in/source_coverage.json",
       "url": "places/in/source_coverage.json",
       "records": 36,
-      "bytes": 16584,
-      "sha256": "1ddbc8d30cb6b07f7ec19a4b760a9e3e1635a29813286966a69f38d72e5d2b02",
+      "bytes": 15385,
+      "sha256": "b4ff6a5640810a8d3b4410ce9d7302f2a29243a72fed2ef4ad2e75e556dff2ea",
       "updated": "2026-12-24"
     },
     {
@@ -122,16 +122,16 @@
       "name": "mp/andaman-and-nicobar-islands.json",
       "url": "places/mp/andaman-and-nicobar-islands.json",
       "records": 1,
-      "bytes": 901,
-      "sha256": "79265a6e49556aa47694e91c9341dcc98a1e1569e57eb396f8608272d71f542d",
+      "bytes": 995,
+      "sha256": "4488fc947f070fce2d7f928e314fabc4baf18764e33dc21608717bedc32def53",
       "updated": "2026-10-15"
     },
     {
       "name": "mp/andhra-pradesh.json",
       "url": "places/mp/andhra-pradesh.json",
       "records": 25,
-      "bytes": 622557,
-      "sha256": "01c23bc2fd2da8286ef98ba604c5acdb7aebe4f86cdda5a6a7ea0d12408086f8",
+      "bytes": 622965,
+      "sha256": "ac5d59c013aa648d589d55827115b63fa431af3c36bd72629fe921470bc9c858",
       "updated": "2026-10-15"
     },
     {
@@ -178,8 +178,8 @@
       "name": "mp/dadra-and-nagar-haveli-and-daman-and-diu.json",
       "url": "places/mp/dadra-and-nagar-haveli-and-daman-and-diu.json",
       "records": 2,
-      "bytes": 1006,
-      "sha256": "d8efdcb3afeeaacec25eb9ea1f8829650aa76acf5857a9f8d6c0cf8cca956f3c",
+      "bytes": 1613,
+      "sha256": "6d7b4ad91fe6683aa0ae689091b1cc9a411e244e1644733ed9ed1ef7a01d1f3e",
       "updated": "2026-10-15"
     },
     {
@@ -386,8 +386,8 @@
       "name": "mp/uttar-pradesh.json",
       "url": "places/mp/uttar-pradesh.json",
       "records": 80,
-      "bytes": 3143059,
-      "sha256": "efb2eb83722bbe5981c255776f67544b69434bec3d6c3b981dee3e87c5211722",
+      "bytes": 3143224,
+      "sha256": "c36e1abc25ad157adf421db7ae9df863b309879554753102a5a60206d94ce21c",
       "updated": "2026-10-15"
     },
     {

@@ -61,11 +61,12 @@ def api_pages(url, key):
 MPLADS_ALIAS = {'Purnia': 'Purnea', 'Ujiarpur': 'Ujjarpur', 'Koderma': 'Kodarma', 'Mandsaur': 'Mandsour', 'Vatakara': 'Vadakara', 'Warangal': 'Warangel', 'Bathinda': 'Bhatinda', 'Sonipat': 'Sonepat', 'Barrackpore': 'Barrackpur', 'Bongaon': 'Bangaon'}
 SEAT_ALIAS = {'Koderma': 'Kodarma', 'Mandsaur': 'Mandsour', 'Vatakara': 'Vadakara', 'Sarguja': 'Surguja', 'Nowgong': 'Nagaon', 'Anantnag': 'Anantnag-Rajouri'}  # PRS and MyNeta
 PRS_ALIAS = {**SEAT_ALIAS, 'Barrackpore': 'Barrackpur', 'Bongaon': 'Bangaon'}
-MYNETA_ALIAS = {**SEAT_ALIAS, 'Barrackpore': 'Barrackpur', 'Bongaon': 'Bangaon', 'Joynagar': 'Jaynagar', 'Bardhaman–Durgapur': 'Burdwan - Durgapur'}
+MYNETA_ALIAS = {**SEAT_ALIAS, 'Barrackpore': 'Barrackpur', 'Bongaon': 'Bangaon', 'Joynagar': 'Jaynagar', 'Bardhaman–Durgapur': 'Burdwan - Durgapur', 'Tirupati': 'Thirupathi', 'Dadra and Nagar Haveli': 'Dadar and Nagar Haveli'}
 
 
 def norm(s):
     s = re.sub(r'\((sc|st)\)', '', unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().lower())
+    s = s.replace('&', ' and ')
     return re.sub(r'[^a-z]', '', s)
 
 
@@ -149,9 +150,15 @@ def _coords(c):
 
 
 # ── MPLADS ──
+def _state_norm(s):
+    s = re.sub(r'^the\s+', '', str(s or '').strip().lower())
+    return norm(s)
+
+
 def mplads(state_name):
     rows = json.loads(get(f'{API}/summary/mps?page=1&limit=1000'))['data']
-    return [m for m in rows if m['state'].lower() == state_name.lower() and m['house'] == 'Lok Sabha']
+    want = _state_norm(state_name)
+    return [m for m in rows if _state_norm(m['state']) == want and m['house'] == 'Lok Sabha']
 
 
 def mplads_works(m):
@@ -300,8 +307,19 @@ def build(state):
             r = prs_recs[p]
             rec['prs'] = {k: r[k] for k in ('url', 'from', 'to', 'attendance', 'debates', 'questions', 'bills', 'avg')}
         else: gaps['prs'].append(pc)
-        cids = [c for c, w in wins.items() if same(w['seat'], MYNETA_ALIAS.get(pc, pc), 0.9)]
-        if len(cids) > 1: cids = [c for c in cids if same(wins[c]['person'], s['mp'] or '', 0.5)]
+        target_seat = MYNETA_ALIAS.get(pc, pc)
+        cids = [c for c, w in wins.items() if norm(w['seat']) == norm(target_seat)]
+        if not cids:
+            cids = [c for c, w in wins.items() if same(w['seat'], target_seat, 0.9)]
+        if len(cids) > 1:
+            ranked = sorted(
+                ((difflib.SequenceMatcher(None, norm(wins[c]['person']), norm(s['mp'] or '')).ratio(), c) for c in cids),
+                reverse=True
+            )
+            if ranked and ranked[0][0] >= 0.5 and (len(ranked) == 1 or ranked[0][0] - ranked[1][0] >= 0.1):
+                cids = [ranked[0][1]]
+            else:
+                cids = [c for c in cids if same(wins[c]['person'], s['mp'] or '', 0.5)]
         if len(cids) == 1:
             cid = cids[0]
             w = wins[cid]
