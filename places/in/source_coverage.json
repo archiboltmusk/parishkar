@@ -9,7 +9,7 @@
     "affidavit_covered": 483,
     "itemized_works": 106779,
     "mla_seats": 3866,
-    "mla_full_dossier_states": 14,
+    "mla_full_dossier_states": 29,
     "union_ministers": 67,
     "former_ministers_2026": 5,
     "total_officials": 4737
@@ -75,7 +75,7 @@
       "affidavit_covered": 2,
       "itemized_works": 302,
       "mla_seats": 60,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 65,
       "checked": "2026-10-15"
     },
@@ -139,7 +139,7 @@
       "affidavit_covered": 9,
       "itemized_works": 2284,
       "mla_seats": 90,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 104,
       "checked": "2026-10-15"
     },
@@ -171,7 +171,7 @@
       "affidavit_covered": 6,
       "itemized_works": 573,
       "mla_seats": 70,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 2,
       "checked": "2026-10-15"
     },
@@ -187,7 +187,7 @@
       "affidavit_covered": 2,
       "itemized_works": 248,
       "mla_seats": 40,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 45,
       "checked": "2026-10-15"
     },
@@ -219,7 +219,7 @@
       "affidavit_covered": 9,
       "itemized_works": 1870,
       "mla_seats": 90,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 105,
       "checked": "2026-10-15"
     },
@@ -235,7 +235,7 @@
       "affidavit_covered": 4,
       "itemized_works": 1690,
       "mla_seats": 68,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 74,
       "checked": "2026-10-15"
     },
@@ -267,7 +267,7 @@
       "affidavit_covered": 13,
       "itemized_works": 4359,
       "mla_seats": 81,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 99,
       "checked": "2026-10-15"
     },
@@ -379,7 +379,7 @@
       "affidavit_covered": 2,
       "itemized_works": 84,
       "mla_seats": 60,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 62,
       "checked": "2026-10-15"
     },
@@ -395,7 +395,7 @@
       "affidavit_covered": 2,
       "itemized_works": 581,
       "mla_seats": 59,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 62,
       "checked": "2026-10-15"
     },
@@ -411,7 +411,7 @@
       "affidavit_covered": 0,
       "itemized_works": 266,
       "mla_seats": 40,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 43,
       "checked": "2026-10-15"
     },
@@ -427,7 +427,7 @@
       "affidavit_covered": 1,
       "itemized_works": 56,
       "mla_seats": 60,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 63,
       "checked": "2026-10-15"
     },
@@ -459,7 +459,7 @@
       "affidavit_covered": 1,
       "itemized_works": 75,
       "mla_seats": 28,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 30,
       "checked": "2026-10-15"
     },
@@ -507,7 +507,7 @@
       "affidavit_covered": 1,
       "itemized_works": 130,
       "mla_seats": 31,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 34,
       "checked": "2026-10-15"
     },
@@ -555,7 +555,7 @@
       "affidavit_covered": 1,
       "itemized_works": 74,
       "mla_seats": 60,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 64,
       "checked": "2026-10-15"
     },
@@ -587,7 +587,7 @@
       "affidavit_covered": 5,
       "itemized_works": 927,
       "mla_seats": 70,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 78,
       "checked": "2026-10-15"
     },

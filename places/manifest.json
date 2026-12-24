@@ -2,9 +2,9 @@
   "schema": "parishkar-open-data-manifest/v1",
   "license": "CC BY 4.0",
   "generated": "2026-12-24",
-  "datasetCount": 79,
-  "totalRecords": 17552,
-  "totalBytes": 21008702,
+  "datasetCount": 94,
+  "totalRecords": 18459,
+  "totalBytes": 21355266,
   "datasets": [
     {
       "name": "bengaluru_gba_2025.json",
@@ -50,8 +50,8 @@
       "name": "in/source_coverage.json",
       "url": "places/in/source_coverage.json",
       "records": 36,
-      "bytes": 14852,
-      "sha256": "2b40cf509faeec0b78f23b6749a02748a3be1486b282bd8a86279f0402ed9c6b",
+      "bytes": 14822,
+      "sha256": "f50ef15163082ee2c5a792fdf5f737ec42234f0c6fd99d8237a05dd5c6c5e571",
       "updated": "2026-12-24"
     },
     {
@@ -111,6 +111,14 @@
       "updated": "2026-12-24"
     },
     {
+      "name": "mla/arunachal-pradesh.json",
+      "url": "places/mla/arunachal-pradesh.json",
+      "records": 60,
+      "bytes": 23813,
+      "sha256": "696cdb901ccebea4b48946974be2d7e37d6a7e7feea4a385979d9b8c7db59003",
+      "updated": "2026-12-24"
+    },
+    {
       "name": "mla/bihar.json",
       "url": "places/mla/bihar.json",
       "records": 241,
@@ -119,11 +127,59 @@
       "updated": "2026-12-24"
     },
     {
+      "name": "mla/chhattisgarh.json",
+      "url": "places/mla/chhattisgarh.json",
+      "records": 90,
+      "bytes": 33277,
+      "sha256": "d6a785392a74792c1450fc0096a6bf82d7a4e25a19e060ef9a28c3489cf248ab",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "mla/delhi.json",
+      "url": "places/mla/delhi.json",
+      "records": 70,
+      "bytes": 26165,
+      "sha256": "b72d984b52b18fec8cced1efc53059e0f64b72c7b04d5b9e8a7f63a0ec57f5bf",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "mla/goa.json",
+      "url": "places/mla/goa.json",
+      "records": 40,
+      "bytes": 14618,
+      "sha256": "084153e85bed2f0361318832b92b981c9fa809154167af09bf6ce5ad77233dc9",
+      "updated": "2026-12-24"
+    },
+    {
       "name": "mla/gujarat.json",
       "url": "places/mla/gujarat.json",
       "records": 160,
       "bytes": 59355,
       "sha256": "b85bb85e1aa8a28d623e12d086ff7c7ac3d306d252aba8254707344e98794631",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "mla/haryana.json",
+      "url": "places/mla/haryana.json",
+      "records": 90,
+      "bytes": 33075,
+      "sha256": "50cd38b44c859d97b948a0e4055651181c0f1a2b27af8290eeaf1c90a0ffc662",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "mla/himachal-pradesh.json",
+      "url": "places/mla/himachal-pradesh.json",
+      "records": 68,
+      "bytes": 26398,
+      "sha256": "3b56541df50314b4601a1628494960ba1100bf2a479a370282442a29fc8648e9",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "mla/jharkhand.json",
+      "url": "places/mla/jharkhand.json",
+      "records": 81,
+      "bytes": 30851,
+      "sha256": "2012865a813bb3090b29dab25638928ed0ab49a2bd6067981b72422d49509985",
       "updated": "2026-12-24"
     },
     {
@@ -159,11 +215,51 @@
       "updated": "2026-12-24"
     },
     {
+      "name": "mla/manipur.json",
+      "url": "places/mla/manipur.json",
+      "records": 60,
+      "bytes": 24055,
+      "sha256": "fbaaf36fe89f83cbdecc9916a4f3ae896458495d1b84794bad1f81be2c084fd3",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "mla/meghalaya.json",
+      "url": "places/mla/meghalaya.json",
+      "records": 59,
+      "bytes": 22177,
+      "sha256": "32051b065c8939c2da59bd6eac33f3842033f7cc0e6d38c291e515cf123ee507",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "mla/mizoram.json",
+      "url": "places/mla/mizoram.json",
+      "records": 40,
+      "bytes": 15705,
+      "sha256": "6e031b453d32933a9f3599aa001d7ed9e8e2a3fab80f6e8dfa53fda4a18fa231",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "mla/nagaland.json",
+      "url": "places/mla/nagaland.json",
+      "records": 60,
+      "bytes": 22558,
+      "sha256": "3abe5a888ca5c4d824e88d1ed1820239e6ca478d6c5a3c1b63b9da5894881ebc",
+      "updated": "2026-12-24"
+    },
+    {
       "name": "mla/odisha.json",
       "url": "places/mla/odisha.json",
       "records": 147,
       "bytes": 55406,
       "sha256": "6e977e7e5069a9b29b20e159e402049b002ef67de09556e0e1db36ec43c4b2d4",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "mla/puducherry.json",
+      "url": "places/mla/puducherry.json",
+      "records": 28,
+      "bytes": 11189,
+      "sha256": "08ebb49dbb60e5d91d5df88fe4e192c5514c47f2435ce2fc1138f313562ccec4",
       "updated": "2026-12-24"
     },
     {
@@ -183,6 +279,14 @@
       "updated": "2026-12-24"
     },
     {
+      "name": "mla/sikkim.json",
+      "url": "places/mla/sikkim.json",
+      "records": 31,
+      "bytes": 12246,
+      "sha256": "05c99e17cf1f20cb39ac4f2bdc5d9f0552812f50a48893376313283554d69db0",
+      "updated": "2026-12-24"
+    },
+    {
       "name": "mla/tamil-nadu.json",
       "url": "places/mla/tamil-nadu.json",
       "records": 231,
@@ -199,11 +303,27 @@
       "updated": "2026-12-24"
     },
     {
+      "name": "mla/tripura.json",
+      "url": "places/mla/tripura.json",
+      "records": 60,
+      "bytes": 23492,
+      "sha256": "5bfa5770baafec161c59448d3055ebdadd9ab77ec561884c600a4f25b1af2e1b",
+      "updated": "2026-12-24"
+    },
+    {
       "name": "mla/uttar-pradesh.json",
       "url": "places/mla/uttar-pradesh.json",
       "records": 402,
       "bytes": 155417,
       "sha256": "051c6a1f63f2929a6752040ec1f95d078341e0dcd9993c9785a7184f0fcec8d8",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "mla/uttarakhand.json",
+      "url": "places/mla/uttarakhand.json",
+      "records": 70,
+      "bytes": 26975,
+      "sha256": "49ee8fa022264889cf784560396a0b151e455c0f51d13d9e447496f10e4820d5",
       "updated": "2026-12-24"
     },
     {
