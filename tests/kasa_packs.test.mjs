@@ -49,4 +49,18 @@ assert.equal(decoratePackLink('https://example.com/a.html', 'bengaluru'), 'https
 assert.equal(decoratePackLink('tel:+9112345', 'bengaluru'), 'tel:+9112345');
 assert.equal(decoratePackLink('#section', 'bengaluru'), '#section');
 
+// Optional pack page data URL + graceful 404 fallback
+const { resolvePackPageDataUrl, loadPackPageData } = ctx.KasaPacks;
+assert.equal(resolvePackPageDataUrl('bengaluru', 'offices'), 'packs/bengaluru/offices.json');
+assert.equal(resolvePackPageDataUrl('../evil', 'offices'), null);
+assert.equal(resolvePackPageDataUrl('bengaluru', 'bad/key'), null);
+
+ctx.fetch = async () => ({ ok: false, status: 404 });
+const missing = await loadPackPageData('bengaluru', 'offices');
+assert.equal(missing, null);
+
+ctx.fetch = async () => ({ ok: true, json: async () => ({ items: [] }) });
+const found = await loadPackPageData('bengaluru', 'offices');
+assert.deepEqual(found, { items: [] });
+
 console.log('kasa-packs tests passed');

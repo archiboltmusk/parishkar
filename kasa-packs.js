@@ -90,6 +90,97 @@
     return list.find((a) => Array.isArray(a.months) && a.months.includes(m)) || null;
   }
 
+  const PACK_PAGE_LABELS = {
+    offices: "office accountability directory",
+    ward: "ward-by-ward scorecards",
+    analytics: "civic analytics",
+    communities: "volunteer communities",
+    demands: "citizen charter & demands"
+  };
+
+  function resolvePackPageDataUrl(slug, pageKey) {
+    const cleanSlug = SAFE_SLUG.test(String(slug || "")) ? String(slug) : "";
+    const cleanKey = SAFE_SLUG.test(String(pageKey || "")) ? String(pageKey) : "";
+    if (!cleanSlug || !cleanKey) return null;
+    return "packs/" + cleanSlug + "/" + cleanKey + ".json";
+  }
+
+  async function loadPackPageData(slug, pageKey) {
+    const url = resolvePackPageDataUrl(slug, pageKey);
+    if (!url || typeof fetch !== "function") return null;
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) return null;
+      return await resp.json();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function mountPackNotice(pack, pageKey, pageData, doc) {
+    const d = doc || (typeof document !== "undefined" ? document : null);
+    if (!d || !pack || !pack.slug || pack.slug === "purulia" || pageData != null) return null;
+    if (d.getElementById("pk-pack-notice")) return d.getElementById("pk-pack-notice");
+
+    const name = String(pack.name || pack.slug);
+    const label = PACK_PAGE_LABELS[pageKey] || "records";
+    const routes = pack.routing ? Object.keys(pack.routing).length : 0;
+    const bar = d.createElement("aside");
+    bar.id = "pk-pack-notice";
+    bar.setAttribute("role", "status");
+    bar.style.cssText = [
+      "margin:0.75rem auto 1rem",
+      "max-width:1080px",
+      "padding:0.75rem 1rem",
+      "border:1px solid var(--pk-border,#d1d5db)",
+      "border-left:4px solid var(--pk-accent,#dc2626)",
+      "border-radius:10px",
+      "background:var(--pk-surface,#fff8f6)",
+      "color:var(--pk-text,#111827)",
+      "font:500 0.9rem/1.45 system-ui,-apple-system,sans-serif",
+      "display:flex",
+      "flex-wrap:wrap",
+      "align-items:center",
+      "justify-content:space-between",
+      "gap:0.5rem 1rem"
+    ].join(";");
+
+    const msg = d.createElement("span");
+    const strong = d.createElement("strong");
+    strong.textContent = name + " pack active";
+    msg.appendChild(strong);
+    msg.appendChild(d.createTextNode(
+      " (" + routes + " routing rules loaded). Dedicated " + label +
+      " data for " + name + " is not onboarded yet — showing Purulia baseline records below."
+    ));
+
+    const actions = d.createElement("span");
+    actions.style.cssText = "display:inline-flex;flex-wrap:wrap;gap:0.75rem;align-items:center;";
+
+    const mapLink = d.createElement("a");
+    mapLink.href = "kasa.html?pack=" + encodeURIComponent(pack.slug);
+    mapLink.textContent = "Open " + name + " map →";
+    mapLink.style.cssText = "color:var(--pk-accent,#dc2626);font-weight:600;text-decoration:underline;";
+
+    const resetLink = d.createElement("a");
+    const pagePath = (typeof location !== "undefined" && location.pathname)
+      ? location.pathname.split("/").pop() || "kasa.html"
+      : "kasa.html";
+    resetLink.href = pagePath + "?pack=purulia";
+    resetLink.textContent = "Switch to Purulia";
+    resetLink.style.cssText = "color:inherit;opacity:0.85;text-decoration:underline;";
+
+    actions.appendChild(mapLink);
+    actions.appendChild(resetLink);
+    bar.appendChild(msg);
+    bar.appendChild(actions);
+
+    const anchor = d.querySelector("main") || d.body;
+    if (anchor && anchor.firstChild) anchor.insertBefore(bar, anchor.firstChild);
+    else if (anchor) anchor.appendChild(bar);
+    return bar;
+  }
+
   async function loadPack(slugOrSearch) {
     let slug = "purulia";
     if (slugOrSearch && slugOrSearch.includes("=")) {
@@ -108,6 +199,33 @@
     return pack;
   }
 
+  async function initPackPage() {
+    if (typeof document === "undefined" || !document.body) return;
+    const pageKey = document.body.getAttribute("data-pack-page");
+    if (!pageKey) return;
+    const search = (typeof location !== "undefined" && location.search) || "";
+    const slug = hasExplicitPack(search) ? resolvePackSlug(search) : getSavedPackSlug();
+    if (!slug || slug === "purulia") return;
+    try {
+      const pack = await loadPack(hasExplicitPack(search) ? search : slug);
+      const pageData = await loadPackPageData(pack.slug, pageKey);
+      mountPackNotice(pack, pageKey, pageData, document);
+      if (typeof CustomEvent === "function" && typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("kasa:pack-ready", { detail: { pack, pageKey, pageData } }));
+      }
+    } catch (_) {
+      // Unknown pack slug — keep Purulia baseline intact without breaking the page
+    }
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initPackPage);
+    } else {
+      initPackPage();
+    }
+  }
+
   root.KasaPacks = {
     resolvePackSlug,
     getSavedPackSlug,
@@ -116,6 +234,9 @@
     hydratePackDom,
     routeCategory,
     activeSeasonalAnchor,
+    resolvePackPageDataUrl,
+    loadPackPageData,
+    mountPackNotice,
     loadPack
   };
 })(typeof globalThis !== "undefined" ? globalThis : window);
