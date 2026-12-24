@@ -907,9 +907,61 @@
     actions.appendChild(btn);
   }
 
+  function initMobileBottomBar() {
+    if (document.querySelector(".ku-mob-bottom-bar")) return;
+    const bar = document.createElement("div");
+    bar.className = "ku-mob-bottom-bar";
+    bar.setAttribute("role", "navigation");
+    bar.setAttribute("aria-label", "Quick actions");
+
+    const pair = document.createElement("div");
+    pair.className = "ku-mob-navpair";
+
+    const commBtn = document.createElement("button");
+    commBtn.type = "button";
+    commBtn.className = "ku-mob-navbtn";
+    commBtn.dataset.kuSide = "communities";
+    commBtn.setAttribute("aria-label", "Volunteer Communities");
+    commBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c0-3 2.4-5 5.5-5s5.5 2 5.5 5"/><circle cx="16.8" cy="9.5" r="2.3"/><path d="M16.8 14c2.1 0 3.7 1.4 3.7 3.8"/></svg>';
+
+    const lbBtn = document.createElement("button");
+    lbBtn.type = "button";
+    lbBtn.className = "ku-mob-navbtn";
+    lbBtn.dataset.kuSide = "leaderboard";
+    lbBtn.setAttribute("aria-label", "Ward Leaderboard");
+    lbBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-7"/><path d="M12 20V6"/><path d="M17 20v-10"/></svg>';
+
+    const openSide = (side, fallbackUrl) => {
+      const target = document.querySelector(`.k-nav-links a[data-side="${side}"]`);
+      if (target) target.click();
+      else if (fallbackUrl) window.location.href = fallbackUrl;
+    };
+    commBtn.addEventListener("click", () => openSide("communities", "communities.html"));
+    lbBtn.addEventListener("click", () => openSide("leaderboard", "ward.html"));
+
+    pair.appendChild(commBtn);
+    pair.appendChild(lbBtn);
+    bar.appendChild(pair);
+    document.body.appendChild(bar);
+
+    const syncActive = () => {
+      const cls = document.body.classList;
+      commBtn.classList.toggle("is-active", cls.contains("k-side-open") && !cls.contains("k-side-lb-open"));
+      lbBtn.classList.toggle("is-active", cls.contains("k-side-lb-open"));
+    };
+    syncActive();
+    if (window.MutationObserver) {
+      new MutationObserver(syncActive).observe(document.body, {
+        attributes: true,
+        attributeFilter: ["class"]
+      });
+    }
+  }
+
   function init() {
     ensureActivePack();
     injectFab();
+    initMobileBottomBar();
     enhanceListItems();
     attachPiiGuards();
     enhancePhotoPreview();
