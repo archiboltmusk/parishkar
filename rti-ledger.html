@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RTI SLA &amp; Overdue Ledger — Parishkar</title>
+<meta name="description" content="Track filed Section 6(1) RTIs against statutory RTI Act 2005 deadlines (Day 30 response, Day 60 First Appeal, Day 90 Second Appeal) with verified state portals and CSV export.">
+<meta property="og:title" content="RTI SLA &amp; Overdue Ledger — Parishkar">
+<meta property="og:description" content="Local-first RTI Act 2005 SLA tracker with statutory deadlines, Section 19 appeal alerts, and CSV export.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kasa.css">
+<style>
+  .rlg-wrap{max-width:1140px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;color:var(--text-hi);}
+  .rlg-wrap h1{font-family:var(--serif);font-size:clamp(2.1rem,4.5vw,3.3rem);color:var(--pk-text);line-height:1.06;letter-spacing:-.02em;margin:0;}
+  .rlg-wrap h1 em{color:var(--pk-accent);font-style:italic;}
+  .rlg-sub{margin-top:.8rem;max-width:760px;line-height:1.6;color:var(--text-md);}
+  .rlg-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem;}
+  .rlg-btn{background:var(--pk-accent);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.5rem 1.05rem;font:inherit;font-size:.84rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;transition:opacity .15s,border-color .15s;}
+  .rlg-btn:hover{opacity:.92;color:#ffffff;}
+  .rlg-btn.is-sec{background:var(--pk-surface,rgba(var(--cream-rgb),.04));color:var(--text-hi);border-color:var(--pk-border,var(--border));}
+  .rlg-btn.is-sec:hover{opacity:1;border-color:var(--pk-accent);color:var(--pk-accent);}
+  .rlg-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1px;background:var(--pk-border,var(--border));border:1px solid var(--pk-border,var(--border));border-radius:16px;overflow:hidden;margin:1.6rem 0 1.4rem;}
+  .rlg-tile{background:var(--pk-surface);padding:1.15rem 1.25rem;}
+  .rlg-tile-n{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:700;color:var(--pk-text);line-height:1.1;}
+  .rlg-tile-n.is-warn{color:#b45309;}
+  .rlg-tile-l{margin-top:.4rem;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-md);}
+  .rlg-tile-s{margin-top:.25rem;font-size:.78rem;color:var(--text-lo);}
+  .rlg-card{background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.35rem 1.45rem;margin-top:1.3rem;}
+  .rlg-card h2{font-family:var(--serif);font-size:1.32rem;color:var(--pk-text);margin:0 0 .5rem;}
+  .rlg-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.65rem;margin-top:.85rem;}
+  .rlg-form label{display:flex;flex-direction:column;gap:.28rem;font-size:.78rem;font-weight:600;color:var(--text-md);}
+  .rlg-form input,.rlg-form select{background:var(--pk-surface-2,var(--pk-surface));border:1px solid var(--pk-border,var(--border));border-radius:10px;color:var(--text-hi);padding:.48rem .72rem;font:inherit;font-size:.86rem;}
+  .rlg-scroll{overflow-x:auto;}
+  .rlg-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.55rem;}
+  .rlg-table th,.rlg-table td{padding:.62rem .55rem;border-bottom:1px solid var(--pk-border,var(--border));text-align:left;vertical-align:top;color:var(--text-hi);}
+  .rlg-table th{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--text-md);font-weight:500;white-space:nowrap;}
+  .rlg-pill{display:inline-block;padding:.14rem .5rem;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface-2,rgba(var(--cream-rgb),.04));color:var(--text-md);}
+  .rlg-pill.is-over{color:#b91c1c;border-color:rgba(185,28,28,.4);background:rgba(185,28,28,.08);}
+  .rlg-pill.is-soon{color:#b45309;border-color:rgba(180,83,9,.4);background:rgba(180,83,9,.08);}
+  .rlg-pill.is-ok{color:#15803d;border-color:rgba(21,128,61,.35);background:rgba(21,128,61,.08);}
+  .rlg-meta{font-family:var(--mono);font-size:11px;color:var(--text-lo);margin:.35rem 0;}
+  .rlg-table a{color:var(--pk-accent);text-decoration:none;font-weight:600;}
+  .rlg-table a:hover{text-decoration:underline;}
+  .rlg-footer{margin-top:2.8rem;padding-top:1.5rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .rlg-footer a{color:var(--pk-accent);text-decoration:none;}
+  .rlg-footer a:hover{text-decoration:underline;}
+  @media(max-width:640px){.rlg-tiles{grid-template-columns:1fr 1fr;}.rlg-card{padding:1.05rem .95rem;}}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="subpages-clean.css">
+</head>
+<body>
+<nav class="k-nav">
+  <a href="index.html" class="k-nav-logo k-wordmark" aria-label="Parishkar home"><img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24"><span class="k-wordmark-first">Parishkar</span></a>
+  <div class="k-nav-links">
+    <a href="index.html">Home</a>
+    <a href="analytics.html">Numbers</a>
+    <a href="kasa.html">Parishkar</a>
+  </div>
+  <div class="k-nav-right"><a href="kasa.html" class="k-nav-cta">Report →</a></div>
+</nav>
+
+<main class="rlg-wrap">
+  <h1>RTI <em>SLA &amp; Overdue</em> Ledger</h1>
+  <div class="legal-callout nk-inshort" style="margin:1rem 0 1.2rem;">
+    <div class="nk-inshort-label">Private &amp; local-first</div>
+    <p>Every RTI you log below is stored only in <strong>your browser's localStorage</strong> — nothing is uploaded to a server. Deadlines follow the <strong>Right to Information Act, 2005</strong> (`s.7(1)` 30 days, `48 hours` life or liberty, `s.19(1)` First Appeal, `s.19(3)` Second Appeal, `s.20` penalty up to ₹25,000).</p>
+  </div>
+  <p class="rlg-sub">Turn every filed Section 6(1) RTI into a timestamped SLA clock. Track overdue Public Information Officers (PIOs), export clean CSVs for newsrooms or appeals, and jump straight to official state and central portals.</p>
+  <div class="rlg-actions">
+    <a href="rti-letter.html" class="rlg-btn">Draft Section 6(1) RTI →</a>
+    <button type="button" id="rlg-csv" class="rlg-btn is-sec">Export CSV ↓</button>
+    <a href="https://rtionline.gov.in/" target="_blank" rel="noopener" class="rlg-btn is-sec">Central RTI Online ↗</a>
+    <a href="https://pgportal.gov.in/" target="_blank" rel="noopener" class="rlg-btn is-sec">CPGRAMS ↗</a>
+    <a href="offices.html" class="rlg-btn is-sec">Offices &amp; PIOs →</a>
+  </div>
+
+  <div class="rlg-tiles" aria-label="RTI SLA summary">
+    <div class="rlg-tile"><div class="rlg-tile-n" id="rlg-t-tot">0</div><div class="rlg-tile-l">Logged RTIs</div><div class="rlg-tile-s">Stored in this browser</div></div>
+    <div class="rlg-tile"><div class="rlg-tile-n is-warn" id="rlg-t-over">0</div><div class="rlg-tile-l">Overdue (s.7(1))</div><div class="rlg-tile-s">Eligible for First Appeal</div></div>
+    <div class="rlg-tile"><div class="rlg-tile-n is-warn" id="rlg-t-soon">0</div><div class="rlg-tile-l">Due Within 7 Days</div><div class="rlg-tile-s">Prepare follow-up</div></div>
+    <div class="rlg-tile"><div class="rlg-tile-n" id="rlg-t-ans">0</div><div class="rlg-tile-l">Answered</div><div class="rlg-tile-s">Closed with reply</div></div>
+  </div>
+
+  <section class="rlg-card">
+    <h2>Log a Filed RTI</h2>
+    <form class="rlg-form" id="rlg-form">
+      <label>State / UT / Central
+        <select id="rlg-state" required>
+          <option value="Central Government">Central Government</option>
+        </select>
+      </label>
+      <label>Department / PIO
+        <input type="text" id="rlg-dept" placeholder="e.g. PWD Executive Engineer" required>
+      </label>
+      <label>Subject / File asked for
+        <input type="text" id="rlg-subj" placeholder="e.g. Road repair tender bill &amp; MB" required>
+      </label>
+      <label>Filing Date
+        <input type="date" id="rlg-date" required>
+      </label>
+      <label>Reference / Reg. No.
+        <input type="text" id="rlg-ref" placeholder="Optional receipt / portal no.">
+      </label>
+      <label>Statutory Timeline
+        <select id="rlg-mode">
+          <option value="30">Standard — 30 days (s.7(1))</option>
+          <option value="35">Via APIO — 35 days (s.5(2))</option>
+          <option value="2">Life or Liberty — 48 hours</option>
+        </select>
+      </label>
+      <div style="display:flex;align-items:flex-end;">
+        <button type="submit" class="rlg-btn" style="width:100%;justify-content:center;">+ Add to Ledger</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="rlg-card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;">
+      <h2>Your Tracked RTIs</h2>
+      <span class="rlg-meta" id="rlg-count">0 entries</span>
+    </div>
+    <div class="rlg-scroll">
+      <table class="rlg-table">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Department / Subject</th>
+            <th>State / Ref</th>
+            <th>Filed</th>
+            <th>s.7(1) Due</th>
+            <th>Appeal Window</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="rlg-body"><tr><td colspan="7" style="color:var(--text-lo);">No RTIs logged yet. Draft one above or log an already-filed Section 6(1) application.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rlg-card">
+    <h2>Statutory RTI Act, 2005 Escalation Ladder</h2>
+    <div class="rlg-scroll">
+      <table class="rlg-table">
+        <thead>
+          <tr><th>Stage</th><th>Section</th><th>Deadline</th><th>Fee</th><th>Remedy / Consequence</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Initial application</strong></td><td><code>s.6(1)</code></td><td>File with PIO</td><td>₹10 central (₹0 BPL, <code>s.7(5)</code>)</td><td>Keep dated postal/portal receipt.</td></tr>
+          <tr><td><strong>Life or liberty</strong></td><td><code>s.7(1)</code> proviso</td><td>48 hours</td><td>Same</td><td>For urgent safety, medical, or detention records.</td></tr>
+          <tr><td><strong>Standard reply</strong></td><td><code>s.7(1)</code></td><td>30 days (35 via APIO)</td><td>Free if delayed (<code>s.7(6)</code>)</td><td>No reply by Day 30 = deemed refusal (<code>s.7(2)</code>).</td></tr>
+          <tr><td><strong>First Appeal</strong></td><td><code>s.19(1)</code></td><td>Within 30 days after deadline</td><td>No central fee</td><td>Send to First Appellate Authority (FAA); order due in 30–45 days.</td></tr>
+          <tr><td><strong>Second Appeal / Complaint</strong></td><td><code>s.19(3)</code> / <code>s.18</code></td><td>Within 90 days of FAA order</td><td>No central fee</td><td>Central/State Information Commission; penalty <code>s.20</code>: ₹250/day up to ₹25,000.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="rlg-footer">
+    <a href="rti-letter.html">Draft RTI</a>
+    <a href="audit.html">Asset Audit</a>
+    <a href="offices.html">Offices &amp; PIOs</a>
+    <a href="mla.html?state=all">All India MLAs</a>
+    <a href="mp.html">Lok Sabha MPs</a>
+    <a href="open-data.html">Open data</a>
+  </div>
+</main>
+<script src="rti-ledger.js" defer></script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>
