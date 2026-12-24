@@ -122,6 +122,7 @@
 
     <div class="wp-actions">
       <button type="button" class="wp-btn" id="wp-copy">Copy weekly status</button>
+      <a class="wp-btn" id="wp-wa" target="_blank" rel="noopener" href="https://wa.me/">Share on WhatsApp</a>
       <a class="wp-btn is-sec" href="digest.html">Weekly digest →</a>
       <a class="wp-btn is-sec" href="events.html">Events →</a>
       <button type="button" class="wp-btn is-sec" id="wp-reset">Reset week</button>
@@ -183,6 +184,7 @@
       areaEl.addEventListener('input', () => {
         state.area = areaEl.value.trim();
         save(state);
+        syncWaLink();
       });
     }
     for (const k of STEPS) {
@@ -192,10 +194,11 @@
         state.checks[k] = cb.checked;
         save(state);
         sync();
+        syncWaLink();
       });
     }
 
-    document.getElementById('wp-copy').addEventListener('click', () => {
+    function buildWeeklyText() {
       const area = (areaEl && areaEl.value.trim()) || 'My Ward / Block';
       const labels = {
         hotspots: 'Pick 1–2 top hotspots (analytics.html#an-risk-card)',
@@ -205,10 +208,19 @@
         escalate: 'Share weekly digest or escalate overdue (digest.html / escalate.html)'
       };
       const done = STEPS.filter(k => state.checks[k]).length;
-      const text = [
+      const base = location.href.split('#')[0];
+      return [
         `PARISHKAR WEEKLY CHECKLIST — ${area} (${done}/${STEPS.length} done)`,
-        ...STEPS.map(k => `[${state.checks[k] ? 'x' : ' '}] ${labels[k]}`)
+        ...STEPS.map(k => `[${state.checks[k] ? 'x' : ' '}] ${labels[k]}`),
+        base
       ].join('\n');
+    }
+    function syncWaLink() {
+      const wa = document.getElementById('wp-wa');
+      if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(buildWeeklyText());
+    }
+    document.getElementById('wp-copy').addEventListener('click', () => {
+      const text = buildWeeklyText();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
           msgEl.textContent = 'Weekly status copied to clipboard.';
@@ -220,10 +232,12 @@
       state.checks = {};
       save(state);
       sync();
+      syncWaLink();
       msgEl.textContent = 'Checklist reset for a fresh week.';
     });
 
     sync();
+    syncWaLink();
   })();
 </script>
 <script src="site-shell.js" defer></script>

@@ -88,6 +88,27 @@ def main() -> int:
             print("  -", e)
         return 1
 
+    sw_path = ROOT / "sw.js"
+    if sw_path.exists():
+        sw_txt = sw_path.read_text(encoding="utf-8", errors="replace")
+        if not re.search(r"const\s+VERSION\s*=\s*['\"]kasa-v\d+-\d+['\"]", sw_txt):
+            errors.append("sw.js: VERSION constant missing or not matching kasa-v<major>-<n>")
+        else:
+            import subprocess
+            try:
+                diff = subprocess.check_output(["git", "diff", "--name-only"], cwd=ROOT, text=True).splitlines()
+                shell_touched = [f for f in diff if f.endswith((".html", ".js", ".css")) and f != "sw.js"]
+                if shell_touched and "sw.js" not in diff:
+                    print(f"WARN: {len(shell_touched)} unstaged web asset(s) modified without bumping sw.js VERSION ({', '.join(shell_touched[:4])})")
+            except Exception:
+                pass
+
+    if errors:
+        print(f"FAIL ({len(errors)} issue(s)):")
+        for e in errors:
+            print("  -", e)
+        return 1
+
     print(f"OK: {len(html_files)} HTML pages verified (0 broken links, 100% shell, theme & Indic font coverage, 0 abbreviated 'বাং' labels, 0 legacy accents/aliases, sw.js valid).")
     return 0
 
