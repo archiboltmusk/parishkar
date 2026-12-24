@@ -1,618 +1,2202 @@
 {
- "checked": "2026-12-23",
- "sources": {
-  "articles": "https://en.wikipedia.org",
-  "photos": "https://commons.wikimedia.org"
- },
- "licences": "CC BY, CC BY-SA, CC0, public domain or GODL-India (Government Open Data Licence, attribution required), as stated on the Commons file page. Credit and licence are shown on the leader profile.",
- "ac": {
-  "2": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Shri_Nisith_Pramanik_Minister.jpg/330px-Shri_Nisith_Pramanik_Minister.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Shri_Nisith_Pramanik_Minister.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Shri_Nisith_Pramanik_Minister.jpg",
-   "article": "https://en.wikipedia.org/wiki/Nisith_Pramanik",
-   "licence": "GODL-India",
-   "author": ""
+  "checked": "2026-12-24",
+  "sources": {
+    "articles": "https://en.wikipedia.org",
+    "photos": "https://commons.wikimedia.org",
+    "neva": "https://wbla.neva.gov.in"
   },
-  "4": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Rathindra_Bose_%28cropped%29.jpg/330px-Rathindra_Bose_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Rathindra_Bose_(cropped).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Rathindra_Bose_%28cropped%29.jpg",
-   "article": "https://en.wikipedia.org/wiki/Rathindra_Bose",
-   "licence": "GODL-India",
-   "author": "AKSHAYSINGHAL"
-  },
-  "7": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Ajay_Ray.jpg/330px-Ajay_Ray.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Ajay_Ray.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Ajay_Ray.jpg",
-   "article": "https://en.wikipedia.org/wiki/Ajay_Ray",
-   "licence": "CC BY-SA 4.0",
-   "author": ""
-  },
-  "13": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Dipak_Barman.jpg/330px-Dipak_Barman.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Dipak_Barman.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Dipak_Barman.jpg",
-   "article": "https://en.wikipedia.org/wiki/Dipak_Barman",
-   "licence": "CC BY-SA 4.0",
-   "author": ""
-  },
-  "38": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Toraf_Hossain_Mandal.jpg/330px-Toraf_Hossain_Mandal.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Toraf_Hossain_Mandal.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Toraf_Hossain_Mandal.jpg",
-   "article": "https://en.wikipedia.org/wiki/Toraf_Hossain_Mandal",
-   "licence": "CC BY-SA 4.0",
-   "author": ""
-  },
-  "47": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Abdur_Rahim_Boxi.jpg/330px-Abdur_Rahim_Boxi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Abdur_Rahim_Boxi.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Abdur_Rahim_Boxi.jpg",
-   "article": "https://en.wikipedia.org/wiki/Abdur_Rahim_Boxi",
-   "licence": "CC BY-SA 4.0",
-   "author": ""
-  },
-  "53": {
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/1/17/Sabina_Yasmin_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "file": "File:Sabina_Yasmin_(cropped).jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Sabina_Yasmin_%28cropped%29.jpg",
-   "article": "https://en.wikipedia.org/wiki/Sabina_Yeasmin",
-   "licence": "CC BY-SA 4.0",
-   "author": ""
-  },
-  "61": {
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/9/90/Abdul_Aziz_Doctor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "file": "File:Abdul_Aziz_Doctor.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Abdul_Aziz_Doctor.jpg",
-   "article": "https://en.wikipedia.org/wiki/Abdul_Aziz_Doctor",
-   "licence": "CC BY-SA 4.0",
-   "author": ""
-  },
-  "80": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Alifa_Ahmed.png/330px-Alifa_Ahmed.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Alifa_Ahmed.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Alifa_Ahmed.png",
-   "article": "https://en.wikipedia.org/wiki/Alifa_Ahmed",
-   "licence": "CC0",
-   "author": ""
-  },
-  "84": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Srutisekhargoswami.png/330px-Srutisekhargoswami.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Srutisekhargoswami.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Srutisekhargoswami.png",
-   "article": "https://en.wikipedia.org/wiki/Srutisekhar_Goswami",
-   "licence": "CC BY-SA 4.0",
-   "author": ""
-  },
-  "97": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Subrata_Thakur.jpg/330px-Subrata_Thakur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Subrata_Thakur.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Subrata_Thakur.jpg",
-   "article": "https://en.wikipedia.org/wiki/Subrata_Thakur",
-   "licence": "CC0",
-   "author": ""
-  },
-  "111": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Ratna_Debnath.jpg/330px-Ratna_Debnath.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Ratna_Debnath.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Ratna_Debnath.jpg",
-   "article": "https://en.wikipedia.org/wiki/Ratna_Debnath",
-   "licence": "CC0",
-   "author": ""
-  },
-  "121": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Muhammad_Abdul_Matin.jpg/330px-Muhammad_Abdul_Matin.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Muhammad_Abdul_Matin.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Muhammad_Abdul_Matin.jpg",
-   "article": "https://en.wikipedia.org/wiki/Abdul_Matin_Muhammad",
-   "licence": "CC0",
-   "author": ""
-  },
-  "147": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/The_actress_Roopa_Ganguli_at_a_Press_Conference_at_36th_International_Film_Festival_of_India_%E2%80%93_2005_in_Panaji%2C_Goa_on_November_30%2C_2005.jpg/330px-The_actress_Roopa_Ganguli_at_a_Press_Conference_at_36th_International_Film_Festival_of_India_%E2%80%93_2005_in_Panaji%2C_Goa_on_November_30%2C_2005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:The_actress_Roopa_Ganguli_at_a_Press_Conference_at_36th_International_Film_Festival_of_India_–_2005_in_Panaji,_Goa_on_November_30,_2005.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:The_actress_Roopa_Ganguli_at_a_Press_Conference_at_36th_International_Film_Festival_of_India_%E2%80%93_2005_in_Panaji%2C_Goa_on_November_30%2C_2005.jpg",
-   "article": "https://en.wikipedia.org/wiki/Roopa_Ganguly",
-   "licence": "GODL-India",
-   "author": ""
-  },
-  "148": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Nawsad_Siddique_ISF.jpg/330px-Nawsad_Siddique_ISF.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Nawsad_Siddique_ISF.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Nawsad_Siddique_ISF.jpg",
-   "article": "https://en.wikipedia.org/wiki/Naushad_Siddiqui",
-   "licence": "CC BY 4.0",
-   "author": ""
-  },
-  "149": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Javed_Ahmed_Khan_-_Kolkata_2023-03-29_4893.jpg/330px-Javed_Ahmed_Khan_-_Kolkata_2023-03-29_4893.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Javed_Ahmed_Khan_-_Kolkata_2023-03-29_4893.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Javed_Ahmed_Khan_-_Kolkata_2023-03-29_4893.jpg",
-   "article": "https://en.wikipedia.org/wiki/Javed_Ahmed_Khan",
-   "licence": "CC BY 3.0",
-   "author": "Biswarup Ganguly"
-  },
-  "154": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Dr._Indranil_Khan_at_his_ministry.jpg/330px-Dr._Indranil_Khan_at_his_ministry.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Dr._Indranil_Khan_at_his_ministry.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Dr._Indranil_Khan_at_his_ministry.jpg",
-   "article": "https://en.wikipedia.org/wiki/Indranil_Khan",
-   "licence": "CC BY 4.0",
-   "author": ""
-  },
-  "156": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Ashok_Kumar_Deb_-_Kolkata_2023-03-29_4901.jpg/330px-Ashok_Kumar_Deb_-_Kolkata_2023-03-29_4901.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Ashok_Kumar_Deb_-_Kolkata_2023-03-29_4901.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Ashok_Kumar_Deb_-_Kolkata_2023-03-29_4901.jpg",
-   "article": "https://en.wikipedia.org/wiki/Ashok_Kumar_Deb",
-   "licence": "CC BY 3.0",
-   "author": "Biswarup Ganguly"
-  },
-  "160": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/SWAPAN_DASGUPTA.png/330px-SWAPAN_DASGUPTA.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:SWAPAN_DASGUPTA.png",
-   "page": "https://commons.wikimedia.org/wiki/File:SWAPAN_DASGUPTA.png",
-   "article": "https://en.wikipedia.org/wiki/Swapan_Dasgupta",
-   "licence": "CC0",
-   "author": ""
-  },
-  "167": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Tapas_Roy_MLA.jpg/330px-Tapas_Roy_MLA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Tapas_Roy_MLA.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Tapas_Roy_MLA.jpg",
-   "article": "https://en.wikipedia.org/wiki/Tapas_Roy",
-   "licence": "CC0",
-   "author": ""
-  },
-  "176": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Ritabrata_Banerjee_portrait.jpg/330px-Ritabrata_Banerjee_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Ritabrata_Banerjee_portrait.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Ritabrata_Banerjee_portrait.jpg",
-   "article": "https://en.wikipedia.org/wiki/Ritabrata_Banerjee",
-   "licence": "CC BY-SA 4.0",
-   "author": ""
-  },
-  "179": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hiran_in_Conference.jpg/330px-Hiran_in_Conference.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Hiran_in_Conference.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Hiran_in_Conference.jpg",
-   "article": "https://en.wikipedia.org/wiki/Hiran_Chatterjee",
-   "licence": "CC BY-SA 4.0",
-   "author": "Gautam Das"
-  },
-  "183": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Anupam_Ghosh.png/330px-Anupam_Ghosh.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Anupam_Ghosh.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Anupam_Ghosh.png",
-   "article": "https://en.wikipedia.org/wiki/Anupam_Ghosh",
-   "licence": "CC0",
-   "author": ""
-  },
-  "249": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Khudiram_Tudu_Photo.jpg/330px-Khudiram_Tudu_Photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Khudiram_Tudu_Photo.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Khudiram_Tudu_Photo.jpg",
-   "article": "https://en.wikipedia.org/wiki/Kshudiram_Tudu",
-   "licence": "CC0",
-   "author": ""
-  },
-  "250": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Kshetra_Mohan_Hansda.jpg/330px-Kshetra_Mohan_Hansda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Kshetra_Mohan_Hansda.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Kshetra_Mohan_Hansda.jpg",
-   "article": "https://en.wikipedia.org/wiki/Kshetra_Mohan_Hansda",
-   "licence": "CC0",
-   "author": ""
-  },
-  "280": {
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/1/11/Agnimitra_Paul_after_taking_oath_as_Cabinet_Minister_of_West_Bengal_Government_at_Kolkata_%282026%29_%28cropped%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "file": "File:Agnimitra_Paul_after_taking_oath_as_Cabinet_Minister_of_West_Bengal_Government_at_Kolkata_(2026)_(cropped).jpeg",
-   "page": "https://commons.wikimedia.org/wiki/File:Agnimitra_Paul_after_taking_oath_as_Cabinet_Minister_of_West_Bengal_Government_at_Kolkata_%282026%29_%28cropped%29.jpeg",
-   "article": "https://en.wikipedia.org/wiki/Agnimitra_Paul",
-   "licence": "GODL-India",
-   "author": ""
-  },
-  "112": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Madan_Mitra.jpg/330px-Madan_Mitra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Madan_Mitra.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Madan_Mitra.jpg",
-   "article": "https://en.wikipedia.org/wiki/Madan_Mitra",
-   "licence": "CC BY-SA 4.0",
-   "author": "Mainakchatterjee.tech"
-  },
-  "158": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Firhad_Hakim.jpg/330px-Firhad_Hakim.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Firhad_Hakim.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Firhad_Hakim.jpg",
-   "article": "https://en.wikipedia.org/wiki/Firhad_Hakim",
-   "licence": "CC BY-SA 4.0",
-   "author": "Mainakchatterjee.tech"
-  },
-  "171": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Arup_Roy_-_Howrah_2013-04-28_6724.JPG/330px-Arup_Roy_-_Howrah_2013-04-28_6724.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Arup_Roy_-_Howrah_2013-04-28_6724.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Arup_Roy_-_Howrah_2013-04-28_6724.JPG",
-   "article": "https://en.wikipedia.org/wiki/Arup_Roy",
-   "licence": "CC BY 3.0",
-   "author": "Biswarup Ganguly"
-  }
- },
- "pc": {
-  "8": {
-   "photo": "https://upload.wikimedia.org/wikipedia/commons/6/64/Isha_Khan_Choudhury.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "file": "File:Isha_Khan_Choudhury.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Isha_Khan_Choudhury.jpg",
-   "article": "https://en.wikipedia.org/wiki/Isha_Khan_Choudhury",
-   "licence": "CC BY-SA 4.0",
-   "author": ""
-  },
-  "15": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Partha_Bhowmick.png/330px-Partha_Bhowmick.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Partha_Bhowmick.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Partha_Bhowmick.png",
-   "article": "https://en.wikipedia.org/wiki/Partha_Bhowmick",
-   "licence": "CC0",
-   "author": ""
-  },
-  "17": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Kakoli_Ghosh_Dastidar_flagging_off_the_Howrah-Pune_Suvidha_AC_Express_from_Howrah_Station%2C_West_Bengal.jpg/330px-Kakoli_Ghosh_Dastidar_flagging_off_the_Howrah-Pune_Suvidha_AC_Express_from_Howrah_Station%2C_West_Bengal.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Kakoli_Ghosh_Dastidar_flagging_off_the_Howrah-Pune_Suvidha_AC_Express_from_Howrah_Station,_West_Bengal.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Kakoli_Ghosh_Dastidar_flagging_off_the_Howrah-Pune_Suvidha_AC_Express_from_Howrah_Station%2C_West_Bengal.jpg",
-   "article": "https://en.wikipedia.org/wiki/Kakoli_Ghosh_Dastidar",
-   "licence": "GODL-India",
-   "author": ""
-  },
-  "24": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Shri_Sudip_Bandyopadhyay_official_portrait.jpg/330px-Shri_Sudip_Bandyopadhyay_official_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Shri_Sudip_Bandyopadhyay_official_portrait.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Shri_Sudip_Bandyopadhyay_official_portrait.jpg",
-   "article": "https://en.wikipedia.org/wiki/Sudip_Bandyopadhyay",
-   "licence": "GODL-India",
-   "author": ""
-  },
-  "33": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/%E1%B1%A0%E1%B1%B7%E1%B1%AE%E1%B1%A8%E1%B1%A3%E1%B1%9F%E1%B1%9E_%E1%B1%A5%E1%B1%9A%E1%B1%A8%E1%B1%AE%E1%B1%B1.jpg/330px-%E1%B1%A0%E1%B1%B7%E1%B1%AE%E1%B1%A8%E1%B1%A3%E1%B1%9F%E1%B1%9E_%E1%B1%A5%E1%B1%9A%E1%B1%A8%E1%B1%AE%E1%B1%B1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:ᱠᱷᱮᱨᱣᱟᱞ_ᱥᱚᱨᱮᱱ.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:%E1%B1%A0%E1%B1%B7%E1%B1%AE%E1%B1%A8%E1%B1%A3%E1%B1%9F%E1%B1%9E_%E1%B1%A5%E1%B1%9A%E1%B1%A8%E1%B1%AE%E1%B1%B1.jpg",
-   "article": "https://en.wikipedia.org/wiki/Kalipada_Soren",
-   "licence": "CC BY-SA 4.0",
-   "author": "ᱥᱟᱹᱜᱩᱱ ᱗"
-  },
-  "34": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/June_Malia.jpg/330px-June_Malia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:June_Malia.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:June_Malia.jpg",
-   "article": "https://en.wikipedia.org/wiki/June_Malia",
-   "licence": "CC BY-SA 4.0",
-   "author": ""
-  },
-  "4": {
-   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Raju_Bista%2C_Member_of_Parliament_%28Lok_Sabha%29_from_Darjeeling%2C_West_Bengal_meeting_with_the_President_of_India%2C_Smt._Droupadi_Murmu_at_Rashtrapati_Bhavan.jpg/330px-Raju_Bista%2C_Member_of_Parliament_%28Lok_Sabha%29_from_Darjeeling%2C_West_Bengal_meeting_with_the_President_of_India%2C_Smt._Droupadi_Murmu_at_Rashtrapati_Bhavan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "file": "File:Raju_Bista,_Member_of_Parliament_(Lok_Sabha)_from_Darjeeling,_West_Bengal_meeting_with_the_President_of_India,_Smt._Droupadi_Murmu_at_Rashtrapati_Bhavan.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Raju_Bista%2C_Member_of_Parliament_%28Lok_Sabha%29_from_Darjeeling%2C_West_Bengal_meeting_with_the_President_of_India%2C_Smt._Droupadi_Murmu_at_Rashtrapati_Bhavan.jpg",
-   "article": "https://en.wikipedia.org/wiki/Raju_Bista",
-   "licence": "GODL-India",
-   "author": "President Secretariat (Rashtrapati Bhavan)"
-  }
- },
- "missing": {
+  "licences": "CC BY, CC BY-SA, CC0, public domain or GODL-India (Government Open Data Licence, attribution required), as stated on the Commons file page. Credit and licence are shown on the leader profile.",
   "ac": {
-   "1": "no lead image",
-   "3": "no Wikipedia article with a West Bengal lead",
-   "5": "no lead image",
-   "6": "no lead image",
-   "8": "no lead image",
-   "9": "no lead image",
-   "10": "no lead image",
-   "11": "no lead image",
-   "12": "no lead image",
-   "14": "no lead image",
-   "15": "no lead image",
-   "16": "no lead image",
-   "17": "no Wikipedia article with a West Bengal lead",
-   "18": "no lead image",
-   "19": "no lead image",
-   "20": "no lead image",
-   "21": "no lead image",
-   "22": "no Wikipedia article with a West Bengal lead",
-   "23": "no lead image",
-   "24": "no Wikipedia article with a West Bengal lead",
-   "25": "no Wikipedia article with a West Bengal lead",
-   "26": "no Wikipedia article with a West Bengal lead",
-   "27": "no lead image",
-   "28": "no Wikipedia article with a West Bengal lead",
-   "29": "no lead image",
-   "30": "no lead image",
-   "31": "no lead image",
-   "32": "no lead image",
-   "33": "no lead image",
-   "34": "no lead image",
-   "35": "no lead image",
-   "36": "no lead image",
-   "37": "no lead image",
-   "39": "no Wikipedia article with a West Bengal lead",
-   "40": "no lead image",
-   "41": "no Wikipedia article with a West Bengal lead",
-   "42": "no lead image",
-   "43": "no lead image",
-   "44": "no lead image",
-   "45": "no Wikipedia article with a West Bengal lead",
-   "46": "no lead image",
-   "48": "no Wikipedia article with a West Bengal lead",
-   "49": "no lead image",
-   "50": "no lead image",
-   "51": "no lead image",
-   "52": "no lead image",
-   "54": "no lead image",
-   "55": "no lead image",
-   "56": "no lead image",
-   "57": "no lead image",
-   "58": "no lead image",
-   "59": "no lead image",
-   "60": "no lead image",
-   "62": "no lead image",
-   "63": "no lead image",
-   "64": "no lead image",
-   "65": "no lead image",
-   "66": "no lead image",
-   "67": "no lead image",
-   "68": "no lead image",
-   "69": "no Wikipedia article with a West Bengal lead",
-   "70": "no Wikipedia article with a West Bengal lead",
-   "71": "no lead image",
-   "72": "no Wikipedia article with a West Bengal lead",
-   "73": "no lead image",
-   "74": "no Wikipedia article with a West Bengal lead",
-   "75": "no lead image",
-   "76": "no Wikipedia article with a West Bengal lead",
-   "77": "no lead image",
-   "78": "no lead image",
-   "79": "no lead image",
-   "81": "no lead image",
-   "82": "no lead image",
-   "83": "no lead image",
-   "85": "no lead image",
-   "86": "no lead image",
-   "87": "no lead image",
-   "88": "no lead image",
-   "89": "no Wikipedia article with a West Bengal lead",
-   "90": "no lead image",
-   "91": "no lead image",
-   "92": "no lead image",
-   "93": "no Wikipedia article with a West Bengal lead",
-   "94": "no lead image",
-   "95": "no lead image",
-   "96": "no lead image",
-   "98": "no lead image",
-   "99": "no Wikipedia article with a West Bengal lead",
-   "100": "no lead image",
-   "101": "no Wikipedia article with a West Bengal lead",
-   "102": "no lead image",
-   "103": "no lead image",
-   "104": "no lead image",
-   "105": "not fetched: rate-limited by Wikimedia, rerun to fill",
-   "106": "no Wikipedia article with a West Bengal lead",
-   "107": "no Wikipedia article with a West Bengal lead",
-   "108": "no lead image",
-   "109": "no lead image",
-   "110": "no lead image",
-   "113": "no lead image",
-   "114": "no lead image",
-   "115": "no lead image",
-   "116": "no lead image",
-   "117": "no lead image",
-   "118": "no lead image",
-   "119": "no Wikipedia article with a West Bengal lead",
-   "120": "no lead image",
-   "122": "no lead image",
-   "123": "no lead image",
-   "124": "no lead image",
-   "125": "no lead image",
-   "126": "no lead image",
-   "127": "no lead image",
-   "128": "no lead image",
-   "129": "no lead image",
-   "130": "no lead image",
-   "131": "no lead image",
-   "132": "no lead image",
-   "133": "no lead image",
-   "134": "no lead image",
-   "135": "no lead image",
-   "136": "no Wikipedia article with a West Bengal lead",
-   "137": "no lead image",
-   "138": "no lead image",
-   "139": "no lead image",
-   "140": "no lead image",
-   "141": "no lead image",
-   "142": "no lead image",
-   "143": "no lead image",
-   "144": "no lead image",
-   "145": "no lead image",
-   "146": "no lead image",
-   "150": "no lead image",
-   "151": "no lead image",
-   "152": "no Wikipedia article with a West Bengal lead",
-   "153": "no Wikipedia article with a West Bengal lead",
-   "155": "no lead image",
-   "157": "no lead image",
-   "159": "no Wikipedia article with a West Bengal lead",
-   "161": "no Wikipedia article with a West Bengal lead",
-   "162": "no Wikipedia article with a West Bengal lead",
-   "163": "no lead image",
-   "164": "no lead image",
-   "165": "no lead image",
-   "166": "no lead image",
-   "168": "no lead image",
-   "169": "no Wikipedia article with a West Bengal lead",
-   "170": "no lead image",
-   "172": "no Wikipedia article with a West Bengal lead",
-   "173": "no lead image",
-   "174": "no Wikipedia article with a West Bengal lead",
-   "175": "no lead image",
-   "177": "no lead image",
-   "178": "no lead image",
-   "180": "no Wikipedia article with a West Bengal lead",
-   "181": "no lead image",
-   "182": "no lead image",
-   "184": "no lead image",
-   "185": "no lead image",
-   "186": "no Wikipedia article with a West Bengal lead",
-   "187": "no Wikipedia article with a West Bengal lead",
-   "188": "no Wikipedia article with a West Bengal lead",
-   "189": "no lead image",
-   "190": "no lead image",
-   "191": "no lead image",
-   "192": "no lead image",
-   "193": "no lead image",
-   "194": "no lead image",
-   "195": "no lead image",
-   "196": "no lead image",
-   "197": "no Wikipedia article with a West Bengal lead",
-   "198": "no lead image",
-   "199": "no lead image",
-   "200": "no lead image",
-   "201": "no lead image",
-   "202": "no lead image",
-   "203": "no lead image",
-   "204": "no lead image",
-   "205": "no lead image",
-   "206": "no lead image",
-   "207": "no lead image",
-   "208": "no lead image",
-   "209": "no lead image",
-   "210": "no Wikipedia article with a West Bengal lead",
-   "211": "no lead image",
-   "212": "no Wikipedia article with a West Bengal lead",
-   "213": "no lead image",
-   "214": "no lead image",
-   "215": "no lead image",
-   "216": "no Wikipedia article with a West Bengal lead",
-   "217": "no lead image",
-   "218": "no lead image",
-   "219": "no lead image",
-   "220": "no lead image",
-   "221": "no lead image",
-   "222": "no lead image",
-   "223": "no lead image",
-   "224": "no Wikipedia article with a West Bengal lead",
-   "225": "no lead image",
-   "226": "no lead image",
-   "227": "no lead image",
-   "228": "no lead image",
-   "229": "no lead image",
-   "230": "no lead image",
-   "231": "no Wikipedia article with a West Bengal lead",
-   "232": "no lead image",
-   "233": "no lead image",
-   "234": "no lead image",
-   "235": "no lead image",
-   "236": "no lead image",
-   "237": "no lead image",
-   "238": "no lead image",
-   "239": "no lead image",
-   "240": "no lead image",
-   "241": "no lead image",
-   "242": "no lead image",
-   "243": "no lead image",
-   "244": "no lead image",
-   "245": "no lead image",
-   "246": "no lead image",
-   "247": "no lead image",
-   "248": "no lead image",
-   "251": "no lead image",
-   "252": "no lead image",
-   "253": "no lead image",
-   "254": "no lead image",
-   "255": "no lead image",
-   "256": "no lead image",
-   "257": "no lead image",
-   "258": "no lead image",
-   "259": "no lead image",
-   "260": "no Wikipedia article with a West Bengal lead",
-   "261": "no lead image",
-   "262": "no lead image",
-   "263": "no lead image",
-   "264": "no lead image",
-   "265": "no lead image",
-   "266": "no lead image",
-   "267": "no lead image",
-   "268": "no lead image",
-   "269": "no lead image",
-   "270": "no lead image",
-   "271": "no lead image",
-   "272": "no lead image",
-   "273": "no lead image",
-   "274": "no lead image",
-   "275": "no lead image",
-   "276": "no lead image",
-   "277": "no lead image",
-   "278": "no Wikipedia article with a West Bengal lead",
-   "279": "no lead image",
-   "281": "no lead image",
-   "282": "no lead image",
-   "283": "no lead image",
-   "284": "no Wikipedia article with a West Bengal lead",
-   "285": "no lead image",
-   "286": "no lead image",
-   "287": "no lead image",
-   "288": "no lead image",
-   "289": "no lead image",
-   "290": "no lead image",
-   "291": "no lead image",
-   "292": "no Wikipedia article with a West Bengal lead",
-   "293": "no Wikipedia article with a West Bengal lead",
-   "294": "no lead image"
+    "2": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Shri_Nisith_Pramanik_Minister.jpg/330px-Shri_Nisith_Pramanik_Minister.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Shri_Nisith_Pramanik_Minister.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shri_Nisith_Pramanik_Minister.jpg",
+      "article": "https://en.wikipedia.org/wiki/Nisith_Pramanik",
+      "licence": "GODL-India",
+      "author": ""
+    },
+    "4": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Rathindra_Bose_%28cropped%29.jpg/330px-Rathindra_Bose_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Rathindra_Bose_(cropped).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Rathindra_Bose_%28cropped%29.jpg",
+      "article": "https://en.wikipedia.org/wiki/Rathindra_Bose",
+      "licence": "GODL-India",
+      "author": "AKSHAYSINGHAL"
+    },
+    "7": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Ajay_Ray.jpg/330px-Ajay_Ray.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Ajay_Ray.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ajay_Ray.jpg",
+      "article": "https://en.wikipedia.org/wiki/Ajay_Ray",
+      "licence": "CC BY-SA 4.0",
+      "author": ""
+    },
+    "13": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Dipak_Barman.jpg/330px-Dipak_Barman.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Dipak_Barman.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Dipak_Barman.jpg",
+      "article": "https://en.wikipedia.org/wiki/Dipak_Barman",
+      "licence": "CC BY-SA 4.0",
+      "author": ""
+    },
+    "38": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Toraf_Hossain_Mandal.jpg/330px-Toraf_Hossain_Mandal.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Toraf_Hossain_Mandal.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Toraf_Hossain_Mandal.jpg",
+      "article": "https://en.wikipedia.org/wiki/Toraf_Hossain_Mandal",
+      "licence": "CC BY-SA 4.0",
+      "author": ""
+    },
+    "47": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Abdur_Rahim_Boxi.jpg/330px-Abdur_Rahim_Boxi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Abdur_Rahim_Boxi.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Abdur_Rahim_Boxi.jpg",
+      "article": "https://en.wikipedia.org/wiki/Abdur_Rahim_Boxi",
+      "licence": "CC BY-SA 4.0",
+      "author": ""
+    },
+    "53": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/1/17/Sabina_Yasmin_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "file": "File:Sabina_Yasmin_(cropped).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Sabina_Yasmin_%28cropped%29.jpg",
+      "article": "https://en.wikipedia.org/wiki/Sabina_Yeasmin",
+      "licence": "CC BY-SA 4.0",
+      "author": ""
+    },
+    "61": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/9/90/Abdul_Aziz_Doctor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "file": "File:Abdul_Aziz_Doctor.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Abdul_Aziz_Doctor.jpg",
+      "article": "https://en.wikipedia.org/wiki/Abdul_Aziz_Doctor",
+      "licence": "CC BY-SA 4.0",
+      "author": ""
+    },
+    "80": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Alifa_Ahmed.png/330px-Alifa_Ahmed.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Alifa_Ahmed.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Alifa_Ahmed.png",
+      "article": "https://en.wikipedia.org/wiki/Alifa_Ahmed",
+      "licence": "CC0",
+      "author": ""
+    },
+    "84": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Srutisekhargoswami.png/330px-Srutisekhargoswami.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Srutisekhargoswami.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Srutisekhargoswami.png",
+      "article": "https://en.wikipedia.org/wiki/Srutisekhar_Goswami",
+      "licence": "CC BY-SA 4.0",
+      "author": ""
+    },
+    "97": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Subrata_Thakur.jpg/330px-Subrata_Thakur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Subrata_Thakur.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Subrata_Thakur.jpg",
+      "article": "https://en.wikipedia.org/wiki/Subrata_Thakur",
+      "licence": "CC0",
+      "author": ""
+    },
+    "111": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Ratna_Debnath.jpg/330px-Ratna_Debnath.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Ratna_Debnath.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ratna_Debnath.jpg",
+      "article": "https://en.wikipedia.org/wiki/Ratna_Debnath",
+      "licence": "CC0",
+      "author": ""
+    },
+    "121": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Muhammad_Abdul_Matin.jpg/330px-Muhammad_Abdul_Matin.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Muhammad_Abdul_Matin.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Muhammad_Abdul_Matin.jpg",
+      "article": "https://en.wikipedia.org/wiki/Abdul_Matin_Muhammad",
+      "licence": "CC0",
+      "author": ""
+    },
+    "147": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/The_actress_Roopa_Ganguli_at_a_Press_Conference_at_36th_International_Film_Festival_of_India_%E2%80%93_2005_in_Panaji%2C_Goa_on_November_30%2C_2005.jpg/330px-The_actress_Roopa_Ganguli_at_a_Press_Conference_at_36th_International_Film_Festival_of_India_%E2%80%93_2005_in_Panaji%2C_Goa_on_November_30%2C_2005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:The_actress_Roopa_Ganguli_at_a_Press_Conference_at_36th_International_Film_Festival_of_India_–_2005_in_Panaji,_Goa_on_November_30,_2005.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:The_actress_Roopa_Ganguli_at_a_Press_Conference_at_36th_International_Film_Festival_of_India_%E2%80%93_2005_in_Panaji%2C_Goa_on_November_30%2C_2005.jpg",
+      "article": "https://en.wikipedia.org/wiki/Roopa_Ganguly",
+      "licence": "GODL-India",
+      "author": ""
+    },
+    "148": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Nawsad_Siddique_ISF.jpg/330px-Nawsad_Siddique_ISF.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Nawsad_Siddique_ISF.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Nawsad_Siddique_ISF.jpg",
+      "article": "https://en.wikipedia.org/wiki/Naushad_Siddiqui",
+      "licence": "CC BY 4.0",
+      "author": ""
+    },
+    "149": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Javed_Ahmed_Khan_-_Kolkata_2023-03-29_4893.jpg/330px-Javed_Ahmed_Khan_-_Kolkata_2023-03-29_4893.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Javed_Ahmed_Khan_-_Kolkata_2023-03-29_4893.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Javed_Ahmed_Khan_-_Kolkata_2023-03-29_4893.jpg",
+      "article": "https://en.wikipedia.org/wiki/Javed_Ahmed_Khan",
+      "licence": "CC BY 3.0",
+      "author": "Biswarup Ganguly"
+    },
+    "154": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Dr._Indranil_Khan_at_his_ministry.jpg/330px-Dr._Indranil_Khan_at_his_ministry.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Dr._Indranil_Khan_at_his_ministry.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Dr._Indranil_Khan_at_his_ministry.jpg",
+      "article": "https://en.wikipedia.org/wiki/Indranil_Khan",
+      "licence": "CC BY 4.0",
+      "author": ""
+    },
+    "156": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Ashok_Kumar_Deb_-_Kolkata_2023-03-29_4901.jpg/330px-Ashok_Kumar_Deb_-_Kolkata_2023-03-29_4901.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Ashok_Kumar_Deb_-_Kolkata_2023-03-29_4901.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ashok_Kumar_Deb_-_Kolkata_2023-03-29_4901.jpg",
+      "article": "https://en.wikipedia.org/wiki/Ashok_Kumar_Deb",
+      "licence": "CC BY 3.0",
+      "author": "Biswarup Ganguly"
+    },
+    "160": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/SWAPAN_DASGUPTA.png/330px-SWAPAN_DASGUPTA.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:SWAPAN_DASGUPTA.png",
+      "page": "https://commons.wikimedia.org/wiki/File:SWAPAN_DASGUPTA.png",
+      "article": "https://en.wikipedia.org/wiki/Swapan_Dasgupta",
+      "licence": "CC0",
+      "author": ""
+    },
+    "167": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Tapas_Roy_MLA.jpg/330px-Tapas_Roy_MLA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Tapas_Roy_MLA.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Tapas_Roy_MLA.jpg",
+      "article": "https://en.wikipedia.org/wiki/Tapas_Roy",
+      "licence": "CC0",
+      "author": ""
+    },
+    "176": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Ritabrata_Banerjee_portrait.jpg/330px-Ritabrata_Banerjee_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Ritabrata_Banerjee_portrait.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Ritabrata_Banerjee_portrait.jpg",
+      "article": "https://en.wikipedia.org/wiki/Ritabrata_Banerjee",
+      "licence": "CC BY-SA 4.0",
+      "author": ""
+    },
+    "179": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hiran_in_Conference.jpg/330px-Hiran_in_Conference.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Hiran_in_Conference.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hiran_in_Conference.jpg",
+      "article": "https://en.wikipedia.org/wiki/Hiran_Chatterjee",
+      "licence": "CC BY-SA 4.0",
+      "author": "Gautam Das"
+    },
+    "183": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Anupam_Ghosh.png/330px-Anupam_Ghosh.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Anupam_Ghosh.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Anupam_Ghosh.png",
+      "article": "https://en.wikipedia.org/wiki/Anupam_Ghosh",
+      "licence": "CC0",
+      "author": ""
+    },
+    "249": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Khudiram_Tudu_Photo.jpg/330px-Khudiram_Tudu_Photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Khudiram_Tudu_Photo.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Khudiram_Tudu_Photo.jpg",
+      "article": "https://en.wikipedia.org/wiki/Kshudiram_Tudu",
+      "licence": "CC0",
+      "author": ""
+    },
+    "250": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Kshetra_Mohan_Hansda.jpg/330px-Kshetra_Mohan_Hansda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Kshetra_Mohan_Hansda.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kshetra_Mohan_Hansda.jpg",
+      "article": "https://en.wikipedia.org/wiki/Kshetra_Mohan_Hansda",
+      "licence": "CC0",
+      "author": ""
+    },
+    "280": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/1/11/Agnimitra_Paul_after_taking_oath_as_Cabinet_Minister_of_West_Bengal_Government_at_Kolkata_%282026%29_%28cropped%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "file": "File:Agnimitra_Paul_after_taking_oath_as_Cabinet_Minister_of_West_Bengal_Government_at_Kolkata_(2026)_(cropped).jpeg",
+      "page": "https://commons.wikimedia.org/wiki/File:Agnimitra_Paul_after_taking_oath_as_Cabinet_Minister_of_West_Bengal_Government_at_Kolkata_%282026%29_%28cropped%29.jpeg",
+      "article": "https://en.wikipedia.org/wiki/Agnimitra_Paul",
+      "licence": "GODL-India",
+      "author": ""
+    },
+    "112": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Madan_Mitra.jpg/330px-Madan_Mitra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Madan_Mitra.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Madan_Mitra.jpg",
+      "article": "https://en.wikipedia.org/wiki/Madan_Mitra",
+      "licence": "CC BY-SA 4.0",
+      "author": "Mainakchatterjee.tech"
+    },
+    "158": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Firhad_Hakim.jpg/330px-Firhad_Hakim.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Firhad_Hakim.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Firhad_Hakim.jpg",
+      "article": "https://en.wikipedia.org/wiki/Firhad_Hakim",
+      "licence": "CC BY-SA 4.0",
+      "author": "Mainakchatterjee.tech"
+    },
+    "171": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Arup_Roy_-_Howrah_2013-04-28_6724.JPG/330px-Arup_Roy_-_Howrah_2013-04-28_6724.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Arup_Roy_-_Howrah_2013-04-28_6724.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Arup_Roy_-_Howrah_2013-04-28_6724.JPG",
+      "article": "https://en.wikipedia.org/wiki/Arup_Roy",
+      "licence": "CC BY 3.0",
+      "author": "Biswarup Ganguly"
+    },
+    "1": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_07_2026_03_40_32.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/308?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "3": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_11_04_31.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/310?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "5": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_11_11_45.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/311?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "6": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_11_41_03.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/312?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "8": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_11_52_15.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/314?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "9": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_12_17_02.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/315?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "10": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_12_26_05.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/316?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "11": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_12_31_55.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/317?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "12": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_12_36_38.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/318?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "14": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_12_47_52.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/320?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "15": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_12_57_46.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/321?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "16": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_01_04_02.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/322?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "17": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_01_09_22.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/323?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "18": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_01_13_20.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/324?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "19": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_01_19_15.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/325?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "20": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_01_26_18.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/326?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "21": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_01_38_54.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/327?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "22": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_01_43_04.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/328?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "23": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_01_46_33.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/329?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "24": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_01_51_53.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/330?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "25": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_01_56_20.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/331?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "26": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_02_01_09.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/332?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "27": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_02_05_32.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/333?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "28": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_02_09_26.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/334?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "29": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_02_13_44.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/335?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "30": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_03_44_14.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/336?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "31": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_03_52_47.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/337?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "32": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_03_56_17.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/338?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "33": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_04_00_29.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/339?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "34": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_04_45_17.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/340?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "35": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_04_48_52.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/341?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "36": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_05_07_10.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/342?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "37": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_05_10_25.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/343?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "39": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_08_2026_05_32_20.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/345?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "40": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_09_46_24.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/346?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "41": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_09_49_50.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/347?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "42": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_09_58_00.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/348?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "43": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_10_01_42.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/349?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "44": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_10_14_22.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/350?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "45": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_10_19_58.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/351?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "46": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_10_23_51.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/352?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "48": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_10_38_49.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/354?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "49": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_10_43_05.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/355?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "50": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_10_53_13.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/356?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "51": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_10_58_01.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/357?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "52": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_11_02_13.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/358?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "54": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_11_25_04.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/360?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "55": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_11_38_33.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/361?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "56": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_11_45_48.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/362?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "57": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_11_52_13.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/363?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "58": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_11_58_24.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/364?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "59": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_12_01_47.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/365?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "60": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_12_11_49.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/366?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "62": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_12_31_00.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/368?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "63": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_12_34_15.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/369?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "64": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_12_38_10.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/370?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "65": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_12_41_53.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/371?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "66": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_12_46_04.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/372?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "67": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_01_13_29.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/373?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "68": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_22_2026_10_01_17.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/374?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "69": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_01_21_27.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/375?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "70": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/10_28_2026_02_41_26.png",
+      "page": "https://wbla.neva.gov.in/Member/Details/598?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "71": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_01_44_11.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/377?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "72": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_01_48_34.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/378?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "73": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_01_56_42.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/379?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "74": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_01_37_17.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/376?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "75": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_02_05_31.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/380?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "76": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_02_08_42.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/381?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "77": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_02_13_33.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/382?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "78": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_02_18_59.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/383?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "79": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_02_23_25.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/384?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "81": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_03_24_22.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/386?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "82": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_03_28_40.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/387?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "83": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_03_32_43.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/388?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "85": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_03_40_52.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/390?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "86": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_03_45_18.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/391?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "87": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_03_49_06.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/392?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "88": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_03_56_30.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/393?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "89": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_04_03_01.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/394?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "90": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_04_08_28.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/395?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "91": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_04_13_20.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/396?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "92": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_04_17_25.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/397?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "93": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_04_21_23.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/398?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "94": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_04_45_46.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/399?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "95": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_04_49_38.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/400?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "96": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_04_53_32.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/401?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "98": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_05_05_14.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/403?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "99": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_05_09_19.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/404?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "100": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_09_2026_05_12_14.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/405?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "101": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_10_22_02.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/406?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "102": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_10_27_22.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/407?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "103": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_10_32_10.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/408?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "104": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_10_36_17.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/409?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "105": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_10_39_35.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/410?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "106": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_10_43_11.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/411?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "107": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_10_46_02.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/412?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "108": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_10_49_03.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/413?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "109": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_11_05_02.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/414?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "110": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_11_08_28.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/415?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "113": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_11_26_53.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/418?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "114": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_11_31_16.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/419?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "115": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_11_34_00.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/420?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "116": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_11_38_11.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/421?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "117": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_11_42_25.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/422?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "118": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_11_49_16.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/423?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "119": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_11_52_58.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/424?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "120": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_11_56_28.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/425?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "122": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_12_06_41.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/427?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "123": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_12_11_27.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/428?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "124": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_12_16_39.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/429?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "125": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_12_20_02.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/430?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "126": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_12_24_07.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/431?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "127": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_01_05_16.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/432?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "128": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_01_09_53.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/433?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "129": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_01_16_40.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/434?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "130": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_01_21_25.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/435?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "131": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_01_24_46.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/436?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "132": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_01_28_08.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/437?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "133": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_01_32_17.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/438?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "134": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_01_34_55.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/439?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "135": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_01_38_00.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/440?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "136": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_01_41_18.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/441?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "137": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_01_44_13.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/442?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "138": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_01_46_43.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/443?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "139": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_01_49_07.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/444?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "140": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_01_52_25.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/445?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "141": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_01_56_24.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/446?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "142": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_02_00_38.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/447?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "143": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_02_04_01.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/448?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "144": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_02_06_07.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/449?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "145": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_02_09_21.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/450?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "146": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_10_2026_02_11_42.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/451?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "150": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_10_55_16.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/455?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "151": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_10_55_30.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/456?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "152": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_10_55_44.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/457?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "153": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_10_55_58.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/458?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "155": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_10_57_06.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/460?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "157": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_10_57_36.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/462?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "159": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_15_2026_02_29_04.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/307?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "161": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_10_58_33.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/465?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "162": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_10_58_46.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/466?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "163": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_10_58_59.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/467?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "164": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_10_59_11.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/468?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "165": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_10_59_23.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/469?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "166": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_10_59_33.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/470?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "168": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_10_59_57.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/472?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "169": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_11_06_38.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/473?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "170": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_11_09_40.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/474?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "172": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_11_14_52.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/476?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "173": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_11_17_51.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/477?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "174": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_11_24_00.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/478?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "175": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_11_32_44.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/479?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "177": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_11_45_01.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/481?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "178": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_11_57_52.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/482?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "180": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_12_05_13.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/484?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "181": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_12_08_10.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/485?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "182": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_12_13_29.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/486?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "184": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_12_21_13.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/488?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "185": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_12_35_06.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/489?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "186": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_12_37_57.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/490?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "187": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_04_16_24.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/491?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "188": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_04_19_38.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/492?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "189": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_04_24_00.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/493?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "190": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_04_27_10.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/494?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "191": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_04_31_30.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/495?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "192": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_04_34_14.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/496?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "193": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_04_36_42.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/497?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "194": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_04_41_47.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/498?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "195": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_04_45_44.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/499?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "196": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_04_49_07.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/500?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "197": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_04_53_38.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/501?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "198": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_04_57_05.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/502?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "199": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_04_59_45.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/503?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "200": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_05_03_00.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/504?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "201": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_05_05_55.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/505?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "202": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_13_2026_05_08_44.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/506?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "203": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_10_29_00.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/507?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "204": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_10_31_35.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/508?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "205": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_10_35_12.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/509?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "206": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_10_39_03.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/510?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "207": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_10_42_05.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/511?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "208": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_10_45_05.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/512?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "209": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_10_47_55.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/513?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "210": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/10_28_2026_02_46_05.png",
+      "page": "https://wbla.neva.gov.in/Member/Details/599?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "211": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_11_07_56.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/514?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "212": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_23_2026_11_05_00.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/515?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "213": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_11_22_24.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/516?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "214": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_12_02_49.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/517?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "215": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_11_28_09.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/518?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "216": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_11_31_35.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/519?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "217": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_11_34_56.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/520?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "218": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_11_37_59.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/521?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "219": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_11_57_29.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/522?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "220": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_12_05_34.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/523?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "221": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_12_08_37.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/524?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "222": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_12_11_55.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/525?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "223": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_12_27_24.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/526?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "224": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_12_40_59.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/527?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "225": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_12_44_11.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/528?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "226": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_12_46_49.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/529?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "227": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_12_51_43.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/530?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "228": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_12_54_58.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/531?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "229": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_01_01_26.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/532?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "230": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_01_04_22.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/533?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "231": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_01_07_25.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/534?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "232": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_01_11_32.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/535?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "233": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_01_44_46.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/536?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "234": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_01_48_09.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/537?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "235": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_01_52_20.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/538?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "236": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_01_55_39.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/539?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "237": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_02_02_46.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/540?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "238": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_02_06_13.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/541?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "239": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_02_13_17.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/542?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "240": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_02_16_46.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/543?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "241": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_02_21_58.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/544?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "242": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_03_07_34.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/545?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "243": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_03_11_10.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/546?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "244": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_03_14_20.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/547?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "245": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_03_19_36.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/548?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "246": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_03_22_57.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/549?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "247": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_03_32_35.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/550?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "248": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_03_35_42.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/551?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "251": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_03_46_34.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/554?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "252": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_03_49_27.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/555?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "253": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_04_07_49.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/556?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "254": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_04_10_34.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/557?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "255": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_04_14_37.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/558?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "256": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_04_17_53.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/559?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "257": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_04_20_39.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/560?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "258": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_04_23_24.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/561?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "259": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_04_26_09.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/562?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "260": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_22_2026_09_59_41.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/563?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "261": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_04_32_27.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/564?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "262": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_04_34_46.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/565?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "263": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_04_19.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/566?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "264": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_06_53.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/567?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "265": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_09_23.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/568?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "266": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_11_28.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/569?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "267": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_13_52.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/570?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "268": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_17_11.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/571?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "269": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_19_58.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/572?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "270": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_22_33.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/573?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "271": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_25_01.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/574?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "272": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_27_19.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/575?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "273": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_30_34.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/576?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "274": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_33_12.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/577?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "275": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_49_54.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/578?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "276": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_52_41.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/579?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "277": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_54_56.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/580?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "278": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_05_57_31.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/581?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "279": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_06_01_15.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/582?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "281": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_06_16_18.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/584?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "282": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_06_22_25.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/585?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "283": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_14_2026_06_24_55.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/586?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "284": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_15_2026_09_33_55.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/587?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "285": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_15_2026_09_38_25.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/588?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "286": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_15_2026_09_41_14.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/589?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "287": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_15_2026_09_43_38.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/590?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "288": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_15_2026_09_46_42.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/591?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "289": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_15_2026_09_49_33.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/592?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "290": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_15_2026_09_51_56.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/593?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "291": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_15_2026_09_54_26.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/594?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "292": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_15_2026_09_58_09.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/595?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "293": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_15_2026_10_00_34.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/596?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    },
+    "294": {
+      "photo": "https://cms.neva.gov.in/NeVA/WB/FileStructures/Member/thumb/07_15_2026_10_03_37.jpg",
+      "page": "https://wbla.neva.gov.in/Member/Details/597?AssemblyID=18",
+      "source": "West Bengal Legislative Assembly (NeVA)",
+      "licence": "Official assembly portal portrait (attribution: wbla.neva.gov.in)"
+    }
   },
   "pc": {
-   "1": "no Wikipedia article with a West Bengal lead",
-   "2": "no lead image hosted on Wikimedia Commons",
-   "3": "no lead image",
-   "5": "no Wikipedia article with a West Bengal lead",
-   "6": "no Wikipedia article with a West Bengal lead",
-   "7": "no lead image",
-   "9": "no Wikipedia article with a West Bengal lead",
-   "10": "licence not reusable (GFDL)",
-   "11": "no Wikipedia article with a West Bengal lead",
-   "12": "no Wikipedia article with a West Bengal lead",
-   "13": "no Wikipedia article with a West Bengal lead",
-   "14": "no Wikipedia article with a West Bengal lead",
-   "16": "no Wikipedia article with a West Bengal lead",
-   "18": "no person on record",
-   "19": "no Wikipedia article with a West Bengal lead",
-   "20": "no Wikipedia article with a West Bengal lead",
-   "21": "no Wikipedia article with a West Bengal lead",
-   "22": "no Wikipedia article with a West Bengal lead",
-   "23": "no Wikipedia article with a West Bengal lead",
-   "25": "no Wikipedia article with a West Bengal lead",
-   "26": "no lead image",
-   "27": "no Wikipedia article with a West Bengal lead",
-   "28": "no Wikipedia article with a West Bengal lead",
-   "29": "no Wikipedia article with a West Bengal lead",
-   "30": "no Wikipedia article with a West Bengal lead",
-   "31": "no lead image",
-   "32": "no Wikipedia article with a West Bengal lead",
-   "35": "no lead image hosted on Wikimedia Commons",
-   "36": "no Wikipedia article with a West Bengal lead",
-   "37": "no Wikipedia article with a West Bengal lead",
-   "38": "no lead image",
-   "39": "no Wikipedia article with a West Bengal lead",
-   "40": "no Wikipedia article with a West Bengal lead",
-   "41": "no lead image",
-   "42": "no Wikipedia article with a West Bengal lead"
-  }
- },
- "counts": {
-  "ac": {
-   "photo": 29,
-   "missing": 265,
-   "total": 294
+    "8": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/6/64/Isha_Khan_Choudhury.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "file": "File:Isha_Khan_Choudhury.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Isha_Khan_Choudhury.jpg",
+      "article": "https://en.wikipedia.org/wiki/Isha_Khan_Choudhury",
+      "licence": "CC BY-SA 4.0",
+      "author": ""
+    },
+    "15": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Partha_Bhowmick.png/330px-Partha_Bhowmick.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Partha_Bhowmick.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Partha_Bhowmick.png",
+      "article": "https://en.wikipedia.org/wiki/Partha_Bhowmick",
+      "licence": "CC0",
+      "author": ""
+    },
+    "17": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Kakoli_Ghosh_Dastidar_flagging_off_the_Howrah-Pune_Suvidha_AC_Express_from_Howrah_Station%2C_West_Bengal.jpg/330px-Kakoli_Ghosh_Dastidar_flagging_off_the_Howrah-Pune_Suvidha_AC_Express_from_Howrah_Station%2C_West_Bengal.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Kakoli_Ghosh_Dastidar_flagging_off_the_Howrah-Pune_Suvidha_AC_Express_from_Howrah_Station,_West_Bengal.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kakoli_Ghosh_Dastidar_flagging_off_the_Howrah-Pune_Suvidha_AC_Express_from_Howrah_Station%2C_West_Bengal.jpg",
+      "article": "https://en.wikipedia.org/wiki/Kakoli_Ghosh_Dastidar",
+      "licence": "GODL-India",
+      "author": ""
+    },
+    "24": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Shri_Sudip_Bandyopadhyay_official_portrait.jpg/330px-Shri_Sudip_Bandyopadhyay_official_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Shri_Sudip_Bandyopadhyay_official_portrait.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shri_Sudip_Bandyopadhyay_official_portrait.jpg",
+      "article": "https://en.wikipedia.org/wiki/Sudip_Bandyopadhyay",
+      "licence": "GODL-India",
+      "author": ""
+    },
+    "33": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/%E1%B1%A0%E1%B1%B7%E1%B1%AE%E1%B1%A8%E1%B1%A3%E1%B1%9F%E1%B1%9E_%E1%B1%A5%E1%B1%9A%E1%B1%A8%E1%B1%AE%E1%B1%B1.jpg/330px-%E1%B1%A0%E1%B1%B7%E1%B1%AE%E1%B1%A8%E1%B1%A3%E1%B1%9F%E1%B1%9E_%E1%B1%A5%E1%B1%9A%E1%B1%A8%E1%B1%AE%E1%B1%B1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:ᱠᱷᱮᱨᱣᱟᱞ_ᱥᱚᱨᱮᱱ.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%E1%B1%A0%E1%B1%B7%E1%B1%AE%E1%B1%A8%E1%B1%A3%E1%B1%9F%E1%B1%9E_%E1%B1%A5%E1%B1%9A%E1%B1%A8%E1%B1%AE%E1%B1%B1.jpg",
+      "article": "https://en.wikipedia.org/wiki/Kalipada_Soren",
+      "licence": "CC BY-SA 4.0",
+      "author": "ᱥᱟᱹᱜᱩᱱ ᱗"
+    },
+    "34": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/June_Malia.jpg/330px-June_Malia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:June_Malia.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:June_Malia.jpg",
+      "article": "https://en.wikipedia.org/wiki/June_Malia",
+      "licence": "CC BY-SA 4.0",
+      "author": ""
+    },
+    "4": {
+      "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Raju_Bista%2C_Member_of_Parliament_%28Lok_Sabha%29_from_Darjeeling%2C_West_Bengal_meeting_with_the_President_of_India%2C_Smt._Droupadi_Murmu_at_Rashtrapati_Bhavan.jpg/330px-Raju_Bista%2C_Member_of_Parliament_%28Lok_Sabha%29_from_Darjeeling%2C_West_Bengal_meeting_with_the_President_of_India%2C_Smt._Droupadi_Murmu_at_Rashtrapati_Bhavan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "file": "File:Raju_Bista,_Member_of_Parliament_(Lok_Sabha)_from_Darjeeling,_West_Bengal_meeting_with_the_President_of_India,_Smt._Droupadi_Murmu_at_Rashtrapati_Bhavan.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Raju_Bista%2C_Member_of_Parliament_%28Lok_Sabha%29_from_Darjeeling%2C_West_Bengal_meeting_with_the_President_of_India%2C_Smt._Droupadi_Murmu_at_Rashtrapati_Bhavan.jpg",
+      "article": "https://en.wikipedia.org/wiki/Raju_Bista",
+      "licence": "GODL-India",
+      "author": "President Secretariat (Rashtrapati Bhavan)"
+    }
   },
-  "pc": {
-   "photo": 7,
-   "missing": 35,
-   "total": 42
+  "missing": {
+    "ac": {
+      "1": "no lead image",
+      "3": "no Wikipedia article with a West Bengal lead",
+      "5": "no lead image",
+      "6": "no lead image",
+      "8": "no lead image",
+      "9": "no lead image",
+      "10": "no lead image",
+      "11": "no lead image",
+      "12": "no lead image",
+      "14": "no lead image",
+      "15": "no lead image",
+      "16": "no lead image",
+      "17": "no Wikipedia article with a West Bengal lead",
+      "18": "no lead image",
+      "19": "no lead image",
+      "20": "no lead image",
+      "21": "no lead image",
+      "22": "no Wikipedia article with a West Bengal lead",
+      "23": "no lead image",
+      "24": "no Wikipedia article with a West Bengal lead",
+      "25": "no Wikipedia article with a West Bengal lead",
+      "26": "no Wikipedia article with a West Bengal lead",
+      "27": "no lead image",
+      "28": "no Wikipedia article with a West Bengal lead",
+      "29": "no lead image",
+      "30": "no lead image",
+      "31": "no lead image",
+      "32": "no lead image",
+      "33": "no lead image",
+      "34": "no lead image",
+      "35": "no lead image",
+      "36": "no lead image",
+      "37": "no lead image",
+      "39": "no Wikipedia article with a West Bengal lead",
+      "40": "no lead image",
+      "41": "no Wikipedia article with a West Bengal lead",
+      "42": "no lead image",
+      "43": "no lead image",
+      "44": "no lead image",
+      "45": "no Wikipedia article with a West Bengal lead",
+      "46": "no lead image",
+      "48": "no Wikipedia article with a West Bengal lead",
+      "49": "no lead image",
+      "50": "no lead image",
+      "51": "no lead image",
+      "52": "no lead image",
+      "54": "no lead image",
+      "55": "no lead image",
+      "56": "no lead image",
+      "57": "no lead image",
+      "58": "no lead image",
+      "59": "no lead image",
+      "60": "no lead image",
+      "62": "no lead image",
+      "63": "no lead image",
+      "64": "no lead image",
+      "65": "no lead image",
+      "66": "no lead image",
+      "67": "no lead image",
+      "68": "no lead image",
+      "69": "no Wikipedia article with a West Bengal lead",
+      "70": "no Wikipedia article with a West Bengal lead",
+      "71": "no lead image",
+      "72": "no Wikipedia article with a West Bengal lead",
+      "73": "no lead image",
+      "74": "no Wikipedia article with a West Bengal lead",
+      "75": "no lead image",
+      "76": "no Wikipedia article with a West Bengal lead",
+      "77": "no lead image",
+      "78": "no lead image",
+      "79": "no lead image",
+      "81": "no lead image",
+      "82": "no lead image",
+      "83": "no lead image",
+      "85": "no lead image",
+      "86": "no lead image",
+      "87": "no lead image",
+      "88": "no lead image",
+      "89": "no Wikipedia article with a West Bengal lead",
+      "90": "no lead image",
+      "91": "no lead image",
+      "92": "no lead image",
+      "93": "no Wikipedia article with a West Bengal lead",
+      "94": "no lead image",
+      "95": "no lead image",
+      "96": "no lead image",
+      "98": "no lead image",
+      "99": "no Wikipedia article with a West Bengal lead",
+      "100": "no lead image",
+      "101": "no Wikipedia article with a West Bengal lead",
+      "102": "no lead image",
+      "103": "no lead image",
+      "104": "no lead image",
+      "105": "not fetched: rate-limited by Wikimedia, rerun to fill",
+      "106": "no Wikipedia article with a West Bengal lead",
+      "107": "no Wikipedia article with a West Bengal lead",
+      "108": "no lead image",
+      "109": "no lead image",
+      "110": "no lead image",
+      "113": "no lead image",
+      "114": "no lead image",
+      "115": "no lead image",
+      "116": "no lead image",
+      "117": "no lead image",
+      "118": "no lead image",
+      "119": "no Wikipedia article with a West Bengal lead",
+      "120": "no lead image",
+      "122": "no lead image",
+      "123": "no lead image",
+      "124": "no lead image",
+      "125": "no lead image",
+      "126": "no lead image",
+      "127": "no lead image",
+      "128": "no lead image",
+      "129": "no lead image",
+      "130": "no lead image",
+      "131": "no lead image",
+      "132": "no lead image",
+      "133": "no lead image",
+      "134": "no lead image",
+      "135": "no lead image",
+      "136": "no Wikipedia article with a West Bengal lead",
+      "137": "no lead image",
+      "138": "no lead image",
+      "139": "no lead image",
+      "140": "no lead image",
+      "141": "no lead image",
+      "142": "no lead image",
+      "143": "no lead image",
+      "144": "no lead image",
+      "145": "no lead image",
+      "146": "no lead image",
+      "150": "no lead image",
+      "151": "no lead image",
+      "152": "no Wikipedia article with a West Bengal lead",
+      "153": "no Wikipedia article with a West Bengal lead",
+      "155": "no lead image",
+      "157": "no lead image",
+      "159": "no Wikipedia article with a West Bengal lead",
+      "161": "no Wikipedia article with a West Bengal lead",
+      "162": "no Wikipedia article with a West Bengal lead",
+      "163": "no lead image",
+      "164": "no lead image",
+      "165": "no lead image",
+      "166": "no lead image",
+      "168": "no lead image",
+      "169": "no Wikipedia article with a West Bengal lead",
+      "170": "no lead image",
+      "172": "no Wikipedia article with a West Bengal lead",
+      "173": "no lead image",
+      "174": "no Wikipedia article with a West Bengal lead",
+      "175": "no lead image",
+      "177": "no lead image",
+      "178": "no lead image",
+      "180": "no Wikipedia article with a West Bengal lead",
+      "181": "no lead image",
+      "182": "no lead image",
+      "184": "no lead image",
+      "185": "no lead image",
+      "186": "no Wikipedia article with a West Bengal lead",
+      "187": "no Wikipedia article with a West Bengal lead",
+      "188": "no Wikipedia article with a West Bengal lead",
+      "189": "no lead image",
+      "190": "no lead image",
+      "191": "no lead image",
+      "192": "no lead image",
+      "193": "no lead image",
+      "194": "no lead image",
+      "195": "no lead image",
+      "196": "no lead image",
+      "197": "no Wikipedia article with a West Bengal lead",
+      "198": "no lead image",
+      "199": "no lead image",
+      "200": "no lead image",
+      "201": "no lead image",
+      "202": "no lead image",
+      "203": "no lead image",
+      "204": "no lead image",
+      "205": "no lead image",
+      "206": "no lead image",
+      "207": "no lead image",
+      "208": "no lead image",
+      "209": "no lead image",
+      "210": "no Wikipedia article with a West Bengal lead",
+      "211": "no lead image",
+      "212": "no Wikipedia article with a West Bengal lead",
+      "213": "no lead image",
+      "214": "no lead image",
+      "215": "no lead image",
+      "216": "no Wikipedia article with a West Bengal lead",
+      "217": "no lead image",
+      "218": "no lead image",
+      "219": "no lead image",
+      "220": "no lead image",
+      "221": "no lead image",
+      "222": "no lead image",
+      "223": "no lead image",
+      "224": "no Wikipedia article with a West Bengal lead",
+      "225": "no lead image",
+      "226": "no lead image",
+      "227": "no lead image",
+      "228": "no lead image",
+      "229": "no lead image",
+      "230": "no lead image",
+      "231": "no Wikipedia article with a West Bengal lead",
+      "232": "no lead image",
+      "233": "no lead image",
+      "234": "no lead image",
+      "235": "no lead image",
+      "236": "no lead image",
+      "237": "no lead image",
+      "238": "no lead image",
+      "239": "no lead image",
+      "240": "no lead image",
+      "241": "no lead image",
+      "242": "no lead image",
+      "243": "no lead image",
+      "244": "no lead image",
+      "245": "no lead image",
+      "246": "no lead image",
+      "247": "no lead image",
+      "248": "no lead image",
+      "251": "no lead image",
+      "252": "no lead image",
+      "253": "no lead image",
+      "254": "no lead image",
+      "255": "no lead image",
+      "256": "no lead image",
+      "257": "no lead image",
+      "258": "no lead image",
+      "259": "no lead image",
+      "260": "no Wikipedia article with a West Bengal lead",
+      "261": "no lead image",
+      "262": "no lead image",
+      "263": "no lead image",
+      "264": "no lead image",
+      "265": "no lead image",
+      "266": "no lead image",
+      "267": "no lead image",
+      "268": "no lead image",
+      "269": "no lead image",
+      "270": "no lead image",
+      "271": "no lead image",
+      "272": "no lead image",
+      "273": "no lead image",
+      "274": "no lead image",
+      "275": "no lead image",
+      "276": "no lead image",
+      "277": "no lead image",
+      "278": "no Wikipedia article with a West Bengal lead",
+      "279": "no lead image",
+      "281": "no lead image",
+      "282": "no lead image",
+      "283": "no lead image",
+      "284": "no Wikipedia article with a West Bengal lead",
+      "285": "no lead image",
+      "286": "no lead image",
+      "287": "no lead image",
+      "288": "no lead image",
+      "289": "no lead image",
+      "290": "no lead image",
+      "291": "no lead image",
+      "292": "no Wikipedia article with a West Bengal lead",
+      "293": "no Wikipedia article with a West Bengal lead",
+      "294": "no lead image"
+    },
+    "pc": {
+      "1": "no Wikipedia article with a West Bengal lead",
+      "2": "no lead image hosted on Wikimedia Commons",
+      "3": "no lead image",
+      "5": "no Wikipedia article with a West Bengal lead",
+      "6": "no Wikipedia article with a West Bengal lead",
+      "7": "no lead image",
+      "9": "no Wikipedia article with a West Bengal lead",
+      "10": "licence not reusable (GFDL)",
+      "11": "no Wikipedia article with a West Bengal lead",
+      "12": "no Wikipedia article with a West Bengal lead",
+      "13": "no Wikipedia article with a West Bengal lead",
+      "14": "no Wikipedia article with a West Bengal lead",
+      "16": "no Wikipedia article with a West Bengal lead",
+      "18": "no person on record",
+      "19": "no Wikipedia article with a West Bengal lead",
+      "20": "no Wikipedia article with a West Bengal lead",
+      "21": "no Wikipedia article with a West Bengal lead",
+      "22": "no Wikipedia article with a West Bengal lead",
+      "23": "no Wikipedia article with a West Bengal lead",
+      "25": "no Wikipedia article with a West Bengal lead",
+      "26": "no lead image",
+      "27": "no Wikipedia article with a West Bengal lead",
+      "28": "no Wikipedia article with a West Bengal lead",
+      "29": "no Wikipedia article with a West Bengal lead",
+      "30": "no Wikipedia article with a West Bengal lead",
+      "31": "no lead image",
+      "32": "no Wikipedia article with a West Bengal lead",
+      "35": "no lead image hosted on Wikimedia Commons",
+      "36": "no Wikipedia article with a West Bengal lead",
+      "37": "no Wikipedia article with a West Bengal lead",
+      "38": "no lead image",
+      "39": "no Wikipedia article with a West Bengal lead",
+      "40": "no Wikipedia article with a West Bengal lead",
+      "41": "no lead image",
+      "42": "no Wikipedia article with a West Bengal lead"
+    }
+  },
+  "counts": {
+    "ac": 294,
+    "pc": 7,
+    "total": 301
   }
- }
 }

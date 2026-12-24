@@ -173,6 +173,30 @@
         "office": "Plot No.-AH/5 (2nd Floor), Action Area-1A, New Town, Rajarhat, Kolkata - 700163",
         "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
       }
+    ],
+    "water_phe": [
+      {
+        "name": "",
+        "officeOnly": true,
+        "designation": "Principal Secretary, Public Health Engineering Department (WBPHED)",
+        "scope": "state",
+        "phone": "033-29520141",
+        "email": "secy@wbphed.gov.in",
+        "office": "Janaswasthya Karigari Bhawan, CN-8, Sector V, Bidhannagar, Kolkata - 700091",
+        "verifiedDate": "2026-06-03",
+        "sourceUrl": "https://www.indiacustomercare.com/west-bengal-public-health-engineering-department-contact-no"
+      },
+      {
+        "name": "",
+        "officeOnly": true,
+        "designation": "Engineer-in-Chief, PHE Directorate, West Bengal",
+        "scope": "state",
+        "phone": "033-29520166",
+        "email": "eic@wbphed.gov.in",
+        "office": "Janaswasthya Karigari Bhawan, CN-8, Sector V, Bidhannagar, Kolkata - 700091",
+        "verifiedDate": "2026-06-03",
+        "sourceUrl": "https://www.indiacustomercare.com/west-bengal-public-health-engineering-department-contact-no"
+      }
     ]
   },
   "districts": {
@@ -5639,7 +5663,8 @@
           "scope": "district",
           "office": "Deben Mahato Govt. Medical College & Hospital, Purulia",
           "verifiedDate": "2026-12-03",
-          "sourceUrl": "https://purulia.nic.in/past-notices/tenders"
+          "sourceUrl": "https://purulia.nic.in/past-notices/tenders",
+          "email": "pgmchmsvp@gmail.com"
         },
         {
           "name": "Sri Sudip Pal",
@@ -5841,7 +5866,9 @@
           "scope": "district",
           "office": "Office of the Superintendent of Police, Purulia",
           "verifiedDate": "2026-06-08",
-          "sourceUrl": "https://www.thehansindia.com/news/national/massive-reshuffle-in-bengal-police-179-ips-officers-transferred-1084127"
+          "sourceUrl": "https://www.thehansindia.com/news/national/massive-reshuffle-in-bengal-police-179-ips-officers-transferred-1084127",
+          "phone": "03252-222304",
+          "email": "sp-pla@policewb.gov.in"
         }
       ],
       "power": [
@@ -5891,6 +5918,17 @@
           "office": "Ranchi Road, P.H.E. Complex, Purulia",
           "verifiedDate": "2026-12-23",
           "sourceUrl": "https://app1.wbphed.gov.in/phed_v3_view/DWF00001/print.html?Par_Location=Purulia%20Division,Office%20of%20the%20Executive%20Engineer%20Purulia%20Division%20PHE%20Dte.%20Ranchi%20Road,%20P.H.E%20complex,%20Purulia&Par_RepId=SMR00205&Par_LvlRefCd=000070&Par_DistCd=340&Par_YrMonth=202109"
+        },
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "pd_phe_pmu",
+          "designation": "Project Director, PMU Purulia (JICA), PHE Directorate",
+          "scope": "district",
+          "email": "pmu_Pur@wbphed.gov.in",
+          "office": "PHE Complex, Ranchi Road, Purulia - 723101",
+          "verifiedDate": "2026-06-03",
+          "sourceUrl": "https://www.indiacustomercare.com/west-bengal-public-health-engineering-department-contact-no"
         }
       ],
       "welfare_food": [
@@ -5902,7 +5940,9 @@
           "scope": "district",
           "office": "BCW & Tribal Development, Purulia",
           "verifiedDate": "2026-11-27",
-          "sourceUrl": "https://purulia.nic.in/past-notices/tenders"
+          "sourceUrl": "https://purulia.nic.in/past-notices/tenders",
+          "phone": "03252-222453",
+          "email": "pobcwprl@gmail.com"
         },
         {
           "name": "",
@@ -6169,6 +6209,10 @@
       "roads_pwd": 10,
       "water_phe": 5,
       "welfare_food": 25
-    }
+    },
+    "totalDesks": 588,
+    "namedOfficers": 564,
+    "officeOnlyDesks": 24,
+    "stateHeads": 9
   }
 }
