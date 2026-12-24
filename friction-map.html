@@ -124,7 +124,7 @@
       </div>
       <div class="fm-field">
         <label for="fm-loc">District / Ward / Block</label>
-        <input id="fm-loc" type="text" required placeholder="e.g. Purulia Ward 5, Raghunathpur Block">
+        <input id="fm-loc" type="text" required placeholder="e.g. Ward 5, Municipal Office">
       </div>
       <div class="fm-field">
         <label for="fm-month">Month</label>
@@ -267,16 +267,20 @@
 
     document.getElementById('fm-form').addEventListener('submit', e => {
       e.preventDefault();
+      const scrub = s => String(s || '')
+        .replace(/\b(?:\+?91[\s-]?)?[6-9]\d{9}\b/g, '[redacted-phone]')
+        .replace(/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g, '[redacted-id]')
+        .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[redacted-email]');
       const entry = {
         cat: document.getElementById('fm-cat').value,
         ev: document.getElementById('fm-ev').value,
         dept: document.getElementById('fm-dept').value,
-        proc: document.getElementById('fm-proc').value.trim(),
-        loc: document.getElementById('fm-loc').value.trim(),
+        proc: scrub(document.getElementById('fm-proc').value.trim()),
+        loc: scrub(document.getElementById('fm-loc').value.trim()),
         month: document.getElementById('fm-month').value,
         official: Math.max(0, Number(document.getElementById('fm-official').value || 0)),
         asked: Math.max(0, Number(document.getElementById('fm-asked').value || 0)),
-        note: document.getElementById('fm-note').value.trim(),
+        note: scrub(document.getElementById('fm-note').value.trim()),
         logged_at: new Date().toISOString()
       };
       if (!entry.proc || !entry.loc) return;
