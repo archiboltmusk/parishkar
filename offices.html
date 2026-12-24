@@ -78,10 +78,33 @@
 </nav>
 
 <main class="of-wrap">
-  <h1 class="of-title">Who owns the open reports</h1>
-  <p class="of-sub">Open reports from the public record, grouped by the office that owns them. Counts and dates only. Owners are set by the rules at the bottom of this page; an office with no contact on file says so.</p>
+  <h1 class="of-title">Government offices &amp; executives</h1>
+  <p class="of-sub">All-India directory of Union Ministers, Chief Ministers, and Governors across 36 states and union territories — plus Purulia district's open civic reports and RTI Section 4(1)(b) office directory below.</p>
 
-  <div class="of-kpi" id="of-kpi" hidden aria-label="Office accountability summary">
+  <section id="all-india-directory" style="margin:1.5rem 0 2.2rem;padding:1.25rem;border:1px solid var(--pk-border,var(--border));border-radius:16px;background:var(--pk-surface,#fff);">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.75rem;margin-bottom:.75rem;">
+      <div>
+        <h2 style="margin:0;font-size:1.15rem;">All-India Union Ministers, Chief Ministers &amp; Governors</h2>
+        <p id="of-in-meta" style="margin:.25rem 0 0;font-size:.82rem;color:var(--pk-muted,var(--text-lo));">Loading public-record directories…</p>
+      </div>
+      <div style="display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="of-in-tab is-active" data-in-tab="ministers" style="padding:.38rem .8rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));background:var(--pk-accent,#dc2626);color:#fff;font-size:.78rem;font-weight:600;cursor:pointer;">Union Ministers</button>
+        <button type="button" class="of-in-tab" data-in-tab="executives" style="padding:.38rem .8rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));background:transparent;color:var(--pk-text,inherit);font-size:.78rem;font-weight:600;cursor:pointer;">CMs &amp; Governors</button>
+        <select id="of-in-state" aria-label="Filter by state or union territory" class="of-select">
+          <option value="">All States &amp; UTs</option>
+        </select>
+        <input type="search" id="of-in-search" placeholder="Search name, state, portfolio…" aria-label="Search ministers, chief ministers, or governors" class="of-search" style="flex:0 1 210px;min-width:170px;padding:.4rem .8rem;font-size:.82rem;">
+      </div>
+    </div>
+    <div id="of-in-state-links" class="of-links" style="margin:.25rem 0 .85rem;padding-bottom:.75rem;border-bottom:1px solid var(--pk-border,var(--border));"></div>
+    <div id="of-in-body" style="overflow-x:auto;"></div>
+    <p id="of-in-note" class="of-line" style="margin:.75rem 0 0;font-size:.78rem;opacity:.8;" hidden></p>
+  </section>
+
+  <h2 style="margin:2rem 0 .35rem;font-size:1.3rem;">Purulia District — Open civic reports by office</h2>
+  <p class="of-line" style="margin:0 0 1rem;">Open reports from Purulia district's public record, grouped by the office that owns them. Counts and dates only. Owners are set by the rules at the bottom of this page; an office with no contact on file says so.</p>
+
+  <div class="of-kpi" id="of-kpi" hidden aria-label="Purulia district office accountability summary">
     <div class="of-kpi-tile"><div class="of-kpi-n" id="of-kpi-offices">—</div><div class="of-kpi-l">Offices with Open Cases</div></div>
     <div class="of-kpi-tile"><div class="of-kpi-n" id="of-kpi-open">—</div><div class="of-kpi-l">Total Open Reports</div></div>
     <div class="of-kpi-tile"><div class="of-kpi-n is-warn" id="of-kpi-overdue">—</div><div class="of-kpi-l">Past SLA Deadline</div></div>
@@ -105,10 +128,10 @@
   <section id="of-list" aria-live="polite"></section>
   <section class="of-card" id="rti-pio-directory" aria-labelledby="pio-dir-title" style="margin-top:2rem;">
     <div class="of-card-head">
-      <h2 id="pio-dir-title">RTI Act Section 4(1)(b) — PIO, First Appellate Authority &amp; SLA Directory</h2>
-      <span class="of-badge">Statutory Disclosure</span>
+      <h2 id="pio-dir-title">RTI Act Section 4(1)(b) — Purulia District PIO, FAA &amp; SLA Directory</h2>
+      <span class="of-badge">Purulia District · Statutory Disclosure</span>
     </div>
-    <p class="of-line">Under Section 4(1)(b) of the Right to Information Act, 2005, every public authority must publish its State Public Information Officer (SPIO / PIO) and First Appellate Authority (FAA). Designations below reflect Purulia district administrative structure; individual officer names and direct emails are marked <strong>RTI Pending</strong> until published in an official district notification.</p>
+    <p class="of-line">Under Section 4(1)(b) of the Right to Information Act, 2005, every public authority must publish its State Public Information Officer (SPIO / PIO) and First Appellate Authority (FAA). Designations below reflect Purulia district administrative structure; individual officer names and direct emails are marked <strong>RTI Pending</strong> until published in an official district notification. Outside West Bengal, file via <a href="https://rtionline.gov.in/" target="_blank" rel="noopener noreferrer" style="color:var(--pk-accent);font-weight:600;">RTI Online ↗</a> or <a href="https://pgportal.gov.in/" target="_blank" rel="noopener noreferrer" style="color:var(--pk-accent);font-weight:600;">CPGRAMS ↗</a>.</p>
     <div style="overflow-x:auto;margin-top:.85rem;">
       <table style="width:100%;border-collapse:collapse;font-size:.86rem;">
         <thead>
@@ -175,23 +198,7 @@
     </div>
   </section>
 
-
-  <section id="all-india-directory" style="margin:2rem 0;padding:1.25rem;border:1px solid var(--pk-border,var(--border));border-radius:12px;background:var(--pk-card,#fff);">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.75rem;margin-bottom:.75rem;">
-      <div>
-        <h2 style="margin:0;font-size:1.1rem;">All-India Union Ministers, Chief Ministers &amp; Governors</h2>
-        <p id="of-in-meta" style="margin:.25rem 0 0;font-size:.82rem;color:var(--pk-muted,var(--text-lo));">Loading public-record directories…</p>
-      </div>
-      <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;">
-        <button type="button" class="of-in-tab is-active" data-in-tab="ministers" style="padding:.35rem .75rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));background:var(--pk-accent,#dc2626);color:#fff;font-size:.78rem;font-weight:600;cursor:pointer;">Union Ministers</button>
-        <button type="button" class="of-in-tab" data-in-tab="executives" style="padding:.35rem .75rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));background:transparent;color:var(--pk-text,inherit);font-size:.78rem;font-weight:600;cursor:pointer;">CMs &amp; Governors</button>
-        <input type="search" id="of-in-search" placeholder="Search name, state, portfolio…" aria-label="Search ministers, chief ministers, or governors" style="padding:.36rem .7rem;border-radius:8px;border:1px solid var(--pk-border,var(--border));font-size:.82rem;min-width:200px;background:transparent;color:inherit;">
-      </div>
-    </div>
-    <div id="of-in-body" style="overflow-x:auto;"></div>
-  </section>
-
-  <p class="of-rules">Owner rules: a town ward goes to the municipality. A village dry tap or broken hand pump goes to PHE (Civil). A road goes to PWD, National highway or Zilla Parishad by its OpenStreetMap road tag (IN:SH, IN:NH, IN:MDR/ODR/VR). Any other village report goes to the block BDO. Contacts and their sources: DDMP Purulia 2023-24 (pp.34, 198, 199). State grievance portal: not verified yet.<br><strong>Last reviewed:</strong> <time datetime="2026-12-23">23 December 2026</time> · <strong>Standards:</strong> GIGW 3.0 &amp; WCAG 2.1 AA · <strong>DPDP Redressal:</strong> <a href="grievance.html" style="color:var(--pk-accent);">Grievance Officer (90-day commitment)</a> · <a href="privacy.html" style="color:var(--pk-accent);">DPDP Privacy</a> · <a href="rules.html#lifecycle-policies" style="color:var(--pk-accent);">CAP / CRP / CMAP</a></p>
+  <p class="of-rules">Owner rules (Purulia district): a town ward goes to the municipality. A village dry tap or broken hand pump goes to PHE (Civil). A road goes to PWD, National highway or Zilla Parishad by its OpenStreetMap road tag (IN:SH, IN:NH, IN:MDR/ODR/VR). Any other village report goes to the block BDO. Contacts and their sources: DDMP Purulia 2023-24 (pp.34, 198, 199). State grievance portal: not verified yet.<br><strong>Last reviewed:</strong> <time datetime="2026-12-23">23 December 2026</time> · <strong>Standards:</strong> GIGW 3.0 &amp; WCAG 2.1 AA · <strong>DPDP Redressal:</strong> <a href="grievance.html" style="color:var(--pk-accent);">Grievance Officer (90-day commitment)</a> · <a href="privacy.html" style="color:var(--pk-accent);">DPDP Privacy</a> · <a href="rules.html#lifecycle-policies" style="color:var(--pk-accent);">CAP / CRP / CMAP</a></p>
 
   <div class="of-footer">
     <a href="kasa.html">Report map</a>
