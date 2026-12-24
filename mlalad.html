@@ -50,7 +50,8 @@
         Unlike Lok Sabha MPLADS (tracked publicly on <code>empoweredindian.in/mplads</code>), West Bengal has <strong>no centralized public machine-readable portal</strong> for BEUP spending. Below are all <strong>9 Purulia MLAs</strong> live-synced from Parishkar, their statutory entitlement, verified online findings, and a <strong>1-click RTI letter generator</strong> to get real spent/unspent work lists from the District Planning Officer, Purulia.
       </p>
       <div class="hero-actions no-print">
-        <a href="#rtiBuilder" class="btn btn-primary btn-sm">Jump to RTI Builder ↓</a>
+        <a href="#mpladsIndia" class="btn btn-primary btn-sm">All-India MPLADS ↓</a>
+        <a href="#rtiBuilder" class="btn btn-ghost btn-sm">BEUP RTI Builder ↓</a>
         <a href="mp.html" class="btn btn-ghost btn-sm">MP Profile →</a>
         <a href="money.html" class="btn btn-ghost btn-sm">State Tax &amp; CAG →</a>
         <a href="rti-vault.html" class="btn btn-ghost btn-sm">RTI Reply Vault →</a>
@@ -80,6 +81,26 @@
         <p data-i18n="honestDesc">
           Parishkar’s rule is simple: <strong>zero fabricated or guessed numbers.</strong> BEUP entries are maintained internally by the District Planning Section, Purulia. Where official portals do not publish a public work ledger, this page links real sources (CAG audits, guidelines, regional reports) and lets you generate an exact RTI to get the signed figures in 30 days.
         </p>
+      </div>
+    </section>
+
+    <section class="section" id="mpladsIndia">
+      <h2 class="sec-title">All-India MPLADS Fund Explorer (36 States &amp; UTs)</h2>
+      <p class="sec-sub">Live Lok Sabha MP local-area fund allocations, spending, and completed works from <code>places/mp/&lt;state&gt;.json</code> (sourced from Empowered Indian / MPLADS).</p>
+      <div class="rti-select-row no-print" style="flex-wrap:wrap;gap:10px;">
+        <label for="mpStateSelect" style="min-width:auto;">State / UT</label>
+        <select id="mpStateSelect" class="mla-select" aria-label="Select State or UT"></select>
+        <input id="mpFundQ" type="search" class="mla-select" placeholder="Search MP, seat or party…" aria-label="Search MPs" style="min-width:200px;">
+        <select id="mpFundSort" class="mla-select" aria-label="Sort MPs">
+          <option value="pct">Sort: Highest spent %</option>
+          <option value="spent">Sort: Highest spent (₹)</option>
+          <option value="works">Sort: Most works done</option>
+          <option value="seat">Sort: Seat (A–Z)</option>
+        </select>
+      </div>
+      <div class="kpi-strip" id="mpFundKpis" style="margin:14px 0;"></div>
+      <div class="mla-grid" id="mpFundGrid" aria-live="polite">
+        <div class="mla-card"><div class="pk-skel pk-skel-lg"></div><div class="pk-skel"></div></div>
       </div>
     </section>
 

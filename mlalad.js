@@ -247,3 +247,132 @@
 
   init();
 })();
+
+(function () {
+  const IN_STATES = [
+    ["andaman-and-nicobar-islands", "Andaman and Nicobar Islands"], ["andhra-pradesh", "Andhra Pradesh"],
+    ["arunachal-pradesh", "Arunachal Pradesh"], ["assam", "Assam"], ["bihar", "Bihar"], ["chandigarh", "Chandigarh"],
+    ["chhattisgarh", "Chhattisgarh"], ["dadra-and-nagar-haveli-and-daman-and-diu", "Dadra and Nagar Haveli and Daman and Diu"],
+    ["delhi", "Delhi"], ["goa", "Goa"], ["gujarat", "Gujarat"], ["haryana", "Haryana"],
+    ["himachal-pradesh", "Himachal Pradesh"], ["jammu-and-kashmir", "Jammu and Kashmir"], ["jharkhand", "Jharkhand"],
+    ["karnataka", "Karnataka"], ["kerala", "Kerala"], ["ladakh", "Ladakh"], ["lakshadweep", "Lakshadweep"],
+    ["madhya-pradesh", "Madhya Pradesh"], ["maharashtra", "Maharashtra"], ["manipur", "Manipur"],
+    ["meghalaya", "Meghalaya"], ["mizoram", "Mizoram"], ["nagaland", "Nagaland"], ["odisha", "Odisha"],
+    ["puducherry", "Puducherry"], ["punjab", "Punjab"], ["rajasthan", "Rajasthan"], ["sikkim", "Sikkim"],
+    ["tamil-nadu", "Tamil Nadu"], ["telangana", "Telangana"], ["tripura", "Tripura"],
+    ["uttar-pradesh", "Uttar Pradesh"], ["uttarakhand", "Uttarakhand"], ["west-bengal", "West Bengal"]
+  ];
+  const sel = document.getElementById("mpStateSelect");
+  const qEl = document.getElementById("mpFundQ");
+  const sortEl = document.getElementById("mpFundSort");
+  const kpis = document.getElementById("mpFundKpis");
+  const grid = document.getElementById("mpFundGrid");
+  if (!sel || !kpis || !grid) return;
+
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const inr = (n) => {
+    if (n == null || isNaN(n)) return "Not on record";
+    const abs = Math.abs(n);
+    if (abs >= 1e7) return "₹" + (abs / 1e7).toFixed(2) + " cr";
+    if (abs >= 1e5) return "₹" + (abs / 1e5).toFixed(1) + " lakh";
+    return "₹" + Math.round(abs).toLocaleString("en-IN");
+  };
+
+  const params = new URLSearchParams(location.search);
+  let activeSlug = IN_STATES.some((x) => x[0] === params.get("state")) ? params.get("state") : "west-bengal";
+  let stateJson = null;
+
+  sel.innerHTML = IN_STATES.map(([slug, name]) =>
+    `<option value="${esc(slug)}"${slug === activeSlug ? " selected" : ""}>${esc(name)}</option>`
+  ).join("");
+
+  function draw() {
+    if (!stateJson || !stateJson.seats) return;
+    const entries = Object.keys(stateJson.seats).map((key) => {
+      const s = stateJson.seats[key] || {};
+      const m = s.mplads || null;
+      const alloc = m && m.allocated > 0 ? Number(m.allocated) : 0;
+      const spent = m && m.spent != null ? Number(m.spent) : 0;
+      const rec = m && m.recommended != null ? Number(m.recommended) : 0;
+      const wc = m && m.worksCompleted != null ? Number(m.worksCompleted) : 0;
+      const wr = m && m.worksRecommended != null ? Number(m.worksRecommended) : 0;
+      const pct = alloc > 0 ? Math.min(100, Math.round((spent / alloc) * 100)) : null;
+      return { key, s, mp: s.mp || {}, m, alloc, spent, rec, wc, wr, pct };
+    });
+
+    const totAlloc = entries.reduce((sum, e) => sum + e.alloc, 0);
+    const totSpent = entries.reduce((sum, e) => sum + e.spent, 0);
+    const totWorks = entries.reduce((sum, e) => sum + e.wc, 0);
+    const totPct = totAlloc > 0 ? Math.round((totSpent / totAlloc) * 100) : 0;
+    kpis.innerHTML = `
+      <div class="kpi-box"><strong class="c-cream">${entries.length}</strong><span>Lok Sabha seats in ${esc(stateJson.state || activeSlug)}</span></div>
+      <div class="kpi-box"><strong class="c-amber">${inr(totAlloc)}</strong><span>Total MPLADS allocated</span></div>
+      <div class="kpi-box"><strong class="c-red">${inr(totSpent)} (${totPct}%)</strong><span>Total MPLADS spent</span></div>
+      <div class="kpi-box"><strong class="c-cream">${totWorks.toLocaleString("en-IN")}</strong><span>Completed works on record</span></div>
+    `;
+
+    const q = (qEl ? qEl.value : "").trim().toLowerCase();
+    const sf = sortEl ? sortEl.value : "pct";
+    const list = entries.filter((e) => {
+      if (!q) return true;
+      return ((e.s.name || "") + " " + (e.mp.name || "") + " " + (e.mp.party || "")).toLowerCase().includes(q);
+    });
+    list.sort((a, b) => {
+      if (sf === "spent") return b.spent - a.spent;
+      if (sf === "works") return b.wc - a.wc;
+      if (sf === "seat") return String(a.s.name || a.key).localeCompare(String(b.s.name || b.key));
+      return (b.pct == null ? -1 : b.pct) - (a.pct == null ? -1 : a.pct);
+    });
+
+    if (!list.length) {
+      grid.innerHTML = `<p class="sec-sub">No matching MPs found in ${esc(stateJson.state || activeSlug)}.</p>`;
+      return;
+    }
+
+    grid.innerHTML = list.map((e) => {
+      const name = e.s.vacant ? "Seat vacant" : (e.mp.name || "Not on record");
+      const meta = e.m
+        ? `<span>Allocated: ${inr(e.alloc)}</span><span>Spent: ${inr(e.spent)}${e.pct != null ? ` (${e.pct}%)` : ""}</span><span>Works: ${e.wc} done / ${e.wc + e.wr} total</span>`
+        : `<span>MPLADS figures not on record yet</span>`;
+      const bar = e.pct != null
+        ? `<div style="height:6px;background:rgba(128,128,128,.2);border-radius:999px;overflow:hidden;margin:8px 0 4px;"><div style="height:100%;width:${e.pct}%;background:#dc2626;"></div></div>`
+        : "";
+      return `<article class="mla-card">
+        <span class="tag">${esc(e.s.name || e.key)}${e.mp.party ? " · " + esc(e.mp.party) : ""}</span>
+        <h3>${esc(name)}</h3>
+        <div class="mla-meta">${meta}</div>
+        ${bar}
+        <div class="mla-actions">
+          <a class="btn btn-primary btn-sm" href="mp.html?state=${encodeURIComponent(activeSlug)}&seat=${encodeURIComponent(e.key)}">Full MP record →</a>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  function load(slug) {
+    activeSlug = slug;
+    grid.innerHTML = `<div class="mla-card"><div class="pk-skel pk-skel-lg"></div><div class="pk-skel"></div></div>`;
+    fetch(`places/mp/${encodeURIComponent(slug)}.json`).then((r) => {
+      if (!r.ok) throw new Error("not found");
+      return r.json();
+    }).then((d) => {
+      stateJson = d;
+      draw();
+    }).catch(() => {
+      grid.innerHTML = `<p class="sec-sub">Could not load MPLADS data for this state.</p>`;
+    });
+  }
+
+  sel.addEventListener("change", () => {
+    const next = sel.value;
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set("state", next);
+      history.replaceState(null, "", u.pathname + u.search);
+    } catch (_) {}
+    load(next);
+  });
+  if (qEl) qEl.addEventListener("input", draw);
+  if (sortEl) sortEl.addEventListener("change", draw);
+  load(activeSlug);
+})();
