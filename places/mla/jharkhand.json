@@ -1,1 +1,2289 @@
-{"state":"Jharkhand","slug":"jharkhand","checked":"2026-12-24","sources":{"seats":"places/in/jharkhand.geojson","affidavits":"https://myneta.info/Jharkhand2024/index.php?action=show_winners&sort=default","affidavitsChecked":"2026-12-24","officialList":"https://en.wikipedia.org/wiki/Jharkhand_Legislative_Assembly","neva":"https://jhla.neva.gov.in/","nevaChecked":"2026-12-24"},"counts":{"total":81,"affidavit":80,"serious":36,"unmatched":1,"photo":78},"seats":{"rajmahal":{"ac":1,"name":"Rajmahal","person":"Mohammad Tajuddin","party":"JMM","pcName":"Rajmahal","pcSlug":"rajmahal","mp":"Vijay Hansda","mpParty":"JMM","affidavit":{"person":"Md. Tajuddin","party":"JMM","cases":1,"edu":"12th Pass","assets":193939135,"liab":89519267,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=888","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_35_05.png","page":"https://jhla.neva.gov.in/Member/Details/135?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"borio":{"ac":2,"name":"Borio","person":"Dhananjay Soren","party":"JMM","pcName":"Rajmahal","pcSlug":"rajmahal","mp":"Vijay Hansda","mpParty":"JMM","affidavit":{"person":"Dhananjay Soren","party":"JMM","cases":0,"edu":"10th Pass","assets":6584416,"liab":710000,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=892"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_08_15_20.JPG","page":"https://jhla.neva.gov.in/Member/Details/136?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"barhait":{"ac":3,"name":"Barhait","person":"Hemant Soren","party":"JMM","pcName":"Rajmahal","pcSlug":"rajmahal","mp":"Vijay Hansda","mpParty":"JMM","affidavit":{"person":"Hemant Soren","party":"JMM","cases":5,"edu":"12th Pass","assets":253387953,"liab":39263081,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=895","serious":true,"prevAssets":85174195,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_33_03.png","page":"https://jhla.neva.gov.in/Member/Details/9?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"litipara":{"ac":4,"name":"Litipara","person":"Hemlal Murmu","party":"JMM","pcName":"Rajmahal","pcSlug":"rajmahal","mp":"Vijay Hansda","mpParty":"JMM","affidavit":{"person":"Hemlal Murmu","party":"JMM","cases":0,"edu":"Graduate","assets":46061803,"liab":24091459,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=976"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_08_22_09.JPG","page":"https://jhla.neva.gov.in/Member/Details/139?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"pakur":{"ac":5,"name":"Pakur","person":"Nisat Alam","party":"INC","pcName":"Rajmahal","pcSlug":"rajmahal","mp":"Vijay Hansda","mpParty":"JMM","affidavit":{"person":"Nisat Alam","party":"INC","cases":0,"edu":"8th Pass","url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=1123"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_54_35.png","page":"https://jhla.neva.gov.in/Member/Details/142?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"maheshpur":{"ac":6,"name":"Maheshpur","person":"Stephen Marandi","party":"JMM","pcName":"Rajmahal","pcSlug":"rajmahal","mp":"Vijay Hansda","mpParty":"JMM","affidavit":{"person":"Stephen Marandi","party":"JMM","cases":1,"edu":"Post Graduate","assets":51465670,"liab":0,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=980","serious":true,"prevAssets":40519858,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_12_31_42.jpg","page":"https://jhla.neva.gov.in/Member/Details/4?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"sikaripara":{"ac":7,"name":"Sikaripara","person":"Alok Kumar Soren","party":"JMM","pcName":"Dumka","pcSlug":"dumka","mp":"Nalin Soren","mpParty":"JMM","affidavit":{"person":"Alok Kumar Soren","party":"JMM","cases":0,"edu":"Post Graduate","url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=830"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_50_00.png","page":"https://jhla.neva.gov.in/Member/Details/147?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"nala":{"ac":8,"name":"Nala","person":"Rabindra Nath Mahato","party":"JMM","pcName":"Dumka","pcSlug":"dumka","mp":"Nalin Soren","mpParty":"JMM","affidavit":{"person":"Rabindra Nath Mahato","party":"JMM","cases":0,"edu":"Doctorate","assets":17792465,"liab":74142,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=868","prevAssets":7189118,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_09_2026_01_54_22.png","page":"https://jhla.neva.gov.in/Member/Details/11?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"jamtara":{"ac":9,"name":"Jamtara","person":"Irfan Ansari","party":"INC","pcName":"Dumka","pcSlug":"dumka","mp":"Nalin Soren","mpParty":"JMM","affidavit":{"person":"Irfan Ansari","party":"INC","cases":5,"edu":"Post Graduate","assets":35281427,"liab":3000000,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=872","serious":true,"prevAssets":26641162,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_01_00_57.jpg","page":"https://jhla.neva.gov.in/Member/Details/12?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"dumka":{"ac":10,"name":"Dumka","person":"Basant Soren","party":"JMM","pcName":"Dumka","pcSlug":"dumka","mp":"Nalin Soren","mpParty":"JMM","affidavit":{"person":"Basant Soren","party":"JMM","cases":0,"edu":"10th Pass","assets":126872256,"liab":11054291,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=831","prevAssets":59671765,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_38_40.png","page":"https://jhla.neva.gov.in/Member/Details/134?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"jama":{"ac":11,"name":"Jama","person":"Louis Marandi","party":"JMM","pcName":"Dumka","pcSlug":"dumka","mp":"Nalin Soren","mpParty":"JMM","affidavit":{"person":"Lois Marandi","party":"JMM","cases":0,"edu":"Doctorate","url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=947"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_01_02_54.jpg","page":"https://jhla.neva.gov.in/Member/Details/13?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"jarmundi":{"ac":12,"name":"Jarmundi","person":"Devendra Kunwar","party":"BJP","pcName":"Godda","pcSlug":"godda","mp":"Nishikant Dubey","mpParty":"BJP","affidavit":{"person":"Devendra Kunwar","party":"BJP","cases":0,"edu":"10th Pass","assets":56370219,"liab":954178,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=1258"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_41_32.png","page":"https://jhla.neva.gov.in/Member/Details/148?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"madhupur":{"ac":13,"name":"Madhupur","person":"Hafizul Hasan","party":"JMM","pcName":"Godda","pcSlug":"godda","mp":"Nishikant Dubey","mpParty":"BJP","affidavit":{"person":"Hafizul Hassan","party":"JMM","cases":0,"edu":"Others","assets":16031767,"liab":0,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=919","prevAssets":19098193,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_45_08.png","page":"https://jhla.neva.gov.in/Member/Details/149?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"sarath":{"ac":14,"name":"Sarath","person":"Uday Shankar Singh","party":"JMM","pcName":"Dumka","pcSlug":"dumka","mp":"Nalin Soren","mpParty":"JMM","affidavit":{"person":"Uday Shankar Singh","party":"JMM","cases":0,"edu":"12th Pass","assets":117230861,"liab":2512808,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=924"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_08_50_50.JPG","page":"https://jhla.neva.gov.in/Member/Details/153?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"deoghar":{"ac":15,"name":"Deoghar","person":"Suresh Paswan","party":"RJD","pcName":"Godda","pcSlug":"godda","mp":"Nishikant Dubey","mpParty":"BJP","affidavit":{"person":"Suresh Paswan","party":"RJD","cases":3,"edu":"8th Pass","assets":187678000,"liab":5198347,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=932","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_46_35.png","page":"https://jhla.neva.gov.in/Member/Details/155?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"poreyahat":{"ac":16,"name":"Poreyahat","person":"Pradeep Yadav","party":"INC","pcName":"Godda","pcSlug":"godda","mp":"Nishikant Dubey","mpParty":"BJP","affidavit":{"person":"Pradeep Yadav","party":"INC","cases":5,"edu":"Graduate","assets":16590986,"liab":0,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=958","serious":true,"prevAssets":13993061,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_01_22_12.jpg","page":"https://jhla.neva.gov.in/Member/Details/81?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"godda":{"ac":17,"name":"Godda","person":"Sanjay Prasad Yadav","party":"RJD","pcName":"Godda","pcSlug":"godda","mp":"Nishikant Dubey","mpParty":"BJP","affidavit":{"person":"Sanjay Prasad Yadav","party":"RJD","cases":6,"edu":"12th Pass","assets":295997350,"liab":48947842,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=1175","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_03_56.png","page":"https://jhla.neva.gov.in/Member/Details/157?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"mahagama":{"ac":18,"name":"Mahagama","person":"Dipika Pandey Singh","party":"INC","pcName":"Godda","pcSlug":"godda","mp":"Nishikant Dubey","mpParty":"BJP","affidavit":{"person":"Deepika Pandey Singh","party":"INC","cases":1,"edu":"Graduate Professional","url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=864","serious":true,"prevAssets":48018440,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_09_05_29.JPG","page":"https://jhla.neva.gov.in/Member/Details/108?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"kodarma":{"ac":19,"name":"Kodarma","person":"Neera Yadav","party":"BJP","pcName":"Koderma","pcSlug":"koderma","mp":"Annpurna Devi","mpParty":"BJP","affidavit":{"person":"Dr. Neera Yadav","party":"BJP","cases":1,"edu":"Doctorate","assets":47908811,"liab":2778220,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=801","serious":true,"prevAssets":36551752,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_09_37_48.JPG","page":"https://jhla.neva.gov.in/Member/Details/69?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"barkatha":{"ac":20,"name":"Barkatha","person":"Amit Kumar Yadav","party":"BJP","pcName":"Koderma","pcSlug":"koderma","mp":"Annpurna Devi","mpParty":"BJP","affidavit":{"person":"Amit Kumar Yadav","party":"BJP","cases":1,"edu":"Graduate","assets":41478055,"liab":5312700,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=249","prevAssets":15365280,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_08_59_25.JPG","page":"https://jhla.neva.gov.in/Member/Details/86?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"barhi":{"ac":21,"name":"Barhi","person":"Manoj Kumar Yadav","party":"BJP","pcName":"Hazaribagh","pcSlug":"hazaribagh","mp":"Manish Jaiswal","mpParty":"BJP","affidavit":{"person":"Manoj Kumar Yadav","party":"BJP","cases":12,"edu":"Graduate","assets":82807143,"liab":3820959,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=255","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_01_40_30.jpg","page":"https://jhla.neva.gov.in/Member/Details/46?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"barkagaon":{"ac":22,"name":"Barkagaon","person":"Roshan Lal Choudhary","party":"BJP","pcName":"Hazaribagh","pcSlug":"hazaribagh","mp":"Manish Jaiswal","mpParty":"BJP","affidavit":{"person":"Roshan Lal Choudhary","party":"BJP","cases":0,"edu":"Graduate","assets":17687464,"liab":7545571,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=167"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_09_43_50.JPG","page":"https://jhla.neva.gov.in/Member/Details/158?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"ramgarh":{"ac":23,"name":"Ramgarh","person":"Mamta Devi","party":"INC","pcName":"Hazaribagh","pcSlug":"hazaribagh","mp":"Manish Jaiswal","mpParty":"BJP","affidavit":{"person":"Mamta Devi","party":"INC","cases":3,"edu":"Graduate","assets":11698907,"liab":1060000,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=989","serious":true,"prevAssets":9112652,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_09_47_08.JPG","page":"https://jhla.neva.gov.in/Member/Details/159?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"mandu":{"ac":24,"name":"Mandu","person":"Nirmal Mahto","party":"AJSU","pcName":"Hazaribagh","pcSlug":"hazaribagh","mp":"Manish Jaiswal","mpParty":"BJP","affidavit":{"person":"Nirmal Mahto","party":"AJSU Party","cases":10,"edu":"10th Pass","assets":58023061,"liab":9106804,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=866","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_29_2026_10_51_02.jpg","page":"https://jhla.neva.gov.in/Member/Details/187?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"hazaribagh":{"ac":25,"name":"Hazaribagh","person":"Pradip Prasad","party":"BJP","pcName":"Hazaribagh","pcSlug":"hazaribagh","mp":"Manish Jaiswal","mpParty":"BJP","affidavit":{"person":"Pradip Prasad","party":"BJP","cases":2,"edu":"Graduate","assets":66937567,"liab":12850000,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=262"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_09_57_10.JPG","page":"https://jhla.neva.gov.in/Member/Details/164?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"simaria":{"ac":26,"name":"Simaria","person":"Kumar Ujjwal","party":"BJP","pcName":"Chatra","pcSlug":"chatra","mp":"Kalicharan Singh","mpParty":"BJP","affidavit":{"person":"Kumar Ujjwal","party":"BJP","cases":0,"edu":"Post Graduate","assets":152222000,"liab":3267700,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=149"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_09_59_03.JPG","page":"https://jhla.neva.gov.in/Member/Details/165?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"chatra":{"ac":27,"name":"Chatra","person":"Janardan Paswan","party":"LJP(RV)","pcName":"Chatra","pcSlug":"chatra","mp":"Kalicharan Singh","mpParty":"BJP","affidavit":{"person":"Janardhan Paswan","party":"Lok Janshakti Party(Ram Vilas)","cases":2,"edu":"Graduate","assets":24263292,"liab":5294000,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=175","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_10_02_46.JPG","page":"https://jhla.neva.gov.in/Member/Details/166?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"dhanwar":{"ac":28,"name":"Dhanwar","person":"Babulal Marandi","party":"BJP","pcName":"Koderma","pcSlug":"koderma","mp":"Annpurna Devi","mpParty":"BJP","affidavit":{"person":"Babu Lal Marandi","party":"BJP","cases":15,"edu":"Graduate","assets":19461396,"liab":0,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=1251","serious":true,"prevAssets":11113860,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_10_16_07.JPG","page":"https://jhla.neva.gov.in/Member/Details/87?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"bagodar":{"ac":29,"name":"Bagodar","person":"Nagendra Mahto","party":"BJP","pcName":"Koderma","pcSlug":"koderma","mp":"Annpurna Devi","mpParty":"BJP","affidavit":{"person":"Nagendra Mahto","party":"BJP","cases":0,"edu":"Graduate","assets":30702583,"liab":0,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=841"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_10_18_26.JPG","page":"https://jhla.neva.gov.in/Member/Details/56?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"jamua":{"ac":30,"name":"Jamua","person":"Manju Kumari","party":"BJP","pcName":"Koderma","pcSlug":"koderma","mp":"Annpurna Devi","mpParty":"BJP","affidavit":{"person":"Manju Kumari","party":"BJP","cases":0,"edu":"10th Pass","assets":2187000,"liab":200000,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=846"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_10_20_05.JPG","page":"https://jhla.neva.gov.in/Member/Details/167?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"gandey":{"ac":31,"name":"Gandey","person":"Kalpana Soren","party":"JMM","pcName":"Koderma","pcSlug":"koderma","mp":"Annpurna Devi","mpParty":"BJP","affidavit":{"person":"Kalpana Murmu Soren","party":"JMM","cases":0,"edu":"Post Graduate","assets":253387953,"liab":39263081,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=849","prevAssets":251869255,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_10_57_35.png","page":"https://jhla.neva.gov.in/Member/Details/168?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"giridih":{"ac":32,"name":"Giridih","person":"Sudivya Kumar","party":"JMM","pcName":"Giridih","pcSlug":"giridih","mp":"Chandra Prakash Choudhary","mpParty":"All Jharkhand Students Union","affidavit":{"person":"Sudivya Kumar","party":"JMM","cases":0,"edu":"12th Pass","url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=853","prevAssets":38075695,"prevElection":"jharkhand2019"}},"dumri":{"ac":33,"name":"Dumri","person":"Jairam Kumar Mahato","party":"JLKM","pcName":"Giridih","pcSlug":"giridih","mp":"Chandra Prakash Choudhary","mpParty":"All Jharkhand Students Union","affidavit":{"person":"Jairam Kumar Mahato","party":"Jharkhand Loktantrik Krantikari Morcha","cases":14,"edu":"Post Graduate","assets":255965,"liab":0,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=855","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_10_35_38.JPG","page":"https://jhla.neva.gov.in/Member/Details/169?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"gomia":{"ac":34,"name":"Gomia","person":"Yogendra Prasad","party":"JMM","pcName":"Giridih","pcSlug":"giridih","mp":"Chandra Prakash Choudhary","mpParty":"All Jharkhand Students Union","affidavit":{"person":"Yogendra Prasad","party":"JMM","cases":0,"edu":"Graduate","assets":18497230,"liab":770000,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=804"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_10_25_28.JPG","page":"https://jhla.neva.gov.in/Member/Details/170?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"bermo":{"ac":35,"name":"Bermo","person":"Kumar Jaimangal Singh","party":"INC","pcName":"Giridih","pcSlug":"giridih","mp":"Chandra Prakash Choudhary","mpParty":"All Jharkhand Students Union","affidavit":null,"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_14_2023_11_36_06.jpg","page":"https://jhla.neva.gov.in/Member/Details/94?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"bokaro":{"ac":36,"name":"Bokaro","person":"Shwettaa Singh","party":"INC","pcName":"Dhanbad","pcSlug":"dhanbad","mp":"Dulu Mahato","mpParty":"BJP","affidavit":{"person":"Shwettaa Singh","party":"INC","cases":0,"edu":"Graduate","assets":6894529,"liab":3218828,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=1354"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_10_55_32.JPG","page":"https://jhla.neva.gov.in/Member/Details/172?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"chandankiyari":{"ac":37,"name":"Chandankiyari","person":"Umakant Rajak","party":"JMM","pcName":"Dhanbad","pcSlug":"dhanbad","mp":"Dulu Mahato","mpParty":"BJP","affidavit":{"person":"Uma Kant Rajak","party":"JMM","cases":0,"edu":"10th Pass","assets":15792982,"liab":5760000,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=813"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_10_57_20.JPG","page":"https://jhla.neva.gov.in/Member/Details/180?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"sindri":{"ac":38,"name":"Sindri","person":"Bablu Mahato","party":"CPI(ML)L","pcName":"Dhanbad","pcSlug":"dhanbad","mp":"Dulu Mahato","mpParty":"BJP","affidavit":{"person":"Chandradeo Mahato Alias Bablu Mahato","party":"CPI(ML)(L)","cases":2,"edu":"Post Graduate","assets":17564026,"liab":555940,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=934","serious":true}},"nirsa":{"ac":39,"name":"Nirsa","person":"Arup Chatterjee","party":"CPI(ML)L","pcName":"Dhanbad","pcSlug":"dhanbad","mp":"Dulu Mahato","mpParty":"BJP","affidavit":{"person":"Arup Chatterjee","party":"CPI(ML)(L)","cases":5,"edu":"Graduate","assets":60820403,"liab":616000,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=822","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_03_19_01.jpg","page":"https://jhla.neva.gov.in/Member/Details/76?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"dhanbad":{"ac":40,"name":"Dhanbad","person":"Raj Sinha","party":"BJP","pcName":"Dhanbad","pcSlug":"dhanbad","mp":"Dulu Mahato","mpParty":"BJP","affidavit":{"person":"Raj Sinha","party":"BJP","cases":1,"edu":"Post Graduate","assets":35422609,"liab":611667,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=823","serious":true,"prevAssets":36781891,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_03_21_08.jpg","page":"https://jhla.neva.gov.in/Member/Details/58?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"jharia":{"ac":41,"name":"Jharia","person":"Ragini Singh","party":"BJP","pcName":"Dhanbad","pcSlug":"dhanbad","mp":"Dulu Mahato","mpParty":"BJP","affidavit":{"person":"Ragini Singh","party":"BJP","cases":0,"edu":"Literate","assets":99841846,"liab":16392975,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=1031"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_47_45.png","page":"https://jhla.neva.gov.in/Member/Details/185?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"tundi":{"ac":42,"name":"Tundi","person":"Mathura Prasad Mahato","party":"JMM","pcName":"Giridih","pcSlug":"giridih","mp":"Chandra Prakash Choudhary","mpParty":"All Jharkhand Students Union","affidavit":{"person":"Mathura Prasad Mahato","party":"JMM","cases":0,"edu":"10th Pass","assets":45054633,"liab":6160184,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=828","prevAssets":21084445,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_09_06_50.JPG","page":"https://jhla.neva.gov.in/Member/Details/125?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"baghmara":{"ac":43,"name":"Baghmara","person":"Shatrughan Mahto","party":"BJP","pcName":"Giridih","pcSlug":"giridih","mp":"Chandra Prakash Choudhary","mpParty":"All Jharkhand Students Union","affidavit":{"person":"Shatrughan Mahto","party":"BJP","cases":4,"edu":"12th Pass","assets":135968603,"liab":81730572,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=1022","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_49_16.png","page":"https://jhla.neva.gov.in/Member/Details/183?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"baharagora":{"ac":44,"name":"Baharagora","person":"Samir Mohanty","party":"JMM","pcName":"Jamshedpur","pcSlug":"jamshedpur","mp":"Bidyut Baran Mahato","mpParty":"BJP","affidavit":{"person":"Samir Kumar Mohanty","party":"JMM","cases":2,"edu":"Graduate","assets":4936392,"liab":1176660,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=183","serious":true,"prevAssets":664917,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_59_44.png","page":"https://jhla.neva.gov.in/Member/Details/181?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"ghatsila":{"ac":45,"name":"Ghatsila","person":"Somesh Soren","party":"JMM","pcName":"Jamshedpur","pcSlug":"jamshedpur","mp":"Bidyut Baran Mahato","mpParty":"BJP","affidavit":{"person":"Ram Das Soren","party":"JMM","cases":2,"edu":"Graduate","assets":104555586,"liab":3293952,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=79","serious":true,"prevAssets":96036413,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_06_29.png","page":"https://jhla.neva.gov.in/Member/Details/179?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"potka":{"ac":46,"name":"Potka","person":"Sanjib Sardar","party":"JMM","pcName":"Jamshedpur","pcSlug":"jamshedpur","mp":"Bidyut Baran Mahato","mpParty":"BJP","affidavit":{"person":"Sanjib Sardar","party":"JMM","cases":3,"edu":"12th Pass","assets":16569215,"liab":2029800,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=13","serious":true,"prevAssets":1570896,"prevElection":"jharkhand2019"}},"jugsalai":{"ac":47,"name":"Jugsalai","person":"Mangal Kalindi","party":"JMM","pcName":"Jamshedpur","pcSlug":"jamshedpur","mp":"Bidyut Baran Mahato","mpParty":"BJP","affidavit":{"person":"Mangal Kalindi","party":"JMM","cases":0,"edu":"10th Pass","assets":9011330,"liab":3200000,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=16","prevAssets":30000,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_14_2020_04_59_44.png","page":"https://jhla.neva.gov.in/Member/Details/98?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"jamshedpur-east":{"ac":48,"name":"Jamshedpur East","person":"Purnima Sahu","party":"BJP","pcName":"Jamshedpur","pcSlug":"jamshedpur","mp":"Bidyut Baran Mahato","mpParty":"BJP","affidavit":{"person":"Purnima Sahu","party":"BJP","cases":0,"edu":"Graduate","assets":17599942,"liab":0,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=418"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_11_38_30.JPG","page":"https://jhla.neva.gov.in/Member/Details/178?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"jamshedpur-west":{"ac":49,"name":"Jamshedpur West","person":"Saryu Roy","party":"JD(U)","pcName":"Jamshedpur","pcSlug":"jamshedpur","mp":"Bidyut Baran Mahato","mpParty":"BJP","affidavit":{"person":"Saryu Roy","party":"JD(U)","cases":4,"edu":"Post Graduate","assets":45685402,"liab":1920600,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=214","serious":true,"prevAssets":43556974,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_04_01_40.jpg","page":"https://jhla.neva.gov.in/Member/Details/78?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"ichagarh":{"ac":50,"name":"Ichagarh","person":"Sabita Mahato","party":"JMM","pcName":"Ranchi","pcSlug":"ranchi","mp":"Sanjay Seth","mpParty":"BJP","affidavit":{"person":"Sabita Mahato","party":"JMM","cases":0,"edu":"8th Pass","assets":68855267,"liab":3334,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=51","prevAssets":46453543,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_11_52_53.JPG","page":"https://jhla.neva.gov.in/Member/Details/177?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"seraikella":{"ac":51,"name":"Seraikella","person":"Champai Soren","party":"BJP","pcName":"Singhbhum","pcSlug":"singhbhum","mp":"Joba Majhi","mpParty":"JMM","affidavit":{"person":"Champai Soren","party":"BJP","cases":1,"edu":"10th Pass","assets":33665117,"liab":3981164,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=734","serious":true,"prevAssets":25520905,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_10_57.png","page":"https://jhla.neva.gov.in/Member/Details/49?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"chaibasa":{"ac":52,"name":"Chaibasa","person":"Deepak Birua","party":"JMM","pcName":"Singhbhum","pcSlug":"singhbhum","mp":"Joba Majhi","mpParty":"JMM","affidavit":{"person":"Deepak Birua","party":"JMM","cases":0,"edu":"Graduate","assets":31234358,"liab":0,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=139","prevAssets":17926158,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_08_33.png","page":"https://jhla.neva.gov.in/Member/Details/176?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"majhgaon":{"ac":53,"name":"Majhgaon","person":"Niral Purty","party":"JMM","pcName":"Singhbhum","pcSlug":"singhbhum","mp":"Joba Majhi","mpParty":"JMM","affidavit":{"person":"Niral Purty","party":"JMM","cases":0,"edu":"12th Pass","assets":37146908,"liab":0,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=403","prevAssets":17547250,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_19_2019_01_13_11.JPG","page":"https://jhla.neva.gov.in/Member/Details/42?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"jaganathpur":{"ac":54,"name":"Jaganathpur","person":"Sona Ram Sinku","party":"INC","pcName":"Singhbhum","pcSlug":"singhbhum","mp":"Joba Majhi","mpParty":"JMM","affidavit":{"person":"Sona Ram Sinku","party":"INC","cases":0,"edu":"10th Pass","assets":22555427,"liab":1289324,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=142","prevAssets":2165352,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_14_2020_02_49_58.png","page":"https://jhla.neva.gov.in/Member/Details/91?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"manoharpur":{"ac":55,"name":"Manoharpur","person":"Jagat Majhi","party":"JMM","pcName":"Singhbhum","pcSlug":"singhbhum","mp":"Joba Majhi","mpParty":"JMM","affidavit":{"person":"Jagat Majhi","party":"JMM","cases":0,"edu":"Graduate","assets":9688458,"liab":1548416,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=144"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_07_13.png","page":"https://jhla.neva.gov.in/Member/Details/174?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"chakradharpur":{"ac":56,"name":"Chakradharpur","person":"Sukhram Oraon","party":"JMM","pcName":"Singhbhum","pcSlug":"singhbhum","mp":"Joba Majhi","mpParty":"JMM","affidavit":{"person":"Sukhram Oraon","party":"JMM","cases":0,"edu":"Post Graduate","assets":44861371,"liab":4038170,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=783","prevAssets":19220087,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_06_23.png","page":"https://jhla.neva.gov.in/Member/Details/173?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"kharsawan":{"ac":57,"name":"Kharsawan","person":"Dashrath Gagrai","party":"JMM","pcName":"Khunti","pcSlug":"khunti","mp":"Kali Charan Munda","mpParty":"INC","affidavit":{"person":"Dashrath Gagrai","party":"JMM","cases":3,"edu":"Graduate","url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=135","serious":true,"prevAssets":40042565,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_19_2019_01_25_39.jpg","page":"https://jhla.neva.gov.in/Member/Details/37?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"tamar":{"ac":58,"name":"Tamar","person":"Vikash Kumar Munda","party":"JMM","pcName":"Khunti","pcSlug":"khunti","mp":"Kali Charan Munda","mpParty":"INC","affidavit":{"person":"Vikas Kumar Munda","party":"JMM","cases":0,"edu":"Graduate","assets":11832585,"liab":0,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=333","prevAssets":5161090,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_19_2019_01_29_22.png","page":"https://jhla.neva.gov.in/Member/Details/36?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"torpa":{"ac":59,"name":"Torpa","person":"Sudeep Gudhiya","party":"JMM","pcName":"Khunti","pcSlug":"khunti","mp":"Kali Charan Munda","mpParty":"INC","affidavit":{"person":"Sudeep Gudhiya","party":"JMM","cases":0,"edu":"Graduate Professional","assets":5762845,"liab":45849,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=160"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_05_21.png","page":"https://jhla.neva.gov.in/Member/Details/161?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"khunti":{"ac":60,"name":"Khunti","person":"Ram Surya Munda","party":"JMM","pcName":"Khunti","pcSlug":"khunti","mp":"Kali Charan Munda","mpParty":"INC","affidavit":{"person":"Ram Surya Munda","party":"JMM","cases":0,"edu":"12th Pass","assets":5345000,"liab":800000,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=605"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_01_01.png","page":"https://jhla.neva.gov.in/Member/Details/160?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"silli":{"ac":61,"name":"Silli","person":"Amit Mahto","party":"JMM","pcName":"Ranchi","pcSlug":"ranchi","mp":"Sanjay Seth","mpParty":"BJP","affidavit":{"person":"Amit Kumar","party":"JMM","cases":8,"edu":"Graduate Professional","assets":15417195,"liab":0,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=991","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_55_47.png","page":"https://jhla.neva.gov.in/Member/Details/156?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"khijri":{"ac":62,"name":"Khijri","person":"Rajesh Kachhap","party":"INC","pcName":"Ranchi","pcSlug":"ranchi","mp":"Sanjay Seth","mpParty":"BJP","affidavit":{"person":"Rajesh Kachhap","party":"INC","cases":0,"edu":"Graduate","assets":37039879,"liab":5900000,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=885","prevAssets":22892146,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_14_2020_02_24_33.png","page":"https://jhla.neva.gov.in/Member/Details/88?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"ranchi":{"ac":63,"name":"Ranchi","person":"C. P. Singh","party":"BJP","pcName":"Ranchi","pcSlug":"ranchi","mp":"Sanjay Seth","mpParty":"BJP","affidavit":{"person":"Chandreshwar Prasad Singh","party":"BJP","cases":2,"edu":"Graduate Professional","assets":102350394,"liab":5080000,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=342","serious":true,"prevAssets":56920037,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_48_15.png","page":"https://jhla.neva.gov.in/Member/Details/154?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"hatia":{"ac":64,"name":"Hatia","person":"Navin Jaiswal","party":"BJP","pcName":"Ranchi","pcSlug":"ranchi","mp":"Sanjay Seth","mpParty":"BJP","affidavit":{"person":"Navin Jaiswal","party":"BJP","cases":3,"edu":"Graduate","assets":184236000,"liab":88630000,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=347","serious":true,"prevAssets":54004000,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_19_2019_01_45_37.jpg","page":"https://jhla.neva.gov.in/Member/Details/18?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"kanke":{"ac":65,"name":"Kanke","person":"Suresh Kumar Baitha","party":"INC","pcName":"Ranchi","pcSlug":"ranchi","mp":"Sanjay Seth","mpParty":"BJP","affidavit":{"person":"Suresh Kumar Baitha","party":"INC","cases":1,"edu":"Post Graduate","assets":10411704,"liab":0,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=715"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_46_39.png","page":"https://jhla.neva.gov.in/Member/Details/152?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"mandar":{"ac":66,"name":"Mandar","person":"Shilpi Neha Tirkey","party":"INC","pcName":"Lohardaga","pcSlug":"lohardaga","mp":"Sukhdeo Bhagat","mpParty":"INC","affidavit":{"person":"Shilpi Neha Tirkey","party":"INC","cases":1,"edu":"Graduate","assets":19055845,"liab":176951,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=353","prevAssets":6766641,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/07_25_2022_11_42_02.JPG","page":"https://jhla.neva.gov.in/Member/Details/119?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"sisai":{"ac":67,"name":"Sisai","person":"Jiga Susaran Horo","party":"JMM","pcName":"Lohardaga","pcSlug":"lohardaga","mp":"Sukhdeo Bhagat","mpParty":"INC","affidavit":{"person":"Jiga Susaran Horo","party":"JMM","cases":1,"edu":"10th Pass","assets":13124776,"liab":0,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=227","prevAssets":5798519,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_17_2020_12_45_41.jpg","page":"https://jhla.neva.gov.in/Member/Details/116?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"gumla":{"ac":68,"name":"Gumla","person":"Bhushan Tirkey","party":"JMM","pcName":"Lohardaga","pcSlug":"lohardaga","mp":"Sukhdeo Bhagat","mpParty":"INC","affidavit":{"person":"Bhushan Tirkey","party":"JMM","cases":2,"edu":"10th Pass","assets":58056488,"liab":1141120,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=230","prevAssets":19305978,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_17_2020_12_39_40.JPG","page":"https://jhla.neva.gov.in/Member/Details/115?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"bishunpur":{"ac":69,"name":"Bishunpur","person":"Chamra Linda","party":"JMM","pcName":"Lohardaga","pcSlug":"lohardaga","mp":"Sukhdeo Bhagat","mpParty":"INC","affidavit":{"person":"Chamra Linda","party":"JMM","cases":1,"edu":"Graduate","assets":28070895,"liab":3573368,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=311","prevAssets":5817180,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_12_43_03.JPG","page":"https://jhla.neva.gov.in/Member/Details/23?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"simdega":{"ac":70,"name":"Simdega","person":"Bhushan Bara","party":"INC","pcName":"Khunti","pcSlug":"khunti","mp":"Kali Charan Munda","mpParty":"INC","affidavit":{"person":"Bhushan Bara","party":"INC","cases":1,"edu":"Graduate","assets":12462945,"liab":4920640,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=375","serious":true,"prevAssets":3873447,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_12_46_31.JPG","page":"https://jhla.neva.gov.in/Member/Details/114?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"kolebira":{"ac":71,"name":"Kolebira","person":"Naman Bixal Kongari","party":"INC","pcName":"Khunti","pcSlug":"khunti","mp":"Kali Charan Munda","mpParty":"INC","affidavit":{"person":"Naman Bixal Kongari","party":"INC","cases":1,"edu":"Graduate Professional","assets":13399046,"liab":0,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=381","serious":true,"prevAssets":4605875,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_12_48_34.JPG","page":"https://jhla.neva.gov.in/Member/Details/84?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"lohardaga":{"ac":72,"name":"Lohardaga","person":"Rameshwar Oraon","party":"INC","pcName":"Lohardaga","pcSlug":"lohardaga","mp":"Sukhdeo Bhagat","mpParty":"INC","affidavit":{"person":"Rameshwar Oraon","party":"INC","cases":0,"edu":"Doctorate","assets":422035795,"liab":1943437,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=289","prevAssets":280172876,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_12_50_01.JPG","page":"https://jhla.neva.gov.in/Member/Details/113?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"manika":{"ac":73,"name":"Manika","person":"Ramachandra Singh","party":"INC","pcName":"Chatra","pcSlug":"chatra","mp":"Kalicharan Singh","mpParty":"BJP","affidavit":{"person":"Ramchandra Singh","party":"INC","cases":0,"edu":"Graduate","assets":16413515,"liab":2239500,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=278","prevAssets":12387749,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_12_52_16.JPG","page":"https://jhla.neva.gov.in/Member/Details/112?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"latehar":{"ac":74,"name":"Latehar","person":"Prakash Ram","party":"BJP","pcName":"Chatra","pcSlug":"chatra","mp":"Kalicharan Singh","mpParty":"BJP","affidavit":{"person":"Prakash Ram","party":"BJP","cases":0,"edu":"Post Graduate","assets":48865845,"liab":17709744,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=283"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_12_54_32.JPG","page":"https://jhla.neva.gov.in/Member/Details/26?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"panki":{"ac":75,"name":"Panki","person":"Shashi Bhushan Mehta","party":"BJP","pcName":"Chatra","pcSlug":"chatra","mp":"Kalicharan Singh","mpParty":"BJP","affidavit":{"person":"Kushwaha Shashi Bhushan Mehta","party":"BJP","cases":9,"edu":"Doctorate","assets":321546244,"liab":5640000,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=19","serious":true,"prevAssets":270794561,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_12_56_04.JPG","page":"https://jhla.neva.gov.in/Member/Details/110?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"daltonganj":{"ac":76,"name":"Daltonganj","person":"Alok Chaurasiya","party":"BJP","pcName":"Palamu","pcSlug":"palamu","mp":"Vishnu Dayal Ram","mpParty":"BJP","affidavit":{"person":"Alok Kumar Chaurasiya","party":"BJP","cases":1,"edu":"12th Pass","url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=308","serious":true,"prevAssets":37480000,"prevElection":"jharkhand2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_01_02_08.JPG","page":"https://jhla.neva.gov.in/Member/Details/28?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"bishrampur":{"ac":77,"name":"Bishrampur","person":"Naresh Prasad Singh","party":"RJD","pcName":"Palamu","pcSlug":"palamu","mp":"Vishnu Dayal Ram","mpParty":"BJP","affidavit":{"person":"Naresh Prasad Singh","party":"RJD","cases":5,"edu":"12th Pass","url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=239","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_43_51.png","page":"https://jhla.neva.gov.in/Member/Details/143?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"chhatarpur":{"ac":78,"name":"Chhatarpur","person":"Radha Krishna Kishore","party":"INC","pcName":"Palamu","pcSlug":"palamu","mp":"Vishnu Dayal Ram","mpParty":"BJP","affidavit":{"person":"Radha Krishana Kishore","party":"INC","cases":0,"edu":"Graduate","assets":31028424,"liab":1283740,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=661"},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_01_11_22.JPG","page":"https://jhla.neva.gov.in/Member/Details/31?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"hussainabad":{"ac":79,"name":"Hussainabad","person":"Sanjay Kumar Yadav","party":"RJD","pcName":"Palamu","pcSlug":"palamu","mp":"Vishnu Dayal Ram","mpParty":"BJP","affidavit":{"person":"Sanjay Kumar Singh Yadav","party":"RJD","cases":3,"edu":"10th Pass","assets":155989180,"liab":1999190,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=324","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_40_25.png","page":"https://jhla.neva.gov.in/Member/Details/186?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"garhwa":{"ac":80,"name":"Garhwa","person":"Satyendra Nath Tiwari","party":"BJP","pcName":"Palamu","pcSlug":"palamu","mp":"Vishnu Dayal Ram","mpParty":"BJP","affidavit":{"person":"Satyendra Nath Tiwari","party":"BJP","cases":7,"edu":"Graduate","assets":38480206,"liab":1970552,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=61","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_38_37.png","page":"https://jhla.neva.gov.in/Member/Details/138?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}},"bhawanathpur":{"ac":81,"name":"Bhawanathpur","person":"Anant Pratap Deo","party":"JMM","pcName":"Palamu","pcSlug":"palamu","mp":"Vishnu Dayal Ram","mpParty":"BJP","affidavit":{"person":"Anant Pratap Deo","party":"JMM","cases":2,"edu":"12th Pass","assets":169467000,"liab":0,"url":"https://myneta.info/Jharkhand2024/candidate.php?candidate_id=8","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_35_44.png","page":"https://jhla.neva.gov.in/Member/Details/137?AssemblyID=6","licence":"Official Jharkhand Assembly / NeVA","author":"Jharkhand Legislative Assembly","article":null,"source":"neva"}}}}
+{
+  "state": "Jharkhand",
+  "slug": "jharkhand",
+  "checked": "2026-12-24",
+  "sources": {
+    "seats": "places/in/jharkhand.geojson",
+    "affidavits": "https://myneta.info/Jharkhand2024/index.php?action=show_winners&sort=default",
+    "affidavitsChecked": "2026-12-24",
+    "officialList": "https://en.wikipedia.org/wiki/Jharkhand_Legislative_Assembly",
+    "neva": "https://jhla.neva.gov.in/",
+    "nevaChecked": "2026-12-24"
+  },
+  "counts": {
+    "total": 81,
+    "affidavit": 80,
+    "serious": 36,
+    "unmatched": 1,
+    "photo": 78
+  },
+  "seats": {
+    "rajmahal": {
+      "ac": 1,
+      "name": "Rajmahal",
+      "person": "Mohammad Tajuddin",
+      "party": "JMM",
+      "pcName": "Rajmahal",
+      "pcSlug": "rajmahal",
+      "mp": "Vijay Hansda",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Md. Tajuddin",
+        "party": "JMM",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 193939135,
+        "liab": 89519267,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=888",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_35_05.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/135?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "borio": {
+      "ac": 2,
+      "name": "Borio",
+      "person": "Dhananjay Soren",
+      "party": "JMM",
+      "pcName": "Rajmahal",
+      "pcSlug": "rajmahal",
+      "mp": "Vijay Hansda",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Dhananjay Soren",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 6584416,
+        "liab": 710000,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=892"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_08_15_20.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/136?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "barhait": {
+      "ac": 3,
+      "name": "Barhait",
+      "person": "Hemant Soren",
+      "party": "JMM",
+      "pcName": "Rajmahal",
+      "pcSlug": "rajmahal",
+      "mp": "Vijay Hansda",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Hemant Soren",
+        "party": "JMM",
+        "cases": 5,
+        "edu": "12th Pass",
+        "assets": 253387953,
+        "liab": 39263081,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=895",
+        "serious": true,
+        "prevAssets": 85174195,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_33_03.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/9?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "litipara": {
+      "ac": 4,
+      "name": "Litipara",
+      "person": "Hemlal Murmu",
+      "party": "JMM",
+      "pcName": "Rajmahal",
+      "pcSlug": "rajmahal",
+      "mp": "Vijay Hansda",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Hemlal Murmu",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 46061803,
+        "liab": 24091459,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=976"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_08_22_09.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/139?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "pakur": {
+      "ac": 5,
+      "name": "Pakur",
+      "person": "Nisat Alam",
+      "party": "INC",
+      "pcName": "Rajmahal",
+      "pcSlug": "rajmahal",
+      "mp": "Vijay Hansda",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Nisat Alam",
+        "party": "INC",
+        "cases": 0,
+        "edu": "8th Pass",
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=1123"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_54_35.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/142?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "maheshpur": {
+      "ac": 6,
+      "name": "Maheshpur",
+      "person": "Stephen Marandi",
+      "party": "JMM",
+      "pcName": "Rajmahal",
+      "pcSlug": "rajmahal",
+      "mp": "Vijay Hansda",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Stephen Marandi",
+        "party": "JMM",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 51465670,
+        "liab": 0,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=980",
+        "serious": true,
+        "prevAssets": 40519858,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_12_31_42.jpg",
+        "page": "https://jhla.neva.gov.in/Member/Details/4?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sikaripara": {
+      "ac": 7,
+      "name": "Sikaripara",
+      "person": "Alok Kumar Soren",
+      "party": "JMM",
+      "pcName": "Dumka",
+      "pcSlug": "dumka",
+      "mp": "Nalin Soren",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Alok Kumar Soren",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=830"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_50_00.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/147?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "nala": {
+      "ac": 8,
+      "name": "Nala",
+      "person": "Rabindra Nath Mahato",
+      "party": "JMM",
+      "pcName": "Dumka",
+      "pcSlug": "dumka",
+      "mp": "Nalin Soren",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Rabindra Nath Mahato",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "Doctorate",
+        "assets": 17792465,
+        "liab": 74142,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=868",
+        "prevAssets": 7189118,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_09_2026_01_54_22.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/11?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jamtara": {
+      "ac": 9,
+      "name": "Jamtara",
+      "person": "Irfan Ansari",
+      "party": "INC",
+      "pcName": "Dumka",
+      "pcSlug": "dumka",
+      "mp": "Nalin Soren",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Irfan Ansari",
+        "party": "INC",
+        "cases": 5,
+        "edu": "Post Graduate",
+        "assets": 35281427,
+        "liab": 3000000,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=872",
+        "serious": true,
+        "prevAssets": 26641162,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_01_00_57.jpg",
+        "page": "https://jhla.neva.gov.in/Member/Details/12?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "dumka": {
+      "ac": 10,
+      "name": "Dumka",
+      "person": "Basant Soren",
+      "party": "JMM",
+      "pcName": "Dumka",
+      "pcSlug": "dumka",
+      "mp": "Nalin Soren",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Basant Soren",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 126872256,
+        "liab": 11054291,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=831",
+        "prevAssets": 59671765,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_38_40.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/134?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jama": {
+      "ac": 11,
+      "name": "Jama",
+      "person": "Louis Marandi",
+      "party": "JMM",
+      "pcName": "Dumka",
+      "pcSlug": "dumka",
+      "mp": "Nalin Soren",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Lois Marandi",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "Doctorate",
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=947"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_01_02_54.jpg",
+        "page": "https://jhla.neva.gov.in/Member/Details/13?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jarmundi": {
+      "ac": 12,
+      "name": "Jarmundi",
+      "person": "Devendra Kunwar",
+      "party": "BJP",
+      "pcName": "Godda",
+      "pcSlug": "godda",
+      "mp": "Nishikant Dubey",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Devendra Kunwar",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 56370219,
+        "liab": 954178,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=1258"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_41_32.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/148?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "madhupur": {
+      "ac": 13,
+      "name": "Madhupur",
+      "person": "Hafizul Hasan",
+      "party": "JMM",
+      "pcName": "Godda",
+      "pcSlug": "godda",
+      "mp": "Nishikant Dubey",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Hafizul Hassan",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "Others",
+        "assets": 16031767,
+        "liab": 0,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=919",
+        "prevAssets": 19098193,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_45_08.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/149?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sarath": {
+      "ac": 14,
+      "name": "Sarath",
+      "person": "Uday Shankar Singh",
+      "party": "JMM",
+      "pcName": "Dumka",
+      "pcSlug": "dumka",
+      "mp": "Nalin Soren",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Uday Shankar Singh",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 117230861,
+        "liab": 2512808,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=924"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_08_50_50.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/153?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "deoghar": {
+      "ac": 15,
+      "name": "Deoghar",
+      "person": "Suresh Paswan",
+      "party": "RJD",
+      "pcName": "Godda",
+      "pcSlug": "godda",
+      "mp": "Nishikant Dubey",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Suresh Paswan",
+        "party": "RJD",
+        "cases": 3,
+        "edu": "8th Pass",
+        "assets": 187678000,
+        "liab": 5198347,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=932",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_46_35.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/155?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "poreyahat": {
+      "ac": 16,
+      "name": "Poreyahat",
+      "person": "Pradeep Yadav",
+      "party": "INC",
+      "pcName": "Godda",
+      "pcSlug": "godda",
+      "mp": "Nishikant Dubey",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Pradeep Yadav",
+        "party": "INC",
+        "cases": 5,
+        "edu": "Graduate",
+        "assets": 16590986,
+        "liab": 0,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=958",
+        "serious": true,
+        "prevAssets": 13993061,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_01_22_12.jpg",
+        "page": "https://jhla.neva.gov.in/Member/Details/81?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "godda": {
+      "ac": 17,
+      "name": "Godda",
+      "person": "Sanjay Prasad Yadav",
+      "party": "RJD",
+      "pcName": "Godda",
+      "pcSlug": "godda",
+      "mp": "Nishikant Dubey",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Sanjay Prasad Yadav",
+        "party": "RJD",
+        "cases": 6,
+        "edu": "12th Pass",
+        "assets": 295997350,
+        "liab": 48947842,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=1175",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_03_56.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/157?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "mahagama": {
+      "ac": 18,
+      "name": "Mahagama",
+      "person": "Dipika Pandey Singh",
+      "party": "INC",
+      "pcName": "Godda",
+      "pcSlug": "godda",
+      "mp": "Nishikant Dubey",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Deepika Pandey Singh",
+        "party": "INC",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=864",
+        "serious": true,
+        "prevAssets": 48018440,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_09_05_29.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/108?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kodarma": {
+      "ac": 19,
+      "name": "Kodarma",
+      "person": "Neera Yadav",
+      "party": "BJP",
+      "pcName": "Koderma",
+      "pcSlug": "koderma",
+      "mp": "Annpurna Devi",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Dr. Neera Yadav",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "Doctorate",
+        "assets": 47908811,
+        "liab": 2778220,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=801",
+        "serious": true,
+        "prevAssets": 36551752,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_09_37_48.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/69?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "barkatha": {
+      "ac": 20,
+      "name": "Barkatha",
+      "person": "Amit Kumar Yadav",
+      "party": "BJP",
+      "pcName": "Koderma",
+      "pcSlug": "koderma",
+      "mp": "Annpurna Devi",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Amit Kumar Yadav",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 41478055,
+        "liab": 5312700,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=249",
+        "prevAssets": 15365280,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_08_59_25.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/86?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "barhi": {
+      "ac": 21,
+      "name": "Barhi",
+      "person": "Manoj Kumar Yadav",
+      "party": "BJP",
+      "pcName": "Hazaribagh",
+      "pcSlug": "hazaribagh",
+      "mp": "Manish Jaiswal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Manoj Kumar Yadav",
+        "party": "BJP",
+        "cases": 12,
+        "edu": "Graduate",
+        "assets": 82807143,
+        "liab": 3820959,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=255",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_01_40_30.jpg",
+        "page": "https://jhla.neva.gov.in/Member/Details/46?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "barkagaon": {
+      "ac": 22,
+      "name": "Barkagaon",
+      "person": "Roshan Lal Choudhary",
+      "party": "BJP",
+      "pcName": "Hazaribagh",
+      "pcSlug": "hazaribagh",
+      "mp": "Manish Jaiswal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Roshan Lal Choudhary",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 17687464,
+        "liab": 7545571,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=167"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_09_43_50.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/158?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ramgarh": {
+      "ac": 23,
+      "name": "Ramgarh",
+      "person": "Mamta Devi",
+      "party": "INC",
+      "pcName": "Hazaribagh",
+      "pcSlug": "hazaribagh",
+      "mp": "Manish Jaiswal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Mamta Devi",
+        "party": "INC",
+        "cases": 3,
+        "edu": "Graduate",
+        "assets": 11698907,
+        "liab": 1060000,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=989",
+        "serious": true,
+        "prevAssets": 9112652,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_09_47_08.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/159?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "mandu": {
+      "ac": 24,
+      "name": "Mandu",
+      "person": "Nirmal Mahto",
+      "party": "AJSU",
+      "pcName": "Hazaribagh",
+      "pcSlug": "hazaribagh",
+      "mp": "Manish Jaiswal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Nirmal Mahto",
+        "party": "AJSU Party",
+        "cases": 10,
+        "edu": "10th Pass",
+        "assets": 58023061,
+        "liab": 9106804,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=866",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_29_2026_10_51_02.jpg",
+        "page": "https://jhla.neva.gov.in/Member/Details/187?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "hazaribagh": {
+      "ac": 25,
+      "name": "Hazaribagh",
+      "person": "Pradip Prasad",
+      "party": "BJP",
+      "pcName": "Hazaribagh",
+      "pcSlug": "hazaribagh",
+      "mp": "Manish Jaiswal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Pradip Prasad",
+        "party": "BJP",
+        "cases": 2,
+        "edu": "Graduate",
+        "assets": 66937567,
+        "liab": 12850000,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=262"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_09_57_10.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/164?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "simaria": {
+      "ac": 26,
+      "name": "Simaria",
+      "person": "Kumar Ujjwal",
+      "party": "BJP",
+      "pcName": "Chatra",
+      "pcSlug": "chatra",
+      "mp": "Kalicharan Singh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kumar Ujjwal",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 152222000,
+        "liab": 3267700,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=149"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_09_59_03.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/165?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "chatra": {
+      "ac": 27,
+      "name": "Chatra",
+      "person": "Janardan Paswan",
+      "party": "LJP(RV)",
+      "pcName": "Chatra",
+      "pcSlug": "chatra",
+      "mp": "Kalicharan Singh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Janardhan Paswan",
+        "party": "Lok Janshakti Party(Ram Vilas)",
+        "cases": 2,
+        "edu": "Graduate",
+        "assets": 24263292,
+        "liab": 5294000,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=175",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_10_02_46.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/166?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "dhanwar": {
+      "ac": 28,
+      "name": "Dhanwar",
+      "person": "Babulal Marandi",
+      "party": "BJP",
+      "pcName": "Koderma",
+      "pcSlug": "koderma",
+      "mp": "Annpurna Devi",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Babu Lal Marandi",
+        "party": "BJP",
+        "cases": 15,
+        "edu": "Graduate",
+        "assets": 19461396,
+        "liab": 0,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=1251",
+        "serious": true,
+        "prevAssets": 11113860,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_10_16_07.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/87?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bagodar": {
+      "ac": 29,
+      "name": "Bagodar",
+      "person": "Nagendra Mahto",
+      "party": "BJP",
+      "pcName": "Koderma",
+      "pcSlug": "koderma",
+      "mp": "Annpurna Devi",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Nagendra Mahto",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 30702583,
+        "liab": 0,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=841"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_10_18_26.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/56?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jamua": {
+      "ac": 30,
+      "name": "Jamua",
+      "person": "Manju Kumari",
+      "party": "BJP",
+      "pcName": "Koderma",
+      "pcSlug": "koderma",
+      "mp": "Annpurna Devi",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Manju Kumari",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 2187000,
+        "liab": 200000,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=846"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_10_20_05.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/167?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "gandey": {
+      "ac": 31,
+      "name": "Gandey",
+      "person": "Kalpana Soren",
+      "party": "JMM",
+      "pcName": "Koderma",
+      "pcSlug": "koderma",
+      "mp": "Annpurna Devi",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kalpana Murmu Soren",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 253387953,
+        "liab": 39263081,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=849",
+        "prevAssets": 251869255,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_10_57_35.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/168?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "giridih": {
+      "ac": 32,
+      "name": "Giridih",
+      "person": "Sudivya Kumar",
+      "party": "JMM",
+      "pcName": "Giridih",
+      "pcSlug": "giridih",
+      "mp": "Chandra Prakash Choudhary",
+      "mpParty": "All Jharkhand Students Union",
+      "affidavit": {
+        "person": "Sudivya Kumar",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "12th Pass",
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=853",
+        "prevAssets": 38075695,
+        "prevElection": "jharkhand2019"
+      }
+    },
+    "dumri": {
+      "ac": 33,
+      "name": "Dumri",
+      "person": "Jairam Kumar Mahato",
+      "party": "JLKM",
+      "pcName": "Giridih",
+      "pcSlug": "giridih",
+      "mp": "Chandra Prakash Choudhary",
+      "mpParty": "All Jharkhand Students Union",
+      "affidavit": {
+        "person": "Jairam Kumar Mahato",
+        "party": "Jharkhand Loktantrik Krantikari Morcha",
+        "cases": 14,
+        "edu": "Post Graduate",
+        "assets": 255965,
+        "liab": 0,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=855",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_10_35_38.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/169?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "gomia": {
+      "ac": 34,
+      "name": "Gomia",
+      "person": "Yogendra Prasad",
+      "party": "JMM",
+      "pcName": "Giridih",
+      "pcSlug": "giridih",
+      "mp": "Chandra Prakash Choudhary",
+      "mpParty": "All Jharkhand Students Union",
+      "affidavit": {
+        "person": "Yogendra Prasad",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 18497230,
+        "liab": 770000,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=804"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_10_25_28.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/170?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bermo": {
+      "ac": 35,
+      "name": "Bermo",
+      "person": "Kumar Jaimangal Singh",
+      "party": "INC",
+      "pcName": "Giridih",
+      "pcSlug": "giridih",
+      "mp": "Chandra Prakash Choudhary",
+      "mpParty": "All Jharkhand Students Union",
+      "affidavit": null,
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_14_2023_11_36_06.jpg",
+        "page": "https://jhla.neva.gov.in/Member/Details/94?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bokaro": {
+      "ac": 36,
+      "name": "Bokaro",
+      "person": "Shwettaa Singh",
+      "party": "INC",
+      "pcName": "Dhanbad",
+      "pcSlug": "dhanbad",
+      "mp": "Dulu Mahato",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Shwettaa Singh",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 6894529,
+        "liab": 3218828,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=1354"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_10_55_32.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/172?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "chandankiyari": {
+      "ac": 37,
+      "name": "Chandankiyari",
+      "person": "Umakant Rajak",
+      "party": "JMM",
+      "pcName": "Dhanbad",
+      "pcSlug": "dhanbad",
+      "mp": "Dulu Mahato",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Uma Kant Rajak",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 15792982,
+        "liab": 5760000,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=813"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_10_57_20.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/180?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sindri": {
+      "ac": 38,
+      "name": "Sindri",
+      "person": "Bablu Mahato",
+      "party": "CPI(ML)L",
+      "pcName": "Dhanbad",
+      "pcSlug": "dhanbad",
+      "mp": "Dulu Mahato",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Chandradeo Mahato Alias Bablu Mahato",
+        "party": "CPI(ML)(L)",
+        "cases": 2,
+        "edu": "Post Graduate",
+        "assets": 17564026,
+        "liab": 555940,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=934",
+        "serious": true
+      }
+    },
+    "nirsa": {
+      "ac": 39,
+      "name": "Nirsa",
+      "person": "Arup Chatterjee",
+      "party": "CPI(ML)L",
+      "pcName": "Dhanbad",
+      "pcSlug": "dhanbad",
+      "mp": "Dulu Mahato",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Arup Chatterjee",
+        "party": "CPI(ML)(L)",
+        "cases": 5,
+        "edu": "Graduate",
+        "assets": 60820403,
+        "liab": 616000,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=822",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_03_19_01.jpg",
+        "page": "https://jhla.neva.gov.in/Member/Details/76?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "dhanbad": {
+      "ac": 40,
+      "name": "Dhanbad",
+      "person": "Raj Sinha",
+      "party": "BJP",
+      "pcName": "Dhanbad",
+      "pcSlug": "dhanbad",
+      "mp": "Dulu Mahato",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Raj Sinha",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 35422609,
+        "liab": 611667,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=823",
+        "serious": true,
+        "prevAssets": 36781891,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_03_21_08.jpg",
+        "page": "https://jhla.neva.gov.in/Member/Details/58?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jharia": {
+      "ac": 41,
+      "name": "Jharia",
+      "person": "Ragini Singh",
+      "party": "BJP",
+      "pcName": "Dhanbad",
+      "pcSlug": "dhanbad",
+      "mp": "Dulu Mahato",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ragini Singh",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Literate",
+        "assets": 99841846,
+        "liab": 16392975,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=1031"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_47_45.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/185?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "tundi": {
+      "ac": 42,
+      "name": "Tundi",
+      "person": "Mathura Prasad Mahato",
+      "party": "JMM",
+      "pcName": "Giridih",
+      "pcSlug": "giridih",
+      "mp": "Chandra Prakash Choudhary",
+      "mpParty": "All Jharkhand Students Union",
+      "affidavit": {
+        "person": "Mathura Prasad Mahato",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 45054633,
+        "liab": 6160184,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=828",
+        "prevAssets": 21084445,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_09_06_50.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/125?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "baghmara": {
+      "ac": 43,
+      "name": "Baghmara",
+      "person": "Shatrughan Mahto",
+      "party": "BJP",
+      "pcName": "Giridih",
+      "pcSlug": "giridih",
+      "mp": "Chandra Prakash Choudhary",
+      "mpParty": "All Jharkhand Students Union",
+      "affidavit": {
+        "person": "Shatrughan Mahto",
+        "party": "BJP",
+        "cases": 4,
+        "edu": "12th Pass",
+        "assets": 135968603,
+        "liab": 81730572,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=1022",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_49_16.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/183?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "baharagora": {
+      "ac": 44,
+      "name": "Baharagora",
+      "person": "Samir Mohanty",
+      "party": "JMM",
+      "pcName": "Jamshedpur",
+      "pcSlug": "jamshedpur",
+      "mp": "Bidyut Baran Mahato",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Samir Kumar Mohanty",
+        "party": "JMM",
+        "cases": 2,
+        "edu": "Graduate",
+        "assets": 4936392,
+        "liab": 1176660,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=183",
+        "serious": true,
+        "prevAssets": 664917,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_59_44.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/181?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ghatsila": {
+      "ac": 45,
+      "name": "Ghatsila",
+      "person": "Somesh Soren",
+      "party": "JMM",
+      "pcName": "Jamshedpur",
+      "pcSlug": "jamshedpur",
+      "mp": "Bidyut Baran Mahato",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ram Das Soren",
+        "party": "JMM",
+        "cases": 2,
+        "edu": "Graduate",
+        "assets": 104555586,
+        "liab": 3293952,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=79",
+        "serious": true,
+        "prevAssets": 96036413,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_06_29.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/179?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "potka": {
+      "ac": 46,
+      "name": "Potka",
+      "person": "Sanjib Sardar",
+      "party": "JMM",
+      "pcName": "Jamshedpur",
+      "pcSlug": "jamshedpur",
+      "mp": "Bidyut Baran Mahato",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Sanjib Sardar",
+        "party": "JMM",
+        "cases": 3,
+        "edu": "12th Pass",
+        "assets": 16569215,
+        "liab": 2029800,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=13",
+        "serious": true,
+        "prevAssets": 1570896,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures//Member/thumb/02_11_2026_09_09_47.JPG",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jugsalai": {
+      "ac": 47,
+      "name": "Jugsalai",
+      "person": "Mangal Kalindi",
+      "party": "JMM",
+      "pcName": "Jamshedpur",
+      "pcSlug": "jamshedpur",
+      "mp": "Bidyut Baran Mahato",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Mangal Kalindi",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 9011330,
+        "liab": 3200000,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=16",
+        "prevAssets": 30000,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_14_2020_04_59_44.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/98?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jamshedpur-east": {
+      "ac": 48,
+      "name": "Jamshedpur East",
+      "person": "Purnima Sahu",
+      "party": "BJP",
+      "pcName": "Jamshedpur",
+      "pcSlug": "jamshedpur",
+      "mp": "Bidyut Baran Mahato",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Purnima Sahu",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 17599942,
+        "liab": 0,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=418"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_11_38_30.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/178?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jamshedpur-west": {
+      "ac": 49,
+      "name": "Jamshedpur West",
+      "person": "Saryu Roy",
+      "party": "JD(U)",
+      "pcName": "Jamshedpur",
+      "pcSlug": "jamshedpur",
+      "mp": "Bidyut Baran Mahato",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Saryu Roy",
+        "party": "JD(U)",
+        "cases": 4,
+        "edu": "Post Graduate",
+        "assets": 45685402,
+        "liab": 1920600,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=214",
+        "serious": true,
+        "prevAssets": 43556974,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_18_2019_04_01_40.jpg",
+        "page": "https://jhla.neva.gov.in/Member/Details/78?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ichagarh": {
+      "ac": 50,
+      "name": "Ichagarh",
+      "person": "Sabita Mahato",
+      "party": "JMM",
+      "pcName": "Ranchi",
+      "pcSlug": "ranchi",
+      "mp": "Sanjay Seth",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Sabita Mahato",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "8th Pass",
+        "assets": 68855267,
+        "liab": 3334,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=51",
+        "prevAssets": 46453543,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_10_2026_11_52_53.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/177?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "seraikella": {
+      "ac": 51,
+      "name": "Seraikella",
+      "person": "Champai Soren",
+      "party": "BJP",
+      "pcName": "Singhbhum",
+      "pcSlug": "singhbhum",
+      "mp": "Joba Majhi",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Champai Soren",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "10th Pass",
+        "assets": 33665117,
+        "liab": 3981164,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=734",
+        "serious": true,
+        "prevAssets": 25520905,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_10_57.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/49?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "chaibasa": {
+      "ac": 52,
+      "name": "Chaibasa",
+      "person": "Deepak Birua",
+      "party": "JMM",
+      "pcName": "Singhbhum",
+      "pcSlug": "singhbhum",
+      "mp": "Joba Majhi",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Deepak Birua",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 31234358,
+        "liab": 0,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=139",
+        "prevAssets": 17926158,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_08_33.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/176?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "majhgaon": {
+      "ac": 53,
+      "name": "Majhgaon",
+      "person": "Niral Purty",
+      "party": "JMM",
+      "pcName": "Singhbhum",
+      "pcSlug": "singhbhum",
+      "mp": "Joba Majhi",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Niral Purty",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 37146908,
+        "liab": 0,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=403",
+        "prevAssets": 17547250,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_19_2019_01_13_11.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/42?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jaganathpur": {
+      "ac": 54,
+      "name": "Jaganathpur",
+      "person": "Sona Ram Sinku",
+      "party": "INC",
+      "pcName": "Singhbhum",
+      "pcSlug": "singhbhum",
+      "mp": "Joba Majhi",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Sona Ram Sinku",
+        "party": "INC",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 22555427,
+        "liab": 1289324,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=142",
+        "prevAssets": 2165352,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_14_2020_02_49_58.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/91?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "manoharpur": {
+      "ac": 55,
+      "name": "Manoharpur",
+      "person": "Jagat Majhi",
+      "party": "JMM",
+      "pcName": "Singhbhum",
+      "pcSlug": "singhbhum",
+      "mp": "Joba Majhi",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Jagat Majhi",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 9688458,
+        "liab": 1548416,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=144"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_07_13.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/174?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "chakradharpur": {
+      "ac": 56,
+      "name": "Chakradharpur",
+      "person": "Sukhram Oraon",
+      "party": "JMM",
+      "pcName": "Singhbhum",
+      "pcSlug": "singhbhum",
+      "mp": "Joba Majhi",
+      "mpParty": "JMM",
+      "affidavit": {
+        "person": "Sukhram Oraon",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 44861371,
+        "liab": 4038170,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=783",
+        "prevAssets": 19220087,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_06_23.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/173?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kharsawan": {
+      "ac": 57,
+      "name": "Kharsawan",
+      "person": "Dashrath Gagrai",
+      "party": "JMM",
+      "pcName": "Khunti",
+      "pcSlug": "khunti",
+      "mp": "Kali Charan Munda",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Dashrath Gagrai",
+        "party": "JMM",
+        "cases": 3,
+        "edu": "Graduate",
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=135",
+        "serious": true,
+        "prevAssets": 40042565,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_19_2019_01_25_39.jpg",
+        "page": "https://jhla.neva.gov.in/Member/Details/37?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "tamar": {
+      "ac": 58,
+      "name": "Tamar",
+      "person": "Vikash Kumar Munda",
+      "party": "JMM",
+      "pcName": "Khunti",
+      "pcSlug": "khunti",
+      "mp": "Kali Charan Munda",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Vikas Kumar Munda",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 11832585,
+        "liab": 0,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=333",
+        "prevAssets": 5161090,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_19_2019_01_29_22.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/36?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "torpa": {
+      "ac": 59,
+      "name": "Torpa",
+      "person": "Sudeep Gudhiya",
+      "party": "JMM",
+      "pcName": "Khunti",
+      "pcSlug": "khunti",
+      "mp": "Kali Charan Munda",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Sudeep Gudhiya",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 5762845,
+        "liab": 45849,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=160"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_05_21.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/161?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "khunti": {
+      "ac": 60,
+      "name": "Khunti",
+      "person": "Ram Surya Munda",
+      "party": "JMM",
+      "pcName": "Khunti",
+      "pcSlug": "khunti",
+      "mp": "Kali Charan Munda",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ram Surya Munda",
+        "party": "JMM",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 5345000,
+        "liab": 800000,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=605"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_05_01_01.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/160?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "silli": {
+      "ac": 61,
+      "name": "Silli",
+      "person": "Amit Mahto",
+      "party": "JMM",
+      "pcName": "Ranchi",
+      "pcSlug": "ranchi",
+      "mp": "Sanjay Seth",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Amit Kumar",
+        "party": "JMM",
+        "cases": 8,
+        "edu": "Graduate Professional",
+        "assets": 15417195,
+        "liab": 0,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=991",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_55_47.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/156?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "khijri": {
+      "ac": 62,
+      "name": "Khijri",
+      "person": "Rajesh Kachhap",
+      "party": "INC",
+      "pcName": "Ranchi",
+      "pcSlug": "ranchi",
+      "mp": "Sanjay Seth",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Rajesh Kachhap",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 37039879,
+        "liab": 5900000,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=885",
+        "prevAssets": 22892146,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_14_2020_02_24_33.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/88?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ranchi": {
+      "ac": 63,
+      "name": "Ranchi",
+      "person": "C. P. Singh",
+      "party": "BJP",
+      "pcName": "Ranchi",
+      "pcSlug": "ranchi",
+      "mp": "Sanjay Seth",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Chandreshwar Prasad Singh",
+        "party": "BJP",
+        "cases": 2,
+        "edu": "Graduate Professional",
+        "assets": 102350394,
+        "liab": 5080000,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=342",
+        "serious": true,
+        "prevAssets": 56920037,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_48_15.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/154?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "hatia": {
+      "ac": 64,
+      "name": "Hatia",
+      "person": "Navin Jaiswal",
+      "party": "BJP",
+      "pcName": "Ranchi",
+      "pcSlug": "ranchi",
+      "mp": "Sanjay Seth",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Navin Jaiswal",
+        "party": "BJP",
+        "cases": 3,
+        "edu": "Graduate",
+        "assets": 184236000,
+        "liab": 88630000,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=347",
+        "serious": true,
+        "prevAssets": 54004000,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/03_19_2019_01_45_37.jpg",
+        "page": "https://jhla.neva.gov.in/Member/Details/18?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kanke": {
+      "ac": 65,
+      "name": "Kanke",
+      "person": "Suresh Kumar Baitha",
+      "party": "INC",
+      "pcName": "Ranchi",
+      "pcSlug": "ranchi",
+      "mp": "Sanjay Seth",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Suresh Kumar Baitha",
+        "party": "INC",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 10411704,
+        "liab": 0,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=715"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_46_39.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/152?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "mandar": {
+      "ac": 66,
+      "name": "Mandar",
+      "person": "Shilpi Neha Tirkey",
+      "party": "INC",
+      "pcName": "Lohardaga",
+      "pcSlug": "lohardaga",
+      "mp": "Sukhdeo Bhagat",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Shilpi Neha Tirkey",
+        "party": "INC",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 19055845,
+        "liab": 176951,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=353",
+        "prevAssets": 6766641,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/07_25_2022_11_42_02.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/119?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sisai": {
+      "ac": 67,
+      "name": "Sisai",
+      "person": "Jiga Susaran Horo",
+      "party": "JMM",
+      "pcName": "Lohardaga",
+      "pcSlug": "lohardaga",
+      "mp": "Sukhdeo Bhagat",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Jiga Susaran Horo",
+        "party": "JMM",
+        "cases": 1,
+        "edu": "10th Pass",
+        "assets": 13124776,
+        "liab": 0,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=227",
+        "prevAssets": 5798519,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_17_2020_12_45_41.jpg",
+        "page": "https://jhla.neva.gov.in/Member/Details/116?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "gumla": {
+      "ac": 68,
+      "name": "Gumla",
+      "person": "Bhushan Tirkey",
+      "party": "JMM",
+      "pcName": "Lohardaga",
+      "pcSlug": "lohardaga",
+      "mp": "Sukhdeo Bhagat",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Bhushan Tirkey",
+        "party": "JMM",
+        "cases": 2,
+        "edu": "10th Pass",
+        "assets": 58056488,
+        "liab": 1141120,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=230",
+        "prevAssets": 19305978,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_17_2020_12_39_40.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/115?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bishunpur": {
+      "ac": 69,
+      "name": "Bishunpur",
+      "person": "Chamra Linda",
+      "party": "JMM",
+      "pcName": "Lohardaga",
+      "pcSlug": "lohardaga",
+      "mp": "Sukhdeo Bhagat",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Chamra Linda",
+        "party": "JMM",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 28070895,
+        "liab": 3573368,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=311",
+        "prevAssets": 5817180,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_12_43_03.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/23?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "simdega": {
+      "ac": 70,
+      "name": "Simdega",
+      "person": "Bhushan Bara",
+      "party": "INC",
+      "pcName": "Khunti",
+      "pcSlug": "khunti",
+      "mp": "Kali Charan Munda",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Bhushan Bara",
+        "party": "INC",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 12462945,
+        "liab": 4920640,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=375",
+        "serious": true,
+        "prevAssets": 3873447,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_12_46_31.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/114?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kolebira": {
+      "ac": 71,
+      "name": "Kolebira",
+      "person": "Naman Bixal Kongari",
+      "party": "INC",
+      "pcName": "Khunti",
+      "pcSlug": "khunti",
+      "mp": "Kali Charan Munda",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Naman Bixal Kongari",
+        "party": "INC",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 13399046,
+        "liab": 0,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=381",
+        "serious": true,
+        "prevAssets": 4605875,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_12_48_34.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/84?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "lohardaga": {
+      "ac": 72,
+      "name": "Lohardaga",
+      "person": "Rameshwar Oraon",
+      "party": "INC",
+      "pcName": "Lohardaga",
+      "pcSlug": "lohardaga",
+      "mp": "Sukhdeo Bhagat",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Rameshwar Oraon",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Doctorate",
+        "assets": 422035795,
+        "liab": 1943437,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=289",
+        "prevAssets": 280172876,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_12_50_01.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/113?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "manika": {
+      "ac": 73,
+      "name": "Manika",
+      "person": "Ramachandra Singh",
+      "party": "INC",
+      "pcName": "Chatra",
+      "pcSlug": "chatra",
+      "mp": "Kalicharan Singh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ramchandra Singh",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 16413515,
+        "liab": 2239500,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=278",
+        "prevAssets": 12387749,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_12_52_16.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/112?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "latehar": {
+      "ac": 74,
+      "name": "Latehar",
+      "person": "Prakash Ram",
+      "party": "BJP",
+      "pcName": "Chatra",
+      "pcSlug": "chatra",
+      "mp": "Kalicharan Singh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Prakash Ram",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 48865845,
+        "liab": 17709744,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=283"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_12_54_32.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/26?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "panki": {
+      "ac": 75,
+      "name": "Panki",
+      "person": "Shashi Bhushan Mehta",
+      "party": "BJP",
+      "pcName": "Chatra",
+      "pcSlug": "chatra",
+      "mp": "Kalicharan Singh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kushwaha Shashi Bhushan Mehta",
+        "party": "BJP",
+        "cases": 9,
+        "edu": "Doctorate",
+        "assets": 321546244,
+        "liab": 5640000,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=19",
+        "serious": true,
+        "prevAssets": 270794561,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_12_56_04.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/110?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "daltonganj": {
+      "ac": 76,
+      "name": "Daltonganj",
+      "person": "Alok Chaurasiya",
+      "party": "BJP",
+      "pcName": "Palamu",
+      "pcSlug": "palamu",
+      "mp": "Vishnu Dayal Ram",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Alok Kumar Chaurasiya",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "12th Pass",
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=308",
+        "serious": true,
+        "prevAssets": 37480000,
+        "prevElection": "jharkhand2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_01_02_08.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/28?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bishrampur": {
+      "ac": 77,
+      "name": "Bishrampur",
+      "person": "Naresh Prasad Singh",
+      "party": "RJD",
+      "pcName": "Palamu",
+      "pcSlug": "palamu",
+      "mp": "Vishnu Dayal Ram",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Naresh Prasad Singh",
+        "party": "RJD",
+        "cases": 5,
+        "edu": "12th Pass",
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=239",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_43_51.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/143?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "chhatarpur": {
+      "ac": 78,
+      "name": "Chhatarpur",
+      "person": "Radha Krishna Kishore",
+      "party": "INC",
+      "pcName": "Palamu",
+      "pcSlug": "palamu",
+      "mp": "Vishnu Dayal Ram",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Radha Krishana Kishore",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 31028424,
+        "liab": 1283740,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=661"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/02_11_2026_01_11_22.JPG",
+        "page": "https://jhla.neva.gov.in/Member/Details/31?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "hussainabad": {
+      "ac": 79,
+      "name": "Hussainabad",
+      "person": "Sanjay Kumar Yadav",
+      "party": "RJD",
+      "pcName": "Palamu",
+      "pcSlug": "palamu",
+      "mp": "Vishnu Dayal Ram",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Sanjay Kumar Singh Yadav",
+        "party": "RJD",
+        "cases": 3,
+        "edu": "10th Pass",
+        "assets": 155989180,
+        "liab": 1999190,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=324",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_40_25.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/186?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "garhwa": {
+      "ac": 80,
+      "name": "Garhwa",
+      "person": "Satyendra Nath Tiwari",
+      "party": "BJP",
+      "pcName": "Palamu",
+      "pcSlug": "palamu",
+      "mp": "Vishnu Dayal Ram",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Satyendra Nath Tiwari",
+        "party": "BJP",
+        "cases": 7,
+        "edu": "Graduate",
+        "assets": 38480206,
+        "liab": 1970552,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=61",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_38_37.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/138?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bhawanathpur": {
+      "ac": 81,
+      "name": "Bhawanathpur",
+      "person": "Anant Pratap Deo",
+      "party": "JMM",
+      "pcName": "Palamu",
+      "pcSlug": "palamu",
+      "mp": "Vishnu Dayal Ram",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Anant Pratap Deo",
+        "party": "JMM",
+        "cases": 2,
+        "edu": "12th Pass",
+        "assets": 169467000,
+        "liab": 0,
+        "url": "https://myneta.info/Jharkhand2024/candidate.php?candidate_id=8",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/JH/FileStructures/Member/thumb/01_27_2026_04_35_44.png",
+        "page": "https://jhla.neva.gov.in/Member/Details/137?AssemblyID=6",
+        "licence": "Official Jharkhand Assembly / NeVA",
+        "author": "Jharkhand Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    }
+  }
+}

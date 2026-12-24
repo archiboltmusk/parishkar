@@ -1,1 +1,2498 @@
-{"state":"Haryana","slug":"haryana","checked":"2026-12-24","sources":{"seats":"places/in/haryana.geojson","affidavits":"https://myneta.info/Haryana2024/index.php?action=show_winners&sort=default","affidavitsChecked":"2026-12-24","officialList":"https://en.wikipedia.org/wiki/Haryana_Legislative_Assembly","neva":"https://hrla.neva.gov.in/","nevaChecked":"2026-12-24"},"counts":{"total":90,"affidavit":90,"serious":6,"unmatched":0,"photo":77},"seats":{"kalka":{"ac":1,"name":"Kalka","person":"Shakti Rani Sharma","party":"BJP","pcName":"Ambala","pcSlug":"ambala","mp":"Varun Chaudhary","mpParty":"INC","affidavit":{"person":"Shakti Rani Sharma","party":"BJP","cases":0,"edu":"10th Pass","url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=232"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_31_49.jpeg","page":"https://hrla.neva.gov.in/Member/Details/194?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"panchkula":{"ac":2,"name":"Panchkula","person":"Chander Mohan","party":"INC","pcName":"Ambala","pcSlug":"ambala","mp":"Varun Chaudhary","mpParty":"INC","affidavit":{"person":"Chander Mohan","party":"INC","cases":0,"edu":"Graduate","url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=313"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_58_32.png","page":"https://hrla.neva.gov.in/Member/Details/136?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"naraingarh":{"ac":3,"name":"Naraingarh","person":"Shalley Chaudhary","party":"INC","pcName":"Ambala","pcSlug":"ambala","mp":"Varun Chaudhary","mpParty":"INC","affidavit":{"person":"Shalley Chaudhary","party":"INC","cases":0,"edu":"8th Pass","assets":759665950,"liab":3420000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=95","prevAssets":534962557,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_21_23.png","page":"https://hrla.neva.gov.in/Member/Details/82?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"ambala-cantt":{"ac":4,"name":"Ambala Cantt","person":"Anil Vij","party":"BJP","pcName":"Ambala","pcSlug":"ambala","mp":"Varun Chaudhary","mpParty":"INC","affidavit":{"person":"Anil Vij","party":"BJP","cases":0,"edu":"Graduate","assets":14951989,"liab":0,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=169","prevAssets":11741904,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_03_2022_03_46_40.jpg","page":"https://hrla.neva.gov.in/Member/Details/8?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"ambala-city":{"ac":5,"name":"Ambala City","person":"Nirmal Singh","party":"INC","pcName":"Ambala","pcSlug":"ambala","mp":"Varun Chaudhary","mpParty":"INC","affidavit":{"person":"Nirmal Singh Mohra","party":"INC","cases":0,"edu":"Graduate","assets":275747454,"liab":7180000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=301"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_42_50.png","page":"https://hrla.neva.gov.in/Member/Details/174?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"mulana":{"ac":6,"name":"Mulana","person":"Pooja Chaudhary","party":"INC","pcName":"Ambala","pcSlug":"ambala","mp":"Varun Chaudhary","mpParty":"INC","affidavit":{"person":"Pooja","party":"INC","cases":0,"edu":"Graduate Professional","assets":254845805,"liab":5861348,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=317"}},"sadhaura":{"ac":7,"name":"Sadhaura","person":"Renu Bala","party":"INC","pcName":"Ambala","pcSlug":"ambala","mp":"Varun Chaudhary","mpParty":"INC","affidavit":{"person":"Renu Bala","party":"INC","cases":0,"edu":"Graduate","assets":46776194,"liab":5182576,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=189","prevAssets":22721464,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_27_28.png","page":"https://hrla.neva.gov.in/Member/Details/77?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"jagadhri":{"ac":8,"name":"Jagadhri","person":"Akram Khan","party":"INC","pcName":"Ambala","pcSlug":"ambala","mp":"Varun Chaudhary","mpParty":"INC","affidavit":{"person":"Akram Khan","party":"INC","cases":0,"edu":"10th Pass","assets":194405028,"liab":344812,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=320"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_13_41.png","page":"https://hrla.neva.gov.in/Member/Details/123?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"yamunanagar":{"ac":9,"name":"Yamunanagar","person":"Ghanshyam Dass","party":"BJP","pcName":"Ambala","pcSlug":"ambala","mp":"Varun Chaudhary","mpParty":"INC","affidavit":{"person":"Ghanshyam Dass","party":"BJP","cases":0,"edu":"Graduate Professional","url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=174","prevAssets":83786666,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/08_07_2022_12_13_59.JPG","page":"https://hrla.neva.gov.in/Member/Details/28?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"radaur":{"ac":10,"name":"Radaur","person":"Shyam Singh Rana","party":"BJP","pcName":"Kurukshetra","pcSlug":"kurukshetra","mp":"Naveen Jindal","mpParty":"BJP","affidavit":{"person":"Shyam Singh Rana","party":"BJP","cases":0,"edu":"Graduate","assets":11642600,"liab":0,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=201"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_31_19.png","page":"https://hrla.neva.gov.in/Member/Details/199?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"ladwa":{"ac":11,"name":"Ladwa","person":"Nayab Singh Saini","party":"BJP","pcName":"Kurukshetra","pcSlug":"kurukshetra","mp":"Naveen Jindal","mpParty":"BJP","affidavit":{"person":"Nayab Singh","party":"BJP","cases":0,"edu":"Graduate Professional","assets":58052714,"liab":7482619,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=166","prevAssets":55521346,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/10_23_2024_10_53_36.jpg","page":"https://hrla.neva.gov.in/Member/Details/105?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"shahbad":{"ac":12,"name":"Shahbad","person":"Ram Karan","party":"INC","pcName":"Kurukshetra","pcSlug":"kurukshetra","mp":"Naveen Jindal","mpParty":"BJP","affidavit":{"person":"Ram Karan","party":"INC","cases":1,"edu":"10th Pass","assets":55342057,"liab":3900000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=334","prevAssets":29335296,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_21_55.png","page":"https://hrla.neva.gov.in/Member/Details/70?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"thanesar":{"ac":13,"name":"Thanesar","person":"Ashok Kumar Arora","party":"INC","pcName":"Kurukshetra","pcSlug":"kurukshetra","mp":"Naveen Jindal","mpParty":"BJP","affidavit":{"person":"Ashok Kumar Arora","party":"INC","cases":0,"edu":"10th Pass","assets":65665593,"liab":2000000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=337"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/10_24_2024_03_29_05.jpg","page":"https://hrla.neva.gov.in/Member/Details/128?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"pehowa":{"ac":14,"name":"Pehowa","person":"Mandeep Chatha","party":"INC","pcName":"Kurukshetra","pcSlug":"kurukshetra","mp":"Naveen Jindal","mpParty":"BJP","affidavit":{"person":"Mandeep Chatha","party":"INC","cases":0,"edu":"Graduate Professional","assets":196441384,"liab":44951,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=341"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_47_19.png","page":"https://hrla.neva.gov.in/Member/Details/164?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"guhla":{"ac":15,"name":"Guhla","person":"Devender Hans","party":"INC","pcName":"Kurukshetra","pcSlug":"kurukshetra","mp":"Naveen Jindal","mpParty":"BJP","affidavit":{"person":"Devender Hans","party":"INC","cases":0,"edu":"10th Pass","assets":977000,"liab":0,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=345"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_57_24.png","page":"https://hrla.neva.gov.in/Member/Details/140?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"kalayat":{"ac":16,"name":"Kalayat","person":"Vikas Saharan","party":"INC","pcName":"Kurukshetra","pcSlug":"kurukshetra","mp":"Naveen Jindal","mpParty":"BJP","affidavit":{"person":"Vikas Saharan","party":"INC","cases":0,"edu":"Post Graduate","assets":88652309,"liab":13942843,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=235"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_20_38.png","page":"https://hrla.neva.gov.in/Member/Details/203?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"kaithal":{"ac":17,"name":"Kaithal","person":"Aditya Surjewala","party":"INC","pcName":"Kurukshetra","pcSlug":"kurukshetra","mp":"Naveen Jindal","mpParty":"BJP","affidavit":{"person":"Aditya Surjewala","party":"INC","cases":0,"edu":"Graduate","assets":291142837,"liab":0,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=350"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_06_37.png","page":"https://hrla.neva.gov.in/Member/Details/121?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"pundri":{"ac":18,"name":"Pundri","person":"Satpal Jamba","party":"BJP","pcName":"Kurukshetra","pcSlug":"kurukshetra","mp":"Naveen Jindal","mpParty":"BJP","affidavit":{"person":"Satpal Jamba","party":"BJP","cases":0,"edu":"Post Graduate","assets":162337303,"liab":9758577,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=354"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/01_15_2025_03_43_53.jpeg","page":"https://hrla.neva.gov.in/Member/Details/192?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"nilokheri":{"ac":19,"name":"Nilokheri","person":"Bhagwan Das","party":"BJP","pcName":"Karnal","pcSlug":"karnal","mp":"Manohar Lal Khattar","mpParty":"BJP","affidavit":{"person":"Bhagwan Dass","party":"BJP","cases":0,"edu":"Graduate","assets":7433843,"liab":2942521,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=359"}},"indri":{"ac":20,"name":"Indri","person":"Ram Kumar Kashyap","party":"BJP","pcName":"Karnal","pcSlug":"karnal","mp":"Manohar Lal Khattar","mpParty":"BJP","affidavit":{"person":"Ram Kumar Kashyap","party":"BJP","cases":0,"edu":"Post Graduate","assets":33324711,"liab":1820000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=153","prevAssets":24295900,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/01_24_2025_04_06_58.jpeg","page":"https://hrla.neva.gov.in/Member/Details/72?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"karnal":{"ac":21,"name":"Karnal","person":"Jagmohan Anand","party":"BJP","pcName":"Karnal","pcSlug":"karnal","mp":"Manohar Lal Khattar","mpParty":"BJP","affidavit":{"person":"Jagmohan Anand","party":"BJP","cases":0,"edu":"12th Pass","assets":157081435,"liab":41724405,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=230"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_50_48.png","page":"https://hrla.neva.gov.in/Member/Details/150?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"gharaunda":{"ac":22,"name":"Gharaunda","person":"Harvinder Kalyan","party":"BJP","pcName":"Karnal","pcSlug":"karnal","mp":"Manohar Lal Khattar","mpParty":"BJP","affidavit":{"person":"Harvinder Kalyan","party":"BJP","cases":0,"edu":"Graduate Professional","url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=252","prevAssets":17366290,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_03_2022_04_28_20.jpg","page":"https://hrla.neva.gov.in/Member/Details/32?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"assandh":{"ac":23,"name":"Assandh","person":"Yogender Singh Rana","party":"BJP","pcName":"Karnal","pcSlug":"karnal","mp":"Manohar Lal Khattar","mpParty":"BJP","affidavit":{"person":"Yoginder Singh Rana","party":"BJP","cases":0,"edu":"Graduate","assets":388915318,"liab":6500000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=376"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_31_19.png","page":"https://hrla.neva.gov.in/Member/Details/199?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"panipat-rural":{"ac":24,"name":"Panipat Rural","person":"Mahipal Dhanda","party":"BJP","pcName":"Karnal","pcSlug":"karnal","mp":"Manohar Lal Khattar","mpParty":"BJP","affidavit":{"person":"Mahipal Dhanda","party":"BJP","cases":0,"edu":"Graduate","assets":142918920,"liab":16052210,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=381","prevAssets":127210491,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/12_22_2025_05_07_30.jpeg","page":"https://hrla.neva.gov.in/Member/Details/50?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"panipat-city":{"ac":25,"name":"Panipat City","person":"Parmod Kumar Vij","party":"BJP","pcName":"Karnal","pcSlug":"karnal","mp":"Manohar Lal Khattar","mpParty":"BJP","affidavit":{"person":"Parmod Kumar Vij","party":"BJP","cases":0,"edu":"Graduate","assets":725608684,"liab":21752313,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=211","prevAssets":484966263,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_24_31.png","page":"https://hrla.neva.gov.in/Member/Details/64?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"israna":{"ac":26,"name":"Israna","person":"Krishan Lal Panwar","party":"BJP","pcName":"Karnal","pcSlug":"karnal","mp":"Manohar Lal Khattar","mpParty":"BJP","affidavit":{"person":"Krishan Lal Panwar","party":"BJP","cases":0,"edu":"12th Pass","url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=246"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_48_00.png","page":"https://hrla.neva.gov.in/Member/Details/158?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"samalkha":{"ac":27,"name":"Samalkha","person":"Manmohan Bhadana","party":"BJP","pcName":"Karnal","pcSlug":"karnal","mp":"Manohar Lal Khattar","mpParty":"BJP","affidavit":{"person":"Manmohan Bhadana","party":"BJP","cases":0,"edu":"Graduate Professional","assets":1098339077,"liab":44817616,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=391"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_46_25.png","page":"https://hrla.neva.gov.in/Member/Details/166?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"ganaur":{"ac":28,"name":"Ganaur","person":"Devender Kadyan","party":"IND","pcName":"Sonipat","pcSlug":"sonipat","mp":"Satpal Brahamchari","mpParty":"INC","affidavit":{"person":"Devender Kadyan","party":"IND","cases":2,"edu":"12th Pass","assets":98418401,"liab":19434276,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=663","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_58_07.png","page":"https://hrla.neva.gov.in/Member/Details/138?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"rai":{"ac":29,"name":"Rai","person":"Krishna Gahlawat","party":"BJP","pcName":"Sonipat","pcSlug":"sonipat","mp":"Satpal Brahamchari","mpParty":"INC","affidavit":{"person":"Krishna Gahlawat","party":"BJP","cases":0,"edu":"Post Graduate","url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=198"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_47_42.png","page":"https://hrla.neva.gov.in/Member/Details/159?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"kharkhauda":{"ac":30,"name":"Kharkhauda","person":"Pawan Kharkhauda","party":"BJP","pcName":"Sonipat","pcSlug":"sonipat","mp":"Satpal Brahamchari","mpParty":"INC","affidavit":{"person":"Pawan Kharkhoda","party":"BJP","cases":0,"edu":"Graduate","assets":37255700,"liab":0,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=164"}},"sonipat":{"ac":31,"name":"Sonipat","person":"Nikhil Madan","party":"BJP","pcName":"Sonipat","pcSlug":"sonipat","mp":"Satpal Brahamchari","mpParty":"INC","affidavit":{"person":"Nikhil Madaan","party":"BJP","cases":0,"edu":"12th Pass","assets":112388253,"liab":46476481,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=181"}},"gohana":{"ac":32,"name":"Gohana","person":"Arvind Kumar Sharma","party":"BJP","pcName":"Sonipat","pcSlug":"sonipat","mp":"Satpal Brahamchari","mpParty":"INC","affidavit":{"person":"Arvind Kumar Sharma","party":"BJP","cases":0,"edu":"Post Graduate","assets":69042671,"liab":35673255,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=78"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_05_14.png","page":"https://hrla.neva.gov.in/Member/Details/127?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"baroda":{"ac":33,"name":"Baroda","person":"Indu Raj Narwal","party":"INC","pcName":"Sonipat","pcSlug":"sonipat","mp":"Satpal Brahamchari","mpParty":"INC","affidavit":{"person":"Induraj Singh Narwal","party":"INC","cases":0,"edu":"Others","assets":24391350,"liab":8450000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=122","prevAssets":12050000,"prevElection":"haryana2019"}},"julana":{"ac":34,"name":"Julana","person":"Vinesh Phogat","party":"INC","pcName":"Sonipat","pcSlug":"sonipat","mp":"Satpal Brahamchari","mpParty":"INC","affidavit":{"person":"Vinesh","party":"INC","cases":0,"edu":"Graduate","assets":36739400,"liab":3294401,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=241"}},"safidon":{"ac":35,"name":"Safidon","person":"Ram Kumar Gautam","party":"BJP","pcName":"Sonipat","pcSlug":"sonipat","mp":"Satpal Brahamchari","mpParty":"INC","affidavit":{"person":"Ram Kumar Gautam","party":"BJP","cases":0,"edu":"Graduate Professional","assets":80926624,"liab":3790784,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=109","prevAssets":62667293,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_33_21.png","page":"https://hrla.neva.gov.in/Member/Details/186?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"jind":{"ac":36,"name":"Jind","person":"Krishan Lal Middha","party":"BJP","pcName":"Sonipat","pcSlug":"sonipat","mp":"Satpal Brahamchari","mpParty":"INC","affidavit":{"person":"Dr Krishan Lal Middha","party":"BJP","cases":0,"edu":"Graduate Professional","assets":30457253,"liab":1666400,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=419","prevAssets":26675866,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_11_2024_09_33_38.jpg","page":"https://hrla.neva.gov.in/Member/Details/44?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"uchana-kalan":{"ac":37,"name":"Uchana Kalan","person":"Devender Attri","party":"BJP","pcName":"Hisar","pcSlug":"hisar","mp":"Jai Parkash","mpParty":"INC","affidavit":{"person":"Devender Chatar Bhuj Attri","party":"BJP","cases":0,"edu":"Graduate","assets":48789673,"liab":17300000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=51"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_57_47.png","page":"https://hrla.neva.gov.in/Member/Details/139?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"narwana":{"ac":38,"name":"Narwana","person":"Krishan Kumar","party":"BJP","pcName":"Sirsa","pcSlug":"sirsa","mp":"Selja Kumari","mpParty":"INC","affidavit":{"person":"Krishan Kumar","party":"BJP","cases":0,"edu":"Post Graduate","assets":48035404,"liab":229850,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=423"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_48_49.png","page":"https://hrla.neva.gov.in/Member/Details/155?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"tohana":{"ac":39,"name":"Tohana","person":"Paramvir Singh","party":"INC","pcName":"Sirsa","pcSlug":"sirsa","mp":"Selja Kumari","mpParty":"INC","affidavit":{"person":"Paramvir Singh","party":"INC","cases":0,"edu":"Graduate Professional","assets":198845917,"liab":0,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=431"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_42_27.png","page":"https://hrla.neva.gov.in/Member/Details/176?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"fatehabad":{"ac":40,"name":"Fatehabad","person":"Balwan Singh Daulatpuria","party":"INC","pcName":"Sirsa","pcSlug":"sirsa","mp":"Selja Kumari","mpParty":"INC","affidavit":{"person":"Balwan Singh Doulatpuria","party":"INC","cases":0,"edu":"Graduate","assets":174555878,"liab":21588098,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=435"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_04_18.png","page":"https://hrla.neva.gov.in/Member/Details/130?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"ratia":{"ac":41,"name":"Ratia","person":"Jarnail Singh","party":"INC","pcName":"Sirsa","pcSlug":"sirsa","mp":"Selja Kumari","mpParty":"INC","affidavit":{"person":"Jarnail Singh","party":"INC","cases":1,"edu":"Graduate","assets":5335573,"liab":1445000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=442"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_50_28.png","page":"https://hrla.neva.gov.in/Member/Details/151?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"kalanwali":{"ac":42,"name":"Kalanwali","person":"Shishpal Singh","party":"INC","pcName":"Sirsa","pcSlug":"sirsa","mp":"Selja Kumari","mpParty":"INC","affidavit":{"person":"Shishpal Keharwala","party":"INC","cases":0,"edu":"Post Graduate","assets":24983311,"liab":4380000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=236","prevAssets":8355000,"prevElection":"haryana2019"}},"dabwali":{"ac":43,"name":"Dabwali","person":"Aditya Devilal","party":"INLD","pcName":"Sirsa","pcSlug":"sirsa","mp":"Selja Kumari","mpParty":"INC","affidavit":{"person":"Aditya Devilal","party":"INLD","cases":0,"edu":"Graduate","url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=71"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_06_2024_09_54_34.jpg","page":"https://hrla.neva.gov.in/Member/Details/120?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"rania":{"ac":44,"name":"Rania","person":"Arjun Chautala","party":"INLD","pcName":"Sirsa","pcSlug":"sirsa","mp":"Selja Kumari","mpParty":"INC","affidavit":{"person":"Arjun Chautala","party":"INLD","cases":0,"edu":"12th Pass","assets":459947176,"liab":13436000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=3"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_05_31.jpg","page":"https://hrla.neva.gov.in/Member/Details/126?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"sirsa":{"ac":45,"name":"Sirsa","person":"Gokul Setia","party":"INC","pcName":"Sirsa","pcSlug":"sirsa","mp":"Selja Kumari","mpParty":"INC","affidavit":{"person":"Gokul Setia","party":"INC","cases":2,"edu":"Graduate","url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=449","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_56_13.png","page":"https://hrla.neva.gov.in/Member/Details/146?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"ellenabad":{"ac":46,"name":"Ellenabad","person":"Bharat Singh Beniwal","party":"INC","pcName":"Sirsa","pcSlug":"sirsa","mp":"Selja Kumari","mpParty":"INC","affidavit":{"person":"Bharat Singh Beniwal","party":"INC","cases":0,"edu":"Literate","assets":89020000,"liab":6394731,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=257"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_03_34.jpg","page":"https://hrla.neva.gov.in/Member/Details/133?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"adampur":{"ac":47,"name":"Adampur","person":"Chander Prakash Jangra","party":"INC","pcName":"Hisar","pcSlug":"hisar","mp":"Jai Parkash","mpParty":"INC","affidavit":{"person":"Chander Parkash S/O Arjun Lal","party":"INC","cases":0,"edu":"Graduate Professional","assets":338107355,"liab":13650983,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=306"}},"uklana":{"ac":48,"name":"Uklana","person":"Naresh Selwal","party":"INC","pcName":"Hisar","pcSlug":"hisar","mp":"Jai Parkash","mpParty":"INC","affidavit":{"person":"Naresh Selwal","party":"INC","cases":1,"edu":"Post Graduate","assets":40534839,"liab":4011117,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=459"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_43_56.png","page":"https://hrla.neva.gov.in/Member/Details/172?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"narnaund":{"ac":49,"name":"Narnaund","person":"Jassi Petwar","party":"INC","pcName":"Hisar","pcSlug":"hisar","mp":"Jai Parkash","mpParty":"INC","affidavit":{"person":"Jassi Petwar","party":"INC","cases":0,"edu":"Graduate","assets":21693622,"liab":0,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=463"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/01_13_2026_01_14_20.jpg","page":"https://hrla.neva.gov.in/Member/Details/152?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"hansi":{"ac":50,"name":"Hansi","person":"Vinod Bhayana","party":"BJP","pcName":"Hisar","pcSlug":"hisar","mp":"Jai Parkash","mpParty":"INC","affidavit":{"person":"Vinod Bhayana","party":"BJP","cases":1,"edu":"Graduate","assets":72982412,"liab":15474259,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=147","prevAssets":36852597,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_14_57.png","page":"https://hrla.neva.gov.in/Member/Details/93?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"barwala":{"ac":51,"name":"Barwala","person":"Ranbir Singh Gangwa","party":"BJP","pcName":"Hisar","pcSlug":"hisar","mp":"Jai Parkash","mpParty":"INC","affidavit":{"person":"Ranbir Gangwa","party":"BJP","cases":0,"edu":"12th Pass","assets":116219986,"liab":5215738,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=276","prevAssets":91267179,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_07_2024_03_09_37.jpg","page":"https://hrla.neva.gov.in/Member/Details/188?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"hisar":{"ac":52,"name":"Hisar","person":"Savitri Jindal","party":"IND","pcName":"Hisar","pcSlug":"hisar","mp":"Jai Parkash","mpParty":"INC","affidavit":{"person":"Savitri Jindal","party":"IND","cases":0,"edu":"10th Pass","assets":2706607000,"liab":0,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=934"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_31_34.jpg","page":"https://hrla.neva.gov.in/Member/Details/196?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"nalwa":{"ac":53,"name":"Nalwa","person":"Randhir Parihar","party":"BJP","pcName":"Hisar","pcSlug":"hisar","mp":"Jai Parkash","mpParty":"INC","affidavit":{"person":"Randhir Panihar","party":"BJP","cases":0,"edu":"10th Pass","url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=221"}},"loharu":{"ac":54,"name":"Loharu","person":"Rajbir Singh Fartiya","party":"INC","pcName":"Bhiwani–Mahendragarh","pcSlug":"bhiwani-mahendragarh","mp":"Dharambir Singh Chaudhary","mpParty":"BJP","affidavit":{"person":"Rajbir Fartia","party":"INC","cases":0,"edu":"10th Pass","assets":598894116,"liab":441817894,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=480"}},"badhra":{"ac":55,"name":"Badhra","person":"Umed Singh","party":"BJP","pcName":"Bhiwani–Mahendragarh","pcSlug":"bhiwani-mahendragarh","mp":"Dharambir Singh Chaudhary","mpParty":"BJP","affidavit":{"person":"Umed Singh","party":"BJP","cases":0,"edu":"10th Pass","assets":125611159,"liab":7415000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=116"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_30_13.png","page":"https://hrla.neva.gov.in/Member/Details/202?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"dadri":{"ac":56,"name":"Dadri","person":"Sunil Satpal Sangwan","party":"BJP","pcName":"Bhiwani–Mahendragarh","pcSlug":"bhiwani-mahendragarh","mp":"Dharambir Singh Chaudhary","mpParty":"BJP","affidavit":{"person":"Sunil Satpal Sangwan","party":"BJP","cases":0,"edu":"Graduate","assets":25595670,"liab":2000000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=131"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_31_02.png","page":"https://hrla.neva.gov.in/Member/Details/200?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"bhiwani":{"ac":57,"name":"Bhiwani","person":"Ghanshyam Saraf","party":"BJP","pcName":"Bhiwani–Mahendragarh","pcSlug":"bhiwani-mahendragarh","mp":"Dharambir Singh Chaudhary","mpParty":"BJP","affidavit":{"person":"Ghanshyam Saraf","party":"BJP","cases":0,"edu":"Graduate","assets":143254423,"liab":21651986,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=128","prevAssets":81297992,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/08_07_2022_12_14_51.JPG","page":"https://hrla.neva.gov.in/Member/Details/29?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"tosham":{"ac":58,"name":"Tosham","person":"Shruti Choudhry","party":"BJP","pcName":"Bhiwani–Mahendragarh","pcSlug":"bhiwani-mahendragarh","mp":"Dharambir Singh Chaudhary","mpParty":"BJP","affidavit":{"person":"Shruti Choudhry","party":"BJP","cases":0,"edu":"Graduate Professional","assets":1345699000,"liab":133798000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=491"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/10_24_2024_10_46_07.jpg","page":"https://hrla.neva.gov.in/Member/Details/198?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"bawani-khera":{"ac":59,"name":"Bawani Khera","person":"Kapoor Valmiki","party":"BJP","pcName":"Hisar","pcSlug":"hisar","mp":"Jai Parkash","mpParty":"INC","affidavit":{"person":"Kapoor Singh","party":"BJP","cases":0,"edu":"10th Pass","assets":720000,"liab":754232,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=272"}},"meham":{"ac":60,"name":"Meham","person":"Balram Dangi","party":"INC","pcName":"Rohtak","pcSlug":"rohtak","mp":"Deepender Singh Hooda","mpParty":"INC","affidavit":{"person":"Balram Dangi","party":"INC","cases":0,"edu":"Graduate","assets":341255237,"liab":1287000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=224"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/01_13_2026_01_12_56.jpg","page":"https://hrla.neva.gov.in/Member/Details/129?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"garhi-sampla-kiloi":{"ac":61,"name":"Garhi Sampla-Kiloi","person":"Bhupinder Singh Hooda","party":"INC","pcName":"Rohtak","pcSlug":"rohtak","mp":"Deepender Singh Hooda","mpParty":"INC","affidavit":{"person":"Bhupinder Singh Hooda","party":"INC","cases":8,"edu":"Graduate Professional","assets":264924276,"liab":1500000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=254","serious":true,"prevAssets":156759836,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_03_2022_03_59_08.jpg","page":"https://hrla.neva.gov.in/Member/Details/15?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"rohtak":{"ac":62,"name":"Rohtak","person":"Bharat Bhushan Batra","party":"INC","pcName":"Rohtak","pcSlug":"rohtak","mp":"Deepender Singh Hooda","mpParty":"INC","affidavit":{"person":"Bharat Bhushan Batra","party":"INC","cases":0,"edu":"Graduate Professional","assets":137660906,"liab":21617747,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=195","prevAssets":111273220,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/08_07_2022_10_53_32.jpg","page":"https://hrla.neva.gov.in/Member/Details/14?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"kalanaur":{"ac":63,"name":"Kalanaur","person":"Shakuntla Khatak","party":"INC","pcName":"Rohtak","pcSlug":"rohtak","mp":"Deepender Singh Hooda","mpParty":"INC","affidavit":{"person":"Shakuntla Khatak","party":"INC","cases":0,"edu":"Graduate","assets":85486630,"liab":30573255,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=237","prevAssets":39195053,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/08_08_2022_07_15_00.jpg","page":"https://hrla.neva.gov.in/Member/Details/83?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"bahadurgarh":{"ac":64,"name":"Bahadurgarh","person":"Rajesh Joon","party":"IND","pcName":"Rohtak","pcSlug":"rohtak","mp":"Deepender Singh Hooda","mpParty":"INC","affidavit":{"person":"Rajesh Joon","party":"IND","cases":1,"edu":"Graduate","assets":610304000,"liab":193700000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=957"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_33_41.png","page":"https://hrla.neva.gov.in/Member/Details/183?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"badli":{"ac":65,"name":"Badli","person":"Kuldeep Vats","party":"INC","pcName":"Rohtak","pcSlug":"rohtak","mp":"Deepender Singh Hooda","mpParty":"INC","affidavit":{"person":"Kuldeep Vats","party":"INC","cases":1,"edu":"10th Pass","assets":96030239,"liab":13150000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=55","serious":true,"prevAssets":42799191,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_26_58.png","page":"https://hrla.neva.gov.in/Member/Details/46?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"jhajjar":{"ac":66,"name":"Jhajjar","person":"Geeta Bhukkal","party":"INC","pcName":"Rohtak","pcSlug":"rohtak","mp":"Deepender Singh Hooda","mpParty":"INC","affidavit":{"person":"Geeta Bhukkal","party":"INC","cases":0,"edu":"Post Graduate","assets":88615808,"liab":1490000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=156","prevAssets":64447736,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_15_49.png","page":"https://hrla.neva.gov.in/Member/Details/27?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"beri":{"ac":67,"name":"Beri","person":"Raghuvir Singh Kadian","party":"INC","pcName":"Rohtak","pcSlug":"rohtak","mp":"Deepender Singh Hooda","mpParty":"INC","affidavit":{"person":"Raghuvir Singh Kadian","party":"INC","cases":0,"edu":"Doctorate","assets":205103781,"liab":3850200,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=127","prevAssets":163897070,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_03_2022_05_33_14.jpg","page":"https://hrla.neva.gov.in/Member/Details/66?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"ateli":{"ac":68,"name":"Ateli","person":"Arti Singh Rao","party":"BJP","pcName":"Bhiwani–Mahendragarh","pcSlug":"bhiwani-mahendragarh","mp":"Dharambir Singh Chaudhary","mpParty":"BJP","affidavit":{"person":"Arti Singh Rao","party":"BJP","cases":0,"edu":"Graduate","assets":682753454,"liab":25500000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=172"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/10_24_2024_12_50_57.jpg","page":"https://hrla.neva.gov.in/Member/Details/118?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"mahendragarh":{"ac":69,"name":"Mahendragarh","person":"Kanwar Singh Yadav","party":"BJP","pcName":"Bhiwani–Mahendragarh","pcSlug":"bhiwani-mahendragarh","mp":"Dharambir Singh Chaudhary","mpParty":"BJP","affidavit":{"person":"Kanwar Singh","party":"BJP","cases":0,"edu":"Post Graduate","assets":26353695,"liab":19970646,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=515"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_49_38.png","page":"https://hrla.neva.gov.in/Member/Details/153?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"narnaul":{"ac":70,"name":"Narnaul","person":"Om Parkash Yadav","party":"BJP","pcName":"Bhiwani–Mahendragarh","pcSlug":"bhiwani-mahendragarh","mp":"Dharambir Singh Chaudhary","mpParty":"BJP","affidavit":{"person":"Om Prakash Yadav","party":"BJP","cases":0,"edu":"Graduate","assets":47276712,"liab":1020000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=218","prevAssets":15525670,"prevElection":"haryana2019"}},"nangal-chaudhry":{"ac":71,"name":"Nangal Chaudhry","person":"Manju Chaudhary","party":"INC","pcName":"Bhiwani–Mahendragarh","pcSlug":"bhiwani-mahendragarh","mp":"Dharambir Singh Chaudhary","mpParty":"BJP","affidavit":{"person":"Manju Choudhary","party":"INC","cases":0,"edu":"10th Pass","assets":206361198,"liab":1500000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=521"}},"bawal":{"ac":72,"name":"Bawal","person":"Krishan Kumar","party":"BJP","pcName":"Gurgaon","pcSlug":"gurgaon","mp":"Rao Inderjit Singh","mpParty":"BJP","affidavit":{"person":"Dr. Krishan Kumar","party":"BJP","cases":0,"edu":"Post Graduate","assets":32659037,"liab":3317807,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=274"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_48_49.png","page":"https://hrla.neva.gov.in/Member/Details/155?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"kosli":{"ac":73,"name":"Kosli","person":"Anil Yadav","party":"BJP","pcName":"Rohtak","pcSlug":"rohtak","mp":"Deepender Singh Hooda","mpParty":"INC","affidavit":{"person":"Anil Yadav","party":"BJP","cases":2,"edu":"Graduate","assets":682362605,"liab":85434652,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=527"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_14_20.png","page":"https://hrla.neva.gov.in/Member/Details/125?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"rewari":{"ac":74,"name":"Rewari","person":"Laxman Singh Yadav","party":"BJP","pcName":"Gurgaon","pcSlug":"gurgaon","mp":"Rao Inderjit Singh","mpParty":"BJP","affidavit":{"person":"Laxman Singh Yadav","party":"BJP","cases":0,"edu":"10th Pass","assets":58407975,"liab":4000000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=39","prevAssets":39438254,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_07_2024_03_08_18.jpg","page":"https://hrla.neva.gov.in/Member/Details/161?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"pataudi":{"ac":75,"name":"Pataudi","person":"Bimla Chaudhary","party":"BJP","pcName":"Gurgaon","pcSlug":"gurgaon","mp":"Rao Inderjit Singh","mpParty":"BJP","affidavit":{"person":"Bimla Chaudhary","party":"BJP","cases":0,"edu":"10th Pass","assets":20449905,"liab":85733,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=210"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_03_13.png","page":"https://hrla.neva.gov.in/Member/Details/135?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"badshahpur":{"ac":76,"name":"Badshahpur","person":"Rao Narbir Singh","party":"BJP","pcName":"Gurgaon","pcSlug":"gurgaon","mp":"Rao Inderjit Singh","mpParty":"BJP","affidavit":{"person":"Rao Narbir Singh","party":"BJP","cases":0,"edu":"Graduate","url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=118"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_44_33.png","page":"https://hrla.neva.gov.in/Member/Details/171?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"gurgaon":{"ac":77,"name":"Gurgaon","person":"Mukesh Sharma","party":"BJP","pcName":"Gurgaon","pcSlug":"gurgaon","mp":"Rao Inderjit Singh","mpParty":"BJP","affidavit":{"person":"Mukesh Sharma","party":"BJP","cases":0,"edu":"12th Pass","assets":12946455,"liab":0,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=145"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_44_57.png","page":"https://hrla.neva.gov.in/Member/Details/170?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"sohna":{"ac":78,"name":"Sohna","person":"Tejpal Tanwar","party":"BJP","pcName":"Gurgaon","pcSlug":"gurgaon","mp":"Rao Inderjit Singh","mpParty":"BJP","affidavit":{"person":"Tejpal Tanwar","party":"BJP","cases":0,"edu":"10th Pass","assets":95058743,"liab":0,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=182"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_30_37.png","page":"https://hrla.neva.gov.in/Member/Details/201?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"nuh":{"ac":79,"name":"Nuh","person":"Aftab Ahmed","party":"INC","pcName":"Gurgaon","pcSlug":"gurgaon","mp":"Rao Inderjit Singh","mpParty":"BJP","affidavit":{"person":"Aftab Ahmed","party":"INC","cases":0,"edu":"Graduate Professional","assets":267784512,"liab":1255622,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=214","prevAssets":72314656,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/12_12_2024_09_45_56.jpg","page":"https://hrla.neva.gov.in/Member/Details/5?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"ferozepur-jhirka":{"ac":80,"name":"Ferozepur Jhirka","person":"Mamman Khan","party":"INC","pcName":"Gurgaon","pcSlug":"gurgaon","mp":"Rao Inderjit Singh","mpParty":"BJP","affidavit":{"person":"Mamman Khan","party":"INC","cases":4,"edu":"Graduate Professional","assets":88182808,"liab":2535328,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=139","serious":true,"prevAssets":54458413,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_25_58.jpg","page":"https://hrla.neva.gov.in/Member/Details/51?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"punahana":{"ac":81,"name":"Punahana","person":"Mohammad Ilyas","party":"INC","pcName":"Gurgaon","pcSlug":"gurgaon","mp":"Rao Inderjit Singh","mpParty":"BJP","affidavit":{"person":"Mohammad Ilyas","party":"INC","cases":0,"edu":"Graduate","assets":36082636,"liab":2888490,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=204","prevAssets":26102782,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_03_2022_05_16_12.jpg","page":"https://hrla.neva.gov.in/Member/Details/55?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"hathin":{"ac":82,"name":"Hathin","person":"Mohd Israil","party":"INC","pcName":"Faridabad","pcSlug":"faridabad","mp":"Krishan Pal Gurjar","mpParty":"BJP","affidavit":{"person":"Mohd Israil","party":"INC","cases":0,"edu":"12th Pass","assets":10282500,"liab":1684000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=556"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_45_17.png","page":"https://hrla.neva.gov.in/Member/Details/168?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"hodal":{"ac":83,"name":"Hodal","person":"Harinder Singh","party":"BJP","pcName":"Faridabad","pcSlug":"faridabad","mp":"Krishan Pal Gurjar","mpParty":"BJP","affidavit":{"person":"Harinder Singh","party":"BJP","cases":0,"edu":"Graduate","assets":243898072,"liab":2410900,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=248"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_53_53.png","page":"https://hrla.neva.gov.in/Member/Details/147?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"palwal":{"ac":84,"name":"Palwal","person":"Gaurav Gautam","party":"BJP","pcName":"Faridabad","pcSlug":"faridabad","mp":"Krishan Pal Gurjar","mpParty":"BJP","affidavit":{"person":"Gaurav Gautam","party":"BJP","cases":0,"edu":"Post Graduate","assets":45266757,"liab":0,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=99"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_12_2025_09_49_11.jpeg","page":"https://hrla.neva.gov.in/Member/Details/142?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"prithla":{"ac":85,"name":"Prithla","person":"Raghubir Tewatia","party":"INC","pcName":"Faridabad","pcSlug":"faridabad","mp":"Krishan Pal Gurjar","mpParty":"BJP","affidavit":{"person":"Raghubir Tewatia","party":"INC","cases":0,"edu":"12th Pass","assets":130317871,"liab":9167128,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=206"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_35_33.png","page":"https://hrla.neva.gov.in/Member/Details/180?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"faridabad-nit":{"ac":86,"name":"Faridabad NIT","person":"Satish Kumar Phagna","party":"BJP","pcName":"Faridabad","pcSlug":"faridabad","mp":"Krishan Pal Gurjar","mpParty":"BJP","affidavit":{"person":"Satish Kumar Phagna","party":"BJP","cases":0,"edu":"Others","assets":50144974,"liab":9900000,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=567"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_32_37.png","page":"https://hrla.neva.gov.in/Member/Details/191?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"badkhal":{"ac":87,"name":"Badkhal","person":"Dhanesh Adlakha","party":"BJP","pcName":"Faridabad","pcSlug":"faridabad","mp":"Krishan Pal Gurjar","mpParty":"BJP","affidavit":{"person":"Dhanesh Adlakha","party":"BJP","cases":2,"edu":"Post Graduate","assets":255168571,"liab":103429422,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=291","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_56_57.png","page":"https://hrla.neva.gov.in/Member/Details/141?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"ballabgarh":{"ac":88,"name":"Ballabgarh","person":"Mool Chand Sharma","party":"BJP","pcName":"Faridabad","pcSlug":"faridabad","mp":"Krishan Pal Gurjar","mpParty":"BJP","affidavit":{"person":"Mool Chand Sharma","party":"BJP","cases":0,"edu":"Post Graduate","assets":335069620,"liab":63085375,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=2","prevAssets":124458622,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_03_2022_05_17_21.jpg","page":"https://hrla.neva.gov.in/Member/Details/56?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"faridabad":{"ac":89,"name":"Faridabad","person":"Vipul Goel","party":"BJP","pcName":"Faridabad","pcSlug":"faridabad","mp":"Krishan Pal Gurjar","mpParty":"BJP","affidavit":{"person":"Vipul Goel","party":"BJP","cases":0,"edu":"Graduate","assets":1018192055,"liab":52896808,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=72"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_02_2026_12_16_17.jpg","page":"https://hrla.neva.gov.in/Member/Details/206?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}},"tigaon":{"ac":90,"name":"Tigaon","person":"Rajesh Nagar","party":"BJP","pcName":"Faridabad","pcSlug":"faridabad","mp":"Krishan Pal Gurjar","mpParty":"BJP","affidavit":{"person":"Rajesh Nagar","party":"BJP","cases":0,"edu":"12th Pass","assets":121173386,"liab":3482686,"url":"https://myneta.info/Haryana2024/candidate.php?candidate_id=45","prevAssets":103711698,"prevElection":"haryana2019"},"photo":{"url":"https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_23_25.png","page":"https://hrla.neva.gov.in/Member/Details/68?AssemblyID=15","licence":"Official Haryana Assembly / NeVA","author":"Haryana Legislative Assembly","article":null,"source":"neva"}}}}
+{
+  "state": "Haryana",
+  "slug": "haryana",
+  "checked": "2026-12-24",
+  "sources": {
+    "seats": "places/in/haryana.geojson",
+    "affidavits": "https://myneta.info/Haryana2024/index.php?action=show_winners&sort=default",
+    "affidavitsChecked": "2026-12-24",
+    "officialList": "https://en.wikipedia.org/wiki/Haryana_Legislative_Assembly",
+    "neva": "https://hrla.neva.gov.in/",
+    "nevaChecked": "2026-12-24"
+  },
+  "counts": {
+    "total": 90,
+    "affidavit": 90,
+    "serious": 6,
+    "unmatched": 0,
+    "photo": 77
+  },
+  "seats": {
+    "kalka": {
+      "ac": 1,
+      "name": "Kalka",
+      "person": "Shakti Rani Sharma",
+      "party": "BJP",
+      "pcName": "Ambala",
+      "pcSlug": "ambala",
+      "mp": "Varun Chaudhary",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Shakti Rani Sharma",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=232"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_31_49.jpeg",
+        "page": "https://hrla.neva.gov.in/Member/Details/194?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "panchkula": {
+      "ac": 2,
+      "name": "Panchkula",
+      "person": "Chander Mohan",
+      "party": "INC",
+      "pcName": "Ambala",
+      "pcSlug": "ambala",
+      "mp": "Varun Chaudhary",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Chander Mohan",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=313"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_58_32.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/136?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "naraingarh": {
+      "ac": 3,
+      "name": "Naraingarh",
+      "person": "Shalley Chaudhary",
+      "party": "INC",
+      "pcName": "Ambala",
+      "pcSlug": "ambala",
+      "mp": "Varun Chaudhary",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Shalley Chaudhary",
+        "party": "INC",
+        "cases": 0,
+        "edu": "8th Pass",
+        "assets": 759665950,
+        "liab": 3420000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=95",
+        "prevAssets": 534962557,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_21_23.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/82?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ambala-cantt": {
+      "ac": 4,
+      "name": "Ambala Cantt",
+      "person": "Anil Vij",
+      "party": "BJP",
+      "pcName": "Ambala",
+      "pcSlug": "ambala",
+      "mp": "Varun Chaudhary",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Anil Vij",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 14951989,
+        "liab": 0,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=169",
+        "prevAssets": 11741904,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_03_2022_03_46_40.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/8?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ambala-city": {
+      "ac": 5,
+      "name": "Ambala City",
+      "person": "Nirmal Singh",
+      "party": "INC",
+      "pcName": "Ambala",
+      "pcSlug": "ambala",
+      "mp": "Varun Chaudhary",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Nirmal Singh Mohra",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 275747454,
+        "liab": 7180000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=301"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_42_50.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/174?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "mulana": {
+      "ac": 6,
+      "name": "Mulana",
+      "person": "Pooja Chaudhary",
+      "party": "INC",
+      "pcName": "Ambala",
+      "pcSlug": "ambala",
+      "mp": "Varun Chaudhary",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Pooja",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 254845805,
+        "liab": 5861348,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=317"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures//Member/thumb/11_15_2024_12_42_03.png",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sadhaura": {
+      "ac": 7,
+      "name": "Sadhaura",
+      "person": "Renu Bala",
+      "party": "INC",
+      "pcName": "Ambala",
+      "pcSlug": "ambala",
+      "mp": "Varun Chaudhary",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Renu Bala",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 46776194,
+        "liab": 5182576,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=189",
+        "prevAssets": 22721464,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_27_28.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/77?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jagadhri": {
+      "ac": 8,
+      "name": "Jagadhri",
+      "person": "Akram Khan",
+      "party": "INC",
+      "pcName": "Ambala",
+      "pcSlug": "ambala",
+      "mp": "Varun Chaudhary",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Akram Khan",
+        "party": "INC",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 194405028,
+        "liab": 344812,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=320"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_13_41.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/123?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "yamunanagar": {
+      "ac": 9,
+      "name": "Yamunanagar",
+      "person": "Ghanshyam Dass",
+      "party": "BJP",
+      "pcName": "Ambala",
+      "pcSlug": "ambala",
+      "mp": "Varun Chaudhary",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ghanshyam Dass",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=174",
+        "prevAssets": 83786666,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/08_07_2022_12_13_59.JPG",
+        "page": "https://hrla.neva.gov.in/Member/Details/28?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "radaur": {
+      "ac": 10,
+      "name": "Radaur",
+      "person": "Shyam Singh Rana",
+      "party": "BJP",
+      "pcName": "Kurukshetra",
+      "pcSlug": "kurukshetra",
+      "mp": "Naveen Jindal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Shyam Singh Rana",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 11642600,
+        "liab": 0,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=201"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_31_19.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/199?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ladwa": {
+      "ac": 11,
+      "name": "Ladwa",
+      "person": "Nayab Singh Saini",
+      "party": "BJP",
+      "pcName": "Kurukshetra",
+      "pcSlug": "kurukshetra",
+      "mp": "Naveen Jindal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Nayab Singh",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 58052714,
+        "liab": 7482619,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=166",
+        "prevAssets": 55521346,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/10_23_2024_10_53_36.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/105?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "shahbad": {
+      "ac": 12,
+      "name": "Shahbad",
+      "person": "Ram Karan",
+      "party": "INC",
+      "pcName": "Kurukshetra",
+      "pcSlug": "kurukshetra",
+      "mp": "Naveen Jindal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ram Karan",
+        "party": "INC",
+        "cases": 1,
+        "edu": "10th Pass",
+        "assets": 55342057,
+        "liab": 3900000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=334",
+        "prevAssets": 29335296,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_21_55.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/70?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "thanesar": {
+      "ac": 13,
+      "name": "Thanesar",
+      "person": "Ashok Kumar Arora",
+      "party": "INC",
+      "pcName": "Kurukshetra",
+      "pcSlug": "kurukshetra",
+      "mp": "Naveen Jindal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ashok Kumar Arora",
+        "party": "INC",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 65665593,
+        "liab": 2000000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=337"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/10_24_2024_03_29_05.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/128?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "pehowa": {
+      "ac": 14,
+      "name": "Pehowa",
+      "person": "Mandeep Chatha",
+      "party": "INC",
+      "pcName": "Kurukshetra",
+      "pcSlug": "kurukshetra",
+      "mp": "Naveen Jindal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Mandeep Chatha",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 196441384,
+        "liab": 44951,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=341"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_47_19.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/164?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "guhla": {
+      "ac": 15,
+      "name": "Guhla",
+      "person": "Devender Hans",
+      "party": "INC",
+      "pcName": "Kurukshetra",
+      "pcSlug": "kurukshetra",
+      "mp": "Naveen Jindal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Devender Hans",
+        "party": "INC",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 977000,
+        "liab": 0,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=345"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_57_24.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/140?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kalayat": {
+      "ac": 16,
+      "name": "Kalayat",
+      "person": "Vikas Saharan",
+      "party": "INC",
+      "pcName": "Kurukshetra",
+      "pcSlug": "kurukshetra",
+      "mp": "Naveen Jindal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Vikas Saharan",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 88652309,
+        "liab": 13942843,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=235"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_20_38.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/203?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kaithal": {
+      "ac": 17,
+      "name": "Kaithal",
+      "person": "Aditya Surjewala",
+      "party": "INC",
+      "pcName": "Kurukshetra",
+      "pcSlug": "kurukshetra",
+      "mp": "Naveen Jindal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Aditya Surjewala",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 291142837,
+        "liab": 0,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=350"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_06_37.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/121?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "pundri": {
+      "ac": 18,
+      "name": "Pundri",
+      "person": "Satpal Jamba",
+      "party": "BJP",
+      "pcName": "Kurukshetra",
+      "pcSlug": "kurukshetra",
+      "mp": "Naveen Jindal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Satpal Jamba",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 162337303,
+        "liab": 9758577,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=354"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/01_15_2025_03_43_53.jpeg",
+        "page": "https://hrla.neva.gov.in/Member/Details/192?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "nilokheri": {
+      "ac": 19,
+      "name": "Nilokheri",
+      "person": "Bhagwan Das",
+      "party": "BJP",
+      "pcName": "Karnal",
+      "pcSlug": "karnal",
+      "mp": "Manohar Lal Khattar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Bhagwan Dass",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 7433843,
+        "liab": 2942521,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=359"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures//Member/thumb/11_15_2024_01_03_51.png",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "indri": {
+      "ac": 20,
+      "name": "Indri",
+      "person": "Ram Kumar Kashyap",
+      "party": "BJP",
+      "pcName": "Karnal",
+      "pcSlug": "karnal",
+      "mp": "Manohar Lal Khattar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ram Kumar Kashyap",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 33324711,
+        "liab": 1820000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=153",
+        "prevAssets": 24295900,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/01_24_2025_04_06_58.jpeg",
+        "page": "https://hrla.neva.gov.in/Member/Details/72?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "karnal": {
+      "ac": 21,
+      "name": "Karnal",
+      "person": "Jagmohan Anand",
+      "party": "BJP",
+      "pcName": "Karnal",
+      "pcSlug": "karnal",
+      "mp": "Manohar Lal Khattar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Jagmohan Anand",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 157081435,
+        "liab": 41724405,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=230"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_50_48.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/150?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "gharaunda": {
+      "ac": 22,
+      "name": "Gharaunda",
+      "person": "Harvinder Kalyan",
+      "party": "BJP",
+      "pcName": "Karnal",
+      "pcSlug": "karnal",
+      "mp": "Manohar Lal Khattar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Harvinder Kalyan",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=252",
+        "prevAssets": 17366290,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_03_2022_04_28_20.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/32?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "assandh": {
+      "ac": 23,
+      "name": "Assandh",
+      "person": "Yogender Singh Rana",
+      "party": "BJP",
+      "pcName": "Karnal",
+      "pcSlug": "karnal",
+      "mp": "Manohar Lal Khattar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Yoginder Singh Rana",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 388915318,
+        "liab": 6500000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=376"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_31_19.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/199?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "panipat-rural": {
+      "ac": 24,
+      "name": "Panipat Rural",
+      "person": "Mahipal Dhanda",
+      "party": "BJP",
+      "pcName": "Karnal",
+      "pcSlug": "karnal",
+      "mp": "Manohar Lal Khattar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Mahipal Dhanda",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 142918920,
+        "liab": 16052210,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=381",
+        "prevAssets": 127210491,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/12_22_2025_05_07_30.jpeg",
+        "page": "https://hrla.neva.gov.in/Member/Details/50?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "panipat-city": {
+      "ac": 25,
+      "name": "Panipat City",
+      "person": "Parmod Kumar Vij",
+      "party": "BJP",
+      "pcName": "Karnal",
+      "pcSlug": "karnal",
+      "mp": "Manohar Lal Khattar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Parmod Kumar Vij",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 725608684,
+        "liab": 21752313,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=211",
+        "prevAssets": 484966263,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_24_31.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/64?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "israna": {
+      "ac": 26,
+      "name": "Israna",
+      "person": "Krishan Lal Panwar",
+      "party": "BJP",
+      "pcName": "Karnal",
+      "pcSlug": "karnal",
+      "mp": "Manohar Lal Khattar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Krishan Lal Panwar",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=246"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_48_00.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/158?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "samalkha": {
+      "ac": 27,
+      "name": "Samalkha",
+      "person": "Manmohan Bhadana",
+      "party": "BJP",
+      "pcName": "Karnal",
+      "pcSlug": "karnal",
+      "mp": "Manohar Lal Khattar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Manmohan Bhadana",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 1098339077,
+        "liab": 44817616,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=391"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_46_25.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/166?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ganaur": {
+      "ac": 28,
+      "name": "Ganaur",
+      "person": "Devender Kadyan",
+      "party": "IND",
+      "pcName": "Sonipat",
+      "pcSlug": "sonipat",
+      "mp": "Satpal Brahamchari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Devender Kadyan",
+        "party": "IND",
+        "cases": 2,
+        "edu": "12th Pass",
+        "assets": 98418401,
+        "liab": 19434276,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=663",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_58_07.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/138?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "rai": {
+      "ac": 29,
+      "name": "Rai",
+      "person": "Krishna Gahlawat",
+      "party": "BJP",
+      "pcName": "Sonipat",
+      "pcSlug": "sonipat",
+      "mp": "Satpal Brahamchari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Krishna Gahlawat",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=198"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_47_42.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/159?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kharkhauda": {
+      "ac": 30,
+      "name": "Kharkhauda",
+      "person": "Pawan Kharkhauda",
+      "party": "BJP",
+      "pcName": "Sonipat",
+      "pcSlug": "sonipat",
+      "mp": "Satpal Brahamchari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Pawan Kharkhoda",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 37255700,
+        "liab": 0,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=164"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures//Member/thumb/10_23_2024_10_49_28.jpg",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sonipat": {
+      "ac": 31,
+      "name": "Sonipat",
+      "person": "Nikhil Madan",
+      "party": "BJP",
+      "pcName": "Sonipat",
+      "pcSlug": "sonipat",
+      "mp": "Satpal Brahamchari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Nikhil Madaan",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 112388253,
+        "liab": 46476481,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=181"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures//Member/thumb/11_15_2024_12_43_12.png",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "gohana": {
+      "ac": 32,
+      "name": "Gohana",
+      "person": "Arvind Kumar Sharma",
+      "party": "BJP",
+      "pcName": "Sonipat",
+      "pcSlug": "sonipat",
+      "mp": "Satpal Brahamchari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Arvind Kumar Sharma",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 69042671,
+        "liab": 35673255,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=78"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_05_14.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/127?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "baroda": {
+      "ac": 33,
+      "name": "Baroda",
+      "person": "Indu Raj Narwal",
+      "party": "INC",
+      "pcName": "Sonipat",
+      "pcSlug": "sonipat",
+      "mp": "Satpal Brahamchari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Induraj Singh Narwal",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Others",
+        "assets": 24391350,
+        "liab": 8450000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=122",
+        "prevAssets": 12050000,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures//Member/thumb/11_15_2024_01_20_51.png",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "julana": {
+      "ac": 34,
+      "name": "Julana",
+      "person": "Vinesh Phogat",
+      "party": "INC",
+      "pcName": "Sonipat",
+      "pcSlug": "sonipat",
+      "mp": "Satpal Brahamchari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Vinesh",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 36739400,
+        "liab": 3294401,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=241"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures//Member/thumb/11_15_2024_12_20_22.png",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "safidon": {
+      "ac": 35,
+      "name": "Safidon",
+      "person": "Ram Kumar Gautam",
+      "party": "BJP",
+      "pcName": "Sonipat",
+      "pcSlug": "sonipat",
+      "mp": "Satpal Brahamchari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ram Kumar Gautam",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 80926624,
+        "liab": 3790784,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=109",
+        "prevAssets": 62667293,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_33_21.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/186?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jind": {
+      "ac": 36,
+      "name": "Jind",
+      "person": "Krishan Lal Middha",
+      "party": "BJP",
+      "pcName": "Sonipat",
+      "pcSlug": "sonipat",
+      "mp": "Satpal Brahamchari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Dr Krishan Lal Middha",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 30457253,
+        "liab": 1666400,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=419",
+        "prevAssets": 26675866,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_11_2024_09_33_38.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/44?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "uchana-kalan": {
+      "ac": 37,
+      "name": "Uchana Kalan",
+      "person": "Devender Attri",
+      "party": "BJP",
+      "pcName": "Hisar",
+      "pcSlug": "hisar",
+      "mp": "Jai Parkash",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Devender Chatar Bhuj Attri",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 48789673,
+        "liab": 17300000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=51"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_57_47.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/139?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "narwana": {
+      "ac": 38,
+      "name": "Narwana",
+      "person": "Krishan Kumar",
+      "party": "BJP",
+      "pcName": "Sirsa",
+      "pcSlug": "sirsa",
+      "mp": "Selja Kumari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Krishan Kumar",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 48035404,
+        "liab": 229850,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=423"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_48_49.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/155?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "tohana": {
+      "ac": 39,
+      "name": "Tohana",
+      "person": "Paramvir Singh",
+      "party": "INC",
+      "pcName": "Sirsa",
+      "pcSlug": "sirsa",
+      "mp": "Selja Kumari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Paramvir Singh",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 198845917,
+        "liab": 0,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=431"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_42_27.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/176?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "fatehabad": {
+      "ac": 40,
+      "name": "Fatehabad",
+      "person": "Balwan Singh Daulatpuria",
+      "party": "INC",
+      "pcName": "Sirsa",
+      "pcSlug": "sirsa",
+      "mp": "Selja Kumari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Balwan Singh Doulatpuria",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 174555878,
+        "liab": 21588098,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=435"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_04_18.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/130?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ratia": {
+      "ac": 41,
+      "name": "Ratia",
+      "person": "Jarnail Singh",
+      "party": "INC",
+      "pcName": "Sirsa",
+      "pcSlug": "sirsa",
+      "mp": "Selja Kumari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Jarnail Singh",
+        "party": "INC",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 5335573,
+        "liab": 1445000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=442"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_50_28.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/151?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kalanwali": {
+      "ac": 42,
+      "name": "Kalanwali",
+      "person": "Shishpal Singh",
+      "party": "INC",
+      "pcName": "Sirsa",
+      "pcSlug": "sirsa",
+      "mp": "Selja Kumari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Shishpal Keharwala",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 24983311,
+        "liab": 4380000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=236",
+        "prevAssets": 8355000,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures//Member/thumb/11_15_2024_01_22_52.png",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "dabwali": {
+      "ac": 43,
+      "name": "Dabwali",
+      "person": "Aditya Devilal",
+      "party": "INLD",
+      "pcName": "Sirsa",
+      "pcSlug": "sirsa",
+      "mp": "Selja Kumari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Aditya Devilal",
+        "party": "INLD",
+        "cases": 0,
+        "edu": "Graduate",
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=71"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_06_2024_09_54_34.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/120?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "rania": {
+      "ac": 44,
+      "name": "Rania",
+      "person": "Arjun Chautala",
+      "party": "INLD",
+      "pcName": "Sirsa",
+      "pcSlug": "sirsa",
+      "mp": "Selja Kumari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Arjun Chautala",
+        "party": "INLD",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 459947176,
+        "liab": 13436000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=3"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_05_31.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/126?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sirsa": {
+      "ac": 45,
+      "name": "Sirsa",
+      "person": "Gokul Setia",
+      "party": "INC",
+      "pcName": "Sirsa",
+      "pcSlug": "sirsa",
+      "mp": "Selja Kumari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Gokul Setia",
+        "party": "INC",
+        "cases": 2,
+        "edu": "Graduate",
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=449",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_56_13.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/146?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ellenabad": {
+      "ac": 46,
+      "name": "Ellenabad",
+      "person": "Bharat Singh Beniwal",
+      "party": "INC",
+      "pcName": "Sirsa",
+      "pcSlug": "sirsa",
+      "mp": "Selja Kumari",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Bharat Singh Beniwal",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Literate",
+        "assets": 89020000,
+        "liab": 6394731,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=257"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_03_34.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/133?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "adampur": {
+      "ac": 47,
+      "name": "Adampur",
+      "person": "Chander Prakash Jangra",
+      "party": "INC",
+      "pcName": "Hisar",
+      "pcSlug": "hisar",
+      "mp": "Jai Parkash",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Chander Parkash S/O Arjun Lal",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 338107355,
+        "liab": 13650983,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=306"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures//Member/thumb/03_05_2026_12_55_31.jpg",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "uklana": {
+      "ac": 48,
+      "name": "Uklana",
+      "person": "Naresh Selwal",
+      "party": "INC",
+      "pcName": "Hisar",
+      "pcSlug": "hisar",
+      "mp": "Jai Parkash",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Naresh Selwal",
+        "party": "INC",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 40534839,
+        "liab": 4011117,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=459"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_43_56.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/172?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "narnaund": {
+      "ac": 49,
+      "name": "Narnaund",
+      "person": "Jassi Petwar",
+      "party": "INC",
+      "pcName": "Hisar",
+      "pcSlug": "hisar",
+      "mp": "Jai Parkash",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Jassi Petwar",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 21693622,
+        "liab": 0,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=463"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/01_13_2026_01_14_20.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/152?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "hansi": {
+      "ac": 50,
+      "name": "Hansi",
+      "person": "Vinod Bhayana",
+      "party": "BJP",
+      "pcName": "Hisar",
+      "pcSlug": "hisar",
+      "mp": "Jai Parkash",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Vinod Bhayana",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 72982412,
+        "liab": 15474259,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=147",
+        "prevAssets": 36852597,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_14_57.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/93?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "barwala": {
+      "ac": 51,
+      "name": "Barwala",
+      "person": "Ranbir Singh Gangwa",
+      "party": "BJP",
+      "pcName": "Hisar",
+      "pcSlug": "hisar",
+      "mp": "Jai Parkash",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ranbir Gangwa",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 116219986,
+        "liab": 5215738,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=276",
+        "prevAssets": 91267179,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_07_2024_03_09_37.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/188?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "hisar": {
+      "ac": 52,
+      "name": "Hisar",
+      "person": "Savitri Jindal",
+      "party": "IND",
+      "pcName": "Hisar",
+      "pcSlug": "hisar",
+      "mp": "Jai Parkash",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Savitri Jindal",
+        "party": "IND",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 2706607000,
+        "liab": 0,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=934"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_31_34.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/196?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "nalwa": {
+      "ac": 53,
+      "name": "Nalwa",
+      "person": "Randhir Parihar",
+      "party": "BJP",
+      "pcName": "Hisar",
+      "pcSlug": "hisar",
+      "mp": "Jai Parkash",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Randhir Panihar",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=221"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures//Member/thumb/11_15_2024_12_33_02.png",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "loharu": {
+      "ac": 54,
+      "name": "Loharu",
+      "person": "Rajbir Singh Fartiya",
+      "party": "INC",
+      "pcName": "Bhiwani–Mahendragarh",
+      "pcSlug": "bhiwani-mahendragarh",
+      "mp": "Dharambir Singh Chaudhary",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Rajbir Fartia",
+        "party": "INC",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 598894116,
+        "liab": 441817894,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=480"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures//Member/thumb/11_15_2024_12_34_05.png",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "badhra": {
+      "ac": 55,
+      "name": "Badhra",
+      "person": "Umed Singh",
+      "party": "BJP",
+      "pcName": "Bhiwani–Mahendragarh",
+      "pcSlug": "bhiwani-mahendragarh",
+      "mp": "Dharambir Singh Chaudhary",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Umed Singh",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 125611159,
+        "liab": 7415000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=116"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_30_13.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/202?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "dadri": {
+      "ac": 56,
+      "name": "Dadri",
+      "person": "Sunil Satpal Sangwan",
+      "party": "BJP",
+      "pcName": "Bhiwani–Mahendragarh",
+      "pcSlug": "bhiwani-mahendragarh",
+      "mp": "Dharambir Singh Chaudhary",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Sunil Satpal Sangwan",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 25595670,
+        "liab": 2000000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=131"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_31_02.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/200?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bhiwani": {
+      "ac": 57,
+      "name": "Bhiwani",
+      "person": "Ghanshyam Saraf",
+      "party": "BJP",
+      "pcName": "Bhiwani–Mahendragarh",
+      "pcSlug": "bhiwani-mahendragarh",
+      "mp": "Dharambir Singh Chaudhary",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ghanshyam Saraf",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 143254423,
+        "liab": 21651986,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=128",
+        "prevAssets": 81297992,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/08_07_2022_12_14_51.JPG",
+        "page": "https://hrla.neva.gov.in/Member/Details/29?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "tosham": {
+      "ac": 58,
+      "name": "Tosham",
+      "person": "Shruti Choudhry",
+      "party": "BJP",
+      "pcName": "Bhiwani–Mahendragarh",
+      "pcSlug": "bhiwani-mahendragarh",
+      "mp": "Dharambir Singh Chaudhary",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Shruti Choudhry",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 1345699000,
+        "liab": 133798000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=491"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/10_24_2024_10_46_07.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/198?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bawani-khera": {
+      "ac": 59,
+      "name": "Bawani Khera",
+      "person": "Kapoor Valmiki",
+      "party": "BJP",
+      "pcName": "Hisar",
+      "pcSlug": "hisar",
+      "mp": "Jai Parkash",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kapoor Singh",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 720000,
+        "liab": 754232,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=272"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures//Member/thumb/11_15_2024_12_49_16.png",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "meham": {
+      "ac": 60,
+      "name": "Meham",
+      "person": "Balram Dangi",
+      "party": "INC",
+      "pcName": "Rohtak",
+      "pcSlug": "rohtak",
+      "mp": "Deepender Singh Hooda",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Balram Dangi",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 341255237,
+        "liab": 1287000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=224"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/01_13_2026_01_12_56.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/129?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "garhi-sampla-kiloi": {
+      "ac": 61,
+      "name": "Garhi Sampla-Kiloi",
+      "person": "Bhupinder Singh Hooda",
+      "party": "INC",
+      "pcName": "Rohtak",
+      "pcSlug": "rohtak",
+      "mp": "Deepender Singh Hooda",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Bhupinder Singh Hooda",
+        "party": "INC",
+        "cases": 8,
+        "edu": "Graduate Professional",
+        "assets": 264924276,
+        "liab": 1500000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=254",
+        "serious": true,
+        "prevAssets": 156759836,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_03_2022_03_59_08.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/15?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "rohtak": {
+      "ac": 62,
+      "name": "Rohtak",
+      "person": "Bharat Bhushan Batra",
+      "party": "INC",
+      "pcName": "Rohtak",
+      "pcSlug": "rohtak",
+      "mp": "Deepender Singh Hooda",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Bharat Bhushan Batra",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 137660906,
+        "liab": 21617747,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=195",
+        "prevAssets": 111273220,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/08_07_2022_10_53_32.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/14?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kalanaur": {
+      "ac": 63,
+      "name": "Kalanaur",
+      "person": "Shakuntla Khatak",
+      "party": "INC",
+      "pcName": "Rohtak",
+      "pcSlug": "rohtak",
+      "mp": "Deepender Singh Hooda",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Shakuntla Khatak",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 85486630,
+        "liab": 30573255,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=237",
+        "prevAssets": 39195053,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/08_08_2022_07_15_00.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/83?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bahadurgarh": {
+      "ac": 64,
+      "name": "Bahadurgarh",
+      "person": "Rajesh Joon",
+      "party": "IND",
+      "pcName": "Rohtak",
+      "pcSlug": "rohtak",
+      "mp": "Deepender Singh Hooda",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Rajesh Joon",
+        "party": "IND",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 610304000,
+        "liab": 193700000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=957"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_33_41.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/183?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "badli": {
+      "ac": 65,
+      "name": "Badli",
+      "person": "Kuldeep Vats",
+      "party": "INC",
+      "pcName": "Rohtak",
+      "pcSlug": "rohtak",
+      "mp": "Deepender Singh Hooda",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kuldeep Vats",
+        "party": "INC",
+        "cases": 1,
+        "edu": "10th Pass",
+        "assets": 96030239,
+        "liab": 13150000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=55",
+        "serious": true,
+        "prevAssets": 42799191,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_26_58.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/46?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jhajjar": {
+      "ac": 66,
+      "name": "Jhajjar",
+      "person": "Geeta Bhukkal",
+      "party": "INC",
+      "pcName": "Rohtak",
+      "pcSlug": "rohtak",
+      "mp": "Deepender Singh Hooda",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Geeta Bhukkal",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 88615808,
+        "liab": 1490000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=156",
+        "prevAssets": 64447736,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_15_49.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/27?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "beri": {
+      "ac": 67,
+      "name": "Beri",
+      "person": "Raghuvir Singh Kadian",
+      "party": "INC",
+      "pcName": "Rohtak",
+      "pcSlug": "rohtak",
+      "mp": "Deepender Singh Hooda",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Raghuvir Singh Kadian",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Doctorate",
+        "assets": 205103781,
+        "liab": 3850200,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=127",
+        "prevAssets": 163897070,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_03_2022_05_33_14.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/66?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ateli": {
+      "ac": 68,
+      "name": "Ateli",
+      "person": "Arti Singh Rao",
+      "party": "BJP",
+      "pcName": "Bhiwani–Mahendragarh",
+      "pcSlug": "bhiwani-mahendragarh",
+      "mp": "Dharambir Singh Chaudhary",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Arti Singh Rao",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 682753454,
+        "liab": 25500000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=172"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/10_24_2024_12_50_57.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/118?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "mahendragarh": {
+      "ac": 69,
+      "name": "Mahendragarh",
+      "person": "Kanwar Singh Yadav",
+      "party": "BJP",
+      "pcName": "Bhiwani–Mahendragarh",
+      "pcSlug": "bhiwani-mahendragarh",
+      "mp": "Dharambir Singh Chaudhary",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kanwar Singh",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 26353695,
+        "liab": 19970646,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=515"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_49_38.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/153?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "narnaul": {
+      "ac": 70,
+      "name": "Narnaul",
+      "person": "Om Parkash Yadav",
+      "party": "BJP",
+      "pcName": "Bhiwani–Mahendragarh",
+      "pcSlug": "bhiwani-mahendragarh",
+      "mp": "Dharambir Singh Chaudhary",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Om Prakash Yadav",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 47276712,
+        "liab": 1020000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=218",
+        "prevAssets": 15525670,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures//Member/thumb/11_15_2024_01_25_20.png",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "nangal-chaudhry": {
+      "ac": 71,
+      "name": "Nangal Chaudhry",
+      "person": "Manju Chaudhary",
+      "party": "INC",
+      "pcName": "Bhiwani–Mahendragarh",
+      "pcSlug": "bhiwani-mahendragarh",
+      "mp": "Dharambir Singh Chaudhary",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Manju Choudhary",
+        "party": "INC",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 206361198,
+        "liab": 1500000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=521"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures//Member/thumb/11_14_2024_02_39_25.png",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bawal": {
+      "ac": 72,
+      "name": "Bawal",
+      "person": "Krishan Kumar",
+      "party": "BJP",
+      "pcName": "Gurgaon",
+      "pcSlug": "gurgaon",
+      "mp": "Rao Inderjit Singh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Dr. Krishan Kumar",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 32659037,
+        "liab": 3317807,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=274"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_48_49.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/155?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kosli": {
+      "ac": 73,
+      "name": "Kosli",
+      "person": "Anil Yadav",
+      "party": "BJP",
+      "pcName": "Rohtak",
+      "pcSlug": "rohtak",
+      "mp": "Deepender Singh Hooda",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Anil Yadav",
+        "party": "BJP",
+        "cases": 2,
+        "edu": "Graduate",
+        "assets": 682362605,
+        "liab": 85434652,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=527"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_14_20.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/125?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "rewari": {
+      "ac": 74,
+      "name": "Rewari",
+      "person": "Laxman Singh Yadav",
+      "party": "BJP",
+      "pcName": "Gurgaon",
+      "pcSlug": "gurgaon",
+      "mp": "Rao Inderjit Singh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Laxman Singh Yadav",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 58407975,
+        "liab": 4000000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=39",
+        "prevAssets": 39438254,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_07_2024_03_08_18.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/161?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "pataudi": {
+      "ac": 75,
+      "name": "Pataudi",
+      "person": "Bimla Chaudhary",
+      "party": "BJP",
+      "pcName": "Gurgaon",
+      "pcSlug": "gurgaon",
+      "mp": "Rao Inderjit Singh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Bimla Chaudhary",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 20449905,
+        "liab": 85733,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=210"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_03_13.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/135?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "badshahpur": {
+      "ac": 76,
+      "name": "Badshahpur",
+      "person": "Rao Narbir Singh",
+      "party": "BJP",
+      "pcName": "Gurgaon",
+      "pcSlug": "gurgaon",
+      "mp": "Rao Inderjit Singh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Rao Narbir Singh",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=118"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_44_33.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/171?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "gurgaon": {
+      "ac": 77,
+      "name": "Gurgaon",
+      "person": "Mukesh Sharma",
+      "party": "BJP",
+      "pcName": "Gurgaon",
+      "pcSlug": "gurgaon",
+      "mp": "Rao Inderjit Singh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Mukesh Sharma",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 12946455,
+        "liab": 0,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=145"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_44_57.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/170?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sohna": {
+      "ac": 78,
+      "name": "Sohna",
+      "person": "Tejpal Tanwar",
+      "party": "BJP",
+      "pcName": "Gurgaon",
+      "pcSlug": "gurgaon",
+      "mp": "Rao Inderjit Singh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Tejpal Tanwar",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 95058743,
+        "liab": 0,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=182"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_30_37.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/201?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "nuh": {
+      "ac": 79,
+      "name": "Nuh",
+      "person": "Aftab Ahmed",
+      "party": "INC",
+      "pcName": "Gurgaon",
+      "pcSlug": "gurgaon",
+      "mp": "Rao Inderjit Singh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Aftab Ahmed",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 267784512,
+        "liab": 1255622,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=214",
+        "prevAssets": 72314656,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/12_12_2024_09_45_56.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/5?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ferozepur-jhirka": {
+      "ac": 80,
+      "name": "Ferozepur Jhirka",
+      "person": "Mamman Khan",
+      "party": "INC",
+      "pcName": "Gurgaon",
+      "pcSlug": "gurgaon",
+      "mp": "Rao Inderjit Singh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Mamman Khan",
+        "party": "INC",
+        "cases": 4,
+        "edu": "Graduate Professional",
+        "assets": 88182808,
+        "liab": 2535328,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=139",
+        "serious": true,
+        "prevAssets": 54458413,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_25_58.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/51?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "punahana": {
+      "ac": 81,
+      "name": "Punahana",
+      "person": "Mohammad Ilyas",
+      "party": "INC",
+      "pcName": "Gurgaon",
+      "pcSlug": "gurgaon",
+      "mp": "Rao Inderjit Singh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Mohammad Ilyas",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 36082636,
+        "liab": 2888490,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=204",
+        "prevAssets": 26102782,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_03_2022_05_16_12.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/55?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "hathin": {
+      "ac": 82,
+      "name": "Hathin",
+      "person": "Mohd Israil",
+      "party": "INC",
+      "pcName": "Faridabad",
+      "pcSlug": "faridabad",
+      "mp": "Krishan Pal Gurjar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Mohd Israil",
+        "party": "INC",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 10282500,
+        "liab": 1684000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=556"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_45_17.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/168?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "hodal": {
+      "ac": 83,
+      "name": "Hodal",
+      "person": "Harinder Singh",
+      "party": "BJP",
+      "pcName": "Faridabad",
+      "pcSlug": "faridabad",
+      "mp": "Krishan Pal Gurjar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Harinder Singh",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 243898072,
+        "liab": 2410900,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=248"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_53_53.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/147?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "palwal": {
+      "ac": 84,
+      "name": "Palwal",
+      "person": "Gaurav Gautam",
+      "party": "BJP",
+      "pcName": "Faridabad",
+      "pcSlug": "faridabad",
+      "mp": "Krishan Pal Gurjar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Gaurav Gautam",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 45266757,
+        "liab": 0,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=99"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_12_2025_09_49_11.jpeg",
+        "page": "https://hrla.neva.gov.in/Member/Details/142?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "prithla": {
+      "ac": 85,
+      "name": "Prithla",
+      "person": "Raghubir Tewatia",
+      "party": "INC",
+      "pcName": "Faridabad",
+      "pcSlug": "faridabad",
+      "mp": "Krishan Pal Gurjar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Raghubir Tewatia",
+        "party": "INC",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 130317871,
+        "liab": 9167128,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=206"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_35_33.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/180?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "faridabad-nit": {
+      "ac": 86,
+      "name": "Faridabad NIT",
+      "person": "Satish Kumar Phagna",
+      "party": "BJP",
+      "pcName": "Faridabad",
+      "pcSlug": "faridabad",
+      "mp": "Krishan Pal Gurjar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Satish Kumar Phagna",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Others",
+        "assets": 50144974,
+        "liab": 9900000,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=567"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_32_37.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/191?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "badkhal": {
+      "ac": 87,
+      "name": "Badkhal",
+      "person": "Dhanesh Adlakha",
+      "party": "BJP",
+      "pcName": "Faridabad",
+      "pcSlug": "faridabad",
+      "mp": "Krishan Pal Gurjar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Dhanesh Adlakha",
+        "party": "BJP",
+        "cases": 2,
+        "edu": "Post Graduate",
+        "assets": 255168571,
+        "liab": 103429422,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=291",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_12_56_57.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/141?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ballabgarh": {
+      "ac": 88,
+      "name": "Ballabgarh",
+      "person": "Mool Chand Sharma",
+      "party": "BJP",
+      "pcName": "Faridabad",
+      "pcSlug": "faridabad",
+      "mp": "Krishan Pal Gurjar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Mool Chand Sharma",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 335069620,
+        "liab": 63085375,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=2",
+        "prevAssets": 124458622,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_03_2022_05_17_21.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/56?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "faridabad": {
+      "ac": 89,
+      "name": "Faridabad",
+      "person": "Vipul Goel",
+      "party": "BJP",
+      "pcName": "Faridabad",
+      "pcSlug": "faridabad",
+      "mp": "Krishan Pal Gurjar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Vipul Goel",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 1018192055,
+        "liab": 52896808,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=72"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/03_02_2026_12_16_17.jpg",
+        "page": "https://hrla.neva.gov.in/Member/Details/206?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "tigaon": {
+      "ac": 90,
+      "name": "Tigaon",
+      "person": "Rajesh Nagar",
+      "party": "BJP",
+      "pcName": "Faridabad",
+      "pcSlug": "faridabad",
+      "mp": "Krishan Pal Gurjar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Rajesh Nagar",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 121173386,
+        "liab": 3482686,
+        "url": "https://myneta.info/Haryana2024/candidate.php?candidate_id=45",
+        "prevAssets": 103711698,
+        "prevElection": "haryana2019"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/HR/FileStructures/Member/thumb/11_15_2024_01_23_25.png",
+        "page": "https://hrla.neva.gov.in/Member/Details/68?AssemblyID=15",
+        "licence": "Official Haryana Assembly / NeVA",
+        "author": "Haryana Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    }
+  }
+}

@@ -1,1 +1,3898 @@
-{"state":"Kerala","slug":"kerala","checked":"2026-12-24","sources":{"seats":"places/in/kerala.geojson","affidavits":"https://myneta.info/Kerala2021/index.php?action=show_winners&sort=default","affidavitsChecked":"2026-12-24","officialList":"https://en.wikipedia.org/wiki/Kerala_Legislative_Assembly"},"counts":{"total":140,"affidavit":134,"serious":37,"unmatched":6},"seats":{"manjeshwaram":{"ac":1,"name":"Manjeshwaram","person":"A. K. M. Ashraf","party":"IUML","pcName":"Kasaragod","pcSlug":"kasaragod","mp":"Rajmohan Unnithan","mpParty":"INC","affidavit":{"person":"A K M Ashraf","party":"IUML","cases":2,"edu":"Graduate","assets":4743759,"liab":265949,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=405"}},"kasaragod":{"ac":2,"name":"Kasaragod","person":"Kallatra Mahin","party":"IUML","pcName":"Kasaragod","pcSlug":"kasaragod","mp":"Rajmohan Unnithan","mpParty":"INC","affidavit":{"person":"N A Nellikkunnu","party":"IUML","cases":0,"edu":"12th Pass","url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=147","prevAssets":13854870,"prevElection":"kerala2016"}},"udma":{"ac":3,"name":"Udma","person":"K. Neelakandan","party":"INC","pcName":"Kasaragod","pcSlug":"kasaragod","mp":"Rajmohan Unnithan","mpParty":"INC","affidavit":{"person":"C H Kunhambu","party":"CPI(M)","cases":5,"edu":"Graduate Professional","assets":9513145,"liab":1449677,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=108"}},"kanhangad":{"ac":4,"name":"Kanhangad","person":"Govindan Pallikappil","party":"CPI","pcName":"Kasaragod","pcSlug":"kasaragod","mp":"Rajmohan Unnithan","mpParty":"INC","affidavit":{"person":"E Chandrashekaran","party":"CPI","cases":0,"edu":"10th Pass","assets":3881351,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=78","prevAssets":2043630,"prevElection":"kerala2016"}},"thrikaripur":{"ac":5,"name":"Thrikaripur","person":"Sandeep Varier","party":"INC","pcName":"Kasaragod","pcSlug":"kasaragod","mp":"Rajmohan Unnithan","mpParty":"INC","affidavit":{"person":"M Rajagopalan","party":"CPI(M)","cases":3,"edu":"12th Pass","assets":4366717,"liab":1532500,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=107","prevAssets":2409390,"prevElection":"kerala2016"}},"payyanur":{"ac":6,"name":"Payyanur","person":"V. Kunhikrishnan","party":"IND","pcName":"Kasaragod","pcSlug":"kasaragod","mp":"Rajmohan Unnithan","mpParty":"INC","affidavit":{"person":"T I Madhusoodanan","party":"CPI(M)","cases":3,"edu":"Graduate","assets":9806915,"liab":367039,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=93","serious":true}},"kalliasseri":{"ac":7,"name":"Kalliasseri","person":"M. Vijin","party":"CPI(M)","pcName":"Kasaragod","pcSlug":"kasaragod","mp":"Rajmohan Unnithan","mpParty":"INC","affidavit":{"person":"M Vijin","party":"CPI(M)","cases":10,"edu":"Graduate","assets":1456486,"liab":978000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=306","serious":true}},"taliparamba":{"ac":8,"name":"Taliparamba","person":"T K Govindan Master","party":"IND","pcName":"Kannur","pcSlug":"kannur","mp":"K. Sudhakaran","mpParty":"INC","affidavit":{"person":"M V Govindan Master","party":"CPI(M)","cases":4,"edu":"10th Pass","assets":11941626,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=102"}},"irikkur":{"ac":9,"name":"Irikkur","person":"Sajeev Joseph","party":"INC","pcName":"Kannur","pcSlug":"kannur","mp":"K. Sudhakaran","mpParty":"INC","affidavit":{"person":"Adv. Sajeev Joseph","party":"INC","cases":2,"edu":"Graduate Professional","assets":10351202,"liab":562338,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=294","serious":true}},"azhikode":{"ac":10,"name":"Azhikode","person":"K. V. Sumesh","party":"CPI(M)","pcName":"Kannur","pcSlug":"kannur","mp":"K. Sudhakaran","mpParty":"INC","affidavit":{"person":"K V Sumesh","party":"CPI(M)","cases":2,"edu":"Graduate Professional","assets":4849595,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=66","serious":true}},"kannur":{"ac":11,"name":"Kannur","person":"T.O Mohanan","party":"INC","pcName":"Kannur","pcSlug":"kannur","mp":"K. Sudhakaran","mpParty":"INC","affidavit":{"person":"Ramachandran Kadannappalli","party":"Congress (Secular)","cases":1,"edu":"Graduate","assets":7593999,"liab":2200000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=14","prevAssets":7447115,"prevElection":"kerala2016"}},"dharmadom":{"ac":12,"name":"Dharmadom","person":"Pinarayi Vijayan","party":"CPI(M)","pcName":"Kannur","pcSlug":"kannur","mp":"K. Sudhakaran","mpParty":"INC","affidavit":{"person":"Pinarayi Vijayan","party":"CPI(M)","cases":2,"edu":"12th Pass","assets":11875766,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=12","serious":true,"prevAssets":10716684,"prevElection":"kerala2016"}},"thalassery":{"ac":13,"name":"Thalassery","person":"Karayi Rajan","party":"CPI(M)","pcName":"Vatakara","pcSlug":"vatakara","mp":"Shafi Parambil","mpParty":"INC","affidavit":{"person":"Adv. A. N. Shamseer","party":"CPI(M)","cases":6,"edu":"Post Graduate","assets":3428638,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=103","serious":true,"prevAssets":1539583,"prevElection":"kerala2016"}},"kuthuparamba":{"ac":14,"name":"Kuthuparamba","person":"P. K. Praveen","party":"RJD","pcName":"Vatakara","pcSlug":"vatakara","mp":"Shafi Parambil","mpParty":"INC","affidavit":{"person":"K.P. Mohanan","party":"Loktantrik Janta Dal","cases":0,"edu":"12th Pass","assets":27128507,"liab":616438,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=170"}},"mattanur":{"ac":15,"name":"Mattanur","person":"V. K. Sanoj","party":"CPI(M)","pcName":"Kannur","pcSlug":"kannur","mp":"K. Sudhakaran","mpParty":"INC","affidavit":{"person":"K K Shailaja Teacher","party":"CPI(M)","cases":5,"edu":"Graduate Professional","assets":12810471,"liab":109202,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=85","prevAssets":9074456,"prevElection":"kerala2016"}},"peravoor":{"ac":16,"name":"Peravoor","person":"Adv Sunny Joseph","party":"INC","pcName":"Kannur","pcSlug":"kannur","mp":"K. Sudhakaran","mpParty":"INC","affidavit":{"person":"Adv. Sunny Joseph","party":"INC","cases":0,"edu":"Graduate Professional","assets":8715057,"liab":5130585,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=923","prevAssets":4915127,"prevElection":"kerala2016"}},"mananthavady":{"ac":17,"name":"Mananthavady","person":"Usha Vijayan","party":"INC","pcName":"Wayanad","pcSlug":"wayanad","mp":"Priyanka Gandhi","mpParty":"INC","affidavit":{"person":"Kelu O.R.","party":"CPI(M)","cases":1,"edu":"8th Pass","assets":3770086,"liab":1624800,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=175","prevAssets":893183,"prevElection":"kerala2016"}},"sulthan-bathery":{"ac":18,"name":"Sulthan Bathery","person":"I. C. Balakrishnan","party":"INC","pcName":"Wayanad","pcSlug":"wayanad","mp":"Priyanka Gandhi","mpParty":"INC","affidavit":{"person":"I.C Balakrishnan","party":"INC","cases":9,"edu":"8th Pass","assets":6417760,"liab":1864977,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=955","serious":true,"prevAssets":2012806,"prevElection":"kerala2016"}},"kalpetta":{"ac":19,"name":"Kalpetta","person":"T. Siddique","party":"INC","pcName":"Wayanad","pcSlug":"wayanad","mp":"Priyanka Gandhi","mpParty":"INC","affidavit":{"person":"Adv.T Siddiqu","party":"INC","cases":14,"edu":"Graduate Professional","assets":11853809,"liab":6950500,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=711","serious":true}},"vatakara":{"ac":20,"name":"Vatakara","person":"K. K. Rema","party":"RMPI","pcName":"Vatakara","pcSlug":"vatakara","mp":"Shafi Parambil","mpParty":"INC","affidavit":{"person":"K.K.Rema","party":"Revolutionary Marxist Party of India","cases":2,"edu":"Graduate Professional","assets":9680507,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=548","serious":true}},"kuttiady":{"ac":21,"name":"Kuttiady","person":"Parakkal Abdulla","party":"IUML","pcName":"Vatakara","pcSlug":"vatakara","mp":"Shafi Parambil","mpParty":"INC","affidavit":{"person":"K P Kunhammed Kutti Master","party":"CPI(M)","cases":4,"edu":"10th Pass","assets":8267781,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=388"}},"nadapuram":{"ac":22,"name":"Nadapuram","person":"K. M. Abhijith","party":"INC","pcName":"Vatakara","pcSlug":"vatakara","mp":"Shafi Parambil","mpParty":"INC","affidavit":{"person":"E. K. Vijayan","party":"CPI","cases":0,"edu":"12th Pass","url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=420","prevAssets":3600351,"prevElection":"kerala2016"}},"koyilandy":{"ac":23,"name":"Koyilandy","person":"K. Praveen Kumar","party":"INC","pcName":"Vatakara","pcSlug":"vatakara","mp":"Shafi Parambil","mpParty":"INC","affidavit":null},"perambra":{"ac":24,"name":"Perambra","person":"Fathima Thahiliya","party":"IUML","pcName":"Vatakara","pcSlug":"vatakara","mp":"Shafi Parambil","mpParty":"INC","affidavit":{"person":"T.P. Ramakrishnan","party":"CPI(M)","cases":1,"edu":"10th Pass","assets":5377881,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=190","prevAssets":4518945,"prevElection":"kerala2016"}},"balussery":{"ac":25,"name":"Balussery","person":"V. T. Sooraj","party":"INC","pcName":"Kozhikode","pcSlug":"kozhikode","mp":"M. K. Raghavan","mpParty":"INC","affidavit":{"person":"Adv. K.M. Sachindev","party":"CPI(M)","cases":7,"edu":"Graduate Professional","assets":26823208,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=253","serious":true}},"elathur":{"ac":26,"name":"Elathur","person":"Vidya Balakrishnan","party":"INC","pcName":"Kozhikode","pcSlug":"kozhikode","mp":"M. K. Raghavan","mpParty":"INC","affidavit":{"person":"A .K Saseendran","party":"NCP","cases":0,"edu":"10th Pass","assets":20637386,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=131","prevAssets":14426035,"prevElection":"kerala2016"}},"kozhikode-north":{"ac":27,"name":"Kozhikode North","person":"K.Jayanth","party":"INC","pcName":"Kozhikode","pcSlug":"kozhikode","mp":"M. K. Raghavan","mpParty":"INC","affidavit":{"person":"Thottathil Ravindran","party":"CPI(M)","cases":0,"edu":"10th Pass","assets":43094550,"liab":145024,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=163"}},"kozhikode-south":{"ac":28,"name":"Kozhikode South","person":"Fyzal Babu","party":"IUML","pcName":"Kozhikode","pcSlug":"kozhikode","mp":"M. K. Raghavan","mpParty":"INC","affidavit":{"person":"Ahammad Devarkovil","party":"Indian National League","cases":0,"edu":"10th Pass","assets":43834892,"liab":11055504,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=369"}},"beypore":{"ac":29,"name":"Beypore","person":"P. A. Mohammed Riyas","party":"CPI(M)","pcName":"Kozhikode","pcSlug":"kozhikode","mp":"M. K. Raghavan","mpParty":"INC","affidavit":{"person":"Adv. P. A Mohamed Riyas","party":"CPI(M)","cases":12,"edu":"Graduate Professional","assets":18264276,"liab":540013,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=119","serious":true}},"kunnamangalam":{"ac":30,"name":"Kunnamangalam","person":"M. A. Razak Master","party":"IUML","pcName":"Kozhikode","pcSlug":"kozhikode","mp":"M. K. Raghavan","mpParty":"INC","affidavit":{"person":"Adv. P. T. A Rahim","party":"IND","cases":0,"edu":"Graduate Professional","url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=166","prevAssets":10402110,"prevElection":"kerala2016"}},"koduvally":{"ac":31,"name":"Koduvally","person":"P. K. Firos","party":"IUML","pcName":"Kozhikode","pcSlug":"kozhikode","mp":"M. K. Raghavan","mpParty":"INC","affidavit":{"person":"Dr. M.K Muneer","party":"IUML","cases":11,"edu":"Graduate Professional","assets":43425895,"liab":9200000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=346","serious":true,"prevAssets":27308371,"prevElection":"kerala2016"}},"thiruvambady":{"ac":32,"name":"Thiruvambady","person":"C. K. Kasim","party":"IUML","pcName":"Wayanad","pcSlug":"wayanad","mp":"Priyanka Gandhi","mpParty":"INC","affidavit":{"person":"Linto Joseph","party":"CPI(M)","cases":4,"edu":"Post Graduate","url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=205"}},"kondotty":{"ac":33,"name":"Kondotty","person":"T. P Ashrafali","party":"IUML","pcName":"Malappuram","pcSlug":"malappuram","mp":"E. T. Muhammed Basheer","mpParty":"IUML","affidavit":{"person":"T V Ibrahim","party":"IUML","cases":1,"edu":"Post Graduate","assets":24279135,"liab":9839093,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=351","prevAssets":13417294,"prevElection":"kerala2016"}},"eranad":{"ac":34,"name":"Eranad","person":"P. K. Basheer","party":"IUML","pcName":"Wayanad","pcSlug":"wayanad","mp":"Priyanka Gandhi","mpParty":"INC","affidavit":{"person":"P.K. Basheer","party":"IUML","cases":2,"edu":"10th Pass","url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=280","serious":true,"prevAssets":58406753,"prevElection":"kerala2016"}},"nilambur":{"ac":35,"name":"Nilambur","person":"Aryadan Shoukath","party":"INC","pcName":"Wayanad","pcSlug":"wayanad","mp":"Priyanka Gandhi","mpParty":"INC","affidavit":{"person":"P.V. Anvar","party":"IND","cases":1,"edu":"12th Pass","assets":641452931,"liab":170634545,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=885","serious":true,"prevAssets":143882954,"prevElection":"kerala2016"}},"wandoor":{"ac":36,"name":"Wandoor","person":"A. P. Anil Kumar","party":"INC","pcName":"Wayanad","pcSlug":"wayanad","mp":"Priyanka Gandhi","mpParty":"INC","affidavit":{"person":"A P Anilkumar","party":"INC","cases":1,"edu":"12th Pass","assets":6887138,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=576","serious":true,"prevAssets":5615587,"prevElection":"kerala2016"}},"manjeri":{"ac":37,"name":"Manjeri","person":"M. Rahmathulla","party":"IUML","pcName":"Malappuram","pcSlug":"malappuram","mp":"E. T. Muhammed Basheer","mpParty":"IUML","affidavit":{"person":"Adv. U.A. Latheef","party":"IUML","cases":2,"edu":"Graduate Professional","assets":28394930,"liab":1040145,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=401"}},"perinthalmanna":{"ac":38,"name":"Perinthalmanna","person":"Najeeb Kanthapuram","party":"IUML","pcName":"Malappuram","pcSlug":"malappuram","mp":"E. T. Muhammed Basheer","mpParty":"IUML","affidavit":{"person":"Najeeb Kanthapuram","party":"IUML","cases":21,"edu":"Graduate Professional","url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=463"}},"mankada":{"ac":39,"name":"Mankada","person":"Manjalamkuzhi Ali","party":"IUML","pcName":"Malappuram","pcSlug":"malappuram","mp":"E. T. Muhammed Basheer","mpParty":"IUML","affidavit":{"person":"Manjalamkuzhi Ali","party":"IUML","cases":2,"edu":"12th Pass","assets":155969505,"liab":26585511,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=406","prevAssets":202634732,"prevElection":"kerala2016"}},"malappuram":{"ac":40,"name":"Malappuram","person":"P. K. Kunhalikutty","party":"IUML","pcName":"Malappuram","pcSlug":"malappuram","mp":"E. T. Muhammed Basheer","mpParty":"IUML","affidavit":{"person":"P. Ubaidulla","party":"IUML","cases":1,"edu":"8th Pass","assets":7277610,"liab":3268287,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=393","prevAssets":5800000,"prevElection":"kerala2016"}},"vengara":{"ac":41,"name":"Vengara","person":"K. M. Shaji","party":"IUML","pcName":"Malappuram","pcSlug":"malappuram","mp":"E. T. Muhammed Basheer","mpParty":"IUML","affidavit":{"person":"P.K Kunjhalikutty","party":"IUML","cases":3,"edu":"Graduate","assets":54904480,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=218","serious":true,"prevAssets":53565694,"prevElection":"kerala2016"}},"vallikkunnu":{"ac":42,"name":"Vallikkunnu","person":"T. V. Ibrahim","party":"IUML","pcName":"Malappuram","pcSlug":"malappuram","mp":"E. T. Muhammed Basheer","mpParty":"IUML","affidavit":{"person":"Abdul Hameed Master","party":"IUML","cases":6,"edu":"10th Pass","assets":30234747,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=552","serious":true,"prevAssets":25889880,"prevElection":"kerala2016"}},"tirurangadi":{"ac":43,"name":"Tirurangadi","person":"P. M. A. Sameer","party":"IUML","pcName":"Ponnani","pcSlug":"ponnani","mp":"M. P. Abdussamad Samadani","mpParty":"IUML","affidavit":{"person":"K P A Majeed","party":"IUML","cases":0,"edu":"10th Pass","assets":18313112,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=536"}},"tanur":{"ac":44,"name":"Tanur","person":"P. K. Navas","party":"IUML","pcName":"Ponnani","pcSlug":"ponnani","mp":"M. P. Abdussamad Samadani","mpParty":"IUML","affidavit":{"person":"V.Abdurahiman","party":"National Secular Conference","cases":0,"edu":"10th Pass","assets":171780192,"liab":72606353,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=965","prevAssets":101015019,"prevElection":"kerala2016"}},"tirur":{"ac":45,"name":"Tirur","person":"Kurukkoli Moideen","party":"IUML","pcName":"Ponnani","pcSlug":"ponnani","mp":"M. P. Abdussamad Samadani","mpParty":"IUML","affidavit":null},"kottakkal":{"ac":46,"name":"Kottakkal","person":"K. K. Abid Hussain Thangal","party":"IUML","pcName":"Ponnani","pcSlug":"ponnani","mp":"M. P. Abdussamad Samadani","mpParty":"IUML","affidavit":{"person":"Prof. Abid Hussain Thangal","party":"IUML","cases":2,"edu":"Post Graduate","assets":19595855,"liab":406495,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=359","prevAssets":19393790,"prevElection":"kerala2016"}},"thavanur":{"ac":47,"name":"Thavanur","person":"V. S Joy","party":"INC","pcName":"Ponnani","pcSlug":"ponnani","mp":"M. P. Abdussamad Samadani","mpParty":"IUML","affidavit":{"person":"Dr.K.T.Jaleel","party":"IND","cases":1,"edu":"Doctorate","assets":11011455,"liab":95000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=45","prevAssets":9631487,"prevElection":"kerala2016"}},"ponnani":{"ac":48,"name":"Ponnani","person":"K. P Noushad Ali","party":"INC","pcName":"Ponnani","pcSlug":"ponnani","mp":"M. P. Abdussamad Samadani","mpParty":"IUML","affidavit":{"person":"P Nandakumar","party":"CPI(M)","cases":0,"edu":"10th Pass","assets":10810284,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=193"}},"thrithala":{"ac":49,"name":"Thrithala","person":"V. T. Balram","party":"INC","pcName":"Ponnani","pcSlug":"ponnani","mp":"M. P. Abdussamad Samadani","mpParty":"IUML","affidavit":null},"pattambi":{"ac":50,"name":"Pattambi","person":"Muhammed Muhsin","party":"CPI","pcName":"Palakkad","pcSlug":"palakkad","mp":"V. K. Sreekandan","mpParty":"INC","affidavit":{"person":"Muhammed Muhassin","party":"CPI","cases":0,"edu":"Graduate Professional","assets":6791054,"liab":2942100,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=189","prevAssets":46691,"prevElection":"kerala2016"}},"shornur":{"ac":51,"name":"Shornur","person":"P. Mammikutty","party":"CPI(M)","pcName":"Palakkad","pcSlug":"palakkad","mp":"V. K. Sreekandan","mpParty":"INC","affidavit":{"person":"P. Mammikutty","party":"CPI(M)","cases":0,"edu":"10th Pass","assets":5701646,"liab":225000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=61"}},"ottapalam":{"ac":52,"name":"Ottapalam","person":"K. Premkumar","party":"CPI(M)","pcName":"Palakkad","pcSlug":"palakkad","mp":"V. K. Sreekandan","mpParty":"INC","affidavit":{"person":"Adv. K. Premkumar","party":"CPI(M)","cases":4,"edu":"Graduate Professional","assets":11293759,"liab":500000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=38"}},"kongad":{"ac":53,"name":"Kongad","person":"K. A. Thulasi","party":"INC","pcName":"Palakkad","pcSlug":"palakkad","mp":"V. K. Sreekandan","mpParty":"INC","affidavit":{"person":"Santhakumari K","party":"CPI(M)","cases":0,"edu":"Graduate Professional","assets":4130431,"liab":2504386,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=26"}},"mannarkkad":{"ac":54,"name":"Mannarkkad","person":"N. Samsudheen","party":"IUML","pcName":"Palakkad","pcSlug":"palakkad","mp":"V. K. Sreekandan","mpParty":"INC","affidavit":{"person":"Advocate. N. Samsudheen","party":"IUML","cases":3,"edu":"Graduate Professional","assets":14647583,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=729","prevAssets":9543813,"prevElection":"kerala2016"}},"malampuzha":{"ac":55,"name":"Malampuzha","person":"A. Prabhakaran","party":"CPI(M)","pcName":"Palakkad","pcSlug":"palakkad","mp":"V. K. Sreekandan","mpParty":"INC","affidavit":{"person":"A. Prabhakaran","party":"CPI(M)","cases":0,"edu":"Graduate","assets":6067834,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=33"}},"palakkad":{"ac":56,"name":"Palakkad","person":"Ramesh Pisharody","party":"INC","pcName":"Palakkad","pcSlug":"palakkad","mp":"V. K. Sreekandan","mpParty":"INC","affidavit":{"person":"Shafi Parambil","party":"INC","cases":25,"edu":"Post Graduate","url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=443","serious":true,"prevAssets":2843121,"prevElection":"kerala2016"}},"tarur":{"ac":57,"name":"Tarur","person":"Sumod","party":"CPI(M)","pcName":"Alathur","pcSlug":"alathur","mp":"K. Radhakrishnan","mpParty":"CPI(M)","affidavit":{"person":"P.P.Sumod","party":"CPI(M)","cases":5,"edu":"Post Graduate","assets":994497,"liab":342000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=43","serious":true}},"chittur":{"ac":58,"name":"Chittur","person":"Sumesh Achuthan","party":"INC","pcName":"Alathur","pcSlug":"alathur","mp":"K. Radhakrishnan","mpParty":"CPI(M)","affidavit":{"person":"K. Krishnankutty","party":"JD(S)","cases":0,"edu":"8th Pass","assets":31010907,"liab":1641031,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=69"}},"nenmara":{"ac":59,"name":"Nenmara","person":"K. Preman","party":"CPI(M)","pcName":"Alathur","pcSlug":"alathur","mp":"K. Radhakrishnan","mpParty":"CPI(M)","affidavit":{"person":"K. Babu","party":"CPI(M)","cases":5,"edu":"Graduate","assets":4416181,"liab":90000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=10","prevAssets":3149338,"prevElection":"kerala2016"}},"alathur":{"ac":60,"name":"Alathur","person":"T. M. Sasi","party":"CPI(M)","pcName":"Alathur","pcSlug":"alathur","mp":"K. Radhakrishnan","mpParty":"CPI(M)","affidavit":{"person":"K.D.Prasenan","party":"CPI(M)","cases":0,"edu":"12th Pass","assets":25000000,"liab":31032,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=20","prevAssets":17513018,"prevElection":"kerala2016"}},"chelakkara":{"ac":61,"name":"Chelakkara","person":"U. R. Pradeep","party":"CPI(M)","pcName":"Alathur","pcSlug":"alathur","mp":"K. Radhakrishnan","mpParty":"CPI(M)","affidavit":{"person":"K Radhakrishnan","party":"CPI(M)","cases":1,"edu":"Graduate","assets":3497780,"liab":491392,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=124","serious":true}},"kunnamkulam":{"ac":62,"name":"Kunnamkulam","person":"A. C. Moideen","party":"CPI(M)","pcName":"Alathur","pcSlug":"alathur","mp":"K. Radhakrishnan","mpParty":"CPI(M)","affidavit":{"person":"A.C.Moideen","party":"CPI(M)","cases":1,"edu":"8th Pass","assets":16517392,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=168","prevAssets":8087469,"prevElection":"kerala2016"}},"guruvayur":{"ac":63,"name":"Guruvayur","person":"N. K. Akbar","party":"CPI(M)","pcName":"Thrissur","pcSlug":"thrissur","mp":"Suresh Gopi","mpParty":"BJP","affidavit":{"person":"N.K.Akbar","party":"CPI(M)","cases":1,"edu":"Graduate","assets":4703139,"liab":504222,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=73"}},"manalur":{"ac":64,"name":"Manalur","person":"C. Raveendranath","party":"CPI(M)","pcName":"Thrissur","pcSlug":"thrissur","mp":"Suresh Gopi","mpParty":"BJP","affidavit":{"person":"Murali","party":"CPI(M)","cases":0,"edu":"Graduate","url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=174","prevAssets":1765737,"prevElection":"kerala2016"}},"wadakkanchery":{"ac":65,"name":"Wadakkanchery","person":"Xavier Chittilappilly","party":"CPI(M)","pcName":"Alathur","pcSlug":"alathur","mp":"K. Radhakrishnan","mpParty":"CPI(M)","affidavit":{"person":"Xavier Chittilappilly","party":"CPI(M)","cases":10,"edu":"8th Pass","url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=220"}},"ollur":{"ac":66,"name":"Ollur","person":"K. Rajan","party":"CPI","pcName":"Thrissur","pcSlug":"thrissur","mp":"Suresh Gopi","mpParty":"BJP","affidavit":{"person":"K Rajan","party":"CPI","cases":0,"edu":"Graduate Professional","assets":9902271,"liab":1171623,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=88","prevAssets":9304540,"prevElection":"kerala2016"}},"thrissur":{"ac":67,"name":"Thrissur","person":"Rajan Pallan","party":"INC","pcName":"Thrissur","pcSlug":"thrissur","mp":"Suresh Gopi","mpParty":"BJP","affidavit":{"person":"P Balachandran","party":"CPI","cases":14,"edu":"Post Graduate","assets":6392811,"liab":1000000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=207"}},"nattika":{"ac":68,"name":"Nattika","person":"Geetha Gopi","party":"CPI","pcName":"Thrissur","pcSlug":"thrissur","mp":"Suresh Gopi","mpParty":"BJP","affidavit":{"person":"C C Mukundhan","party":"CPI","cases":0,"edu":"8th Pass","assets":1602366,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=180"}},"kaipamangalam":{"ac":69,"name":"Kaipamangalam","person":"K. K. Valsaraj","party":"CPI","pcName":"Chalakudy","pcSlug":"chalakudy","mp":"Benny Behanan","mpParty":"INC","affidavit":{"person":"E T Taison Master","party":"CPI","cases":0,"edu":"Others","assets":10160235,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=141","prevAssets":4748512,"prevElection":"kerala2016"}},"irinjalakuda":{"ac":70,"name":"Irinjalakuda","person":"Thomas Unniyadan","party":"KC","pcName":"Thrissur","pcSlug":"thrissur","mp":"Suresh Gopi","mpParty":"BJP","affidavit":{"person":"R Bindu","party":"CPI(M)","cases":0,"edu":"Doctorate","assets":12224783,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=139"}},"puthukkad":{"ac":71,"name":"Puthukkad","person":"K. K. Ramachandran","party":"CPI(M)","pcName":"Thrissur","pcSlug":"thrissur","mp":"Suresh Gopi","mpParty":"BJP","affidavit":{"person":"K.K. Ramachandran","party":"CPI(M)","cases":4,"edu":"10th Pass","assets":5982989,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=196","serious":true}},"chalakudy":{"ac":72,"name":"Chalakudy","person":"T. J. Saneesh Kumar Joseph","party":"INC","pcName":"Chalakudy","pcSlug":"chalakudy","mp":"Benny Behanan","mpParty":"INC","affidavit":{"person":"Saneeshkumar Joseph","party":"INC","cases":10,"edu":"Graduate","assets":28199852,"liab":5186200,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=257"}},"kodungallur":{"ac":73,"name":"Kodungallur","person":"O. J. Janeesh","party":"INC","pcName":"Chalakudy","pcSlug":"chalakudy","mp":"Benny Behanan","mpParty":"INC","affidavit":{"person":"Adv. V. R. Sunilkumar","party":"CPI","cases":0,"edu":"Graduate Professional","assets":24275312,"liab":142900,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=151","prevAssets":21008295,"prevElection":"kerala2016"}},"perumbavoor":{"ac":74,"name":"Perumbavoor","person":"Manoj Moothedan","party":"INC","pcName":"Chalakudy","pcSlug":"chalakudy","mp":"Benny Behanan","mpParty":"INC","affidavit":{"person":"Adv Eldose P Kunnapillil","party":"INC","cases":3,"edu":"Post Graduate","assets":15254414,"liab":1653000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=98","prevAssets":10939500,"prevElection":"kerala2016"}},"angamaly":{"ac":75,"name":"Angamaly","person":"Roji M. John","party":"INC","pcName":"Chalakudy","pcSlug":"chalakudy","mp":"Benny Behanan","mpParty":"INC","affidavit":{"person":"Roji M John","party":"INC","cases":5,"edu":"Post Graduate","assets":17697270,"liab":1994000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=239","prevAssets":13214613,"prevElection":"kerala2016"}},"aluva":{"ac":76,"name":"Aluva","person":"Anwar Sadath","party":"INC","pcName":"Chalakudy","pcSlug":"chalakudy","mp":"Benny Behanan","mpParty":"INC","affidavit":{"person":"Anwar Sadath","party":"INC","cases":18,"edu":"10th Pass","assets":6257578,"liab":4011400,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=111","serious":true,"prevAssets":3187962,"prevElection":"kerala2016"}},"kalamassery":{"ac":77,"name":"Kalamassery","person":"V. E. Abdul Gafoor","party":"IUML","pcName":"Ernakulam","pcSlug":"ernakulam","mp":"Hibi Eden","mpParty":"INC","affidavit":{"person":"P. Rajeeve","party":"CPI(M)","cases":3,"edu":"Graduate Professional","assets":53349321,"liab":1343496,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=142"}},"paravur":{"ac":78,"name":"Paravur","person":"V. D. Satheesan","party":"INC","pcName":"Ernakulam","pcSlug":"ernakulam","mp":"Hibi Eden","mpParty":"INC","affidavit":{"person":"V.D. Satheesan","party":"INC","cases":7,"edu":"Graduate Professional","assets":66912677,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=40","prevAssets":43107964,"prevElection":"kerala2016"}},"vypin":{"ac":79,"name":"Vypin","person":"Tony Chammany","party":"INC","pcName":"Ernakulam","pcSlug":"ernakulam","mp":"Hibi Eden","mpParty":"INC","affidavit":null},"kochi":{"ac":80,"name":"Kochi","person":"Mohammad Shiyas","party":"INC","pcName":"Ernakulam","pcSlug":"ernakulam","mp":"Hibi Eden","mpParty":"INC","affidavit":{"person":"K.J. Maxy","party":"CPI(M)","cases":1,"edu":"8th Pass","assets":15900255,"liab":1797858,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=8","prevAssets":9395514,"prevElection":"kerala2016"}},"thrippunithura":{"ac":81,"name":"Thrippunithura","person":"Deepak Joy","party":"INC","pcName":"Ernakulam","pcSlug":"ernakulam","mp":"Hibi Eden","mpParty":"INC","affidavit":{"person":"K. Babu","party":"INC","cases":12,"edu":"Graduate","assets":21474880,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=524"}},"ernakulam":{"ac":82,"name":"Ernakulam","person":"T. J. Vinod","party":"INC","pcName":"Ernakulam","pcSlug":"ernakulam","mp":"Hibi Eden","mpParty":"INC","affidavit":{"person":"T. J. Vinod","party":"INC","cases":23,"edu":"12th Pass","assets":39424866,"liab":1905750,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=281","prevAssets":39244538,"prevElection":"kerala2016"}},"thrikkakara":{"ac":83,"name":"Thrikkakara","person":"Uma Thomas","party":"INC","pcName":"Ernakulam","pcSlug":"ernakulam","mp":"Hibi Eden","mpParty":"INC","affidavit":{"person":"Adv.P.T.Thomas","party":"INC","cases":9,"edu":"Post Graduate","assets":14907116,"liab":5819035,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=522","prevAssets":9831404,"prevElection":"kerala2016"}},"kunnathunad":{"ac":84,"name":"Kunnathunad","person":"V. P. Sajeendran","party":"INC","pcName":"Chalakudy","pcSlug":"chalakudy","mp":"Benny Behanan","mpParty":"INC","affidavit":{"person":"Adv. P.V.Sreenijin","party":"CPI(M)","cases":0,"edu":"Post Graduate","assets":153652638,"liab":39919248,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=169"}},"piravom":{"ac":85,"name":"Piravom","person":"Anoop Jacob","party":"KC(J)","pcName":"Kottayam","pcSlug":"kottayam","mp":"Francis George","mpParty":"Kerala Congress","affidavit":{"person":"Anoop Jacob","party":"Kerala Congress (Jacob)","cases":8,"edu":"Graduate Professional","assets":187289677,"liab":1200000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=60","prevAssets":97500435,"prevElection":"kerala2016"}},"muvattupuzha":{"ac":86,"name":"Muvattupuzha","person":"Mathew Kuzhalnadan","party":"INC","pcName":"Idukki","pcSlug":"idukki","mp":"Dean Kuriakose","mpParty":"INC","affidavit":{"person":"Dr. Mathew Kuzhalnadan","party":"INC","cases":3,"edu":"Doctorate","assets":347702751,"liab":3351076,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=419","serious":true}},"kothamangalam":{"ac":87,"name":"Kothamangalam","person":"Shibu Thekkumpuram","party":"KEC","pcName":"Idukki","pcSlug":"idukki","mp":"Dean Kuriakose","mpParty":"INC","affidavit":{"person":"Antony John","party":"CPI(M)","cases":0,"edu":"Graduate","assets":14083623,"liab":2865705,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=29","prevAssets":381300,"prevElection":"kerala2016"}},"devikulam":{"ac":88,"name":"Devikulam","person":"F Raja","party":"INC","pcName":"Idukki","pcSlug":"idukki","mp":"Dean Kuriakose","mpParty":"INC","affidavit":{"person":"Adv. A. Raja","party":"CPI(M)","cases":1,"edu":"Graduate Professional","assets":3315231,"liab":95697,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=130"}},"udumbanchola":{"ac":89,"name":"Udumbanchola","person":"Senapathy Venu","party":"INC","pcName":"Idukki","pcSlug":"idukki","mp":"Dean Kuriakose","mpParty":"INC","affidavit":{"person":"M. M. Mani","party":"CPI(M)","cases":1,"edu":"5th Pass","url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=211","serious":true,"prevAssets":29138949,"prevElection":"kerala2016"}},"thodupuzha":{"ac":90,"name":"Thodupuzha","person":"Apu John Joseph","party":"KC","pcName":"Idukki","pcSlug":"idukki","mp":"Dean Kuriakose","mpParty":"INC","affidavit":{"person":"P J Joseph","party":"Kerala Congress","cases":2,"edu":"Post Graduate","assets":42633559,"liab":771282,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=992","prevAssets":36612813,"prevElection":"kerala2016"}},"idukki":{"ac":91,"name":"Idukki","person":"Roy K Paulose","party":"INC","pcName":"Idukki","pcSlug":"idukki","mp":"Dean Kuriakose","mpParty":"INC","affidavit":{"person":"Roshy Augustine","party":"Kerala Congress (M)","cases":3,"edu":"Graduate","assets":24784164,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=686","prevAssets":23334120,"prevElection":"kerala2016"}},"peerumade":{"ac":92,"name":"Peerumade","person":"Cyriac Thomas","party":"INC","pcName":"Idukki","pcSlug":"idukki","mp":"Dean Kuriakose","mpParty":"INC","affidavit":{"person":"Vazhoor Soman","party":"CPI","cases":0,"edu":"10th Pass","assets":6928600,"liab":205000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=460"}},"pala":{"ac":93,"name":"Pala","person":"Mani C. Kappan","party":"DCK","pcName":"Kottayam","pcSlug":"kottayam","mp":"Francis George","mpParty":"Kerala Congress","affidavit":{"person":"Mani C Kappen","party":"IND","cases":12,"edu":"12th Pass","assets":279330624,"liab":49564402,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=59","serious":true}},"kaduthuruthy":{"ac":94,"name":"Kaduthuruthy","person":"Mons Joseph","party":"KEC","pcName":"Kottayam","pcSlug":"kottayam","mp":"Francis George","mpParty":"Kerala Congress","affidavit":{"person":"Adv. Mons Joseph","party":"Kerala Congress","cases":2,"edu":"Graduate Professional","url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=700","prevAssets":13783000,"prevElection":"kerala2016"}},"vaikom":{"ac":95,"name":"Vaikom","person":"K. Binimon","party":"INC","pcName":"Kottayam","pcSlug":"kottayam","mp":"Francis George","mpParty":"Kerala Congress","affidavit":{"person":"C.K Asha","party":"CPI","cases":0,"edu":"Graduate","assets":5699025,"liab":2264400,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=109","prevAssets":2750726,"prevElection":"kerala2016"}},"ettumanoor":{"ac":96,"name":"Ettumanoor","person":"Nattakom Suresh","party":"INC","pcName":"Kottayam","pcSlug":"kottayam","mp":"Francis George","mpParty":"Kerala Congress","affidavit":{"person":"V N Vasavan","party":"CPI(M)","cases":1,"edu":"10th Pass","assets":9463784,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=287"}},"kottayam":{"ac":97,"name":"Kottayam","person":"Thiruvanchoor Radhakrishnan","party":"INC","pcName":"Kottayam","pcSlug":"kottayam","mp":"Francis George","mpParty":"Kerala Congress","affidavit":{"person":"Thiruvanchoor Radhakrishnan","party":"INC","cases":1,"edu":"Graduate Professional","assets":24060184,"liab":160000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=790","prevAssets":15929499,"prevElection":"kerala2016"}},"puthuppally":{"ac":98,"name":"Puthuppally","person":"Chandy Oommen","party":"INC","pcName":"Kottayam","pcSlug":"kottayam","mp":"Francis George","mpParty":"Kerala Congress","affidavit":{"person":"Oommen Chandy","party":"INC","cases":4,"edu":"Graduate Professional","assets":45537826,"liab":3149529,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=100","serious":true,"prevAssets":12416711,"prevElection":"kerala2016"}},"changanassery":{"ac":99,"name":"Changanassery","person":"Vinu Job Kuzhimannil","party":"KEC","pcName":"Mavelikara","pcSlug":"mavelikara","mp":"Kodikkunnil Suresh","mpParty":"INC","affidavit":{"person":"Adv. Job Maichil","party":"Kerala Congress (M)","cases":3,"edu":"Graduate Professional","assets":11247336,"liab":2525000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=260"}},"kanjirappally":{"ac":100,"name":"Kanjirappally","person":"Rony K Baby","party":"INC","pcName":"Pathanamthitta","pcSlug":"pathanamthitta","mp":"Anto Antony","mpParty":"INC","affidavit":{"person":"Dr.N.Jayaraj","party":"Kerala Congress (M)","cases":0,"edu":"Doctorate","assets":26831036,"liab":1785600,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=312","prevAssets":17896729,"prevElection":"kerala2016"}},"poonjar":{"ac":101,"name":"Poonjar","person":"Sebastian M. J.","party":"INC","pcName":"Pathanamthitta","pcSlug":"pathanamthitta","mp":"Anto Antony","mpParty":"INC","affidavit":{"person":"Adv. Sebastian Kulathunkal","party":"Kerala Congress (M)","cases":1,"edu":"Graduate Professional","assets":82945618,"liab":17244467,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=195"}},"aroor":{"ac":102,"name":"Aroor","person":"Shanimol Osman","party":"INC","pcName":"Alappuzha","pcSlug":"alappuzha","mp":"K. C. Venugopal","mpParty":"INC","affidavit":{"person":"Daleema","party":"CPI(M)","cases":0,"edu":"10th Pass","assets":10209000,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=65"}},"cherthala":{"ac":103,"name":"Cherthala","person":"P. Prasad","party":"CPI","pcName":"Alappuzha","pcSlug":"alappuzha","mp":"K. C. Venugopal","mpParty":"INC","affidavit":{"person":"P Prasad","party":"CPI","cases":2,"edu":"Graduate","assets":1418689,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=326"}},"alappuzha":{"ac":104,"name":"Alappuzha","person":"A.D.Thomas","party":"INC","pcName":"Alappuzha","pcSlug":"alappuzha","mp":"K. C. Venugopal","mpParty":"INC","affidavit":{"person":"P.P Chitharanjan","party":"CPI(M)","cases":8,"edu":"10th Pass","assets":9753406,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=19"}},"ambalappuzha":{"ac":105,"name":"Ambalappuzha","person":"G. Sudhakaran","party":"IND","pcName":"Alappuzha","pcSlug":"alappuzha","mp":"K. C. Venugopal","mpParty":"INC","affidavit":{"person":"H.Salam","party":"CPI(M)","cases":7,"edu":"12th Pass","assets":4030336,"liab":120736,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=64"}},"kuttanad":{"ac":106,"name":"Kuttanad","person":"Reji Cheriyan","party":"KC","pcName":"Mavelikara","pcSlug":"mavelikara","mp":"Kodikkunnil Suresh","mpParty":"INC","affidavit":{"person":"Thomas K Thomas","party":"NCP","cases":0,"edu":"10th Pass","assets":42812019,"liab":2508333,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=171"}},"haripad":{"ac":107,"name":"Haripad","person":"Ramesh Chennithala","party":"INC","pcName":"Alappuzha","pcSlug":"alappuzha","mp":"K. C. Venugopal","mpParty":"INC","affidavit":{"person":"Ramesh Chennithala","party":"INC","cases":7,"edu":"Graduate","assets":35423745,"liab":20424034,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=75","serious":true,"prevAssets":35320475,"prevElection":"kerala2016"}},"kayamkulam":{"ac":108,"name":"Kayamkulam","person":"M. Liju","party":"INC","pcName":"Alappuzha","pcSlug":"alappuzha","mp":"K. C. Venugopal","mpParty":"INC","affidavit":{"person":"Adv. U. Prathibha","party":"CPI(M)","cases":4,"edu":"Graduate Professional","assets":4957316,"liab":2492505,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=333","serious":true,"prevAssets":1550695,"prevElection":"kerala2016"}},"mavelikara":{"ac":109,"name":"Mavelikara","person":"M. S. Arun Kumar","party":"CPI(M)","pcName":"Mavelikara","pcSlug":"mavelikara","mp":"Kodikkunnil Suresh","mpParty":"INC","affidavit":{"person":"Arun Kumar","party":"CPI(M)","cases":5,"edu":"Graduate","assets":1256500,"liab":307021,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=416","serious":true}},"chengannur":{"ac":110,"name":"Chengannur","person":"Saji Cherian","party":"CPI(M)","pcName":"Mavelikara","pcSlug":"mavelikara","mp":"Kodikkunnil Suresh","mpParty":"INC","affidavit":{"person":"Saji Cherian","party":"CPI(M)","cases":0,"edu":"Graduate","assets":6810153,"liab":293369,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=53"}},"thiruvalla":{"ac":111,"name":"Thiruvalla","person":"Varghese Mammen","party":"KC","pcName":"Pathanamthitta","pcSlug":"pathanamthitta","mp":"Anto Antony","mpParty":"INC","affidavit":{"person":"Adv. Mathew T Thomas","party":"JD(S)","cases":0,"edu":"Graduate Professional","assets":24956232,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=508","prevAssets":11549368,"prevElection":"kerala2016"}},"ranni":{"ac":112,"name":"Ranni","person":"Pazhakulam Madhu","party":"INC","pcName":"Pathanamthitta","pcSlug":"pathanamthitta","mp":"Anto Antony","mpParty":"INC","affidavit":{"person":"Adv. Pramod Narayan","party":"Kerala Congress (M)","cases":0,"edu":"Graduate Professional","url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=489"}},"aranmula":{"ac":113,"name":"Aranmula","person":"Abin Varkey","party":"INC","pcName":"Pathanamthitta","pcSlug":"pathanamthitta","mp":"Anto Antony","mpParty":"INC","affidavit":{"person":"Veena George","party":"CPI(M)","cases":0,"edu":"Post Graduate","assets":21717808,"liab":10862823,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=16","prevAssets":16347050,"prevElection":"kerala2016"}},"konni":{"ac":114,"name":"Konni","person":"K. U. Jenish Kumar","party":"CPI(M)","pcName":"Pathanamthitta","pcSlug":"pathanamthitta","mp":"Anto Antony","mpParty":"INC","affidavit":{"person":"Adv. K.U Jenish Kumar","party":"CPI(M)","cases":7,"edu":"Graduate Professional","url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=28","serious":true,"prevAssets":2123355,"prevElection":"kerala2016"}},"adoor":{"ac":115,"name":"Adoor","person":"Adv. C. V. Santhakumar","party":"INC","pcName":"Pathanamthitta","pcSlug":"pathanamthitta","mp":"Anto Antony","mpParty":"INC","affidavit":{"person":"Chittayam Gopakumar","party":"CPI","cases":0,"edu":"12th Pass","assets":3121897,"liab":2733810,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=224","prevAssets":1896205,"prevElection":"kerala2016"}},"karunagapally":{"ac":116,"name":"Karunagapally","person":"C. R. Mahesh","party":"INC","pcName":"Alappuzha","pcSlug":"alappuzha","mp":"K. C. Venugopal","mpParty":"INC","affidavit":{"person":"C. R Mahesh","party":"INC","cases":9,"edu":"Graduate","assets":1910946,"liab":3056209,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=733","serious":true}},"chavara":{"ac":117,"name":"Chavara","person":"Shibu Baby John","party":"RSP","pcName":"Kollam","pcSlug":"kollam","mp":"N. K. Premachandran","mpParty":"RSP","affidavit":{"person":"Dr.Sujith Vijayanpillai","party":"IND","cases":0,"edu":"Post Graduate","url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=323"}},"kunnathur":{"ac":118,"name":"Kunnathur","person":"Ullas Kovoor","party":"RSP","pcName":"Mavelikara","pcSlug":"mavelikara","mp":"Kodikkunnil Suresh","mpParty":"INC","affidavit":{"person":"Kovoor Kunjumon","party":"IND","cases":1,"edu":"10th Pass","assets":1128000,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=822","prevAssets":473489,"prevElection":"kerala2016"}},"kottarakkara":{"ac":119,"name":"Kottarakkara","person":"K. N. Balagopal","party":"CPI(M)","pcName":"Mavelikara","pcSlug":"mavelikara","mp":"Kodikkunnil Suresh","mpParty":"INC","affidavit":{"person":"K N Balagopal","party":"CPI(M)","cases":1,"edu":"Post Graduate","assets":9122865,"liab":2091961,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=56","serious":true}},"pathanapuram":{"ac":120,"name":"Pathanapuram","person":"Jyothi Kumar Chamakkala","party":"INC","pcName":"Mavelikara","pcSlug":"mavelikara","mp":"Kodikkunnil Suresh","mpParty":"INC","affidavit":{"person":"K.B. Ganesh Kumar","party":"Kerala Congress (B)","cases":0,"edu":"12th Pass","assets":193800496,"liab":9837103,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=41","prevAssets":222133032,"prevElection":"kerala2016"}},"punalur":{"ac":121,"name":"Punalur","person":"C. Ajayaprasad","party":"CPI","pcName":"Kollam","pcSlug":"kollam","mp":"N. K. Premachandran","mpParty":"RSP","affidavit":{"person":"P S Supal","party":"CPI","cases":4,"edu":"Graduate","assets":9627038,"liab":650000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=479","serious":true}},"chadayamangalam":{"ac":122,"name":"Chadayamangalam","person":"M. M. Naseer","party":"INC","pcName":"Kollam","pcSlug":"kollam","mp":"N. K. Premachandran","mpParty":"RSP","affidavit":{"person":"J.Chinchurani","party":"CPI","cases":2,"edu":"10th Pass","assets":3772000,"liab":75000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=317"}},"kundara":{"ac":123,"name":"Kundara","person":"P. C. Vishnunadh","party":"INC","pcName":"Kollam","pcSlug":"kollam","mp":"N. K. Premachandran","mpParty":"RSP","affidavit":{"person":"P.C.Vishnunadh","party":"INC","cases":6,"edu":"Graduate","assets":5318918,"liab":480000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=372","serious":true}},"kollam":{"ac":124,"name":"Kollam","person":"Bindu Krishna","party":"INC","pcName":"Kollam","pcSlug":"kollam","mp":"N. K. Premachandran","mpParty":"RSP","affidavit":{"person":"M Mukesh","party":"CPI(M)","cases":1,"edu":"Graduate","assets":142420240,"liab":82390,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=764","prevAssets":105725918,"prevElection":"kerala2016"}},"eravipuram":{"ac":125,"name":"Eravipuram","person":"Vishnu Mohan","party":"RSP","pcName":"Kollam","pcSlug":"kollam","mp":"N. K. Premachandran","mpParty":"RSP","affidavit":{"person":"M. Noushad","party":"CPI(M)","cases":4,"edu":"12th Pass","assets":5658667,"liab":1109780,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=134","prevAssets":1728911,"prevElection":"kerala2016"}},"chathannoor":{"ac":126,"name":"Chathannoor","person":"B. B. Gopakumar","party":"BJP","pcName":"Kollam","pcSlug":"kollam","mp":"N. K. Premachandran","mpParty":"RSP","affidavit":{"person":"G.S. Jayalal","party":"CPI","cases":3,"edu":"10th Pass","assets":19938831,"liab":5931736,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=264","prevAssets":16746898,"prevElection":"kerala2016"}},"varkala":{"ac":127,"name":"Varkala","person":"V. Joy","party":"CPI(M)","pcName":"Attingal","pcSlug":"attingal","mp":"Adoor Prakash","mpParty":"INC","affidavit":{"person":"Adv. V Joy","party":"CPI(M)","cases":1,"edu":"Graduate Professional","assets":5974083,"liab":1400000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=17","prevAssets":4973547,"prevElection":"kerala2016"}},"attingal":{"ac":128,"name":"Attingal","person":"O. S. Ambika","party":"CPI(M)","pcName":"Attingal","pcSlug":"attingal","mp":"Adoor Prakash","mpParty":"INC","affidavit":{"person":"O S Ambika","party":"CPI(M)","cases":0,"edu":"10th Pass","assets":11491296,"liab":300000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=115"}},"chirayinkeezhu":{"ac":129,"name":"Chirayinkeezhu","person":"Ramya Haridas","party":"INC","pcName":"Attingal","pcSlug":"attingal","mp":"Adoor Prakash","mpParty":"INC","affidavit":{"person":"V. Sasi","party":"CPI","cases":1,"edu":"Graduate Professional","assets":6155120,"liab":1027452,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=128","prevAssets":4961854,"prevElection":"kerala2016"}},"nedumangad":{"ac":130,"name":"Nedumangad","person":"G. R. Anil","party":"CPI","pcName":"Attingal","pcSlug":"attingal","mp":"Adoor Prakash","mpParty":"INC","affidavit":{"person":"Adv. G. R. Anil","party":"CPI","cases":3,"edu":"Graduate Professional","assets":12832849,"liab":1102196,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=181"}},"vamanapuram":{"ac":131,"name":"Vamanapuram","person":"Sudheersha Palode","party":"INC","pcName":"Attingal","pcSlug":"attingal","mp":"Adoor Prakash","mpParty":"INC","affidavit":{"person":"Adv. D. K. Murali","party":"CPI(M)","cases":4,"edu":"Graduate Professional","assets":17762013,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=214","serious":true,"prevAssets":9811804,"prevElection":"kerala2016"}},"kazhakkoottam":{"ac":132,"name":"Kazhakkoottam","person":"V. Muraleedharan","party":"BJP","pcName":"Thiruvananthapuram","pcSlug":"thiruvananthapuram","mp":"Shashi Tharoor","mpParty":"INC","affidavit":{"person":"Kadakampally Surendran","party":"CPI(M)","cases":13,"edu":"Graduate","assets":13167394,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=149","prevAssets":5622332,"prevElection":"kerala2016"}},"vattiyoorkavu":{"ac":133,"name":"Vattiyoorkavu","person":"K. Muraleedharan","party":"INC","pcName":"Thiruvananthapuram","pcSlug":"thiruvananthapuram","mp":"Shashi Tharoor","mpParty":"INC","affidavit":{"person":"Adv.V.K.Prasanth","party":"CPI(M)","cases":6,"edu":"Graduate Professional","assets":8728325,"liab":0,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=51"}},"thiruvananthapuram":{"ac":134,"name":"Thiruvananthapuram","person":"C. P. John","party":"CMP","pcName":"Thiruvananthapuram","pcSlug":"thiruvananthapuram","mp":"Shashi Tharoor","mpParty":"INC","affidavit":{"person":"Adv.Antony Raju","party":"Janadhipathiya Kerala Congress","cases":1,"edu":"Graduate Professional","assets":32554666,"liab":2985000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=47","serious":true}},"nemom":{"ac":135,"name":"Nemom","person":"Rajeev Chandrasekhar","party":"BJP","pcName":"Thiruvananthapuram","pcSlug":"thiruvananthapuram","mp":"Shashi Tharoor","mpParty":"INC","affidavit":null},"aruvikkara":{"ac":136,"name":"Aruvikkara","person":"G. Steephen","party":"CPI(M)","pcName":"Attingal","pcSlug":"attingal","mp":"Adoor Prakash","mpParty":"INC","affidavit":{"person":"Adv. G. Steephen","party":"CPI(M)","cases":0,"edu":"Graduate Professional","url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=244"}},"parassala":{"ac":137,"name":"Parassala","person":"C. K. Hareendran","party":"CPI(M)","pcName":"Thiruvananthapuram","pcSlug":"thiruvananthapuram","mp":"Shashi Tharoor","mpParty":"INC","affidavit":{"person":"C.K.Hareendran","party":"CPI(M)","cases":3,"edu":"12th Pass","assets":2736592,"liab":2661487,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=187"}},"kattakkada":{"ac":138,"name":"Kattakkada","person":"M. R. Baiju","party":"INC","pcName":"Attingal","pcSlug":"attingal","mp":"Adoor Prakash","mpParty":"INC","affidavit":null},"kovalam":{"ac":139,"name":"Kovalam","person":"M. Vincent","party":"INC","pcName":"Thiruvananthapuram","pcSlug":"thiruvananthapuram","mp":"Shashi Tharoor","mpParty":"INC","affidavit":{"person":"Adv. M. Vincent","party":"INC","cases":8,"edu":"Graduate Professional","assets":2145924,"liab":3984810,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=83","serious":true,"prevAssets":1348011,"prevElection":"kerala2016"}},"neyyattinkara":{"ac":140,"name":"Neyyattinkara","person":"N. Sakthan","party":"INC","pcName":"Thiruvananthapuram","pcSlug":"thiruvananthapuram","mp":"Shashi Tharoor","mpParty":"INC","affidavit":{"person":"K. Ansalan","party":"CPI(M)","cases":3,"edu":"12th Pass","assets":5218752,"liab":1767000,"url":"https://myneta.info/Kerala2021/candidate.php?candidate_id=185","prevAssets":1206159,"prevElection":"kerala2016"}}}}
+{
+  "state": "Kerala",
+  "slug": "kerala",
+  "checked": "2026-12-24",
+  "sources": {
+    "seats": "places/in/kerala.geojson",
+    "affidavits": "https://myneta.info/Kerala2021/index.php?action=show_winners&sort=default",
+    "affidavitsChecked": "2026-12-24",
+    "officialList": "https://en.wikipedia.org/wiki/Kerala_Legislative_Assembly"
+  },
+  "counts": {
+    "total": 140,
+    "affidavit": 134,
+    "serious": 37,
+    "unmatched": 6
+  },
+  "seats": {
+    "manjeshwaram": {
+      "ac": 1,
+      "name": "Manjeshwaram",
+      "person": "A. K. M. Ashraf",
+      "party": "IUML",
+      "pcName": "Kasaragod",
+      "pcSlug": "kasaragod",
+      "mp": "Rajmohan Unnithan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "A K M Ashraf",
+        "party": "IUML",
+        "cases": 2,
+        "edu": "Graduate",
+        "assets": 4743759,
+        "liab": 265949,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=405"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/1%20ashraf%20%20manjeswaram.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kasaragod": {
+      "ac": 2,
+      "name": "Kasaragod",
+      "person": "Kallatra Mahin",
+      "party": "IUML",
+      "pcName": "Kasaragod",
+      "pcSlug": "kasaragod",
+      "mp": "Rajmohan Unnithan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "N A Nellikkunnu",
+        "party": "IUML",
+        "cases": 0,
+        "edu": "12th Pass",
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=147",
+        "prevAssets": 13854870,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/2%20KALLATRA%20MAHIN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "udma": {
+      "ac": 3,
+      "name": "Udma",
+      "person": "K. Neelakandan",
+      "party": "INC",
+      "pcName": "Kasaragod",
+      "pcSlug": "kasaragod",
+      "mp": "Rajmohan Unnithan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "C H Kunhambu",
+        "party": "CPI(M)",
+        "cases": 5,
+        "edu": "Graduate Professional",
+        "assets": 9513145,
+        "liab": 1449677,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=108"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/3%20NEELAKANDAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kanhangad": {
+      "ac": 4,
+      "name": "Kanhangad",
+      "person": "Govindan Pallikappil",
+      "party": "CPI",
+      "pcName": "Kasaragod",
+      "pcSlug": "kasaragod",
+      "mp": "Rajmohan Unnithan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "E Chandrashekaran",
+        "party": "CPI",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 3881351,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=78",
+        "prevAssets": 2043630,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/4%20GOVINDAN%20PALLIKAPPIL.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "thrikaripur": {
+      "ac": 5,
+      "name": "Thrikaripur",
+      "person": "Sandeep Varier",
+      "party": "INC",
+      "pcName": "Kasaragod",
+      "pcSlug": "kasaragod",
+      "mp": "Rajmohan Unnithan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "M Rajagopalan",
+        "party": "CPI(M)",
+        "cases": 3,
+        "edu": "12th Pass",
+        "assets": 4366717,
+        "liab": 1532500,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=107",
+        "prevAssets": 2409390,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/5%20SANDEEP%20VARIER.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "payyanur": {
+      "ac": 6,
+      "name": "Payyanur",
+      "person": "V. Kunhikrishnan",
+      "party": "IND",
+      "pcName": "Kasaragod",
+      "pcSlug": "kasaragod",
+      "mp": "Rajmohan Unnithan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "T I Madhusoodanan",
+        "party": "CPI(M)",
+        "cases": 3,
+        "edu": "Graduate",
+        "assets": 9806915,
+        "liab": 367039,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=93",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/6%20%20VKUNHIKRISHNAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kalliasseri": {
+      "ac": 7,
+      "name": "Kalliasseri",
+      "person": "M. Vijin",
+      "party": "CPI(M)",
+      "pcName": "Kasaragod",
+      "pcSlug": "kasaragod",
+      "mp": "Rajmohan Unnithan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "M Vijin",
+        "party": "CPI(M)",
+        "cases": 10,
+        "edu": "Graduate",
+        "assets": 1456486,
+        "liab": 978000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=306",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/7%20M%20Vijin%20%20Kalliassery.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "taliparamba": {
+      "ac": 8,
+      "name": "Taliparamba",
+      "person": "T K Govindan Master",
+      "party": "IND",
+      "pcName": "Kannur",
+      "pcSlug": "kannur",
+      "mp": "K. Sudhakaran",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "M V Govindan Master",
+        "party": "CPI(M)",
+        "cases": 4,
+        "edu": "10th Pass",
+        "assets": 11941626,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=102"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/8%20TK%20GOVINDAN%20MASTER.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "irikkur": {
+      "ac": 9,
+      "name": "Irikkur",
+      "person": "Sajeev Joseph",
+      "party": "INC",
+      "pcName": "Kannur",
+      "pcSlug": "kannur",
+      "mp": "K. Sudhakaran",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. Sajeev Joseph",
+        "party": "INC",
+        "cases": 2,
+        "edu": "Graduate Professional",
+        "assets": 10351202,
+        "liab": 562338,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=294",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/9%20sajeev%20joseph%20irikkoor.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "azhikode": {
+      "ac": 10,
+      "name": "Azhikode",
+      "person": "K. V. Sumesh",
+      "party": "CPI(M)",
+      "pcName": "Kannur",
+      "pcSlug": "kannur",
+      "mp": "K. Sudhakaran",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "K V Sumesh",
+        "party": "CPI(M)",
+        "cases": 2,
+        "edu": "Graduate Professional",
+        "assets": 4849595,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=66",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/10%20KV%20Sumesh%20%20Azhikode.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kannur": {
+      "ac": 11,
+      "name": "Kannur",
+      "person": "T.O Mohanan",
+      "party": "INC",
+      "pcName": "Kannur",
+      "pcSlug": "kannur",
+      "mp": "K. Sudhakaran",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ramachandran Kadannappalli",
+        "party": "Congress (Secular)",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 7593999,
+        "liab": 2200000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=14",
+        "prevAssets": 7447115,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/11%20OMOHANAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "dharmadom": {
+      "ac": 12,
+      "name": "Dharmadom",
+      "person": "Pinarayi Vijayan",
+      "party": "CPI(M)",
+      "pcName": "Kannur",
+      "pcSlug": "kannur",
+      "mp": "K. Sudhakaran",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Pinarayi Vijayan",
+        "party": "CPI(M)",
+        "cases": 2,
+        "edu": "12th Pass",
+        "assets": 11875766,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=12",
+        "serious": true,
+        "prevAssets": 10716684,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/12%20Pinarayi%20Vijayan%20Dharmadam.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "thalassery": {
+      "ac": 13,
+      "name": "Thalassery",
+      "person": "Karayi Rajan",
+      "party": "CPI(M)",
+      "pcName": "Vatakara",
+      "pcSlug": "vatakara",
+      "mp": "Shafi Parambil",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. A. N. Shamseer",
+        "party": "CPI(M)",
+        "cases": 6,
+        "edu": "Post Graduate",
+        "assets": 3428638,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=103",
+        "serious": true,
+        "prevAssets": 1539583,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/13%20KARAYI%20RAJAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kuthuparamba": {
+      "ac": 14,
+      "name": "Kuthuparamba",
+      "person": "P. K. Praveen",
+      "party": "RJD",
+      "pcName": "Vatakara",
+      "pcSlug": "vatakara",
+      "mp": "Shafi Parambil",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "K.P. Mohanan",
+        "party": "Loktantrik Janta Dal",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 27128507,
+        "liab": 616438,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=170"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/14%20%20KPRAVEEN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "mattanur": {
+      "ac": 15,
+      "name": "Mattanur",
+      "person": "V. K. Sanoj",
+      "party": "CPI(M)",
+      "pcName": "Kannur",
+      "pcSlug": "kannur",
+      "mp": "K. Sudhakaran",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "K K Shailaja Teacher",
+        "party": "CPI(M)",
+        "cases": 5,
+        "edu": "Graduate Professional",
+        "assets": 12810471,
+        "liab": 109202,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=85",
+        "prevAssets": 9074456,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/15%20VKSANOJ.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "peravoor": {
+      "ac": 16,
+      "name": "Peravoor",
+      "person": "Adv Sunny Joseph",
+      "party": "INC",
+      "pcName": "Kannur",
+      "pcSlug": "kannur",
+      "mp": "K. Sudhakaran",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. Sunny Joseph",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 8715057,
+        "liab": 5130585,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=923",
+        "prevAssets": 4915127,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/16%20sunny%20%20joseph%20peravoor.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "mananthavady": {
+      "ac": 17,
+      "name": "Mananthavady",
+      "person": "Usha Vijayan",
+      "party": "INC",
+      "pcName": "Wayanad",
+      "pcSlug": "wayanad",
+      "mp": "Priyanka Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kelu O.R.",
+        "party": "CPI(M)",
+        "cases": 1,
+        "edu": "8th Pass",
+        "assets": 3770086,
+        "liab": 1624800,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=175",
+        "prevAssets": 893183,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/17USHA%20VIJAYAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "sulthan-bathery": {
+      "ac": 18,
+      "name": "Sulthan Bathery",
+      "person": "I. C. Balakrishnan",
+      "party": "INC",
+      "pcName": "Wayanad",
+      "pcSlug": "wayanad",
+      "mp": "Priyanka Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "I.C Balakrishnan",
+        "party": "INC",
+        "cases": 9,
+        "edu": "8th Pass",
+        "assets": 6417760,
+        "liab": 1864977,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=955",
+        "serious": true,
+        "prevAssets": 2012806,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/18%20IC%20Balakrishnan%20Sulthan%20Bathery.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kalpetta": {
+      "ac": 19,
+      "name": "Kalpetta",
+      "person": "T. Siddique",
+      "party": "INC",
+      "pcName": "Wayanad",
+      "pcSlug": "wayanad",
+      "mp": "Priyanka Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv.T Siddiqu",
+        "party": "INC",
+        "cases": 14,
+        "edu": "Graduate Professional",
+        "assets": 11853809,
+        "liab": 6950500,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=711",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/19%20t%20siddique%20kalpetta.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "vatakara": {
+      "ac": 20,
+      "name": "Vatakara",
+      "person": "K. K. Rema",
+      "party": "RMPI",
+      "pcName": "Vatakara",
+      "pcSlug": "vatakara",
+      "mp": "Shafi Parambil",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "K.K.Rema",
+        "party": "Revolutionary Marxist Party of India",
+        "cases": 2,
+        "edu": "Graduate Professional",
+        "assets": 9680507,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=548",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/20%20kk%20rema%20vadakara.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kuttiady": {
+      "ac": 21,
+      "name": "Kuttiady",
+      "person": "Parakkal Abdulla",
+      "party": "IUML",
+      "pcName": "Vatakara",
+      "pcSlug": "vatakara",
+      "mp": "Shafi Parambil",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "K P Kunhammed Kutti Master",
+        "party": "CPI(M)",
+        "cases": 4,
+        "edu": "10th Pass",
+        "assets": 8267781,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=388"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/21PARAKKAL%20ABDULLA.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "nadapuram": {
+      "ac": 22,
+      "name": "Nadapuram",
+      "person": "K. M. Abhijith",
+      "party": "INC",
+      "pcName": "Vatakara",
+      "pcSlug": "vatakara",
+      "mp": "Shafi Parambil",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "E. K. Vijayan",
+        "party": "CPI",
+        "cases": 0,
+        "edu": "12th Pass",
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=420",
+        "prevAssets": 3600351,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/22%20KMABHIJITH.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "koyilandy": {
+      "ac": 23,
+      "name": "Koyilandy",
+      "person": "K. Praveen Kumar",
+      "party": "INC",
+      "pcName": "Vatakara",
+      "pcSlug": "vatakara",
+      "mp": "Shafi Parambil",
+      "mpParty": "INC",
+      "affidavit": null,
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/23%20KPRAVEEN%20KUMAR.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "perambra": {
+      "ac": 24,
+      "name": "Perambra",
+      "person": "Fathima Thahiliya",
+      "party": "IUML",
+      "pcName": "Vatakara",
+      "pcSlug": "vatakara",
+      "mp": "Shafi Parambil",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "T.P. Ramakrishnan",
+        "party": "CPI(M)",
+        "cases": 1,
+        "edu": "10th Pass",
+        "assets": 5377881,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=190",
+        "prevAssets": 4518945,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/24.FATHIMA%20THAHILIYA.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "balussery": {
+      "ac": 25,
+      "name": "Balussery",
+      "person": "V. T. Sooraj",
+      "party": "INC",
+      "pcName": "Kozhikode",
+      "pcSlug": "kozhikode",
+      "mp": "M. K. Raghavan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. K.M. Sachindev",
+        "party": "CPI(M)",
+        "cases": 7,
+        "edu": "Graduate Professional",
+        "assets": 26823208,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=253",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/25%20VT%20SOORAJ.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "elathur": {
+      "ac": 26,
+      "name": "Elathur",
+      "person": "Vidya Balakrishnan",
+      "party": "INC",
+      "pcName": "Kozhikode",
+      "pcSlug": "kozhikode",
+      "mp": "M. K. Raghavan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "A .K Saseendran",
+        "party": "NCP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 20637386,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=131",
+        "prevAssets": 14426035,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/26%20VIDYA%20BALAKRISHNAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kozhikode-north": {
+      "ac": 27,
+      "name": "Kozhikode North",
+      "person": "K.Jayanth",
+      "party": "INC",
+      "pcName": "Kozhikode",
+      "pcSlug": "kozhikode",
+      "mp": "M. K. Raghavan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Thottathil Ravindran",
+        "party": "CPI(M)",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 43094550,
+        "liab": 145024,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=163"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/27%20KJAYANTH.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kozhikode-south": {
+      "ac": 28,
+      "name": "Kozhikode South",
+      "person": "Fyzal Babu",
+      "party": "IUML",
+      "pcName": "Kozhikode",
+      "pcSlug": "kozhikode",
+      "mp": "M. K. Raghavan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ahammad Devarkovil",
+        "party": "Indian National League",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 43834892,
+        "liab": 11055504,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=369"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/28%20FYZAL%20BABU.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "beypore": {
+      "ac": 29,
+      "name": "Beypore",
+      "person": "P. A. Mohammed Riyas",
+      "party": "CPI(M)",
+      "pcName": "Kozhikode",
+      "pcSlug": "kozhikode",
+      "mp": "M. K. Raghavan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. P. A Mohamed Riyas",
+        "party": "CPI(M)",
+        "cases": 12,
+        "edu": "Graduate Professional",
+        "assets": 18264276,
+        "liab": 540013,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=119",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/29%20mohammed%20riyas%20beypore.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kunnamangalam": {
+      "ac": 30,
+      "name": "Kunnamangalam",
+      "person": "M. A. Razak Master",
+      "party": "IUML",
+      "pcName": "Kozhikode",
+      "pcSlug": "kozhikode",
+      "mp": "M. K. Raghavan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. P. T. A Rahim",
+        "party": "IND",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=166",
+        "prevAssets": 10402110,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/30%20Rasak%20Master.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "koduvally": {
+      "ac": 31,
+      "name": "Koduvally",
+      "person": "P. K. Firos",
+      "party": "IUML",
+      "pcName": "Kozhikode",
+      "pcSlug": "kozhikode",
+      "mp": "M. K. Raghavan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Dr. M.K Muneer",
+        "party": "IUML",
+        "cases": 11,
+        "edu": "Graduate Professional",
+        "assets": 43425895,
+        "liab": 9200000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=346",
+        "serious": true,
+        "prevAssets": 27308371,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/31%20Firoz.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "thiruvambady": {
+      "ac": 32,
+      "name": "Thiruvambady",
+      "person": "C. K. Kasim",
+      "party": "IUML",
+      "pcName": "Wayanad",
+      "pcSlug": "wayanad",
+      "mp": "Priyanka Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Linto Joseph",
+        "party": "CPI(M)",
+        "cases": 4,
+        "edu": "Post Graduate",
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=205"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/32%20Kasim.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kondotty": {
+      "ac": 33,
+      "name": "Kondotty",
+      "person": "T. P Ashrafali",
+      "party": "IUML",
+      "pcName": "Malappuram",
+      "pcSlug": "malappuram",
+      "mp": "E. T. Muhammed Basheer",
+      "mpParty": "IUML",
+      "affidavit": {
+        "person": "T V Ibrahim",
+        "party": "IUML",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 24279135,
+        "liab": 9839093,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=351",
+        "prevAssets": 13417294,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/33%20Asharaf%20ali.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "eranad": {
+      "ac": 34,
+      "name": "Eranad",
+      "person": "P. K. Basheer",
+      "party": "IUML",
+      "pcName": "Wayanad",
+      "pcSlug": "wayanad",
+      "mp": "Priyanka Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "P.K. Basheer",
+        "party": "IUML",
+        "cases": 2,
+        "edu": "10th Pass",
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=280",
+        "serious": true,
+        "prevAssets": 58406753,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/34%20PK%20Basheer%20Eranad.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "nilambur": {
+      "ac": 35,
+      "name": "Nilambur",
+      "person": "Aryadan Shoukath",
+      "party": "INC",
+      "pcName": "Wayanad",
+      "pcSlug": "wayanad",
+      "mp": "Priyanka Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "P.V. Anvar",
+        "party": "IND",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 641452931,
+        "liab": 170634545,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=885",
+        "serious": true,
+        "prevAssets": 143882954,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/35%20Aryadan_shoukath.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "wandoor": {
+      "ac": 36,
+      "name": "Wandoor",
+      "person": "A. P. Anil Kumar",
+      "party": "INC",
+      "pcName": "Wayanad",
+      "pcSlug": "wayanad",
+      "mp": "Priyanka Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "A P Anilkumar",
+        "party": "INC",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 6887138,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=576",
+        "serious": true,
+        "prevAssets": 5615587,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/36%20AP%20Anilkumar%20Wandoor.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "manjeri": {
+      "ac": 37,
+      "name": "Manjeri",
+      "person": "M. Rahmathulla",
+      "party": "IUML",
+      "pcName": "Malappuram",
+      "pcSlug": "malappuram",
+      "mp": "E. T. Muhammed Basheer",
+      "mpParty": "IUML",
+      "affidavit": {
+        "person": "Adv. U.A. Latheef",
+        "party": "IUML",
+        "cases": 2,
+        "edu": "Graduate Professional",
+        "assets": 28394930,
+        "liab": 1040145,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=401"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/37%20MRAHMATHULLA.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "perinthalmanna": {
+      "ac": 38,
+      "name": "Perinthalmanna",
+      "person": "Najeeb Kanthapuram",
+      "party": "IUML",
+      "pcName": "Malappuram",
+      "pcSlug": "malappuram",
+      "mp": "E. T. Muhammed Basheer",
+      "mpParty": "IUML",
+      "affidavit": {
+        "person": "Najeeb Kanthapuram",
+        "party": "IUML",
+        "cases": 21,
+        "edu": "Graduate Professional",
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=463"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/38%20Najeeb%20Kanthapuram%20Perinthalmanna.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "mankada": {
+      "ac": 39,
+      "name": "Mankada",
+      "person": "Manjalamkuzhi Ali",
+      "party": "IUML",
+      "pcName": "Malappuram",
+      "pcSlug": "malappuram",
+      "mp": "E. T. Muhammed Basheer",
+      "mpParty": "IUML",
+      "affidavit": {
+        "person": "Manjalamkuzhi Ali",
+        "party": "IUML",
+        "cases": 2,
+        "edu": "12th Pass",
+        "assets": 155969505,
+        "liab": 26585511,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=406",
+        "prevAssets": 202634732,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/39%20Manjalamkuzhi%20ali%20Mankada.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "malappuram": {
+      "ac": 40,
+      "name": "Malappuram",
+      "person": "P. K. Kunhalikutty",
+      "party": "IUML",
+      "pcName": "Malappuram",
+      "pcSlug": "malappuram",
+      "mp": "E. T. Muhammed Basheer",
+      "mpParty": "IUML",
+      "affidavit": {
+        "person": "P. Ubaidulla",
+        "party": "IUML",
+        "cases": 1,
+        "edu": "8th Pass",
+        "assets": 7277610,
+        "liab": 3268287,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=393",
+        "prevAssets": 5800000,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/40%20kunhalikutty%20Malpuram.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "vengara": {
+      "ac": 41,
+      "name": "Vengara",
+      "person": "K. M. Shaji",
+      "party": "IUML",
+      "pcName": "Malappuram",
+      "pcSlug": "malappuram",
+      "mp": "E. T. Muhammed Basheer",
+      "mpParty": "IUML",
+      "affidavit": {
+        "person": "P.K Kunjhalikutty",
+        "party": "IUML",
+        "cases": 3,
+        "edu": "Graduate",
+        "assets": 54904480,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=218",
+        "serious": true,
+        "prevAssets": 53565694,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/41KM%20SHAJI.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "vallikkunnu": {
+      "ac": 42,
+      "name": "Vallikkunnu",
+      "person": "T. V. Ibrahim",
+      "party": "IUML",
+      "pcName": "Malappuram",
+      "pcSlug": "malappuram",
+      "mp": "E. T. Muhammed Basheer",
+      "mpParty": "IUML",
+      "affidavit": {
+        "person": "Abdul Hameed Master",
+        "party": "IUML",
+        "cases": 6,
+        "edu": "10th Pass",
+        "assets": 30234747,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=552",
+        "serious": true,
+        "prevAssets": 25889880,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/42%20TV%20Ibrahim%20vallikunnu.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "tirurangadi": {
+      "ac": 43,
+      "name": "Tirurangadi",
+      "person": "P. M. A. Sameer",
+      "party": "IUML",
+      "pcName": "Ponnani",
+      "pcSlug": "ponnani",
+      "mp": "M. P. Abdussamad Samadani",
+      "mpParty": "IUML",
+      "affidavit": {
+        "person": "K P A Majeed",
+        "party": "IUML",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 18313112,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=536"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/43PMASAMEER.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "tanur": {
+      "ac": 44,
+      "name": "Tanur",
+      "person": "P. K. Navas",
+      "party": "IUML",
+      "pcName": "Ponnani",
+      "pcSlug": "ponnani",
+      "mp": "M. P. Abdussamad Samadani",
+      "mpParty": "IUML",
+      "affidavit": {
+        "person": "V.Abdurahiman",
+        "party": "National Secular Conference",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 171780192,
+        "liab": 72606353,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=965",
+        "prevAssets": 101015019,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/44.P%20K%20NAVAS.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "tirur": {
+      "ac": 45,
+      "name": "Tirur",
+      "person": "Kurukkoli Moideen",
+      "party": "IUML",
+      "pcName": "Ponnani",
+      "pcSlug": "ponnani",
+      "mp": "M. P. Abdussamad Samadani",
+      "mpParty": "IUML",
+      "affidavit": null,
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/45%20Kurukkoli%20Moideen%20Tirur.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kottakkal": {
+      "ac": 46,
+      "name": "Kottakkal",
+      "person": "K. K. Abid Hussain Thangal",
+      "party": "IUML",
+      "pcName": "Ponnani",
+      "pcSlug": "ponnani",
+      "mp": "M. P. Abdussamad Samadani",
+      "mpParty": "IUML",
+      "affidavit": {
+        "person": "Prof. Abid Hussain Thangal",
+        "party": "IUML",
+        "cases": 2,
+        "edu": "Post Graduate",
+        "assets": 19595855,
+        "liab": 406495,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=359",
+        "prevAssets": 19393790,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/46%20Abid%20Hussin%20Thangal%20Kottakkal.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "thavanur": {
+      "ac": 47,
+      "name": "Thavanur",
+      "person": "V. S Joy",
+      "party": "INC",
+      "pcName": "Ponnani",
+      "pcSlug": "ponnani",
+      "mp": "M. P. Abdussamad Samadani",
+      "mpParty": "IUML",
+      "affidavit": {
+        "person": "Dr.K.T.Jaleel",
+        "party": "IND",
+        "cases": 1,
+        "edu": "Doctorate",
+        "assets": 11011455,
+        "liab": 95000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=45",
+        "prevAssets": 9631487,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/47%20VSJOY.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "ponnani": {
+      "ac": 48,
+      "name": "Ponnani",
+      "person": "K. P Noushad Ali",
+      "party": "INC",
+      "pcName": "Ponnani",
+      "pcSlug": "ponnani",
+      "mp": "M. P. Abdussamad Samadani",
+      "mpParty": "IUML",
+      "affidavit": {
+        "person": "P Nandakumar",
+        "party": "CPI(M)",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 10810284,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=193"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/48%20KP%20NOUSHAD%20ALI.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "thrithala": {
+      "ac": 49,
+      "name": "Thrithala",
+      "person": "V. T. Balram",
+      "party": "INC",
+      "pcName": "Ponnani",
+      "pcSlug": "ponnani",
+      "mp": "M. P. Abdussamad Samadani",
+      "mpParty": "IUML",
+      "affidavit": null,
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/49VT%20BALRAM.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "pattambi": {
+      "ac": 50,
+      "name": "Pattambi",
+      "person": "Muhammed Muhsin",
+      "party": "CPI",
+      "pcName": "Palakkad",
+      "pcSlug": "palakkad",
+      "mp": "V. K. Sreekandan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Muhammed Muhassin",
+        "party": "CPI",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 6791054,
+        "liab": 2942100,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=189",
+        "prevAssets": 46691,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/50%20Muhammed%20Muhassin%20Pattambi.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "shornur": {
+      "ac": 51,
+      "name": "Shornur",
+      "person": "P. Mammikutty",
+      "party": "CPI(M)",
+      "pcName": "Palakkad",
+      "pcSlug": "palakkad",
+      "mp": "V. K. Sreekandan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "P. Mammikutty",
+        "party": "CPI(M)",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 5701646,
+        "liab": 225000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=61"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/51%20P%20Mammikkutty%20Shoranur.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "ottapalam": {
+      "ac": 52,
+      "name": "Ottapalam",
+      "person": "K. Premkumar",
+      "party": "CPI(M)",
+      "pcName": "Palakkad",
+      "pcSlug": "palakkad",
+      "mp": "V. K. Sreekandan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. K. Premkumar",
+        "party": "CPI(M)",
+        "cases": 4,
+        "edu": "Graduate Professional",
+        "assets": 11293759,
+        "liab": 500000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=38"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/52%20Premkumar%20Ottappalam.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kongad": {
+      "ac": 53,
+      "name": "Kongad",
+      "person": "K. A. Thulasi",
+      "party": "INC",
+      "pcName": "Palakkad",
+      "pcSlug": "palakkad",
+      "mp": "V. K. Sreekandan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Santhakumari K",
+        "party": "CPI(M)",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 4130431,
+        "liab": 2504386,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=26"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/53THULASI%20TEACHER_.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "mannarkkad": {
+      "ac": 54,
+      "name": "Mannarkkad",
+      "person": "N. Samsudheen",
+      "party": "IUML",
+      "pcName": "Palakkad",
+      "pcSlug": "palakkad",
+      "mp": "V. K. Sreekandan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Advocate. N. Samsudheen",
+        "party": "IUML",
+        "cases": 3,
+        "edu": "Graduate Professional",
+        "assets": 14647583,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=729",
+        "prevAssets": 9543813,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/54%20Samsudheen%20Mannarkkad.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "malampuzha": {
+      "ac": 55,
+      "name": "Malampuzha",
+      "person": "A. Prabhakaran",
+      "party": "CPI(M)",
+      "pcName": "Palakkad",
+      "pcSlug": "palakkad",
+      "mp": "V. K. Sreekandan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "A. Prabhakaran",
+        "party": "CPI(M)",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 6067834,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=33"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/55%20K%20Prabhakaran%20Malampuzha.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "palakkad": {
+      "ac": 56,
+      "name": "Palakkad",
+      "person": "Ramesh Pisharody",
+      "party": "INC",
+      "pcName": "Palakkad",
+      "pcSlug": "palakkad",
+      "mp": "V. K. Sreekandan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Shafi Parambil",
+        "party": "INC",
+        "cases": 25,
+        "edu": "Post Graduate",
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=443",
+        "serious": true,
+        "prevAssets": 2843121,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/IMG_20260619_125042.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "tarur": {
+      "ac": 57,
+      "name": "Tarur",
+      "person": "Sumod",
+      "party": "CPI(M)",
+      "pcName": "Alathur",
+      "pcSlug": "alathur",
+      "mp": "K. Radhakrishnan",
+      "mpParty": "CPI(M)",
+      "affidavit": {
+        "person": "P.P.Sumod",
+        "party": "CPI(M)",
+        "cases": 5,
+        "edu": "Post Graduate",
+        "assets": 994497,
+        "liab": 342000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=43",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/57%20PP%20Sumod%20Tarur.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "chittur": {
+      "ac": 58,
+      "name": "Chittur",
+      "person": "Sumesh Achuthan",
+      "party": "INC",
+      "pcName": "Alathur",
+      "pcSlug": "alathur",
+      "mp": "K. Radhakrishnan",
+      "mpParty": "CPI(M)",
+      "affidavit": {
+        "person": "K. Krishnankutty",
+        "party": "JD(S)",
+        "cases": 0,
+        "edu": "8th Pass",
+        "assets": 31010907,
+        "liab": 1641031,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=69"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/58%20SUMESH%20ACHUTHAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "nenmara": {
+      "ac": 59,
+      "name": "Nenmara",
+      "person": "K. Preman",
+      "party": "CPI(M)",
+      "pcName": "Alathur",
+      "pcSlug": "alathur",
+      "mp": "K. Radhakrishnan",
+      "mpParty": "CPI(M)",
+      "affidavit": {
+        "person": "K. Babu",
+        "party": "CPI(M)",
+        "cases": 5,
+        "edu": "Graduate",
+        "assets": 4416181,
+        "liab": 90000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=10",
+        "prevAssets": 3149338,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/59%20K%20PREMAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "alathur": {
+      "ac": 60,
+      "name": "Alathur",
+      "person": "T. M. Sasi",
+      "party": "CPI(M)",
+      "pcName": "Alathur",
+      "pcSlug": "alathur",
+      "mp": "K. Radhakrishnan",
+      "mpParty": "CPI(M)",
+      "affidavit": {
+        "person": "K.D.Prasenan",
+        "party": "CPI(M)",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 25000000,
+        "liab": 31032,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=20",
+        "prevAssets": 17513018,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/60%20TM%20Sasi.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "chelakkara": {
+      "ac": 61,
+      "name": "Chelakkara",
+      "person": "U. R. Pradeep",
+      "party": "CPI(M)",
+      "pcName": "Alathur",
+      "pcSlug": "alathur",
+      "mp": "K. Radhakrishnan",
+      "mpParty": "CPI(M)",
+      "affidavit": {
+        "person": "K Radhakrishnan",
+        "party": "CPI(M)",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 3497780,
+        "liab": 491392,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=124",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/61%20U%20R%20Pradeep%20Chelakkara.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kunnamkulam": {
+      "ac": 62,
+      "name": "Kunnamkulam",
+      "person": "A. C. Moideen",
+      "party": "CPI(M)",
+      "pcName": "Alathur",
+      "pcSlug": "alathur",
+      "mp": "K. Radhakrishnan",
+      "mpParty": "CPI(M)",
+      "affidavit": {
+        "person": "A.C.Moideen",
+        "party": "CPI(M)",
+        "cases": 1,
+        "edu": "8th Pass",
+        "assets": 16517392,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=168",
+        "prevAssets": 8087469,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/62%20AC%20Moideen%20Kunnamkulam.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "guruvayur": {
+      "ac": 63,
+      "name": "Guruvayur",
+      "person": "N. K. Akbar",
+      "party": "CPI(M)",
+      "pcName": "Thrissur",
+      "pcSlug": "thrissur",
+      "mp": "Suresh Gopi",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "N.K.Akbar",
+        "party": "CPI(M)",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 4703139,
+        "liab": 504222,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=73"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/63%20NK%20Akbar%20Guruvayoor.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "manalur": {
+      "ac": 64,
+      "name": "Manalur",
+      "person": "C. Raveendranath",
+      "party": "CPI(M)",
+      "pcName": "Thrissur",
+      "pcSlug": "thrissur",
+      "mp": "Suresh Gopi",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Murali",
+        "party": "CPI(M)",
+        "cases": 0,
+        "edu": "Graduate",
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=174",
+        "prevAssets": 1765737,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/64%20PROF%20C%20RAVINDRANATH.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "wadakkanchery": {
+      "ac": 65,
+      "name": "Wadakkanchery",
+      "person": "Xavier Chittilappilly",
+      "party": "CPI(M)",
+      "pcName": "Alathur",
+      "pcSlug": "alathur",
+      "mp": "K. Radhakrishnan",
+      "mpParty": "CPI(M)",
+      "affidavit": {
+        "person": "Xavier Chittilappilly",
+        "party": "CPI(M)",
+        "cases": 10,
+        "edu": "8th Pass",
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=220"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/65%20Xavier%20Chittilappilly%20Wadakkanchery.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "ollur": {
+      "ac": 66,
+      "name": "Ollur",
+      "person": "K. Rajan",
+      "party": "CPI",
+      "pcName": "Thrissur",
+      "pcSlug": "thrissur",
+      "mp": "Suresh Gopi",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "K Rajan",
+        "party": "CPI",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 9902271,
+        "liab": 1171623,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=88",
+        "prevAssets": 9304540,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/66%20K%20Rajan%20Ollur.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "thrissur": {
+      "ac": 67,
+      "name": "Thrissur",
+      "person": "Rajan Pallan",
+      "party": "INC",
+      "pcName": "Thrissur",
+      "pcSlug": "thrissur",
+      "mp": "Suresh Gopi",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "P Balachandran",
+        "party": "CPI",
+        "cases": 14,
+        "edu": "Post Graduate",
+        "assets": 6392811,
+        "liab": 1000000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=207"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/67.RAJAN.%20J.%20PALLAN_.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "nattika": {
+      "ac": 68,
+      "name": "Nattika",
+      "person": "Geetha Gopi",
+      "party": "CPI",
+      "pcName": "Thrissur",
+      "pcSlug": "thrissur",
+      "mp": "Suresh Gopi",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "C C Mukundhan",
+        "party": "CPI",
+        "cases": 0,
+        "edu": "8th Pass",
+        "assets": 1602366,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=180"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/68%20GEETHAGOPI.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kaipamangalam": {
+      "ac": 69,
+      "name": "Kaipamangalam",
+      "person": "K. K. Valsaraj",
+      "party": "CPI",
+      "pcName": "Chalakudy",
+      "pcSlug": "chalakudy",
+      "mp": "Benny Behanan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "E T Taison Master",
+        "party": "CPI",
+        "cases": 0,
+        "edu": "Others",
+        "assets": 10160235,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=141",
+        "prevAssets": 4748512,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/69%20K%20K%20VALSARAJ.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "irinjalakuda": {
+      "ac": 70,
+      "name": "Irinjalakuda",
+      "person": "Thomas Unniyadan",
+      "party": "KC",
+      "pcName": "Thrissur",
+      "pcSlug": "thrissur",
+      "mp": "Suresh Gopi",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "R Bindu",
+        "party": "CPI(M)",
+        "cases": 0,
+        "edu": "Doctorate",
+        "assets": 12224783,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=139"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/70%20THOMAS%20UNNIYADAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "puthukkad": {
+      "ac": 71,
+      "name": "Puthukkad",
+      "person": "K. K. Ramachandran",
+      "party": "CPI(M)",
+      "pcName": "Thrissur",
+      "pcSlug": "thrissur",
+      "mp": "Suresh Gopi",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "K.K. Ramachandran",
+        "party": "CPI(M)",
+        "cases": 4,
+        "edu": "10th Pass",
+        "assets": 5982989,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=196",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/71%20KK%20Ramachandran%20Pudukkad.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "chalakudy": {
+      "ac": 72,
+      "name": "Chalakudy",
+      "person": "T. J. Saneesh Kumar Joseph",
+      "party": "INC",
+      "pcName": "Chalakudy",
+      "pcSlug": "chalakudy",
+      "mp": "Benny Behanan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Saneeshkumar Joseph",
+        "party": "INC",
+        "cases": 10,
+        "edu": "Graduate",
+        "assets": 28199852,
+        "liab": 5186200,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=257"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/72%20Saneeshkumar%20Joseph%20Chalakkudy.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kodungallur": {
+      "ac": 73,
+      "name": "Kodungallur",
+      "person": "O. J. Janeesh",
+      "party": "INC",
+      "pcName": "Chalakudy",
+      "pcSlug": "chalakudy",
+      "mp": "Benny Behanan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. V. R. Sunilkumar",
+        "party": "CPI",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 24275312,
+        "liab": 142900,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=151",
+        "prevAssets": 21008295,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/73%20O%20J%20JANEESH.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "perumbavoor": {
+      "ac": 74,
+      "name": "Perumbavoor",
+      "person": "Manoj Moothedan",
+      "party": "INC",
+      "pcName": "Chalakudy",
+      "pcSlug": "chalakudy",
+      "mp": "Benny Behanan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv Eldose P Kunnapillil",
+        "party": "INC",
+        "cases": 3,
+        "edu": "Post Graduate",
+        "assets": 15254414,
+        "liab": 1653000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=98",
+        "prevAssets": 10939500,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/74%20MANOJ%20MOOTHEDAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "angamaly": {
+      "ac": 75,
+      "name": "Angamaly",
+      "person": "Roji M. John",
+      "party": "INC",
+      "pcName": "Chalakudy",
+      "pcSlug": "chalakudy",
+      "mp": "Benny Behanan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Roji M John",
+        "party": "INC",
+        "cases": 5,
+        "edu": "Post Graduate",
+        "assets": 17697270,
+        "liab": 1994000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=239",
+        "prevAssets": 13214613,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/75%20Roji%20M%20John%20Angamaly.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "aluva": {
+      "ac": 76,
+      "name": "Aluva",
+      "person": "Anwar Sadath",
+      "party": "INC",
+      "pcName": "Chalakudy",
+      "pcSlug": "chalakudy",
+      "mp": "Benny Behanan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Anwar Sadath",
+        "party": "INC",
+        "cases": 18,
+        "edu": "10th Pass",
+        "assets": 6257578,
+        "liab": 4011400,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=111",
+        "serious": true,
+        "prevAssets": 3187962,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/76%20Anwar%20Sadath%20Aluva.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kalamassery": {
+      "ac": 77,
+      "name": "Kalamassery",
+      "person": "V. E. Abdul Gafoor",
+      "party": "IUML",
+      "pcName": "Ernakulam",
+      "pcSlug": "ernakulam",
+      "mp": "Hibi Eden",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "P. Rajeeve",
+        "party": "CPI(M)",
+        "cases": 3,
+        "edu": "Graduate Professional",
+        "assets": 53349321,
+        "liab": 1343496,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=142"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/77%20V%20E%20ABDUL%20GAFOOR.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "paravur": {
+      "ac": 78,
+      "name": "Paravur",
+      "person": "V. D. Satheesan",
+      "party": "INC",
+      "pcName": "Ernakulam",
+      "pcSlug": "ernakulam",
+      "mp": "Hibi Eden",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "V.D. Satheesan",
+        "party": "INC",
+        "cases": 7,
+        "edu": "Graduate Professional",
+        "assets": 66912677,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=40",
+        "prevAssets": 43107964,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/78%20VD%20Satheesan%20Paravur.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "vypin": {
+      "ac": 79,
+      "name": "Vypin",
+      "person": "Tony Chammany",
+      "party": "INC",
+      "pcName": "Ernakulam",
+      "pcSlug": "ernakulam",
+      "mp": "Hibi Eden",
+      "mpParty": "INC",
+      "affidavit": null,
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/79%20TONY%20CHAMMANY.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kochi": {
+      "ac": 80,
+      "name": "Kochi",
+      "person": "Mohammad Shiyas",
+      "party": "INC",
+      "pcName": "Ernakulam",
+      "pcSlug": "ernakulam",
+      "mp": "Hibi Eden",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "K.J. Maxy",
+        "party": "CPI(M)",
+        "cases": 1,
+        "edu": "8th Pass",
+        "assets": 15900255,
+        "liab": 1797858,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=8",
+        "prevAssets": 9395514,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/80%20MOHAMMED%20SHIYAS.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "thrippunithura": {
+      "ac": 81,
+      "name": "Thrippunithura",
+      "person": "Deepak Joy",
+      "party": "INC",
+      "pcName": "Ernakulam",
+      "pcSlug": "ernakulam",
+      "mp": "Hibi Eden",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "K. Babu",
+        "party": "INC",
+        "cases": 12,
+        "edu": "Graduate",
+        "assets": 21474880,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=524"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/81%20DEEPAK%20JOY.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "ernakulam": {
+      "ac": 82,
+      "name": "Ernakulam",
+      "person": "T. J. Vinod",
+      "party": "INC",
+      "pcName": "Ernakulam",
+      "pcSlug": "ernakulam",
+      "mp": "Hibi Eden",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "T. J. Vinod",
+        "party": "INC",
+        "cases": 23,
+        "edu": "12th Pass",
+        "assets": 39424866,
+        "liab": 1905750,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=281",
+        "prevAssets": 39244538,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/82%20TJ%20Vinod%20Ernakulam.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "thrikkakara": {
+      "ac": 83,
+      "name": "Thrikkakara",
+      "person": "Uma Thomas",
+      "party": "INC",
+      "pcName": "Ernakulam",
+      "pcSlug": "ernakulam",
+      "mp": "Hibi Eden",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv.P.T.Thomas",
+        "party": "INC",
+        "cases": 9,
+        "edu": "Post Graduate",
+        "assets": 14907116,
+        "liab": 5819035,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=522",
+        "prevAssets": 9831404,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/83%20UmaThomasthrikkakara-%20.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kunnathunad": {
+      "ac": 84,
+      "name": "Kunnathunad",
+      "person": "V. P. Sajeendran",
+      "party": "INC",
+      "pcName": "Chalakudy",
+      "pcSlug": "chalakudy",
+      "mp": "Benny Behanan",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. P.V.Sreenijin",
+        "party": "CPI(M)",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 153652638,
+        "liab": 39919248,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=169"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/84%20V%20P%20SAJEENDRAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "piravom": {
+      "ac": 85,
+      "name": "Piravom",
+      "person": "Anoop Jacob",
+      "party": "KC(J)",
+      "pcName": "Kottayam",
+      "pcSlug": "kottayam",
+      "mp": "Francis George",
+      "mpParty": "Kerala Congress",
+      "affidavit": {
+        "person": "Anoop Jacob",
+        "party": "Kerala Congress (Jacob)",
+        "cases": 8,
+        "edu": "Graduate Professional",
+        "assets": 187289677,
+        "liab": 1200000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=60",
+        "prevAssets": 97500435,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/85%20anoop%20jacob.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "muvattupuzha": {
+      "ac": 86,
+      "name": "Muvattupuzha",
+      "person": "Mathew Kuzhalnadan",
+      "party": "INC",
+      "pcName": "Idukki",
+      "pcSlug": "idukki",
+      "mp": "Dean Kuriakose",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Dr. Mathew Kuzhalnadan",
+        "party": "INC",
+        "cases": 3,
+        "edu": "Doctorate",
+        "assets": 347702751,
+        "liab": 3351076,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=419",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/86%20Mathew%20Kuzhalnadan%20Muvattupuzha.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kothamangalam": {
+      "ac": 87,
+      "name": "Kothamangalam",
+      "person": "Shibu Thekkumpuram",
+      "party": "KEC",
+      "pcName": "Idukki",
+      "pcSlug": "idukki",
+      "mp": "Dean Kuriakose",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Antony John",
+        "party": "CPI(M)",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 14083623,
+        "liab": 2865705,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=29",
+        "prevAssets": 381300,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/87%20SHIBU%20THECKUMPURAM.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "devikulam": {
+      "ac": 88,
+      "name": "Devikulam",
+      "person": "F Raja",
+      "party": "INC",
+      "pcName": "Idukki",
+      "pcSlug": "idukki",
+      "mp": "Dean Kuriakose",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. A. Raja",
+        "party": "CPI(M)",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 3315231,
+        "liab": 95697,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=130"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/88%20F%20RAJA.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "udumbanchola": {
+      "ac": 89,
+      "name": "Udumbanchola",
+      "person": "Senapathy Venu",
+      "party": "INC",
+      "pcName": "Idukki",
+      "pcSlug": "idukki",
+      "mp": "Dean Kuriakose",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "M. M. Mani",
+        "party": "CPI(M)",
+        "cases": 1,
+        "edu": "5th Pass",
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=211",
+        "serious": true,
+        "prevAssets": 29138949,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/89%20SENAPATHY%20VENU.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "thodupuzha": {
+      "ac": 90,
+      "name": "Thodupuzha",
+      "person": "Apu John Joseph",
+      "party": "KC",
+      "pcName": "Idukki",
+      "pcSlug": "idukki",
+      "mp": "Dean Kuriakose",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "P J Joseph",
+        "party": "Kerala Congress",
+        "cases": 2,
+        "edu": "Post Graduate",
+        "assets": 42633559,
+        "liab": 771282,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=992",
+        "prevAssets": 36612813,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/john%20joseph.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "idukki": {
+      "ac": 91,
+      "name": "Idukki",
+      "person": "Roy K Paulose",
+      "party": "INC",
+      "pcName": "Idukki",
+      "pcSlug": "idukki",
+      "mp": "Dean Kuriakose",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Roshy Augustine",
+        "party": "Kerala Congress (M)",
+        "cases": 3,
+        "edu": "Graduate",
+        "assets": 24784164,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=686",
+        "prevAssets": 23334120,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/91%20ROY%20K%20PAULOSE.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "peerumade": {
+      "ac": 92,
+      "name": "Peerumade",
+      "person": "Cyriac Thomas",
+      "party": "INC",
+      "pcName": "Idukki",
+      "pcSlug": "idukki",
+      "mp": "Dean Kuriakose",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Vazhoor Soman",
+        "party": "CPI",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 6928600,
+        "liab": 205000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=460"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/92%20CYRIAC%20THOMAS.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "pala": {
+      "ac": 93,
+      "name": "Pala",
+      "person": "Mani C. Kappan",
+      "party": "DCK",
+      "pcName": "Kottayam",
+      "pcSlug": "kottayam",
+      "mp": "Francis George",
+      "mpParty": "Kerala Congress",
+      "affidavit": {
+        "person": "Mani C Kappen",
+        "party": "IND",
+        "cases": 12,
+        "edu": "12th Pass",
+        "assets": 279330624,
+        "liab": 49564402,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=59",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/93%20Mani%20C%20Kappen%20Pala.jpeg.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kaduthuruthy": {
+      "ac": 94,
+      "name": "Kaduthuruthy",
+      "person": "Mons Joseph",
+      "party": "KEC",
+      "pcName": "Kottayam",
+      "pcSlug": "kottayam",
+      "mp": "Francis George",
+      "mpParty": "Kerala Congress",
+      "affidavit": {
+        "person": "Adv. Mons Joseph",
+        "party": "Kerala Congress",
+        "cases": 2,
+        "edu": "Graduate Professional",
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=700",
+        "prevAssets": 13783000,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/94%20Mons%20Joseph%20Kaduthuruthy.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "vaikom": {
+      "ac": 95,
+      "name": "Vaikom",
+      "person": "K. Binimon",
+      "party": "INC",
+      "pcName": "Kottayam",
+      "pcSlug": "kottayam",
+      "mp": "Francis George",
+      "mpParty": "Kerala Congress",
+      "affidavit": {
+        "person": "C.K Asha",
+        "party": "CPI",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 5699025,
+        "liab": 2264400,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=109",
+        "prevAssets": 2750726,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/95K%20BINIMON.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "ettumanoor": {
+      "ac": 96,
+      "name": "Ettumanoor",
+      "person": "Nattakom Suresh",
+      "party": "INC",
+      "pcName": "Kottayam",
+      "pcSlug": "kottayam",
+      "mp": "Francis George",
+      "mpParty": "Kerala Congress",
+      "affidavit": {
+        "person": "V N Vasavan",
+        "party": "CPI(M)",
+        "cases": 1,
+        "edu": "10th Pass",
+        "assets": 9463784,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=287"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/96-NATTAKOM%20SURESH.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kottayam": {
+      "ac": 97,
+      "name": "Kottayam",
+      "person": "Thiruvanchoor Radhakrishnan",
+      "party": "INC",
+      "pcName": "Kottayam",
+      "pcSlug": "kottayam",
+      "mp": "Francis George",
+      "mpParty": "Kerala Congress",
+      "affidavit": {
+        "person": "Thiruvanchoor Radhakrishnan",
+        "party": "INC",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 24060184,
+        "liab": 160000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=790",
+        "prevAssets": 15929499,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/97%20Thiruvanchoor%20Radhakrishnan%20Kottayam.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "puthuppally": {
+      "ac": 98,
+      "name": "Puthuppally",
+      "person": "Chandy Oommen",
+      "party": "INC",
+      "pcName": "Kottayam",
+      "pcSlug": "kottayam",
+      "mp": "Francis George",
+      "mpParty": "Kerala Congress",
+      "affidavit": {
+        "person": "Oommen Chandy",
+        "party": "INC",
+        "cases": 4,
+        "edu": "Graduate Professional",
+        "assets": 45537826,
+        "liab": 3149529,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=100",
+        "serious": true,
+        "prevAssets": 12416711,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/98%20Chandy%20Ommen%20Puthupally.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "changanassery": {
+      "ac": 99,
+      "name": "Changanassery",
+      "person": "Vinu Job Kuzhimannil",
+      "party": "KEC",
+      "pcName": "Mavelikara",
+      "pcSlug": "mavelikara",
+      "mp": "Kodikkunnil Suresh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. Job Maichil",
+        "party": "Kerala Congress (M)",
+        "cases": 3,
+        "edu": "Graduate Professional",
+        "assets": 11247336,
+        "liab": 2525000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=260"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/99%20VINU%20JOB%20KUZHIMANNIL.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kanjirappally": {
+      "ac": 100,
+      "name": "Kanjirappally",
+      "person": "Rony K Baby",
+      "party": "INC",
+      "pcName": "Pathanamthitta",
+      "pcSlug": "pathanamthitta",
+      "mp": "Anto Antony",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Dr.N.Jayaraj",
+        "party": "Kerala Congress (M)",
+        "cases": 0,
+        "edu": "Doctorate",
+        "assets": 26831036,
+        "liab": 1785600,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=312",
+        "prevAssets": 17896729,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/100%20RONY%20K%20BABY.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "poonjar": {
+      "ac": 101,
+      "name": "Poonjar",
+      "person": "Sebastian M. J.",
+      "party": "INC",
+      "pcName": "Pathanamthitta",
+      "pcSlug": "pathanamthitta",
+      "mp": "Anto Antony",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. Sebastian Kulathunkal",
+        "party": "Kerala Congress (M)",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 82945618,
+        "liab": 17244467,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=195"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/101%20SEBASTIAN%20MJ.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "aroor": {
+      "ac": 102,
+      "name": "Aroor",
+      "person": "Shanimol Osman",
+      "party": "INC",
+      "pcName": "Alappuzha",
+      "pcSlug": "alappuzha",
+      "mp": "K. C. Venugopal",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Daleema",
+        "party": "CPI(M)",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 10209000,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=65"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/102%20SHANIMOL%20OSMAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "cherthala": {
+      "ac": 103,
+      "name": "Cherthala",
+      "person": "P. Prasad",
+      "party": "CPI",
+      "pcName": "Alappuzha",
+      "pcSlug": "alappuzha",
+      "mp": "K. C. Venugopal",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "P Prasad",
+        "party": "CPI",
+        "cases": 2,
+        "edu": "Graduate",
+        "assets": 1418689,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=326"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/103%20Prasad%20Cherthala.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "alappuzha": {
+      "ac": 104,
+      "name": "Alappuzha",
+      "person": "A.D.Thomas",
+      "party": "INC",
+      "pcName": "Alappuzha",
+      "pcSlug": "alappuzha",
+      "mp": "K. C. Venugopal",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "P.P Chitharanjan",
+        "party": "CPI(M)",
+        "cases": 8,
+        "edu": "10th Pass",
+        "assets": 9753406,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=19"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/104%20AD%20Thomas.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "ambalappuzha": {
+      "ac": 105,
+      "name": "Ambalappuzha",
+      "person": "G. Sudhakaran",
+      "party": "IND",
+      "pcName": "Alappuzha",
+      "pcSlug": "alappuzha",
+      "mp": "K. C. Venugopal",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "H.Salam",
+        "party": "CPI(M)",
+        "cases": 7,
+        "edu": "12th Pass",
+        "assets": 4030336,
+        "liab": 120736,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=64"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/105%20G%20SUDHAKARAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kuttanad": {
+      "ac": 106,
+      "name": "Kuttanad",
+      "person": "Reji Cheriyan",
+      "party": "KC",
+      "pcName": "Mavelikara",
+      "pcSlug": "mavelikara",
+      "mp": "Kodikkunnil Suresh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Thomas K Thomas",
+        "party": "NCP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 42812019,
+        "liab": 2508333,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=171"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/106%20REJI%20CHERIYAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "haripad": {
+      "ac": 107,
+      "name": "Haripad",
+      "person": "Ramesh Chennithala",
+      "party": "INC",
+      "pcName": "Alappuzha",
+      "pcSlug": "alappuzha",
+      "mp": "K. C. Venugopal",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ramesh Chennithala",
+        "party": "INC",
+        "cases": 7,
+        "edu": "Graduate",
+        "assets": 35423745,
+        "liab": 20424034,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=75",
+        "serious": true,
+        "prevAssets": 35320475,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/107%20Ramesh%20Chennithala%20Harippad.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kayamkulam": {
+      "ac": 108,
+      "name": "Kayamkulam",
+      "person": "M. Liju",
+      "party": "INC",
+      "pcName": "Alappuzha",
+      "pcSlug": "alappuzha",
+      "mp": "K. C. Venugopal",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. U. Prathibha",
+        "party": "CPI(M)",
+        "cases": 4,
+        "edu": "Graduate Professional",
+        "assets": 4957316,
+        "liab": 2492505,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=333",
+        "serious": true,
+        "prevAssets": 1550695,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/108%20M%20LIJU.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "mavelikara": {
+      "ac": 109,
+      "name": "Mavelikara",
+      "person": "M. S. Arun Kumar",
+      "party": "CPI(M)",
+      "pcName": "Mavelikara",
+      "pcSlug": "mavelikara",
+      "mp": "Kodikkunnil Suresh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Arun Kumar",
+        "party": "CPI(M)",
+        "cases": 5,
+        "edu": "Graduate",
+        "assets": 1256500,
+        "liab": 307021,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=416",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/109%20MS%20Arunkumar%20Mavelikkara.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "chengannur": {
+      "ac": 110,
+      "name": "Chengannur",
+      "person": "Saji Cherian",
+      "party": "CPI(M)",
+      "pcName": "Mavelikara",
+      "pcSlug": "mavelikara",
+      "mp": "Kodikkunnil Suresh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Saji Cherian",
+        "party": "CPI(M)",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 6810153,
+        "liab": 293369,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=53"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/110%20Saji%20Cheriyan%20Chenganoor.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "thiruvalla": {
+      "ac": 111,
+      "name": "Thiruvalla",
+      "person": "Varghese Mammen",
+      "party": "KC",
+      "pcName": "Pathanamthitta",
+      "pcSlug": "pathanamthitta",
+      "mp": "Anto Antony",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. Mathew T Thomas",
+        "party": "JD(S)",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 24956232,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=508",
+        "prevAssets": 11549368,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/111%20VARGHESE%20MAMMEN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "ranni": {
+      "ac": 112,
+      "name": "Ranni",
+      "person": "Pazhakulam Madhu",
+      "party": "INC",
+      "pcName": "Pathanamthitta",
+      "pcSlug": "pathanamthitta",
+      "mp": "Anto Antony",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. Pramod Narayan",
+        "party": "Kerala Congress (M)",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=489"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/112%20PAZHAKULAM%20MADHU.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "aranmula": {
+      "ac": 113,
+      "name": "Aranmula",
+      "person": "Abin Varkey",
+      "party": "INC",
+      "pcName": "Pathanamthitta",
+      "pcSlug": "pathanamthitta",
+      "mp": "Anto Antony",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Veena George",
+        "party": "CPI(M)",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 21717808,
+        "liab": 10862823,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=16",
+        "prevAssets": 16347050,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/113%20ABIN%20VARKEY%20KODIYATTU.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "konni": {
+      "ac": 114,
+      "name": "Konni",
+      "person": "K. U. Jenish Kumar",
+      "party": "CPI(M)",
+      "pcName": "Pathanamthitta",
+      "pcSlug": "pathanamthitta",
+      "mp": "Anto Antony",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. K.U Jenish Kumar",
+        "party": "CPI(M)",
+        "cases": 7,
+        "edu": "Graduate Professional",
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=28",
+        "serious": true,
+        "prevAssets": 2123355,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/114%20k%20u%20jenish%20kumar.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "adoor": {
+      "ac": 115,
+      "name": "Adoor",
+      "person": "Adv. C. V. Santhakumar",
+      "party": "INC",
+      "pcName": "Pathanamthitta",
+      "pcSlug": "pathanamthitta",
+      "mp": "Anto Antony",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Chittayam Gopakumar",
+        "party": "CPI",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 3121897,
+        "liab": 2733810,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=224",
+        "prevAssets": 1896205,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/115%20ADVOCATE%20C%20V%20SANTHAKUMAR.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "karunagapally": {
+      "ac": 116,
+      "name": "Karunagapally",
+      "person": "C. R. Mahesh",
+      "party": "INC",
+      "pcName": "Alappuzha",
+      "pcSlug": "alappuzha",
+      "mp": "K. C. Venugopal",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "C. R Mahesh",
+        "party": "INC",
+        "cases": 9,
+        "edu": "Graduate",
+        "assets": 1910946,
+        "liab": 3056209,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=733",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/116%20CR%20Mahesh%20Karunagappally.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "chavara": {
+      "ac": 117,
+      "name": "Chavara",
+      "person": "Shibu Baby John",
+      "party": "RSP",
+      "pcName": "Kollam",
+      "pcSlug": "kollam",
+      "mp": "N. K. Premachandran",
+      "mpParty": "RSP",
+      "affidavit": {
+        "person": "Dr.Sujith Vijayanpillai",
+        "party": "IND",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=323"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/117%20SHIBU%20BABY%20JOHN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kunnathur": {
+      "ac": 118,
+      "name": "Kunnathur",
+      "person": "Ullas Kovoor",
+      "party": "RSP",
+      "pcName": "Mavelikara",
+      "pcSlug": "mavelikara",
+      "mp": "Kodikkunnil Suresh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kovoor Kunjumon",
+        "party": "IND",
+        "cases": 1,
+        "edu": "10th Pass",
+        "assets": 1128000,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=822",
+        "prevAssets": 473489,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/118.ULLAS%20KOVUR.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kottarakkara": {
+      "ac": 119,
+      "name": "Kottarakkara",
+      "person": "K. N. Balagopal",
+      "party": "CPI(M)",
+      "pcName": "Mavelikara",
+      "pcSlug": "mavelikara",
+      "mp": "Kodikkunnil Suresh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "K N Balagopal",
+        "party": "CPI(M)",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 9122865,
+        "liab": 2091961,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=56",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/119%20KN%20Balagopal%20Kottarakkara.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "pathanapuram": {
+      "ac": 120,
+      "name": "Pathanapuram",
+      "person": "Jyothi Kumar Chamakkala",
+      "party": "INC",
+      "pcName": "Mavelikara",
+      "pcSlug": "mavelikara",
+      "mp": "Kodikkunnil Suresh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "K.B. Ganesh Kumar",
+        "party": "Kerala Congress (B)",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 193800496,
+        "liab": 9837103,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=41",
+        "prevAssets": 222133032,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/120%20JYOTHI%20KUMAR%20CHAMAKKALA.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "punalur": {
+      "ac": 121,
+      "name": "Punalur",
+      "person": "C. Ajayaprasad",
+      "party": "CPI",
+      "pcName": "Kollam",
+      "pcSlug": "kollam",
+      "mp": "N. K. Premachandran",
+      "mpParty": "RSP",
+      "affidavit": {
+        "person": "P S Supal",
+        "party": "CPI",
+        "cases": 4,
+        "edu": "Graduate",
+        "assets": 9627038,
+        "liab": 650000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=479",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/121.C.%20AJAYAPRASAD.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "chadayamangalam": {
+      "ac": 122,
+      "name": "Chadayamangalam",
+      "person": "M. M. Naseer",
+      "party": "INC",
+      "pcName": "Kollam",
+      "pcSlug": "kollam",
+      "mp": "N. K. Premachandran",
+      "mpParty": "RSP",
+      "affidavit": {
+        "person": "J.Chinchurani",
+        "party": "CPI",
+        "cases": 2,
+        "edu": "10th Pass",
+        "assets": 3772000,
+        "liab": 75000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=317"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/122%20M%20M%20NASEER.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kundara": {
+      "ac": 123,
+      "name": "Kundara",
+      "person": "P. C. Vishnunadh",
+      "party": "INC",
+      "pcName": "Kollam",
+      "pcSlug": "kollam",
+      "mp": "N. K. Premachandran",
+      "mpParty": "RSP",
+      "affidavit": {
+        "person": "P.C.Vishnunadh",
+        "party": "INC",
+        "cases": 6,
+        "edu": "Graduate",
+        "assets": 5318918,
+        "liab": 480000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=372",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/123%20PC%20Vishnunadh%20Kundara.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kollam": {
+      "ac": 124,
+      "name": "Kollam",
+      "person": "Bindu Krishna",
+      "party": "INC",
+      "pcName": "Kollam",
+      "pcSlug": "kollam",
+      "mp": "N. K. Premachandran",
+      "mpParty": "RSP",
+      "affidavit": {
+        "person": "M Mukesh",
+        "party": "CPI(M)",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 142420240,
+        "liab": 82390,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=764",
+        "prevAssets": 105725918,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/124.BINDHU%20KRISHNA.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "eravipuram": {
+      "ac": 125,
+      "name": "Eravipuram",
+      "person": "Vishnu Mohan",
+      "party": "RSP",
+      "pcName": "Kollam",
+      "pcSlug": "kollam",
+      "mp": "N. K. Premachandran",
+      "mpParty": "RSP",
+      "affidavit": {
+        "person": "M. Noushad",
+        "party": "CPI(M)",
+        "cases": 4,
+        "edu": "12th Pass",
+        "assets": 5658667,
+        "liab": 1109780,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=134",
+        "prevAssets": 1728911,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/125%20VISHNU%20MOHAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "chathannoor": {
+      "ac": 126,
+      "name": "Chathannoor",
+      "person": "B. B. Gopakumar",
+      "party": "BJP",
+      "pcName": "Kollam",
+      "pcSlug": "kollam",
+      "mp": "N. K. Premachandran",
+      "mpParty": "RSP",
+      "affidavit": {
+        "person": "G.S. Jayalal",
+        "party": "CPI",
+        "cases": 3,
+        "edu": "10th Pass",
+        "assets": 19938831,
+        "liab": 5931736,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=264",
+        "prevAssets": 16746898,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/126%20B%20B%20GOPAKUMAR.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "varkala": {
+      "ac": 127,
+      "name": "Varkala",
+      "person": "V. Joy",
+      "party": "CPI(M)",
+      "pcName": "Attingal",
+      "pcSlug": "attingal",
+      "mp": "Adoor Prakash",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. V Joy",
+        "party": "CPI(M)",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 5974083,
+        "liab": 1400000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=17",
+        "prevAssets": 4973547,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/127%20V%20Joy%20Varkala.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "attingal": {
+      "ac": 128,
+      "name": "Attingal",
+      "person": "O. S. Ambika",
+      "party": "CPI(M)",
+      "pcName": "Attingal",
+      "pcSlug": "attingal",
+      "mp": "Adoor Prakash",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "O S Ambika",
+        "party": "CPI(M)",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 11491296,
+        "liab": 300000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=115"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/128%20OS%20Ambika%20Attingal.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "chirayinkeezhu": {
+      "ac": 129,
+      "name": "Chirayinkeezhu",
+      "person": "Ramya Haridas",
+      "party": "INC",
+      "pcName": "Attingal",
+      "pcSlug": "attingal",
+      "mp": "Adoor Prakash",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "V. Sasi",
+        "party": "CPI",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 6155120,
+        "liab": 1027452,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=128",
+        "prevAssets": 4961854,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/129%20Ramya%20Haridas.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "nedumangad": {
+      "ac": 130,
+      "name": "Nedumangad",
+      "person": "G. R. Anil",
+      "party": "CPI",
+      "pcName": "Attingal",
+      "pcSlug": "attingal",
+      "mp": "Adoor Prakash",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. G. R. Anil",
+        "party": "CPI",
+        "cases": 3,
+        "edu": "Graduate Professional",
+        "assets": 12832849,
+        "liab": 1102196,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=181"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/130%20GR%20Anil%20Nedumangad.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "vamanapuram": {
+      "ac": 131,
+      "name": "Vamanapuram",
+      "person": "Sudheersha Palode",
+      "party": "INC",
+      "pcName": "Attingal",
+      "pcSlug": "attingal",
+      "mp": "Adoor Prakash",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. D. K. Murali",
+        "party": "CPI(M)",
+        "cases": 4,
+        "edu": "Graduate Professional",
+        "assets": 17762013,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=214",
+        "serious": true,
+        "prevAssets": 9811804,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/131%20MUHAMMED%20SUDHEERSHA%20S.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kazhakkoottam": {
+      "ac": 132,
+      "name": "Kazhakkoottam",
+      "person": "V. Muraleedharan",
+      "party": "BJP",
+      "pcName": "Thiruvananthapuram",
+      "pcSlug": "thiruvananthapuram",
+      "mp": "Shashi Tharoor",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kadakampally Surendran",
+        "party": "CPI(M)",
+        "cases": 13,
+        "edu": "Graduate",
+        "assets": 13167394,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=149",
+        "prevAssets": 5622332,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/132%20V%20MURALEEDHARAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "vattiyoorkavu": {
+      "ac": 133,
+      "name": "Vattiyoorkavu",
+      "person": "K. Muraleedharan",
+      "party": "INC",
+      "pcName": "Thiruvananthapuram",
+      "pcSlug": "thiruvananthapuram",
+      "mp": "Shashi Tharoor",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv.V.K.Prasanth",
+        "party": "CPI(M)",
+        "cases": 6,
+        "edu": "Graduate Professional",
+        "assets": 8728325,
+        "liab": 0,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=51"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/133%20K%20MURALEEDHARAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "thiruvananthapuram": {
+      "ac": 134,
+      "name": "Thiruvananthapuram",
+      "person": "C. P. John",
+      "party": "CMP",
+      "pcName": "Thiruvananthapuram",
+      "pcSlug": "thiruvananthapuram",
+      "mp": "Shashi Tharoor",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv.Antony Raju",
+        "party": "Janadhipathiya Kerala Congress",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 32554666,
+        "liab": 2985000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=47",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/134%20C%20P%20JOHN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "nemom": {
+      "ac": 135,
+      "name": "Nemom",
+      "person": "Rajeev Chandrasekhar",
+      "party": "BJP",
+      "pcName": "Thiruvananthapuram",
+      "pcSlug": "thiruvananthapuram",
+      "mp": "Shashi Tharoor",
+      "mpParty": "INC",
+      "affidavit": null,
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/135%20RAJEEV%20CHANDRASEKHAR.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "aruvikkara": {
+      "ac": 136,
+      "name": "Aruvikkara",
+      "person": "G. Steephen",
+      "party": "CPI(M)",
+      "pcName": "Attingal",
+      "pcSlug": "attingal",
+      "mp": "Adoor Prakash",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. G. Steephen",
+        "party": "CPI(M)",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=244"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/136%20G%20Stephen%20Aruvikkara.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "parassala": {
+      "ac": 137,
+      "name": "Parassala",
+      "person": "C. K. Hareendran",
+      "party": "CPI(M)",
+      "pcName": "Thiruvananthapuram",
+      "pcSlug": "thiruvananthapuram",
+      "mp": "Shashi Tharoor",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "C.K.Hareendran",
+        "party": "CPI(M)",
+        "cases": 3,
+        "edu": "12th Pass",
+        "assets": 2736592,
+        "liab": 2661487,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=187"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/137%20CK%20Hareendran%20Parassala.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kattakkada": {
+      "ac": 138,
+      "name": "Kattakkada",
+      "person": "M. R. Baiju",
+      "party": "INC",
+      "pcName": "Attingal",
+      "pcSlug": "attingal",
+      "mp": "Adoor Prakash",
+      "mpParty": "INC",
+      "affidavit": null,
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/138%20M%20R%20BAIJU.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kovalam": {
+      "ac": 139,
+      "name": "Kovalam",
+      "person": "M. Vincent",
+      "party": "INC",
+      "pcName": "Thiruvananthapuram",
+      "pcSlug": "thiruvananthapuram",
+      "mp": "Shashi Tharoor",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adv. M. Vincent",
+        "party": "INC",
+        "cases": 8,
+        "edu": "Graduate Professional",
+        "assets": 2145924,
+        "liab": 3984810,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=83",
+        "serious": true,
+        "prevAssets": 1348011,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/139%20M%20Vincent%20Kovalam.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "neyyattinkara": {
+      "ac": 140,
+      "name": "Neyyattinkara",
+      "person": "N. Sakthan",
+      "party": "INC",
+      "pcName": "Thiruvananthapuram",
+      "pcSlug": "thiruvananthapuram",
+      "mp": "Shashi Tharoor",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "K. Ansalan",
+        "party": "CPI(M)",
+        "cases": 3,
+        "edu": "12th Pass",
+        "assets": 5218752,
+        "liab": 1767000,
+        "url": "https://myneta.info/Kerala2021/candidate.php?candidate_id=185",
+        "prevAssets": 1206159,
+        "prevElection": "kerala2016"
+      },
+      "photo": {
+        "url": "https://www.niyamasabha.org/pics/members-16kla/140%20N%20SHAKTHAN.jpg",
+        "page": "https://www.niyamasabha.org/codes/members.htm",
+        "licence": "Official Kerala Legislative Assembly (16th KLA)",
+        "author": "Kerala Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    }
+  }
+}

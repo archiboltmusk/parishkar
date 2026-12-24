@@ -1,1 +1,3220 @@
-{"state":"Telangana","slug":"telangana","checked":"2026-12-24","sources":{"seats":"places/in/telangana.geojson","affidavits":"https://myneta.info/Telangana2023/index.php?action=show_winners&sort=default","affidavitsChecked":"2026-12-24","officialList":"https://en.wikipedia.org/wiki/Telangana_Legislative_Assembly"},"counts":{"total":118,"affidavit":118,"serious":57,"unmatched":0},"seats":{"sirpur":{"ac":1,"name":"Sirpur","person":"Palvai Harish Babu","party":"BJP","pcName":"Adilabad","pcSlug":"adilabad","mp":"Godam Nagesh","mpParty":"BJP","affidavit":{"person":"Dr.Palvai Harish Babu","party":"BJP","cases":9,"edu":"Post Graduate","assets":41950000,"liab":1600000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=312","serious":true}},"chennur":{"ac":2,"name":"Chennur","person":"Gaddam Vivek Venkatswamy","party":"INC","pcName":"Peddapalle","pcSlug":"peddapalle","mp":"Vamsi Krishna Gaddam","mpParty":"INC","affidavit":{"person":"Gaddam Vivekanand","party":"INC","cases":5,"edu":"Graduate Professional","assets":6066786871,"liab":415487569,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=56","serious":true}},"bellampalli":{"ac":3,"name":"Bellampalli","person":"Gaddam Vinod","party":"INC","pcName":"Peddapalle","pcSlug":"peddapalle","mp":"Vamsi Krishna Gaddam","mpParty":"INC","affidavit":{"person":"Gaddam Vinod","party":"INC","cases":4,"edu":"Graduate","assets":1971278877,"liab":66032715,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=358","serious":true}},"mancherial":{"ac":4,"name":"Mancherial","person":"Kokkirala Premsagar Rao","party":"INC","pcName":"Peddapalle","pcSlug":"peddapalle","mp":"Vamsi Krishna Gaddam","mpParty":"INC","affidavit":{"person":"Kokkirala Premsagar Rao","party":"INC","cases":40,"edu":"Graduate","assets":547372722,"liab":94134326,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=190","serious":true}},"asifabad":{"ac":5,"name":"Asifabad","person":"Kova Laxmi","party":"BRS","pcName":"Adilabad","pcSlug":"adilabad","mp":"Godam Nagesh","mpParty":"BJP","affidavit":{"person":"Kova Laxmi","party":"BRS","cases":0,"edu":"Literate","assets":23335153,"liab":1400000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=19"}},"khanapur":{"ac":6,"name":"Khanapur","person":"Vedma Bhojju","party":"INC","pcName":"Adilabad","pcSlug":"adilabad","mp":"Godam Nagesh","mpParty":"BJP","affidavit":{"person":"Vedma Bhojju","party":"INC","cases":52,"edu":"Post Graduate","assets":2430000,"liab":2190386,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=135","serious":true}},"adilabad":{"ac":7,"name":"Adilabad","person":"Payal Shanker","party":"BJP","pcName":"Adilabad","pcSlug":"adilabad","mp":"Godam Nagesh","mpParty":"BJP","affidavit":{"person":"Payal Shanker","party":"BJP","cases":11,"edu":"Graduate","assets":75007453,"liab":28019017,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=5","serious":true}},"boath":{"ac":8,"name":"Boath","person":"Anil Jadhav","party":"BRS","pcName":"Adilabad","pcSlug":"adilabad","mp":"Godam Nagesh","mpParty":"BJP","affidavit":{"person":"Anil Jadhav","party":"BRS","cases":0,"edu":"Graduate","assets":19318616,"liab":2849360,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=43"}},"nirmal":{"ac":9,"name":"Nirmal","person":"Alleti Maheshwar Reddy","party":"BJP","pcName":"Adilabad","pcSlug":"adilabad","mp":"Godam Nagesh","mpParty":"BJP","affidavit":{"person":"Alleti Maheshwar Reddy","party":"BJP","cases":8,"edu":"Graduate","assets":328429532,"liab":66515930,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=246","serious":true}},"mudhole":{"ac":10,"name":"Mudhole","person":"Pawar Ramarao Patel","party":"BJP","pcName":"Adilabad","pcSlug":"adilabad","mp":"Godam Nagesh","mpParty":"BJP","affidavit":{"person":"Ram Rao Pawar","party":"BJP","cases":2,"edu":"Graduate","assets":277925792,"liab":0,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=206","serious":true}},"armur":{"ac":11,"name":"Armur","person":"Paidi Rakesh Reddy","party":"BJP","pcName":"Nizamabad","pcSlug":"nizamabad","mp":"Dharmapuri Arvind","mpParty":"BJP","affidavit":{"person":"Paidi Rakesh Reddy","party":"BJP","cases":1,"edu":"5th Pass","assets":212897377,"liab":82442418,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=17","serious":true}},"bodhan":{"ac":12,"name":"Bodhan","person":"Podduturi Sudarshan Reddy","party":"INC","pcName":"Nizamabad","pcSlug":"nizamabad","mp":"Dharmapuri Arvind","mpParty":"BJP","affidavit":{"person":"P. Sudarshan Reddy","party":"INC","cases":0,"edu":"12th Pass","url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=48"}},"jukkal":{"ac":13,"name":"Jukkal","person":"Thota Laxmi Kantha Rao","party":"INC","pcName":"Zahirabad","pcSlug":"zahirabad","mp":"Suresh Shetkar","mpParty":"INC","affidavit":{"person":"Laxmi Kantha Rao Thota","party":"INC","cases":2,"edu":"Post Graduate","assets":81129574,"liab":20450166,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=114","serious":true}},"banswada":{"ac":14,"name":"Banswada","person":"Pocharam Srinivas Reddy","party":"INC","pcName":"Zahirabad","pcSlug":"zahirabad","mp":"Suresh Shetkar","mpParty":"INC","affidavit":{"person":"Srinivas Reddy Parige (Pocharam)","party":"BRS","cases":0,"edu":"12th Pass","assets":42004690,"liab":0,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=29","prevAssets":49467608,"prevElection":"telangana2018"}},"yellareddy":{"ac":15,"name":"Yellareddy","person":"K. Madan Mohan Rao","party":"INC","pcName":"Zahirabad","pcSlug":"zahirabad","mp":"Suresh Shetkar","mpParty":"INC","affidavit":{"person":"Madan Mohan Rao. K","party":"INC","cases":2,"edu":"Post Graduate","assets":726527339,"liab":91686436,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=353","serious":true}},"kamareddy":{"ac":16,"name":"Kamareddy","person":"K. V. Ramana Reddy","party":"BJP","pcName":"Zahirabad","pcSlug":"zahirabad","mp":"Suresh Shetkar","mpParty":"INC","affidavit":{"person":"Katipally Venkata Ramana Reddy","party":"BJP","cases":11,"edu":"12th Pass","assets":497135869,"liab":5828615,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=119","serious":true}},"nizamabad-urban":{"ac":17,"name":"Nizamabad Urban)","person":"Dhanpal Suryanarayana Gupta","party":"BJP","pcName":"Nizamabad","pcSlug":"nizamabad","mp":"Dharmapuri Arvind","mpParty":"BJP","affidavit":{"person":"Dhanpal Suryanarayana","party":"BJP","cases":0,"edu":"Graduate","assets":272573559,"liab":98080175,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=252"}},"nizamabad-rural":{"ac":18,"name":"Nizamabad Rural","person":"Rekulapally Bhoopathi Reddy","party":"INC","pcName":"Nizamabad","pcSlug":"nizamabad","mp":"Dharmapuri Arvind","mpParty":"BJP","affidavit":{"person":"Bhoopathi Reddy Rekulapally","party":"INC","cases":2,"edu":"Post Graduate","assets":599412300,"liab":14790316,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=248","serious":true}},"balkonda":{"ac":19,"name":"Balkonda","person":"Vemula Prashanth Reddy","party":"BRS","pcName":"Nizamabad","pcSlug":"nizamabad","mp":"Dharmapuri Arvind","mpParty":"BJP","affidavit":{"person":"Prashanth Reddy Vemula","party":"BRS","cases":1,"edu":"Graduate Professional","assets":347676992,"liab":34393873,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=26","prevAssets":102420909,"prevElection":"telangana2018"}},"koratla":{"ac":20,"name":"Koratla","person":"Kalvakuntla Sanjay","party":"BRS","pcName":"Nizamabad","pcSlug":"nizamabad","mp":"Dharmapuri Arvind","mpParty":"BJP","affidavit":{"person":"Kalvakuntla Sanjay","party":"BRS","cases":0,"edu":"Post Graduate","assets":624198700,"liab":34892956,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=152"}},"jagtial":{"ac":21,"name":"Jagtial","person":"M. Sanjay Kumar","party":"INC","pcName":"Nizamabad","pcSlug":"nizamabad","mp":"Dharmapuri Arvind","mpParty":"BJP","affidavit":{"person":"Dr. Sanjay","party":"BRS","cases":0,"edu":"Post Graduate","assets":156695489,"liab":11616066,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=103","prevAssets":124323194,"prevElection":"telangana2018"}},"dharmapuri":{"ac":22,"name":"Dharmapuri","person":"Adluri Laxman Kumar","party":"INC","pcName":"Peddapalle","pcSlug":"peddapalle","mp":"Vamsi Krishna Gaddam","mpParty":"INC","affidavit":{"person":"Adluri Laxman Kumar","party":"INC","cases":13,"edu":"Others","assets":11871800,"liab":0,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=71"}},"ramagundam":{"ac":23,"name":"Ramagundam","person":"Makkan Singh Raj Thakur","party":"INC","pcName":"Peddapalle","pcSlug":"peddapalle","mp":"Vamsi Krishna Gaddam","mpParty":"INC","affidavit":{"person":"Makkan Singh Raj Thakur","party":"INC","cases":1,"edu":"12th Pass","assets":45138190,"liab":15270000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=281"}},"manthani":{"ac":24,"name":"Manthani","person":"Duddilla Sridhar Babu","party":"INC","pcName":"Peddapalle","pcSlug":"peddapalle","mp":"Vamsi Krishna Gaddam","mpParty":"INC","affidavit":{"person":"Duddilla Sridhar Babu","party":"INC","cases":5,"edu":"Post Graduate","assets":69154839,"liab":17904192,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=193","serious":true,"prevAssets":47849052,"prevElection":"telangana2018"}},"peddapalle":{"ac":25,"name":"Peddapalle","person":"Chinthakunta Vijaya Ramana Rao","party":"INC","pcName":"Peddapalle","pcSlug":"peddapalle","mp":"Vamsi Krishna Gaddam","mpParty":"INC","affidavit":{"person":"Chinthakunta Vijaya Ramana Rao","party":"INC","cases":12,"edu":"12th Pass","url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=269","serious":true}},"karimnagar":{"ac":26,"name":"Karimnagar","person":"Gangula Kamalakar","party":"BRS","pcName":"Karimnagar","pcSlug":"karimnagar","mp":"Bandi Sanjay Kumar","mpParty":"BJP","affidavit":{"person":"Gangula Kamalakar","party":"BRS","cases":10,"edu":"Graduate Professional","assets":350809467,"liab":5064327,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=121","serious":true,"prevAssets":295596401,"prevElection":"telangana2018"}},"choppadandi":{"ac":27,"name":"Choppadandi","person":"Medipally Sathyam","party":"INC","pcName":"Karimnagar","pcSlug":"karimnagar","mp":"Bandi Sanjay Kumar","mpParty":"BJP","affidavit":{"person":"Medipally Sathyam","party":"INC","cases":18,"edu":"Doctorate","assets":30030957,"liab":4062000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=62","serious":true}},"vemulawada":{"ac":28,"name":"Vemulawada","person":"Aadi Srinivas","party":"INC","pcName":"Karimnagar","pcSlug":"karimnagar","mp":"Bandi Sanjay Kumar","mpParty":"BJP","affidavit":{"person":"Aadi Srinivas","party":"INC","cases":0,"edu":"Others","assets":38847701,"liab":1766212,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=326"}},"sircilla":{"ac":29,"name":"Sircilla","person":"K. T. Rama Rao","party":"BRS","pcName":"Karimnagar","pcSlug":"karimnagar","mp":"Bandi Sanjay Kumar","mpParty":"BJP","affidavit":{"person":"Kalvakuntla Taraka Rama Rao","party":"BRS","cases":7,"edu":"Post Graduate","assets":533173961,"liab":119980331,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=309","serious":true,"prevAssets":418294428,"prevElection":"telangana2018"}},"manakondur":{"ac":30,"name":"Manakondur","person":"Kavvampally Satyanarayana","party":"INC","pcName":"Karimnagar","pcSlug":"karimnagar","mp":"Bandi Sanjay Kumar","mpParty":"BJP","affidavit":{"person":"Dr. Kavvampally Satyanarayana","party":"INC","cases":7,"edu":"Graduate Professional","url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=187","serious":true}},"huzurabad":{"ac":31,"name":"Huzurabad","person":"Padi Kaushik Reddy","party":"BRS","pcName":"Karimnagar","pcSlug":"karimnagar","mp":"Bandi Sanjay Kumar","mpParty":"BJP","affidavit":{"person":"Kaushik Reddy Padi","party":"BRS","cases":4,"edu":"Graduate","assets":517600000,"liab":35000000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=91","serious":true}},"husnabad":{"ac":32,"name":"Husnabad","person":"Ponnam Prabhakar","party":"INC","pcName":"Karimnagar","pcSlug":"karimnagar","mp":"Bandi Sanjay Kumar","mpParty":"BJP","affidavit":{"person":"Ponnam Prabhakar","party":"INC","cases":7,"edu":"Post Graduate","assets":118331467,"liab":7500000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=89"}},"siddipet":{"ac":33,"name":"Siddipet","person":"T. Harish Rao","party":"BRS","pcName":"Medak","pcSlug":"medak","mp":"Raghunandan Rao","mpParty":"BJP","affidavit":{"person":"Thanneeru Harish Rao","party":"BRS","cases":5,"edu":"Graduate","assets":242906736,"liab":115001122,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=304","serious":true,"prevAssets":114483799,"prevElection":"telangana2018"}},"medak":{"ac":34,"name":"Medak","person":"Mynampally Rohith","party":"INC","pcName":"Medak","pcSlug":"medak","mp":"Raghunandan Rao","mpParty":"BJP","affidavit":{"person":"Mynampally Rohith","party":"INC","cases":2,"edu":"Graduate Professional","assets":141753525,"liab":8904325,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=196","serious":true}},"narayankhed":{"ac":35,"name":"Narayankhed","person":"Patlolla Sanjeeva Reddy","party":"INC","pcName":"Zahirabad","pcSlug":"zahirabad","mp":"Suresh Shetkar","mpParty":"INC","affidavit":{"person":"Patlolla Sanjeeva Reddy","party":"INC","cases":3,"edu":"Graduate Professional","assets":36502763,"liab":17540347,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=569","serious":true}},"andole":{"ac":36,"name":"Andole","person":"Damodar Raja Narasimha","party":"INC","pcName":"Zahirabad","pcSlug":"zahirabad","mp":"Suresh Shetkar","mpParty":"INC","affidavit":{"person":"C. Damodar Rajanarsimha","party":"INC","cases":0,"edu":"Graduate Professional","assets":466629963,"liab":143523584,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=359"}},"narsapur":{"ac":37,"name":"Narsapur","person":"Vakiti Sunitha Laxma Reddy","party":"BRS","pcName":"Medak","pcSlug":"medak","mp":"Raghunandan Rao","mpParty":"BJP","affidavit":{"person":"Vakiti Sunitha","party":"BRS","cases":5,"edu":"Graduate","url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=243","serious":true}},"zahirabad":{"ac":38,"name":"Zahirabad","person":"Koninty Manik Rao","party":"BRS","pcName":"Zahirabad","pcSlug":"zahirabad","mp":"Suresh Shetkar","mpParty":"INC","affidavit":{"person":"Koninty Manik Rao","party":"BRS","cases":0,"edu":"Others","assets":46353433,"liab":3617226,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=355","prevAssets":29957050,"prevElection":"telangana2018"}},"sangareddy":{"ac":39,"name":"Sangareddy","person":"Chintha Prabhakar","party":"BRS","pcName":"Medak","pcSlug":"medak","mp":"Raghunandan Rao","mpParty":"BJP","affidavit":{"person":"Chinta Prabhakar","party":"BRS","cases":0,"edu":"10th Pass","assets":21287582,"liab":700000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=286"}},"patancheru":{"ac":40,"name":"Patancheru","person":"Gudem Mahipal Reddy","party":"INC","pcName":"Medak","pcSlug":"medak","mp":"Raghunandan Rao","mpParty":"BJP","affidavit":{"person":"Gudem Mahipal Reddy","party":"BRS","cases":0,"edu":"8th Pass","assets":275663888,"liab":44692472,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=265","prevAssets":220560676,"prevElection":"telangana2018"}},"dubbak":{"ac":41,"name":"Dubbak","person":"Kotha Prabhakar Reddy","party":"BRS","pcName":"Medak","pcSlug":"medak","mp":"Raghunandan Rao","mpParty":"BJP","affidavit":{"person":"Kotta Prabhakar Reddy","party":"BRS","cases":0,"edu":"Graduate","assets":1974084129,"liab":128044753,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=75"}},"gajwel":{"ac":42,"name":"Gajwel","person":"K. Chandrashekar Rao","party":"BRS","pcName":"Medak","pcSlug":"medak","mp":"Raghunandan Rao","mpParty":"BJP","affidavit":{"person":"Kalvakuntla Chandrashekar Rao","party":"BRS","cases":9,"edu":"Graduate","assets":589331800,"liab":245113631,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=81","serious":true}},"medchal":{"ac":43,"name":"Medchal","person":"Malla Reddy","party":"BRS","pcName":"Malkajgiri","pcSlug":"malkajgiri","mp":"Etela Rajender","mpParty":"BJP","affidavit":{"person":"Chamakura Malla Reddy","party":"BRS","cases":1,"edu":"12th Pass","assets":959473407,"liab":73994301,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=198","serious":true,"prevAssets":492679933,"prevElection":"telangana2018"}},"malkajgiri":{"ac":44,"name":"Malkajgiri","person":"Marri Rajashekar Reddy","party":"BRS","pcName":"Malkajgiri","pcSlug":"malkajgiri","mp":"Etela Rajender","mpParty":"BJP","affidavit":{"person":"Marri Rajashekar Reddy","party":"BRS","cases":0,"edu":"12th Pass","assets":970080333,"liab":81132657,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=183"}},"quthbullapur":{"ac":45,"name":"Quthbullapur","person":"K. P. Vivekanand Goud","party":"BRS","pcName":"Malkajgiri","pcSlug":"malkajgiri","mp":"Etela Rajender","mpParty":"BJP","affidavit":{"person":"K.P. Vivekanand","party":"BRS","cases":2,"edu":"Graduate Professional","assets":320546501,"liab":84857409,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=274","serious":true,"prevAssets":103861493,"prevElection":"telangana2018"}},"kukatpally":{"ac":46,"name":"Kukatpally","person":"Madhavaram Krishna Rao","party":"BRS","pcName":"Malkajgiri","pcSlug":"malkajgiri","mp":"Etela Rajender","mpParty":"BJP","affidavit":{"person":"Madhavaram Krishna Rao","party":"BRS","cases":0,"edu":"8th Pass","url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=158","prevAssets":39533966,"prevElection":"telangana2018"}},"uppal":{"ac":47,"name":"Uppal","person":"Bandari Lakshma Reddy","party":"BRS","pcName":"Malkajgiri","pcSlug":"malkajgiri","mp":"Etela Rajender","mpParty":"BJP","affidavit":{"person":"Bandari Lakshma Reddy","party":"BRS","cases":0,"edu":"8th Pass","url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=322"}},"ibrahimpatnam":{"ac":48,"name":"Ibrahimpatnam","person":"Malreddy Ranga Reddy","party":"INC","pcName":"Bhongir","pcSlug":"bhongir","mp":"Chamala Kiran Kumar Reddy","mpParty":"INC","affidavit":{"person":"Malreddy Ranga Reddy","party":"INC","cases":9,"edu":"Post Graduate","url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=99","serious":true}},"l-b-nagar":{"ac":49,"name":"L. B. Nagar","person":"Devireddy Sudheer Reddy","party":"BRS","pcName":"Malkajgiri","pcSlug":"malkajgiri","mp":"Etela Rajender","mpParty":"BJP","affidavit":{"person":"Devireddy Sudhir Reddy","party":"BRS","cases":1,"edu":"Graduate","assets":215835581,"liab":21308317,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=161","prevAssets":136625370,"prevElection":"telangana2018"}},"maheshwaram":{"ac":50,"name":"Maheshwaram","person":"Sabitha Indra Reddy","party":"BRS","pcName":"Chevella","pcSlug":"chevella","mp":"Konda Vishweshwar Reddy","mpParty":"BJP","affidavit":{"person":"Patlolla Sabitha Indra Reddy","party":"BRS","cases":5,"edu":"12th Pass","assets":92728164,"liab":0,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=173","serious":true,"prevAssets":53969034,"prevElection":"telangana2018"}},"rajendranagar":{"ac":51,"name":"Rajendranagar","person":"T. Prakash Goud","party":"INC","pcName":"Chevella","pcSlug":"chevella","mp":"Konda Vishweshwar Reddy","mpParty":"BJP","affidavit":{"person":"T. Prakash Goud","party":"BRS","cases":1,"edu":"5th Pass","assets":181507981,"liab":584000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=277","serious":true,"prevAssets":82860000,"prevElection":"telangana2018"}},"serilingampally":{"ac":52,"name":"Serilingampally","person":"Arekapudi Gandhi","party":"INC","pcName":"Chevella","pcSlug":"chevella","mp":"Konda Vishweshwar Reddy","mpParty":"BJP","affidavit":{"person":"Arekapudi Gandhi","party":"BRS","cases":0,"edu":"10th Pass","assets":851468823,"liab":18268334,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=298","prevAssets":622284176,"prevElection":"telangana2018"}},"chevella":{"ac":53,"name":"Chevella","person":"Kale Yadaiah","party":"INC","pcName":"Chevella","pcSlug":"chevella","mp":"Konda Vishweshwar Reddy","mpParty":"BJP","affidavit":{"person":"Kale Yadaiah","party":"BRS","cases":1,"edu":"12th Pass","assets":16467634,"liab":1930651,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=57","serious":true,"prevAssets":3754200,"prevElection":"telangana2018"}},"pargi":{"ac":54,"name":"Pargi","person":"T. Ram Mohan Reddy","party":"INC","pcName":"Chevella","pcSlug":"chevella","mp":"Konda Vishweshwar Reddy","mpParty":"BJP","affidavit":{"person":"Tammannagari Ram Mohan Reddy","party":"INC","cases":2,"edu":"Doctorate","assets":448116034,"liab":45492863,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=260"}},"vikarabad":{"ac":55,"name":"Vikarabad","person":"Gaddam Prasad Kumar","party":"INC","pcName":"Chevella","pcSlug":"chevella","mp":"Konda Vishweshwar Reddy","mpParty":"BJP","affidavit":{"person":"Gaddam Prasad Kumar","party":"INC","cases":1,"edu":"12th Pass","assets":31136497,"liab":983500,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=329"}},"tandur":{"ac":56,"name":"Tandur","person":"B. Manohar Reddy","party":"INC","pcName":"Chevella","pcSlug":"chevella","mp":"Konda Vishweshwar Reddy","mpParty":"BJP","affidavit":{"person":"B. Manohar Reddy","party":"INC","cases":0,"edu":"10th Pass","assets":661453215,"liab":79524014,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=317"}},"musheerabad":{"ac":57,"name":"Musheerabad","person":"Muta Gopal","party":"BRS","pcName":"Secunderabad","pcSlug":"secunderabad","mp":"G. Kishan Reddy","mpParty":"BJP","affidavit":{"person":"Muta Gopal","party":"BRS","cases":0,"edu":"Graduate","url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=215","prevAssets":37634297,"prevElection":"telangana2018"}},"malakpet":{"ac":58,"name":"Malakpet","person":"Ahmed Bin Abdullah Balala","party":"AIMIM","pcName":"Hyderabad","pcSlug":"hyderabad","mp":"Asaduddin Owaisi","mpParty":"AIMIM","affidavit":{"person":"Ahmed Bin Abdullah Balala","party":"All India Majlis-E-Ittehadul Muslimeen","cases":0,"edu":"10th Pass","assets":237119989,"liab":96388159,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=179","prevAssets":135693850,"prevElection":"telangana2018"}},"amberpet":{"ac":59,"name":"Amberpet","person":"Kaleru Venkatesh","party":"BRS","pcName":"Secunderabad","pcSlug":"secunderabad","mp":"G. Kishan Reddy","mpParty":"BJP","affidavit":{"person":"Kaleru Venkatesh","party":"BRS","cases":1,"edu":"Graduate Professional","assets":99565179,"liab":29989514,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=12","serious":true,"prevAssets":24884675,"prevElection":"telangana2018"}},"khairatabad":{"ac":60,"name":"Khairatabad","person":"Danam Nagender","party":"BRS","pcName":"Secunderabad","pcSlug":"secunderabad","mp":"G. Kishan Reddy","mpParty":"BJP","affidavit":{"person":"Danam Nagender","party":"BRS","cases":1,"edu":"Post Graduate","assets":688915252,"liab":495530000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=127","serious":true,"prevAssets":410797119,"prevElection":"telangana2018"}},"jubilee-hills":{"ac":61,"name":"Jubilee Hills","person":"Vallala Naveen Yadav","party":"INC","pcName":"Secunderabad","pcSlug":"secunderabad","mp":"G. Kishan Reddy","mpParty":"BJP","affidavit":{"person":"Maganti Gopinath","party":"BRS","cases":0,"edu":"12th Pass","assets":199303309,"liab":3000000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=109","prevAssets":117160680,"prevElection":"telangana2018"}},"sanathnagar":{"ac":62,"name":"Sanathnagar","person":"Talasani Srinivas Yadav","party":"BRS","pcName":"Secunderabad","pcSlug":"secunderabad","mp":"G. Kishan Reddy","mpParty":"BJP","affidavit":{"person":"Talasani Srinivas Yadav","party":"BRS","cases":0,"edu":"12th Pass","assets":749101480,"liab":138894574,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=283","prevAssets":361280000,"prevElection":"telangana2018"}},"nampally":{"ac":63,"name":"Nampally","person":"Mohammad Majid Hussain","party":"AIMIM","pcName":"Secunderabad","pcSlug":"secunderabad","mp":"G. Kishan Reddy","mpParty":"BJP","affidavit":{"person":"Mohammed Majid Hussain","party":"All India Majlis-E-Ittehadul Muslimeen","cases":1,"edu":"Graduate Professional","assets":25170108,"liab":1688662,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=231","serious":true}},"karwan":{"ac":64,"name":"Karwan","person":"Kausar Mohiuddin","party":"AIMIM","pcName":"Hyderabad","pcSlug":"hyderabad","mp":"Asaduddin Owaisi","mpParty":"AIMIM","affidavit":{"person":"Kausar Mohiuddin","party":"All India Majlis-E-Ittehadul Muslimeen","cases":1,"edu":"10th Pass","url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=1428","prevAssets":5801174,"prevElection":"telangana2018"}},"goshamahal":{"ac":65,"name":"Goshamahal","person":"T. Raja Singh","party":"IND","pcName":"Hyderabad","pcSlug":"hyderabad","mp":"Asaduddin Owaisi","mpParty":"AIMIM","affidavit":{"person":"T. Raja Singh","party":"BJP","cases":87,"edu":"Literate","assets":40744889,"liab":1360455,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=87","serious":true,"prevAssets":33117897,"prevElection":"telangana2018"}},"charminar":{"ac":66,"name":"Charminar","person":"Mir Zulfeqar Ali","party":"AIMIM","pcName":"Hyderabad","pcSlug":"hyderabad","mp":"Asaduddin Owaisi","mpParty":"AIMIM","affidavit":{"person":"Mir Zulfeqar Ali","party":"All India Majlis-E-Ittehadul Muslimeen","cases":1,"edu":"12th Pass","assets":101368471,"liab":5800000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=148","serious":true}},"chandrayangutta":{"ac":67,"name":"Chandrayangutta","person":"Akbaruddin Owaisi","party":"AIMIM","pcName":"Hyderabad","pcSlug":"hyderabad","mp":"Asaduddin Owaisi","mpParty":"AIMIM","affidavit":{"person":"Akbar Uddin Owaisi","party":"All India Majlis-E-Ittehadul Muslimeen","cases":6,"edu":"12th Pass","assets":187769246,"liab":59920554,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=1166","serious":true,"prevAssets":243068341,"prevElection":"telangana2018"}},"yakutpura":{"ac":68,"name":"Yakutpura","person":"Jaffer Hussain","party":"AIMIM","pcName":"Hyderabad","pcSlug":"hyderabad","mp":"Asaduddin Owaisi","mpParty":"AIMIM","affidavit":{"person":"Jaffar Hussain","party":"All India Majlis-E-Ittehadul Muslimeen","cases":0,"edu":"10th Pass","assets":333604592,"liab":7735000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=347","prevAssets":106651987,"prevElection":"telangana2018"}},"bahadurpura":{"ac":69,"name":"Bahadurpura","person":"Mohammed Mubeen","party":"AIMIM","pcName":"Hyderabad","pcSlug":"hyderabad","mp":"Asaduddin Owaisi","mpParty":"AIMIM","affidavit":{"person":"Mohammed Mubeen","party":"All India Majlis-E-Ittehadul Muslimeen","cases":0,"edu":"10th Pass","assets":15045139,"liab":0,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=1442"}},"secunderabad":{"ac":70,"name":"Secunderabad","person":"T. Padma Rao Goud","party":"BRS","pcName":"Secunderabad","pcSlug":"secunderabad","mp":"G. Kishan Reddy","mpParty":"BJP","affidavit":{"person":"Padma Rao. T","party":"BRS","cases":0,"edu":"12th Pass","assets":33324499,"liab":1407000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=292","prevAssets":32313863,"prevElection":"telangana2018"}},"secunderabad-cantt":{"ac":71,"name":"Secunderabad Cantt.","person":"Narayanan Sri Ganesh","party":"INC","pcName":"Malkajgiri","pcSlug":"malkajgiri","mp":"Etela Rajender","mpParty":"BJP","affidavit":{"person":"Lasya Nanditha Sayanna","party":"BRS","cases":0,"edu":"12th Pass","url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=295"}},"kodangal":{"ac":72,"name":"Kodangal","person":"Anumula Revanth Reddy","party":"INC","pcName":"Mahbubnagar","pcSlug":"mahbubnagar","mp":"D. K. Aruna","mpParty":"BJP","affidavit":{"person":"Anumula Revanth Reddy","party":"INC","cases":89,"edu":"Graduate","assets":300498852,"liab":13019901,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=141","serious":true}},"narayanpet":{"ac":73,"name":"Narayanpet","person":"Chittem Parinika Reddy","party":"INC","pcName":"Mahbubnagar","pcSlug":"mahbubnagar","mp":"D. K. Aruna","mpParty":"BJP","affidavit":{"person":"Chittem Parnika Reddy","party":"INC","cases":0,"edu":"Graduate Professional","assets":33420393,"liab":2763636,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=236"}},"mahbubnagar":{"ac":74,"name":"Mahbubnagar","person":"Yennam Srinivas Reddy","party":"INC","pcName":"Mahbubnagar","pcSlug":"mahbubnagar","mp":"D. K. Aruna","mpParty":"BJP","affidavit":{"person":"Yennam Srinivas Reddy","party":"INC","cases":1,"edu":"Post Graduate","assets":48540794,"liab":3117183,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=171"}},"jadcherla":{"ac":75,"name":"Jadcherla","person":"Janampalli Anirudh Reddy","party":"INC","pcName":"Mahbubnagar","pcSlug":"mahbubnagar","mp":"D. K. Aruna","mpParty":"BJP","affidavit":{"person":"Anirudh Reddy Janampalli","party":"INC","cases":2,"edu":"Graduate Professional","assets":485742143,"liab":99629800,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=102","serious":true}},"devarkadra":{"ac":76,"name":"Devarkadra","person":"Gavinolla Madhusudan Reddy","party":"INC","pcName":"Mahbubnagar","pcSlug":"mahbubnagar","mp":"D. K. Aruna","mpParty":"BJP","affidavit":{"person":"Gavinolla Madhusudan Reddy (Gmr)","party":"INC","cases":5,"edu":"Graduate Professional","assets":46014000,"liab":11300000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=68","serious":true}},"makthal":{"ac":77,"name":"Makthal","person":"Vakiti Srihari","party":"INC","pcName":"Mahbubnagar","pcSlug":"mahbubnagar","mp":"D. K. Aruna","mpParty":"BJP","affidavit":{"person":"Vakiti Srihari","party":"INC","cases":0,"edu":"Graduate","assets":13240543,"liab":4180000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=177"}},"wanaparthy":{"ac":78,"name":"Wanaparthy","person":"Tudi Megha Reddy","party":"INC","pcName":"Nagarkurnool","pcSlug":"nagarkurnool","mp":"Mallu Ravi","mpParty":"INC","affidavit":{"person":"Megha Reddy Tudi","party":"INC","cases":2,"edu":"12th Pass","assets":186687709,"liab":36534929,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=332","serious":true}},"gadwal":{"ac":79,"name":"Gadwal","person":"Bandla Krishna Mohan Reddy","party":"BRS","pcName":"Nagarkurnool","pcSlug":"nagarkurnool","mp":"Mallu Ravi","mpParty":"INC","affidavit":{"person":"Bandla Krishna Mohan Reddy","party":"BRS","cases":2,"edu":"12th Pass","assets":121377279,"liab":18220722,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=78","serious":true,"prevAssets":10907923,"prevElection":"telangana2018"}},"alampur":{"ac":80,"name":"Alampur","person":"Vijayudu","party":"BRS","pcName":"Nagarkurnool","pcSlug":"nagarkurnool","mp":"Mallu Ravi","mpParty":"INC","affidavit":{"person":"Vijayudu","party":"BRS","cases":0,"edu":"10th Pass","assets":5970537,"liab":180000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=853"}},"nagarkurnool":{"ac":81,"name":"Nagarkurnool","person":"Kuchkulla Rajesh Reddy","party":"INC","pcName":"Nagarkurnool","pcSlug":"nagarkurnool","mp":"Mallu Ravi","mpParty":"INC","affidavit":{"person":"Dr. Kuchkulla Rajesh Reddy","party":"INC","cases":2,"edu":"Post Graduate","assets":291573743,"liab":12000000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=220"}},"achampet":{"ac":82,"name":"Achampet","person":"Chikkudu Vamshi Krishna","party":"INC","pcName":"Nagarkurnool","pcSlug":"nagarkurnool","mp":"Mallu Ravi","mpParty":"INC","affidavit":{"person":"Chikkudu Vamshi Krishna","party":"INC","cases":6,"edu":"Post Graduate","assets":46958056,"liab":45358095,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=2293","serious":true}},"kalwakurthy":{"ac":83,"name":"Kalwakurthy","person":"Kasireddy Narayan Reddy","party":"INC","pcName":"Nagarkurnool","pcSlug":"nagarkurnool","mp":"Mallu Ravi","mpParty":"INC","affidavit":{"person":"Narayan Reddy Kasireddy","party":"INC","cases":0,"edu":"Post Graduate","assets":635893778,"liab":68702352,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=117"}},"shadnagar":{"ac":84,"name":"Shadnagar","person":"K. Shankaraiah","party":"INC","pcName":"Mahbubnagar","pcSlug":"mahbubnagar","mp":"D. K. Aruna","mpParty":"BJP","affidavit":{"person":"K Shankaraiah","party":"INC","cases":1,"edu":"Graduate","assets":105706874,"liab":7200000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=303","serious":true}},"kollapur":{"ac":85,"name":"Kollapur","person":"Jupally Krishna Rao","party":"INC","pcName":"Nagarkurnool","pcSlug":"nagarkurnool","mp":"Mallu Ravi","mpParty":"INC","affidavit":{"person":"Jupally Krishna Rao","party":"INC","cases":3,"edu":"Graduate","assets":31889171,"liab":15000000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=151","serious":true}},"devarakonda":{"ac":86,"name":"Devarakonda","person":"Nenavath Balu Naik","party":"INC","pcName":"Nalgonda","pcSlug":"nalgonda","mp":"Raghuveer Reddy Kunduru","mpParty":"INC","affidavit":{"person":"Balu Naik Nenavath","party":"INC","cases":2,"edu":"Graduate","assets":2893192,"liab":0,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=65"}},"nagarjuna-sagar":{"ac":87,"name":"Nagarjuna Sagar","person":"Kunduru Jayaveer Reddy","party":"INC","pcName":"Nalgonda","pcSlug":"nalgonda","mp":"Raghuveer Reddy Kunduru","mpParty":"INC","affidavit":{"person":"Kunduru Jayaveer","party":"INC","cases":1,"edu":"Post Graduate","assets":369961134,"liab":88985000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=217","serious":true}},"miryalaguda":{"ac":88,"name":"Miryalaguda","person":"Bathula Laxma Reddy","party":"INC","pcName":"Nalgonda","pcSlug":"nalgonda","mp":"Raghuveer Reddy Kunduru","mpParty":"INC","affidavit":{"person":"Bathula Laxma Reddy","party":"INC","cases":4,"edu":"Others","assets":490939725,"liab":107958883,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=203","serious":true}},"huzurnagar":{"ac":89,"name":"Huzurnagar","person":"Nalamada Uttam Kumar Reddy","party":"INC","pcName":"Nalgonda","pcSlug":"nalgonda","mp":"Raghuveer Reddy Kunduru","mpParty":"INC","affidavit":{"person":"Uttam Kumar Reddy Nalamada","party":"INC","cases":11,"edu":"Graduate","assets":59937719,"liab":8568468,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=96"}},"kodad":{"ac":90,"name":"Kodad","person":"Nalamada Padmavathi Reddy","party":"INC","pcName":"Nalgonda","pcSlug":"nalgonda","mp":"Raghuveer Reddy Kunduru","mpParty":"INC","affidavit":{"person":"Nalamada Padmavathi Reddy","party":"INC","cases":3,"edu":"Graduate Professional","assets":59937719,"liab":8568468,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=137"}},"suryapet":{"ac":91,"name":"Suryapet","person":"Guntakandla Jagadish Reddy","party":"BRS","pcName":"Nalgonda","pcSlug":"nalgonda","mp":"Raghuveer Reddy Kunduru","mpParty":"INC","affidavit":{"person":"Guntakandla Jagadish Reddy","party":"BRS","cases":1,"edu":"Graduate Professional","assets":110170275,"liab":33024170,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=313","serious":true,"prevAssets":37090580,"prevElection":"telangana2018"}},"nalgonda":{"ac":92,"name":"Nalgonda","person":"Komatireddy Venkat Reddy","party":"INC","pcName":"Nalgonda","pcSlug":"nalgonda","mp":"Raghuveer Reddy Kunduru","mpParty":"INC","affidavit":{"person":"Komati Reddy Venkat Reddy","party":"INC","cases":6,"edu":"12th Pass","assets":395547013,"liab":64477630,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=226","serious":true}},"munugode":{"ac":93,"name":"Munugode","person":"Komatireddy Raj Gopal Reddy","party":"INC","pcName":"Bhongir","pcSlug":"bhongir","mp":"Chamala Kiran Kumar Reddy","mpParty":"INC","affidavit":{"person":"Komatireddy Raj Gopal Reddy","party":"INC","cases":4,"edu":"Graduate","assets":4583939115,"liab":41436400,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=211"}},"bhongir":{"ac":94,"name":"Bhongir","person":"Kumbam Anil Kumar Reddy","party":"INC","pcName":"Bhongir","pcSlug":"bhongir","mp":"Chamala Kiran Kumar Reddy","mpParty":"INC","affidavit":{"person":"Kumbam Anil Kumar Reddy","party":"INC","cases":1,"edu":"Graduate Professional","assets":2118494530,"liab":130060000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=39"}},"nakrekal":{"ac":95,"name":"Nakrekal","person":"Vemula Veeresham","party":"INC","pcName":"Bhongir","pcSlug":"bhongir","mp":"Chamala Kiran Kumar Reddy","mpParty":"INC","affidavit":{"person":"Vemula Veeresham","party":"INC","cases":8,"edu":"Post Graduate","assets":73835859,"liab":3244568,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=223","serious":true}},"thungathurthi":{"ac":96,"name":"Thungathurthi","person":"Mandula Samual","party":"INC","pcName":"Bhongir","pcSlug":"bhongir","mp":"Chamala Kiran Kumar Reddy","mpParty":"INC","affidavit":{"person":"Mandula Samel","party":"INC","cases":1,"edu":"12th Pass","assets":35928660,"liab":8475000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=320"}},"alair":{"ac":97,"name":"Alair","person":"Beerla Ilaiah","party":"INC","pcName":"Bhongir","pcSlug":"bhongir","mp":"Chamala Kiran Kumar Reddy","mpParty":"INC","affidavit":{"person":"Ilaiah Beerla","party":"INC","cases":4,"edu":"Graduate","assets":106639179,"liab":29888933,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=9","serious":true}},"jangaon":{"ac":98,"name":"Jangaon","person":"Palla Rajeshwar Reddy","party":"BRS","pcName":"Bhongir","pcSlug":"bhongir","mp":"Chamala Kiran Kumar Reddy","mpParty":"INC","affidavit":{"person":"Palla Rajeshwar Reddy","party":"BRS","cases":0,"edu":"Doctorate","assets":224396786,"liab":50068734,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=106"}},"ghanpur-station":{"ac":99,"name":"Ghanpur (Station)","person":"Kadiyam Srihari","party":"INC","pcName":"Warangal","pcSlug":"warangal","mp":"Kadiyam Kavya","mpParty":"INC","affidavit":{"person":"Kadiyam Srihari","party":"BRS","cases":0,"edu":"Post Graduate","assets":45987825,"liab":5664573,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=84"}},"palakurthi":{"ac":100,"name":"Palakurthi","person":"Mamidala Yashaswini Reddy","party":"INC","pcName":"Warangal","pcSlug":"warangal","mp":"Kadiyam Kavya","mpParty":"INC","affidavit":{"person":"Yashaswini Mamidala","party":"INC","cases":0,"edu":"Graduate Professional","assets":560600073,"liab":128931,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=258"}},"dornakal":{"ac":101,"name":"Dornakal","person":"Jatoth Ram Chander Naik","party":"INC","pcName":"Mahabubabad","pcSlug":"mahabubabad","mp":"Balram Naik","mpParty":"INC","affidavit":{"person":"Jatoth Ram Chander Naik","party":"INC","cases":4,"edu":"Post Graduate","url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=74","serious":true}},"mahabubabad":{"ac":102,"name":"Mahabubabad","person":"Murali Naik Bhukya","party":"INC","pcName":"Mahabubabad","pcSlug":"mahabubabad","mp":"Balram Naik","mpParty":"INC","affidavit":{"person":"Dr. Murali Naik Bhukya","party":"INC","cases":3,"edu":"Post Graduate","assets":62194707,"liab":3587411,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=168"}},"narsampet":{"ac":103,"name":"Narsampet","person":"Donthi Madhava Reddy","party":"INC","pcName":"Mahabubabad","pcSlug":"mahabubabad","mp":"Balram Naik","mpParty":"INC","affidavit":{"person":"Donthi Madhava Reddy","party":"INC","cases":2,"edu":"12th Pass","assets":179331609,"liab":1400313,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=239","serious":true}},"parkal":{"ac":104,"name":"Parkal","person":"Revuri Prakash Reddy","party":"INC","pcName":"Warangal","pcSlug":"warangal","mp":"Kadiyam Kavya","mpParty":"INC","affidavit":{"person":"Revuri Prakash Reddy","party":"INC","cases":0,"edu":"12th Pass","assets":93666331,"liab":2853612,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=263"}},"warangal-west":{"ac":105,"name":"Warangal West","person":"Naini Rajender Reddy","party":"INC","pcName":"Warangal","pcSlug":"warangal","mp":"Kadiyam Kavya","mpParty":"INC","affidavit":{"person":"Naini Rajender Reddy","party":"INC","cases":8,"edu":"12th Pass","assets":78380333,"liab":12612970,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=340","serious":true}},"warangal-east":{"ac":106,"name":"Warangal East","person":"Konda Surekha","party":"INC","pcName":"Warangal","pcSlug":"warangal","mp":"Kadiyam Kavya","mpParty":"INC","affidavit":{"person":"Konda Surekha","party":"INC","cases":5,"edu":"Graduate","assets":59865500,"liab":0,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=337","serious":true}},"waradhanapet":{"ac":107,"name":"Waradhanapet","person":"K. R. Nagaraj","party":"INC","pcName":"Warangal","pcSlug":"warangal","mp":"Kadiyam Kavya","mpParty":"INC","affidavit":{"person":"K.R.Nagaraj.K","party":"INC","cases":0,"edu":"Graduate","assets":80750000,"liab":2040032,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=334"}},"bhupalpalle":{"ac":108,"name":"Bhupalpalle","person":"Gandra Satyanarayana Rao","party":"INC","pcName":"Warangal","pcSlug":"warangal","mp":"Kadiyam Kavya","mpParty":"INC","affidavit":{"person":"Gandra Satyanarayana Rao","party":"INC","cases":5,"edu":"Others","assets":119012514,"liab":17840000,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=41","serious":true}},"mulug":{"ac":109,"name":"Mulug","person":"Dansari Anasuya","party":"INC","pcName":"Mahabubabad","pcSlug":"mahabubabad","mp":"Balram Naik","mpParty":"INC","affidavit":{"person":"Danasari Anasuya Seethakka","party":"INC","cases":6,"edu":"Doctorate","assets":8283669,"liab":2474764,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=208","prevAssets":5030000,"prevElection":"telangana2018"}},"pinapaka":{"ac":110,"name":"Pinapaka","person":"Payam Venkateswarlu","party":"INC","pcName":"Mahabubabad","pcSlug":"mahabubabad","mp":"Balram Naik","mpParty":"INC","affidavit":{"person":"Payam Venkateswarlu","party":"INC","cases":2,"edu":"12th Pass","assets":71027966,"liab":801600,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=272"}},"yellandu":{"ac":111,"name":"Yellandu","person":"Koram Kanakaiah","party":"INC","pcName":"Mahabubabad","pcSlug":"mahabubabad","mp":"Balram Naik","mpParty":"INC","affidavit":{"person":"Koram Kanakaiah","party":"INC","cases":1,"edu":"5th Pass","url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=350"}},"khammam":{"ac":112,"name":"Khammam","person":"Thummala Nageswara Rao","party":"INC","pcName":"Khammam","pcSlug":"khammam","mp":"R. Raghuram Reddy","mpParty":"INC","affidavit":{"person":"Tummala Nageswara Rao","party":"INC","cases":0,"edu":"Graduate","assets":178852568,"liab":8156736,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=131"}},"palair":{"ac":113,"name":"Palair","person":"Ponguleti Srinivasa Reddy","party":"INC","pcName":"Khammam","pcSlug":"khammam","mp":"R. Raghuram Reddy","mpParty":"INC","affidavit":{"person":"Ponguleti Srinivasa Reddy","party":"INC","cases":0,"edu":"12th Pass","assets":4339334880,"liab":435324214,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=254"}},"madhira":{"ac":114,"name":"Madhira","person":"Mallu Bhatti Vikramarka","party":"INC","pcName":"Khammam","pcSlug":"khammam","mp":"R. Raghuram Reddy","mpParty":"INC","affidavit":{"person":"Bhatti Vikramarka Mallu","party":"INC","cases":3,"edu":"Post Graduate","assets":81326605,"liab":0,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=165","prevAssets":44156604,"prevElection":"telangana2018"}},"wyra":{"ac":115,"name":"Wyra","person":"Maloth Ramdas","party":"INC","pcName":"Khammam","pcSlug":"khammam","mp":"R. Raghuram Reddy","mpParty":"INC","affidavit":{"person":"Ramdas Maloth","party":"INC","cases":3,"edu":"12th Pass","assets":33857323,"liab":1520609,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=343"}},"sathupalli":{"ac":116,"name":"Sathupalli","person":"Matta Ragamayee","party":"INC","pcName":"Khammam","pcSlug":"khammam","mp":"R. Raghuram Reddy","mpParty":"INC","affidavit":{"person":"Matta Ragamayee","party":"INC","cases":1,"edu":"Graduate Professional","assets":19241001,"liab":0,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=290"}},"kothagudem":{"ac":117,"name":"Kothagudem","person":"Kunamneni Sambasiva Rao","party":"CPI","pcName":"Khammam","pcSlug":"khammam","mp":"R. Raghuram Reddy","mpParty":"INC","affidavit":{"person":"Kunamneni Sambasiva Rao","party":"CPI","cases":4,"edu":"Graduate","assets":23339376,"liab":432246,"url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=156","serious":true}},"aswaraopeta":{"ac":118,"name":"Aswaraopeta","person":"Jare Adinarayana","party":"INC","pcName":"Khammam","pcSlug":"khammam","mp":"R. Raghuram Reddy","mpParty":"INC","affidavit":{"person":"Adinarayana Jare","party":"INC","cases":0,"edu":"Post Graduate","url":"https://myneta.info/Telangana2023/candidate.php?candidate_id=143"}}}}
+{
+  "state": "Telangana",
+  "slug": "telangana",
+  "checked": "2026-12-24",
+  "sources": {
+    "seats": "places/in/telangana.geojson",
+    "affidavits": "https://myneta.info/Telangana2023/index.php?action=show_winners&sort=default",
+    "affidavitsChecked": "2026-12-24",
+    "officialList": "https://en.wikipedia.org/wiki/Telangana_Legislative_Assembly"
+  },
+  "counts": {
+    "total": 118,
+    "affidavit": 118,
+    "serious": 57,
+    "unmatched": 0
+  },
+  "seats": {
+    "sirpur": {
+      "ac": 1,
+      "name": "Sirpur",
+      "person": "Palvai Harish Babu",
+      "party": "BJP",
+      "pcName": "Adilabad",
+      "pcSlug": "adilabad",
+      "mp": "Godam Nagesh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Dr.Palvai Harish Babu",
+        "party": "BJP",
+        "cases": 9,
+        "edu": "Post Graduate",
+        "assets": 41950000,
+        "liab": 1600000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=312",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3576.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "chennur": {
+      "ac": 2,
+      "name": "Chennur",
+      "person": "Gaddam Vivek Venkatswamy",
+      "party": "INC",
+      "pcName": "Peddapalle",
+      "pcSlug": "peddapalle",
+      "mp": "Vamsi Krishna Gaddam",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Gaddam Vivekanand",
+        "party": "INC",
+        "cases": 5,
+        "edu": "Graduate Professional",
+        "assets": 6066786871,
+        "liab": 415487569,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=56",
+        "serious": true
+      }
+    },
+    "bellampalli": {
+      "ac": 3,
+      "name": "Bellampalli",
+      "person": "Gaddam Vinod",
+      "party": "INC",
+      "pcName": "Peddapalle",
+      "pcSlug": "peddapalle",
+      "mp": "Vamsi Krishna Gaddam",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Gaddam Vinod",
+        "party": "INC",
+        "cases": 4,
+        "edu": "Graduate",
+        "assets": 1971278877,
+        "liab": 66032715,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=358",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/2352.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "mancherial": {
+      "ac": 4,
+      "name": "Mancherial",
+      "person": "Kokkirala Premsagar Rao",
+      "party": "INC",
+      "pcName": "Peddapalle",
+      "pcSlug": "peddapalle",
+      "mp": "Vamsi Krishna Gaddam",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kokkirala Premsagar Rao",
+        "party": "INC",
+        "cases": 40,
+        "edu": "Graduate",
+        "assets": 547372722,
+        "liab": 94134326,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=190",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3557.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "asifabad": {
+      "ac": 5,
+      "name": "Asifabad",
+      "person": "Kova Laxmi",
+      "party": "BRS",
+      "pcName": "Adilabad",
+      "pcSlug": "adilabad",
+      "mp": "Godam Nagesh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kova Laxmi",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "Literate",
+        "assets": 23335153,
+        "liab": 1400000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=19"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3086.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "khanapur": {
+      "ac": 6,
+      "name": "Khanapur",
+      "person": "Vedma Bhojju",
+      "party": "INC",
+      "pcName": "Adilabad",
+      "pcSlug": "adilabad",
+      "mp": "Godam Nagesh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Vedma Bhojju",
+        "party": "INC",
+        "cases": 52,
+        "edu": "Post Graduate",
+        "assets": 2430000,
+        "liab": 2190386,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=135",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3551.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "adilabad": {
+      "ac": 7,
+      "name": "Adilabad",
+      "person": "Payal Shanker",
+      "party": "BJP",
+      "pcName": "Adilabad",
+      "pcSlug": "adilabad",
+      "mp": "Godam Nagesh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Payal Shanker",
+        "party": "BJP",
+        "cases": 11,
+        "edu": "Graduate",
+        "assets": 75007453,
+        "liab": 28019017,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=5",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3526.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "boath": {
+      "ac": 8,
+      "name": "Boath",
+      "person": "Anil Jadhav",
+      "party": "BRS",
+      "pcName": "Adilabad",
+      "pcSlug": "adilabad",
+      "mp": "Godam Nagesh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Anil Jadhav",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 19318616,
+        "liab": 2849360,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=43"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3535.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "nirmal": {
+      "ac": 9,
+      "name": "Nirmal",
+      "person": "Alleti Maheshwar Reddy",
+      "party": "BJP",
+      "pcName": "Adilabad",
+      "pcSlug": "adilabad",
+      "mp": "Godam Nagesh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Alleti Maheshwar Reddy",
+        "party": "BJP",
+        "cases": 8,
+        "edu": "Graduate",
+        "assets": 328429532,
+        "liab": 66515930,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=246",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/971.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "mudhole": {
+      "ac": 10,
+      "name": "Mudhole",
+      "person": "Pawar Ramarao Patel",
+      "party": "BJP",
+      "pcName": "Adilabad",
+      "pcSlug": "adilabad",
+      "mp": "Godam Nagesh",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ram Rao Pawar",
+        "party": "BJP",
+        "cases": 2,
+        "edu": "Graduate",
+        "assets": 277925792,
+        "liab": 0,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=206",
+        "serious": true
+      }
+    },
+    "armur": {
+      "ac": 11,
+      "name": "Armur",
+      "person": "Paidi Rakesh Reddy",
+      "party": "BJP",
+      "pcName": "Nizamabad",
+      "pcSlug": "nizamabad",
+      "mp": "Dharmapuri Arvind",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Paidi Rakesh Reddy",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "5th Pass",
+        "assets": 212897377,
+        "liab": 82442418,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=17",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3529.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "bodhan": {
+      "ac": 12,
+      "name": "Bodhan",
+      "person": "Podduturi Sudarshan Reddy",
+      "party": "INC",
+      "pcName": "Nizamabad",
+      "pcSlug": "nizamabad",
+      "mp": "Dharmapuri Arvind",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "P. Sudarshan Reddy",
+        "party": "INC",
+        "cases": 0,
+        "edu": "12th Pass",
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=48"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/1974.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "jukkal": {
+      "ac": 13,
+      "name": "Jukkal",
+      "person": "Thota Laxmi Kantha Rao",
+      "party": "INC",
+      "pcName": "Zahirabad",
+      "pcSlug": "zahirabad",
+      "mp": "Suresh Shetkar",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Laxmi Kantha Rao Thota",
+        "party": "INC",
+        "cases": 2,
+        "edu": "Post Graduate",
+        "assets": 81129574,
+        "liab": 20450166,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=114",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3548.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "banswada": {
+      "ac": 14,
+      "name": "Banswada",
+      "person": "Pocharam Srinivas Reddy",
+      "party": "INC",
+      "pcName": "Zahirabad",
+      "pcSlug": "zahirabad",
+      "mp": "Suresh Shetkar",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Srinivas Reddy Parige (Pocharam)",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 42004690,
+        "liab": 0,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=29",
+        "prevAssets": 49467608,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/1296.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "yellareddy": {
+      "ac": 15,
+      "name": "Yellareddy",
+      "person": "K. Madan Mohan Rao",
+      "party": "INC",
+      "pcName": "Zahirabad",
+      "pcSlug": "zahirabad",
+      "mp": "Suresh Shetkar",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Madan Mohan Rao. K",
+        "party": "INC",
+        "cases": 2,
+        "edu": "Post Graduate",
+        "assets": 726527339,
+        "liab": 91686436,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=353",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3566.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kamareddy": {
+      "ac": 16,
+      "name": "Kamareddy",
+      "person": "K. V. Ramana Reddy",
+      "party": "BJP",
+      "pcName": "Zahirabad",
+      "pcSlug": "zahirabad",
+      "mp": "Suresh Shetkar",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Katipally Venkata Ramana Reddy",
+        "party": "BJP",
+        "cases": 11,
+        "edu": "12th Pass",
+        "assets": 497135869,
+        "liab": 5828615,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=119",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3550.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "nizamabad-urban": {
+      "ac": 17,
+      "name": "Nizamabad Urban)",
+      "person": "Dhanpal Suryanarayana Gupta",
+      "party": "BJP",
+      "pcName": "Nizamabad",
+      "pcSlug": "nizamabad",
+      "mp": "Dharmapuri Arvind",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Dhanpal Suryanarayana",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 272573559,
+        "liab": 98080175,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=252"
+      }
+    },
+    "nizamabad-rural": {
+      "ac": 18,
+      "name": "Nizamabad Rural",
+      "person": "Rekulapally Bhoopathi Reddy",
+      "party": "INC",
+      "pcName": "Nizamabad",
+      "pcSlug": "nizamabad",
+      "mp": "Dharmapuri Arvind",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Bhoopathi Reddy Rekulapally",
+        "party": "INC",
+        "cases": 2,
+        "edu": "Post Graduate",
+        "assets": 599412300,
+        "liab": 14790316,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=248",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3582.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "balkonda": {
+      "ac": 19,
+      "name": "Balkonda",
+      "person": "Vemula Prashanth Reddy",
+      "party": "BRS",
+      "pcName": "Nizamabad",
+      "pcSlug": "nizamabad",
+      "mp": "Dharmapuri Arvind",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Prashanth Reddy Vemula",
+        "party": "BRS",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 347676992,
+        "liab": 34393873,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=26",
+        "prevAssets": 102420909,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3076.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "koratla": {
+      "ac": 20,
+      "name": "Koratla",
+      "person": "Kalvakuntla Sanjay",
+      "party": "BRS",
+      "pcName": "Nizamabad",
+      "pcSlug": "nizamabad",
+      "mp": "Dharmapuri Arvind",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kalvakuntla Sanjay",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 624198700,
+        "liab": 34892956,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=152"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3552.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "jagtial": {
+      "ac": 21,
+      "name": "Jagtial",
+      "person": "M. Sanjay Kumar",
+      "party": "INC",
+      "pcName": "Nizamabad",
+      "pcSlug": "nizamabad",
+      "mp": "Dharmapuri Arvind",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Dr. Sanjay",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 156695489,
+        "liab": 11616066,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=103",
+        "prevAssets": 124323194,
+        "prevElection": "telangana2018"
+      }
+    },
+    "dharmapuri": {
+      "ac": 22,
+      "name": "Dharmapuri",
+      "person": "Adluri Laxman Kumar",
+      "party": "INC",
+      "pcName": "Peddapalle",
+      "pcSlug": "peddapalle",
+      "mp": "Vamsi Krishna Gaddam",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adluri Laxman Kumar",
+        "party": "INC",
+        "cases": 13,
+        "edu": "Others",
+        "assets": 11871800,
+        "liab": 0,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=71"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3541.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "ramagundam": {
+      "ac": 23,
+      "name": "Ramagundam",
+      "person": "Makkan Singh Raj Thakur",
+      "party": "INC",
+      "pcName": "Peddapalle",
+      "pcSlug": "peddapalle",
+      "mp": "Vamsi Krishna Gaddam",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Makkan Singh Raj Thakur",
+        "party": "INC",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 45138190,
+        "liab": 15270000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=281"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3580.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "manthani": {
+      "ac": 24,
+      "name": "Manthani",
+      "person": "Duddilla Sridhar Babu",
+      "party": "INC",
+      "pcName": "Peddapalle",
+      "pcSlug": "peddapalle",
+      "mp": "Vamsi Krishna Gaddam",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Duddilla Sridhar Babu",
+        "party": "INC",
+        "cases": 5,
+        "edu": "Post Graduate",
+        "assets": 69154839,
+        "liab": 17904192,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=193",
+        "serious": true,
+        "prevAssets": 47849052,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3433.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "peddapalle": {
+      "ac": 25,
+      "name": "Peddapalle",
+      "person": "Chinthakunta Vijaya Ramana Rao",
+      "party": "INC",
+      "pcName": "Peddapalle",
+      "pcSlug": "peddapalle",
+      "mp": "Vamsi Krishna Gaddam",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Chinthakunta Vijaya Ramana Rao",
+        "party": "INC",
+        "cases": 12,
+        "edu": "12th Pass",
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=269",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/2340.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "karimnagar": {
+      "ac": 26,
+      "name": "Karimnagar",
+      "person": "Gangula Kamalakar",
+      "party": "BRS",
+      "pcName": "Karimnagar",
+      "pcSlug": "karimnagar",
+      "mp": "Bandi Sanjay Kumar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Gangula Kamalakar",
+        "party": "BRS",
+        "cases": 10,
+        "edu": "Graduate Professional",
+        "assets": 350809467,
+        "liab": 5064327,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=121",
+        "serious": true,
+        "prevAssets": 295596401,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/760.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "choppadandi": {
+      "ac": 27,
+      "name": "Choppadandi",
+      "person": "Medipally Sathyam",
+      "party": "INC",
+      "pcName": "Karimnagar",
+      "pcSlug": "karimnagar",
+      "mp": "Bandi Sanjay Kumar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Medipally Sathyam",
+        "party": "INC",
+        "cases": 18,
+        "edu": "Doctorate",
+        "assets": 30030957,
+        "liab": 4062000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=62",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3539.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "vemulawada": {
+      "ac": 28,
+      "name": "Vemulawada",
+      "person": "Aadi Srinivas",
+      "party": "INC",
+      "pcName": "Karimnagar",
+      "pcSlug": "karimnagar",
+      "mp": "Bandi Sanjay Kumar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Aadi Srinivas",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Others",
+        "assets": 38847701,
+        "liab": 1766212,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=326"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3572.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "sircilla": {
+      "ac": 29,
+      "name": "Sircilla",
+      "person": "K. T. Rama Rao",
+      "party": "BRS",
+      "pcName": "Karimnagar",
+      "pcSlug": "karimnagar",
+      "mp": "Bandi Sanjay Kumar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kalvakuntla Taraka Rama Rao",
+        "party": "BRS",
+        "cases": 7,
+        "edu": "Post Graduate",
+        "assets": 533173961,
+        "liab": 119980331,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=309",
+        "serious": true,
+        "prevAssets": 418294428,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/2026.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "manakondur": {
+      "ac": 30,
+      "name": "Manakondur",
+      "person": "Kavvampally Satyanarayana",
+      "party": "INC",
+      "pcName": "Karimnagar",
+      "pcSlug": "karimnagar",
+      "mp": "Bandi Sanjay Kumar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Dr. Kavvampally Satyanarayana",
+        "party": "INC",
+        "cases": 7,
+        "edu": "Graduate Professional",
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=187",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3556.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "huzurabad": {
+      "ac": 31,
+      "name": "Huzurabad",
+      "person": "Padi Kaushik Reddy",
+      "party": "BRS",
+      "pcName": "Karimnagar",
+      "pcSlug": "karimnagar",
+      "mp": "Bandi Sanjay Kumar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kaushik Reddy Padi",
+        "party": "BRS",
+        "cases": 4,
+        "edu": "Graduate",
+        "assets": 517600000,
+        "liab": 35000000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=91",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3545.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "husnabad": {
+      "ac": 32,
+      "name": "Husnabad",
+      "person": "Ponnam Prabhakar",
+      "party": "INC",
+      "pcName": "Karimnagar",
+      "pcSlug": "karimnagar",
+      "mp": "Bandi Sanjay Kumar",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ponnam Prabhakar",
+        "party": "INC",
+        "cases": 7,
+        "edu": "Post Graduate",
+        "assets": 118331467,
+        "liab": 7500000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=89"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3544.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "siddipet": {
+      "ac": 33,
+      "name": "Siddipet",
+      "person": "T. Harish Rao",
+      "party": "BRS",
+      "pcName": "Medak",
+      "pcSlug": "medak",
+      "mp": "Raghunandan Rao",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Thanneeru Harish Rao",
+        "party": "BRS",
+        "cases": 5,
+        "edu": "Graduate",
+        "assets": 242906736,
+        "liab": 115001122,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=304",
+        "serious": true,
+        "prevAssets": 114483799,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/690.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "medak": {
+      "ac": 34,
+      "name": "Medak",
+      "person": "Mynampally Rohith",
+      "party": "INC",
+      "pcName": "Medak",
+      "pcSlug": "medak",
+      "mp": "Raghunandan Rao",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Mynampally Rohith",
+        "party": "INC",
+        "cases": 2,
+        "edu": "Graduate Professional",
+        "assets": 141753525,
+        "liab": 8904325,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=196",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3558.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "narayankhed": {
+      "ac": 35,
+      "name": "Narayankhed",
+      "person": "Patlolla Sanjeeva Reddy",
+      "party": "INC",
+      "pcName": "Zahirabad",
+      "pcSlug": "zahirabad",
+      "mp": "Suresh Shetkar",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Patlolla Sanjeeva Reddy",
+        "party": "INC",
+        "cases": 3,
+        "edu": "Graduate Professional",
+        "assets": 36502763,
+        "liab": 17540347,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=569",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3565.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "andole": {
+      "ac": 36,
+      "name": "Andole",
+      "person": "Damodar Raja Narasimha",
+      "party": "INC",
+      "pcName": "Zahirabad",
+      "pcSlug": "zahirabad",
+      "mp": "Suresh Shetkar",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "C. Damodar Rajanarsimha",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 466629963,
+        "liab": 143523584,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=359"
+      }
+    },
+    "narsapur": {
+      "ac": 37,
+      "name": "Narsapur",
+      "person": "Vakiti Sunitha Laxma Reddy",
+      "party": "BRS",
+      "pcName": "Medak",
+      "pcSlug": "medak",
+      "mp": "Raghunandan Rao",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Vakiti Sunitha",
+        "party": "BRS",
+        "cases": 5,
+        "edu": "Graduate",
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=243",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/123.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "zahirabad": {
+      "ac": 38,
+      "name": "Zahirabad",
+      "person": "Koninty Manik Rao",
+      "party": "BRS",
+      "pcName": "Zahirabad",
+      "pcSlug": "zahirabad",
+      "mp": "Suresh Shetkar",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Koninty Manik Rao",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "Others",
+        "assets": 46353433,
+        "liab": 3617226,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=355",
+        "prevAssets": 29957050,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3396.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "sangareddy": {
+      "ac": 39,
+      "name": "Sangareddy",
+      "person": "Chintha Prabhakar",
+      "party": "BRS",
+      "pcName": "Medak",
+      "pcSlug": "medak",
+      "mp": "Raghunandan Rao",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Chinta Prabhakar",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 21287582,
+        "liab": 700000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=286"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3088.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "patancheru": {
+      "ac": 40,
+      "name": "Patancheru",
+      "person": "Gudem Mahipal Reddy",
+      "party": "INC",
+      "pcName": "Medak",
+      "pcSlug": "medak",
+      "mp": "Raghunandan Rao",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Gudem Mahipal Reddy",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "8th Pass",
+        "assets": 275663888,
+        "liab": 44692472,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=265",
+        "prevAssets": 220560676,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3065.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "dubbak": {
+      "ac": 41,
+      "name": "Dubbak",
+      "person": "Kotha Prabhakar Reddy",
+      "party": "BRS",
+      "pcName": "Medak",
+      "pcSlug": "medak",
+      "mp": "Raghunandan Rao",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kotta Prabhakar Reddy",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 1974084129,
+        "liab": 128044753,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=75"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3543.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "gajwel": {
+      "ac": 42,
+      "name": "Gajwel",
+      "person": "K. Chandrashekar Rao",
+      "party": "BRS",
+      "pcName": "Medak",
+      "pcSlug": "medak",
+      "mp": "Raghunandan Rao",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kalvakuntla Chandrashekar Rao",
+        "party": "BRS",
+        "cases": 9,
+        "edu": "Graduate",
+        "assets": 589331800,
+        "liab": 245113631,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=81",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/489.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "medchal": {
+      "ac": 43,
+      "name": "Medchal",
+      "person": "Malla Reddy",
+      "party": "BRS",
+      "pcName": "Malkajgiri",
+      "pcSlug": "malkajgiri",
+      "mp": "Etela Rajender",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Chamakura Malla Reddy",
+        "party": "BRS",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 959473407,
+        "liab": 73994301,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=198",
+        "serious": true,
+        "prevAssets": 492679933,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3432.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "malkajgiri": {
+      "ac": 44,
+      "name": "Malkajgiri",
+      "person": "Marri Rajashekar Reddy",
+      "party": "BRS",
+      "pcName": "Malkajgiri",
+      "pcSlug": "malkajgiri",
+      "mp": "Etela Rajender",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Marri Rajashekar Reddy",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 970080333,
+        "liab": 81132657,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=183"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3555.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "quthbullapur": {
+      "ac": 45,
+      "name": "Quthbullapur",
+      "person": "K. P. Vivekanand Goud",
+      "party": "BRS",
+      "pcName": "Malkajgiri",
+      "pcSlug": "malkajgiri",
+      "mp": "Etela Rajender",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "K.P. Vivekanand",
+        "party": "BRS",
+        "cases": 2,
+        "edu": "Graduate Professional",
+        "assets": 320546501,
+        "liab": 84857409,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=274",
+        "serious": true,
+        "prevAssets": 103861493,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3198.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kukatpally": {
+      "ac": 46,
+      "name": "Kukatpally",
+      "person": "Madhavaram Krishna Rao",
+      "party": "BRS",
+      "pcName": "Malkajgiri",
+      "pcSlug": "malkajgiri",
+      "mp": "Etela Rajender",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Madhavaram Krishna Rao",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "8th Pass",
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=158",
+        "prevAssets": 39533966,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3190.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "uppal": {
+      "ac": 47,
+      "name": "Uppal",
+      "person": "Bandari Lakshma Reddy",
+      "party": "BRS",
+      "pcName": "Malkajgiri",
+      "pcSlug": "malkajgiri",
+      "mp": "Etela Rajender",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Bandari Lakshma Reddy",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "8th Pass",
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=322"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3573.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "ibrahimpatnam": {
+      "ac": 48,
+      "name": "Ibrahimpatnam",
+      "person": "Malreddy Ranga Reddy",
+      "party": "INC",
+      "pcName": "Bhongir",
+      "pcSlug": "bhongir",
+      "mp": "Chamala Kiran Kumar Reddy",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Malreddy Ranga Reddy",
+        "party": "INC",
+        "cases": 9,
+        "edu": "Post Graduate",
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=99",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/1642.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "l-b-nagar": {
+      "ac": 49,
+      "name": "L. B. Nagar",
+      "person": "Devireddy Sudheer Reddy",
+      "party": "BRS",
+      "pcName": "Malkajgiri",
+      "pcSlug": "malkajgiri",
+      "mp": "Etela Rajender",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Devireddy Sudhir Reddy",
+        "party": "BRS",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 215835581,
+        "liab": 21308317,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=161",
+        "prevAssets": 136625370,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3434.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "maheshwaram": {
+      "ac": 50,
+      "name": "Maheshwaram",
+      "person": "Sabitha Indra Reddy",
+      "party": "BRS",
+      "pcName": "Chevella",
+      "pcSlug": "chevella",
+      "mp": "Konda Vishweshwar Reddy",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Patlolla Sabitha Indra Reddy",
+        "party": "BRS",
+        "cases": 5,
+        "edu": "12th Pass",
+        "assets": 92728164,
+        "liab": 0,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=173",
+        "serious": true,
+        "prevAssets": 53969034,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3435.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "rajendranagar": {
+      "ac": 51,
+      "name": "Rajendranagar",
+      "person": "T. Prakash Goud",
+      "party": "INC",
+      "pcName": "Chevella",
+      "pcSlug": "chevella",
+      "mp": "Konda Vishweshwar Reddy",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "T. Prakash Goud",
+        "party": "BRS",
+        "cases": 1,
+        "edu": "5th Pass",
+        "assets": 181507981,
+        "liab": 584000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=277",
+        "serious": true,
+        "prevAssets": 82860000,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/1320.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "serilingampally": {
+      "ac": 52,
+      "name": "Serilingampally",
+      "person": "Arekapudi Gandhi",
+      "party": "INC",
+      "pcName": "Chevella",
+      "pcSlug": "chevella",
+      "mp": "Konda Vishweshwar Reddy",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Arekapudi Gandhi",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 851468823,
+        "liab": 18268334,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=298",
+        "prevAssets": 622284176,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3199.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "chevella": {
+      "ac": 53,
+      "name": "Chevella",
+      "person": "Kale Yadaiah",
+      "party": "INC",
+      "pcName": "Chevella",
+      "pcSlug": "chevella",
+      "mp": "Konda Vishweshwar Reddy",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kale Yadaiah",
+        "party": "BRS",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 16467634,
+        "liab": 1930651,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=57",
+        "serious": true,
+        "prevAssets": 3754200,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3185.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "pargi": {
+      "ac": 54,
+      "name": "Pargi",
+      "person": "T. Ram Mohan Reddy",
+      "party": "INC",
+      "pcName": "Chevella",
+      "pcSlug": "chevella",
+      "mp": "Konda Vishweshwar Reddy",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Tammannagari Ram Mohan Reddy",
+        "party": "INC",
+        "cases": 2,
+        "edu": "Doctorate",
+        "assets": 448116034,
+        "liab": 45492863,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=260"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3094.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "vikarabad": {
+      "ac": 55,
+      "name": "Vikarabad",
+      "person": "Gaddam Prasad Kumar",
+      "party": "INC",
+      "pcName": "Chevella",
+      "pcSlug": "chevella",
+      "mp": "Konda Vishweshwar Reddy",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Gaddam Prasad Kumar",
+        "party": "INC",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 31136497,
+        "liab": 983500,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=329"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/1326.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "tandur": {
+      "ac": 56,
+      "name": "Tandur",
+      "person": "B. Manohar Reddy",
+      "party": "INC",
+      "pcName": "Chevella",
+      "pcSlug": "chevella",
+      "mp": "Konda Vishweshwar Reddy",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "B. Manohar Reddy",
+        "party": "INC",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 661453215,
+        "liab": 79524014,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=317"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3575.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "musheerabad": {
+      "ac": 57,
+      "name": "Musheerabad",
+      "person": "Muta Gopal",
+      "party": "BRS",
+      "pcName": "Secunderabad",
+      "pcSlug": "secunderabad",
+      "mp": "G. Kishan Reddy",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Muta Gopal",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "Graduate",
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=215",
+        "prevAssets": 37634297,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3428.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "malakpet": {
+      "ac": 58,
+      "name": "Malakpet",
+      "person": "Ahmed Bin Abdullah Balala",
+      "party": "AIMIM",
+      "pcName": "Hyderabad",
+      "pcSlug": "hyderabad",
+      "mp": "Asaduddin Owaisi",
+      "mpParty": "AIMIM",
+      "affidavit": {
+        "person": "Ahmed Bin Abdullah Balala",
+        "party": "All India Majlis-E-Ittehadul Muslimeen",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 237119989,
+        "liab": 96388159,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=179",
+        "prevAssets": 135693850,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/281.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "amberpet": {
+      "ac": 59,
+      "name": "Amberpet",
+      "person": "Kaleru Venkatesh",
+      "party": "BRS",
+      "pcName": "Secunderabad",
+      "pcSlug": "secunderabad",
+      "mp": "G. Kishan Reddy",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kaleru Venkatesh",
+        "party": "BRS",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 99565179,
+        "liab": 29989514,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=12",
+        "serious": true,
+        "prevAssets": 24884675,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3395.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "khairatabad": {
+      "ac": 60,
+      "name": "Khairatabad",
+      "person": "Danam Nagender",
+      "party": "BRS",
+      "pcName": "Secunderabad",
+      "pcSlug": "secunderabad",
+      "mp": "G. Kishan Reddy",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Danam Nagender",
+        "party": "BRS",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 688915252,
+        "liab": 495530000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=127",
+        "serious": true,
+        "prevAssets": 410797119,
+        "prevElection": "telangana2018"
+      }
+    },
+    "jubilee-hills": {
+      "ac": 61,
+      "name": "Jubilee Hills",
+      "person": "Vallala Naveen Yadav",
+      "party": "INC",
+      "pcName": "Secunderabad",
+      "pcSlug": "secunderabad",
+      "mp": "G. Kishan Reddy",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Maganti Gopinath",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 199303309,
+        "liab": 3000000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=109",
+        "prevAssets": 117160680,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3618.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "sanathnagar": {
+      "ac": 62,
+      "name": "Sanathnagar",
+      "person": "Talasani Srinivas Yadav",
+      "party": "BRS",
+      "pcName": "Secunderabad",
+      "pcSlug": "secunderabad",
+      "mp": "G. Kishan Reddy",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Talasani Srinivas Yadav",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 749101480,
+        "liab": 138894574,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=283",
+        "prevAssets": 361280000,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/1921.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "nampally": {
+      "ac": 63,
+      "name": "Nampally",
+      "person": "Mohammad Majid Hussain",
+      "party": "AIMIM",
+      "pcName": "Secunderabad",
+      "pcSlug": "secunderabad",
+      "mp": "G. Kishan Reddy",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Mohammed Majid Hussain",
+        "party": "All India Majlis-E-Ittehadul Muslimeen",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 25170108,
+        "liab": 1688662,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=231",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3564.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "karwan": {
+      "ac": 64,
+      "name": "Karwan",
+      "person": "Kausar Mohiuddin",
+      "party": "AIMIM",
+      "pcName": "Hyderabad",
+      "pcSlug": "hyderabad",
+      "mp": "Asaduddin Owaisi",
+      "mpParty": "AIMIM",
+      "affidavit": {
+        "person": "Kausar Mohiuddin",
+        "party": "All India Majlis-E-Ittehadul Muslimeen",
+        "cases": 1,
+        "edu": "10th Pass",
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=1428",
+        "prevAssets": 5801174,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3099.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "goshamahal": {
+      "ac": 65,
+      "name": "Goshamahal",
+      "person": "T. Raja Singh",
+      "party": "IND",
+      "pcName": "Hyderabad",
+      "pcSlug": "hyderabad",
+      "mp": "Asaduddin Owaisi",
+      "mpParty": "AIMIM",
+      "affidavit": {
+        "person": "T. Raja Singh",
+        "party": "BJP",
+        "cases": 87,
+        "edu": "Literate",
+        "assets": 40744889,
+        "liab": 1360455,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=87",
+        "serious": true,
+        "prevAssets": 33117897,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3083.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "charminar": {
+      "ac": 66,
+      "name": "Charminar",
+      "person": "Mir Zulfeqar Ali",
+      "party": "AIMIM",
+      "pcName": "Hyderabad",
+      "pcSlug": "hyderabad",
+      "mp": "Asaduddin Owaisi",
+      "mpParty": "AIMIM",
+      "affidavit": {
+        "person": "Mir Zulfeqar Ali",
+        "party": "All India Majlis-E-Ittehadul Muslimeen",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 101368471,
+        "liab": 5800000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=148",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3537.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "chandrayangutta": {
+      "ac": 67,
+      "name": "Chandrayangutta",
+      "person": "Akbaruddin Owaisi",
+      "party": "AIMIM",
+      "pcName": "Hyderabad",
+      "pcSlug": "hyderabad",
+      "mp": "Asaduddin Owaisi",
+      "mpParty": "AIMIM",
+      "affidavit": {
+        "person": "Akbar Uddin Owaisi",
+        "party": "All India Majlis-E-Ittehadul Muslimeen",
+        "cases": 6,
+        "edu": "12th Pass",
+        "assets": 187769246,
+        "liab": 59920554,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=1166",
+        "serious": true,
+        "prevAssets": 243068341,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/284.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "yakutpura": {
+      "ac": 68,
+      "name": "Yakutpura",
+      "person": "Jaffer Hussain",
+      "party": "AIMIM",
+      "pcName": "Hyderabad",
+      "pcSlug": "hyderabad",
+      "mp": "Asaduddin Owaisi",
+      "mpParty": "AIMIM",
+      "affidavit": {
+        "person": "Jaffar Hussain",
+        "party": "All India Majlis-E-Ittehadul Muslimeen",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 333604592,
+        "liab": 7735000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=347",
+        "prevAssets": 106651987,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3092.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "bahadurpura": {
+      "ac": 69,
+      "name": "Bahadurpura",
+      "person": "Mohammed Mubeen",
+      "party": "AIMIM",
+      "pcName": "Hyderabad",
+      "pcSlug": "hyderabad",
+      "mp": "Asaduddin Owaisi",
+      "mpParty": "AIMIM",
+      "affidavit": {
+        "person": "Mohammed Mubeen",
+        "party": "All India Majlis-E-Ittehadul Muslimeen",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 15045139,
+        "liab": 0,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=1442"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3531.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "secunderabad": {
+      "ac": 70,
+      "name": "Secunderabad",
+      "person": "T. Padma Rao Goud",
+      "party": "BRS",
+      "pcName": "Secunderabad",
+      "pcSlug": "secunderabad",
+      "mp": "G. Kishan Reddy",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Padma Rao. T",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 33324499,
+        "liab": 1407000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=292",
+        "prevAssets": 32313863,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/1241.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "secunderabad-cantt": {
+      "ac": 71,
+      "name": "Secunderabad Cantt.",
+      "person": "Narayanan Sri Ganesh",
+      "party": "INC",
+      "pcName": "Malkajgiri",
+      "pcSlug": "malkajgiri",
+      "mp": "Etela Rajender",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Lasya Nanditha Sayanna",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "12th Pass",
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=295"
+      }
+    },
+    "kodangal": {
+      "ac": 72,
+      "name": "Kodangal",
+      "person": "Anumula Revanth Reddy",
+      "party": "INC",
+      "pcName": "Mahbubnagar",
+      "pcSlug": "mahbubnagar",
+      "mp": "D. K. Aruna",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Anumula Revanth Reddy",
+        "party": "INC",
+        "cases": 89,
+        "edu": "Graduate",
+        "assets": 300498852,
+        "liab": 13019901,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=141",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/1681.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "narayanpet": {
+      "ac": 73,
+      "name": "Narayanpet",
+      "person": "Chittem Parinika Reddy",
+      "party": "INC",
+      "pcName": "Mahbubnagar",
+      "pcSlug": "mahbubnagar",
+      "mp": "D. K. Aruna",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Chittem Parnika Reddy",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 33420393,
+        "liab": 2763636,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=236"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3581.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "mahbubnagar": {
+      "ac": 74,
+      "name": "Mahbubnagar",
+      "person": "Yennam Srinivas Reddy",
+      "party": "INC",
+      "pcName": "Mahbubnagar",
+      "pcSlug": "mahbubnagar",
+      "mp": "D. K. Aruna",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Yennam Srinivas Reddy",
+        "party": "INC",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 48540794,
+        "liab": 3117183,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=171"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/1902.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "jadcherla": {
+      "ac": 75,
+      "name": "Jadcherla",
+      "person": "Janampalli Anirudh Reddy",
+      "party": "INC",
+      "pcName": "Mahbubnagar",
+      "pcSlug": "mahbubnagar",
+      "mp": "D. K. Aruna",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Anirudh Reddy Janampalli",
+        "party": "INC",
+        "cases": 2,
+        "edu": "Graduate Professional",
+        "assets": 485742143,
+        "liab": 99629800,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=102",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3546.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "devarkadra": {
+      "ac": 76,
+      "name": "Devarkadra",
+      "person": "Gavinolla Madhusudan Reddy",
+      "party": "INC",
+      "pcName": "Mahbubnagar",
+      "pcSlug": "mahbubnagar",
+      "mp": "D. K. Aruna",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Gavinolla Madhusudan Reddy (Gmr)",
+        "party": "INC",
+        "cases": 5,
+        "edu": "Graduate Professional",
+        "assets": 46014000,
+        "liab": 11300000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=68",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3540.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "makthal": {
+      "ac": 77,
+      "name": "Makthal",
+      "person": "Vakiti Srihari",
+      "party": "INC",
+      "pcName": "Mahbubnagar",
+      "pcSlug": "mahbubnagar",
+      "mp": "D. K. Aruna",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Vakiti Srihari",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 13240543,
+        "liab": 4180000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=177"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3554.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "wanaparthy": {
+      "ac": 78,
+      "name": "Wanaparthy",
+      "person": "Tudi Megha Reddy",
+      "party": "INC",
+      "pcName": "Nagarkurnool",
+      "pcSlug": "nagarkurnool",
+      "mp": "Mallu Ravi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Megha Reddy Tudi",
+        "party": "INC",
+        "cases": 2,
+        "edu": "12th Pass",
+        "assets": 186687709,
+        "liab": 36534929,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=332",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3570.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "gadwal": {
+      "ac": 79,
+      "name": "Gadwal",
+      "person": "Bandla Krishna Mohan Reddy",
+      "party": "BRS",
+      "pcName": "Nagarkurnool",
+      "pcSlug": "nagarkurnool",
+      "mp": "Mallu Ravi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Bandla Krishna Mohan Reddy",
+        "party": "BRS",
+        "cases": 2,
+        "edu": "12th Pass",
+        "assets": 121377279,
+        "liab": 18220722,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=78",
+        "serious": true,
+        "prevAssets": 10907923,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3417.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "alampur": {
+      "ac": 80,
+      "name": "Alampur",
+      "person": "Vijayudu",
+      "party": "BRS",
+      "pcName": "Nagarkurnool",
+      "pcSlug": "nagarkurnool",
+      "mp": "Mallu Ravi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Vijayudu",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 5970537,
+        "liab": 180000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=853"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3528.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "nagarkurnool": {
+      "ac": 81,
+      "name": "Nagarkurnool",
+      "person": "Kuchkulla Rajesh Reddy",
+      "party": "INC",
+      "pcName": "Nagarkurnool",
+      "pcSlug": "nagarkurnool",
+      "mp": "Mallu Ravi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Dr. Kuchkulla Rajesh Reddy",
+        "party": "INC",
+        "cases": 2,
+        "edu": "Post Graduate",
+        "assets": 291573743,
+        "liab": 12000000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=220"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3563.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "achampet": {
+      "ac": 82,
+      "name": "Achampet",
+      "person": "Chikkudu Vamshi Krishna",
+      "party": "INC",
+      "pcName": "Nagarkurnool",
+      "pcSlug": "nagarkurnool",
+      "mp": "Mallu Ravi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Chikkudu Vamshi Krishna",
+        "party": "INC",
+        "cases": 6,
+        "edu": "Post Graduate",
+        "assets": 46958056,
+        "liab": 45358095,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=2293",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/57.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kalwakurthy": {
+      "ac": 83,
+      "name": "Kalwakurthy",
+      "person": "Kasireddy Narayan Reddy",
+      "party": "INC",
+      "pcName": "Nagarkurnool",
+      "pcSlug": "nagarkurnool",
+      "mp": "Mallu Ravi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Narayan Reddy Kasireddy",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 635893778,
+        "liab": 68702352,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=117"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3549.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "shadnagar": {
+      "ac": 84,
+      "name": "Shadnagar",
+      "person": "K. Shankaraiah",
+      "party": "INC",
+      "pcName": "Mahbubnagar",
+      "pcSlug": "mahbubnagar",
+      "mp": "D. K. Aruna",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "K Shankaraiah",
+        "party": "INC",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 105706874,
+        "liab": 7200000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=303",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3577.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kollapur": {
+      "ac": 85,
+      "name": "Kollapur",
+      "person": "Jupally Krishna Rao",
+      "party": "INC",
+      "pcName": "Nagarkurnool",
+      "pcSlug": "nagarkurnool",
+      "mp": "Mallu Ravi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Jupally Krishna Rao",
+        "party": "INC",
+        "cases": 3,
+        "edu": "Graduate",
+        "assets": 31889171,
+        "liab": 15000000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=151",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/843.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "devarakonda": {
+      "ac": 86,
+      "name": "Devarakonda",
+      "person": "Nenavath Balu Naik",
+      "party": "INC",
+      "pcName": "Nalgonda",
+      "pcSlug": "nalgonda",
+      "mp": "Raghuveer Reddy Kunduru",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Balu Naik Nenavath",
+        "party": "INC",
+        "cases": 2,
+        "edu": "Graduate",
+        "assets": 2893192,
+        "liab": 0,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=65"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/398.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "nagarjuna-sagar": {
+      "ac": 87,
+      "name": "Nagarjuna Sagar",
+      "person": "Kunduru Jayaveer Reddy",
+      "party": "INC",
+      "pcName": "Nalgonda",
+      "pcSlug": "nalgonda",
+      "mp": "Raghuveer Reddy Kunduru",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kunduru Jayaveer",
+        "party": "INC",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 369961134,
+        "liab": 88985000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=217",
+        "serious": true
+      }
+    },
+    "miryalaguda": {
+      "ac": 88,
+      "name": "Miryalaguda",
+      "person": "Bathula Laxma Reddy",
+      "party": "INC",
+      "pcName": "Nalgonda",
+      "pcSlug": "nalgonda",
+      "mp": "Raghuveer Reddy Kunduru",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Bathula Laxma Reddy",
+        "party": "INC",
+        "cases": 4,
+        "edu": "Others",
+        "assets": 490939725,
+        "liab": 107958883,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=203",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3559.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "huzurnagar": {
+      "ac": 89,
+      "name": "Huzurnagar",
+      "person": "Nalamada Uttam Kumar Reddy",
+      "party": "INC",
+      "pcName": "Nalgonda",
+      "pcSlug": "nalgonda",
+      "mp": "Raghuveer Reddy Kunduru",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Uttam Kumar Reddy Nalamada",
+        "party": "INC",
+        "cases": 11,
+        "edu": "Graduate",
+        "assets": 59937719,
+        "liab": 8568468,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=96"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/2051.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kodad": {
+      "ac": 90,
+      "name": "Kodad",
+      "person": "Nalamada Padmavathi Reddy",
+      "party": "INC",
+      "pcName": "Nalgonda",
+      "pcSlug": "nalgonda",
+      "mp": "Raghuveer Reddy Kunduru",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Nalamada Padmavathi Reddy",
+        "party": "INC",
+        "cases": 3,
+        "edu": "Graduate Professional",
+        "assets": 59937719,
+        "liab": 8568468,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=137"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3050.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "suryapet": {
+      "ac": 91,
+      "name": "Suryapet",
+      "person": "Guntakandla Jagadish Reddy",
+      "party": "BRS",
+      "pcName": "Nalgonda",
+      "pcSlug": "nalgonda",
+      "mp": "Raghuveer Reddy Kunduru",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Guntakandla Jagadish Reddy",
+        "party": "BRS",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 110170275,
+        "liab": 33024170,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=313",
+        "serious": true,
+        "prevAssets": 37090580,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3066.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "nalgonda": {
+      "ac": 92,
+      "name": "Nalgonda",
+      "person": "Komatireddy Venkat Reddy",
+      "party": "INC",
+      "pcName": "Nalgonda",
+      "pcSlug": "nalgonda",
+      "mp": "Raghuveer Reddy Kunduru",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Komati Reddy Venkat Reddy",
+        "party": "INC",
+        "cases": 6,
+        "edu": "12th Pass",
+        "assets": 395547013,
+        "liab": 64477630,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=226",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/2122.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "munugode": {
+      "ac": 93,
+      "name": "Munugode",
+      "person": "Komatireddy Raj Gopal Reddy",
+      "party": "INC",
+      "pcName": "Bhongir",
+      "pcSlug": "bhongir",
+      "mp": "Chamala Kiran Kumar Reddy",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Komatireddy Raj Gopal Reddy",
+        "party": "INC",
+        "cases": 4,
+        "edu": "Graduate",
+        "assets": 4583939115,
+        "liab": 41436400,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=211"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3430.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "bhongir": {
+      "ac": 94,
+      "name": "Bhongir",
+      "person": "Kumbam Anil Kumar Reddy",
+      "party": "INC",
+      "pcName": "Bhongir",
+      "pcSlug": "bhongir",
+      "mp": "Chamala Kiran Kumar Reddy",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kumbam Anil Kumar Reddy",
+        "party": "INC",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 2118494530,
+        "liab": 130060000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=39"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3533.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "nakrekal": {
+      "ac": 95,
+      "name": "Nakrekal",
+      "person": "Vemula Veeresham",
+      "party": "INC",
+      "pcName": "Bhongir",
+      "pcSlug": "bhongir",
+      "mp": "Chamala Kiran Kumar Reddy",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Vemula Veeresham",
+        "party": "INC",
+        "cases": 8,
+        "edu": "Post Graduate",
+        "assets": 73835859,
+        "liab": 3244568,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=223",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3051.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "thungathurthi": {
+      "ac": 96,
+      "name": "Thungathurthi",
+      "person": "Mandula Samual",
+      "party": "INC",
+      "pcName": "Bhongir",
+      "pcSlug": "bhongir",
+      "mp": "Chamala Kiran Kumar Reddy",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Mandula Samel",
+        "party": "INC",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 35928660,
+        "liab": 8475000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=320"
+      }
+    },
+    "alair": {
+      "ac": 97,
+      "name": "Alair",
+      "person": "Beerla Ilaiah",
+      "party": "INC",
+      "pcName": "Bhongir",
+      "pcSlug": "bhongir",
+      "mp": "Chamala Kiran Kumar Reddy",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ilaiah Beerla",
+        "party": "INC",
+        "cases": 4,
+        "edu": "Graduate",
+        "assets": 106639179,
+        "liab": 29888933,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=9",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3527.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "jangaon": {
+      "ac": 98,
+      "name": "Jangaon",
+      "person": "Palla Rajeshwar Reddy",
+      "party": "BRS",
+      "pcName": "Bhongir",
+      "pcSlug": "bhongir",
+      "mp": "Chamala Kiran Kumar Reddy",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Palla Rajeshwar Reddy",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "Doctorate",
+        "assets": 224396786,
+        "liab": 50068734,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=106"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3547.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "ghanpur-station": {
+      "ac": 99,
+      "name": "Ghanpur (Station)",
+      "person": "Kadiyam Srihari",
+      "party": "INC",
+      "pcName": "Warangal",
+      "pcSlug": "warangal",
+      "mp": "Kadiyam Kavya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kadiyam Srihari",
+        "party": "BRS",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 45987825,
+        "liab": 5664573,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=84"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/1895.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "palakurthi": {
+      "ac": 100,
+      "name": "Palakurthi",
+      "person": "Mamidala Yashaswini Reddy",
+      "party": "INC",
+      "pcName": "Warangal",
+      "pcSlug": "warangal",
+      "mp": "Kadiyam Kavya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Yashaswini Mamidala",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 560600073,
+        "liab": 128931,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=258"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3585.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "dornakal": {
+      "ac": 101,
+      "name": "Dornakal",
+      "person": "Jatoth Ram Chander Naik",
+      "party": "INC",
+      "pcName": "Mahabubabad",
+      "pcSlug": "mahabubabad",
+      "mp": "Balram Naik",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Jatoth Ram Chander Naik",
+        "party": "INC",
+        "cases": 4,
+        "edu": "Post Graduate",
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=74",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3542.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "mahabubabad": {
+      "ac": 102,
+      "name": "Mahabubabad",
+      "person": "Murali Naik Bhukya",
+      "party": "INC",
+      "pcName": "Mahabubabad",
+      "pcSlug": "mahabubabad",
+      "mp": "Balram Naik",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Dr. Murali Naik Bhukya",
+        "party": "INC",
+        "cases": 3,
+        "edu": "Post Graduate",
+        "assets": 62194707,
+        "liab": 3587411,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=168"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3553.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "narsampet": {
+      "ac": 103,
+      "name": "Narsampet",
+      "person": "Donthi Madhava Reddy",
+      "party": "INC",
+      "pcName": "Mahabubabad",
+      "pcSlug": "mahabubabad",
+      "mp": "Balram Naik",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Donthi Madhava Reddy",
+        "party": "INC",
+        "cases": 2,
+        "edu": "12th Pass",
+        "assets": 179331609,
+        "liab": 1400313,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=239",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3047.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "parkal": {
+      "ac": 104,
+      "name": "Parkal",
+      "person": "Revuri Prakash Reddy",
+      "party": "INC",
+      "pcName": "Warangal",
+      "pcSlug": "warangal",
+      "mp": "Kadiyam Kavya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Revuri Prakash Reddy",
+        "party": "INC",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 93666331,
+        "liab": 2853612,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=263"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/1324.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "warangal-west": {
+      "ac": 105,
+      "name": "Warangal West",
+      "person": "Naini Rajender Reddy",
+      "party": "INC",
+      "pcName": "Warangal",
+      "pcSlug": "warangal",
+      "mp": "Kadiyam Kavya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Naini Rajender Reddy",
+        "party": "INC",
+        "cases": 8,
+        "edu": "12th Pass",
+        "assets": 78380333,
+        "liab": 12612970,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=340",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3569.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "warangal-east": {
+      "ac": 106,
+      "name": "Warangal East",
+      "person": "Konda Surekha",
+      "party": "INC",
+      "pcName": "Warangal",
+      "pcSlug": "warangal",
+      "mp": "Kadiyam Kavya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Konda Surekha",
+        "party": "INC",
+        "cases": 5,
+        "edu": "Graduate",
+        "assets": 59865500,
+        "liab": 0,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=337",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/230.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "waradhanapet": {
+      "ac": 107,
+      "name": "Waradhanapet",
+      "person": "K. R. Nagaraj",
+      "party": "INC",
+      "pcName": "Warangal",
+      "pcSlug": "warangal",
+      "mp": "Kadiyam Kavya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "K.R.Nagaraj.K",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 80750000,
+        "liab": 2040032,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=334"
+      }
+    },
+    "bhupalpalle": {
+      "ac": 108,
+      "name": "Bhupalpalle",
+      "person": "Gandra Satyanarayana Rao",
+      "party": "INC",
+      "pcName": "Warangal",
+      "pcSlug": "warangal",
+      "mp": "Kadiyam Kavya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Gandra Satyanarayana Rao",
+        "party": "INC",
+        "cases": 5,
+        "edu": "Others",
+        "assets": 119012514,
+        "liab": 17840000,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=41",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3534.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "mulug": {
+      "ac": 109,
+      "name": "Mulug",
+      "person": "Dansari Anasuya",
+      "party": "INC",
+      "pcName": "Mahabubabad",
+      "pcSlug": "mahabubabad",
+      "mp": "Balram Naik",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Danasari Anasuya Seethakka",
+        "party": "INC",
+        "cases": 6,
+        "edu": "Doctorate",
+        "assets": 8283669,
+        "liab": 2474764,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=208",
+        "prevAssets": 5030000,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/76.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "pinapaka": {
+      "ac": 110,
+      "name": "Pinapaka",
+      "person": "Payam Venkateswarlu",
+      "party": "INC",
+      "pcName": "Mahabubabad",
+      "pcSlug": "mahabubabad",
+      "mp": "Balram Naik",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Payam Venkateswarlu",
+        "party": "INC",
+        "cases": 2,
+        "edu": "12th Pass",
+        "assets": 71027966,
+        "liab": 801600,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=272"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/2312.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "yellandu": {
+      "ac": 111,
+      "name": "Yellandu",
+      "person": "Koram Kanakaiah",
+      "party": "INC",
+      "pcName": "Mahabubabad",
+      "pcSlug": "mahabubabad",
+      "mp": "Balram Naik",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Koram Kanakaiah",
+        "party": "INC",
+        "cases": 1,
+        "edu": "5th Pass",
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=350"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3090.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "khammam": {
+      "ac": 112,
+      "name": "Khammam",
+      "person": "Thummala Nageswara Rao",
+      "party": "INC",
+      "pcName": "Khammam",
+      "pcSlug": "khammam",
+      "mp": "R. Raghuram Reddy",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Tummala Nageswara Rao",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 178852568,
+        "liab": 8156736,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=131"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/1092.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "palair": {
+      "ac": 113,
+      "name": "Palair",
+      "person": "Ponguleti Srinivasa Reddy",
+      "party": "INC",
+      "pcName": "Khammam",
+      "pcSlug": "khammam",
+      "mp": "R. Raghuram Reddy",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ponguleti Srinivasa Reddy",
+        "party": "INC",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 4339334880,
+        "liab": 435324214,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=254"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3584.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "madhira": {
+      "ac": 114,
+      "name": "Madhira",
+      "person": "Mallu Bhatti Vikramarka",
+      "party": "INC",
+      "pcName": "Khammam",
+      "pcSlug": "khammam",
+      "mp": "R. Raghuram Reddy",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Bhatti Vikramarka Mallu",
+        "party": "INC",
+        "cases": 3,
+        "edu": "Post Graduate",
+        "assets": 81326605,
+        "liab": 0,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=165",
+        "prevAssets": 44156604,
+        "prevElection": "telangana2018"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/434.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "wyra": {
+      "ac": 115,
+      "name": "Wyra",
+      "person": "Maloth Ramdas",
+      "party": "INC",
+      "pcName": "Khammam",
+      "pcSlug": "khammam",
+      "mp": "R. Raghuram Reddy",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ramdas Maloth",
+        "party": "INC",
+        "cases": 3,
+        "edu": "12th Pass",
+        "assets": 33857323,
+        "liab": 1520609,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=343"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3567.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "sathupalli": {
+      "ac": 116,
+      "name": "Sathupalli",
+      "person": "Matta Ragamayee",
+      "party": "INC",
+      "pcName": "Khammam",
+      "pcSlug": "khammam",
+      "mp": "R. Raghuram Reddy",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Matta Ragamayee",
+        "party": "INC",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 19241001,
+        "liab": 0,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=290"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3579.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "kothagudem": {
+      "ac": 117,
+      "name": "Kothagudem",
+      "person": "Kunamneni Sambasiva Rao",
+      "party": "CPI",
+      "pcName": "Khammam",
+      "pcSlug": "khammam",
+      "mp": "R. Raghuram Reddy",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kunamneni Sambasiva Rao",
+        "party": "CPI",
+        "cases": 4,
+        "edu": "Graduate",
+        "assets": 23339376,
+        "liab": 432246,
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=156",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/1702.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    },
+    "aswaraopeta": {
+      "ac": 118,
+      "name": "Aswaraopeta",
+      "person": "Jare Adinarayana",
+      "party": "INC",
+      "pcName": "Khammam",
+      "pcSlug": "khammam",
+      "mp": "R. Raghuram Reddy",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Adinarayana Jare",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "url": "https://myneta.info/Telangana2023/candidate.php?candidate_id=143"
+      },
+      "photo": {
+        "url": "https://admin-legislature.telangana.gov.in//preview.tsl?filePath=photoPath&fileName=16/3530.jpg",
+        "page": "https://legislature.telangana.gov.in/assemblymemprofile",
+        "licence": "Official Telangana Legislative Assembly",
+        "author": "Telangana Legislative Assembly",
+        "article": null,
+        "source": "official"
+      }
+    }
+  }
+}

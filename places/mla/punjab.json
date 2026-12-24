@@ -1,1 +1,3152 @@
-{"state":"Punjab","slug":"punjab","checked":"2026-12-24","sources":{"seats":"places/in/punjab.geojson","affidavits":"https://myneta.info/Punjab2022/index.php?action=show_winners&sort=default","affidavitsChecked":"2026-12-24","officialList":"https://en.wikipedia.org/wiki/Punjab_Legislative_Assembly","neva":"https://pvs.neva.gov.in/","nevaChecked":"2026-12-24"},"counts":{"total":117,"affidavit":117,"serious":27,"unmatched":0,"photo":101},"seats":{"sujanpur":{"ac":1,"name":"Sujanpur","person":"Naresh Puri","party":"INC","pcName":"Gurdaspur","pcSlug":"gurdaspur","mp":"Sukhjinder Singh Randhawa","mpParty":"INC","affidavit":{"person":"Naresh Puri","party":"INC","cases":0,"edu":"Graduate","assets":358353465,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=130"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_25_30.jpeg","page":"https://pvs.neva.gov.in/Member/Details/200?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"bhoa":{"ac":2,"name":"Bhoa","person":"Lal Chand Kataruchakk","party":"AAP","pcName":"Gurdaspur","pcSlug":"gurdaspur","mp":"Sukhjinder Singh Randhawa","mpParty":"INC","affidavit":{"person":"Lal Chand","party":"AAP","cases":1,"edu":"10th Pass","assets":619225,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=264"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_31_22.jpg","page":"https://pvs.neva.gov.in/Member/Details/192?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"pathankot":{"ac":3,"name":"Pathankot","person":"Ashwani Kumar Sharma","party":"BJP","pcName":"Gurdaspur","pcSlug":"gurdaspur","mp":"Sukhjinder Singh Randhawa","mpParty":"INC","affidavit":{"person":"Ashwani Kumar Sharma","party":"BJP","cases":1,"edu":"Graduate","assets":14066533,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=269"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_08_10.jpg","page":"https://pvs.neva.gov.in/Member/Details/140?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"gurdaspur":{"ac":4,"name":"Gurdaspur","person":"Barindermeet Singh Pahra","party":"INC","pcName":"Gurdaspur","pcSlug":"gurdaspur","mp":"Sukhjinder Singh Randhawa","mpParty":"INC","affidavit":{"person":"Barindermeet Singh Pahra","party":"INC","cases":0,"edu":"Others","assets":18528272,"liab":8545085,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=271","prevAssets":16408437,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/12_01_2023_09_19_42.jpg","page":"https://pvs.neva.gov.in/Member/Details/20?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"dina-nagar":{"ac":5,"name":"Dina Nagar","person":"Aruna Chaudhary","party":"INC","pcName":"Gurdaspur","pcSlug":"gurdaspur","mp":"Sukhjinder Singh Randhawa","mpParty":"INC","affidavit":{"person":"Aruna Chaudhary","party":"INC","cases":0,"edu":"Graduate Professional","assets":77967790,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=484","prevAssets":51662751,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_55_29.jpeg","page":"https://pvs.neva.gov.in/Member/Details/13?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"qadian":{"ac":6,"name":"Qadian","person":"Partap Singh Bajwa","party":"INC","pcName":"Gurdaspur","pcSlug":"gurdaspur","mp":"Sukhjinder Singh Randhawa","mpParty":"INC","affidavit":{"person":"Partap Singh Bajwa","party":"INC","cases":0,"edu":"Graduate","assets":369119618,"liab":10256481,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=170"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/03_14_2023_12_50_17.jpg","page":"https://pvs.neva.gov.in/Member/Details/204?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"batala":{"ac":7,"name":"Batala","person":"Amansher Singh","party":"AAP","pcName":"Gurdaspur","pcSlug":"gurdaspur","mp":"Sukhjinder Singh Randhawa","mpParty":"INC","affidavit":{"person":"Amansher Singh (Shery Kalsi)","party":"AAP","cases":0,"edu":"10th Pass","assets":38994784,"liab":1161530,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=490"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_10_50.jpeg","page":"https://pvs.neva.gov.in/Member/Details/133?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"sri-hargobindpur":{"ac":8,"name":"Sri Hargobindpur","person":"Amarpal Singh","party":"AAP","pcName":"Hoshiarpur","pcSlug":"hoshiarpur","mp":"Raj Kumar Chabbewal","mpParty":"AAP","affidavit":{"person":"Amarpal Singh","party":"AAP","cases":1,"edu":"Post Graduate","assets":2369000,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=499"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_10_20.jpg","page":"https://pvs.neva.gov.in/Member/Details/134?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"fatehgarh-churian":{"ac":9,"name":"Fatehgarh Churian","person":"Tripat Rajinder Singh Bajwa","party":"INC","pcName":"Gurdaspur","pcSlug":"gurdaspur","mp":"Sukhjinder Singh Randhawa","mpParty":"INC","affidavit":{"person":"Tripat Rajinder Singh","party":"INC","cases":0,"edu":"Graduate","assets":68912196,"liab":27404995,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=507","prevAssets":50086422,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/119.jpg","page":"https://pvs.neva.gov.in/Member/Details/119?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"dera-baba-nanak":{"ac":10,"name":"Dera Baba Nanak","person":"Gurdeep Singh Randhawa","party":"AAP","pcName":"Gurdaspur","pcSlug":"gurdaspur","mp":"Sukhjinder Singh Randhawa","mpParty":"INC","affidavit":{"person":"Sukhjinder Singh Randhawa","party":"INC","cases":0,"edu":"12th Pass","assets":51187545,"liab":1593063,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=53","prevAssets":35819784,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/11_28_2024_12_06_03.jpg","page":"https://pvs.neva.gov.in/Member/Details/228?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"ajnala":{"ac":11,"name":"Ajnala","person":"Kuldip Singh Dhaliwal","party":"AAP","pcName":"Amritsar","pcSlug":"amritsar","mp":"Gurjeet Singh Aujla","mpParty":"INC","affidavit":{"person":"Kuldeep Singh Dhaliwal","party":"AAP","cases":1,"edu":"10th Pass","assets":16316898,"liab":3655790,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=278","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_57_20.jpg","page":"https://pvs.neva.gov.in/Member/Details/128?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"rajasansi":{"ac":12,"name":"Rajasansi","person":"Sukhbinder Singh Sarkaria","party":"INC","pcName":"Amritsar","pcSlug":"amritsar","mp":"Gurjeet Singh Aujla","mpParty":"INC","affidavit":{"person":"Sukhbinder Singh Sarkaria","party":"INC","cases":1,"edu":"Graduate","assets":112153000,"liab":44912000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=166","serious":true,"prevAssets":122002000,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/104.jpg","page":"https://pvs.neva.gov.in/Member/Details/104?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"majitha":{"ac":13,"name":"Majitha","person":"Ganieve Kaur Majithia","party":"SAD","pcName":"Amritsar","pcSlug":"amritsar","mp":"Gurjeet Singh Aujla","mpParty":"INC","affidavit":{"person":"Ganieve Kaur Majithia","party":"SAD","cases":0,"edu":"Graduate","assets":120712819,"liab":13425853,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=222"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_58_53.jpeg","page":"https://pvs.neva.gov.in/Member/Details/155?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"jandiala":{"ac":14,"name":"Jandiala","person":"Harbhajan Singh E.T.O.","party":"AAP","pcName":"Khadoor Sahib","pcSlug":"khadoor-sahib","mp":"Amritpal Singh","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Harbhajan Singh","party":"AAP","cases":1,"edu":"Post Graduate","assets":11639694,"liab":2900390,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=103"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_53_13.jpg","page":"https://pvs.neva.gov.in/Member/Details/164?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"amritsar-north":{"ac":15,"name":"Amritsar North","person":"Kunwar Vijay Pratap Singh","party":"AAP","pcName":"Amritsar","pcSlug":"amritsar","mp":"Gurjeet Singh Aujla","mpParty":"INC","affidavit":{"person":"Kunwar Vijay Pratap Singh","party":"AAP","cases":0,"edu":"Doctorate","assets":21156656,"liab":1287067,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=449"}},"amritsar-west":{"ac":16,"name":"Amritsar West","person":"Jasbir Singh Sandhu","party":"AAP","pcName":"Amritsar","pcSlug":"amritsar","mp":"Gurjeet Singh Aujla","mpParty":"INC","affidavit":{"person":"Dr. Jasbir Singh Sandhu","party":"AAP","cases":0,"edu":"Graduate Professional","assets":20862145,"liab":1593311,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=654"}},"amritsar-central":{"ac":17,"name":"Amritsar Central","person":"Ajay Gupta","party":"AAP","pcName":"Amritsar","pcSlug":"amritsar","mp":"Gurjeet Singh Aujla","mpParty":"INC","affidavit":{"person":"Ajay Gupta","party":"AAP","cases":0,"edu":"Graduate Professional","assets":183502217,"liab":40001071,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=7"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_46_24.jpg","page":"https://pvs.neva.gov.in/Member/Details/129?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"amritsar-east":{"ac":18,"name":"Amritsar East","person":"Jeevan Jyot Kaur","party":"AAP","pcName":"Amritsar","pcSlug":"amritsar","mp":"Gurjeet Singh Aujla","mpParty":"INC","affidavit":{"person":"Jeevan Jyot Kaur","party":"AAP","cases":1,"edu":"Graduate Professional","assets":42767365,"liab":4180346,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=256"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_36_50.jpg","page":"https://pvs.neva.gov.in/Member/Details/180?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"amritsar-south":{"ac":19,"name":"Amritsar South","person":"Inderbir Singh Nijjar","party":"AAP","pcName":"Amritsar","pcSlug":"amritsar","mp":"Gurjeet Singh Aujla","mpParty":"INC","affidavit":{"person":"Inderbir Singh Nijjar","party":"AAP","cases":1,"edu":"Post Graduate","url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=564","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_50_36.jpg","page":"https://pvs.neva.gov.in/Member/Details/168?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"attari-sc":{"ac":20,"name":"Attari (sc)","person":"Jaswinder Singh Ramdas","party":"AAP","pcName":"Amritsar","pcSlug":"amritsar","mp":"Gurjeet Singh Aujla","mpParty":"INC","affidavit":{"person":"Jaswinder Singh","party":"AAP","cases":0,"edu":"Post Graduate","assets":21234159,"liab":483914,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=519"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_15_03.jpg","page":"https://pvs.neva.gov.in/Member/Details/179?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"tarn-taran":{"ac":21,"name":"Tarn Taran","person":"Harmeet Singh Sandhu","party":"AAP","pcName":"Khadoor Sahib","pcSlug":"khadoor-sahib","mp":"Amritpal Singh","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Dr. Kashmir Singh Sohal","party":"AAP","cases":1,"edu":"Post Graduate","assets":55421838,"liab":600000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=602"}},"khemkaran":{"ac":22,"name":"Khemkaran","person":"Sarvan Singh Dhun","party":"AAP","pcName":"Khadoor Sahib","pcSlug":"khadoor-sahib","mp":"Amritpal Singh","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Sarvan Singh Dhun","party":"AAP","cases":0,"edu":"8th Pass","assets":19305683,"liab":3297054,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=238"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_17_12.jpg","page":"https://pvs.neva.gov.in/Member/Details/214?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"patti":{"ac":23,"name":"Patti","person":"Laljit Singh Bhullar","party":"AAP","pcName":"Khadoor Sahib","pcSlug":"khadoor-sahib","mp":"Amritpal Singh","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Laljit Singh Bhullar","party":"AAP","cases":3,"edu":"12th Pass","url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=182"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_21_15.jpeg","page":"https://pvs.neva.gov.in/Member/Details/209?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"khadoor-sahib":{"ac":24,"name":"Khadoor Sahib","person":"Manjinder Singh Lalpura","party":"AAP","pcName":"Khadoor Sahib","pcSlug":"khadoor-sahib","mp":"Amritpal Singh","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Manjinder Singh Lalpura","party":"AAP","cases":5,"edu":"12th Pass","assets":5727200,"liab":100000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=636","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/10_25_2023_10_36_23.jpg","page":"https://pvs.neva.gov.in/Member/Details/195?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"baba-bakala":{"ac":25,"name":"Baba Bakala","person":"Dalbir Singh Tong","party":"AAP","pcName":"Khadoor Sahib","pcSlug":"khadoor-sahib","mp":"Amritpal Singh","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Dalbir Singh Tong","party":"AAP","cases":1,"edu":"12th Pass","assets":2782812,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=259"}},"bholath":{"ac":26,"name":"Bholath","person":"Sukhpal Singh Khaira","party":"INC","pcName":"Hoshiarpur","pcSlug":"hoshiarpur","mp":"Raj Kumar Chabbewal","mpParty":"AAP","affidavit":{"person":"Sukhpal Singh Khaira","party":"INC","cases":3,"edu":"12th Pass","assets":503293187,"liab":28727277,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=360","prevAssets":668232582,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/109.jpg","page":"https://pvs.neva.gov.in/Member/Details/109?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"kapurthala":{"ac":27,"name":"Kapurthala","person":"Rana Gurjeet Singh","party":"INC","pcName":"Khadoor Sahib","pcSlug":"khadoor-sahib","mp":"Amritpal Singh","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Rana Gurjeet Singh","party":"INC","cases":1,"edu":"10th Pass","assets":1256436000,"liab":717502000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=1102","serious":true,"prevAssets":1698960000,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/10_11_2019_11_36_52.jpg","page":"https://pvs.neva.gov.in/Member/Details/90?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"sultanpur-lodhi":{"ac":28,"name":"Sultanpur Lodhi","person":"Rana Inder Pratap Singh","party":"IND","pcName":"Khadoor Sahib","pcSlug":"khadoor-sahib","mp":"Amritpal Singh","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Rana Inder Partap Singh","party":"IND","cases":0,"edu":"Post Graduate","assets":697552000,"liab":179703000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=1111"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_21_42.jpg","page":"https://pvs.neva.gov.in/Member/Details/208?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"phagwara":{"ac":29,"name":"Phagwara","person":"Balwinder Singh Dhaliwal","party":"INC","pcName":"Hoshiarpur","pcSlug":"hoshiarpur","mp":"Raj Kumar Chabbewal","mpParty":"AAP","affidavit":{"person":"Balwinder Singh Dhaliwal","party":"INC","cases":0,"edu":"Post Graduate","assets":23544093,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=177","prevAssets":18281077,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_57_20.jpg","page":"https://pvs.neva.gov.in/Member/Details/128?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"phillaur":{"ac":30,"name":"Phillaur","person":"Vikramjit Singh Chaudhary","party":"IND","pcName":"Jalandhar","pcSlug":"jalandhar","mp":"Charanjit Singh Channi","mpParty":"INC","affidavit":{"person":"Vikramjit Singh Chaudhary","party":"INC","cases":0,"edu":"Graduate","assets":79807230,"liab":3596361,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=962"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_11_41.jpeg","page":"https://pvs.neva.gov.in/Member/Details/220?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"nakodar":{"ac":31,"name":"Nakodar","person":"Inderjit Kaur Mann","party":"AAP","pcName":"Jalandhar","pcSlug":"jalandhar","mp":"Charanjit Singh Channi","mpParty":"INC","affidavit":{"person":"Inderjit Kaur Mann","party":"AAP","cases":1,"edu":"Graduate","assets":9161928,"liab":2339178,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=970","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_50_04.jpg","page":"https://pvs.neva.gov.in/Member/Details/169?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"shahkot":{"ac":32,"name":"Shahkot","person":"Hardev Singh Laddi","party":"INC","pcName":"Jalandhar","pcSlug":"jalandhar","mp":"Charanjit Singh Channi","mpParty":"INC","affidavit":{"person":"Hardev Singh Laddi","party":"INC","cases":0,"edu":"10th Pass","assets":170952285,"liab":36461000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=146","prevAssets":133853969,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/41.jpg","page":"https://pvs.neva.gov.in/Member/Details/41?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"kartarpur":{"ac":33,"name":"Kartarpur","person":"Balkar Singh","party":"AAP","pcName":"Jalandhar","pcSlug":"jalandhar","mp":"Charanjit Singh Channi","mpParty":"INC","affidavit":{"person":"Balkar Singh","party":"AAP","cases":0,"edu":"Graduate Professional","assets":40223110,"liab":1046147,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=106"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_06_41.jpg","page":"https://pvs.neva.gov.in/Member/Details/143?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"jalandhar-west":{"ac":34,"name":"Jalandhar West","person":"Mohinder Pal Bhagat","party":"AAP","pcName":"Jalandhar","pcSlug":"jalandhar","mp":"Charanjit Singh Channi","mpParty":"INC","affidavit":{"person":"Sheetal Angural","party":"AAP","cases":9,"edu":"10th Pass","assets":17683849,"liab":2317000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=530","serious":true}},"jalandhar-central":{"ac":35,"name":"Jalandhar Central","person":"Raman Arora","party":"AAP","pcName":"Jalandhar","pcSlug":"jalandhar","mp":"Charanjit Singh Channi","mpParty":"INC","affidavit":{"person":"Raman Arora","party":"AAP","cases":0,"edu":"Graduate","assets":29700490,"liab":2493979,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=996"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_22_08.jpg","page":"https://pvs.neva.gov.in/Member/Details/207?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"jalandhar-north":{"ac":36,"name":"Jalandhar North","person":"Avtar Singh Junior","party":"INC","pcName":"Jalandhar","pcSlug":"jalandhar","mp":"Charanjit Singh Channi","mpParty":"INC","affidavit":{"person":"Avtar Singh Junior","party":"INC","cases":0,"edu":"12th Pass","assets":335795384,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=99","prevAssets":234356643,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_56_21.jpeg","page":"https://pvs.neva.gov.in/Member/Details/14?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"jalandhar-cantonment":{"ac":37,"name":"Jalandhar Cantonment","person":"Pargat Singh","party":"INC","pcName":"Jalandhar","pcSlug":"jalandhar","mp":"Charanjit Singh Channi","mpParty":"INC","affidavit":{"person":"Pargat Singh Powar","party":"INC","cases":0,"edu":"Graduate","assets":31627794,"liab":513205,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=95","prevAssets":23879591,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/75.jpg","page":"https://pvs.neva.gov.in/Member/Details/75?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"adampur":{"ac":38,"name":"Adampur","person":"Sukhwinder Singh Kotli","party":"INC","pcName":"Jalandhar","pcSlug":"jalandhar","mp":"Charanjit Singh Channi","mpParty":"INC","affidavit":{"person":"Sukhwinder Singh Kotli","party":"INC","cases":0,"edu":"10th Pass","assets":3766555,"liab":18894,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=274"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_24_25.jpg","page":"https://pvs.neva.gov.in/Member/Details/217?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"mukerian":{"ac":39,"name":"Mukerian","person":"Jangi Lal Mahajan","party":"BJP","pcName":"Hoshiarpur","pcSlug":"hoshiarpur","mp":"Raj Kumar Chabbewal","mpParty":"AAP","affidavit":{"person":"Jangi Lal Mahajan","party":"BJP","cases":0,"edu":"10th Pass","url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=202"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_42_08.jpeg","page":"https://pvs.neva.gov.in/Member/Details/175?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"dasuya":{"ac":40,"name":"Dasuya","person":"Karambir Singh Ghuman","party":"AAP","pcName":"Hoshiarpur","pcSlug":"hoshiarpur","mp":"Raj Kumar Chabbewal","mpParty":"AAP","affidavit":{"person":"Karambir Singh","party":"AAP","cases":1,"edu":"Graduate Professional","assets":18247046,"liab":9887249,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=374","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_41_24.jpg","page":"https://pvs.neva.gov.in/Member/Details/182?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"urmar":{"ac":41,"name":"Urmar","person":"Jasvir Singh Raja Gill","party":"AAP","pcName":"Hoshiarpur","pcSlug":"hoshiarpur","mp":"Raj Kumar Chabbewal","mpParty":"AAP","affidavit":{"person":"Jasvir Singh Raja Gill","party":"AAP","cases":2,"edu":"12th Pass","assets":22219678,"liab":792731,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=114","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_16_18.jpeg","page":"https://pvs.neva.gov.in/Member/Details/177?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"sham-chaurasi":{"ac":42,"name":"Sham Chaurasi","person":"Ravjot Singh","party":"AAP","pcName":"Hoshiarpur","pcSlug":"hoshiarpur","mp":"Raj Kumar Chabbewal","mpParty":"AAP","affidavit":{"person":"Dr.Ravjot Singh","party":"AAP","cases":1,"edu":"Post Graduate","url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=137"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_20_45.jpg","page":"https://pvs.neva.gov.in/Member/Details/210?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"hoshiarpur":{"ac":43,"name":"Hoshiarpur","person":"Bram Shanker","party":"AAP","pcName":"Hoshiarpur","pcSlug":"hoshiarpur","mp":"Raj Kumar Chabbewal","mpParty":"AAP","affidavit":{"person":"Bram Shanker (Jimpa)","party":"AAP","cases":0,"edu":"12th Pass","assets":85698295,"liab":10866282,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=84"}},"chabbewal":{"ac":44,"name":"Chabbewal","person":"Ishank Kumar","party":"AAP","pcName":"Hoshiarpur","pcSlug":"hoshiarpur","mp":"Raj Kumar Chabbewal","mpParty":"AAP","affidavit":{"person":"Dr. Raj Kumar","party":"INC","cases":0,"edu":"Post Graduate","assets":207205107,"liab":57666706,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=772","prevAssets":175070150,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/11_28_2024_12_06_34.jpg","page":"https://pvs.neva.gov.in/Member/Details/229?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"garhshankar":{"ac":45,"name":"Garhshankar","person":"Jai Krishan Singh","party":"AAP","pcName":"Anandpur Sahib","pcSlug":"anandpur-sahib","mp":"Malwinder Singh Kang","mpParty":"AAP","affidavit":{"person":"Jai Krishan","party":"AAP","cases":4,"edu":"12th Pass","url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=781","serious":true,"prevAssets":5702300,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/09_26_2023_02_47_16.jpeg","page":"https://pvs.neva.gov.in/Member/Details/52?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"banga":{"ac":46,"name":"Banga","person":"Sukhwinder Kumar","party":"AAP","pcName":"Anandpur Sahib","pcSlug":"anandpur-sahib","mp":"Malwinder Singh Kang","mpParty":"AAP","affidavit":{"person":"Sukhwinder Kumar","party":"SAD","cases":3,"edu":"Post Graduate","url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=789","serious":true,"prevAssets":18496315,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/110.jpg","page":"https://pvs.neva.gov.in/Member/Details/110?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"nawan-shahr":{"ac":47,"name":"Nawan Shahr","person":"Nachhatar Pal","party":"BSP","pcName":"Anandpur Sahib","pcSlug":"anandpur-sahib","mp":"Malwinder Singh Kang","mpParty":"AAP","affidavit":{"person":"Nachhatar Pal","party":"BSP","cases":0,"edu":"12th Pass","assets":12420711,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=194"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_26_31.jpg","page":"https://pvs.neva.gov.in/Member/Details/198?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"balachaur":{"ac":48,"name":"Balachaur","person":"Santosh Katariaa","party":"AAP","pcName":"Anandpur Sahib","pcSlug":"anandpur-sahib","mp":"Malwinder Singh Kang","mpParty":"AAP","affidavit":{"person":"Santosh Kumari Katariaa","party":"AAP","cases":0,"edu":"Others","assets":5342282,"liab":713314,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=806"}},"anandpur-sahib":{"ac":49,"name":"Anandpur Sahib","person":"Harjot Singh Bains","party":"AAP","pcName":"Anandpur Sahib","pcSlug":"anandpur-sahib","mp":"Malwinder Singh Kang","mpParty":"AAP","affidavit":{"person":"Harjot Singh Bains","party":"AAP","cases":0,"edu":"Graduate Professional","assets":24125755,"liab":2293753,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=13"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_51_47.jpg","page":"https://pvs.neva.gov.in/Member/Details/166?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"rupnagar":{"ac":50,"name":"Rupnagar","person":"Dinesh Chadha","party":"AAP","pcName":"Anandpur Sahib","pcSlug":"anandpur-sahib","mp":"Malwinder Singh Kang","mpParty":"AAP","affidavit":{"person":"Dinesh Kumar Chadha","party":"AAP","cases":2,"edu":"12th Pass","url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=542"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_59_34.jpg","page":"https://pvs.neva.gov.in/Member/Details/153?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"chamkaur-sahib":{"ac":51,"name":"Chamkaur Sahib","person":"Dr Charanjit Singh","party":"AAP","pcName":"Anandpur Sahib","pcSlug":"anandpur-sahib","mp":"Malwinder Singh Kang","mpParty":"AAP","affidavit":{"person":"Charanjit Singh","party":"AAP","cases":1,"edu":"Post Graduate","assets":105429293,"liab":13550000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=820"}},"kharar":{"ac":52,"name":"Kharar","person":"Anmol Gagan Maan","party":"AAP","pcName":"Anandpur Sahib","pcSlug":"anandpur-sahib","mp":"Malwinder Singh Kang","mpParty":"AAP","affidavit":{"person":"Anmol Gagan Maan","party":"AAP","cases":0,"edu":"12th Pass","assets":12348733,"liab":3909118,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=239"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_52_36.jpeg","page":"https://pvs.neva.gov.in/Member/Details/138?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"s-a-s-nagar":{"ac":53,"name":"S.A.S. Nagar","person":"Kulwant Singh","party":"AAP","pcName":"Anandpur Sahib","pcSlug":"anandpur-sahib","mp":"Malwinder Singh Kang","mpParty":"AAP","affidavit":{"person":"Kulwant Singh","party":"AAP","cases":0,"edu":"10th Pass","assets":2385313439,"liab":138302082,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=842"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_34_48.jpg","page":"https://pvs.neva.gov.in/Member/Details/186?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"bassi-pathana":{"ac":54,"name":"Bassi Pathana","person":"Rupinder Singh","party":"AAP","pcName":"Fatehgarh Sahib","pcSlug":"fatehgarh-sahib","mp":"Amar Singh","mpParty":"INC","affidavit":{"person":"Rupinder Singh","party":"AAP","cases":2,"edu":"Post Graduate","assets":2788156,"liab":351688,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=850"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_18_42.jpg","page":"https://pvs.neva.gov.in/Member/Details/211?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"fatehgarh-sahib":{"ac":55,"name":"Fatehgarh Sahib","person":"Lakhbir Singh Rai","party":"AAP","pcName":"Fatehgarh Sahib","pcSlug":"fatehgarh-sahib","mp":"Amar Singh","mpParty":"INC","affidavit":{"person":"Lakhbir Singh Rai","party":"AAP","cases":0,"edu":"Graduate Professional","assets":124382094,"liab":7960000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=862"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_31_53.jpeg","page":"https://pvs.neva.gov.in/Member/Details/191?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"amloh":{"ac":56,"name":"Amloh","person":"Gurinder Singh Garry","party":"AAP","pcName":"Fatehgarh Sahib","pcSlug":"fatehgarh-sahib","mp":"Amar Singh","mpParty":"INC","affidavit":{"person":"Gurinder Singh","party":"AAP","cases":0,"edu":"Post Graduate","assets":4550726,"liab":499376,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=288"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_55_57.jpg","page":"https://pvs.neva.gov.in/Member/Details/158?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"khanna":{"ac":57,"name":"Khanna","person":"Tarunpreet Singh Sond","party":"AAP","pcName":"Fatehgarh Sahib","pcSlug":"fatehgarh-sahib","mp":"Amar Singh","mpParty":"INC","affidavit":{"person":"Tarunpreet Singh Sond","party":"AAP","cases":1,"edu":"12th Pass","url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=1237"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/05_03_2025_03_44_10.jpg","page":"https://pvs.neva.gov.in/Member/Details/218?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"samrala":{"ac":58,"name":"Samrala","person":"Jagtar Singh","party":"AAP","pcName":"Fatehgarh Sahib","pcSlug":"fatehgarh-sahib","mp":"Amar Singh","mpParty":"INC","affidavit":{"person":"Jagtar Singh","party":"AAP","cases":2,"edu":"10th Pass","assets":16391946,"liab":947000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=1202"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_43_11.jpg","page":"https://pvs.neva.gov.in/Member/Details/174?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"sahnewal":{"ac":59,"name":"Sahnewal","person":"Hardeep Singh Mundian","party":"AAP","pcName":"Fatehgarh Sahib","pcSlug":"fatehgarh-sahib","mp":"Amar Singh","mpParty":"INC","affidavit":{"person":"Hardeep Singh Mundian","party":"AAP","cases":1,"edu":"10th Pass","assets":53603536,"liab":1468676,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=1288"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/11_28_2024_03_01_43.jpg","page":"https://pvs.neva.gov.in/Member/Details/230?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"ludhiana-east":{"ac":60,"name":"Ludhiana East","person":"Daljit Singh Grewal","party":"AAP","pcName":"Ludhiana","pcSlug":"ludhiana","mp":"Amrinder Singh Raja Warring","mpParty":"INC","affidavit":{"person":"Daljit Singh Grewal","party":"AAP","cases":3,"edu":"10th Pass","assets":13529204,"liab":1408583,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=872","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_01_00.jpg","page":"https://pvs.neva.gov.in/Member/Details/151?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"ludhiana-south":{"ac":61,"name":"Ludhiana South","person":"Rajinder Pal Kaur Chhina","party":"AAP","pcName":"Ludhiana","pcSlug":"ludhiana","mp":"Amrinder Singh Raja Warring","mpParty":"INC","affidavit":{"person":"Rajinder Pal Kaur","party":"AAP","cases":1,"edu":"Graduate","url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=1260","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_27_06.jpg","page":"https://pvs.neva.gov.in/Member/Details/205?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"atam-nagar":{"ac":62,"name":"Atam Nagar","person":"Kulwant Singh Sidhu","party":"AAP","pcName":"Ludhiana","pcSlug":"ludhiana","mp":"Amrinder Singh Raja Warring","mpParty":"INC","affidavit":{"person":"Kulwant Singh Sidhu","party":"AAP","cases":0,"edu":"Graduate Professional","assets":172730111,"liab":4056848,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=14"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_33_36.jpg","page":"https://pvs.neva.gov.in/Member/Details/188?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"ludhiana-central":{"ac":63,"name":"Ludhiana Central","person":"Ashok Prashar Pappi","party":"AAP","pcName":"Ludhiana","pcSlug":"ludhiana","mp":"Amrinder Singh Raja Warring","mpParty":"INC","affidavit":{"person":"Ashok Parashar (Pappi)","party":"AAP","cases":0,"edu":"5th Pass","assets":90851862,"liab":16946843,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=1243"}},"ludhiana-west":{"ac":64,"name":"Ludhiana West","person":"Sanjeev Arora","party":"AAP","pcName":"Ludhiana","pcSlug":"ludhiana","mp":"Amrinder Singh Raja Warring","mpParty":"INC","affidavit":{"person":"Gurpreet Bassi Gogi","party":"AAP","cases":1,"edu":"Graduate","assets":57788624,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=1281"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/07_03_2025_11_46_49.jpeg","page":"https://pvs.neva.gov.in/Member/Details/232?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"ludhiana-north":{"ac":65,"name":"Ludhiana North","person":"Madan Lal Bagga","party":"AAP","pcName":"Ludhiana","pcSlug":"ludhiana","mp":"Amrinder Singh Raja Warring","mpParty":"INC","affidavit":{"person":"Madan Lal Bagga","party":"AAP","cases":0,"edu":"8th Pass","assets":31357875,"liab":4666522,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=1187"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_30_20.jpg","page":"https://pvs.neva.gov.in/Member/Details/194?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"gill":{"ac":66,"name":"Gill","person":"Jiwan Singh Sangowal","party":"AAP","pcName":"Ludhiana","pcSlug":"ludhiana","mp":"Amrinder Singh Raja Warring","mpParty":"INC","affidavit":{"person":"Jiwan Singh Sangowal","party":"AAP","cases":0,"edu":"10th Pass","assets":9597285,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=76"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_17_10.jpeg","page":"https://pvs.neva.gov.in/Member/Details/181?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"payal":{"ac":67,"name":"Payal","person":"Manwinder Singh Gyaspura","party":"AAP","pcName":"Fatehgarh Sahib","pcSlug":"fatehgarh-sahib","mp":"Amar Singh","mpParty":"INC","affidavit":{"person":"Manwinder Singh Giaspura","party":"AAP","cases":2,"edu":"Post Graduate","assets":9554193,"liab":3698601,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=179","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_28_03.jpg","page":"https://pvs.neva.gov.in/Member/Details/196?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"dakha":{"ac":68,"name":"Dakha","person":"Manpreet Singh Ayali","party":"AD (WPD)","pcName":"Ludhiana","pcSlug":"ludhiana","mp":"Amrinder Singh Raja Warring","mpParty":"INC","affidavit":{"person":"Manpreet Singh Ayali","party":"SAD","cases":2,"edu":"12th Pass","assets":297129907,"liab":3246913,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=49","serious":true,"prevAssets":243991804,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/11_29_2019_02_53_12.jpg","page":"https://pvs.neva.gov.in/Member/Details/124?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"raikot":{"ac":69,"name":"Raikot","person":"Hakam Singh Thekedar","party":"AAP","pcName":"Fatehgarh Sahib","pcSlug":"fatehgarh-sahib","mp":"Amar Singh","mpParty":"INC","affidavit":{"person":"Hakam Singh","party":"AAP","cases":0,"edu":"12th Pass","assets":31847000,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=897"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_53_51.jpeg","page":"https://pvs.neva.gov.in/Member/Details/163?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"jagraon":{"ac":70,"name":"Jagraon","person":"Saravjit Kaur Manuke","party":"AAP","pcName":"Ludhiana","pcSlug":"ludhiana","mp":"Amrinder Singh Raja Warring","mpParty":"INC","affidavit":{"person":"Sarvjit Kaur Manuke","party":"AAP","cases":1,"edu":"Post Graduate","assets":1693000,"liab":280000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=439","prevAssets":856287,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/99.jpg","page":"https://pvs.neva.gov.in/Member/Details/99?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"nihal-singh-wala":{"ac":71,"name":"Nihal Singh Wala","person":"Manjit Singh Bilaspur","party":"AAP","pcName":"Faridkot","pcSlug":"faridkot","mp":"Sarabjeet Singh Khalsa","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Manjit Singh Bilaspur","party":"AAP","cases":4,"edu":"Graduate","assets":657535,"liab":2012719,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=190","serious":true,"prevAssets":759779,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_20_2019_11_45_28.jpg","page":"https://pvs.neva.gov.in/Member/Details/65?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"bhagha-purana":{"ac":72,"name":"Bhagha Purana","person":"Amritpal Singh Sukhanand","party":"AAP","pcName":"Faridkot","pcSlug":"faridkot","mp":"Sarabjeet Singh Khalsa","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Amritpal Singh Sukhanand","party":"AAP","cases":1,"edu":"Graduate Professional","assets":6277470,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=352"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_52_00.jpeg","page":"https://pvs.neva.gov.in/Member/Details/137?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"moga":{"ac":73,"name":"Moga","person":"Amandeep Kaur Arora","party":"AAP","pcName":"Faridkot","pcSlug":"faridkot","mp":"Sarabjeet Singh Khalsa","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Dr. Amandeep Kaur Arora","party":"AAP","cases":0,"edu":"Graduate Professional","assets":20412545,"liab":4829756,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=204"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_04_39.jpg","page":"https://pvs.neva.gov.in/Member/Details/131?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"dharamkot":{"ac":74,"name":"Dharamkot","person":"Devinder Singh Laddi Dhos","party":"AAP","pcName":"Faridkot","pcSlug":"faridkot","mp":"Sarabjeet Singh Khalsa","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Devinderjeet Singh","party":"AAP","cases":0,"edu":"Graduate","assets":4983948,"liab":1784562,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=55"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_00_14.jpg","page":"https://pvs.neva.gov.in/Member/Details/152?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"zira":{"ac":75,"name":"Zira","person":"Naresh Kataria","party":"AAP","pcName":"Khadoor Sahib","pcSlug":"khadoor-sahib","mp":"Amritpal Singh","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Naresh Kataria","party":"AAP","cases":2,"edu":"10th Pass","url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=111","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/09_25_2026_09_51_08.jpg","page":"https://pvs.neva.gov.in/Member/Details/199?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"firozpur-city":{"ac":76,"name":"Firozpur City","person":"Ranveer Singh Bhullar","party":"AAP","pcName":"Firozpur","pcSlug":"firozpur","mp":"Sher Singh Ghubaya","mpParty":"INC","affidavit":{"person":"Ranbir Singh","party":"AAP","cases":1,"edu":"Graduate","assets":23694398,"liab":819667,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=67"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_21_15.jpeg","page":"https://pvs.neva.gov.in/Member/Details/209?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"firozpur-rural":{"ac":77,"name":"Firozpur Rural","person":"Rajnish Dahiya","party":"AAP","pcName":"Firozpur","pcSlug":"firozpur","mp":"Sher Singh Ghubaya","mpParty":"INC","affidavit":{"person":"Rajneesh Kumar Dahiya","party":"AAP","cases":0,"edu":"Graduate Professional","assets":4538120,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=932"}},"guru-har-sahai":{"ac":78,"name":"Guru Har Sahai","person":"Fauja Singh Sarari","party":"AAP","pcName":"Firozpur","pcSlug":"firozpur","mp":"Sher Singh Ghubaya","mpParty":"INC","affidavit":{"person":"Fauja Singh","party":"AAP","cases":0,"edu":"Post Graduate","assets":12980000,"liab":600000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=80"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_08_34.jpeg","page":"https://pvs.neva.gov.in/Member/Details/154?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"jalalabad":{"ac":79,"name":"Jalalabad","person":"Jagdeep Kamboj Goldy","party":"AAP","pcName":"Firozpur","pcSlug":"firozpur","mp":"Sher Singh Ghubaya","mpParty":"INC","affidavit":{"person":"Jagdeep Kamboj","party":"AAP","cases":1,"edu":"Graduate Professional","url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=91","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/08_06_2026_04_49_12.jpeg","page":"https://pvs.neva.gov.in/Member/Details/170?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"fazilka":{"ac":80,"name":"Fazilka","person":"Narinderpal Singh Sawna","party":"AAP","pcName":"Firozpur","pcSlug":"firozpur","mp":"Sher Singh Ghubaya","mpParty":"INC","affidavit":{"person":"Narinder Pal Singh Sawna","party":"AAP","cases":0,"edu":"Others","assets":18370,"liab":301079,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=64"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_23_09.jpeg","page":"https://pvs.neva.gov.in/Member/Details/202?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"abohar":{"ac":81,"name":"Abohar","person":"Sandeep Jakhar","party":"IND","pcName":"Firozpur","pcSlug":"firozpur","mp":"Sher Singh Ghubaya","mpParty":"INC","affidavit":{"person":"Sandeep Jakhar","party":"INC","cases":0,"edu":"Graduate","assets":272801726,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=2"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_17_59.jpg","page":"https://pvs.neva.gov.in/Member/Details/212?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"balluana":{"ac":82,"name":"Balluana","person":"Amandeep Singh ‘Goldy’ Musafir","party":"AAP","pcName":"Firozpur","pcSlug":"firozpur","mp":"Sher Singh Ghubaya","mpParty":"INC","affidavit":{"person":"Amandeep Singh Musafir","party":"AAP","cases":0,"edu":"12th Pass","assets":46053784,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=22"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_11_20.jpg","page":"https://pvs.neva.gov.in/Member/Details/132?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"lambi":{"ac":83,"name":"Lambi","person":"Gurmeet Singh Khudian","party":"AAP","pcName":"Bathinda","pcSlug":"bathinda","mp":"Harsimrat Kaur Badal","mpParty":"SAD","affidavit":{"person":"Gurmeet Singh Khudian","party":"AAP","cases":0,"edu":"12th Pass","assets":25942031,"liab":2000000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=236"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_55_14.jpeg","page":"https://pvs.neva.gov.in/Member/Details/160?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"gidderbaha":{"ac":84,"name":"Gidderbaha","person":"Hardeep Singh Dhillon","party":"AAP","pcName":"Faridkot","pcSlug":"faridkot","mp":"Sarabjeet Singh Khalsa","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Amrinder Singh Raja Warring","party":"INC","cases":0,"edu":"10th Pass","assets":151163034,"liab":48385765,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=73","prevAssets":82709073,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/11_28_2024_03_01_43.jpg","page":"https://pvs.neva.gov.in/Member/Details/230?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"malout":{"ac":85,"name":"Malout","person":"Baljit Kaur","party":"AAP","pcName":"Firozpur","pcSlug":"firozpur","mp":"Sher Singh Ghubaya","mpParty":"INC","affidavit":{"person":"Dr. Baljit Kaur","party":"AAP","cases":0,"edu":"Post Graduate","assets":11723783,"liab":6096914,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=218"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_07_11.jpg","page":"https://pvs.neva.gov.in/Member/Details/142?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"muktsar":{"ac":86,"name":"Muktsar","person":"Jagdeep Singh Brar","party":"AAP","pcName":"Firozpur","pcSlug":"firozpur","mp":"Sher Singh Ghubaya","mpParty":"INC","affidavit":{"person":"Jagdeep Singh (Kaka Brar)","party":"AAP","cases":0,"edu":"8th Pass","assets":131030458,"liab":8240950,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=1126"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_44_53.jpg","page":"https://pvs.neva.gov.in/Member/Details/171?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"faridkot":{"ac":87,"name":"Faridkot","person":"Gurdit Singh Sekhon","party":"AAP","pcName":"Faridkot","pcSlug":"faridkot","mp":"Sarabjeet Singh Khalsa","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Gurdit Singh Sekhon","party":"AAP","cases":2,"edu":"10th Pass","assets":19945446,"liab":322600,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=1024","serious":true}},"kotkapura":{"ac":88,"name":"Kotkapura","person":"Kultar Singh Sandhwan","party":"AAP","pcName":"Faridkot","pcSlug":"faridkot","mp":"Sarabjeet Singh Khalsa","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Kultar Singh Sandhwan","party":"AAP","cases":4,"edu":"Graduate Professional","assets":4412528,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=1035","prevAssets":7459124,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/09_26_2023_02_46_18.jpeg","page":"https://pvs.neva.gov.in/Member/Details/59?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"jaitu":{"ac":89,"name":"Jaitu","person":"Amolak Singh","party":"AAP","pcName":"Faridkot","pcSlug":"faridkot","mp":"Sarabjeet Singh Khalsa","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Amolak Singh","party":"AAP","cases":0,"edu":"Graduate Professional","assets":1737000,"liab":900000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=89"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_09_34.jpg","page":"https://pvs.neva.gov.in/Member/Details/136?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"rampura-phul":{"ac":90,"name":"Rampura Phul","person":"Balkar Singh Sidhu","party":"AAP","pcName":"Faridkot","pcSlug":"faridkot","mp":"Sarabjeet Singh Khalsa","mpParty":"Akali Dal (Waris Punjab De)","affidavit":{"person":"Balkar Singh Sidhu","party":"AAP","cases":0,"edu":"Graduate","assets":11553626,"liab":412546,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=159"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_56_59.jpeg","page":"https://pvs.neva.gov.in/Member/Details/144?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"bhucho-mandi":{"ac":91,"name":"Bhucho Mandi","person":"Master Jagsir Singh","party":"AAP","pcName":"Bathinda","pcSlug":"bathinda","mp":"Harsimrat Kaur Badal","mpParty":"SAD","affidavit":{"person":"Jagsir Singh","party":"AAP","cases":1,"edu":"Others","url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=38"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_43_54.jpeg","page":"https://pvs.neva.gov.in/Member/Details/173?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"bathinda-urban":{"ac":92,"name":"Bathinda Urban","person":"Jagroop Singh Gill","party":"AAP","pcName":"Bathinda","pcSlug":"bathinda","mp":"Harsimrat Kaur Badal","mpParty":"SAD","affidavit":{"person":"Jagroop Singh Gill","party":"AAP","cases":0,"edu":"Graduate Professional","assets":136947034,"liab":3200000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=249"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_16_18.jpeg","page":"https://pvs.neva.gov.in/Member/Details/177?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"bathinda-rural":{"ac":93,"name":"Bathinda Rural","person":"Amit Rattan Kotfatta","party":"AAP","pcName":"Bathinda","pcSlug":"bathinda","mp":"Harsimrat Kaur Badal","mpParty":"SAD","affidavit":{"person":"Amit Rattan","party":"AAP","cases":1,"edu":"Graduate Professional","assets":27181185,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=336","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/03_28_2025_12_56_42.jpg","page":"https://pvs.neva.gov.in/Member/Details/135?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"talwandi-sabo":{"ac":94,"name":"Talwandi Sabo","person":"Baljinder Kaur","party":"AAP","pcName":"Bathinda","pcSlug":"bathinda","mp":"Harsimrat Kaur Badal","mpParty":"SAD","affidavit":{"person":"Prof. Baljinder Kaur","party":"AAP","cases":3,"edu":"Post Graduate","assets":11171086,"liab":60000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=119","serious":true,"prevAssets":365786,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/21.jpg","page":"https://pvs.neva.gov.in/Member/Details/21?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"maur":{"ac":95,"name":"Maur","person":"Sukhvir Maiser Khana","party":"AAP","pcName":"Bathinda","pcSlug":"bathinda","mp":"Harsimrat Kaur Badal","mpParty":"SAD","affidavit":{"person":"Sukhveer Singh Maiserkhana","party":"AAP","cases":4,"edu":"12th Pass","assets":9224210,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=215","serious":true}},"mansa":{"ac":96,"name":"Mansa","person":"Vijay Singla","party":"AAP","pcName":"Bathinda","pcSlug":"bathinda","mp":"Harsimrat Kaur Badal","mpParty":"SAD","affidavit":{"person":"Vijay Singla","party":"AAP","cases":0,"edu":"Graduate Professional","assets":64882011,"liab":2787116,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=217"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_08_14.jpeg","page":"https://pvs.neva.gov.in/Member/Details/219?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"sardulgarh":{"ac":97,"name":"Sardulgarh","person":"Gurpreet Singh Banawali","party":"AAP","pcName":"Bathinda","pcSlug":"bathinda","mp":"Harsimrat Kaur Badal","mpParty":"SAD","affidavit":{"person":"Gurpreet Singh Banawali","party":"AAP","cases":1,"edu":"Graduate Professional","assets":21511262,"liab":2376367,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=144"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_12_15.jpeg","page":"https://pvs.neva.gov.in/Member/Details/162?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"budhlada":{"ac":98,"name":"Budhlada","person":"Budhram Singh","party":"AAP","pcName":"Bathinda","pcSlug":"bathinda","mp":"Harsimrat Kaur Badal","mpParty":"SAD","affidavit":{"person":"Budh Ram","party":"AAP","cases":1,"edu":"Post Graduate","assets":11348892,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=43","prevAssets":8774953,"prevElection":"punjab2017"}},"lehragaga":{"ac":99,"name":"Lehragaga","person":"Barinder Kumar Goyal","party":"AAP","pcName":"Sangrur","pcSlug":"sangrur","mp":"Gurmeet Singh Meet Hayer","mpParty":"AAP","affidavit":{"person":"Barinder Kumar Goyal","party":"AAP","cases":0,"edu":"Graduate Professional","assets":22343066,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=234"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_05_53.jpg","page":"https://pvs.neva.gov.in/Member/Details/145?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"dirba":{"ac":100,"name":"Dirba","person":"Harpal Singh Cheema","party":"AAP","pcName":"Sangrur","pcSlug":"sangrur","mp":"Gurmeet Singh Meet Hayer","mpParty":"AAP","affidavit":{"person":"Harpal Singh Cheema","party":"AAP","cases":1,"edu":"Graduate Professional","assets":11607794,"liab":3672318,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=1194","serious":true,"prevAssets":6617000,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_13_24.jpeg","page":"https://pvs.neva.gov.in/Member/Details/46?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"sunam":{"ac":101,"name":"Sunam","person":"Aman Arora","party":"AAP","pcName":"Sangrur","pcSlug":"sangrur","mp":"Gurmeet Singh Meet Hayer","mpParty":"AAP","affidavit":{"person":"Aman Arora","party":"AAP","cases":3,"edu":"Graduate","assets":951292000,"liab":228816000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=122","serious":true,"prevAssets":658861000,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/05_30_2023_09_04_12.jpg","page":"https://pvs.neva.gov.in/Member/Details/4?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"malerkotla":{"ac":102,"name":"Malerkotla","person":"Mohammad Jamil Ur Rehman","party":"AAP","pcName":"Sangrur","pcSlug":"sangrur","mp":"Gurmeet Singh Meet Hayer","mpParty":"AAP","affidavit":{"person":"Mohammad Jamil Ur Rehman","party":"AAP","cases":0,"edu":"Doctorate","assets":6120832,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=668"}},"amargarh":{"ac":103,"name":"Amargarh","person":"Jaswant Singh Gajjan Majra","party":"AAP","pcName":"Sangrur","pcSlug":"sangrur","mp":"Gurmeet Singh Meet Hayer","mpParty":"AAP","affidavit":{"person":"Prof. Jaswant Singh Gajjan Majra","party":"AAP","cases":0,"edu":"Post Graduate","assets":191534259,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=284"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_39_21.jpeg","page":"https://pvs.neva.gov.in/Member/Details/178?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"dhuri":{"ac":104,"name":"Dhuri","person":"Bhagwant Mann","party":"AAP","pcName":"Sangrur","pcSlug":"sangrur","mp":"Gurmeet Singh Meet Hayer","mpParty":"AAP","affidavit":{"person":"Bhagwant Mann","party":"AAP","cases":1,"edu":"12th Pass","url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=243","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_58_44.jpg","page":"https://pvs.neva.gov.in/Member/Details/146?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"sangrur":{"ac":105,"name":"Sangrur","person":"Narinder Kaur Bharaj","party":"AAP","pcName":"Sangrur","pcSlug":"sangrur","mp":"Gurmeet Singh Meet Hayer","mpParty":"AAP","affidavit":{"person":"Narinder Kaur Bharaj","party":"AAP","cases":1,"edu":"Graduate Professional","assets":24409,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=139"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_25_06.jpeg","page":"https://pvs.neva.gov.in/Member/Details/201?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"bhadaur":{"ac":106,"name":"Bhadaur","person":"Labh Singh Ugoke","party":"AAP","pcName":"Fatehgarh Sahib","pcSlug":"fatehgarh-sahib","mp":"Amar Singh","mpParty":"INC","affidavit":{"person":"Labh Singh Ugoke","party":"AAP","cases":0,"edu":"12th Pass","assets":365490,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=748"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_32_40.jpg","page":"https://pvs.neva.gov.in/Member/Details/190?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"barnala":{"ac":107,"name":"Barnala","person":"Kuldeep Singh Dhillon","party":"INC","pcName":"Patiala","pcSlug":"patiala","mp":"Dharamvir Gandhi","mpParty":"INC","affidavit":{"person":"Gurmeet Singh Meet Hayer","party":"AAP","cases":5,"edu":"Graduate Professional","assets":4406505,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=734","serious":true,"prevAssets":4317013,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/11_28_2024_12_06_48.jpg","page":"https://pvs.neva.gov.in/Member/Details/231?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"mehal-kalan":{"ac":108,"name":"Mehal Kalan","person":"Kulwant Singh Pandori","party":"AAP","pcName":"Patiala","pcSlug":"patiala","mp":"Dharamvir Gandhi","mpParty":"INC","affidavit":{"person":"Kulwant Singh Pandori","party":"AAP","cases":2,"edu":"Graduate","assets":1702406,"liab":500000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=209","prevAssets":270448,"prevElection":"punjab2017"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_18_50.jpeg","page":"https://pvs.neva.gov.in/Member/Details/60?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"nabha":{"ac":109,"name":"Nabha","person":"Gurdev Singh Dev Maan","party":"AAP","pcName":"Patiala","pcSlug":"patiala","mp":"Dharamvir Gandhi","mpParty":"INC","affidavit":{"person":"Gurdev Singh Dev Maan","party":"AAP","cases":1,"edu":"12th Pass","assets":5358709,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=1176"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/05_04_2026_11_30_19.JPG","page":"https://pvs.neva.gov.in/Member/Details/156?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"patiala-rural":{"ac":110,"name":"Patiala Rural","person":"Balbir Singh","party":"AAP","pcName":"Patiala","pcSlug":"patiala","mp":"Dharamvir Gandhi","mpParty":"INC","affidavit":{"person":"Balbir Singh","party":"AAP","cases":2,"edu":"Post Graduate","assets":81766646,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=184","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_07_37.jpeg","page":"https://pvs.neva.gov.in/Member/Details/141?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"rajpura":{"ac":111,"name":"Rajpura","person":"Neena Mittal","party":"AAP","pcName":"Patiala","pcSlug":"patiala","mp":"Dharamvir Gandhi","mpParty":"INC","affidavit":{"person":"Neena Mittal","party":"AAP","cases":1,"edu":"Graduate","assets":98976869,"liab":28711653,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=164"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_22_42.jpg","page":"https://pvs.neva.gov.in/Member/Details/203?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"dera-bassi":{"ac":112,"name":"Dera Bassi","person":"Kuljit Singh Randhawa","party":"AAP","pcName":"Patiala","pcSlug":"patiala","mp":"Dharamvir Gandhi","mpParty":"INC","affidavit":{"person":"Kuljit Singh Randhawa","party":"AAP","cases":1,"edu":"Graduate","assets":73943109,"liab":4104673,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=391"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_35_22.jpg","page":"https://pvs.neva.gov.in/Member/Details/185?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"ghanaur":{"ac":113,"name":"Ghanaur","person":"Gurlal Ghanaur","party":"AAP","pcName":"Patiala","pcSlug":"patiala","mp":"Dharamvir Gandhi","mpParty":"INC","affidavit":{"person":"Gurlal Ghanaur","party":"AAP","cases":0,"edu":"12th Pass","assets":24299735,"liab":2500000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=548"}},"sanour":{"ac":114,"name":"Sanour","person":"Harmit Singh Pathanmajra","party":"AAP","pcName":"Patiala","pcSlug":"patiala","mp":"Dharamvir Gandhi","mpParty":"INC","affidavit":{"person":"Harmit Singh Pathanmajra","party":"AAP","cases":0,"edu":"12th Pass","assets":24186077,"liab":400000,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=1213"}},"patiala":{"ac":115,"name":"Patiala","person":"Ajit Pal Singh Kohli","party":"AAP","pcName":"Patiala","pcSlug":"patiala","mp":"Dharamvir Gandhi","mpParty":"INC","affidavit":{"person":"Ajit Pal Singh Kohli","party":"AAP","cases":1,"edu":"Post Graduate","assets":323830721,"liab":4261603,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=693"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/08_21_2023_02_59_27.jpeg","page":"https://pvs.neva.gov.in/Member/Details/130?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"samana":{"ac":116,"name":"Samana","person":"Chetan Singh Jaura Majra","party":"AAP","pcName":"Patiala","pcSlug":"patiala","mp":"Dharamvir Gandhi","mpParty":"INC","affidavit":{"person":"Chetan Singh Jouramajra","party":"AAP","cases":1,"edu":"12th Pass","assets":12276261,"liab":3789350,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=152"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_39_21.jpeg","page":"https://pvs.neva.gov.in/Member/Details/178?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}},"shutrana":{"ac":117,"name":"Shutrana","person":"Kulwant Singh Bazigar","party":"AAP","pcName":"Patiala","pcSlug":"patiala","mp":"Dharamvir Gandhi","mpParty":"INC","affidavit":{"person":"Kulwant Singh Bazigar","party":"AAP","cases":0,"edu":"10th Pass","assets":1860337,"liab":0,"url":"https://myneta.info/Punjab2022/candidate.php?candidate_id=134"},"photo":{"url":"https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_34_48.jpg","page":"https://pvs.neva.gov.in/Member/Details/186?AssemblyID=16","licence":"Official Punjab Assembly / NeVA","author":"Punjab Legislative Assembly","article":null,"source":"neva"}}}}
+{
+  "state": "Punjab",
+  "slug": "punjab",
+  "checked": "2026-12-24",
+  "sources": {
+    "seats": "places/in/punjab.geojson",
+    "affidavits": "https://myneta.info/Punjab2022/index.php?action=show_winners&sort=default",
+    "affidavitsChecked": "2026-12-24",
+    "officialList": "https://en.wikipedia.org/wiki/Punjab_Legislative_Assembly",
+    "neva": "https://pvs.neva.gov.in/",
+    "nevaChecked": "2026-12-24"
+  },
+  "counts": {
+    "total": 117,
+    "affidavit": 117,
+    "serious": 27,
+    "unmatched": 0,
+    "photo": 101
+  },
+  "seats": {
+    "sujanpur": {
+      "ac": 1,
+      "name": "Sujanpur",
+      "person": "Naresh Puri",
+      "party": "INC",
+      "pcName": "Gurdaspur",
+      "pcSlug": "gurdaspur",
+      "mp": "Sukhjinder Singh Randhawa",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Naresh Puri",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 358353465,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=130"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_25_30.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/200?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bhoa": {
+      "ac": 2,
+      "name": "Bhoa",
+      "person": "Lal Chand Kataruchakk",
+      "party": "AAP",
+      "pcName": "Gurdaspur",
+      "pcSlug": "gurdaspur",
+      "mp": "Sukhjinder Singh Randhawa",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Lal Chand",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "10th Pass",
+        "assets": 619225,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=264"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_31_22.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/192?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "pathankot": {
+      "ac": 3,
+      "name": "Pathankot",
+      "person": "Ashwani Kumar Sharma",
+      "party": "BJP",
+      "pcName": "Gurdaspur",
+      "pcSlug": "gurdaspur",
+      "mp": "Sukhjinder Singh Randhawa",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ashwani Kumar Sharma",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 14066533,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=269"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_08_10.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/140?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "gurdaspur": {
+      "ac": 4,
+      "name": "Gurdaspur",
+      "person": "Barindermeet Singh Pahra",
+      "party": "INC",
+      "pcName": "Gurdaspur",
+      "pcSlug": "gurdaspur",
+      "mp": "Sukhjinder Singh Randhawa",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Barindermeet Singh Pahra",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Others",
+        "assets": 18528272,
+        "liab": 8545085,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=271",
+        "prevAssets": 16408437,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/12_01_2023_09_19_42.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/20?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "dina-nagar": {
+      "ac": 5,
+      "name": "Dina Nagar",
+      "person": "Aruna Chaudhary",
+      "party": "INC",
+      "pcName": "Gurdaspur",
+      "pcSlug": "gurdaspur",
+      "mp": "Sukhjinder Singh Randhawa",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Aruna Chaudhary",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 77967790,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=484",
+        "prevAssets": 51662751,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_55_29.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/13?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "qadian": {
+      "ac": 6,
+      "name": "Qadian",
+      "person": "Partap Singh Bajwa",
+      "party": "INC",
+      "pcName": "Gurdaspur",
+      "pcSlug": "gurdaspur",
+      "mp": "Sukhjinder Singh Randhawa",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Partap Singh Bajwa",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 369119618,
+        "liab": 10256481,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=170"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/03_14_2023_12_50_17.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/204?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "batala": {
+      "ac": 7,
+      "name": "Batala",
+      "person": "Amansher Singh",
+      "party": "AAP",
+      "pcName": "Gurdaspur",
+      "pcSlug": "gurdaspur",
+      "mp": "Sukhjinder Singh Randhawa",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Amansher Singh (Shery Kalsi)",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 38994784,
+        "liab": 1161530,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=490"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_10_50.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/133?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sri-hargobindpur": {
+      "ac": 8,
+      "name": "Sri Hargobindpur",
+      "person": "Amarpal Singh",
+      "party": "AAP",
+      "pcName": "Hoshiarpur",
+      "pcSlug": "hoshiarpur",
+      "mp": "Raj Kumar Chabbewal",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Amarpal Singh",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 2369000,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=499"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_10_20.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/134?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "fatehgarh-churian": {
+      "ac": 9,
+      "name": "Fatehgarh Churian",
+      "person": "Tripat Rajinder Singh Bajwa",
+      "party": "INC",
+      "pcName": "Gurdaspur",
+      "pcSlug": "gurdaspur",
+      "mp": "Sukhjinder Singh Randhawa",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Tripat Rajinder Singh",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 68912196,
+        "liab": 27404995,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=507",
+        "prevAssets": 50086422,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/119.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/119?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "dera-baba-nanak": {
+      "ac": 10,
+      "name": "Dera Baba Nanak",
+      "person": "Gurdeep Singh Randhawa",
+      "party": "AAP",
+      "pcName": "Gurdaspur",
+      "pcSlug": "gurdaspur",
+      "mp": "Sukhjinder Singh Randhawa",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Sukhjinder Singh Randhawa",
+        "party": "INC",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 51187545,
+        "liab": 1593063,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=53",
+        "prevAssets": 35819784,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/11_28_2024_12_06_03.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/228?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ajnala": {
+      "ac": 11,
+      "name": "Ajnala",
+      "person": "Kuldip Singh Dhaliwal",
+      "party": "AAP",
+      "pcName": "Amritsar",
+      "pcSlug": "amritsar",
+      "mp": "Gurjeet Singh Aujla",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kuldeep Singh Dhaliwal",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "10th Pass",
+        "assets": 16316898,
+        "liab": 3655790,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=278",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_57_20.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/128?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "rajasansi": {
+      "ac": 12,
+      "name": "Rajasansi",
+      "person": "Sukhbinder Singh Sarkaria",
+      "party": "INC",
+      "pcName": "Amritsar",
+      "pcSlug": "amritsar",
+      "mp": "Gurjeet Singh Aujla",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Sukhbinder Singh Sarkaria",
+        "party": "INC",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 112153000,
+        "liab": 44912000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=166",
+        "serious": true,
+        "prevAssets": 122002000,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/104.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/104?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "majitha": {
+      "ac": 13,
+      "name": "Majitha",
+      "person": "Ganieve Kaur Majithia",
+      "party": "SAD",
+      "pcName": "Amritsar",
+      "pcSlug": "amritsar",
+      "mp": "Gurjeet Singh Aujla",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ganieve Kaur Majithia",
+        "party": "SAD",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 120712819,
+        "liab": 13425853,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=222"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_58_53.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/155?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jandiala": {
+      "ac": 14,
+      "name": "Jandiala",
+      "person": "Harbhajan Singh E.T.O.",
+      "party": "AAP",
+      "pcName": "Khadoor Sahib",
+      "pcSlug": "khadoor-sahib",
+      "mp": "Amritpal Singh",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Harbhajan Singh",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 11639694,
+        "liab": 2900390,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=103"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_53_13.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/164?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "amritsar-north": {
+      "ac": 15,
+      "name": "Amritsar North",
+      "person": "Kunwar Vijay Pratap Singh",
+      "party": "AAP",
+      "pcName": "Amritsar",
+      "pcSlug": "amritsar",
+      "mp": "Gurjeet Singh Aujla",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kunwar Vijay Pratap Singh",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Doctorate",
+        "assets": 21156656,
+        "liab": 1287067,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=449"
+      }
+    },
+    "amritsar-west": {
+      "ac": 16,
+      "name": "Amritsar West",
+      "person": "Jasbir Singh Sandhu",
+      "party": "AAP",
+      "pcName": "Amritsar",
+      "pcSlug": "amritsar",
+      "mp": "Gurjeet Singh Aujla",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Dr. Jasbir Singh Sandhu",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 20862145,
+        "liab": 1593311,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=654"
+      }
+    },
+    "amritsar-central": {
+      "ac": 17,
+      "name": "Amritsar Central",
+      "person": "Ajay Gupta",
+      "party": "AAP",
+      "pcName": "Amritsar",
+      "pcSlug": "amritsar",
+      "mp": "Gurjeet Singh Aujla",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ajay Gupta",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 183502217,
+        "liab": 40001071,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=7"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_46_24.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/129?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "amritsar-east": {
+      "ac": 18,
+      "name": "Amritsar East",
+      "person": "Jeevan Jyot Kaur",
+      "party": "AAP",
+      "pcName": "Amritsar",
+      "pcSlug": "amritsar",
+      "mp": "Gurjeet Singh Aujla",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Jeevan Jyot Kaur",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 42767365,
+        "liab": 4180346,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=256"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_36_50.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/180?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "amritsar-south": {
+      "ac": 19,
+      "name": "Amritsar South",
+      "person": "Inderbir Singh Nijjar",
+      "party": "AAP",
+      "pcName": "Amritsar",
+      "pcSlug": "amritsar",
+      "mp": "Gurjeet Singh Aujla",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Inderbir Singh Nijjar",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=564",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_50_36.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/168?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "attari-sc": {
+      "ac": 20,
+      "name": "Attari (sc)",
+      "person": "Jaswinder Singh Ramdas",
+      "party": "AAP",
+      "pcName": "Amritsar",
+      "pcSlug": "amritsar",
+      "mp": "Gurjeet Singh Aujla",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Jaswinder Singh",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 21234159,
+        "liab": 483914,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=519"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_15_03.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/179?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "tarn-taran": {
+      "ac": 21,
+      "name": "Tarn Taran",
+      "person": "Harmeet Singh Sandhu",
+      "party": "AAP",
+      "pcName": "Khadoor Sahib",
+      "pcSlug": "khadoor-sahib",
+      "mp": "Amritpal Singh",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Dr. Kashmir Singh Sohal",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 55421838,
+        "liab": 600000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=602"
+      }
+    },
+    "khemkaran": {
+      "ac": 22,
+      "name": "Khemkaran",
+      "person": "Sarvan Singh Dhun",
+      "party": "AAP",
+      "pcName": "Khadoor Sahib",
+      "pcSlug": "khadoor-sahib",
+      "mp": "Amritpal Singh",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Sarvan Singh Dhun",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "8th Pass",
+        "assets": 19305683,
+        "liab": 3297054,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=238"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_17_12.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/214?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "patti": {
+      "ac": 23,
+      "name": "Patti",
+      "person": "Laljit Singh Bhullar",
+      "party": "AAP",
+      "pcName": "Khadoor Sahib",
+      "pcSlug": "khadoor-sahib",
+      "mp": "Amritpal Singh",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Laljit Singh Bhullar",
+        "party": "AAP",
+        "cases": 3,
+        "edu": "12th Pass",
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=182"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_21_15.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/209?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "khadoor-sahib": {
+      "ac": 24,
+      "name": "Khadoor Sahib",
+      "person": "Manjinder Singh Lalpura",
+      "party": "AAP",
+      "pcName": "Khadoor Sahib",
+      "pcSlug": "khadoor-sahib",
+      "mp": "Amritpal Singh",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Manjinder Singh Lalpura",
+        "party": "AAP",
+        "cases": 5,
+        "edu": "12th Pass",
+        "assets": 5727200,
+        "liab": 100000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=636",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/10_25_2023_10_36_23.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/195?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "baba-bakala": {
+      "ac": 25,
+      "name": "Baba Bakala",
+      "person": "Dalbir Singh Tong",
+      "party": "AAP",
+      "pcName": "Khadoor Sahib",
+      "pcSlug": "khadoor-sahib",
+      "mp": "Amritpal Singh",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Dalbir Singh Tong",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 2782812,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=259"
+      }
+    },
+    "bholath": {
+      "ac": 26,
+      "name": "Bholath",
+      "person": "Sukhpal Singh Khaira",
+      "party": "INC",
+      "pcName": "Hoshiarpur",
+      "pcSlug": "hoshiarpur",
+      "mp": "Raj Kumar Chabbewal",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Sukhpal Singh Khaira",
+        "party": "INC",
+        "cases": 3,
+        "edu": "12th Pass",
+        "assets": 503293187,
+        "liab": 28727277,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=360",
+        "prevAssets": 668232582,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/109.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/109?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kapurthala": {
+      "ac": 27,
+      "name": "Kapurthala",
+      "person": "Rana Gurjeet Singh",
+      "party": "INC",
+      "pcName": "Khadoor Sahib",
+      "pcSlug": "khadoor-sahib",
+      "mp": "Amritpal Singh",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Rana Gurjeet Singh",
+        "party": "INC",
+        "cases": 1,
+        "edu": "10th Pass",
+        "assets": 1256436000,
+        "liab": 717502000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=1102",
+        "serious": true,
+        "prevAssets": 1698960000,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/10_11_2019_11_36_52.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/90?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sultanpur-lodhi": {
+      "ac": 28,
+      "name": "Sultanpur Lodhi",
+      "person": "Rana Inder Pratap Singh",
+      "party": "IND",
+      "pcName": "Khadoor Sahib",
+      "pcSlug": "khadoor-sahib",
+      "mp": "Amritpal Singh",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Rana Inder Partap Singh",
+        "party": "IND",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 697552000,
+        "liab": 179703000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=1111"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_21_42.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/208?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "phagwara": {
+      "ac": 29,
+      "name": "Phagwara",
+      "person": "Balwinder Singh Dhaliwal",
+      "party": "INC",
+      "pcName": "Hoshiarpur",
+      "pcSlug": "hoshiarpur",
+      "mp": "Raj Kumar Chabbewal",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Balwinder Singh Dhaliwal",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 23544093,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=177",
+        "prevAssets": 18281077,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_57_20.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/128?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "phillaur": {
+      "ac": 30,
+      "name": "Phillaur",
+      "person": "Vikramjit Singh Chaudhary",
+      "party": "IND",
+      "pcName": "Jalandhar",
+      "pcSlug": "jalandhar",
+      "mp": "Charanjit Singh Channi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Vikramjit Singh Chaudhary",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 79807230,
+        "liab": 3596361,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=962"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_11_41.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/220?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "nakodar": {
+      "ac": 31,
+      "name": "Nakodar",
+      "person": "Inderjit Kaur Mann",
+      "party": "AAP",
+      "pcName": "Jalandhar",
+      "pcSlug": "jalandhar",
+      "mp": "Charanjit Singh Channi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Inderjit Kaur Mann",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 9161928,
+        "liab": 2339178,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=970",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_50_04.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/169?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "shahkot": {
+      "ac": 32,
+      "name": "Shahkot",
+      "person": "Hardev Singh Laddi",
+      "party": "INC",
+      "pcName": "Jalandhar",
+      "pcSlug": "jalandhar",
+      "mp": "Charanjit Singh Channi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Hardev Singh Laddi",
+        "party": "INC",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 170952285,
+        "liab": 36461000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=146",
+        "prevAssets": 133853969,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/41.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/41?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kartarpur": {
+      "ac": 33,
+      "name": "Kartarpur",
+      "person": "Balkar Singh",
+      "party": "AAP",
+      "pcName": "Jalandhar",
+      "pcSlug": "jalandhar",
+      "mp": "Charanjit Singh Channi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Balkar Singh",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 40223110,
+        "liab": 1046147,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=106"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_06_41.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/143?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jalandhar-west": {
+      "ac": 34,
+      "name": "Jalandhar West",
+      "person": "Mohinder Pal Bhagat",
+      "party": "AAP",
+      "pcName": "Jalandhar",
+      "pcSlug": "jalandhar",
+      "mp": "Charanjit Singh Channi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Sheetal Angural",
+        "party": "AAP",
+        "cases": 9,
+        "edu": "10th Pass",
+        "assets": 17683849,
+        "liab": 2317000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=530",
+        "serious": true
+      }
+    },
+    "jalandhar-central": {
+      "ac": 35,
+      "name": "Jalandhar Central",
+      "person": "Raman Arora",
+      "party": "AAP",
+      "pcName": "Jalandhar",
+      "pcSlug": "jalandhar",
+      "mp": "Charanjit Singh Channi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Raman Arora",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 29700490,
+        "liab": 2493979,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=996"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_22_08.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/207?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jalandhar-north": {
+      "ac": 36,
+      "name": "Jalandhar North",
+      "person": "Avtar Singh Junior",
+      "party": "INC",
+      "pcName": "Jalandhar",
+      "pcSlug": "jalandhar",
+      "mp": "Charanjit Singh Channi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Avtar Singh Junior",
+        "party": "INC",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 335795384,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=99",
+        "prevAssets": 234356643,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_56_21.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/14?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jalandhar-cantonment": {
+      "ac": 37,
+      "name": "Jalandhar Cantonment",
+      "person": "Pargat Singh",
+      "party": "INC",
+      "pcName": "Jalandhar",
+      "pcSlug": "jalandhar",
+      "mp": "Charanjit Singh Channi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Pargat Singh Powar",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 31627794,
+        "liab": 513205,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=95",
+        "prevAssets": 23879591,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/75.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/75?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "adampur": {
+      "ac": 38,
+      "name": "Adampur",
+      "person": "Sukhwinder Singh Kotli",
+      "party": "INC",
+      "pcName": "Jalandhar",
+      "pcSlug": "jalandhar",
+      "mp": "Charanjit Singh Channi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Sukhwinder Singh Kotli",
+        "party": "INC",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 3766555,
+        "liab": 18894,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=274"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_24_25.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/217?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "mukerian": {
+      "ac": 39,
+      "name": "Mukerian",
+      "person": "Jangi Lal Mahajan",
+      "party": "BJP",
+      "pcName": "Hoshiarpur",
+      "pcSlug": "hoshiarpur",
+      "mp": "Raj Kumar Chabbewal",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Jangi Lal Mahajan",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=202"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_42_08.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/175?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "dasuya": {
+      "ac": 40,
+      "name": "Dasuya",
+      "person": "Karambir Singh Ghuman",
+      "party": "AAP",
+      "pcName": "Hoshiarpur",
+      "pcSlug": "hoshiarpur",
+      "mp": "Raj Kumar Chabbewal",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Karambir Singh",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 18247046,
+        "liab": 9887249,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=374",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_41_24.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/182?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "urmar": {
+      "ac": 41,
+      "name": "Urmar",
+      "person": "Jasvir Singh Raja Gill",
+      "party": "AAP",
+      "pcName": "Hoshiarpur",
+      "pcSlug": "hoshiarpur",
+      "mp": "Raj Kumar Chabbewal",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Jasvir Singh Raja Gill",
+        "party": "AAP",
+        "cases": 2,
+        "edu": "12th Pass",
+        "assets": 22219678,
+        "liab": 792731,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=114",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_16_18.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/177?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sham-chaurasi": {
+      "ac": 42,
+      "name": "Sham Chaurasi",
+      "person": "Ravjot Singh",
+      "party": "AAP",
+      "pcName": "Hoshiarpur",
+      "pcSlug": "hoshiarpur",
+      "mp": "Raj Kumar Chabbewal",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Dr.Ravjot Singh",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=137"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_20_45.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/210?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "hoshiarpur": {
+      "ac": 43,
+      "name": "Hoshiarpur",
+      "person": "Bram Shanker",
+      "party": "AAP",
+      "pcName": "Hoshiarpur",
+      "pcSlug": "hoshiarpur",
+      "mp": "Raj Kumar Chabbewal",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Bram Shanker (Jimpa)",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 85698295,
+        "liab": 10866282,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=84"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures//Member/thumb/06_08_2023_12_05_16.jpg",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "chabbewal": {
+      "ac": 44,
+      "name": "Chabbewal",
+      "person": "Ishank Kumar",
+      "party": "AAP",
+      "pcName": "Hoshiarpur",
+      "pcSlug": "hoshiarpur",
+      "mp": "Raj Kumar Chabbewal",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Dr. Raj Kumar",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 207205107,
+        "liab": 57666706,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=772",
+        "prevAssets": 175070150,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/11_28_2024_12_06_34.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/229?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "garhshankar": {
+      "ac": 45,
+      "name": "Garhshankar",
+      "person": "Jai Krishan Singh",
+      "party": "AAP",
+      "pcName": "Anandpur Sahib",
+      "pcSlug": "anandpur-sahib",
+      "mp": "Malwinder Singh Kang",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Jai Krishan",
+        "party": "AAP",
+        "cases": 4,
+        "edu": "12th Pass",
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=781",
+        "serious": true,
+        "prevAssets": 5702300,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/09_26_2023_02_47_16.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/52?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "banga": {
+      "ac": 46,
+      "name": "Banga",
+      "person": "Sukhwinder Kumar",
+      "party": "AAP",
+      "pcName": "Anandpur Sahib",
+      "pcSlug": "anandpur-sahib",
+      "mp": "Malwinder Singh Kang",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Sukhwinder Kumar",
+        "party": "SAD",
+        "cases": 3,
+        "edu": "Post Graduate",
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=789",
+        "serious": true,
+        "prevAssets": 18496315,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/110.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/110?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "nawan-shahr": {
+      "ac": 47,
+      "name": "Nawan Shahr",
+      "person": "Nachhatar Pal",
+      "party": "BSP",
+      "pcName": "Anandpur Sahib",
+      "pcSlug": "anandpur-sahib",
+      "mp": "Malwinder Singh Kang",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Nachhatar Pal",
+        "party": "BSP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 12420711,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=194"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_26_31.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/198?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "balachaur": {
+      "ac": 48,
+      "name": "Balachaur",
+      "person": "Santosh Katariaa",
+      "party": "AAP",
+      "pcName": "Anandpur Sahib",
+      "pcSlug": "anandpur-sahib",
+      "mp": "Malwinder Singh Kang",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Santosh Kumari Katariaa",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Others",
+        "assets": 5342282,
+        "liab": 713314,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=806"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures//Member/thumb/06_08_2023_11_17_37.jpg",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "anandpur-sahib": {
+      "ac": 49,
+      "name": "Anandpur Sahib",
+      "person": "Harjot Singh Bains",
+      "party": "AAP",
+      "pcName": "Anandpur Sahib",
+      "pcSlug": "anandpur-sahib",
+      "mp": "Malwinder Singh Kang",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Harjot Singh Bains",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 24125755,
+        "liab": 2293753,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=13"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_51_47.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/166?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "rupnagar": {
+      "ac": 50,
+      "name": "Rupnagar",
+      "person": "Dinesh Chadha",
+      "party": "AAP",
+      "pcName": "Anandpur Sahib",
+      "pcSlug": "anandpur-sahib",
+      "mp": "Malwinder Singh Kang",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Dinesh Kumar Chadha",
+        "party": "AAP",
+        "cases": 2,
+        "edu": "12th Pass",
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=542"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_59_34.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/153?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "chamkaur-sahib": {
+      "ac": 51,
+      "name": "Chamkaur Sahib",
+      "person": "Dr Charanjit Singh",
+      "party": "AAP",
+      "pcName": "Anandpur Sahib",
+      "pcSlug": "anandpur-sahib",
+      "mp": "Malwinder Singh Kang",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Charanjit Singh",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 105429293,
+        "liab": 13550000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=820"
+      }
+    },
+    "kharar": {
+      "ac": 52,
+      "name": "Kharar",
+      "person": "Anmol Gagan Maan",
+      "party": "AAP",
+      "pcName": "Anandpur Sahib",
+      "pcSlug": "anandpur-sahib",
+      "mp": "Malwinder Singh Kang",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Anmol Gagan Maan",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 12348733,
+        "liab": 3909118,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=239"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_52_36.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/138?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "s-a-s-nagar": {
+      "ac": 53,
+      "name": "S.A.S. Nagar",
+      "person": "Kulwant Singh",
+      "party": "AAP",
+      "pcName": "Anandpur Sahib",
+      "pcSlug": "anandpur-sahib",
+      "mp": "Malwinder Singh Kang",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Kulwant Singh",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 2385313439,
+        "liab": 138302082,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=842"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_34_48.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/186?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bassi-pathana": {
+      "ac": 54,
+      "name": "Bassi Pathana",
+      "person": "Rupinder Singh",
+      "party": "AAP",
+      "pcName": "Fatehgarh Sahib",
+      "pcSlug": "fatehgarh-sahib",
+      "mp": "Amar Singh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Rupinder Singh",
+        "party": "AAP",
+        "cases": 2,
+        "edu": "Post Graduate",
+        "assets": 2788156,
+        "liab": 351688,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=850"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_18_42.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/211?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "fatehgarh-sahib": {
+      "ac": 55,
+      "name": "Fatehgarh Sahib",
+      "person": "Lakhbir Singh Rai",
+      "party": "AAP",
+      "pcName": "Fatehgarh Sahib",
+      "pcSlug": "fatehgarh-sahib",
+      "mp": "Amar Singh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Lakhbir Singh Rai",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 124382094,
+        "liab": 7960000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=862"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_31_53.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/191?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "amloh": {
+      "ac": 56,
+      "name": "Amloh",
+      "person": "Gurinder Singh Garry",
+      "party": "AAP",
+      "pcName": "Fatehgarh Sahib",
+      "pcSlug": "fatehgarh-sahib",
+      "mp": "Amar Singh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Gurinder Singh",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 4550726,
+        "liab": 499376,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=288"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_55_57.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/158?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "khanna": {
+      "ac": 57,
+      "name": "Khanna",
+      "person": "Tarunpreet Singh Sond",
+      "party": "AAP",
+      "pcName": "Fatehgarh Sahib",
+      "pcSlug": "fatehgarh-sahib",
+      "mp": "Amar Singh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Tarunpreet Singh Sond",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "12th Pass",
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=1237"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/05_03_2025_03_44_10.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/218?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "samrala": {
+      "ac": 58,
+      "name": "Samrala",
+      "person": "Jagtar Singh",
+      "party": "AAP",
+      "pcName": "Fatehgarh Sahib",
+      "pcSlug": "fatehgarh-sahib",
+      "mp": "Amar Singh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Jagtar Singh",
+        "party": "AAP",
+        "cases": 2,
+        "edu": "10th Pass",
+        "assets": 16391946,
+        "liab": 947000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=1202"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_43_11.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/174?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sahnewal": {
+      "ac": 59,
+      "name": "Sahnewal",
+      "person": "Hardeep Singh Mundian",
+      "party": "AAP",
+      "pcName": "Fatehgarh Sahib",
+      "pcSlug": "fatehgarh-sahib",
+      "mp": "Amar Singh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Hardeep Singh Mundian",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "10th Pass",
+        "assets": 53603536,
+        "liab": 1468676,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=1288"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/11_28_2024_03_01_43.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/230?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ludhiana-east": {
+      "ac": 60,
+      "name": "Ludhiana East",
+      "person": "Daljit Singh Grewal",
+      "party": "AAP",
+      "pcName": "Ludhiana",
+      "pcSlug": "ludhiana",
+      "mp": "Amrinder Singh Raja Warring",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Daljit Singh Grewal",
+        "party": "AAP",
+        "cases": 3,
+        "edu": "10th Pass",
+        "assets": 13529204,
+        "liab": 1408583,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=872",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_01_00.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/151?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ludhiana-south": {
+      "ac": 61,
+      "name": "Ludhiana South",
+      "person": "Rajinder Pal Kaur Chhina",
+      "party": "AAP",
+      "pcName": "Ludhiana",
+      "pcSlug": "ludhiana",
+      "mp": "Amrinder Singh Raja Warring",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Rajinder Pal Kaur",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Graduate",
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=1260",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_27_06.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/205?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "atam-nagar": {
+      "ac": 62,
+      "name": "Atam Nagar",
+      "person": "Kulwant Singh Sidhu",
+      "party": "AAP",
+      "pcName": "Ludhiana",
+      "pcSlug": "ludhiana",
+      "mp": "Amrinder Singh Raja Warring",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kulwant Singh Sidhu",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 172730111,
+        "liab": 4056848,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=14"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_33_36.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/188?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ludhiana-central": {
+      "ac": 63,
+      "name": "Ludhiana Central",
+      "person": "Ashok Prashar Pappi",
+      "party": "AAP",
+      "pcName": "Ludhiana",
+      "pcSlug": "ludhiana",
+      "mp": "Amrinder Singh Raja Warring",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ashok Parashar (Pappi)",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "5th Pass",
+        "assets": 90851862,
+        "liab": 16946843,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=1243"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures//Member/thumb/06_08_2023_12_08_49.jpeg",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ludhiana-west": {
+      "ac": 64,
+      "name": "Ludhiana West",
+      "person": "Sanjeev Arora",
+      "party": "AAP",
+      "pcName": "Ludhiana",
+      "pcSlug": "ludhiana",
+      "mp": "Amrinder Singh Raja Warring",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Gurpreet Bassi Gogi",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 57788624,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=1281"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/07_03_2025_11_46_49.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/232?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ludhiana-north": {
+      "ac": 65,
+      "name": "Ludhiana North",
+      "person": "Madan Lal Bagga",
+      "party": "AAP",
+      "pcName": "Ludhiana",
+      "pcSlug": "ludhiana",
+      "mp": "Amrinder Singh Raja Warring",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Madan Lal Bagga",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "8th Pass",
+        "assets": 31357875,
+        "liab": 4666522,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=1187"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_30_20.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/194?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "gill": {
+      "ac": 66,
+      "name": "Gill",
+      "person": "Jiwan Singh Sangowal",
+      "party": "AAP",
+      "pcName": "Ludhiana",
+      "pcSlug": "ludhiana",
+      "mp": "Amrinder Singh Raja Warring",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Jiwan Singh Sangowal",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 9597285,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=76"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_17_10.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/181?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "payal": {
+      "ac": 67,
+      "name": "Payal",
+      "person": "Manwinder Singh Gyaspura",
+      "party": "AAP",
+      "pcName": "Fatehgarh Sahib",
+      "pcSlug": "fatehgarh-sahib",
+      "mp": "Amar Singh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Manwinder Singh Giaspura",
+        "party": "AAP",
+        "cases": 2,
+        "edu": "Post Graduate",
+        "assets": 9554193,
+        "liab": 3698601,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=179",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_28_03.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/196?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "dakha": {
+      "ac": 68,
+      "name": "Dakha",
+      "person": "Manpreet Singh Ayali",
+      "party": "AD (WPD)",
+      "pcName": "Ludhiana",
+      "pcSlug": "ludhiana",
+      "mp": "Amrinder Singh Raja Warring",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Manpreet Singh Ayali",
+        "party": "SAD",
+        "cases": 2,
+        "edu": "12th Pass",
+        "assets": 297129907,
+        "liab": 3246913,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=49",
+        "serious": true,
+        "prevAssets": 243991804,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/11_29_2019_02_53_12.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/124?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "raikot": {
+      "ac": 69,
+      "name": "Raikot",
+      "person": "Hakam Singh Thekedar",
+      "party": "AAP",
+      "pcName": "Fatehgarh Sahib",
+      "pcSlug": "fatehgarh-sahib",
+      "mp": "Amar Singh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Hakam Singh",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 31847000,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=897"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_53_51.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/163?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jagraon": {
+      "ac": 70,
+      "name": "Jagraon",
+      "person": "Saravjit Kaur Manuke",
+      "party": "AAP",
+      "pcName": "Ludhiana",
+      "pcSlug": "ludhiana",
+      "mp": "Amrinder Singh Raja Warring",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Sarvjit Kaur Manuke",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 1693000,
+        "liab": 280000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=439",
+        "prevAssets": 856287,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/99.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/99?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "nihal-singh-wala": {
+      "ac": 71,
+      "name": "Nihal Singh Wala",
+      "person": "Manjit Singh Bilaspur",
+      "party": "AAP",
+      "pcName": "Faridkot",
+      "pcSlug": "faridkot",
+      "mp": "Sarabjeet Singh Khalsa",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Manjit Singh Bilaspur",
+        "party": "AAP",
+        "cases": 4,
+        "edu": "Graduate",
+        "assets": 657535,
+        "liab": 2012719,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=190",
+        "serious": true,
+        "prevAssets": 759779,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_20_2019_11_45_28.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/65?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bhagha-purana": {
+      "ac": 72,
+      "name": "Bhagha Purana",
+      "person": "Amritpal Singh Sukhanand",
+      "party": "AAP",
+      "pcName": "Faridkot",
+      "pcSlug": "faridkot",
+      "mp": "Sarabjeet Singh Khalsa",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Amritpal Singh Sukhanand",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 6277470,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=352"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_52_00.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/137?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "moga": {
+      "ac": 73,
+      "name": "Moga",
+      "person": "Amandeep Kaur Arora",
+      "party": "AAP",
+      "pcName": "Faridkot",
+      "pcSlug": "faridkot",
+      "mp": "Sarabjeet Singh Khalsa",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Dr. Amandeep Kaur Arora",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 20412545,
+        "liab": 4829756,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=204"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_04_39.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/131?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "dharamkot": {
+      "ac": 74,
+      "name": "Dharamkot",
+      "person": "Devinder Singh Laddi Dhos",
+      "party": "AAP",
+      "pcName": "Faridkot",
+      "pcSlug": "faridkot",
+      "mp": "Sarabjeet Singh Khalsa",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Devinderjeet Singh",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 4983948,
+        "liab": 1784562,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=55"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_00_14.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/152?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "zira": {
+      "ac": 75,
+      "name": "Zira",
+      "person": "Naresh Kataria",
+      "party": "AAP",
+      "pcName": "Khadoor Sahib",
+      "pcSlug": "khadoor-sahib",
+      "mp": "Amritpal Singh",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Naresh Kataria",
+        "party": "AAP",
+        "cases": 2,
+        "edu": "10th Pass",
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=111",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/09_25_2026_09_51_08.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/199?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "firozpur-city": {
+      "ac": 76,
+      "name": "Firozpur City",
+      "person": "Ranveer Singh Bhullar",
+      "party": "AAP",
+      "pcName": "Firozpur",
+      "pcSlug": "firozpur",
+      "mp": "Sher Singh Ghubaya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ranbir Singh",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 23694398,
+        "liab": 819667,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=67"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_21_15.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/209?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "firozpur-rural": {
+      "ac": 77,
+      "name": "Firozpur Rural",
+      "person": "Rajnish Dahiya",
+      "party": "AAP",
+      "pcName": "Firozpur",
+      "pcSlug": "firozpur",
+      "mp": "Sher Singh Ghubaya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Rajneesh Kumar Dahiya",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 4538120,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=932"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures//Member/thumb/06_08_2023_11_23_58.jpeg",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "guru-har-sahai": {
+      "ac": 78,
+      "name": "Guru Har Sahai",
+      "person": "Fauja Singh Sarari",
+      "party": "AAP",
+      "pcName": "Firozpur",
+      "pcSlug": "firozpur",
+      "mp": "Sher Singh Ghubaya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Fauja Singh",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 12980000,
+        "liab": 600000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=80"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_08_34.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/154?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jalalabad": {
+      "ac": 79,
+      "name": "Jalalabad",
+      "person": "Jagdeep Kamboj Goldy",
+      "party": "AAP",
+      "pcName": "Firozpur",
+      "pcSlug": "firozpur",
+      "mp": "Sher Singh Ghubaya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Jagdeep Kamboj",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=91",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/08_06_2026_04_49_12.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/170?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "fazilka": {
+      "ac": 80,
+      "name": "Fazilka",
+      "person": "Narinderpal Singh Sawna",
+      "party": "AAP",
+      "pcName": "Firozpur",
+      "pcSlug": "firozpur",
+      "mp": "Sher Singh Ghubaya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Narinder Pal Singh Sawna",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Others",
+        "assets": 18370,
+        "liab": 301079,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=64"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_23_09.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/202?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "abohar": {
+      "ac": 81,
+      "name": "Abohar",
+      "person": "Sandeep Jakhar",
+      "party": "IND",
+      "pcName": "Firozpur",
+      "pcSlug": "firozpur",
+      "mp": "Sher Singh Ghubaya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Sandeep Jakhar",
+        "party": "INC",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 272801726,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=2"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_17_59.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/212?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "balluana": {
+      "ac": 82,
+      "name": "Balluana",
+      "person": "Amandeep Singh ‘Goldy’ Musafir",
+      "party": "AAP",
+      "pcName": "Firozpur",
+      "pcSlug": "firozpur",
+      "mp": "Sher Singh Ghubaya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Amandeep Singh Musafir",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 46053784,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=22"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_11_20.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/132?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "lambi": {
+      "ac": 83,
+      "name": "Lambi",
+      "person": "Gurmeet Singh Khudian",
+      "party": "AAP",
+      "pcName": "Bathinda",
+      "pcSlug": "bathinda",
+      "mp": "Harsimrat Kaur Badal",
+      "mpParty": "SAD",
+      "affidavit": {
+        "person": "Gurmeet Singh Khudian",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 25942031,
+        "liab": 2000000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=236"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_55_14.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/160?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "gidderbaha": {
+      "ac": 84,
+      "name": "Gidderbaha",
+      "person": "Hardeep Singh Dhillon",
+      "party": "AAP",
+      "pcName": "Faridkot",
+      "pcSlug": "faridkot",
+      "mp": "Sarabjeet Singh Khalsa",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Amrinder Singh Raja Warring",
+        "party": "INC",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 151163034,
+        "liab": 48385765,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=73",
+        "prevAssets": 82709073,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/11_28_2024_03_01_43.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/230?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "malout": {
+      "ac": 85,
+      "name": "Malout",
+      "person": "Baljit Kaur",
+      "party": "AAP",
+      "pcName": "Firozpur",
+      "pcSlug": "firozpur",
+      "mp": "Sher Singh Ghubaya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Dr. Baljit Kaur",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 11723783,
+        "liab": 6096914,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=218"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_07_11.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/142?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "muktsar": {
+      "ac": 86,
+      "name": "Muktsar",
+      "person": "Jagdeep Singh Brar",
+      "party": "AAP",
+      "pcName": "Firozpur",
+      "pcSlug": "firozpur",
+      "mp": "Sher Singh Ghubaya",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Jagdeep Singh (Kaka Brar)",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "8th Pass",
+        "assets": 131030458,
+        "liab": 8240950,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=1126"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_44_53.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/171?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "faridkot": {
+      "ac": 87,
+      "name": "Faridkot",
+      "person": "Gurdit Singh Sekhon",
+      "party": "AAP",
+      "pcName": "Faridkot",
+      "pcSlug": "faridkot",
+      "mp": "Sarabjeet Singh Khalsa",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Gurdit Singh Sekhon",
+        "party": "AAP",
+        "cases": 2,
+        "edu": "10th Pass",
+        "assets": 19945446,
+        "liab": 322600,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=1024",
+        "serious": true
+      }
+    },
+    "kotkapura": {
+      "ac": 88,
+      "name": "Kotkapura",
+      "person": "Kultar Singh Sandhwan",
+      "party": "AAP",
+      "pcName": "Faridkot",
+      "pcSlug": "faridkot",
+      "mp": "Sarabjeet Singh Khalsa",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Kultar Singh Sandhwan",
+        "party": "AAP",
+        "cases": 4,
+        "edu": "Graduate Professional",
+        "assets": 4412528,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=1035",
+        "prevAssets": 7459124,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/09_26_2023_02_46_18.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/59?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jaitu": {
+      "ac": 89,
+      "name": "Jaitu",
+      "person": "Amolak Singh",
+      "party": "AAP",
+      "pcName": "Faridkot",
+      "pcSlug": "faridkot",
+      "mp": "Sarabjeet Singh Khalsa",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Amolak Singh",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 1737000,
+        "liab": 900000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=89"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_09_34.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/136?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "rampura-phul": {
+      "ac": 90,
+      "name": "Rampura Phul",
+      "person": "Balkar Singh Sidhu",
+      "party": "AAP",
+      "pcName": "Faridkot",
+      "pcSlug": "faridkot",
+      "mp": "Sarabjeet Singh Khalsa",
+      "mpParty": "Akali Dal (Waris Punjab De)",
+      "affidavit": {
+        "person": "Balkar Singh Sidhu",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 11553626,
+        "liab": 412546,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=159"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_56_59.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/144?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bhucho-mandi": {
+      "ac": 91,
+      "name": "Bhucho Mandi",
+      "person": "Master Jagsir Singh",
+      "party": "AAP",
+      "pcName": "Bathinda",
+      "pcSlug": "bathinda",
+      "mp": "Harsimrat Kaur Badal",
+      "mpParty": "SAD",
+      "affidavit": {
+        "person": "Jagsir Singh",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Others",
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=38"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_43_54.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/173?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bathinda-urban": {
+      "ac": 92,
+      "name": "Bathinda Urban",
+      "person": "Jagroop Singh Gill",
+      "party": "AAP",
+      "pcName": "Bathinda",
+      "pcSlug": "bathinda",
+      "mp": "Harsimrat Kaur Badal",
+      "mpParty": "SAD",
+      "affidavit": {
+        "person": "Jagroop Singh Gill",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 136947034,
+        "liab": 3200000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=249"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_16_18.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/177?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bathinda-rural": {
+      "ac": 93,
+      "name": "Bathinda Rural",
+      "person": "Amit Rattan Kotfatta",
+      "party": "AAP",
+      "pcName": "Bathinda",
+      "pcSlug": "bathinda",
+      "mp": "Harsimrat Kaur Badal",
+      "mpParty": "SAD",
+      "affidavit": {
+        "person": "Amit Rattan",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 27181185,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=336",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/03_28_2025_12_56_42.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/135?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "talwandi-sabo": {
+      "ac": 94,
+      "name": "Talwandi Sabo",
+      "person": "Baljinder Kaur",
+      "party": "AAP",
+      "pcName": "Bathinda",
+      "pcSlug": "bathinda",
+      "mp": "Harsimrat Kaur Badal",
+      "mpParty": "SAD",
+      "affidavit": {
+        "person": "Prof. Baljinder Kaur",
+        "party": "AAP",
+        "cases": 3,
+        "edu": "Post Graduate",
+        "assets": 11171086,
+        "liab": 60000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=119",
+        "serious": true,
+        "prevAssets": 365786,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/21.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/21?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "maur": {
+      "ac": 95,
+      "name": "Maur",
+      "person": "Sukhvir Maiser Khana",
+      "party": "AAP",
+      "pcName": "Bathinda",
+      "pcSlug": "bathinda",
+      "mp": "Harsimrat Kaur Badal",
+      "mpParty": "SAD",
+      "affidavit": {
+        "person": "Sukhveer Singh Maiserkhana",
+        "party": "AAP",
+        "cases": 4,
+        "edu": "12th Pass",
+        "assets": 9224210,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=215",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures//Member/thumb/06_08_2023_11_16_06.jpg",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "mansa": {
+      "ac": 96,
+      "name": "Mansa",
+      "person": "Vijay Singla",
+      "party": "AAP",
+      "pcName": "Bathinda",
+      "pcSlug": "bathinda",
+      "mp": "Harsimrat Kaur Badal",
+      "mpParty": "SAD",
+      "affidavit": {
+        "person": "Vijay Singla",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 64882011,
+        "liab": 2787116,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=217"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_08_14.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/219?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sardulgarh": {
+      "ac": 97,
+      "name": "Sardulgarh",
+      "person": "Gurpreet Singh Banawali",
+      "party": "AAP",
+      "pcName": "Bathinda",
+      "pcSlug": "bathinda",
+      "mp": "Harsimrat Kaur Badal",
+      "mpParty": "SAD",
+      "affidavit": {
+        "person": "Gurpreet Singh Banawali",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 21511262,
+        "liab": 2376367,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=144"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_12_15.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/162?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "budhlada": {
+      "ac": 98,
+      "name": "Budhlada",
+      "person": "Budhram Singh",
+      "party": "AAP",
+      "pcName": "Bathinda",
+      "pcSlug": "bathinda",
+      "mp": "Harsimrat Kaur Badal",
+      "mpParty": "SAD",
+      "affidavit": {
+        "person": "Budh Ram",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 11348892,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=43",
+        "prevAssets": 8774953,
+        "prevElection": "punjab2017"
+      }
+    },
+    "lehragaga": {
+      "ac": 99,
+      "name": "Lehragaga",
+      "person": "Barinder Kumar Goyal",
+      "party": "AAP",
+      "pcName": "Sangrur",
+      "pcSlug": "sangrur",
+      "mp": "Gurmeet Singh Meet Hayer",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Barinder Kumar Goyal",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 22343066,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=234"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_05_53.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/145?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "dirba": {
+      "ac": 100,
+      "name": "Dirba",
+      "person": "Harpal Singh Cheema",
+      "party": "AAP",
+      "pcName": "Sangrur",
+      "pcSlug": "sangrur",
+      "mp": "Gurmeet Singh Meet Hayer",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Harpal Singh Cheema",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 11607794,
+        "liab": 3672318,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=1194",
+        "serious": true,
+        "prevAssets": 6617000,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_13_24.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/46?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sunam": {
+      "ac": 101,
+      "name": "Sunam",
+      "person": "Aman Arora",
+      "party": "AAP",
+      "pcName": "Sangrur",
+      "pcSlug": "sangrur",
+      "mp": "Gurmeet Singh Meet Hayer",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Aman Arora",
+        "party": "AAP",
+        "cases": 3,
+        "edu": "Graduate",
+        "assets": 951292000,
+        "liab": 228816000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=122",
+        "serious": true,
+        "prevAssets": 658861000,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/05_30_2023_09_04_12.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/4?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "malerkotla": {
+      "ac": 102,
+      "name": "Malerkotla",
+      "person": "Mohammad Jamil Ur Rehman",
+      "party": "AAP",
+      "pcName": "Sangrur",
+      "pcSlug": "sangrur",
+      "mp": "Gurmeet Singh Meet Hayer",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Mohammad Jamil Ur Rehman",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Doctorate",
+        "assets": 6120832,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=668"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures//Member/thumb/06_08_2023_11_27_35.jpg",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "amargarh": {
+      "ac": 103,
+      "name": "Amargarh",
+      "person": "Jaswant Singh Gajjan Majra",
+      "party": "AAP",
+      "pcName": "Sangrur",
+      "pcSlug": "sangrur",
+      "mp": "Gurmeet Singh Meet Hayer",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Prof. Jaswant Singh Gajjan Majra",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 191534259,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=284"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_39_21.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/178?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "dhuri": {
+      "ac": 104,
+      "name": "Dhuri",
+      "person": "Bhagwant Mann",
+      "party": "AAP",
+      "pcName": "Sangrur",
+      "pcSlug": "sangrur",
+      "mp": "Gurmeet Singh Meet Hayer",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Bhagwant Mann",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "12th Pass",
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=243",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_03_58_44.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/146?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sangrur": {
+      "ac": 105,
+      "name": "Sangrur",
+      "person": "Narinder Kaur Bharaj",
+      "party": "AAP",
+      "pcName": "Sangrur",
+      "pcSlug": "sangrur",
+      "mp": "Gurmeet Singh Meet Hayer",
+      "mpParty": "AAP",
+      "affidavit": {
+        "person": "Narinder Kaur Bharaj",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 24409,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=139"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_25_06.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/201?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bhadaur": {
+      "ac": 106,
+      "name": "Bhadaur",
+      "person": "Labh Singh Ugoke",
+      "party": "AAP",
+      "pcName": "Fatehgarh Sahib",
+      "pcSlug": "fatehgarh-sahib",
+      "mp": "Amar Singh",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Labh Singh Ugoke",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 365490,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=748"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_32_40.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/190?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "barnala": {
+      "ac": 107,
+      "name": "Barnala",
+      "person": "Kuldeep Singh Dhillon",
+      "party": "INC",
+      "pcName": "Patiala",
+      "pcSlug": "patiala",
+      "mp": "Dharamvir Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Gurmeet Singh Meet Hayer",
+        "party": "AAP",
+        "cases": 5,
+        "edu": "Graduate Professional",
+        "assets": 4406505,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=734",
+        "serious": true,
+        "prevAssets": 4317013,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/11_28_2024_12_06_48.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/231?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "mehal-kalan": {
+      "ac": 108,
+      "name": "Mehal Kalan",
+      "person": "Kulwant Singh Pandori",
+      "party": "AAP",
+      "pcName": "Patiala",
+      "pcSlug": "patiala",
+      "mp": "Dharamvir Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kulwant Singh Pandori",
+        "party": "AAP",
+        "cases": 2,
+        "edu": "Graduate",
+        "assets": 1702406,
+        "liab": 500000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=209",
+        "prevAssets": 270448,
+        "prevElection": "punjab2017"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/02_23_2023_04_18_50.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/60?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "nabha": {
+      "ac": 109,
+      "name": "Nabha",
+      "person": "Gurdev Singh Dev Maan",
+      "party": "AAP",
+      "pcName": "Patiala",
+      "pcSlug": "patiala",
+      "mp": "Dharamvir Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Gurdev Singh Dev Maan",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 5358709,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=1176"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/05_04_2026_11_30_19.JPG",
+        "page": "https://pvs.neva.gov.in/Member/Details/156?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "patiala-rural": {
+      "ac": 110,
+      "name": "Patiala Rural",
+      "person": "Balbir Singh",
+      "party": "AAP",
+      "pcName": "Patiala",
+      "pcSlug": "patiala",
+      "mp": "Dharamvir Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Balbir Singh",
+        "party": "AAP",
+        "cases": 2,
+        "edu": "Post Graduate",
+        "assets": 81766646,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=184",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_12_07_37.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/141?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "rajpura": {
+      "ac": 111,
+      "name": "Rajpura",
+      "person": "Neena Mittal",
+      "party": "AAP",
+      "pcName": "Patiala",
+      "pcSlug": "patiala",
+      "mp": "Dharamvir Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Neena Mittal",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 98976869,
+        "liab": 28711653,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=164"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_22_42.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/203?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "dera-bassi": {
+      "ac": 112,
+      "name": "Dera Bassi",
+      "person": "Kuljit Singh Randhawa",
+      "party": "AAP",
+      "pcName": "Patiala",
+      "pcSlug": "patiala",
+      "mp": "Dharamvir Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kuljit Singh Randhawa",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 73943109,
+        "liab": 4104673,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=391"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_35_22.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/185?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ghanaur": {
+      "ac": 113,
+      "name": "Ghanaur",
+      "person": "Gurlal Ghanaur",
+      "party": "AAP",
+      "pcName": "Patiala",
+      "pcSlug": "patiala",
+      "mp": "Dharamvir Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Gurlal Ghanaur",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 24299735,
+        "liab": 2500000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=548"
+      }
+    },
+    "sanour": {
+      "ac": 114,
+      "name": "Sanour",
+      "person": "Harmit Singh Pathanmajra",
+      "party": "AAP",
+      "pcName": "Patiala",
+      "pcSlug": "patiala",
+      "mp": "Dharamvir Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Harmit Singh Pathanmajra",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 24186077,
+        "liab": 400000,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=1213"
+      }
+    },
+    "patiala": {
+      "ac": 115,
+      "name": "Patiala",
+      "person": "Ajit Pal Singh Kohli",
+      "party": "AAP",
+      "pcName": "Patiala",
+      "pcSlug": "patiala",
+      "mp": "Dharamvir Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Ajit Pal Singh Kohli",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 323830721,
+        "liab": 4261603,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=693"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/08_21_2023_02_59_27.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/130?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "samana": {
+      "ac": 116,
+      "name": "Samana",
+      "person": "Chetan Singh Jaura Majra",
+      "party": "AAP",
+      "pcName": "Patiala",
+      "pcSlug": "patiala",
+      "mp": "Dharamvir Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Chetan Singh Jouramajra",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 12276261,
+        "liab": 3789350,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=152"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_39_21.jpeg",
+        "page": "https://pvs.neva.gov.in/Member/Details/178?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "shutrana": {
+      "ac": 117,
+      "name": "Shutrana",
+      "person": "Kulwant Singh Bazigar",
+      "party": "AAP",
+      "pcName": "Patiala",
+      "pcSlug": "patiala",
+      "mp": "Dharamvir Gandhi",
+      "mpParty": "INC",
+      "affidavit": {
+        "person": "Kulwant Singh Bazigar",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 1860337,
+        "liab": 0,
+        "url": "https://myneta.info/Punjab2022/candidate.php?candidate_id=134"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/PB/FileStructures/Member/thumb/06_08_2023_11_34_48.jpg",
+        "page": "https://pvs.neva.gov.in/Member/Details/186?AssemblyID=16",
+        "licence": "Official Punjab Assembly / NeVA",
+        "author": "Punjab Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    }
+  }
+}

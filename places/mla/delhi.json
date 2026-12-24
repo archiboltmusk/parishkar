@@ -1,1 +1,1959 @@
-{"state":"Delhi","slug":"delhi","checked":"2026-12-24","sources":{"seats":"places/in/delhi.geojson","affidavits":"https://myneta.info/Delhi2025/index.php?action=show_winners&sort=default","affidavitsChecked":"2026-12-24","officialList":"https://en.wikipedia.org/wiki/Delhi_Legislative_Assembly","neva":"https://dla.neva.gov.in/","nevaChecked":"2026-12-24"},"counts":{"total":70,"affidavit":70,"serious":17,"unmatched":0,"photo":66},"seats":{"narela":{"ac":1,"name":"Narela","person":"Raj Karan Khatri","party":"BJP","pcName":"North West Delhi","pcSlug":"north-west-delhi","mp":"Yogender Chandoliya","mpParty":"BJP","affidavit":{"person":"Raj Karan Khatri","party":"BJP","cases":0,"edu":"12th Pass","assets":104411275,"liab":0,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=102"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_03_22_24.jpg","page":"https://dla.neva.gov.in/Member/Details/1?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"burari":{"ac":2,"name":"Burari","person":"Sanjeev Jha","party":"AAP","pcName":"North East Delhi","pcSlug":"north-east-delhi","mp":"Manoj Tiwari","mpParty":"BJP","affidavit":{"person":"Sanjeev Jha","party":"AAP","cases":2,"edu":"Graduate","url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=173","serious":true,"prevAssets":1037347,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_03_31_04.jpg","page":"https://dla.neva.gov.in/Member/Details/2?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"timarpur":{"ac":3,"name":"Timarpur","person":"Surya Prakash Khatri","party":"BJP","pcName":"North East Delhi","pcSlug":"north-east-delhi","mp":"Manoj Tiwari","mpParty":"BJP","affidavit":{"person":"Surya Prakash Khatri","party":"BJP","cases":0,"edu":"Graduate Professional","url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=120"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/08_06_2025_11_44_08.jpg","page":"https://dla.neva.gov.in/Member/Details/3?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"adarsh-nagar":{"ac":4,"name":"Adarsh Nagar","person":"Raj Kumar Bhatia","party":"BJP","pcName":"Chandni Chowk","pcSlug":"chandni-chowk","mp":"Praveen Khandelwal","mpParty":"BJP","affidavit":{"person":"Raj Kumar Bhatia","party":"BJP","cases":1,"edu":"12th Pass","assets":166043106,"liab":4620536,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=63"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_03_36_25.jpg","page":"https://dla.neva.gov.in/Member/Details/4?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"badli":{"ac":5,"name":"Badli","person":"Deepak Chaudhary","party":"BJP","pcName":"North West Delhi","pcSlug":"north-west-delhi","mp":"Yogender Chandoliya","mpParty":"BJP","affidavit":{"person":"Aahir Deepak Chaudharyy","party":"BJP","cases":0,"edu":"Graduate Professional","assets":15841080,"liab":17213698,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=233"}},"rithala":{"ac":6,"name":"Rithala","person":"Kulwant Rana","party":"BJP","pcName":"North West Delhi","pcSlug":"north-west-delhi","mp":"Yogender Chandoliya","mpParty":"BJP","affidavit":{"person":"Kulwant Rana","party":"BJP","cases":3,"edu":"Graduate","assets":701125079,"liab":25530029,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=76","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_03_52_27.jpg","page":"https://dla.neva.gov.in/Member/Details/6?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"bawana":{"ac":7,"name":"Bawana","person":"Ravinder Indraj Singh","party":"BJP","pcName":"North West Delhi","pcSlug":"north-west-delhi","mp":"Yogender Chandoliya","mpParty":"BJP","affidavit":{"person":"Ravinder Indraj Singh","party":"BJP","cases":0,"edu":"Graduate","assets":72337348,"liab":3584993,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=461"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_03_58_04.jpg","page":"https://dla.neva.gov.in/Member/Details/7?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"mundka":{"ac":8,"name":"Mundka","person":"Gajender Drall","party":"BJP","pcName":"North West Delhi","pcSlug":"north-west-delhi","mp":"Yogender Chandoliya","mpParty":"BJP","affidavit":{"person":"Gajender Drall","party":"BJP","cases":0,"edu":"Graduate","assets":127169681,"liab":13007956,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=223"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_04_00_16.jpg","page":"https://dla.neva.gov.in/Member/Details/8?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"kirari":{"ac":9,"name":"Kirari","person":"Anil Jha Vats","party":"AAP","pcName":"North West Delhi","pcSlug":"north-west-delhi","mp":"Yogender Chandoliya","mpParty":"BJP","affidavit":{"person":"Anil Jha","party":"AAP","cases":3,"edu":"Post Graduate","assets":43302165,"liab":0,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=227","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_04_00_59.jpg","page":"https://dla.neva.gov.in/Member/Details/9?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"sultanpur-majra":{"ac":10,"name":"Sultanpur Majra","person":"Mukesh Kumar Ahlawat","party":"AAP","pcName":"North West Delhi","pcSlug":"north-west-delhi","mp":"Yogender Chandoliya","mpParty":"BJP","affidavit":{"person":"Mukesh Kumar Ahlawat","party":"AAP","cases":4,"edu":"12th Pass","assets":110982888,"liab":378792,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=374","prevAssets":61859236,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_04_03_19.jpg","page":"https://dla.neva.gov.in/Member/Details/10?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"nangloi-jat":{"ac":11,"name":"Nangloi Jat","person":"Manoj Kumar Shokeen","party":"BJP","pcName":"North West Delhi","pcSlug":"north-west-delhi","mp":"Yogender Chandoliya","mpParty":"BJP","affidavit":{"person":"Manoj Kumar Shokeen","party":"BJP","cases":0,"edu":"12th Pass","assets":131283303,"liab":12751774,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=155"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_04_04_04.jpg","page":"https://dla.neva.gov.in/Member/Details/11?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"mangol-puri":{"ac":12,"name":"Mangol Puri","person":"Raj Kumar Chauhan","party":"BJP","pcName":"North West Delhi","pcSlug":"north-west-delhi","mp":"Yogender Chandoliya","mpParty":"BJP","affidavit":{"person":"Raj Kumar Chauhan","party":"BJP","cases":0,"edu":"12th Pass","assets":118332064,"liab":0,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=142"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_04_05_25.jpg","page":"https://dla.neva.gov.in/Member/Details/12?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"rohini":{"ac":13,"name":"Rohini","person":"Vijender Gupta","party":"BJP","pcName":"North West Delhi","pcSlug":"north-west-delhi","mp":"Yogender Chandoliya","mpParty":"BJP","affidavit":{"person":"Vijender Gupta","party":"BJP","cases":4,"edu":"Post Graduate","assets":161028211,"liab":9817082,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=113","prevAssets":108903810,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/06_23_2025_10_12_25.jpg","page":"https://dla.neva.gov.in/Member/Details/13?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"shalimar-bagh":{"ac":14,"name":"Shalimar Bagh","person":"Rekha Gupta","party":"BJP","pcName":"Chandni Chowk","pcSlug":"chandni-chowk","mp":"Praveen Khandelwal","mpParty":"BJP","affidavit":{"person":"Rekha Gupta","party":"BJP","cases":0,"edu":"Graduate Professional","assets":53134981,"liab":12033720,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=118"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/08_04_2025_10_43_42.PNG","page":"https://dla.neva.gov.in/Member/Details/14?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"shakur-basti":{"ac":15,"name":"Shakur Basti","person":"Karnail Singh","party":"BJP","pcName":"Chandni Chowk","pcSlug":"chandni-chowk","mp":"Praveen Khandelwal","mpParty":"BJP","affidavit":{"person":"Karnail Singh","party":"BJP","cases":0,"edu":"10th Pass","assets":2596736090,"liab":0,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=369"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_00_28.jpg","page":"https://dla.neva.gov.in/Member/Details/15?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"tri-nagar":{"ac":16,"name":"Tri Nagar","person":"Tilak Ram Gupta","party":"BJP","pcName":"Chandni Chowk","pcSlug":"chandni-chowk","mp":"Praveen Khandelwal","mpParty":"BJP","affidavit":{"person":"Tilak Ram Gupta","party":"BJP","cases":0,"edu":"10th Pass","assets":23565559,"liab":0,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=213"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_01_06.jpg","page":"https://dla.neva.gov.in/Member/Details/16?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"wazirpur":{"ac":17,"name":"Wazirpur","person":"Poonam Sharma","party":"BJP","pcName":"Chandni Chowk","pcSlug":"chandni-chowk","mp":"Praveen Khandelwal","mpParty":"BJP","affidavit":{"person":"Poonam Sharma","party":"BJP","cases":0,"edu":"12th Pass","assets":12755121,"liab":486563,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=547"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_01_50.jpg","page":"https://dla.neva.gov.in/Member/Details/17?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"model-town":{"ac":18,"name":"Model Town","person":"Ashok Goel","party":"BJP","pcName":"Chandni Chowk","pcSlug":"chandni-chowk","mp":"Praveen Khandelwal","mpParty":"BJP","affidavit":{"person":"Ashok Goel","party":"BJP","cases":0,"edu":"Graduate Professional","url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=177"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/08_08_2025_03_20_16.jpeg","page":"https://dla.neva.gov.in/Member/Details/18?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"sadar-bazar":{"ac":19,"name":"Sadar Bazar","person":"Som Dutt","party":"AAP","pcName":"Chandni Chowk","pcSlug":"chandni-chowk","mp":"Praveen Khandelwal","mpParty":"BJP","affidavit":{"person":"Som Dutt","party":"AAP","cases":1,"edu":"Graduate","url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=359","serious":true,"prevAssets":1196762,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_03_37.jpg","page":"https://dla.neva.gov.in/Member/Details/19?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"chandni-chowk":{"ac":20,"name":"Chandni Chowk","person":"Punardeep Sawhney","party":"AAP","pcName":"Chandni Chowk","pcSlug":"chandni-chowk","mp":"Praveen Khandelwal","mpParty":"BJP","affidavit":{"person":"Punardeep Singh Sawney (Sabby)","party":"AAP","cases":1,"edu":"12th Pass","assets":212150426,"liab":5502661,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=249"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_05_59.jpg","page":"https://dla.neva.gov.in/Member/Details/20?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"matia-mahal":{"ac":21,"name":"Matia Mahal","person":"Aaley Mohammad Iqbal","party":"AAP","pcName":"Chandni Chowk","pcSlug":"chandni-chowk","mp":"Praveen Khandelwal","mpParty":"BJP","affidavit":{"person":"Aaley Mohammed Iqbal","party":"AAP","cases":1,"edu":"12th Pass","assets":11794437,"liab":0,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=812"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_07_18.jpg","page":"https://dla.neva.gov.in/Member/Details/21?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"ballimaran":{"ac":22,"name":"Ballimaran","person":"Imran Hussain","party":"AAP","pcName":"Chandni Chowk","pcSlug":"chandni-chowk","mp":"Praveen Khandelwal","mpParty":"BJP","affidavit":{"person":"Imran Hussain","party":"AAP","cases":0,"edu":"Graduate Professional","assets":35646554,"liab":4196768,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=128","prevAssets":14137344,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_14_38.jpg","page":"https://dla.neva.gov.in/Member/Details/22?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"karol-bagh":{"ac":23,"name":"Karol Bagh","person":"Vishesh Ravi","party":"AAP","pcName":"New Delhi","pcSlug":"new-delhi","mp":"Bansuri Swaraj","mpParty":"BJP","affidavit":{"person":"Vishesh Ravi","party":"AAP","cases":1,"edu":"12th Pass","assets":4147048,"liab":641196,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=136","prevAssets":1914540,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_15_20.jpg","page":"https://dla.neva.gov.in/Member/Details/23?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"patel-nagar":{"ac":24,"name":"Patel Nagar","person":"Pravesh Ratn","party":"AAP","pcName":"New Delhi","pcSlug":"new-delhi","mp":"Bansuri Swaraj","mpParty":"BJP","affidavit":{"person":"Pravesh Ratn","party":"AAP","cases":0,"edu":"Graduate","assets":15282007,"liab":2426029,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=108"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_15_59.jpg","page":"https://dla.neva.gov.in/Member/Details/24?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"moti-nagar":{"ac":25,"name":"Moti Nagar","person":"Harish Khurana","party":"BJP","pcName":"New Delhi","pcSlug":"new-delhi","mp":"Bansuri Swaraj","mpParty":"BJP","affidavit":{"person":"Harish Khurana","party":"BJP","cases":1,"edu":"Graduate","assets":27046864,"liab":4102550,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=98"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_16_35.jpg","page":"https://dla.neva.gov.in/Member/Details/25?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"madipur":{"ac":26,"name":"Madipur","person":"Kailash Gangwal","party":"BJP","pcName":"West Delhi","pcSlug":"west-delhi","mp":"Kamaljeet Sehrawat","mpParty":"BJP","affidavit":{"person":"Kailash Gangwal","party":"BJP","cases":0,"edu":"12th Pass","assets":7679369,"liab":0,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=815"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_17_12.jpg","page":"https://dla.neva.gov.in/Member/Details/26?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"rajouri-garden":{"ac":27,"name":"Rajouri Garden","person":"Manjinder Singh Sirsa","party":"BJP","pcName":"West Delhi","pcSlug":"west-delhi","mp":"Kamaljeet Sehrawat","mpParty":"BJP","affidavit":{"person":"Manjinder Singh Sirsa","party":"BJP","cases":5,"edu":"12th Pass","assets":2488552444,"liab":576803791,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=348"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_18_58.jpg","page":"https://dla.neva.gov.in/Member/Details/27?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"hari-nagar":{"ac":28,"name":"Hari Nagar","person":"Shyam Sharma","party":"BJP","pcName":"West Delhi","pcSlug":"west-delhi","mp":"Kamaljeet Sehrawat","mpParty":"BJP","affidavit":{"person":"Shyam Sharma","party":"BJP","cases":0,"edu":"10th Pass","assets":160114845,"liab":18008337,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=133"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_20_22.jpg","page":"https://dla.neva.gov.in/Member/Details/28?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"tilak-nagar":{"ac":29,"name":"Tilak Nagar","person":"Jarnail Singh","party":"AAP","pcName":"West Delhi","pcSlug":"west-delhi","mp":"Kamaljeet Sehrawat","mpParty":"BJP","affidavit":{"person":"Jarnail Singh","party":"AAP","cases":4,"edu":"12th Pass","assets":40697670,"liab":3383941,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=167","serious":true,"prevAssets":28733096,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_21_00.jpg","page":"https://dla.neva.gov.in/Member/Details/29?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"janakpuri":{"ac":30,"name":"Janakpuri","person":"Ashish Sood","party":"BJP","pcName":"West Delhi","pcSlug":"west-delhi","mp":"Kamaljeet Sehrawat","mpParty":"BJP","affidavit":{"person":"Ashish Sood","party":"BJP","cases":1,"edu":"Graduate","assets":92202367,"liab":59273724,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=50"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_21_39.jpg","page":"https://dla.neva.gov.in/Member/Details/30?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"vikaspuri":{"ac":31,"name":"Vikaspuri","person":"Pankaj Kumar Singh","party":"BJP","pcName":"West Delhi","pcSlug":"west-delhi","mp":"Kamaljeet Sehrawat","mpParty":"BJP","affidavit":{"person":"Pankaj Kumar Singh","party":"BJP","cases":1,"edu":"Graduate Professional","assets":49406844,"liab":158688,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=124"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_22_17.jpg","page":"https://dla.neva.gov.in/Member/Details/31?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"uttam-nagar":{"ac":32,"name":"Uttam Nagar","person":"Pawan Sharma","party":"BJP","pcName":"West Delhi","pcSlug":"west-delhi","mp":"Kamaljeet Sehrawat","mpParty":"BJP","affidavit":{"person":"Pawan Sharma","party":"BJP","cases":0,"edu":"Post Graduate","assets":64685034,"liab":0,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=389"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_22_54.jpg","page":"https://dla.neva.gov.in/Member/Details/32?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"dwarka":{"ac":33,"name":"Dwarka","person":"Pradyuman Rajput","party":"BJP","pcName":"West Delhi","pcSlug":"west-delhi","mp":"Kamaljeet Sehrawat","mpParty":"BJP","affidavit":{"person":"Parduymn Singh Rajput","party":"BJP","cases":2,"edu":"Post Graduate","assets":425316587,"liab":102256081,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=185","serious":true}},"matiala":{"ac":34,"name":"Matiala","person":"Sandeep Sehrawat","party":"BJP","pcName":"West Delhi","pcSlug":"west-delhi","mp":"Kamaljeet Sehrawat","mpParty":"BJP","affidavit":{"person":"Sandeep Sehrawat","party":"BJP","cases":2,"edu":"Graduate Professional","assets":18438177,"liab":699639,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=292","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_25_47.jpg","page":"https://dla.neva.gov.in/Member/Details/34?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"najafgarh":{"ac":35,"name":"Najafgarh","person":"Neelam Pahalwan","party":"BJP","pcName":"West Delhi","pcSlug":"west-delhi","mp":"Kamaljeet Sehrawat","mpParty":"BJP","affidavit":{"person":"Neelam Pahalwan","party":"BJP","cases":0,"edu":"Post Graduate","assets":125010791,"liab":2610000,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=56"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_35_01.jpg","page":"https://dla.neva.gov.in/Member/Details/35?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"bijwasan":{"ac":36,"name":"Bijwasan","person":"Kailash Gahlot","party":"BJP","pcName":"South Delhi","pcSlug":"south-delhi","mp":"Ramvir Singh Bidhuri","mpParty":"BJP","affidavit":{"person":"Kailash Gahlot","party":"BJP","cases":0,"edu":"Post Graduate","assets":599114620,"liab":12047385,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=130","prevAssets":460752912,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_35_43.jpg","page":"https://dla.neva.gov.in/Member/Details/36?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"palam":{"ac":37,"name":"Palam","person":"Kuldeep Solanki","party":"BJP","pcName":"South Delhi","pcSlug":"south-delhi","mp":"Ramvir Singh Bidhuri","mpParty":"BJP","affidavit":{"person":"Kuldeep Solanki","party":"BJP","cases":1,"edu":"10th Pass","url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=330"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_36_24.jpg","page":"https://dla.neva.gov.in/Member/Details/37?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"delhi-cantonment":{"ac":38,"name":"Delhi Cantonment","person":"Virender Singh Kadian","party":"AAP","pcName":"New Delhi","pcSlug":"new-delhi","mp":"Bansuri Swaraj","mpParty":"BJP","affidavit":{"person":"Virender Singh Kadian","party":"AAP","cases":2,"edu":"Post Graduate","assets":60044332,"liab":1853332,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=252","serious":true,"prevAssets":21060842,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_36_56.jpg","page":"https://dla.neva.gov.in/Member/Details/38?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"rajinder-nagar":{"ac":39,"name":"Rajinder Nagar","person":"Umang Bajaj","party":"BJP","pcName":"New Delhi","pcSlug":"new-delhi","mp":"Bansuri Swaraj","mpParty":"BJP","affidavit":{"person":"Umang Bajaj","party":"BJP","cases":0,"edu":"Post Graduate","assets":107563096,"liab":36610639,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=653"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_37_34.jpg","page":"https://dla.neva.gov.in/Member/Details/39?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"new-delhi":{"ac":40,"name":"New Delhi","person":"Parvesh Sahib Singh Verma","party":"BJP","pcName":"New Delhi","pcSlug":"new-delhi","mp":"Bansuri Swaraj","mpParty":"BJP","affidavit":{"person":"Parvesh Sahib Singh","party":"BJP","cases":1,"edu":"Post Graduate","assets":1156383180,"liab":743664614,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=157"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_38_08.jpg","page":"https://dla.neva.gov.in/Member/Details/40?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"jangpura":{"ac":41,"name":"Jangpura","person":"Tarvinder Singh Marwah","party":"BJP","pcName":"East Delhi","pcSlug":"east-delhi","mp":"Harsh Malhotra","mpParty":"BJP","affidavit":{"person":"Tarvinder Singh Marwah","party":"BJP","cases":1,"edu":"12th Pass","assets":496768001,"liab":136543502,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=402"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_38_45.jpg","page":"https://dla.neva.gov.in/Member/Details/41?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"kasturba-nagar":{"ac":42,"name":"Kasturba Nagar","person":"Neeraj Basoya","party":"BJP","pcName":"New Delhi","pcSlug":"new-delhi","mp":"Bansuri Swaraj","mpParty":"BJP","affidavit":{"person":"Neeraj Basoya","party":"BJP","cases":0,"edu":"Graduate Professional","assets":72450155,"liab":275000,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=274"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/09_10_2026_01_06_48.jpeg","page":"https://dla.neva.gov.in/Member/Details/42?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"malviya-nagar":{"ac":43,"name":"Malviya Nagar","person":"Satish Upadhyay","party":"BJP","pcName":"New Delhi","pcSlug":"new-delhi","mp":"Bansuri Swaraj","mpParty":"BJP","affidavit":{"person":"Satish Upadhyay","party":"BJP","cases":0,"edu":"Graduate","assets":132251447,"liab":11451684,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=141"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_40_01.jpg","page":"https://dla.neva.gov.in/Member/Details/43?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"r-k-puram":{"ac":44,"name":"R. K. Puram","person":"Anil Kumar Sharma","party":"BJP","pcName":"New Delhi","pcSlug":"new-delhi","mp":"Bansuri Swaraj","mpParty":"BJP","affidavit":{"person":"Anil Kumar Sharma","party":"BJP","cases":0,"edu":"Graduate","assets":71300145,"liab":70835,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=342"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_40_36.jpg","page":"https://dla.neva.gov.in/Member/Details/44?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"mehrauli":{"ac":45,"name":"Mehrauli","person":"Gajender Yadav","party":"BJP","pcName":"South Delhi","pcSlug":"south-delhi","mp":"Ramvir Singh Bidhuri","mpParty":"BJP","affidavit":{"person":"Gajender Singh Yadav","party":"BJP","cases":0,"edu":"Post Graduate","assets":301102326,"liab":1098198,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=53"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_41_16.jpg","page":"https://dla.neva.gov.in/Member/Details/45?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"chhatarpur":{"ac":46,"name":"Chhatarpur","person":"Kartar Singh Tanwar","party":"BJP","pcName":"South Delhi","pcSlug":"south-delhi","mp":"Ramvir Singh Bidhuri","mpParty":"BJP","affidavit":{"person":"Kartar Singh Tanwar","party":"BJP","cases":0,"edu":"Others","assets":252159151,"liab":70258388,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=174","prevAssets":238475327,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_41_54.jpg","page":"https://dla.neva.gov.in/Member/Details/46?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"deoli":{"ac":47,"name":"Deoli","person":"Prem Chauhan","party":"AAP","pcName":"South Delhi","pcSlug":"south-delhi","mp":"Ramvir Singh Bidhuri","mpParty":"BJP","affidavit":{"person":"Prem Chauhan","party":"AAP","cases":0,"edu":"Graduate","assets":1649779,"liab":244200,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=256"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_42_28.jpg","page":"https://dla.neva.gov.in/Member/Details/47?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"ambedkar-nagar":{"ac":48,"name":"Ambedkar Nagar","person":"Ajay Dutt","party":"AAP","pcName":"South Delhi","pcSlug":"south-delhi","mp":"Ramvir Singh Bidhuri","mpParty":"BJP","affidavit":{"person":"Dr. Ajay Dutt","party":"AAP","cases":0,"edu":"Doctorate","assets":119294435,"liab":2659574,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=77","prevAssets":28366215,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_43_04.jpg","page":"https://dla.neva.gov.in/Member/Details/48?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"sangam-vihar":{"ac":49,"name":"Sangam Vihar","person":"Chandan Kumar Choudhary","party":"BJP","pcName":"South Delhi","pcSlug":"south-delhi","mp":"Ramvir Singh Bidhuri","mpParty":"BJP","affidavit":{"person":"Chandan Kumar Choudhary","party":"BJP","cases":5,"edu":"Graduate","assets":39473899,"liab":0,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=613","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_43_38.jpg","page":"https://dla.neva.gov.in/Member/Details/49?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"greater-kailash":{"ac":50,"name":"Greater Kailash","person":"Shikha Roy","party":"BJP","pcName":"New Delhi","pcSlug":"new-delhi","mp":"Bansuri Swaraj","mpParty":"BJP","affidavit":{"person":"Shikha Roy","party":"BJP","cases":0,"edu":"Post Graduate","url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=413"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_44_19.jpg","page":"https://dla.neva.gov.in/Member/Details/50?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"kalkaji":{"ac":51,"name":"Kalkaji","person":"Atishi Marlena","party":"AAP","pcName":"South Delhi","pcSlug":"south-delhi","mp":"Ramvir Singh Bidhuri","mpParty":"BJP","affidavit":{"person":"Atishi","party":"AAP","cases":4,"edu":"Post Graduate","assets":7693374,"liab":0,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=28","serious":true,"prevAssets":14121663,"prevElection":"delhi2020"}},"tughlakabad":{"ac":52,"name":"Tughlakabad","person":"Sahi Ram","party":"AAP","pcName":"South Delhi","pcSlug":"south-delhi","mp":"Ramvir Singh Bidhuri","mpParty":"BJP","affidavit":{"person":"Sahi Ram","party":"AAP","cases":2,"edu":"10th Pass","assets":13899388,"liab":0,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=122","serious":true,"prevAssets":13609008,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_45_29.jpg","page":"https://dla.neva.gov.in/Member/Details/52?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"badarpur":{"ac":53,"name":"Badarpur","person":"Ram Singh Netaji","party":"AAP","pcName":"South Delhi","pcSlug":"south-delhi","mp":"Ramvir Singh Bidhuri","mpParty":"BJP","affidavit":{"person":"Ram Singh Netaji","party":"AAP","cases":0,"edu":"5th Pass","assets":896703141,"liab":36023060,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=79"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_46_07.jpg","page":"https://dla.neva.gov.in/Member/Details/53?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"okhla":{"ac":54,"name":"Okhla","person":"Amanatullah Khan","party":"AAP","pcName":"East Delhi","pcSlug":"east-delhi","mp":"Harsh Malhotra","mpParty":"BJP","affidavit":{"person":"Amanatullah Khan","party":"AAP","cases":19,"edu":"12th Pass","assets":18415626,"liab":0,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=324","serious":true,"prevAssets":39382762,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_52_25.jpg","page":"https://dla.neva.gov.in/Member/Details/54?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"trilokpuri":{"ac":55,"name":"Trilokpuri","person":"Ravikant Ujjain","party":"BJP","pcName":"East Delhi","pcSlug":"east-delhi","mp":"Harsh Malhotra","mpParty":"BJP","affidavit":{"person":"Ravi Kant","party":"BJP","cases":0,"edu":"Post Graduate","assets":2047145,"liab":967826,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=566"}},"kondli":{"ac":56,"name":"Kondli","person":"Kuldeep Kumar","party":"AAP","pcName":"East Delhi","pcSlug":"east-delhi","mp":"Harsh Malhotra","mpParty":"BJP","affidavit":{"person":"Kuldeep Kumar","party":"AAP","cases":7,"edu":"12th Pass","url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=275","prevAssets":2682081,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_53_58.jpg","page":"https://dla.neva.gov.in/Member/Details/56?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"patparganj":{"ac":57,"name":"Patparganj","person":"Ravinder Singh Negi","party":"BJP","pcName":"East Delhi","pcSlug":"east-delhi","mp":"Harsh Malhotra","mpParty":"BJP","affidavit":{"person":"Ravinder Singh Negi","party":"BJP","cases":0,"edu":"Graduate","assets":17840741,"liab":1608350,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=334"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_54_41.jpg","page":"https://dla.neva.gov.in/Member/Details/57?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"laxmi-nagar":{"ac":58,"name":"Laxmi Nagar","person":"Abhay Verma","party":"BJP","pcName":"East Delhi","pcSlug":"east-delhi","mp":"Harsh Malhotra","mpParty":"BJP","affidavit":{"person":"Abhay Kumar Verma","party":"BJP","cases":1,"edu":"Graduate Professional","assets":19780321,"liab":1314572,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=93","serious":true,"prevAssets":16531995,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_55_21.jpeg","page":"https://dla.neva.gov.in/Member/Details/58?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"vishwas-nagar":{"ac":59,"name":"Vishwas Nagar","person":"Om Prakash Sharma","party":"BJP","pcName":"East Delhi","pcSlug":"east-delhi","mp":"Harsh Malhotra","mpParty":"BJP","affidavit":{"person":"Om Prakash Sharma","party":"BJP","cases":0,"edu":"Graduate","assets":251231937,"liab":85758465,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=65","prevAssets":247420941,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_57_53.jpg","page":"https://dla.neva.gov.in/Member/Details/59?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"krishna-nagar":{"ac":60,"name":"Krishna Nagar","person":"Anil Goyal","party":"BJP","pcName":"East Delhi","pcSlug":"east-delhi","mp":"Harsh Malhotra","mpParty":"BJP","affidavit":{"person":"Dr Anil Goyal","party":"BJP","cases":0,"edu":"Post Graduate","assets":781842401,"liab":2754906,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=280"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_58_46.jpg","page":"https://dla.neva.gov.in/Member/Details/60?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"gandhi-nagar":{"ac":61,"name":"Gandhi Nagar","person":"Arvinder Singh Lovely","party":"BJP","pcName":"East Delhi","pcSlug":"east-delhi","mp":"Harsh Malhotra","mpParty":"BJP","affidavit":{"person":"Arvinder Singh Lovely","party":"BJP","cases":0,"edu":"Graduate","assets":116502287,"liab":9700000,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=219"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/12_20_2026_11_12_53.jpeg","page":"https://dla.neva.gov.in/Member/Details/61?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"shahdara":{"ac":62,"name":"Shahdara","person":"Sanjay Goyal","party":"BJP","pcName":"East Delhi","pcSlug":"east-delhi","mp":"Harsh Malhotra","mpParty":"BJP","affidavit":{"person":"Sanjay Goyal","party":"BJP","cases":0,"edu":"Graduate Professional","assets":544744218,"liab":64903000,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=601"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_00_26.jpg","page":"https://dla.neva.gov.in/Member/Details/62?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"seemapuri":{"ac":63,"name":"Seemapuri","person":"Veer Singh Dhingan","party":"AAP","pcName":"North East Delhi","pcSlug":"north-east-delhi","mp":"Manoj Tiwari","mpParty":"BJP","affidavit":{"person":"Veer Singh Dhingan","party":"AAP","cases":0,"edu":"10th Pass","assets":5837000,"liab":119374,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=608"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_01_18.jpg","page":"https://dla.neva.gov.in/Member/Details/63?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"rohtas-nagar":{"ac":64,"name":"Rohtas Nagar","person":"Jitender Mahajan","party":"BJP","pcName":"North East Delhi","pcSlug":"north-east-delhi","mp":"Manoj Tiwari","mpParty":"BJP","affidavit":{"person":"Jitender Mahajan","party":"BJP","cases":3,"edu":"Graduate","assets":25758304,"liab":1995638,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=114","serious":true,"prevAssets":17917623,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_02_53.jpg","page":"https://dla.neva.gov.in/Member/Details/64?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"seelampur":{"ac":65,"name":"Seelampur","person":"Chaudhary Zubair Ahmad","party":"AAP","pcName":"North East Delhi","pcSlug":"north-east-delhi","mp":"Manoj Tiwari","mpParty":"BJP","affidavit":{"person":"Chaudhary Zubair Ahmad","party":"AAP","cases":0,"edu":"Graduate","assets":36925933,"liab":0,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=24"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_03_30.jpg","page":"https://dla.neva.gov.in/Member/Details/65?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"ghonda":{"ac":66,"name":"Ghonda","person":"Ajay Mahawar","party":"BJP","pcName":"North East Delhi","pcSlug":"north-east-delhi","mp":"Manoj Tiwari","mpParty":"BJP","affidavit":{"person":"Ajay Mahawar","party":"BJP","cases":0,"edu":"Post Graduate","assets":77106885,"liab":13882394,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=132","prevAssets":100663796,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_04_12.jpg","page":"https://dla.neva.gov.in/Member/Details/66?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"babarpur":{"ac":67,"name":"Babarpur","person":"Gopal Rai","party":"AAP","pcName":"North East Delhi","pcSlug":"north-east-delhi","mp":"Manoj Tiwari","mpParty":"BJP","affidavit":{"person":"Gopal Rai","party":"AAP","cases":1,"edu":"Post Graduate","assets":14199753,"liab":0,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=216","serious":true,"prevAssets":9001006,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_04_43.jpg","page":"https://dla.neva.gov.in/Member/Details/67?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"gokalpur":{"ac":68,"name":"Gokalpur","person":"Surendra Kumar","party":"AAP","pcName":"North East Delhi","pcSlug":"north-east-delhi","mp":"Manoj Tiwari","mpParty":"BJP","affidavit":{"person":"Surendra Kumar","party":"AAP","cases":1,"edu":"Others","assets":45520497,"liab":32463276,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=264","serious":true,"prevAssets":93575001,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_05_14.jpg","page":"https://dla.neva.gov.in/Member/Details/68?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"mustafabad":{"ac":69,"name":"Mustafabad","person":"Mohan Singh Bisht","party":"BJP","pcName":"North East Delhi","pcSlug":"north-east-delhi","mp":"Manoj Tiwari","mpParty":"BJP","affidavit":{"person":"Mohan Singh Bisht","party":"BJP","cases":0,"edu":"12th Pass","assets":78293737,"liab":0,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=303","prevAssets":28576870,"prevElection":"delhi2020"},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/06_19_2026_04_35_29.png","page":"https://dla.neva.gov.in/Member/Details/69?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}},"karawal-nagar":{"ac":70,"name":"Karawal Nagar","person":"Kapil Mishra","party":"BJP","pcName":"North East Delhi","pcSlug":"north-east-delhi","mp":"Manoj Tiwari","mpParty":"BJP","affidavit":{"person":"Kapil Mishra","party":"BJP","cases":3,"edu":"Post Graduate","assets":10654682,"liab":4857516,"url":"https://myneta.info/Delhi2025/candidate.php?candidate_id=271","serious":true},"photo":{"url":"https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_07_57.jpg","page":"https://dla.neva.gov.in/Member/Details/70?AssemblyID=8","licence":"Official Delhi Assembly / NeVA","author":"Delhi Legislative Assembly","article":null,"source":"neva"}}}}
+{
+  "state": "Delhi",
+  "slug": "delhi",
+  "checked": "2026-12-24",
+  "sources": {
+    "seats": "places/in/delhi.geojson",
+    "affidavits": "https://myneta.info/Delhi2025/index.php?action=show_winners&sort=default",
+    "affidavitsChecked": "2026-12-24",
+    "officialList": "https://en.wikipedia.org/wiki/Delhi_Legislative_Assembly",
+    "neva": "https://dla.neva.gov.in/",
+    "nevaChecked": "2026-12-24"
+  },
+  "counts": {
+    "total": 70,
+    "affidavit": 70,
+    "serious": 17,
+    "unmatched": 0,
+    "photo": 66
+  },
+  "seats": {
+    "narela": {
+      "ac": 1,
+      "name": "Narela",
+      "person": "Raj Karan Khatri",
+      "party": "BJP",
+      "pcName": "North West Delhi",
+      "pcSlug": "north-west-delhi",
+      "mp": "Yogender Chandoliya",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Raj Karan Khatri",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 104411275,
+        "liab": 0,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=102"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_03_22_24.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/1?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "burari": {
+      "ac": 2,
+      "name": "Burari",
+      "person": "Sanjeev Jha",
+      "party": "AAP",
+      "pcName": "North East Delhi",
+      "pcSlug": "north-east-delhi",
+      "mp": "Manoj Tiwari",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Sanjeev Jha",
+        "party": "AAP",
+        "cases": 2,
+        "edu": "Graduate",
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=173",
+        "serious": true,
+        "prevAssets": 1037347,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_03_31_04.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/2?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "timarpur": {
+      "ac": 3,
+      "name": "Timarpur",
+      "person": "Surya Prakash Khatri",
+      "party": "BJP",
+      "pcName": "North East Delhi",
+      "pcSlug": "north-east-delhi",
+      "mp": "Manoj Tiwari",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Surya Prakash Khatri",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=120"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/08_06_2025_11_44_08.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/3?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "adarsh-nagar": {
+      "ac": 4,
+      "name": "Adarsh Nagar",
+      "person": "Raj Kumar Bhatia",
+      "party": "BJP",
+      "pcName": "Chandni Chowk",
+      "pcSlug": "chandni-chowk",
+      "mp": "Praveen Khandelwal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Raj Kumar Bhatia",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 166043106,
+        "liab": 4620536,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=63"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_03_36_25.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/4?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "badli": {
+      "ac": 5,
+      "name": "Badli",
+      "person": "Deepak Chaudhary",
+      "party": "BJP",
+      "pcName": "North West Delhi",
+      "pcSlug": "north-west-delhi",
+      "mp": "Yogender Chandoliya",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Aahir Deepak Chaudharyy",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 15841080,
+        "liab": 17213698,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=233"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures//Member/thumb/08_02_2025_03_39_19.jpg",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "rithala": {
+      "ac": 6,
+      "name": "Rithala",
+      "person": "Kulwant Rana",
+      "party": "BJP",
+      "pcName": "North West Delhi",
+      "pcSlug": "north-west-delhi",
+      "mp": "Yogender Chandoliya",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kulwant Rana",
+        "party": "BJP",
+        "cases": 3,
+        "edu": "Graduate",
+        "assets": 701125079,
+        "liab": 25530029,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=76",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_03_52_27.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/6?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bawana": {
+      "ac": 7,
+      "name": "Bawana",
+      "person": "Ravinder Indraj Singh",
+      "party": "BJP",
+      "pcName": "North West Delhi",
+      "pcSlug": "north-west-delhi",
+      "mp": "Yogender Chandoliya",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ravinder Indraj Singh",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 72337348,
+        "liab": 3584993,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=461"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_03_58_04.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/7?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "mundka": {
+      "ac": 8,
+      "name": "Mundka",
+      "person": "Gajender Drall",
+      "party": "BJP",
+      "pcName": "North West Delhi",
+      "pcSlug": "north-west-delhi",
+      "mp": "Yogender Chandoliya",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Gajender Drall",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 127169681,
+        "liab": 13007956,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=223"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_04_00_16.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/8?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kirari": {
+      "ac": 9,
+      "name": "Kirari",
+      "person": "Anil Jha Vats",
+      "party": "AAP",
+      "pcName": "North West Delhi",
+      "pcSlug": "north-west-delhi",
+      "mp": "Yogender Chandoliya",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Anil Jha",
+        "party": "AAP",
+        "cases": 3,
+        "edu": "Post Graduate",
+        "assets": 43302165,
+        "liab": 0,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=227",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_04_00_59.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/9?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sultanpur-majra": {
+      "ac": 10,
+      "name": "Sultanpur Majra",
+      "person": "Mukesh Kumar Ahlawat",
+      "party": "AAP",
+      "pcName": "North West Delhi",
+      "pcSlug": "north-west-delhi",
+      "mp": "Yogender Chandoliya",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Mukesh Kumar Ahlawat",
+        "party": "AAP",
+        "cases": 4,
+        "edu": "12th Pass",
+        "assets": 110982888,
+        "liab": 378792,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=374",
+        "prevAssets": 61859236,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_04_03_19.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/10?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "nangloi-jat": {
+      "ac": 11,
+      "name": "Nangloi Jat",
+      "person": "Manoj Kumar Shokeen",
+      "party": "BJP",
+      "pcName": "North West Delhi",
+      "pcSlug": "north-west-delhi",
+      "mp": "Yogender Chandoliya",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Manoj Kumar Shokeen",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 131283303,
+        "liab": 12751774,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=155"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_04_04_04.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/11?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "mangol-puri": {
+      "ac": 12,
+      "name": "Mangol Puri",
+      "person": "Raj Kumar Chauhan",
+      "party": "BJP",
+      "pcName": "North West Delhi",
+      "pcSlug": "north-west-delhi",
+      "mp": "Yogender Chandoliya",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Raj Kumar Chauhan",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 118332064,
+        "liab": 0,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=142"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_04_05_25.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/12?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "rohini": {
+      "ac": 13,
+      "name": "Rohini",
+      "person": "Vijender Gupta",
+      "party": "BJP",
+      "pcName": "North West Delhi",
+      "pcSlug": "north-west-delhi",
+      "mp": "Yogender Chandoliya",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Vijender Gupta",
+        "party": "BJP",
+        "cases": 4,
+        "edu": "Post Graduate",
+        "assets": 161028211,
+        "liab": 9817082,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=113",
+        "prevAssets": 108903810,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/06_23_2025_10_12_25.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/13?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "shalimar-bagh": {
+      "ac": 14,
+      "name": "Shalimar Bagh",
+      "person": "Rekha Gupta",
+      "party": "BJP",
+      "pcName": "Chandni Chowk",
+      "pcSlug": "chandni-chowk",
+      "mp": "Praveen Khandelwal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Rekha Gupta",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 53134981,
+        "liab": 12033720,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=118"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/08_04_2025_10_43_42.PNG",
+        "page": "https://dla.neva.gov.in/Member/Details/14?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "shakur-basti": {
+      "ac": 15,
+      "name": "Shakur Basti",
+      "person": "Karnail Singh",
+      "party": "BJP",
+      "pcName": "Chandni Chowk",
+      "pcSlug": "chandni-chowk",
+      "mp": "Praveen Khandelwal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Karnail Singh",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 2596736090,
+        "liab": 0,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=369"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_00_28.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/15?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "tri-nagar": {
+      "ac": 16,
+      "name": "Tri Nagar",
+      "person": "Tilak Ram Gupta",
+      "party": "BJP",
+      "pcName": "Chandni Chowk",
+      "pcSlug": "chandni-chowk",
+      "mp": "Praveen Khandelwal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Tilak Ram Gupta",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 23565559,
+        "liab": 0,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=213"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_01_06.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/16?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "wazirpur": {
+      "ac": 17,
+      "name": "Wazirpur",
+      "person": "Poonam Sharma",
+      "party": "BJP",
+      "pcName": "Chandni Chowk",
+      "pcSlug": "chandni-chowk",
+      "mp": "Praveen Khandelwal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Poonam Sharma",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 12755121,
+        "liab": 486563,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=547"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_01_50.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/17?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "model-town": {
+      "ac": 18,
+      "name": "Model Town",
+      "person": "Ashok Goel",
+      "party": "BJP",
+      "pcName": "Chandni Chowk",
+      "pcSlug": "chandni-chowk",
+      "mp": "Praveen Khandelwal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ashok Goel",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=177"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/08_08_2025_03_20_16.jpeg",
+        "page": "https://dla.neva.gov.in/Member/Details/18?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sadar-bazar": {
+      "ac": 19,
+      "name": "Sadar Bazar",
+      "person": "Som Dutt",
+      "party": "AAP",
+      "pcName": "Chandni Chowk",
+      "pcSlug": "chandni-chowk",
+      "mp": "Praveen Khandelwal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Som Dutt",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Graduate",
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=359",
+        "serious": true,
+        "prevAssets": 1196762,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_03_37.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/19?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "chandni-chowk": {
+      "ac": 20,
+      "name": "Chandni Chowk",
+      "person": "Punardeep Sawhney",
+      "party": "AAP",
+      "pcName": "Chandni Chowk",
+      "pcSlug": "chandni-chowk",
+      "mp": "Praveen Khandelwal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Punardeep Singh Sawney (Sabby)",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 212150426,
+        "liab": 5502661,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=249"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_05_59.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/20?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "matia-mahal": {
+      "ac": 21,
+      "name": "Matia Mahal",
+      "person": "Aaley Mohammad Iqbal",
+      "party": "AAP",
+      "pcName": "Chandni Chowk",
+      "pcSlug": "chandni-chowk",
+      "mp": "Praveen Khandelwal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Aaley Mohammed Iqbal",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 11794437,
+        "liab": 0,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=812"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_07_18.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/21?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ballimaran": {
+      "ac": 22,
+      "name": "Ballimaran",
+      "person": "Imran Hussain",
+      "party": "AAP",
+      "pcName": "Chandni Chowk",
+      "pcSlug": "chandni-chowk",
+      "mp": "Praveen Khandelwal",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Imran Hussain",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 35646554,
+        "liab": 4196768,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=128",
+        "prevAssets": 14137344,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_14_38.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/22?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "karol-bagh": {
+      "ac": 23,
+      "name": "Karol Bagh",
+      "person": "Vishesh Ravi",
+      "party": "AAP",
+      "pcName": "New Delhi",
+      "pcSlug": "new-delhi",
+      "mp": "Bansuri Swaraj",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Vishesh Ravi",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 4147048,
+        "liab": 641196,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=136",
+        "prevAssets": 1914540,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_15_20.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/23?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "patel-nagar": {
+      "ac": 24,
+      "name": "Patel Nagar",
+      "person": "Pravesh Ratn",
+      "party": "AAP",
+      "pcName": "New Delhi",
+      "pcSlug": "new-delhi",
+      "mp": "Bansuri Swaraj",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Pravesh Ratn",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 15282007,
+        "liab": 2426029,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=108"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_15_59.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/24?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "moti-nagar": {
+      "ac": 25,
+      "name": "Moti Nagar",
+      "person": "Harish Khurana",
+      "party": "BJP",
+      "pcName": "New Delhi",
+      "pcSlug": "new-delhi",
+      "mp": "Bansuri Swaraj",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Harish Khurana",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 27046864,
+        "liab": 4102550,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=98"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_16_35.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/25?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "madipur": {
+      "ac": 26,
+      "name": "Madipur",
+      "person": "Kailash Gangwal",
+      "party": "BJP",
+      "pcName": "West Delhi",
+      "pcSlug": "west-delhi",
+      "mp": "Kamaljeet Sehrawat",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kailash Gangwal",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 7679369,
+        "liab": 0,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=815"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_17_12.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/26?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "rajouri-garden": {
+      "ac": 27,
+      "name": "Rajouri Garden",
+      "person": "Manjinder Singh Sirsa",
+      "party": "BJP",
+      "pcName": "West Delhi",
+      "pcSlug": "west-delhi",
+      "mp": "Kamaljeet Sehrawat",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Manjinder Singh Sirsa",
+        "party": "BJP",
+        "cases": 5,
+        "edu": "12th Pass",
+        "assets": 2488552444,
+        "liab": 576803791,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=348"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_18_58.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/27?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "hari-nagar": {
+      "ac": 28,
+      "name": "Hari Nagar",
+      "person": "Shyam Sharma",
+      "party": "BJP",
+      "pcName": "West Delhi",
+      "pcSlug": "west-delhi",
+      "mp": "Kamaljeet Sehrawat",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Shyam Sharma",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 160114845,
+        "liab": 18008337,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=133"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_20_22.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/28?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "tilak-nagar": {
+      "ac": 29,
+      "name": "Tilak Nagar",
+      "person": "Jarnail Singh",
+      "party": "AAP",
+      "pcName": "West Delhi",
+      "pcSlug": "west-delhi",
+      "mp": "Kamaljeet Sehrawat",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Jarnail Singh",
+        "party": "AAP",
+        "cases": 4,
+        "edu": "12th Pass",
+        "assets": 40697670,
+        "liab": 3383941,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=167",
+        "serious": true,
+        "prevAssets": 28733096,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_21_00.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/29?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "janakpuri": {
+      "ac": 30,
+      "name": "Janakpuri",
+      "person": "Ashish Sood",
+      "party": "BJP",
+      "pcName": "West Delhi",
+      "pcSlug": "west-delhi",
+      "mp": "Kamaljeet Sehrawat",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ashish Sood",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "Graduate",
+        "assets": 92202367,
+        "liab": 59273724,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=50"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_21_39.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/30?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "vikaspuri": {
+      "ac": 31,
+      "name": "Vikaspuri",
+      "person": "Pankaj Kumar Singh",
+      "party": "BJP",
+      "pcName": "West Delhi",
+      "pcSlug": "west-delhi",
+      "mp": "Kamaljeet Sehrawat",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Pankaj Kumar Singh",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 49406844,
+        "liab": 158688,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=124"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_22_17.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/31?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "uttam-nagar": {
+      "ac": 32,
+      "name": "Uttam Nagar",
+      "person": "Pawan Sharma",
+      "party": "BJP",
+      "pcName": "West Delhi",
+      "pcSlug": "west-delhi",
+      "mp": "Kamaljeet Sehrawat",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Pawan Sharma",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 64685034,
+        "liab": 0,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=389"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_22_54.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/32?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "dwarka": {
+      "ac": 33,
+      "name": "Dwarka",
+      "person": "Pradyuman Rajput",
+      "party": "BJP",
+      "pcName": "West Delhi",
+      "pcSlug": "west-delhi",
+      "mp": "Kamaljeet Sehrawat",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Parduymn Singh Rajput",
+        "party": "BJP",
+        "cases": 2,
+        "edu": "Post Graduate",
+        "assets": 425316587,
+        "liab": 102256081,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=185",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures//Member/thumb/04_10_2025_05_25_09.jpg",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "matiala": {
+      "ac": 34,
+      "name": "Matiala",
+      "person": "Sandeep Sehrawat",
+      "party": "BJP",
+      "pcName": "West Delhi",
+      "pcSlug": "west-delhi",
+      "mp": "Kamaljeet Sehrawat",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Sandeep Sehrawat",
+        "party": "BJP",
+        "cases": 2,
+        "edu": "Graduate Professional",
+        "assets": 18438177,
+        "liab": 699639,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=292",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_25_47.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/34?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "najafgarh": {
+      "ac": 35,
+      "name": "Najafgarh",
+      "person": "Neelam Pahalwan",
+      "party": "BJP",
+      "pcName": "West Delhi",
+      "pcSlug": "west-delhi",
+      "mp": "Kamaljeet Sehrawat",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Neelam Pahalwan",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 125010791,
+        "liab": 2610000,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=56"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_35_01.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/35?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "bijwasan": {
+      "ac": 36,
+      "name": "Bijwasan",
+      "person": "Kailash Gahlot",
+      "party": "BJP",
+      "pcName": "South Delhi",
+      "pcSlug": "south-delhi",
+      "mp": "Ramvir Singh Bidhuri",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kailash Gahlot",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 599114620,
+        "liab": 12047385,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=130",
+        "prevAssets": 460752912,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_35_43.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/36?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "palam": {
+      "ac": 37,
+      "name": "Palam",
+      "person": "Kuldeep Solanki",
+      "party": "BJP",
+      "pcName": "South Delhi",
+      "pcSlug": "south-delhi",
+      "mp": "Ramvir Singh Bidhuri",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kuldeep Solanki",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "10th Pass",
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=330"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_36_24.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/37?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "delhi-cantonment": {
+      "ac": 38,
+      "name": "Delhi Cantonment",
+      "person": "Virender Singh Kadian",
+      "party": "AAP",
+      "pcName": "New Delhi",
+      "pcSlug": "new-delhi",
+      "mp": "Bansuri Swaraj",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Virender Singh Kadian",
+        "party": "AAP",
+        "cases": 2,
+        "edu": "Post Graduate",
+        "assets": 60044332,
+        "liab": 1853332,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=252",
+        "serious": true,
+        "prevAssets": 21060842,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_36_56.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/38?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "rajinder-nagar": {
+      "ac": 39,
+      "name": "Rajinder Nagar",
+      "person": "Umang Bajaj",
+      "party": "BJP",
+      "pcName": "New Delhi",
+      "pcSlug": "new-delhi",
+      "mp": "Bansuri Swaraj",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Umang Bajaj",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 107563096,
+        "liab": 36610639,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=653"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_37_34.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/39?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "new-delhi": {
+      "ac": 40,
+      "name": "New Delhi",
+      "person": "Parvesh Sahib Singh Verma",
+      "party": "BJP",
+      "pcName": "New Delhi",
+      "pcSlug": "new-delhi",
+      "mp": "Bansuri Swaraj",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Parvesh Sahib Singh",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 1156383180,
+        "liab": 743664614,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=157"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_38_08.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/40?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "jangpura": {
+      "ac": 41,
+      "name": "Jangpura",
+      "person": "Tarvinder Singh Marwah",
+      "party": "BJP",
+      "pcName": "East Delhi",
+      "pcSlug": "east-delhi",
+      "mp": "Harsh Malhotra",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Tarvinder Singh Marwah",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "12th Pass",
+        "assets": 496768001,
+        "liab": 136543502,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=402"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_38_45.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/41?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kasturba-nagar": {
+      "ac": 42,
+      "name": "Kasturba Nagar",
+      "person": "Neeraj Basoya",
+      "party": "BJP",
+      "pcName": "New Delhi",
+      "pcSlug": "new-delhi",
+      "mp": "Bansuri Swaraj",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Neeraj Basoya",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 72450155,
+        "liab": 275000,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=274"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/09_10_2026_01_06_48.jpeg",
+        "page": "https://dla.neva.gov.in/Member/Details/42?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "malviya-nagar": {
+      "ac": 43,
+      "name": "Malviya Nagar",
+      "person": "Satish Upadhyay",
+      "party": "BJP",
+      "pcName": "New Delhi",
+      "pcSlug": "new-delhi",
+      "mp": "Bansuri Swaraj",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Satish Upadhyay",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 132251447,
+        "liab": 11451684,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=141"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_40_01.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/43?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "r-k-puram": {
+      "ac": 44,
+      "name": "R. K. Puram",
+      "person": "Anil Kumar Sharma",
+      "party": "BJP",
+      "pcName": "New Delhi",
+      "pcSlug": "new-delhi",
+      "mp": "Bansuri Swaraj",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Anil Kumar Sharma",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 71300145,
+        "liab": 70835,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=342"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_40_36.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/44?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "mehrauli": {
+      "ac": 45,
+      "name": "Mehrauli",
+      "person": "Gajender Yadav",
+      "party": "BJP",
+      "pcName": "South Delhi",
+      "pcSlug": "south-delhi",
+      "mp": "Ramvir Singh Bidhuri",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Gajender Singh Yadav",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 301102326,
+        "liab": 1098198,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=53"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_41_16.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/45?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "chhatarpur": {
+      "ac": 46,
+      "name": "Chhatarpur",
+      "person": "Kartar Singh Tanwar",
+      "party": "BJP",
+      "pcName": "South Delhi",
+      "pcSlug": "south-delhi",
+      "mp": "Ramvir Singh Bidhuri",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kartar Singh Tanwar",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Others",
+        "assets": 252159151,
+        "liab": 70258388,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=174",
+        "prevAssets": 238475327,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_41_54.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/46?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "deoli": {
+      "ac": 47,
+      "name": "Deoli",
+      "person": "Prem Chauhan",
+      "party": "AAP",
+      "pcName": "South Delhi",
+      "pcSlug": "south-delhi",
+      "mp": "Ramvir Singh Bidhuri",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Prem Chauhan",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 1649779,
+        "liab": 244200,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=256"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_42_28.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/47?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ambedkar-nagar": {
+      "ac": 48,
+      "name": "Ambedkar Nagar",
+      "person": "Ajay Dutt",
+      "party": "AAP",
+      "pcName": "South Delhi",
+      "pcSlug": "south-delhi",
+      "mp": "Ramvir Singh Bidhuri",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Dr. Ajay Dutt",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Doctorate",
+        "assets": 119294435,
+        "liab": 2659574,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=77",
+        "prevAssets": 28366215,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_43_04.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/48?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "sangam-vihar": {
+      "ac": 49,
+      "name": "Sangam Vihar",
+      "person": "Chandan Kumar Choudhary",
+      "party": "BJP",
+      "pcName": "South Delhi",
+      "pcSlug": "south-delhi",
+      "mp": "Ramvir Singh Bidhuri",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Chandan Kumar Choudhary",
+        "party": "BJP",
+        "cases": 5,
+        "edu": "Graduate",
+        "assets": 39473899,
+        "liab": 0,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=613",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_43_38.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/49?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "greater-kailash": {
+      "ac": 50,
+      "name": "Greater Kailash",
+      "person": "Shikha Roy",
+      "party": "BJP",
+      "pcName": "New Delhi",
+      "pcSlug": "new-delhi",
+      "mp": "Bansuri Swaraj",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Shikha Roy",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=413"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_44_19.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/50?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kalkaji": {
+      "ac": 51,
+      "name": "Kalkaji",
+      "person": "Atishi Marlena",
+      "party": "AAP",
+      "pcName": "South Delhi",
+      "pcSlug": "south-delhi",
+      "mp": "Ramvir Singh Bidhuri",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Atishi",
+        "party": "AAP",
+        "cases": 4,
+        "edu": "Post Graduate",
+        "assets": 7693374,
+        "liab": 0,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=28",
+        "serious": true,
+        "prevAssets": 14121663,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures//Member/thumb/04_10_2025_05_44_57.jpg",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "tughlakabad": {
+      "ac": 52,
+      "name": "Tughlakabad",
+      "person": "Sahi Ram",
+      "party": "AAP",
+      "pcName": "South Delhi",
+      "pcSlug": "south-delhi",
+      "mp": "Ramvir Singh Bidhuri",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Sahi Ram",
+        "party": "AAP",
+        "cases": 2,
+        "edu": "10th Pass",
+        "assets": 13899388,
+        "liab": 0,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=122",
+        "serious": true,
+        "prevAssets": 13609008,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_45_29.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/52?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "badarpur": {
+      "ac": 53,
+      "name": "Badarpur",
+      "person": "Ram Singh Netaji",
+      "party": "AAP",
+      "pcName": "South Delhi",
+      "pcSlug": "south-delhi",
+      "mp": "Ramvir Singh Bidhuri",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ram Singh Netaji",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "5th Pass",
+        "assets": 896703141,
+        "liab": 36023060,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=79"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_46_07.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/53?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "okhla": {
+      "ac": 54,
+      "name": "Okhla",
+      "person": "Amanatullah Khan",
+      "party": "AAP",
+      "pcName": "East Delhi",
+      "pcSlug": "east-delhi",
+      "mp": "Harsh Malhotra",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Amanatullah Khan",
+        "party": "AAP",
+        "cases": 19,
+        "edu": "12th Pass",
+        "assets": 18415626,
+        "liab": 0,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=324",
+        "serious": true,
+        "prevAssets": 39382762,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_52_25.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/54?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "trilokpuri": {
+      "ac": 55,
+      "name": "Trilokpuri",
+      "person": "Ravikant Ujjain",
+      "party": "BJP",
+      "pcName": "East Delhi",
+      "pcSlug": "east-delhi",
+      "mp": "Harsh Malhotra",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ravi Kant",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 2047145,
+        "liab": 967826,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=566"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures//Member/thumb/04_10_2025_05_53_22.jpg",
+        "page": "https://cms.neva.gov.in",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "kondli": {
+      "ac": 56,
+      "name": "Kondli",
+      "person": "Kuldeep Kumar",
+      "party": "AAP",
+      "pcName": "East Delhi",
+      "pcSlug": "east-delhi",
+      "mp": "Harsh Malhotra",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kuldeep Kumar",
+        "party": "AAP",
+        "cases": 7,
+        "edu": "12th Pass",
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=275",
+        "prevAssets": 2682081,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_53_58.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/56?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "patparganj": {
+      "ac": 57,
+      "name": "Patparganj",
+      "person": "Ravinder Singh Negi",
+      "party": "BJP",
+      "pcName": "East Delhi",
+      "pcSlug": "east-delhi",
+      "mp": "Harsh Malhotra",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ravinder Singh Negi",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 17840741,
+        "liab": 1608350,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=334"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_54_41.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/57?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "laxmi-nagar": {
+      "ac": 58,
+      "name": "Laxmi Nagar",
+      "person": "Abhay Verma",
+      "party": "BJP",
+      "pcName": "East Delhi",
+      "pcSlug": "east-delhi",
+      "mp": "Harsh Malhotra",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Abhay Kumar Verma",
+        "party": "BJP",
+        "cases": 1,
+        "edu": "Graduate Professional",
+        "assets": 19780321,
+        "liab": 1314572,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=93",
+        "serious": true,
+        "prevAssets": 16531995,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_55_21.jpeg",
+        "page": "https://dla.neva.gov.in/Member/Details/58?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "vishwas-nagar": {
+      "ac": 59,
+      "name": "Vishwas Nagar",
+      "person": "Om Prakash Sharma",
+      "party": "BJP",
+      "pcName": "East Delhi",
+      "pcSlug": "east-delhi",
+      "mp": "Harsh Malhotra",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Om Prakash Sharma",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 251231937,
+        "liab": 85758465,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=65",
+        "prevAssets": 247420941,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_57_53.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/59?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "krishna-nagar": {
+      "ac": 60,
+      "name": "Krishna Nagar",
+      "person": "Anil Goyal",
+      "party": "BJP",
+      "pcName": "East Delhi",
+      "pcSlug": "east-delhi",
+      "mp": "Harsh Malhotra",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Dr Anil Goyal",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 781842401,
+        "liab": 2754906,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=280"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_05_58_46.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/60?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "gandhi-nagar": {
+      "ac": 61,
+      "name": "Gandhi Nagar",
+      "person": "Arvinder Singh Lovely",
+      "party": "BJP",
+      "pcName": "East Delhi",
+      "pcSlug": "east-delhi",
+      "mp": "Harsh Malhotra",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Arvinder Singh Lovely",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 116502287,
+        "liab": 9700000,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=219"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/12_20_2026_11_12_53.jpeg",
+        "page": "https://dla.neva.gov.in/Member/Details/61?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "shahdara": {
+      "ac": 62,
+      "name": "Shahdara",
+      "person": "Sanjay Goyal",
+      "party": "BJP",
+      "pcName": "East Delhi",
+      "pcSlug": "east-delhi",
+      "mp": "Harsh Malhotra",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Sanjay Goyal",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Graduate Professional",
+        "assets": 544744218,
+        "liab": 64903000,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=601"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_00_26.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/62?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "seemapuri": {
+      "ac": 63,
+      "name": "Seemapuri",
+      "person": "Veer Singh Dhingan",
+      "party": "AAP",
+      "pcName": "North East Delhi",
+      "pcSlug": "north-east-delhi",
+      "mp": "Manoj Tiwari",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Veer Singh Dhingan",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "10th Pass",
+        "assets": 5837000,
+        "liab": 119374,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=608"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_01_18.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/63?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "rohtas-nagar": {
+      "ac": 64,
+      "name": "Rohtas Nagar",
+      "person": "Jitender Mahajan",
+      "party": "BJP",
+      "pcName": "North East Delhi",
+      "pcSlug": "north-east-delhi",
+      "mp": "Manoj Tiwari",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Jitender Mahajan",
+        "party": "BJP",
+        "cases": 3,
+        "edu": "Graduate",
+        "assets": 25758304,
+        "liab": 1995638,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=114",
+        "serious": true,
+        "prevAssets": 17917623,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_02_53.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/64?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "seelampur": {
+      "ac": 65,
+      "name": "Seelampur",
+      "person": "Chaudhary Zubair Ahmad",
+      "party": "AAP",
+      "pcName": "North East Delhi",
+      "pcSlug": "north-east-delhi",
+      "mp": "Manoj Tiwari",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Chaudhary Zubair Ahmad",
+        "party": "AAP",
+        "cases": 0,
+        "edu": "Graduate",
+        "assets": 36925933,
+        "liab": 0,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=24"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_03_30.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/65?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "ghonda": {
+      "ac": 66,
+      "name": "Ghonda",
+      "person": "Ajay Mahawar",
+      "party": "BJP",
+      "pcName": "North East Delhi",
+      "pcSlug": "north-east-delhi",
+      "mp": "Manoj Tiwari",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Ajay Mahawar",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "Post Graduate",
+        "assets": 77106885,
+        "liab": 13882394,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=132",
+        "prevAssets": 100663796,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_04_12.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/66?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "babarpur": {
+      "ac": 67,
+      "name": "Babarpur",
+      "person": "Gopal Rai",
+      "party": "AAP",
+      "pcName": "North East Delhi",
+      "pcSlug": "north-east-delhi",
+      "mp": "Manoj Tiwari",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Gopal Rai",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Post Graduate",
+        "assets": 14199753,
+        "liab": 0,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=216",
+        "serious": true,
+        "prevAssets": 9001006,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_04_43.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/67?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "gokalpur": {
+      "ac": 68,
+      "name": "Gokalpur",
+      "person": "Surendra Kumar",
+      "party": "AAP",
+      "pcName": "North East Delhi",
+      "pcSlug": "north-east-delhi",
+      "mp": "Manoj Tiwari",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Surendra Kumar",
+        "party": "AAP",
+        "cases": 1,
+        "edu": "Others",
+        "assets": 45520497,
+        "liab": 32463276,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=264",
+        "serious": true,
+        "prevAssets": 93575001,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_05_14.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/68?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "mustafabad": {
+      "ac": 69,
+      "name": "Mustafabad",
+      "person": "Mohan Singh Bisht",
+      "party": "BJP",
+      "pcName": "North East Delhi",
+      "pcSlug": "north-east-delhi",
+      "mp": "Manoj Tiwari",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Mohan Singh Bisht",
+        "party": "BJP",
+        "cases": 0,
+        "edu": "12th Pass",
+        "assets": 78293737,
+        "liab": 0,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=303",
+        "prevAssets": 28576870,
+        "prevElection": "delhi2020"
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/06_19_2026_04_35_29.png",
+        "page": "https://dla.neva.gov.in/Member/Details/69?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    },
+    "karawal-nagar": {
+      "ac": 70,
+      "name": "Karawal Nagar",
+      "person": "Kapil Mishra",
+      "party": "BJP",
+      "pcName": "North East Delhi",
+      "pcSlug": "north-east-delhi",
+      "mp": "Manoj Tiwari",
+      "mpParty": "BJP",
+      "affidavit": {
+        "person": "Kapil Mishra",
+        "party": "BJP",
+        "cases": 3,
+        "edu": "Post Graduate",
+        "assets": 10654682,
+        "liab": 4857516,
+        "url": "https://myneta.info/Delhi2025/candidate.php?candidate_id=271",
+        "serious": true
+      },
+      "photo": {
+        "url": "https://cms.neva.gov.in/NeVA/DL/FileStructures/Member/thumb/04_10_2025_06_07_57.jpg",
+        "page": "https://dla.neva.gov.in/Member/Details/70?AssemblyID=8",
+        "licence": "Official Delhi Assembly / NeVA",
+        "author": "Delhi Legislative Assembly",
+        "article": null,
+        "source": "neva"
+      }
+    }
+  }
+}
