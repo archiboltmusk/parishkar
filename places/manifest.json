@@ -2,9 +2,9 @@
   "schema": "parishkar-open-data-manifest/v1",
   "license": "CC BY 4.0",
   "generated": "2026-12-24",
-  "datasetCount": 94,
-  "totalRecords": 18459,
-  "totalBytes": 21361870,
+  "datasetCount": 95,
+  "totalRecords": 22819,
+  "totalBytes": 22653686,
   "datasets": [
     {
       "name": "bengaluru_gba_2025.json",
@@ -36,6 +36,14 @@
       "records": 4737,
       "bytes": 536723,
       "sha256": "9c7db7074832a10929cd06397671387acdf7937c216d439e5eecdac0918c631b",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "in/anomaly_audit.json",
+      "url": "places/in/anomaly_audit.json",
+      "records": 4360,
+      "bytes": 1291816,
+      "sha256": "a996f662985d8044c18d0b290af22bde98883d868e3a869ea77f0d8bd48ed061",
       "updated": "2026-12-24"
     },
     {

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asset-Jump &amp; Serious-Case Audit — Parishkar</title>
+<meta name="description" content="All-India public-record screener of sworn Election Commission affidavits (MyNeta / ADR): asset growth across re-contests, declared liabilities, criminal cases, and ADR serious-case flags for 4,360 MPs and MLAs.">
+<meta property="og:title" content="Asset-Jump &amp; Serious-Case Audit — Parishkar">
+<meta property="og:description" content="Screen 4,360 sworn MyNeta / ADR affidavits across India by asset growth %, ₹ increase, criminal cases, and ADR serious-case flags.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kasa.css">
+<style>
+  .au-wrap{max-width:1160px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;color:var(--text-hi);}
+  .au-wrap h1{font-family:var(--serif);font-size:clamp(2.1rem,4.5vw,3.3rem);color:var(--pk-text);line-height:1.06;letter-spacing:-.02em;margin:0;}
+  .au-wrap h1 em{color:var(--pk-accent);font-style:italic;}
+  .au-sub{margin-top:.8rem;max-width:760px;line-height:1.6;color:var(--text-md);}
+  .au-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem;}
+  .au-btn{background:var(--pk-accent);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.5rem 1.05rem;font:inherit;font-size:.84rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;transition:opacity .15s,border-color .15s;}
+  .au-btn:hover{opacity:.92;color:#ffffff;}
+  .au-btn.is-sec{background:var(--pk-surface,rgba(var(--cream-rgb),.04));color:var(--text-hi);border-color:var(--pk-border,var(--border));}
+  .au-btn.is-sec:hover{opacity:1;border-color:var(--pk-accent);color:var(--pk-accent);}
+  .au-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1px;background:var(--pk-border,var(--border));border:1px solid var(--pk-border,var(--border));border-radius:16px;overflow:hidden;margin:1.6rem 0 1.4rem;}
+  .au-tile{background:var(--pk-surface);padding:1.15rem 1.25rem;}
+  .au-tile-n{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:700;color:var(--pk-text);line-height:1.1;}
+  .au-tile-n.is-warn{color:#b45309;}
+  .au-tile-l{margin-top:.4rem;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-md);}
+  .au-tile-s{margin-top:.25rem;font-size:.78rem;color:var(--text-lo);}
+  .au-card{background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.35rem 1.45rem;margin-top:1.3rem;}
+  .au-card h2{font-family:var(--serif);font-size:1.32rem;color:var(--pk-text);margin:0 0 .5rem;}
+  .au-ctl{display:flex;flex-wrap:wrap;gap:.55rem;margin:.85rem 0 .6rem;align-items:center;}
+  .au-ctl input,.au-ctl select{background:var(--pk-surface-2,var(--pk-surface));border:1px solid var(--pk-border,var(--border));border-radius:999px;color:var(--text-hi);padding:.44rem .88rem;font:inherit;font-size:.85rem;}
+  .au-ctl input[type=search]{flex:1 1 220px;min-width:190px;}
+  .au-scroll{overflow-x:auto;}
+  .au-table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.45rem;}
+  .au-table th,.au-table td{padding:.62rem .55rem;border-bottom:1px solid var(--pk-border,var(--border));text-align:left;vertical-align:top;color:var(--text-hi);}
+  .au-table th{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--text-md);font-weight:500;white-space:nowrap;}
+  .au-num{text-align:right !important;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .au-badge{display:inline-block;padding:.12rem .48rem;border-radius:999px;font-size:.72rem;font-weight:600;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface-2,rgba(var(--cream-rgb),.04));color:var(--text-md);white-space:nowrap;}
+  .au-badge.is-mp{color:var(--pk-accent);border-color:rgba(220,38,38,.35);}
+  .au-badge.is-warn{color:#b45309;border-color:rgba(180,83,9,.4);background:rgba(180,83,9,.08);}
+  .au-meta{font-family:var(--mono);font-size:11px;color:var(--text-lo);margin:.4rem 0;}
+  .au-table a{color:var(--pk-accent);text-decoration:none;font-weight:600;}
+  .au-table a:hover{text-decoration:underline;}
+  .au-footer{margin-top:2.8rem;padding-top:1.5rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .au-footer a{color:var(--pk-accent);text-decoration:none;}
+  .au-footer a:hover{text-decoration:underline;}
+  @media(max-width:640px){.au-tiles{grid-template-columns:1fr 1fr;}.au-card{padding:1.05rem .95rem;}}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="subpages-clean.css">
+</head>
+<body>
+<nav class="k-nav">
+  <a href="index.html" class="k-nav-logo k-wordmark" aria-label="Parishkar home"><img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24"><span class="k-wordmark-first">Parishkar</span></a>
+  <div class="k-nav-links">
+    <a href="index.html">Home</a>
+    <a href="analytics.html">Numbers</a>
+    <a href="kasa.html">Parishkar</a>
+  </div>
+  <div class="k-nav-right"><a href="kasa.html" class="k-nav-cta">Report →</a></div>
+</nav>
+
+<main class="au-wrap">
+  <h1>Asset-Jump &amp; <em>Serious-Case</em> Audit</h1>
+  <div class="legal-callout nk-inshort" style="margin:1rem 0 1.2rem;">
+    <div class="nk-inshort-label">Public-record notice</div>
+    <p>Every figure below comes directly from a sworn Election Commission affidavit indexed on <strong>MyNeta / ADR</strong>. A high asset-growth percentage or declared criminal case is a <strong>public-record flag, not proof of wrongdoing</strong>. Always inspect the linked primary affidavit before citing.</p>
+  </div>
+  <p class="au-sub">Screen sitting Lok Sabha MPs and state MLAs across India by declared asset growth between elections, ₹ increase, criminal case count, and ADR serious-case flags — and jump straight to each representative's dossier or file a Section 6(1) RTI.</p>
+  <div class="au-actions">
+    <a href="#au-screener" class="au-btn">Open Screener ↓</a>
+    <button type="button" id="au-csv" class="au-btn is-sec">Export Filtered CSV ↓</button>
+    <a href="mla.html?state=all" class="au-btn is-sec">All India MLAs →</a>
+    <a href="mp.html" class="au-btn is-sec">Lok Sabha MPs →</a>
+    <a href="open-data.html" class="au-btn is-sec">Open Data →</a>
+  </div>
+
+  <div class="au-tiles" id="au-tiles" aria-label="Audit summary">
+    <div class="au-tile"><div class="au-tile-n" id="au-t-aff">—</div><div class="au-tile-l">Sworn Affidavits</div><div class="au-tile-s" id="au-t-aff-s">Loading…</div></div>
+    <div class="au-tile"><div class="au-tile-n" id="au-t-rec">—</div><div class="au-tile-l">Re-contests</div><div class="au-tile-s">With prior-election comparison</div></div>
+    <div class="au-tile"><div class="au-tile-n is-warn" id="au-t-100">—</div><div class="au-tile-l">Doubled+ (≥100%)</div><div class="au-tile-s">Declared assets ≥2× prior</div></div>
+    <div class="au-tile"><div class="au-tile-n is-warn" id="au-t-300">—</div><div class="au-tile-l">Quadrupled+ (≥300%)</div><div class="au-tile-s">Declared assets ≥4× prior</div></div>
+    <div class="au-tile"><div class="au-tile-n is-warn" id="au-t-ser">—</div><div class="au-tile-l">Serious Cases (ADR)</div><div class="au-tile-s" id="au-t-ser-s">Flagged on MyNeta / ADR</div></div>
+  </div>
+
+  <section class="au-card" id="au-screener">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;">
+      <h2>Affidavit Anomaly Screener</h2>
+      <span class="au-meta" id="au-meta">Loading places/in/anomaly_audit.json…</span>
+    </div>
+    <div class="au-ctl">
+      <input type="search" id="au-q" placeholder="Search name, constituency, state, or party…" aria-label="Search representatives">
+      <select id="au-view" aria-label="Anomaly view">
+        <option value="pct">Top asset jump (%)</option>
+        <option value="delta">Largest ₹ asset increase</option>
+        <option value="assets">Highest declared assets</option>
+        <option value="cases">Most criminal cases</option>
+        <option value="serious">Serious cases (ADR only)</option>
+        <option value="recontest">All re-contests</option>
+      </select>
+      <select id="au-role" aria-label="Filter by role">
+        <option value="">MPs &amp; MLAs</option>
+        <option value="MP">Lok Sabha MPs only</option>
+        <option value="MLA">State MLAs only</option>
+      </select>
+      <select id="au-state" aria-label="Filter by state">
+        <option value="">All states &amp; UTs</option>
+      </select>
+      <select id="au-party" aria-label="Filter by party">
+        <option value="">All parties</option>
+      </select>
+    </div>
+    <div class="au-meta" id="au-count"></div>
+    <div class="au-scroll">
+      <table class="au-table">
+        <thead>
+          <tr>
+            <th>Representative</th>
+            <th>Role / Seat</th>
+            <th class="au-num">Current Assets</th>
+            <th class="au-num">Prior Assets</th>
+            <th class="au-num">Change</th>
+            <th class="au-num">Cases</th>
+            <th>Links</th>
+          </tr>
+        </thead>
+        <tbody id="au-body"><tr><td colspan="7" style="color:var(--text-lo);">Loading verified affidavit records…</td></tr></tbody>
+      </table>
+    </div>
+    <div id="au-more" style="text-align:center;margin-top:1rem;"></div>
+  </section>
+
+  <section class="au-card" id="au-states">
+    <h2>State-by-State Summary</h2>
+    <p class="au-meta" style="margin-top:0;">Counts combine all indexed Lok Sabha MPs and state MLAs for each state/UT. Click a state name to filter the screener above.</p>
+    <div class="au-scroll">
+      <table class="au-table">
+        <thead>
+          <tr>
+            <th>State / UT</th>
+            <th class="au-num">Affidavits</th>
+            <th class="au-num">Re-contests</th>
+            <th class="au-num">≥100% Jump</th>
+            <th class="au-num">Serious (ADR)</th>
+            <th class="au-num">% Serious</th>
+          </tr>
+        </thead>
+        <tbody id="au-state-body"><tr><td colspan="6" style="color:var(--text-lo);">Loading state summary…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="au-footer">
+    <a href="kasa.html">Report map</a>
+    <a href="mla.html?state=all">All India MLAs</a>
+    <a href="mp.html">Lok Sabha MPs</a>
+    <a href="mlalad.html">MPLADS Funds</a>
+    <a href="rti-letter.html">Draft RTI</a>
+    <a href="open-data.html">Open data</a>
+  </div>
+</main>
+<script src="audit.js" defer></script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>
