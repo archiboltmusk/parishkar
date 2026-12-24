@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T22:57Z",
+ "generated": "2026-12-24T06:06Z",
  "source": "OpenAQ API v3 (api.openaq.org)",
  "source_url": "https://openaq.org/",
  "who_pm25_24h": 15,
@@ -54,9 +54,9 @@
     "url": "https://explore.openaq.org/locations/6552084"
    },
    "pm25": {
-    "value": 77.3,
+    "value": 78.1,
     "unit": "µg/m³",
-    "utc": "2026-12-23T22:00:00Z"
+    "utc": "2026-12-24T01:00:00Z"
    }
   },
   {
