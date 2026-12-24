@@ -4,7 +4,7 @@
   "generated": "2026-12-24",
   "datasetCount": 94,
   "totalRecords": 18459,
-  "totalBytes": 21355266,
+  "totalBytes": 21361870,
   "datasets": [
     {
       "name": "bengaluru_gba_2025.json",
@@ -106,8 +106,8 @@
       "name": "mla/andhra-pradesh.json",
       "url": "places/mla/andhra-pradesh.json",
       "records": 175,
-      "bytes": 69245,
-      "sha256": "0fc9fa1ed1ab48155dde5b760239e1b9f0ca971ea49ad825ac42359035fe4d39",
+      "bytes": 69497,
+      "sha256": "621ade09e00497a81f746010ec0f31becb89353defb4e7f3ef073bef383dc078",
       "updated": "2026-12-24"
     },
     {
@@ -138,24 +138,24 @@
       "name": "mla/delhi.json",
       "url": "places/mla/delhi.json",
       "records": 70,
-      "bytes": 26165,
-      "sha256": "b72d984b52b18fec8cced1efc53059e0f64b72c7b04d5b9e8a7f63a0ec57f5bf",
+      "bytes": 26571,
+      "sha256": "041742669d3431ffbe0167a5d6325ffd26cd0a1636bfeb8a0d8b507ecb77f921",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/goa.json",
       "url": "places/mla/goa.json",
       "records": 40,
-      "bytes": 14618,
-      "sha256": "084153e85bed2f0361318832b92b981c9fa809154167af09bf6ce5ad77233dc9",
+      "bytes": 14807,
+      "sha256": "36c7c2e7d41cba3ab151477da91571fcf0e2ad1cd14a2182a326af7de58cfe7a",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/gujarat.json",
       "url": "places/mla/gujarat.json",
       "records": 160,
-      "bytes": 59355,
-      "sha256": "b85bb85e1aa8a28d623e12d086ff7c7ac3d306d252aba8254707344e98794631",
+      "bytes": 59537,
+      "sha256": "b9da92ec4623b56deb78ab80161485a1883a34c79b8bf8e2c204de7963421260",
       "updated": "2026-12-24"
     },
     {
@@ -186,32 +186,32 @@
       "name": "mla/karnataka.json",
       "url": "places/mla/karnataka.json",
       "records": 224,
-      "bytes": 86181,
-      "sha256": "9309ca9a77a3e819a1409610cdb630489e85671d229dac567706470409bb1bf7",
+      "bytes": 86955,
+      "sha256": "d90e902479cea34f6913f2c937e31ab176464163c06e7b05e2add08e99e4d543",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/kerala.json",
       "url": "places/mla/kerala.json",
       "records": 140,
-      "bytes": 52291,
-      "sha256": "dfbe0da8cb74ecc8d2eddfeaf61c7bcb3e7a84947bab5e4a492f0ffc08f56c4e",
+      "bytes": 52453,
+      "sha256": "b7c103c14bcedf5487e937ab010b8fd7fca23fc055eb0521e33bc78e3e454899",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/madhya-pradesh.json",
       "url": "places/mla/madhya-pradesh.json",
       "records": 223,
-      "bytes": 83221,
-      "sha256": "96e24996205566334adc32c74f28c6129f262b25d79840a5e9d495d5d2eb826c",
+      "bytes": 85031,
+      "sha256": "b610dbe33f6f4937aad0023b1182ffd67e04d9e77fd7d5da64e17bfcfee3460c",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/maharashtra.json",
       "url": "places/mla/maharashtra.json",
       "records": 287,
-      "bytes": 116758,
-      "sha256": "8cadbf8a5e83ac8b544708756aab6f93d2afb32cdc556a87b2fcbe31d0482bde",
+      "bytes": 117227,
+      "sha256": "d1469d00bbe4ecc722d03d40ffcd46ed71f865578008526bc0f9c08d059d99cb",
       "updated": "2026-12-24"
     },
     {
@@ -266,8 +266,8 @@
       "name": "mla/punjab.json",
       "url": "places/mla/punjab.json",
       "records": 117,
-      "bytes": 44175,
-      "sha256": "c3b6f81759d9a2c7a0f30e26df0f109ccd474a25cac783d5b62d90139c287eb6",
+      "bytes": 44574,
+      "sha256": "9a1cb905dd89792331f42762dbf078da2d59d69bda7467aaae74a171ecd26302",
       "updated": "2026-12-24"
     },
     {
@@ -282,8 +282,8 @@
       "name": "mla/sikkim.json",
       "url": "places/mla/sikkim.json",
       "records": 31,
-      "bytes": 12246,
-      "sha256": "05c99e17cf1f20cb39ac4f2bdc5d9f0552812f50a48893376313283554d69db0",
+      "bytes": 12601,
+      "sha256": "00c211a6a83b93575bb91584ed4a51d1b6a5ccc3bcc9047183f126521fdc45bd",
       "updated": "2026-12-24"
     },
     {
@@ -298,8 +298,8 @@
       "name": "mla/telangana.json",
       "url": "places/mla/telangana.json",
       "records": 118,
-      "bytes": 45596,
-      "sha256": "cf384cbb82d34782feb1e2fafb3966769b85af63916883e39ac44c9de635df9b",
+      "bytes": 45830,
+      "sha256": "482f95f01e9a3c9e7ab55dccf8ee87c11dcb9fb5f26f99caf4067c4ff7c67460",
       "updated": "2026-12-24"
     },
     {
@@ -314,8 +314,8 @@
       "name": "mla/uttar-pradesh.json",
       "url": "places/mla/uttar-pradesh.json",
       "records": 402,
-      "bytes": 155417,
-      "sha256": "051c6a1f63f2929a6752040ec1f95d078341e0dcd9993c9785a7184f0fcec8d8",
+      "bytes": 156789,
+      "sha256": "b0f830abc16b3876f2d85c716af2cfed63270155feff932e05bc1f5a04b46f12",
       "updated": "2026-12-24"
     },
     {
