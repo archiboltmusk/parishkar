@@ -1420,13 +1420,75 @@ function initMainMap(){
 // The map tile source (OpenFreeMap) has no key and no usage cap, but it's still one host:
 // if its style JSON never loads, people would otherwise just see an empty grey box with no
 // clue why. One friendly notice per page load, not one per map instance.
+// Build a deduplicated Point FeatureCollection anchored on each feature's largest polygon ring
+// so MultiPolygons (e.g. West Bengal, South 24 Parganas, Raigarh) render one label, not one per island.
+function largestRingLabels(fc, nameProp, filterFn){
+  const best = new Map();
+  const ringArea = ring => {
+    let a = 0;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      a += (ring[j][0] + ring[i][0]) * (ring[j][1] - ring[i][1]);
+    }
+    return Math.abs(a * 0.5);
+  };
+  const ringCenter = ring => {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const p of ring){
+      if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0];
+      if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1];
+    }
+    return [(x0 + x1) * 0.5, (y0 + y1) * 0.5];
+  };
+  for (const f of (fc?.features || [])){
+    if (filterFn && !filterFn(f)) continue;
+    const g = f?.geometry;
+    if (!g) continue;
+    let pt = null, area = 0;
+    if (g.type === 'Point'){
+      pt = g.coordinates;
+    } else if (g.type === 'Polygon' && g.coordinates?.[0]){
+      area = ringArea(g.coordinates[0]);
+      pt = ringCenter(g.coordinates[0]);
+    } else if (g.type === 'MultiPolygon' && Array.isArray(g.coordinates)){
+      for (const poly of g.coordinates){
+        if (!poly?.[0]) continue;
+        const a = ringArea(poly[0]);
+        if (a > area){ area = a; pt = ringCenter(poly[0]); }
+      }
+    }
+    if (!pt) continue;
+    const raw = f.properties?.[nameProp];
+    const key = raw ? String(raw).trim().toLowerCase().replace(/\s+/g, ' ') : null;
+    if (key){
+      const prev = best.get(key);
+      if (prev && prev.area >= area) continue;
+      best.set(key, { area, feature: { type: 'Feature', properties: f.properties, geometry: { type: 'Point', coordinates: pt } } });
+    } else {
+      best.set(Symbol(), { area, feature: { type: 'Feature', properties: f.properties, geometry: { type: 'Point', coordinates: pt } } });
+    }
+  }
+  return { type: 'FeatureCollection', features: [...best.values()].map(v => v.feature) };
+}
+
 let mapStyleWarned = false;
 function watchMapStyleLoad(map){
+  let tileErrs = 0;
+  let loadedAny = false;
+  const clearToast = () => {
+    const tEl = document.getElementById('k-toast');
+    if (tEl && mapStyleWarned && tEl.textContent === t('map_tiles_down')) tEl.classList.remove('on');
+  };
+  map.on('error', e => {
+    if (e && (e.tile || e.sourceId === 'openmaptiles')) tileErrs++;
+  });
+  map.on('styledata', () => { if (map.isStyleLoaded()) { loadedAny = true; clearToast(); } });
+  map.on('idle', () => { if (map.areTilesLoaded?.() || map.isStyleLoaded()) { loadedAny = true; clearToast(); } });
   setTimeout(() => {
-    if (mapStyleWarned || !map || map.isStyleLoaded()) return;
+    if (mapStyleWarned || !map || loadedAny || map.isStyleLoaded() || map.areTilesLoaded?.()) return;
+    if (tileErrs < 3 && (map.loaded?.() || map.queryRenderedFeatures?.().length > 0)) return;
     mapStyleWarned = true;
     showToast(t('map_tiles_down'), 6000);
-  }, 8000);
+  }, 14000);
 }
 
 // OpenFreeMap's dark style already carries OSM road names (the transportation_name source
@@ -1638,8 +1700,9 @@ function addBlockLayers(){
   const below = mainMap.getLayer('wards-fill') ? 'wards-fill' : 'clusters';
   mainMap.addLayer({ id: 'blocks-line', type: 'line', source: 'blocks',
     paint: { 'line-color': daylightMap ? '#a16207' : '#facc15', 'line-opacity': .55, 'line-width': 1.4, 'line-dasharray': [3, 2] } }, below);
-  mainMap.addLayer({ id: 'blocks-label', type: 'symbol', source: 'blocks', minzoom: WB_LOCAL_ZOOM, maxzoom: 12,
-    layout: { 'text-field': ['get', 'block'], 'text-size': 11, 'text-font': ['Noto Sans Regular'] },
+  mainMap.addSource('blocks-lbl', { type: 'geojson', data: largestRingLabels(state.blockGeo, 'block') });
+  mainMap.addLayer({ id: 'blocks-label', type: 'symbol', source: 'blocks-lbl', minzoom: WB_LOCAL_ZOOM, maxzoom: 12,
+    layout: { 'text-field': ['get', 'block'], 'text-size': 11, 'text-font': ['Noto Sans Regular'], 'text-padding': 10, 'text-allow-overlap': false },
     paint: { 'text-color': TXT_GREEN, 'text-opacity': LABEL_OP(.7), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, below);
 }
 
@@ -1769,18 +1832,22 @@ async function addDistrictLayers(){
     paint: { 'fill-color': ['step', ['get', 'pop'], '#ebe8e2', 2500000, '#d3cec5', 3500000, '#b5ada1', 5000000, '#8c8377', 7000000, '#5b5249'], 'fill-opacity': .3 } }, 'clusters');
   mainMap.addLayer({ id: 'wb-districts-line', type: 'line', source: 'wb-districts',
     paint: { 'line-color': '#9ca3af', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 5, .35, 10, .2], 'line-width': 1.1 } }, 'clusters');
-  mainMap.addLayer({ id: 'wb-districts-label', type: 'symbol', source: 'wb-districts', minzoom: 6, maxzoom: 9,
-    filter: ['!=', ['get', 'slug'], 'purulia'],
-    layout: { 'text-field': ['get', 'district'], 'text-size': 11, 'text-font': ['Noto Sans Regular'], 'text-letter-spacing': .05 },
+  mainMap.addSource('wb-districts-lbl', { type: 'geojson', data: largestRingLabels(g, 'district', f => f.properties?.slug !== 'purulia') });
+  mainMap.addLayer({ id: 'wb-districts-label', type: 'symbol', source: 'wb-districts-lbl', minzoom: 6, maxzoom: 9,
+    layout: { 'text-field': ['get', 'district'], 'text-size': 11, 'text-font': ['Noto Sans Regular'], 'text-letter-spacing': .05, 'text-padding': 10, 'text-allow-overlap': false },
     paint: { 'text-color': TXT_DISTRICT, 'text-opacity': LABEL_OP(.9), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
   // Every district's blocks from the first screen, drawn and named like Purulia's (coarse file;
   // each district's detailed outlines take over from zoom 8).
   mainMap.addSource('wb-blocks', { type: 'geojson', data: 'places/wb_blocks.geojson' });
   mainMap.addLayer({ id: 'wb-blocks-line', type: 'line', source: 'wb-blocks', minzoom: 7, maxzoom: WB_LOCAL_ZOOM,
     paint: { 'line-color': daylightMap ? '#a16207' : '#facc15', 'line-opacity': .35, 'line-width': 1, 'line-dasharray': [3, 2] } }, 'clusters');
-  mainMap.addLayer({ id: 'wb-blocks-label', type: 'symbol', source: 'wb-blocks', minzoom: WB_LOCAL_ZOOM, maxzoom: 12,
-    layout: { 'text-field': ['get', 'block'], 'text-size': 11, 'text-font': ['Noto Sans Regular'] },
-    paint: { 'text-color': TXT_GREEN, 'text-opacity': LABEL_OP(.7), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
+  getJson('places/wb_blocks.geojson').then(bg => {
+    if (!bg || !mainMap || mainMap.getSource('wb-blocks-lbl')) return;
+    mainMap.addSource('wb-blocks-lbl', { type: 'geojson', data: largestRingLabels(bg, 'block') });
+    mainMap.addLayer({ id: 'wb-blocks-label', type: 'symbol', source: 'wb-blocks-lbl', minzoom: WB_LOCAL_ZOOM, maxzoom: 12,
+      layout: { 'text-field': ['get', 'block'], 'text-size': 11, 'text-font': ['Noto Sans Regular'], 'text-padding': 12, 'text-allow-overlap': false },
+      paint: { 'text-color': TXT_GREEN, 'text-opacity': LABEL_OP(.7), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
+  });
   mainMap.on('moveend', loadLocalInView);
   mainMap.on('moveend', loadReportsInView);
   mainMap.on('click', onAreaTap);
@@ -1804,7 +1871,7 @@ async function addTownLayers(){
   mainMap.addLayer({ id: 'wb-towns-dot', type: 'circle', source: 'wb-towns', minzoom: 8, filter: pt,
     paint: { 'circle-radius': 5, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#DD3333', 'circle-stroke-width': 1.5, 'circle-stroke-opacity': .7 } }, 'clusters');
   mainMap.addLayer({ id: 'wb-towns-label', type: 'symbol', source: 'wb-towns', minzoom: 9, maxzoom: 13.5,
-    layout: { 'text-field': ['get', 'name'], 'text-size': 11, 'text-font': ['Noto Sans Regular'], 'text-offset': ['case', pt, ['literal', [0, 1.1]], ['literal', [0, 0]]] },
+    layout: { 'text-field': ['get', 'name'], 'text-size': 11, 'text-font': ['Noto Sans Regular'], 'text-offset': ['case', pt, ['literal', [0, 1.1]], ['literal', [0, 0]]], 'text-padding': 12, 'text-allow-overlap': false },
     paint: { 'text-color': amber, 'text-opacity': LABEL_OP(.8), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
 }
 
@@ -1833,8 +1900,9 @@ async function addIndiaLayers(){
     paint: { 'fill-color': ['step', ['get', 'pop'], '#ebe8e2', 5000000, '#d3cec5', 20000000, '#b5ada1', 50000000, '#8c8377', 100000000, '#5b5249'], 'fill-opacity': .25 } }, 'clusters');
   mainMap.addLayer({ id: 'in-states-line', type: 'line', source: 'in-states',
     paint: { 'line-color': '#e8d9b8', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 3.5, .5, 8, .3], 'line-width': 1.3 } }, 'clusters');
-  mainMap.addLayer({ id: 'in-states-label', type: 'symbol', source: 'in-states', minzoom: 3.5, maxzoom: 6.5,
-    layout: { 'text-field': ['get', 'state'], 'text-size': ['interpolate', ['linear'], ['zoom'], 3.5, 9.5, 5.5, 11.5], 'text-font': ['Noto Sans Bold'], 'text-letter-spacing': .06, 'text-transform': 'uppercase', 'text-padding': 4, 'text-allow-overlap': false, 'symbol-avoid-edges': true },
+  mainMap.addSource('in-states-lbl', { type: 'geojson', data: largestRingLabels(g, 'state') });
+  mainMap.addLayer({ id: 'in-states-label', type: 'symbol', source: 'in-states-lbl', minzoom: 3.5, maxzoom: 6.5,
+    layout: { 'text-field': ['get', 'state'], 'text-size': ['interpolate', ['linear'], ['zoom'], 3.5, 9.5, 5.5, 11.5], 'text-font': ['Noto Sans Bold'], 'text-letter-spacing': .06, 'text-transform': 'uppercase', 'text-padding': 8, 'text-allow-overlap': false, 'symbol-avoid-edges': true },
     paint: { 'text-color': TXT_STATE, 'text-opacity': 1, 'text-halo-color': HALO, 'text-halo-width': 2 } }, 'clusters');
   mainMap.on('moveend', loadIndiaInView);
   mainMap.on('moveend', loadWardsInView);
@@ -1864,13 +1932,15 @@ function addStateLocal(slug){
     mainMap.addSource(src, { type: 'geojson', data: g });
     mainMap.addLayer({ id: src + '-district-line', type: 'line', source: src, minzoom: IN_LOCAL_ZOOM, filter: kind('district'),
       paint: { 'line-color': '#e8d9b8', 'line-opacity': .25, 'line-width': 1 } }, 'clusters');
-    mainMap.addLayer({ id: src + '-district-label', type: 'symbol', source: src, minzoom: 6.5, maxzoom: 9, filter: kind('district'),
-      layout: { 'text-field': ['get', 'district'], 'text-size': 11, 'text-font': ['Noto Sans Regular'] },
+    mainMap.addSource(src + '-dist-lbl', { type: 'geojson', data: largestRingLabels(g, 'district', f => f.properties?.kind === 'district') });
+    mainMap.addLayer({ id: src + '-district-label', type: 'symbol', source: src + '-dist-lbl', minzoom: 6.5, maxzoom: 9,
+      layout: { 'text-field': ['get', 'district'], 'text-size': 11, 'text-font': ['Noto Sans Regular'], 'text-padding': 10, 'text-allow-overlap': false },
       paint: { 'text-color': TXT_DISTRICT, 'text-opacity': LABEL_OP(.9), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
     mainMap.addLayer({ id: src + '-ac-line', type: 'line', source: src, minzoom: 8, filter: kind('ac'),
       paint: { 'line-color': '#6db88a', 'line-opacity': .3, 'line-width': .8, 'line-dasharray': [3, 2] } }, 'clusters');
-    mainMap.addLayer({ id: src + '-ac-label', type: 'symbol', source: src, minzoom: 9.5, filter: kind('ac'),
-      layout: { 'text-field': ['get', 'name'], 'text-size': 10, 'text-font': ['Noto Sans Regular'] },
+    mainMap.addSource(src + '-ac-lbl', { type: 'geojson', data: largestRingLabels(g, 'name', f => f.properties?.kind === 'ac') });
+    mainMap.addLayer({ id: src + '-ac-label', type: 'symbol', source: src + '-ac-lbl', minzoom: 9.5,
+      layout: { 'text-field': ['get', 'name'], 'text-size': 10, 'text-font': ['Noto Sans Regular'], 'text-padding': 10, 'text-allow-overlap': false },
       paint: { 'text-color': TXT_GREEN, 'text-opacity': LABEL_OP(.6), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
     // Towns with a ward map (Swachh Bharat Mission GIS): limits, or a dot; wards load from zoom 11.
     const pt = ['==', ['geometry-type'], 'Point'], amber = '#DD3333', town = ['all', kind('town'), ['!', pt]];
@@ -1992,34 +2062,57 @@ function renderIndiaCard(el){
   const mp = !I.seats && indiaMp(I, district);
   const wg = town && inWardGeo[town.properties.ulb];   // a city file swapped in for the SBM upload names its own source
   const execHtml = a.level === 'state' ? renderInExecutiveRows(findInExecutive(sslug, sname), row) : '';
+  const chev = `<svg class="k-area-leader-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`;
+  const leaderCard = (role, who, party, meta, href) => {
+    const inner = `<span class="k-area-leader-main"><span class="k-area-role">${esc(role)}</span><span class="k-area-who">${esc(who)}</span><span class="k-area-leader-meta">${party ? `<span class="k-area-party-pill">${esc(party)}</span>` : ''}${meta ? `<span>${esc(meta)}</span>` : ''}</span></span>${href ? chev : ''}`;
+    return href ? `<a class="k-area-leader-card" href="${esc(href)}" style="text-decoration:none;color:inherit">${inner}</a>` : `<div class="k-area-leader-card">${inner}</div>`;
+  };
   let reps = '';
   const recordLinks = [];
   if (ac){
     if (a.level === 'state') reps += `<div class="k-area-role" style="margin:6px 0 2px;opacity:.75">Selected seat · ${esc(P.name || '')}</div>`;
-    reps += row(t('ar_mla', { c: P.name }), P.mla ? esc(P.mla) : P.mla_vacant ? esc(t('in_vacant')) : none, P.mla_party);
-    reps += row(t('ar_mp', { c: P.pc }), P.mp ? esc(P.mp) : P.mp_vacant ? esc(t('in_vacant')) : none, P.mp ? t('ar_elected', { p: P.mp_party, y: 2024 }) : '');
-    if (P.mp && sslug) recordLinks.push(link(`mp.html?state=${encodeURIComponent(sslug)}&seat=${encodeURIComponent(slugOf(P.pc))}`, t('ar_mp_record')));
+    const mlaHref = sslug && P.name ? `mla.html?state=${encodeURIComponent(sslug)}&seat=${encodeURIComponent(slugOf(P.name))}` : '';
+    const mpHref = sslug && P.pc ? `mp.html?state=${encodeURIComponent(sslug)}&seat=${encodeURIComponent(slugOf(P.pc))}` : '';
+    if (P.mla) reps += leaderCard(t('ar_mla', { c: P.name }), P.mla, P.mla_party, '', mlaHref);
+    else reps += row(t('ar_mla', { c: P.name }), P.mla_vacant ? esc(t('in_vacant')) : none);
+    if (P.mp) reps += leaderCard(t('ar_mp', { c: P.pc }), P.mp, P.mp_party, 'Elected 2024', mpHref);
+    else reps += row(t('ar_mp', { c: P.pc }), P.mp_vacant ? esc(t('in_vacant')) : none);
   } else {
     if (I.note) reps += row(t('in_mlas'), `<span class="k-area-none">${esc(t('in_seat_old'))}</span> ${link(I.mla_list, t('in_mla_list', { s: sname }))}`);
     else if (!I.seats && !I.mla_list) reps += row(t('in_mlas'), `<span class="k-area-none">${esc(t('in_no_assembly'))}</span>`);
     else if (I.seats) reps += row(t('in_mlas'), `<span class="k-area-none">${esc(t('in_no_seat_here'))}</span> ${link(I.mla_list, t('in_mla_list', { s: sname }))}`);
-    if (mp) reps += row(t('ar_mp', { c: mp.name }), mp.person ? esc(mp.person) : esc(t('in_vacant')), mp.person ? t('ar_elected', { p: mp.party, y: 2024 }) : '');
-    else if (!I.seats) reps += row(t('in_mps', { n: I.mps }), link(inIndexCache?.sources.mp || '', t('in_mp_list', { s: sname })));
+    if (mp){
+      const mpHref = sslug && mp.name ? `mp.html?state=${encodeURIComponent(sslug)}&seat=${encodeURIComponent(slugOf(mp.name))}` : '';
+      if (mp.person) reps += leaderCard(t('ar_mp', { c: mp.name }), mp.person, mp.party, 'Elected 2024', mpHref);
+      else reps += row(t('ar_mp', { c: mp.name }), esc(t('in_vacant')));
+    } else if (!I.seats) reps += row(t('in_mps', { n: I.mps }), link(inIndexCache?.sources.mp || '', t('in_mp_list', { s: sname })));
   }
-  if (sslug && (I.seats || I.mla_list || ac)) recordLinks.push(link(ac && P.name ? `mla.html?state=${encodeURIComponent(sslug)}&seat=${encodeURIComponent(slugOf(P.name))}` : `mla.html?state=${encodeURIComponent(sslug)}`, "MLA's record →"));
+  if (sslug && (I.seats || I.mla_list || ac) && !ac) recordLinks.push(link(`mla.html?state=${encodeURIComponent(sslug)}`, "All MLAs →"));
   recordLinks.push(link(`promises.html?state=${encodeURIComponent(sname)}`, 'Promises →'));
   if (recordLinks.length) reps += `<div class="k-area-row" style="display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:4px">${recordLinks.join('')}</div>`;
+  const rawCrumbs = a.level === 'state' ? [['state', S]]
+    : a.level === 'district' ? [['state', S], ['district', district]]
+    : a.level === 'ac' ? [['state', S], ['district', district], ['ac', ac]]
+    : a.level === 'town' ? [['state', S], ['district', district], ['town', town]]
+    : [['state', S], ['district', district], ['town', town], ['ward', ward]];
+  const crumbsDedup = [];
+  for (const [lvl, g] of rawCrumbs){
+    if (!g) continue;
+    const nm = String(areaName(g) || '').trim().toLowerCase();
+    if (crumbsDedup.length && crumbsDedup[crumbsDedup.length - 1].nm === nm) { crumbsDedup[crumbsDedup.length - 1] = { lvl, g, nm }; continue; }
+    crumbsDedup.push({ lvl, g, nm });
+  }
   el.innerHTML = `
     <button type="button" class="k-ward-close" data-area-close aria-label="${esc(t('sheet_close'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <div class="k-area-crumbs">${[crumb('state', S), crumb('district', district), crumb('town', town), crumb('ward', ward), crumb('ac', ac)].filter(Boolean).join('<span aria-hidden="true">›</span>')}</div>
+    <div class="k-area-crumbs">${crumbsDedup.map(c => crumb(c.lvl, c.g)).join('<span aria-hidden="true">›</span>')}</div>
     <div class="k-ward-title">${esc(areaName(f))}</div>
     <div class="k-ward-sub">${esc(sub)}</div>
     <div class="k-area-leaders">
       ${a.level === 'state' ? `<div data-in-exec-slot>${execHtml}</div>` : ''}
       ${reps}
     </div>
-    <div class="k-ward-actions">
-      <button type="button" class="k-ward-filter" data-area-share style="border-radius:999px">${esc(t('ar_share'))}</button>
+    <div class="k-ward-actions k-area-actions">
+      <button type="button" class="k-area-btn k-area-btn-secondary" data-area-share style="flex:1">${esc(t('ar_share'))}</button>
     </div>
     <details class="k-area-more">
       <summary>${esc(t('ar_more'))}</summary>
@@ -2669,7 +2762,7 @@ function renderWbCard(el){
   const roleName = r => ({ pradhan: t('ar_head_gp'), sabhapati: t('ar_head_block'), sabhadhipati: t('ar_head_district'), bdo: t('ar_bdo_short'), dm: t('ar_dm'), zp: t('ar_zp') })[r];
   el.innerHTML = `
     <button type="button" class="k-ward-close" data-area-close aria-label="${esc(t('sheet_close'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <div class="k-area-crumbs">${(town ? [crumb('district', district), crumb('town', town)] : [crumb('district', district), crumb('block', block), crumb('gp', gp)]).filter(Boolean).join('<span aria-hidden="true">›</span>')}</div>
+    <div class="k-area-crumbs">${(a.level === 'town' ? [crumb('district', district), crumb('town', town)] : a.level === 'district' ? [crumb('district', district)] : a.level === 'block' ? [crumb('district', district), crumb('block', block)] : [crumb('district', district), crumb('block', block), crumb('gp', gp)]).filter(Boolean).join('<span aria-hidden="true">›</span>')}</div>
     <div class="k-ward-title">${esc(areaName(f))}</div>
     <div class="k-ward-sub">${esc(sub)}</div>
     ${isDot(f) ? '' : inside.length ? `<div class="k-area-spark" role="img" aria-label="${esc(`${open} unresolved, ${verifying} verifying, ${fixed} fixed`)}"><i class="is-open" style="width:${(open / inside.length * 100).toFixed(1)}%"></i><i class="is-verify" style="width:${(verifying / inside.length * 100).toFixed(1)}%"></i><i class="is-fixed" style="width:${(fixed / inside.length * 100).toFixed(1)}%"></i></div><div class="k-ward-nums">
