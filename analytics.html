@@ -27,7 +27,7 @@
   .an-title{font-family:var(--serif);font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:700;color:var(--pk-text);letter-spacing:-.02em;line-height:1.05;}
   .an-title em{font-style:italic;color:var(--pk-accent);}
   .an-sub{margin-top:.8rem;color:var(--text-md);max-width:680px;line-height:1.6;}
-  .an-meta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--text-lo);}
+  .an-meta{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--text-lo);}.an-live-dot{width:7px;height:7px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.18);flex-shrink:0;}
   .an-meta a{color:var(--pk-accent);}
   .an-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.05rem;}
   .an-pill-btn{background:var(--pk-accent);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.5rem 1.05rem;font:inherit;font-size:.84rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;transition:opacity .15s,border-color .15s;}
@@ -130,7 +130,7 @@
         <a href="open-data.html" class="an-pill-btn is-sec">Open data →</a>
       </div>
     </div>
-    <div class="an-meta"><span id="an-updated">Loading…</span> · <a href="methodology.html">How it works</a></div>
+    <div class="an-meta"><span class="an-live-dot" aria-hidden="true"></span><span id="an-updated">Loading…</span> · <a href="methodology.html">How it works</a></div>
   </div>
 
   <section class="an-streak-banner" id="an-streak-banner" aria-label="Resolution streak">

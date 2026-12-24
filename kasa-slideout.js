@@ -502,3 +502,113 @@
 
   window.KasaSlideout = { open: open, close: close, routes: ROUTES };
 })();
+
+
+/* Custom floating dropdowns for #k-filter-severity & #k-filter-status (native <select> preserved & synced) */
+(function () {
+  var DOT_MAP = {
+    minor: '#d97706',
+    severe: '#b91c1c',
+    critical: '#991b1b',
+    open: '#dc2626',
+    claimed: '#7c3aed',
+    resolved: '#16a34a'
+  };
+  var CHEV = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+
+  function enhanceSelect(sel) {
+    if (!sel || sel.dataset.ddEnhanced) return;
+    sel.dataset.ddEnhanced = '1';
+
+    var wrap = document.createElement('div');
+    wrap.className = 'k-dd';
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'k-dd-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+
+    var menu = document.createElement('div');
+    menu.className = 'k-dd-menu';
+    menu.setAttribute('role', 'listbox');
+    menu.hidden = true;
+
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+    wrap.appendChild(sel);
+    sel.classList.add('k-dd-native');
+
+    function render() {
+      var cur = sel.options[sel.selectedIndex] || sel.options[0];
+      btn.innerHTML = '<span>' + (cur ? cur.textContent : '') + '</span><span class="k-dd-chev">' + CHEV + '</span>';
+      menu.innerHTML = '';
+      for (var i = 0; i < sel.options.length; i++) {
+        (function (opt) {
+          var item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'k-dd-opt';
+          item.setAttribute('role', 'option');
+          item.setAttribute('aria-selected', String(opt.value === sel.value));
+          var dot = DOT_MAP[opt.value]
+            ? '<span class="k-dd-dot" style="background:' + DOT_MAP[opt.value] + '"></span>'
+            : '';
+          var check = opt.value === sel.value ? '<span class="k-dd-check" aria-hidden="true">✓</span>' : '';
+          item.innerHTML = dot + '<span class="k-dd-label">' + opt.textContent + '</span>' + check;
+          item.addEventListener('click', function () {
+            sel.value = opt.value;
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+            close();
+            render();
+            btn.focus();
+          });
+          menu.appendChild(item);
+        })(sel.options[i]);
+      }
+    }
+
+    function open() {
+      document.querySelectorAll('.k-dd.is-open').forEach(function (el) {
+        if (el !== wrap) {
+          el.classList.remove('is-open');
+          var m = el.querySelector('.k-dd-menu');
+          var b = el.querySelector('.k-dd-btn');
+          if (m) m.hidden = true;
+          if (b) b.setAttribute('aria-expanded', 'false');
+        }
+      });
+      render();
+      wrap.classList.add('is-open');
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+    }
+
+    function close() {
+      wrap.classList.remove('is-open');
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (menu.hidden) open(); else close();
+    });
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); }
+    });
+    sel.addEventListener('change', render);
+    render();
+  }
+
+  function init() {
+    enhanceSelect(document.getElementById('k-filter-severity'));
+    enhanceSelect(document.getElementById('k-filter-status'));
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
