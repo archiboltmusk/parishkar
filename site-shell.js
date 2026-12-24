@@ -285,7 +285,7 @@
     }
   }
 
-  function renderHubsHtml() {
+  function renderHubCardsHtml(includeAllLink) {
     var cards = '<div class="ps-hub-cards">' + DRAWER_HUB_CARDS.map(function (c) {
       return '<a class="ps-hub-card" href="' + c.href + '">' +
         '<span class="ps-hub-card-icon" aria-hidden="true">' + c.icon + '</span>' +
@@ -293,6 +293,14 @@
         '<span class="ps-hub-card-sub">' + c.sub + '</span>' +
       '</a>';
     }).join('') + '</div>';
+    if (includeAllLink) {
+      cards += '<a class="k-hubs-more" href="index.html"><span>All hubs &amp; tools</span><span aria-hidden="true">→</span></a>';
+    }
+    return cards;
+  }
+
+  function renderHubsHtml() {
+    var cards = renderHubCardsHtml(false);
     var groups = DRAWER_GROUPS.map(function (g) {
       var items = g.items.map(function (it) {
         var active = it.href === path ? ' aria-current="page"' : '';
@@ -309,14 +317,14 @@
     return cards + groups;
   }
 
-  window.ParishkarHubs = { renderHtml: renderHubsHtml, cards: DRAWER_HUB_CARDS, groups: DRAWER_GROUPS, applyLang: applyShellLang };
+  window.ParishkarHubs = { renderHtml: renderHubsHtml, renderCardsHtml: renderHubCardsHtml, cards: DRAWER_HUB_CARDS, groups: DRAWER_GROUPS, applyLang: applyShellLang };
 
   function mount() {
     if (!document.body) return;
     // Map view (kasa.html) mounts the shared Parishkar Hubs content inside its left drawer instead of a top nav bar.
     var slot = document.getElementById('k-hubs-slot');
     if (document.body.hasAttribute('data-app-layout') || slot) {
-      if (slot) slot.innerHTML = renderHubsHtml();
+      if (slot) slot.innerHTML = renderHubCardsHtml(true);
       return;
     }
     document.body.classList.add('ps-mounted');
