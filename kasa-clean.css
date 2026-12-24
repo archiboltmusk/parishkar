@@ -565,6 +565,114 @@ body[data-app-layout] #k-drawer .k-footer-links {
   font-size: 11px;
 }
 
+/* Floating right-side List drawer over the live map (anchors right below Map | List toggle) */
+body[data-app-layout] .k-list {
+  position: fixed !important;
+  top: 62px !important;
+  right: 14px !important;
+  bottom: 78px !important;
+  left: auto !important;
+  width: min(392px, calc(100vw - 76px)) !important;
+  max-width: 100vw !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(17, 24, 39, 0.1) !important;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.16) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  z-index: 26 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+body[data-app-layout] .k-list[hidden] {
+  display: none !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-list {
+  background: rgba(20, 20, 24, 0.95) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5) !important;
+}
+body[data-app-layout] .k-list .k-list-head {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 3 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 12px 12px 10px !important;
+  margin: 0 !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.08) !important;
+  border-radius: 16px 16px 0 0 !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-list .k-list-head {
+  background: rgba(20, 20, 24, 0.96) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.09) !important;
+}
+body[data-app-layout] .k-list .k-list-count {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  margin-right: auto !important;
+}
+body[data-app-layout] .k-list .k-list-search {
+  order: 3 !important;
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 8px 11px !important;
+  font-size: 13px !important;
+  border-radius: 10px !important;
+}
+body[data-app-layout] .k-list .k-csv-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 5px 10px !important;
+  font-size: 11px !important;
+  border-radius: 8px !important;
+}
+body[data-app-layout] .k-list .k-filter-select {
+  padding: 5px 26px 5px 10px !important;
+  font-size: 12px !important;
+  border-radius: 8px !important;
+}
+body[data-app-layout] .k-list .k-list-items {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding: 10px 12px 14px !important;
+  margin: 0 !important;
+  max-width: none !important;
+}
+body[data-app-layout] .k-list .k-list-card,
+body[data-app-layout] .k-list .k-list-row {
+  border-radius: 12px !important;
+  padding: 10px !important;
+}
+body[data-app-layout] .k-list img {
+  background: #f3f4f6 !important;
+  object-fit: cover !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-list img {
+  background: #27272a !important;
+}
+@media (max-width: 899px) {
+  body[data-app-layout] .k-list {
+    top: auto !important;
+    left: 8px !important;
+    right: 8px !important;
+    bottom: 72px !important;
+    width: auto !important;
+    max-height: 62vh !important;
+    border-radius: 18px !important;
+  }
+}
+
 /* Re-anchored menu/info drawer (left side, matching .k-side-drawer; no right-edge drawer) */
 body[data-app-layout] .k-drawer {
   left: 48px;
