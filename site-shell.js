@@ -689,8 +689,14 @@
         activeSlug = String(localStorage.getItem('pk_active_pack_v1') || '');
       }
       if (activeSlug && activeSlug !== 'purulia' && /^[a-z0-9-]+$/.test(activeSlug)) {
+        var homeOnly = /^(?:[a-z]+-digest|jago|events)\.html(?:[?#]|$)/i;
         document.querySelectorAll('a[href]').forEach(function (a) {
           var raw = String(a.getAttribute('href') || '').trim();
+          if (homeOnly.test(raw)) {
+            a.setAttribute('hidden', '');
+            a.style.display = 'none';
+            return;
+          }
           if (!raw || /^(?:[a-z]+:|\/\/|#)/i.test(raw) || /[?&]pack=/i.test(raw)) return;
           var hi = raw.indexOf('#');
           var hash = hi >= 0 ? raw.slice(hi) : '';
