@@ -249,6 +249,18 @@
     return bdoMap;
   }
 
+  let contractorsData = null;
+  async function loadContractors() {
+    if (contractorsData) return contractorsData;
+    contractorsData = [];
+    try {
+      const json = await fetch("places/purulia_contractors.json").then((r) => r.json()).catch(() => ({}));
+      const list = Array.isArray(json.entries) ? json.entries : [];
+      contractorsData = list.filter((e) => e && e.name && e.category && e.source_url && /^https?:\/\//i.test(e.source_url));
+    } catch (_) {}
+    return contractorsData;
+  }
+
   function findBdoInText(text) {
     if (!bdoMap || !text) return null;
     const low = text.toLowerCase();
@@ -650,6 +662,33 @@
         `;
         const mountAfter = sheet.querySelector(".ku-esc-card") || sheet.querySelector(".ku-stat-strip") || bar;
         mountAfter.insertAdjacentElement("afterend", hierCard);
+      }
+
+      // Source-backed contractors card (renders only entries with verified https:// source_url)
+      const contractors = await loadContractors();
+      if (contractors.length && !sheet.querySelector(".ku-contractors-card")) {
+        const wNum = metrics.wardNum ? String(metrics.wardNum) : "";
+        const matched = contractors.filter((e) => !e.ward || String(e.ward) === wNum);
+        if (matched.length) {
+          const escC = (s) => String(s || "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+          const ctrCard = document.createElement("div");
+          ctrCard.className = "ku-contractors-card";
+          ctrCard.innerHTML = `
+            <div class="ku-ctr-kicker">Contractors</div>
+            ${matched.map((c) => `
+              <div class="ku-ctr-row">
+                <div class="ku-ctr-meta">
+                  <small>${escC(c.category)}</small>
+                  <b>${escC(c.name)}</b>
+                  ${c.note ? `<small>${escC(c.note)}</small>` : ""}
+                </div>
+                <a class="ku-ctr-src" href="${escC(c.source_url)}" target="_blank" rel="noopener">Source ↗</a>
+              </div>`).join("")}
+            <p class="ku-ctr-foot">Public tender records only.</p>
+          `;
+          const ctrAnchor = sheet.querySelector(".ku-hier-card") || sheet.querySelector(".ku-esc-card") || sheet.querySelector(".ku-stat-strip") || bar;
+          ctrAnchor.insertAdjacentElement("afterend", ctrCard);
+        }
       }
 
       // Resolution photo before/after diff check (prevents silent "fixed on paper" closures)

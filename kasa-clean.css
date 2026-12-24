@@ -5334,3 +5334,78 @@ html[data-theme="dark"] .ku-hier-links {
   color: #dc2626;
   text-decoration: none;
 }
+
+/* === Desktop Digest Height Fit + Verified Contractors Card === */
+@media (min-width: 900px) {
+  body[data-app-layout]:has(.dgs-banner:not([hidden])) .k-map-section {
+    height: calc(100dvh - 38px) !important;
+  }
+}
+
+.ku-contractors-card {
+  margin: 10px 0 12px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+html[data-theme="dark"] .ku-contractors-card {
+  background: #18181b;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.ku-ctr-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+.ku-ctr-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+}
+.ku-ctr-row + .ku-ctr-row {
+  margin-top: 8px;
+}
+html[data-theme="dark"] .ku-ctr-row {
+  background: #27272a;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.ku-ctr-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ku-ctr-meta small {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+.ku-ctr-meta b {
+  font-size: 0.86rem;
+  color: #0f172a;
+}
+html[data-theme="dark"] .ku-ctr-meta b {
+  color: #f4f4f5;
+}
+.ku-ctr-src {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #dc2626;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ku-ctr-foot {
+  margin: 10px 0 0;
+  font-size: 0.72rem;
+  color: #64748b;
+  text-align: center;
+}

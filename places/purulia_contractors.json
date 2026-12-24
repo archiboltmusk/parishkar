@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "district_slug": "purulia",
+  "verified_sources_only": true,
+  "note": "Add only publicly verified tender/work-order entries with a non-empty source_url. Entries without a source_url are never displayed.",
+  "entries": []
+}
