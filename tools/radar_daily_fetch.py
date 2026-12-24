@@ -32,6 +32,7 @@ try:
     import radar_affidavit_diff as rad
     import radar_anomaly as ra
     import radar_ingest as ri
+    import radar_official_feeds as rof
     import radar_safety as rs
     import radar_timing as rt
     import tender_parse as tp
@@ -41,6 +42,7 @@ except ImportError:
     import radar_affidavit_diff as rad
     import radar_anomaly as ra
     import radar_ingest as ri
+    import radar_official_feeds as rof
     import radar_safety as rs
     import radar_timing as rt
     import tender_parse as tp
@@ -165,6 +167,14 @@ def run_daily_pipeline(
         if report["total_screened"] > 0
         else f"Daily automated run ({fetched_at[:10]}) · 0 live sources configured yet"
     )
+    official_feeds = cfg.get("official_feeds") or []
+    if official_feeds:
+        off_res = rof.fetch_official_feeds(official_feeds, only_matched=True)
+        report["official_notices"] = off_res["notices"]
+        report["official_feed_log"] = off_res["fetch_log"]
+    else:
+        report["official_notices"] = []
+        report["official_feed_log"] = []
     report["fetch_log"] = fetch_log
     report["feed_hash"] = feed["feed_hash"]
 
