@@ -120,6 +120,14 @@
         }).catch(function () {});
       }
     }
+    var cmpOpen = e.target.closest('#mp-cmp-open');
+    if (cmpOpen && stateData && stateData.seats) {
+      e.preventDefault();
+      var keys = Object.keys(stateData.seats).sort();
+      var other = keys.filter(function (k) { return k !== activeSeatKey; })[0] || activeSeatKey;
+      renderMpCompare(stateData, activeSeatKey, other);
+      return;
+    }
     var copyBrief = e.target.closest('#mp-copy-brief');
     if (copyBrief && currentMpBrief) {
       e.preventDefault();
@@ -326,6 +334,7 @@
         : '<a class="mp-btn mp-btn-sec" href="kasa.html" target="_top">' + ICON_MAP + '<span>Report map</span></a>') +
       '</div>' +
       '<div class="mp-actions">' +
+      '<button type="button" class="mp-btn mp-btn-sec" id="mp-cmp-open"><span>Compare MP</span></button>' +
       '<button type="button" class="mp-btn mp-btn-sec" id="mp-copy-brief">' + ICON_COPY + '<span>Copy brief</span></button>' +
       '<button type="button" class="mp-btn mp-btn-sec" onclick="window.print()">' + ICON_PRINT + '<span>Print</span></button>' +
       '<a class="mp-btn mp-btn-sec" href="' + esc(rtiHref) + '">Draft RTI</a>' +
@@ -559,5 +568,74 @@
       document.getElementById(id).addEventListener('input', drawDir);
     });
     drawDir();
+  }
+
+  function renderMpCompare(d, keyA, keyB) {
+    if (!d || !d.seats) return;
+    msg.hidden = true;
+    body.hidden = false;
+    var keys = Object.keys(d.seats).sort(function (a, b) {
+      return String((d.seats[a] && d.seats[a].name) || a).localeCompare(String((d.seats[b] && d.seats[b].name) || b));
+    });
+    if (!d.seats[keyA]) keyA = keys[0];
+    if (!d.seats[keyB]) keyB = keys[1] || keys[0];
+    var opts = function (sel) {
+      return keys.map(function (k) {
+        var s = d.seats[k] || {}, m = s.mp || {};
+        return '<option value="' + esc(k) + '"' + (k === sel ? ' selected' : '') + '>' + esc(s.name || k) + ' — ' + esc(s.vacant ? 'Vacant' : (m.name || '')) + '</option>';
+      }).join('');
+    };
+    body.innerHTML = '<h1 class="mp-name" style="margin:.15rem 0 .25rem;">Compare ' + esc(d.state || '') + ' MPs</h1>' +
+      '<p class="mp-sub" style="margin:0 0 .5rem;">Side-by-side record from MPLADS, PRS Legislative Research, and MyNeta sworn affidavits.</p>' +
+      '<div class="mp-cmp-ctl">' +
+        '<select id="mp-cmp-a" aria-label="First MP">' + opts(keyA) + '</select>' +
+        '<span style="color:var(--mute);font-weight:700;font-size:.82rem;">VS</span>' +
+        '<select id="mp-cmp-b" aria-label="Second MP">' + opts(keyB) + '</select>' +
+        '<button type="button" class="mp-dir-btn" id="mp-cmp-back">Back to profile</button>' +
+      '</div>' +
+      '<div class="mp-box" id="mp-cmp-wrap"></div>';
+
+    function drawCmp() {
+      var aKey = document.getElementById('mp-cmp-a').value;
+      var bKey = document.getElementById('mp-cmp-b').value;
+      var sa = d.seats[aKey] || {}, sb = d.seats[bKey] || {};
+      var ma = sa.mp || {}, mb = sb.mp || {};
+      var fa = sa.mplads, fb = sb.mplads, pa = sa.prs, pb = sb.prs, aa = sa.affidavit, ab = sb.affidavit;
+      var pctA = (fa && fa.allocated > 0 && fa.spent != null) ? Math.round(fa.spent / fa.allocated * 100) : null;
+      var pctB = (fb && fb.allocated > 0 && fb.spent != null) ? Math.round(fb.spent / fb.allocated * 100) : null;
+      var cmpRow = function (label, va, vb, rawA, rawB, higherBetter, warnPos) {
+        var cA = '', cB = '';
+        if (warnPos) {
+          if (rawA > 0) cA = ' class="is-warn"';
+          if (rawB > 0) cB = ' class="is-warn"';
+        } else if (rawA != null && rawB != null && rawA !== rawB) {
+          if (higherBetter ? rawA > rawB : rawA < rawB) cA = ' class="is-win"';
+          else cB = ' class="is-win"';
+        }
+        return '<tr><td>' + esc(label) + '</td><td' + cA + '>' + va + '</td><td' + cB + '>' + vb + '</td></tr>';
+      };
+      var rows = [
+        cmpRow('Party', esc(ma.party || NR), esc(mb.party || NR), null, null, true, false),
+        cmpRow('MPLADS allocated', fa ? inr(fa.allocated) : NR, fb ? inr(fb.allocated) : NR, null, null, true, false),
+        cmpRow('MPLADS spent %', pctA != null ? pctA + '%' : NR, pctB != null ? pctB + '%' : NR, pctA, pctB, true, false),
+        cmpRow('Works completed', fa && fa.worksCompleted != null ? fa.worksCompleted : NR, fb && fb.worksCompleted != null ? fb.worksCompleted : NR, fa && fa.worksCompleted, fb && fb.worksCompleted, true, false),
+        cmpRow('LS attendance', pa && pa.attendance != null ? Math.round(pa.attendance) + '%' : NR, pb && pb.attendance != null ? Math.round(pb.attendance) + '%' : NR, pa && pa.attendance, pb && pb.attendance, true, false),
+        cmpRow('Debates', pa ? num(pa.debates) : NR, pb ? num(pb.debates) : NR, pa && pa.debates, pb && pb.debates, true, false),
+        cmpRow('Questions', pa ? num(pa.questions) : NR, pb ? num(pb.questions) : NR, pa && pa.questions, pb && pb.questions, true, false),
+        cmpRow('Private bills', pa ? num(pa.bills) : NR, pb ? num(pb.bills) : NR, pa && pa.bills, pb && pb.bills, true, false),
+        cmpRow('Declared assets', aa ? inr(aa.assets) : NR, ab ? inr(ab.assets) : NR, null, null, true, false),
+        cmpRow('Liabilities', aa ? inr(aa.liab) : NR, ab ? inr(ab.liab) : NR, null, null, false, false),
+        cmpRow('Pending cases', aa ? num(aa.cases) : NR, ab ? num(ab.cases) : NR, aa && aa.cases, ab && ab.cases, false, true)
+      ].join('');
+      document.getElementById('mp-cmp-wrap').innerHTML =
+        '<table class="mp-cmp-tbl"><thead><tr><th>Metric</th><th>' + esc(sa.name || aKey) + '<br><span style="font-weight:500;color:var(--mute);">' + esc(sa.vacant ? 'Vacant' : (ma.name || '')) + '</span></th>' +
+        '<th>' + esc(sb.name || bKey) + '<br><span style="font-weight:500;color:var(--mute);">' + esc(sb.vacant ? 'Vacant' : (mb.name || '')) + '</span></th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+    document.getElementById('mp-cmp-a').onchange = drawCmp;
+    document.getElementById('mp-cmp-b').onchange = drawCmp;
+    document.getElementById('mp-cmp-back').onclick = function () {
+      render(d, d.seats[activeSeatKey]);
+    };
+    drawCmp();
   }
 })();
