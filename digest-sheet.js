@@ -19,7 +19,7 @@
       count: '<b>{n}</b> {people} already subscribe',
       email: 'Your email', name: 'Name', optional: '(optional)', email_ph: 'you@example.com', name_ph: 'What should we call you?',
       btn: 'Subscribe', busy: 'Subscribing…', foot: 'We send one email a week. Unsubscribe anytime with one click.',
-      done: "You're in!", done_sub: 'The next digest arrives on Monday.', fail: 'Could not subscribe. Please try again.',
+      done: "You're in!", done_sub: 'The next digest arrives on Monday.', fail: 'Could not subscribe — please check your connection or ad-blocker and try again.',
     },
     bn: {
       banner: 'সোমবারের ডাইজেস্টে <b>{n} জন {people}</b>-এর সঙ্গে যোগ দিন', banner0: 'ইমেলে <b>সোমবারের ডাইজেস্ট</b> পান',

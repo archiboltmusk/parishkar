@@ -14,6 +14,7 @@
     seasonal_anchors: []
   };
   let bdoMap = null;
+  let dmInfo = null;
   let activePack = DEFAULT_PACK;
 
   // --- Pure safety helpers (exposed as KasaSafety for tests & reuse) ---
@@ -239,7 +240,9 @@
         fetch("places/wb_officials.json").then((r) => r.json()).catch(() => ({})),
         fetch("places/purulia_bdo_extra.json").then((r) => r.json()).catch(() => ({}))
       ]);
-      const base = (off.districts && off.districts.purulia && off.districts.purulia.bdo) || {};
+      const pur = (off.districts && off.districts.purulia) || {};
+      dmInfo = pur.dm && pur.dm.name ? pur.dm : null;
+      const base = pur.bdo || {};
       const ext = (extra && extra.bdo) || {};
       bdoMap = { ...ext, ...base };
     } catch (_) {}
@@ -604,6 +607,49 @@
         `;
         const anchorEl = sheet.querySelector(".ku-stat-strip") || bar;
         anchorEl.insertAdjacentElement("afterend", escCard);
+      }
+
+      // Visual "Know Your Ward / Block" escalation ladder (verified places/wb_officials.json only)
+      if ((dmInfo || bdo) && !sheet.querySelector(".ku-hier-card")) {
+        const esc = (s) => String(s || "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+        const wardBadge = metrics.wardNum ? `Ward #${esc(metrics.wardNum)}` : (bdo && bdo.block ? `${esc(bdo.block)} Block` : "Purulia District");
+        const dmHtml = dmInfo ? `
+          <div class="ku-hier-node">
+            <span class="ku-hier-tag">DM</span>
+            <div class="ku-hier-info">
+              <b>${esc(dmInfo.role || "District Magistrate")}</b>
+              <span>${esc(dmInfo.name)}</span>
+              <div class="ku-hier-contact">
+                ${dmInfo.phone ? `<a href="tel:${esc(dmInfo.phone)}">${esc(dmInfo.phone)}</a>` : ""}
+                ${dmInfo.email ? `<a href="mailto:${esc(dmInfo.email)}">Email</a>` : ""}
+              </div>
+            </div>
+          </div>` : "";
+        const bdoHtml = (bdo && bdo.phone) ? `
+          <div class="ku-hier-line" aria-hidden="true"></div>
+          <div class="ku-hier-node is-primary">
+            <span class="ku-hier-tag is-red">BDO</span>
+            <div class="ku-hier-info">
+              <b>Block Development Officer · Start here</b>
+              <span>${esc(bdo.block)}</span>
+              <div class="ku-hier-contact">
+                <a href="tel:${esc(bdo.phone)}">${esc(bdo.phone)}</a>
+              </div>
+            </div>
+          </div>` : "";
+        const hierCard = document.createElement("div");
+        hierCard.className = "ku-hier-card";
+        hierCard.innerHTML = `
+          <div class="ku-hier-kicker">Know your escalation chain</div>
+          <div class="ku-hier-pill">${wardBadge}</div>
+          <div class="ku-hier-tree">${dmHtml}${bdoHtml}</div>
+          <div class="ku-hier-links">
+            <a href="offices.html">All offices →</a>
+            <a href="mp.html">MP &amp; MLA records →</a>
+          </div>
+        `;
+        const mountAfter = sheet.querySelector(".ku-esc-card") || sheet.querySelector(".ku-stat-strip") || bar;
+        mountAfter.insertAdjacentElement("afterend", hierCard);
       }
 
       // Resolution photo before/after diff check (prevents silent "fixed on paper" closures)

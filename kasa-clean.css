@@ -5181,3 +5181,156 @@ html[data-theme="dark"] .ku-letter-row {
   font-size: 1.2rem;
   color: #94a3b8;
 }
+
+/* === Desktop Digest Banner Alignment + Visual Escalation Tree === */
+@media (min-width: 900px) {
+  body[data-app-layout] .dgs-banner {
+    margin-left: 56px !important;
+    width: calc(100% - 56px) !important;
+    box-sizing: border-box !important;
+    padding: 8px 14px 8px 16px !important;
+    font-size: 0.88rem !important;
+    background: #fef2f2 !important;
+    border-bottom: 1px solid #fee2e2 !important;
+  }
+  html[data-theme="dark"] body[data-app-layout] .dgs-banner {
+    background: rgba(220, 38, 38, 0.14) !important;
+    border-bottom-color: rgba(220, 38, 38, 0.28) !important;
+  }
+  body[data-app-layout] .dgs-banner-open {
+    color: #dc2626 !important;
+  }
+  html[data-theme="dark"] body[data-app-layout] .dgs-banner-open {
+    color: #fca5a5 !important;
+  }
+}
+
+.ku-hier-card {
+  margin: 10px 0 12px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+html[data-theme="dark"] .ku-hier-card {
+  background: #18181b;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.ku-hier-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+.ku-hier-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+html[data-theme="dark"] .ku-hier-pill {
+  background: rgba(220, 38, 38, 0.18);
+  color: #f87171;
+}
+.ku-hier-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+.ku-hier-node {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+}
+html[data-theme="dark"] .ku-hier-node {
+  background: #27272a;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.ku-hier-node.is-primary {
+  border-color: rgba(220, 38, 38, 0.25);
+  background: #fffafa;
+}
+html[data-theme="dark"] .ku-hier-node.is-primary {
+  background: rgba(220, 38, 38, 0.1);
+}
+.ku-hier-line {
+  width: 2px;
+  height: 14px;
+  background: #cbd5e1;
+  margin-left: 26px;
+}
+.ku-hier-tag {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ku-hier-tag.is-red {
+  background: #dc2626;
+  color: #ffffff;
+}
+.ku-hier-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ku-hier-info b {
+  font-size: 0.84rem;
+  color: #0f172a;
+}
+html[data-theme="dark"] .ku-hier-info b {
+  color: #f4f4f5;
+}
+.ku-hier-info > span {
+  font-size: 0.76rem;
+  color: #64748b;
+}
+.ku-hier-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 3px;
+}
+.ku-hier-contact a {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #15803d;
+  text-decoration: none;
+}
+.ku-hier-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eef2f6;
+}
+html[data-theme="dark"] .ku-hier-links {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+.ku-hier-links a {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #dc2626;
+  text-decoration: none;
+}
