@@ -3998,7 +3998,7 @@ function renderSheet(){
       <div class="nk-overdue-title">${days} days open</div>
       <p class="nk-overdue-sub">It’s past its ${r.slaDays}-day target. Posting it publicly puts it in front of officials and your neighbours.</p>
       <div class="nk-overdue-btns">
-        <a class="nk-btn-x" href="https://x.com/intent/tweet?text=${encodeURIComponent(`${place} (${placeLabel(r)}) — open for ${days} days on ${brandName(r)}. ${location.origin}${location.pathname}?report=${r.id}`)}" target="_blank" rel="noopener">𝕏 Post on X</a>
+        <a class="nk-btn-x" href="https://x.com/intent/tweet?text=${encodeURIComponent((() => { const cat = (t('cat_' + r.category) || 'Civic issue').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim(); const saw = peopleSaw(r); const tag = r.area === 'place' && r.state && !/west bengal/i.test(r.state) ? '#WestBengal' : '#Purulia #WestBengal'; return `${days} days open: ${cat} — ${place} (${placeLabel(r)}).\n${saw > 1 ? `Seen by ${saw} residents. ` : ''}Still unresolved. ${tag}\n${location.origin}${location.pathname}?report=${r.id}`; })())}" target="_blank" rel="noopener">𝕏 Post on X</a>
         <a class="nk-btn-esc" href="${r.ward ? `ward.html?ward=${encodeURIComponent(r.ward)}` : 'escalate.html'}">↗ Escalate</a>
       </div>
       ${r.area === 'place' && r.state && !/west bengal/i.test(r.state)
@@ -4868,7 +4868,7 @@ function openContact(spec){
   const wa = town ? `https://wa.me/${MUNICIPALITY_PHONE}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
   const mailSubj = ['Parishkar Bengal', roleLabelEn || null, t('cat_' + r.category), 'Ward ' + (r.ward ?? '?')].filter(Boolean).join(' — ');
   const mail = town ? `mailto:${MUNICIPALITY_EMAIL}?subject=${encodeURIComponent(mailSubj)}&body=${encodeURIComponent(msg)}` : null;
-  const tweet = (handle) => `https://twitter.com/intent/tweet?text=${encodeURIComponent((handle ? '@' + handle + ' ' : '') + msg.split('\n').slice(0, 4).join('\n') + '\n' + reportLink(r.id))}`;
+  const tweet = (handle) => `https://x.com/intent/tweet?text=${encodeURIComponent((handle ? '@' + handle + ' ' : '') + msg.split('\n').slice(0, 4).join('\n') + '\n' + reportLink(r.id))}`;
 
   let title, sub, tierHtml = '', officialHtml = '', dutyHtml = '', escalateHtml = '', actions = [];
   if (kind === 'role'){
