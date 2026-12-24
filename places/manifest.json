@@ -4,7 +4,7 @@
   "generated": "2026-12-24",
   "datasetCount": 18,
   "totalRecords": 1656,
-  "totalBytes": 1125747,
+  "totalBytes": 1125926,
   "datasets": [
     {
       "name": "godseye.json",
@@ -130,8 +130,8 @@
       "name": "wb_sector_officials.json",
       "url": "places/wb_sector_officials.json",
       "records": 23,
-      "bytes": 237982,
-      "sha256": "e5f903bec06ff9b56cdb4bfa78171cb9a3c4758fd0aaeb69bdce0047a61147d3",
+      "bytes": 238161,
+      "sha256": "9b19f0b45e41b8a0af5dc80f924c338953596e1215aef38556873e4b8c90b52a",
       "updated": "2026-12-24"
     },
     {

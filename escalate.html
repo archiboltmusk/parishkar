@@ -47,6 +47,20 @@
     <a class="legal-action-pill" href="helplines.html">Helplines →</a>
   </nav>
 
+  <section id="esc-case-banner" class="legal-callout" hidden aria-label="Active case being escalated" style="margin:1rem 0 1.4rem;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem 1rem;">
+      <div>
+        <strong id="esc-case-title" style="display:block;font-size:.98rem;">Escalating Case</strong>
+        <span id="esc-case-sub" style="display:block;font-size:.86rem;color:var(--text-md);margin-top:.15rem;">Include this case ID and public evidence link in your letter, RTI, or CPGRAMS filing.</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:.45rem;">
+        <a id="esc-case-back" class="legal-action-pill" href="case.html">← Back to case file</a>
+        <a id="esc-case-map" class="legal-action-pill" href="kasa.html">Log official docket →</a>
+        <button id="esc-case-copy" type="button" class="legal-action-pill" style="cursor:pointer;">Copy case link</button>
+      </div>
+    </div>
+  </section>
+
   <div class="legal-body">
   <h2>Before you escalate</h2>
   <ul>
@@ -141,6 +155,32 @@
 
 </main>
 
+<script>
+  (function () {
+    const raw = new URLSearchParams(location.search).get('case') || '';
+    if (!/^[0-9a-f-]{1,64}$/i.test(raw)) return;
+    const banner = document.getElementById('esc-case-banner');
+    if (!banner) return;
+    const shortId = raw.split('-')[0];
+    const caseUrl = new URL('case.html?id=' + encodeURIComponent(raw), location.href).href;
+    document.getElementById('esc-case-title').textContent = 'Escalating Case #' + shortId;
+    document.getElementById('esc-case-back').href = 'case.html?id=' + encodeURIComponent(raw);
+    document.getElementById('esc-case-map').href = 'kasa.html?report=' + encodeURIComponent(raw);
+    const copyBtn = document.getElementById('esc-case-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(caseUrl).then(() => {
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = 'Copied ✓';
+            setTimeout(() => { copyBtn.textContent = orig; }, 1600);
+          }).catch(() => {});
+        }
+      });
+    }
+    banner.hidden = false;
+  })();
+</script>
   <script src="site-shell.js" defer></script>
 </body>
 </html>
