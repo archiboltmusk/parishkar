@@ -198,6 +198,18 @@
           "office": "Dooars Kanya, Room No. 501, Alipurduar - 736121",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
+      ],
+      "education": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "di_secondary",
+          "designation": "District Inspector of Schools (Secondary Education), Alipurduar",
+          "scope": "district",
+          "email": "dissealipurduar@gmail.com",
+          "office": "P.O. Alipurduar Court, Dist. Alipurduar - 736122",
+          "sourceUrl": "https://alipurduar.gov.in/school-education-department/"
+        }
       ]
     },
     "bankura": {
@@ -408,6 +420,19 @@
           "email": "rgro.coochbehar@wbsedcl.in",
           "office": "N.N. Road by Lane, opposite to N.N. Park, Cooch Behar - 736101",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+        }
+      ],
+      "education": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "di_secondary",
+          "designation": "District Inspector of Schools (Secondary Education), Cooch Behar",
+          "scope": "district",
+          "phone": "03582-227766",
+          "email": "rmsacoob@gmail.com",
+          "office": "Sagar Dighi Square, P.O. & Dist. Cooch Behar - 736101",
+          "sourceUrl": "https://coochbehar.gov.in/di-se/"
         }
       ]
     },
@@ -782,6 +807,36 @@
           "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "03221-259717"
+        },
+        {
+          "name": "Sri Lakshmana Perumal R.",
+          "job": "adm_lr",
+          "designation": "Addl. District Magistrate (LR), Jhargram",
+          "cadre": "IAS",
+          "scope": "district",
+          "phone": "03221-259717",
+          "verifiedDate": "2026-12-18",
+          "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/"
+        },
+        {
+          "name": "Sri Dhruba Chandra Biswas",
+          "job": "dy_dllro",
+          "designation": "Dy. DL&LRO, Jhargram",
+          "cadre": "WBCS (Exe.)",
+          "scope": "district",
+          "phone": "9732687292",
+          "verifiedDate": "2026-12-18",
+          "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/page/2/"
+        },
+        {
+          "name": "Sri Khokan Barman",
+          "job": "slao",
+          "designation": "Special Land Acquisition Officer, Jhargram",
+          "cadre": "WBCS (Exe.)",
+          "scope": "district",
+          "phone": "9332789489",
+          "verifiedDate": "2026-12-18",
+          "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/page/2/"
         }
       ],
       "power": [
@@ -823,6 +878,26 @@
           "phone": "9051207442",
           "verifiedDate": "2026-12-18",
           "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/page/4/"
+        },
+        {
+          "name": "Sri Shibashish Sarkar",
+          "job": "po_dwo",
+          "designation": "P.O.-cum-DWO, BCW & TD, Jhargram",
+          "cadre": "WBCS (Exe.)",
+          "scope": "district",
+          "phone": "7719364413",
+          "verifiedDate": "2026-12-18",
+          "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/"
+        },
+        {
+          "name": "Sri Satadal Dutta",
+          "job": "doma",
+          "designation": "District Officer Minority Affairs, Jhargram",
+          "cadre": "WBCS (Exe.)",
+          "scope": "district",
+          "phone": "7719364418",
+          "verifiedDate": "2026-12-18",
+          "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/page/2/"
         }
       ],
       "police": [
@@ -1835,19 +1910,19 @@
   "summary": {
     "districts_covered": 23,
     "districts_total": 23,
-    "district_desks_total": 146,
-    "district_desks_named": 125,
+    "district_desks_total": 153,
+    "district_desks_named": 130,
     "state_heads_total": 7,
     "by_sector": {
-      "education": 4,
+      "education": 6,
       "forests": 4,
       "health": 48,
-      "land_revenue": 18,
+      "land_revenue": 21,
       "police": 24,
       "power": 23,
       "roads_pwd": 10,
       "water_phe": 5,
-      "welfare_food": 10
+      "welfare_food": 12
     }
   }
 }
