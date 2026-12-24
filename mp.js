@@ -440,11 +440,53 @@
     briefLines.push(location.href.split('#')[0]);
     currentMpBrief = briefLines.join('\n');
 
-    h += '<div class="mp-h">Accountability &amp; reply status</div><div class="mp-box">' +
-      '<p class="mp-text" style="margin:0;">Promises, resident questions, and official replies from this MP are not on record yet. Use the links below to track or request a sourced update.</p>' +
+    var termStart = new Date(((p && p.from) || '2024-06-24') + 'T00:00:00');
+    var termEnd = new Date(termStart.getTime());
+    termEnd.setFullYear(termEnd.getFullYear() + 5);
+    var nowMs = Date.now();
+    var termDaysTotal = Math.max(1, Math.round((termEnd.getTime() - termStart.getTime()) / 86400000));
+    var termDaysElapsed = Math.max(0, Math.min(termDaysTotal, Math.round((nowMs - termStart.getTime()) / 86400000)));
+    var termPct = Math.round(termDaysElapsed / termDaysTotal * 100);
+    var termYearsElapsed = (termDaysElapsed / 365.25).toFixed(1);
+    var termYearsLeft = Math.max(0, (termDaysTotal - termDaysElapsed) / 365.25).toFixed(1);
+    var mtSpentPct = (m && m.allocated > 0 && m.spent != null) ? Math.min(100, Math.round(m.spent / m.allocated * 100)) : null;
+    var mtRecPct = (m && m.allocated > 0 && m.recommended != null) ? Math.min(100, Math.round(m.recommended / m.allocated * 100)) : null;
+    var mtNat = (p && p.avg && p.avg.national) || {};
+    var mtState = (p && p.avg && p.avg.state) || {};
+    var cmpLabel = function (val, ref, refName) {
+      if (val == null || ref == null) return '';
+      var diff = Number(val) - Number(ref);
+      if (Math.abs(diff) < 0.05) return 'Matches ' + refName + ' avg (' + ref + ')';
+      return (diff > 0 ? 'Above ' : 'Below ') + refName + ' avg (' + ref + ')';
+    };
+    var attCmp = p ? (cmpLabel(p.attendance, mtNat.attendance, 'India') || cmpLabel(p.attendance, mtState.attendance, 'state')) : '';
+    var qCmp = p ? (cmpLabel(p.questions, mtNat.questions, 'India') || cmpLabel(p.questions, mtState.questions, 'state')) : '';
+    var dCmp = p ? (cmpLabel(p.debates, mtNat.debates, 'India') || cmpLabel(p.debates, mtState.debates, 'state')) : '';
+    var cards = [];
+    cards.push('<div class="mp-midterm-card"><small>18th LS term elapsed</small><b>' + termPct + '%</b><span>' + termYearsElapsed + ' yrs in · ' + termYearsLeft + ' yrs left</span></div>');
+    if (mtSpentPct != null) {
+      var paceGap = mtSpentPct - termPct;
+      cards.push('<div class="mp-midterm-card' + (paceGap < -15 ? ' is-warn' : paceGap >= 0 ? ' is-ok' : '') + '"><small>MPLADS vs. term</small><b>' + mtSpentPct + '% spent</b><span>' + (mtRecPct != null ? mtRecPct + '% recommended · ' : '') + (paceGap < 0 ? Math.abs(paceGap) + ' pts behind clock' : paceGap > 0 ? paceGap + ' pts ahead of clock' : 'On pace') + '</span></div>');
+    } else {
+      cards.push('<div class="mp-midterm-card"><small>MPLADS vs. term</small><b>No data</b><span>Fund figures not on record yet</span></div>');
+    }
+    if (p && p.attendance != null) {
+      cards.push('<div class="mp-midterm-card' + (mtNat.attendance != null && p.attendance < mtNat.attendance ? ' is-warn' : mtNat.attendance != null ? ' is-ok' : '') + '"><small>Attendance</small><b>' + Math.round(p.attendance) + '%</b><span>' + esc(attCmp || 'PRS record') + '</span></div>');
+    }
+    if (p && (p.questions != null || p.debates != null)) {
+      cards.push('<div class="mp-midterm-card"><small>House interventions</small><b>' + num(p.questions) + ' Q · ' + num(p.debates) + ' D</b><span>' + esc([qCmp, dCmp].filter(Boolean).join(' · ') || 'PRS record') + '</span></div>');
+    }
+
+    h += '<div class="mp-h">Mid-term accountability scorecard</div><div class="mp-box">' +
+      '<div class="mp-midterm-grid">' + cards.join('') + '</div>' +
+      (mtSpentPct != null
+        ? '<div class="mp-term-track" aria-label="Term elapsed vs MPLADS spent"><div class="mp-term-fill" style="width:' + termPct + '%"></div><div class="mp-term-spent" style="width:' + mtSpentPct + '%"></div></div>' +
+          '<p class="mp-term-note">Red bar: MPLADS spent (' + mtSpentPct + '%). Dark bar: 18th Lok Sabha term elapsed (' + termPct + '%). Figures from official MPLADS &amp; PRS records; missing items are shown as not on record.</p>'
+        : '<p class="mp-term-note">Compares official MPLADS &amp; PRS outputs against elapsed 18th Lok Sabha term time (' + termPct + '%).</p>') +
+      '<p class="mp-text" style="margin:.45rem 0 0;">Promises, resident questions, and official replies from this MP are not on record yet. India currently has no constitutional Right to Recall for MPs or MLAs, so mid-term accountability relies on public records, promise tracking, and RTI filings.</p>' +
       '<div class="mp-status-links">' +
         '<a href="' + esc(rtiHref) + '">Draft RTI →</a>' +
-        '<a href="promises.html">Promise tracker →</a>' +
+        '<a href="promises.html?who=' + encodeURIComponent(mp.name || '') + '">Promise tracker →</a>' +
         '<a href="escalate.html">Escalate / right to reply →</a>' +
       '</div></div>';
     h += '</div>';
