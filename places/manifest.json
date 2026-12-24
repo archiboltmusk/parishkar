@@ -2,9 +2,9 @@
   "schema": "parishkar-open-data-manifest/v1",
   "license": "CC BY 4.0",
   "generated": "2026-12-24",
-  "datasetCount": 95,
-  "totalRecords": 22819,
-  "totalBytes": 22653686,
+  "datasetCount": 96,
+  "totalRecords": 22840,
+  "totalBytes": 22664780,
   "datasets": [
     {
       "name": "bengaluru_gba_2025.json",
@@ -68,6 +68,14 @@
       "records": 12,
       "bytes": 4106,
       "sha256": "cc82103418ff7bb48674a1ba53c77a8dbba1dd6402f36611856ef94241980362",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "in/tenure_ledger.json",
+      "url": "places/in/tenure_ledger.json",
+      "records": 21,
+      "bytes": 11094,
+      "sha256": "6344b4c840ccf1353516a8bdccbe9155504f8bbc3d17b3ae9eca2e0fedd5fa9f",
       "updated": "2026-12-24"
     },
     {
