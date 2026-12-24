@@ -612,3 +612,124 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+(function () {
+  var PRIMARY = { '': 1, garbage: 1, drain: 1, road: 1, streetlight: 1, water: 1 };
+  var showMore = false;
+
+  function cleanLabel(txt) {
+    return (txt || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function initFilterPopover() {
+    var catSel = document.getElementById('k-filter-category');
+    var chipBox = document.getElementById('k-cat-chips');
+    var resetBtn = document.getElementById('k-filter-reset');
+    var closeBtn = document.getElementById('k-filter-close');
+    var toggleBtn = document.getElementById('k-filter-toggle');
+    var topbar = document.querySelector('.k-map-topbar');
+    var sevSel = document.getElementById('k-filter-severity');
+    var stSel = document.getElementById('k-filter-status');
+    var wardInp = document.getElementById('k-search-ward');
+    var layerSel = document.getElementById('k-layer-select');
+
+    function updateReset() {
+      if (!resetBtn) return;
+      var active = !!(
+        (catSel && catSel.value) ||
+        (sevSel && sevSel.value) ||
+        (stSel && stSel.value) ||
+        (wardInp && wardInp.value) ||
+        (layerSel && layerSel.value && layerSel.value !== 'reports')
+      );
+      resetBtn.hidden = !active;
+    }
+
+    function renderChips() {
+      if (!catSel || !chipBox) return;
+      var opts = Array.prototype.slice.call(catSel.options);
+      if (!opts.length) return;
+      var hasActiveHidden = false;
+      var hiddenCount = 0;
+      opts.forEach(function (o) {
+        if (!PRIMARY[o.value]) {
+          hiddenCount++;
+          if (o.value === catSel.value) hasActiveHidden = true;
+        }
+      });
+      var expanded = showMore || hasActiveHidden;
+      chipBox.innerHTML = '';
+      opts.forEach(function (o) {
+        var isPrimary = !!PRIMARY[o.value];
+        if (!isPrimary && !expanded) return;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'k-chip' + (o.value === catSel.value ? ' is-active' : '');
+        b.textContent = o.value === '' ? 'All' : cleanLabel(o.textContent);
+        b.setAttribute('aria-pressed', o.value === catSel.value ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          if (catSel.value === o.value) return;
+          catSel.value = o.value;
+          catSel.dispatchEvent(new Event('change', { bubbles: true }));
+          renderChips();
+          updateReset();
+        });
+        chipBox.appendChild(b);
+      });
+      if (hiddenCount > 0) {
+        var more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'k-chip k-chip-more';
+        more.textContent = expanded ? 'Less' : 'More (' + hiddenCount + ')';
+        more.addEventListener('click', function () {
+          showMore = !showMore;
+          renderChips();
+        });
+        chipBox.appendChild(more);
+      }
+      updateReset();
+    }
+
+    if (closeBtn && topbar) {
+      closeBtn.addEventListener('click', function () {
+        topbar.classList.remove('k-filters-open');
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        [catSel, sevSel, stSel].forEach(function (el) {
+          if (el && el.value) {
+            el.value = '';
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        });
+        if (wardInp && wardInp.value) {
+          wardInp.value = '';
+          wardInp.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        if (layerSel && layerSel.value !== 'reports') {
+          layerSel.value = 'reports';
+          layerSel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        renderChips();
+        updateReset();
+      });
+    }
+
+    [catSel, sevSel, stSel, layerSel].forEach(function (el) {
+      if (el) el.addEventListener('change', function () { renderChips(); updateReset(); });
+    });
+    if (wardInp) wardInp.addEventListener('input', updateReset);
+
+    if (catSel && window.MutationObserver) {
+      new MutationObserver(renderChips).observe(catSel, { childList: true });
+    }
+    renderChips();
+    updateReset();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFilterPopover);
+  else initFilterPopover();
+})();

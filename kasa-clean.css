@@ -3837,3 +3837,178 @@ body[data-app-layout] #k-drawer .k-drawer-version {
     gap: 0 !important;
   }
 }
+
+/* --- Simplified resident-first Filters popover (chips + collapsible Advanced map layers) --- */
+body[data-app-layout] .k-fb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+html[data-theme="dark"] body[data-app-layout] .k-fb-head {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+body[data-app-layout] .k-fb-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #111827;
+}
+html[data-theme="dark"] body[data-app-layout] .k-fb-title {
+  color: #f4f4f5;
+}
+body[data-app-layout] .k-fb-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+body[data-app-layout] .k-fb-reset {
+  border: 0;
+  background: transparent;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+body[data-app-layout] .k-fb-reset:hover {
+  background: #fef2f2;
+}
+html[data-theme="dark"] body[data-app-layout] .k-fb-reset {
+  color: #f87171;
+}
+html[data-theme="dark"] body[data-app-layout] .k-fb-reset:hover {
+  background: rgba(220, 38, 38, 0.16);
+}
+body[data-app-layout] .k-fb-close {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #6b7280;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+body[data-app-layout] .k-fb-close:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+html[data-theme="dark"] body[data-app-layout] .k-fb-close {
+  color: #a1a1aa;
+}
+html[data-theme="dark"] body[data-app-layout] .k-fb-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f4f4f5;
+}
+body[data-app-layout] .k-fb-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 2px;
+}
+body[data-app-layout] .k-fb-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+html[data-theme="dark"] body[data-app-layout] .k-fb-label {
+  color: #a1a1aa;
+}
+body[data-app-layout] .k-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+body[data-app-layout] .k-chip {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #f8fafc;
+  color: #374151;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.13s ease, border-color 0.13s ease, color 0.13s ease;
+}
+body[data-app-layout] .k-chip:hover {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.24);
+  color: #111827;
+}
+body[data-app-layout] .k-chip.is-active {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+  font-weight: 600;
+}
+body[data-app-layout] .k-chip-more {
+  background: transparent;
+  border-style: dashed;
+  color: #6b7280;
+}
+html[data-theme="dark"] body[data-app-layout] .k-chip {
+  background: #27272a;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e4e4e7;
+}
+html[data-theme="dark"] body[data-app-layout] .k-chip:hover {
+  background: #3f3f46;
+}
+html[data-theme="dark"] body[data-app-layout] .k-chip.is-active {
+  background: rgba(220, 38, 38, 0.2);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #f87171;
+}
+body[data-app-layout] .k-filter-adv {
+  border-top: 1px solid rgba(15, 23, 42, 0.07);
+  padding-top: 8px;
+}
+html[data-theme="dark"] body[data-app-layout] .k-filter-adv {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+body[data-app-layout] .k-filter-adv-sum {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 0;
+  user-select: none;
+}
+body[data-app-layout] .k-filter-adv-sum::-webkit-details-marker {
+  display: none;
+}
+body[data-app-layout] .k-filter-adv-sum::after {
+  content: "▸";
+  font-size: 11px;
+  transition: transform 0.15s ease;
+}
+body[data-app-layout] .k-filter-adv[open] .k-filter-adv-sum::after {
+  transform: rotate(90deg);
+}
+body[data-app-layout] .k-filter-adv-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+body[data-app-layout] .k-filter-adv-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+body[data-app-layout] .k-filter-adv-btns .k-filter-select {
+  text-align: center !important;
+  font-size: 12px !important;
+  padding: 0 8px !important;
+  height: 36px !important;
+}

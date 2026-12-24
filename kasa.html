@@ -54,7 +54,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
 <link rel="stylesheet" href="nav-minimal.css">
 <link rel="stylesheet" href="liquid-glass.css">
 <link rel="stylesheet" href="kasa-upgrades.css">
-<link rel="stylesheet" href="kasa-clean.css?v=494">
+<link rel="stylesheet" href="kasa-clean.css?v=495">
 <script defer src="liquid-glass.js"></script>
 <script defer src="kasa-upgrades.js"></script>
 <script defer src="digest-sheet.js"></script>
@@ -175,21 +175,39 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
     <button type="button" class="k-nearby-btn" id="k-nearby-btn" aria-pressed="false" data-i18n="nearby_btn">Near me</button>
     <a class="k-nearby-btn k-track-shortcut" href="case.html" aria-label="Track a case by ID">Track ID</a>
     <div class="k-filter-bar" id="k-filter-bar">
-      <button type="button" class="k-filter-select" data-intelligence="satellite">Satellite imagery</button>
-      <button type="button" class="k-filter-select" data-intelligence="layers">Data &amp; evidence</button>
-      <select id="k-filter-category" class="k-filter-select" aria-label="Issue type"></select>
-      <select id="k-layer-select" class="k-filter-select" aria-label="Map layer">
-        <option value="reports">Reports</option>
-        <option value="demands">Demands to leaders</option>
-        <option value="schools">Schools: checked by residents</option>
-        <option value="nirmalya">Saheb Bandh: Nirmalya collection points</option>
-        <option value="money-selfPaid">Money: own taxes as % of spending</option>
-        <option value="money-unspent">Money: budget left unspent</option>
-        <option value="money-ucs">Money: grants with no proof of use</option>
-        <option value="money-mplads">Money: MP fund spent (Lok Sabha)</option>
-        <option value="money-seats">Money: MP fund by seat (West Bengal)</option>
-      </select>
-      <input type="number" id="k-search-ward" class="k-filter-select k-filter-ward" placeholder="Ward #" min="1" inputmode="numeric" aria-label="Ward number">
+      <div class="k-fb-head">
+        <span class="k-fb-title">Filters</span>
+        <div class="k-fb-actions">
+          <button type="button" class="k-fb-reset" id="k-filter-reset" hidden>Reset</button>
+          <button type="button" class="k-fb-close" id="k-filter-close" aria-label="Close filters"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+      </div>
+      <div class="k-fb-sec">
+        <span class="k-fb-label">Issue type</span>
+        <div class="k-chip-row" id="k-cat-chips" role="group" aria-label="Issue type"></div>
+        <select id="k-filter-category" class="k-filter-select k-dd-native" aria-label="Issue type"></select>
+      </div>
+      <details class="k-filter-adv">
+        <summary class="k-filter-adv-sum">Advanced map layers</summary>
+        <div class="k-filter-adv-body">
+          <select id="k-layer-select" class="k-filter-select" aria-label="Map layer">
+            <option value="reports">Reports</option>
+            <option value="demands">Demands to leaders</option>
+            <option value="schools">Schools: checked by residents</option>
+            <option value="nirmalya">Saheb Bandh: Nirmalya collection points</option>
+            <option value="money-selfPaid">Money: own taxes as % of spending</option>
+            <option value="money-unspent">Money: budget left unspent</option>
+            <option value="money-ucs">Money: grants with no proof of use</option>
+            <option value="money-mplads">Money: MP fund spent (Lok Sabha)</option>
+            <option value="money-seats">Money: MP fund by seat (West Bengal)</option>
+          </select>
+          <div class="k-filter-adv-btns">
+            <button type="button" class="k-filter-select" data-intelligence="satellite">Satellite imagery</button>
+            <button type="button" class="k-filter-select" data-intelligence="layers">Data &amp; evidence</button>
+          </div>
+          <input type="number" id="k-search-ward" class="k-filter-select k-filter-ward" placeholder="Jump to ward # (optional)" min="1" inputmode="numeric" aria-label="Ward number">
+        </div>
+      </details>
       <button type="button" class="k-filter-apply" id="k-filter-apply">Show reports</button>
     </div>
     <button type="button" id="k-feed-legend" data-intelligence="layers" hidden></button>
@@ -1073,6 +1091,6 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
   <div style="margin-top:4px;opacity:.8;">Last reviewed: <time datetime="2026-12-23">23 December 2026</time></div>
 </section>
 <script src="site-shell.js" defer></script>
-<script src="kasa-slideout.js" defer></script>
+<script src="kasa-slideout.js?v=495" defer></script>
 </body>
 </html>
