@@ -66,6 +66,17 @@
     <a href="tel:18003453375">1800 345 3375 · KMC</a>
   </div>
 
+  <div class="kl-aq-strip" id="kl-aq-strip" hidden aria-live="polite">
+    <div>
+      <div class="kl-aq-val" id="kl-aq-val">—</div>
+      <div class="kl-aq-meta" id="kl-aq-meta">Loading Kolkata air reading…</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+      <span class="kl-aq-badge is-mod" id="kl-aq-badge">PM2.5</span>
+      <a class="kl-tbl-btn" id="kl-aq-link" href="open-data.html" target="_blank" rel="noopener" style="text-decoration:none">Source ↗</a>
+    </div>
+  </div>
+
   <div class="kl-gate-strip" id="kl-gate-strip" aria-live="polite">
     <div class="kl-gate-main">
       <div class="kl-gate-title" id="kl-gate-title" data-i18n="gate_title">Ward Leaderboard Unlock Progress</div>
@@ -265,6 +276,11 @@
             <td>15 Executive Engineers (Civil) with phone, email, address &amp; pre-filled RTI handoff.</td>
           </tr>
           <tr>
+            <td><strong>Live Kolkata Air Quality (PM2.5)</strong></td>
+            <td><span class="kl-badge is-live">Live</span></td>
+            <td>Auto-refreshed CPCB reading from <code>places/air/openaq.json</code> vs. WHO 24h guideline.</td>
+          </tr>
+          <tr>
             <td><strong>Ward → AC &amp; PC Spatial Mapping</strong></td>
             <td><span class="kl-badge is-live">Live</span></td>
             <td>Computed client-side from ward centroids inside <code>wb_assembly.geojson</code>.</td>
@@ -335,6 +351,7 @@
 </div>
 
 <script type="module" src="maplibre-global.mjs"></script>
+<script src="city-hub-utils.js" defer></script>
 <script src="kolkata.js" defer></script>
 <script src="site-shell.js" defer></script>
 </body>

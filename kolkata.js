@@ -4,7 +4,8 @@
   'use strict';
 
   const ESC_MAP = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' };
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ESC_MAP[ch]);
+  const H = window.ParishkarHub;
+  const esc = H?.esc || (s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ESC_MAP[ch]));
   const fmtNum = n => (typeof n === 'number' && isFinite(n)) ? n.toLocaleString('en-IN') : '—';
   const cleanTel = s => String(s || '').replace(/[^\d+]/g, '');
 
@@ -919,6 +920,28 @@
     modal.hidden = false;
   }
 
+  function renderAirQuality(aq){
+    const strip = document.getElementById('kl-aq-strip');
+    const valEl = document.getElementById('kl-aq-val');
+    const metaEl = document.getElementById('kl-aq-meta');
+    const badgeEl = document.getElementById('kl-aq-badge');
+    const linkEl = document.getElementById('kl-aq-link');
+    if (!strip || !valEl || !metaEl || !badgeEl) return;
+    const row = (aq?.districts || []).find(d => d.slug === 'kolkata');
+    const pm = row?.pm25?.value;
+    if (typeof pm !== 'number' || !isFinite(pm)) return;
+    const who = Number(aq?.who_pm25_24h) || 15;
+    const ratio = (pm / who).toFixed(1);
+    const unit = row.pm25.unit || 'µg/m³';
+    const utc = row.pm25.utc ? row.pm25.utc.replace('T', ' ').slice(0, 16) + ' UTC' : '';
+    valEl.textContent = `PM2.5: ${pm.toFixed(1)} ${unit}`;
+    metaEl.textContent = `${row.station?.name || 'Kolkata'} (${row.station?.provider || 'OpenAQ'}) · ${ratio}× WHO 24h guideline (${who} ${unit})${utc ? ' · ' + utc : ''}`;
+    badgeEl.textContent = pm > 60 ? 'Poor' : pm > 30 ? 'Moderate' : 'Good';
+    badgeEl.className = 'kl-aq-badge ' + (pm > 60 ? 'is-high' : pm > 30 ? 'is-mod' : 'is-good');
+    if (linkEl && row.station?.url) linkEl.setAttribute('href', row.station.url);
+    strip.hidden = false;
+  }
+
   async function boot(){
     const searchEl = document.getElementById('kl-ward-q');
     document.getElementById('kl-near-me')?.addEventListener('click', e => findMyWard(e.currentTarget));
@@ -963,13 +986,14 @@
     renderAgencies('ALL');
     loadLiveKolkataCount();
 
-    const [kc, geo, ulb, wl, df, acGeo] = await Promise.allSettled([
+    const [kc, geo, ulb, wl, df, acGeo, aqData] = await Promise.allSettled([
       getJson('places/kolkata_councillors.json'),
       getJson('places/kolkata_wards.geojson'),
       getJson('places/wb_ulb_executives.json'),
       getJson('places/wb_leaders.json'),
       getJson('places/wb_district_facts.json'),
-      getJson('places/wb_assembly.geojson')
+      getJson('places/wb_assembly.geojson'),
+      getJson('places/air/openaq.json')
     ]);
 
     if (kc.status === 'fulfilled'){
@@ -1000,6 +1024,7 @@
     if (ulb.status === 'fulfilled') renderExecutives(ulb.value);
     if (wl.status === 'fulfilled') renderRepresentatives(wl.value);
     if (df.status === 'fulfilled') renderDistrictFacts(df.value);
+    if (aqData.status === 'fulfilled') renderAirQuality(aqData.value);
   }
 
   if (document.readyState === 'loading'){

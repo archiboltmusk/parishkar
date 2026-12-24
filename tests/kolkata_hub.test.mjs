@@ -68,4 +68,10 @@ assert.ok(js.includes('function renderBoroughCompare('), 'Missing renderBoroughC
 assert.ok(js.includes('function openAppealModal('), 'Missing openAppealModal in kolkata.js');
 assert.ok(js.includes('AGENCIES_BN'), 'Missing Bengali agency translations in kolkata.js');
 
+
+assert.ok(html.includes('id="kl-aq-strip"'), 'Missing live AQ strip in kolkata.html');
+assert.ok(html.includes('city-hub-utils.js'), 'kolkata.html should load city-hub-utils.js');
+assert.ok(js.includes('places/air/openaq.json'), 'kolkata.js should load places/air/openaq.json');
+assert.ok(js.includes('function renderAirQuality('), 'kolkata.js missing renderAirQuality');
+
 console.log('kolkata-hub tests passed');

@@ -786,3 +786,40 @@ html[data-theme="dark"] #kl-map .maplibregl-canvas{
   border-color: var(--accent, #dc2626);
   color: var(--accent, #dc2626);
 }
+
+/* Live Air Quality strip (OpenAQ / CPCB) */
+.kl-aq-strip{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  padding: .75rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface, #fff);
+  margin-bottom: 1.05rem;
+}
+.kl-aq-strip[hidden]{ display: none; }
+.kl-aq-val{
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink, #0f172a);
+  font-variant-numeric: tabular-nums;
+}
+.kl-aq-meta{
+  font-size: .77rem;
+  color: var(--muted, #64748b);
+  margin-top: .12rem;
+}
+.kl-aq-badge{
+  font-size: .72rem;
+  font-weight: 800;
+  padding: .22rem .6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.kl-aq-badge.is-high{ background: rgba(220, 38, 38, .12); color: #b91c1c; }
+.kl-aq-badge.is-mod{ background: rgba(245, 158, 11, .16); color: #b45309; }
+.kl-aq-badge.is-good{ background: rgba(16, 185, 129, .14); color: #047857; }
