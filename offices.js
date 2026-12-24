@@ -98,3 +98,96 @@
 
   render();
 })();
+
+/* ── All-India Union Ministers, Chief Ministers & Governors directory ── */
+(function () {
+  var bodyEl = document.getElementById('of-in-body');
+  var metaEl = document.getElementById('of-in-meta');
+  var searchEl = document.getElementById('of-in-search');
+  var tabs = document.querySelectorAll('.of-in-tab');
+  if (!bodyEl || !metaEl) return;
+
+  var activeTab = 'ministers';
+  var ministersData = null;
+  var execData = null;
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function styleTabs() {
+    tabs.forEach(function (btn) {
+      var on = btn.getAttribute('data-in-tab') === activeTab;
+      btn.classList.toggle('is-active', on);
+      btn.style.background = on ? 'var(--pk-accent,#dc2626)' : 'transparent';
+      btn.style.color = on ? '#fff' : 'var(--pk-text,inherit)';
+    });
+  }
+
+  function render() {
+    var q = (searchEl && searchEl.value || '').trim().toLowerCase();
+    if (activeTab === 'ministers') {
+      var rows = (ministersData && ministersData.ministers) || [];
+      if (q) {
+        rows = rows.filter(function (m) {
+          return (m.name + ' ' + m.rank + ' ' + m.portfolio + ' ' + m.party + ' ' + m.state).toLowerCase().indexOf(q) !== -1;
+        });
+      }
+      var c = (ministersData && ministersData.counts) || {};
+      metaEl.textContent = (c.total || rows.length) + ' incumbent Union Ministers (' + (c.cabinet || 0) + ' Cabinet, ' + (c.mos_ic || 0) + ' MoS I/C, ' + (c.mos || 0) + ' MoS) · Updated ' + ((ministersData && ministersData.updated) || '—') + ' · Showing ' + rows.length;
+      if (!rows.length) { bodyEl.innerHTML = '<p style="font-size:.86rem;opacity:.75;">No matching Union Ministers.</p>'; return; }
+      bodyEl.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:.83rem;">'
+        + '<thead><tr style="border-bottom:1px solid var(--pk-border,var(--border));text-align:left;opacity:.75;">'
+        + '<th style="padding:.5rem;">Minister</th><th style="padding:.5rem;">Rank</th><th style="padding:.5rem;">Portfolio</th><th style="padding:.5rem;">Party</th><th style="padding:.5rem;">State</th></tr></thead><tbody>'
+        + rows.map(function (m) {
+          return '<tr style="border-bottom:1px solid var(--pk-border,var(--border));">'
+            + '<td style="padding:.5rem;font-weight:600;">' + escHtml(m.name) + '</td>'
+            + '<td style="padding:.5rem;white-space:nowrap;">' + escHtml(m.rank) + '</td>'
+            + '<td style="padding:.5rem;">' + escHtml(m.portfolio) + '</td>'
+            + '<td style="padding:.5rem;white-space:nowrap;">' + escHtml(m.party) + '</td>'
+            + '<td style="padding:.5rem;white-space:nowrap;">' + escHtml(m.state) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    } else {
+      var list = ((execData && execData.states) || []).concat((execData && execData.union_territories) || []);
+      if (q) {
+        list = list.filter(function (x) {
+          return (x.name + ' ' + (x.cm || '') + ' ' + (x.cm_party || '') + ' ' + (x.governor || '')).toLowerCase().indexOf(q) !== -1;
+        });
+      }
+      var ec = (execData && execData.counts) || {};
+      metaEl.textContent = (ec.chief_ministers || 0) + ' Chief Ministers & ' + (ec.governors_and_administrators || 0) + ' Governors / UT Heads · Updated ' + ((execData && execData.updated) || '—') + ' · Showing ' + list.length;
+      if (!list.length) { bodyEl.innerHTML = '<p style="font-size:.86rem;opacity:.75;">No matching states or union territories.</p>'; return; }
+      bodyEl.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:.83rem;">'
+        + '<thead><tr style="border-bottom:1px solid var(--pk-border,var(--border));text-align:left;opacity:.75;">'
+        + '<th style="padding:.5rem;">State / UT</th><th style="padding:.5rem;">Chief Minister</th><th style="padding:.5rem;">Party</th><th style="padding:.5rem;">Governor / Lt. Gov. / Admin</th></tr></thead><tbody>'
+        + list.map(function (x) {
+          return '<tr style="border-bottom:1px solid var(--pk-border,var(--border));">'
+            + '<td style="padding:.5rem;font-weight:600;white-space:nowrap;">' + escHtml(x.name) + '</td>'
+            + '<td style="padding:.5rem;">' + (x.cm ? escHtml(x.cm) : '<span style="opacity:.6;">No legislature</span>') + '</td>'
+            + '<td style="padding:.5rem;white-space:nowrap;">' + (x.cm_party ? escHtml(x.cm_party) : '—') + '</td>'
+            + '<td style="padding:.5rem;">' + escHtml(x.governor) + (x.head_title ? ' <small style="opacity:.65;">(' + escHtml(x.head_title) + ')</small>' : '') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+  }
+
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeTab = btn.getAttribute('data-in-tab');
+      styleTabs();
+      render();
+    });
+  });
+  if (searchEl) searchEl.addEventListener('input', render);
+
+  Promise.all([
+    fetch('places/union_ministers.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+    fetch('places/in_executives.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  ]).then(function (res) {
+    ministersData = res[0];
+    execData = res[1];
+    styleTabs();
+    render();
+  });
+})();
