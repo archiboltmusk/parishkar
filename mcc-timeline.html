@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-MCC Scheme Timing Timeline — Parishkar</title>
+<meta name="description" content="Public-record timeline tracking when direct-benefit and cash-transfer schemes are approved and disbursed relative to Election Commission Model Code of Conduct announcements.">
+<meta property="og:title" content="Pre-MCC Scheme Timing Timeline — Parishkar">
+<meta property="og:description" content="Track scheme approval and disbursement dates relative to the Model Code of Conduct window using official public records.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root{--accent:#DC2626;--text-main:#111827;--mute:#6b7280;--line:#e5e7eb;--panel:#ffffff;--soft:#f1f5f9;--ok:#15803d;--warn:#b45309;}
+  :root[data-theme="dark"]{--accent:#EF4444;--text-main:#f4f4f5;--mute:#a1a1aa;--line:rgba(255,255,255,.11);--panel:#111114;--soft:#18181b;--ok:#4ade80;--warn:#fbbf24;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#EF4444;--text-main:#f4f4f5;--mute:#a1a1aa;--line:rgba(255,255,255,.11);--panel:#111114;--soft:#18181b;--ok:#4ade80;--warn:#fbbf24;}}
+  body{margin:0;background:var(--pk-bg,#f8fafc);color:var(--pk-text,var(--text-main));font-family:var(--pk-font-sans,"Plus Jakarta Sans",system-ui,sans-serif);}
+  .mc-wrap{max-width:960px;margin:0 auto;padding:2.2rem clamp(1rem,3vw,2rem) 5rem;}
+  .mc-back{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;font-weight:600;}
+  .mc-back:hover{text-decoration:underline;}
+  .mc-title{margin:.7rem 0 .45rem;font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;letter-spacing:-.025em;line-height:1.1;color:var(--text-main);}
+  .mc-title em{font-style:italic;color:var(--accent);}
+  .mc-sub{margin:0;color:var(--mute);line-height:1.6;max-width:740px;font-size:.96rem;}
+  .mc-box{margin-top:1.25rem;background:var(--pk-surface,var(--panel));border:1px solid var(--pk-border,var(--line));border-radius:16px;padding:1.2rem 1.3rem;}
+  .mc-h{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .65rem;font-weight:700;}
+  .mc-window{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.65rem;margin-top:.85rem;}
+  .mc-step{border:1px solid var(--pk-border,var(--line));border-radius:12px;padding:.75rem .85rem;background:var(--soft);}
+  .mc-step b{display:block;font-size:.92rem;color:var(--text-main);margin-bottom:.2rem;}
+  .mc-step span{display:block;font-size:.82rem;color:var(--mute);line-height:1.45;}
+  .mc-list{list-style:none;margin:.75rem 0 0;padding:0;display:grid;gap:.8rem;}
+  .mc-item{border:1px solid var(--pk-border,var(--line));border-radius:12px;padding:.95rem 1.05rem;background:var(--soft);}
+  .mc-item-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem;align-items:baseline;}
+  .mc-item-name{font-size:1.05rem;font-weight:700;color:var(--text-main);}
+  .mc-pill{font-family:"JetBrains Mono",monospace;font-size:10.5px;padding:.18rem .58rem;border-radius:999px;border:1px solid rgba(180,83,9,.35);background:rgba(180,83,9,.08);color:var(--warn);font-weight:600;}
+  .mc-meta{margin-top:.4rem;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mute);line-height:1.65;}
+  .mc-meta a{color:var(--accent);font-weight:600;}
+  .mc-empty{padding:1.1rem;border:1px dashed var(--pk-border,var(--line));border-radius:12px;color:var(--mute);font-size:.9rem;line-height:1.55;}
+  .mc-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem;}
+  .mc-btn{background:var(--pk-surface,var(--panel));border:1px solid var(--pk-border,var(--line));border-radius:999px;color:var(--text-main);padding:.48rem .95rem;font:inherit;font-size:.84rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;}
+  .mc-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .mc-btn.is-primary{background:var(--accent);border-color:transparent;color:#ffffff;}
+  .mc-footer{margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid var(--pk-border,var(--line));display:flex;flex-wrap:wrap;gap:1rem 1.25rem;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .mc-footer a{color:var(--accent);text-decoration:none;}
+  .mc-footer a:hover{text-decoration:underline;}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="stylesheet" href="subpages-clean.css">
+</head>
+<body>
+<main class="mc-wrap">
+  <a class="mc-back" href="promises.html">← Promise tracker</a>
+  <h1 class="mc-title">Pre-MCC <em>timing</em> timeline</h1>
+  <p class="mc-sub">A neutral public-record log comparing when direct-benefit or cash-transfer schemes are approved and disbursed versus when the Election Commission announces the Model Code of Conduct (MCC). No entries are estimated or pre-populated — every entry requires an official Gazette, ECI, PIB, or finance department PDF.</p>
+
+  <section class="mc-box">
+    <h2 class="mc-h">Why the pre-MCC window matters</h2>
+    <p style="margin:0;color:var(--mute);font-size:.9rem;line-height:1.58;">Under the proviso to Section 170 of the Bharatiya Nyaya Sanhita (BNS), a declaration of public policy or a promise of public action is not treated as bribery. The MCC restricts new announcements and discretionary payouts only <strong>after</strong> the election schedule is announced — leaving an unregulated window beforehand where timing records matter most.</p>
+    <div class="mc-window">
+      <div class="mc-step"><b>1. Cabinet / Budget Approval</b><span>Date the scheme order, notification, or supplementary demand is formally approved.</span></div>
+      <div class="mc-step"><b>2. First Disbursal Date</b><span>Date public funds first begin transferring to beneficiary accounts.</span></div>
+      <div class="mc-step"><b>3. ECI MCC Announcement</b><span>Date the Election Commission notifies the polling schedule and MCC takes effect.</span></div>
+    </div>
+  </section>
+
+  <section class="mc-box">
+    <h2 class="mc-h">Verified timeline entries</h2>
+    <p class="mc-meta" id="mc-asof" style="margin:0;">Loading registry…</p>
+    <div id="mc-container" style="margin-top:.75rem;"></div>
+    <div class="mc-actions">
+      <a class="mc-btn is-primary" href="promises.html">Open promise tracker →</a>
+      <a class="mc-btn" href="rti-letter.html">Draft RTI for payout dates</a>
+      <a class="mc-btn" href="open-data.html">Schema &amp; open data</a>
+    </div>
+  </section>
+
+  <div class="mc-footer">
+    <a href="kasa.html">Report map</a>
+    <a href="promises.html">Promises</a>
+    <a href="mp.html">MP Profile</a>
+    <a href="mla.html">All 294 MLAs</a>
+    <a href="mlalad.html">MLA/MP Funds</a>
+    <a href="rti-letter.html">Draft RTI</a>
+    <a href="open-data.html">Open Data</a>
+  </div>
+</main>
+<script>
+(function () {
+  var asof = document.getElementById('mc-asof');
+  var box = document.getElementById('mc-container');
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
+  var safeUrl = function (u) { return /^https?:\/\//i.test(u || '') ? u : '#'; };
+  fetch('places/wb_mcc_timeline.json').then(function (r) {
+    if (!r.ok) throw new Error('missing');
+    return r.json();
+  }).then(function (d) {
+    var entries = Array.isArray(d && d.entries) ? d.entries : [];
+    asof.textContent = 'Registry: ' + (d.schema || 'parishkar-mcc-timeline/v1') + ' · updated ' + (d.updated || '—') + ' · ' + entries.length + ' verified ' + (entries.length === 1 ? 'entry' : 'entries');
+    if (!entries.length) {
+      box.innerHTML = '<div class="mc-empty">No verified entries are published yet. To keep this timeline strictly factual, entries are added only when backed by an official Gazette, ECI, PIB, or state finance PDF URL with checked approval, disbursal, and MCC announcement dates.</div>';
+      return;
+    }
+    box.innerHTML = '<ul class="mc-list">' + entries.map(function (e) {
+      var days = (e.days_before_mcc != null && !isNaN(e.days_before_mcc)) ? e.days_before_mcc + 'd before MCC' : 'Timing pending';
+      return '<li class="mc-item"><div class="mc-item-head"><span class="mc-item-name">' + esc(e.scheme_name || 'Scheme') + '</span><span class="mc-pill">' + esc(days) + '</span></div>' +
+        '<div class="mc-meta">' + esc(e.state || '') +
+        (e.approval_date ? ' · Approved ' + esc(e.approval_date) : '') +
+        (e.first_transfer_date ? ' · First payout ' + esc(e.first_transfer_date) : '') +
+        (e.mcc_announcement_date ? ' · MCC ' + esc(e.mcc_announcement_date) : '') +
+        (e.official_source_url ? ' · <a href="' + esc(safeUrl(e.official_source_url)) + '" target="_blank" rel="noopener nofollow">' + esc(e.source_title || 'Official PDF') + ' ↗</a>' : '') +
+        '</div></li>';
+    }).join('') + '</ul>';
+  }).catch(function () {
+    asof.textContent = 'Could not load places/wb_mcc_timeline.json.';
+  });
+})();
+</script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>

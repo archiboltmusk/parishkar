@@ -1,0 +1,21 @@
+{
+  "schema": "parishkar-mcc-timeline/v1",
+  "license": "CC BY 4.0",
+  "updated": "2026-12-24",
+  "notes": "Read-only timeline of public cash-transfer or direct-benefit schemes relative to Election Commission Model Code of Conduct (MCC) announcement dates. Every entry requires an official Gazette, ECI, PIB, or state finance PDF URL and verified announcement/transfer dates. Zero entries are pre-populated or estimated.",
+  "fields": [
+    "id",
+    "state",
+    "scheme_name",
+    "approval_date",
+    "first_transfer_date",
+    "mcc_announcement_date",
+    "days_before_mcc",
+    "amount_per_beneficiary_inr",
+    "beneficiaries_count",
+    "official_source_url",
+    "source_title",
+    "checked_on"
+  ],
+  "entries": []
+}
