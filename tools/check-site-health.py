@@ -106,6 +106,27 @@ def main() -> int:
                 f"(use {{place}} or KasaPacks config instead)"
             )
 
+    # Security regression checks: no target="_blank" without rel="noopener", no eval/Function/document.write
+    sec_skip = {"admin.html", "admin.js", "poster.html", "og-card.html", "i18n.js"}
+    dangerous_sink_re = re.compile(r"\beval\s*\(|\bnew\s+Function\b|document\.write\s*\(")
+    for p in html_files:
+        if p.name in sec_skip:
+            continue
+        raw = p.read_text(encoding="utf-8", errors="replace")
+        soup = BeautifulSoup(raw, "html.parser")
+        for a in soup.find_all("a", target="_blank"):
+            rel = " ".join(a.get("rel", [])).lower()
+            if "noopener" not in rel:
+                errors.append(f"{p.name}: target=\"_blank\" link missing rel=\"noopener\" -> {a.get('href', '')}")
+        if dangerous_sink_re.search(raw):
+            errors.append(f"{p.name}: dangerous JS sink (eval/new Function/document.write) found")
+    for j in sorted(ROOT.glob("*.js")):
+        if j.name in sec_skip:
+            continue
+        jraw = j.read_text(encoding="utf-8", errors="replace")
+        if dangerous_sink_re.search(jraw):
+            errors.append(f"{j.name}: dangerous JS sink (eval/new Function/document.write) found")
+
     if errors:
         print(f"FAIL ({len(errors)} issue(s)):")
         for e in errors:
