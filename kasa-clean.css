@@ -2579,3 +2579,27 @@ html[data-theme="dark"] body[data-app-layout] .k-ward-card .k-ward-close {
 html[data-theme="dark"] body[data-app-layout] .k-ward-card .k-ward-nums {
   color: #e4e4e7 !important;
 }
+
+/* Compact map topbar below 960px so search + filters never crowd on small laptops/tablets */
+@media (max-width: 960px) {
+  body[data-app-layout] .k-map-topbar {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  body[data-app-layout] .k-map-topbar .k-find-ctrl {
+    flex: 1 1 200px !important;
+    max-width: 240px !important;
+  }
+  body[data-app-layout] .k-map-topbar .k-find-input,
+  body[data-app-layout] .k-map-topbar #k-filter-severity,
+  body[data-app-layout] .k-map-topbar #k-filter-status,
+  body[data-app-layout] .k-map-topbar #k-filter-toggle {
+    height: 38px !important;
+    min-height: 38px !important;
+    font-size: 0.82rem !important;
+  }
+  body[data-app-layout] .k-map-topbar #k-filter-toggle {
+    width: 38px !important;
+    min-width: 38px !important;
+  }
+}
