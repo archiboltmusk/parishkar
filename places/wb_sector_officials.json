@@ -333,6 +333,18 @@
           "office": "Suri, Birbhum",
           "sourceUrl": "https://birbhum.gov.in/executive-engineer-birbhum-electrical-division-pwd/"
         }
+      ],
+      "welfare_food": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "dcfs",
+          "designation": "District Controller (Food & Supplies), Birbhum",
+          "scope": "district",
+          "phone": "03462-255434",
+          "email": "dcfs_bir_wb@yahoo.in",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s3fc3cf452d3da8402bebb765225ce8c0e/uploads/2021/07/2021072993.pdf"
+        }
       ]
     },
     "cooch-behar": {
@@ -578,6 +590,24 @@
           "office": "13, NS Road, Mallick Phatak, Howrah - 711101",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
+      ],
+      "education": [
+        {
+          "name": "Sri Santanu Kumar Sinha",
+          "job": "di_secondary",
+          "designation": "Officer In Charge, DI of Schools (Secondary Education), Howrah",
+          "scope": "district",
+          "email": "di.se.howrah@gmail.com",
+          "sourceUrl": "https://howrah.gov.in/divisions/line-departments/"
+        },
+        {
+          "name": "Sri Dipankar Roy",
+          "job": "di_primary",
+          "designation": "Officer In Charge, DI of Schools (Primary Education), Howrah",
+          "scope": "district",
+          "email": "dipe.howrah2013@gmail.com",
+          "sourceUrl": "https://howrah.gov.in/divisions/line-departments/"
+        }
       ]
     },
     "jalpaiguri": {
@@ -764,6 +794,46 @@
           "email": "rm.jhargram@wbsedcl.in",
           "office": "Office of the Regional Manager, Power House Complex, 1st Floor, Ghoradhara, Jhargram - 721507",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+        }
+      ],
+      "welfare_food": [
+        {
+          "name": "Sri Tapas Kumar Mandal",
+          "job": "dpo_icds",
+          "designation": "District Programme Officer (ICDS), Jhargram",
+          "scope": "district",
+          "phone": "9831037332",
+          "verifiedDate": "2026-12-18",
+          "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/page/4/"
+        },
+        {
+          "name": "Sri Raja Das",
+          "job": "dcpo",
+          "designation": "District Child Protection Officer, Jhargram",
+          "scope": "district",
+          "phone": "8967930937",
+          "verifiedDate": "2026-12-18",
+          "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/page/4/"
+        },
+        {
+          "name": "Sri Soumen Nath",
+          "job": "ddmo",
+          "designation": "District Disaster Management Officer (DDMO), Jhargram",
+          "scope": "district",
+          "phone": "9051207442",
+          "verifiedDate": "2026-12-18",
+          "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/page/4/"
+        }
+      ],
+      "police": [
+        {
+          "name": "Sri Chandrakanta Sen",
+          "job": "vigilance_si",
+          "designation": "SI of Police, Anti Corruption Unit, Jhargram District Vigilance Office",
+          "scope": "district",
+          "phone": "8637020238",
+          "verifiedDate": "2026-12-18",
+          "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/page/4/"
         }
       ]
     },
@@ -1116,6 +1186,19 @@
           "email": "ee_nad_ars2@wbphed.gov.in",
           "sourceUrl": "https://nadia.gov.in/divisions/public-works-department/"
         }
+      ],
+      "welfare_food": [
+        {
+          "name": "",
+          "officeOnly": true,
+          "job": "dcfs",
+          "designation": "District Controller (Food & Supplies), Nadia",
+          "scope": "district",
+          "email": "dcfs4.nad.wb@gmail.com",
+          "office": "Khadya Bhaban, Krishnagar, Nadia",
+          "verifiedDate": "2026-05-12",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s33c7781a36bcd6cf08c11a970fbe0e2a6/uploads/2026/05/17790864915264.pdf"
+        }
       ]
     },
     "north-24-parganas": {
@@ -1259,6 +1342,17 @@
           "email": "rgro.paschimmedinipur@wbsedcl.in",
           "office": "RGRO Administrative Building, 2nd Floor, Burdge Town, Paschim Midnapur - 721101",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+        }
+      ],
+      "police": [
+        {
+          "name": "Smt. Papiya Sultana",
+          "job": "sp",
+          "designation": "Superintendent of Police (SP), Paschim Medinipur",
+          "cadre": "IPS",
+          "scope": "district",
+          "verifiedDate": "2026-04-22",
+          "sourceUrl": "https://cdn.s3waas.gov.in/s319ca14e7ea6328a42e0eb13d585e4c22/uploads/2026/04/17768701171436.pdf"
         }
       ]
     },
@@ -1741,19 +1835,19 @@
   "summary": {
     "districts_covered": 23,
     "districts_total": 23,
-    "district_desks_total": 137,
-    "district_desks_named": 118,
+    "district_desks_total": 146,
+    "district_desks_named": 125,
     "state_heads_total": 7,
     "by_sector": {
-      "education": 2,
+      "education": 4,
       "forests": 4,
       "health": 48,
       "land_revenue": 18,
-      "police": 22,
+      "police": 24,
       "power": 23,
       "roads_pwd": 10,
       "water_phe": 5,
-      "welfare_food": 5
+      "welfare_food": 10
     }
   }
 }
