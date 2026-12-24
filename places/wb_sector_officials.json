@@ -830,7 +830,9 @@
           "sourceUrl": "https://birbhum.gov.in/whos-who/",
           "cadre": "IAS",
           "email": "dm-bir@nic.in",
-          "office": "Prashasan Bhavan, Suri, Birbhum"
+          "office": "Prashasan Bhavan, Suri, Birbhum",
+          "phone": "03462-255222",
+          "contactSourceUrl": "https://birbhum.gov.in/contact-us/"
         },
         {
           "name": "Shri Kaushik Chattopadhyay",
@@ -1451,7 +1453,10 @@
           "scope": "district",
           "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "email": "dm-darj@nic.in"
+          "email": "dm-darj@nic.in",
+          "phone": "0354-2254233",
+          "office": "Lebong Cart Road, Kutchery Compound, Darjeeling - 734101",
+          "contactSourceUrl": "https://tenderkart.in/deepdive/reports/festival-illumination-branding-district-magistrate-darjeeling-west-bengal-2026-dmd-5096615-1"
         },
         {
           "name": "Shri. Sumit Kumar Rai",
@@ -2448,7 +2453,10 @@
           "scope": "district",
           "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "phone": "03221-257915"
+          "phone": "03221-257915",
+          "email": "dm-jhargram-wb@gov.in",
+          "office": "O/o the District Magistrate and Collector, Jhargram - 721507",
+          "contactSourceUrl": "https://jhargram.gov.in/contact-us/"
         },
         {
           "name": "Sri Gobinda Dutta",
@@ -5070,7 +5078,9 @@
           "sourceUrl": "https://purbabardhaman.nic.in/divisions/district-magistrate-en/",
           "cadre": "IAS",
           "phone": "0342-2662428",
-          "email": "dm-burd@nic.in"
+          "email": "dm-burd@nic.in",
+          "office": "Kachhari Road, Kalibazar, Burdwan - 713101",
+          "contactSourceUrl": "https://indiankanoon.org/doc/75000788/"
         },
         {
           "name": "Anup Kumar Dutta",
@@ -5207,7 +5217,9 @@
           "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "03228-262098",
-          "email": "dmpurb-wb@nic.in"
+          "email": "dmpurb-wb@nic.in",
+          "office": "Collectorate, Tamluk, Purba Medinipur - 721636",
+          "contactSourceUrl": "https://indiankanoon.org/doc/75000788/"
         },
         {
           "name": "Smt.Taneeya Parveen",
