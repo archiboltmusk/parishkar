@@ -733,3 +733,30 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFilterPopover);
   else initFilterPopover();
 })();
+
+(function () {
+  function initPlaceRail() {
+    var link = document.getElementById('k-rail-place');
+    var pick = document.getElementById('k-place-pick');
+    var dlg = document.getElementById('k-place-dialog');
+    if (!link || !dlg) return;
+
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (dlg.open && typeof dlg.close === 'function') {
+        dlg.close();
+        return;
+      }
+      if (pick) pick.click();
+      else if (typeof dlg.showModal === 'function') dlg.showModal();
+    });
+
+    // Close when clicking the soft backdrop outside the dialog card
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg && typeof dlg.close === 'function') dlg.close();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPlaceRail);
+  else initPlaceRail();
+})();
