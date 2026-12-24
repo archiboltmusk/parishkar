@@ -311,9 +311,19 @@ let reporterHash = null;
    ══════════════════════════════════════════════════════════ */
 const I18N = window.KASA_I18N || { en: {} };
 
+function defaultPlaceName(lang){
+  const active = (window.__kasaActivePack && window.__kasaActivePack.name) || CITY_NAME || 'Purulia';
+  if (active === 'Purulia') {
+    if (lang === 'bn') return 'পুরুলিয়া';
+    if (lang === 'hi') return 'पुरुलिया';
+  }
+  return active;
+}
+
 function t(key, vars){
   let s = (I18N[state.lang] && I18N[state.lang][key]) ?? I18N.en[key] ?? key;
-  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m));
+  const merged = vars ? Object.assign({ place: defaultPlaceName(state.lang) }, vars) : { place: defaultPlaceName(state.lang) };
+  s = s.replace(/\{(\w+)\}/g, (m, k) => (merged[k] ?? m));
   return s;
 }
 
@@ -322,7 +332,8 @@ function t(key, vars){
    mixing translated labels into English legal boilerplate. */
 function tEN(key, vars){
   let s = I18N.en[key] ?? key;
-  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m));
+  const merged = vars ? Object.assign({ place: defaultPlaceName('en') }, vars) : { place: defaultPlaceName('en') };
+  s = s.replace(/\{(\w+)\}/g, (m, k) => (merged[k] ?? m));
   return s;
 }
 
