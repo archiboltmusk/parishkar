@@ -1876,7 +1876,14 @@ function addStateLocal(slug){
     mainMap.addLayer({ id: src + '-town-dot', type: 'circle', source: src, minzoom: 8, filter: ['all', kind('town'), pt],
       paint: { 'circle-radius': 5, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#DD3333', 'circle-stroke-width': 1.5, 'circle-stroke-opacity': .7 } }, 'clusters');
     mainMap.addLayer({ id: src + '-town-label', type: 'symbol', source: src, minzoom: 9, maxzoom: IN_WARD_ZOOM + 1.5, filter: kind('town'),
-      layout: { 'text-field': ['get', 'name'], 'text-size': 11, 'text-font': ['Noto Sans Regular'] },
+      layout: {
+        'text-field': ['match', ['get', 'ulb'], '803162', 'Bengaluru (GBA · 369 wards)', ['get', 'name']],
+        'text-size': 11,
+        'text-font': ['Noto Sans Regular'],
+        'text-padding': 40,
+        'symbol-avoid-edges': true,
+        'text-allow-overlap': false
+      },
       paint: { 'text-color': amber, 'text-opacity': LABEL_OP(.8), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
     loadWardsInView();
   }).catch(() => { delete inLoading[slug]; });
@@ -8836,11 +8843,12 @@ init();
     const pinned = [
       { key: 'purulia', name: 'Purulia', sub: 'Purulia Municipality · 23 wards & 20 blocks', center: MAP_CENTER, zoom: MAP_ZOOM },
       { key: 'kolkata', name: 'Kolkata', sub: 'Kolkata Municipal Corporation · KMC wards', center: [88.3639, 22.5726], zoom: 11 },
+      { key: 'bengaluru', name: 'Bengaluru', sub: 'Namma Kasa · GBA 2025 · 369 wards · 32 MLAs', center: [77.5946, 12.9716], zoom: 10.5, mapped: true },
       { key: 'bengal', name: 'All West Bengal', sub: 'Statewide districts & municipalities', center: [87.85, 23.85], zoom: 7 }
     ];
     const townFeats = (townsGeo && Array.isArray(townsGeo.features)) ? townsGeo.features : [];
     const totalCount = townFeats.length;
-    subEl.textContent = totalCount ? `${totalCount} municipalities & corporations across West Bengal.` : 'Each place has its own map, wards and officials.';
+    subEl.textContent = totalCount ? `${totalCount} WB municipalities & corporations + Bengaluru GBA 2025.` : 'Each place has its own map, wards and officials.';
     const checkSvg = '<svg class="k-pl-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
     const rowHtml = (it, on) => `<button type="button" class="k-pl-item${on ? ' is-active' : ''}" data-pl-key="${esc(it.key)}" data-pl-lng="${it.center[0]}" data-pl-lat="${it.center[1]}" data-pl-zoom="${it.zoom}">
       <span class="k-pl-text"><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span>
@@ -8870,7 +8878,11 @@ init();
       ${!q && towns.length > shownTowns.length ? `<div class="k-pl-more-note">Type above to search all ${towns.length} municipalities</div>` : ''}`
       : (q && !filtPinned.length ? '<div class="k-pl-more-note">No matching towns found.</div>' : '')}
     <div class="k-pl-div"></div>
-    <a class="k-pl-add" href="add-town.html">
+    <a class="k-pl-add k-pl-hub" href="bengaluru.html">
+      <b>Open Namma Kasa — Bengaluru →</b>
+      <small>369 GBA 2025 wards, 4 MPs, 32 MLAs &amp; 521 MPLADS works.</small>
+    </a>
+    <a class="k-pl-add" href="add-town.html" style="margin-top:.45rem">
       <b>Add your town or municipality →</b>
       <small>Not listed yet? Send a ward map and we'll add it after review.</small>
     </a>`;
