@@ -2785,9 +2785,10 @@ function renderAreaCard(){
   el.hidden = false;
   const f = areaFeature();
   if (!mainMap.getSource('area-sel')){
+    const _before = mainMap.getLayer('clusters') ? 'clusters' : undefined;
     mainMap.addSource('area-sel', { type: 'geojson', data: f });
-    mainMap.addLayer({ id: 'area-sel-fill', type: 'fill', source: 'area-sel', paint: { 'fill-color': '#ffffff', 'fill-opacity': .06, 'fill-opacity-transition': { duration: 300 } } }, 'clusters');
-    mainMap.addLayer({ id: 'area-sel-line', type: 'line', source: 'area-sel', paint: { 'line-color': '#DD3333', 'line-opacity': .88, 'line-width': 2 } }, 'clusters');
+    mainMap.addLayer({ id: 'area-sel-fill', type: 'fill', source: 'area-sel', paint: { 'fill-color': '#ffffff', 'fill-opacity': .06, 'fill-opacity-transition': { duration: 300 } } }, _before);
+    mainMap.addLayer({ id: 'area-sel-line', type: 'line', source: 'area-sel', paint: { 'line-color': '#DD3333', 'line-opacity': .88, 'line-width': 2 } }, _before);
   } else mainMap.getSource('area-sel').setData(f);
   setAreaMask(f);
 }
@@ -7165,22 +7166,33 @@ function findRep(key){
 }
 
 // Seat outline on the map: close the profile, draw the seat and fit to it.
-function showSeatOnMap(kind, n){
+async function showSeatOnMap(kind, n){
+  if (!wbAssembly) wbAssembly = await getJson('places/wb_assembly.geojson').catch(() => null);
   const fs = kind === 'ac' ? acFeatures(+n) : pcFeatures(+n);
-  if (!fs.length || !mainMap) return;
-  closeModal('k-rep-modal'); closeArea();
+  if (!fs.length){
+    if (typeof showToast === 'function') showToast('Seat boundary not available on the map yet.');
+    return;
+  }
+  await mapReady;
+  if (!mainMap) return;
+  closeModal('k-rep-modal');
+  window.KasaSlideout?.close?.();
+  closeArea();
   const data = { type: 'FeatureCollection', features: fs };
   if (!mainMap.getSource('area-sel')){
+    const _before = mainMap.getLayer('clusters') ? 'clusters' : undefined;
     mainMap.addSource('area-sel', { type: 'geojson', data });
-    mainMap.addLayer({ id: 'area-sel-fill', type: 'fill', source: 'area-sel', paint: { 'fill-color': '#ffffff', 'fill-opacity': .06 } }, 'clusters');
-    mainMap.addLayer({ id: 'area-sel-line', type: 'line', source: 'area-sel', paint: { 'line-color': '#DD3333', 'line-opacity': .88, 'line-width': 2 } }, 'clusters');
+    mainMap.addLayer({ id: 'area-sel-fill', type: 'fill', source: 'area-sel', paint: { 'fill-color': '#ffffff', 'fill-opacity': .06 } }, _before);
+    mainMap.addLayer({ id: 'area-sel-line', type: 'line', source: 'area-sel', paint: { 'line-color': '#DD3333', 'line-opacity': .88, 'line-width': 2 } }, _before);
   } else mainMap.getSource('area-sel').setData(data);
   setAreaMask(data);
-  const b = fs.map(f => f.bbox);
+  const b = fs.map(f => f.bbox).filter(x => Array.isArray(x) && x.length === 4 && x.every(Number.isFinite));
   userMovedMap = true;
   document.getElementById('k-map')?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
-  mainMap.fitBounds([[Math.min(...b.map(x => x[0])), Math.min(...b.map(x => x[1]))], [Math.max(...b.map(x => x[2])), Math.max(...b.map(x => x[3]))]],
-    { padding: 40, duration: 900, essential: true });
+  if (b.length){
+    mainMap.fitBounds([[Math.min(...b.map(x => x[0])), Math.min(...b.map(x => x[1]))], [Math.max(...b.map(x => x[2])), Math.max(...b.map(x => x[3]))]],
+      { padding: 40, duration: 900, essential: true });
+  }
 }
 
 // The MP's works, as recommended and finished on the MPLADS portal.
