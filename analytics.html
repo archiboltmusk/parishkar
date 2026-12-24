@@ -121,6 +121,8 @@
         <a href="#an-types-card" class="an-pill-btn is-sec">Problem &amp; waste type</a>
         <a href="#an-blocks-card" class="an-pill-btn is-sec">By block</a>
         <a href="#an-mla-card" class="an-pill-btn is-sec">By MLA/MP</a>
+        <a href="#an-risk-card" class="an-pill-btn is-sec">Risk matrix</a>
+        <a href="friction-map.html" class="an-pill-btn is-sec">Friction map →</a>
         <a href="open-data.html" class="an-pill-btn is-sec">Open data →</a>
       </div>
     </div>
@@ -180,6 +182,23 @@
       <h2>Spots that keep filling up</h2>
       <p class="an-card-sub">Places with 3 or more reports within 50 m in the last 90 days, busiest first. Each report counts, including people who reported a problem already on the map. This shows a place, not a person: it tells the ward and the neighbours where the pattern is.</p>
       <div class="an-table-wrap" id="an-spots"><div class="pk-skel-stack"><span class="pk-skel pk-skel-row"></span><span class="pk-skel pk-skel-row"></span></div></div>
+    </section>
+
+    <section class="an-card an-span" id="an-risk-card">
+      <h2>Systemic risk-density matrix (Area × Category)</h2>
+      <p class="an-card-sub">Turns scattered reports into recurring workflow hotspots (<strong>High</strong>: 3+ open or overdue &gt;21 days; <strong>Watch</strong>: 2 open or overdue &gt;7 days). Click <strong>Reform brief</strong> to generate a copyable summary for departmental engagement or a Section 6(1) RTI — or log procedure-level friction on the <a href="friction-map.html">Friction Map →</a>.</p>
+      <div class="an-table-wrap" id="an-risk"><div class="pk-skel-stack"><span class="pk-skel pk-skel-row"></span><span class="pk-skel pk-skel-row"></span></div></div>
+      <div id="an-reform-box" hidden style="margin-top:1rem;padding:1rem 1.15rem;border:1px solid var(--pk-border,var(--border2));border-radius:12px;background:var(--pk-surface-2,rgba(var(--cream-rgb),.03));">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.5rem;">
+          <strong style="font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-md);">Systemic Reform Brief</strong>
+          <div style="display:flex;flex-wrap:wrap;gap:.45rem;">
+            <button type="button" id="an-reform-copy" class="an-pill-btn" style="padding:.28rem .75rem;font-size:.76rem;">Copy brief</button>
+            <a href="rti-letter.html" class="an-pill-btn is-sec" style="padding:.28rem .75rem;font-size:.76rem;">Draft RTI →</a>
+            <a href="escalate.html" class="an-pill-btn is-sec" style="padding:.28rem .75rem;font-size:.76rem;">Escalate →</a>
+          </div>
+        </div>
+        <pre id="an-reform-pre" style="margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:var(--text-hi);"></pre>
+      </div>
     </section>
 
     <section class="an-card" id="an-speed-card">

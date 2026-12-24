@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Procedure friction map — Parishkar</title>
+<meta name="description" content="Anonymous, no-names structured log of everyday public service friction and extra-fee demands, aggregated by department and procedure to guide systemic reform.">
+<meta property="og:title" content="Procedure friction map — Parishkar">
+<meta property="og:description" content="Map which procedures and departments create friction — never a blacklist of individuals. Local-only storage with JSON export.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="kasa.css">
+<style>
+  .fm-wrap{max-width:1160px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;color:var(--text-hi);}
+  .fm-wrap h1{font-family:var(--serif);font-size:clamp(2.1rem,4.5vw,3.3rem);color:var(--pk-text);line-height:1.06;letter-spacing:-.02em;margin:0;}
+  .fm-wrap h1 em{color:var(--pk-accent);font-style:italic;}
+  .fm-sub{margin-top:.8rem;max-width:740px;line-height:1.6;color:var(--text-md);}
+  .fm-card{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.4rem 1.5rem;margin-top:1.3rem;}
+  .fm-card h2{font-family:var(--serif);font-size:1.32rem;color:var(--pk-text);margin:0 0 .4rem;}
+  .fm-muted{font-size:.86rem;color:var(--text-md);line-height:1.55;margin:0 0 .8rem;}
+  .fm-shield{border-left:3px solid var(--pk-accent,#DC2626);}
+  .fm-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.85rem;margin-top:.6rem;}
+  .fm-field{display:flex;flex-direction:column;gap:.32rem;}
+  .fm-field.is-wide{grid-column:1 / -1;}
+  .fm-field label{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-md);}
+  .fm-field input,.fm-field select,.fm-field textarea{background:var(--pk-surface-2,var(--pk-surface));border:1px solid var(--pk-border,var(--border2));border-radius:10px;padding:.55rem .75rem;color:var(--text-hi);font:inherit;font-size:.9rem;}
+  .fm-field textarea{min-height:64px;resize:vertical;}
+  .fm-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem;align-items:center;}
+  .fm-btn{background:var(--pk-accent);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.5rem 1.05rem;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;}
+  .fm-btn.is-sec{background:var(--pk-surface-2,transparent);color:var(--text-hi);border-color:var(--pk-border,var(--border2));}
+  .fm-btn.is-sec:hover{border-color:var(--pk-accent);color:var(--pk-accent);}
+  .fm-btn:focus-visible,.fm-field input:focus-visible,.fm-field select:focus-visible,.fm-field textarea:focus-visible{outline:3px solid #DC2626;outline-offset:2px;}
+  .fm-msg{font-family:var(--mono);font-size:11.5px;color:var(--text-md);margin:.6rem 0 0;}
+  .fm-scroll{overflow-x:auto;}
+  .fm-table{width:100%;border-collapse:collapse;font-size:.89rem;margin-top:.5rem;}
+  .fm-table th,.fm-table td{padding:.62rem .55rem;border-bottom:1px solid var(--pk-border,var(--border));text-align:left;vertical-align:top;color:var(--text-hi);}
+  .fm-table th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-md);font-weight:500;white-space:nowrap;}
+  .fm-table td.n,.fm-table th.n{text-align:right;font-variant-numeric:tabular-nums;}
+  .fm-pill{display:inline-block;padding:.18rem .58rem;border-radius:999px;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border:1px solid currentColor;}
+  .fm-hi{color:#B91C1C;background:rgba(185,28,28,.08);}
+  .fm-md{color:#B45309;background:rgba(180,83,9,.08);}
+  .fm-lo{color:#15803D;background:rgba(21,128,61,.08);}
+  [data-theme="dark"] .fm-hi{color:#F87171;}
+  [data-theme="dark"] .fm-md{color:#FBBF24;}
+  [data-theme="dark"] .fm-lo{color:#4ADE80;}
+  .fm-brief{margin-top:.9rem;padding:.95rem 1.1rem;border:1px solid var(--pk-border,var(--border2));border-radius:12px;background:var(--pk-surface-2,rgba(var(--cream-rgb),.03));font-family:var(--mono);font-size:11.5px;line-height:1.55;white-space:pre-wrap;overflow-x:auto;}
+  .fm-brief[hidden]{display:none;}
+  .fm-footer{margin-top:2.8rem;padding-top:1.5rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .fm-footer a{color:var(--pk-accent);text-decoration:none;}
+  @media(max-width:600px){.fm-card{padding:1.1rem 1rem;}}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="stylesheet" href="subpages-clean.css">
+</head>
+<body>
+<nav class="k-nav">
+  <a href="index.html" class="k-nav-logo k-wordmark" aria-label="Parishkar home"><img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24"><span class="k-wordmark-first">Parishkar</span></a>
+  <div class="k-nav-links">
+    <a href="index.html">Home</a>
+    <a href="analytics.html">Numbers</a>
+    <a href="kasa.html">Parishkar</a>
+  </div>
+  <div class="k-nav-right"><a href="kasa.html" class="k-nav-cta">Report →</a></div>
+</nav>
+
+<main class="fm-wrap">
+  <h1>Procedure <em>friction map</em></h1>
+  <p class="fm-sub">Log everyday service-delivery bottlenecks and extra-fee demands by <strong>department and procedure</strong> — never by naming individuals. Aggregating structured counts exposes which workflows need simplification, clear fee boards, or RTI scrutiny before scandals grow.</p>
+
+  <section class="fm-card fm-shield" aria-label="Privacy and no-names rule">
+    <h2>Unverified resident log — risk map, not a blacklist</h2>
+    <p class="fm-muted" style="margin:0;"><strong>Do not enter names, phone numbers, vehicle plates, or personal accusations.</strong> Entries are stored <strong>only in this browser's local storage</strong> (<code>parishkar_friction_log_v1</code>) — nothing is sent to a server. You can export anonymized JSON to share patterns with a citizen group or include in a Section 6(1) RTI request.</p>
+  </section>
+
+  <section class="fm-card" id="fm-log-card">
+    <h2>Record a procedure friction event</h2>
+    <form class="fm-form" id="fm-form">
+      <div class="fm-field">
+        <label for="fm-dept">Department</label>
+        <select id="fm-dept" required>
+          <option value="Municipality / ULB">Municipality / ULB</option>
+          <option value="Panchayat / Block (BDO)">Panchayat / Block (BDO)</option>
+          <option value="Land &amp; Revenue (BL&amp;LRO)">Land &amp; Revenue (BL&amp;LRO)</option>
+          <option value="Transport (RTO)">Transport (RTO)</option>
+          <option value="Electricity (WBSEDCL)">Electricity (WBSEDCL)</option>
+          <option value="Water / PHE">Water / PHE</option>
+          <option value="Public Health / Hospital">Public Health / Hospital</option>
+          <option value="Food &amp; Supplies / Ration">Food &amp; Supplies / Ration</option>
+          <option value="Police / Verification">Police / Verification</option>
+          <option value="Other public office">Other public office</option>
+        </select>
+      </div>
+      <div class="fm-field">
+        <label for="fm-proc">Procedure / service</label>
+        <input id="fm-proc" type="text" required placeholder="e.g. Trade license renewal, mutation, water meter">
+      </div>
+      <div class="fm-field">
+        <label for="fm-loc">District / Ward / Block</label>
+        <input id="fm-loc" type="text" required placeholder="e.g. Purulia Ward 5, Raghunathpur Block">
+      </div>
+      <div class="fm-field">
+        <label for="fm-month">Month</label>
+        <input id="fm-month" type="month" required>
+      </div>
+      <div class="fm-field">
+        <label for="fm-official">Official fee (₹)</label>
+        <input id="fm-official" type="number" min="0" step="1" value="0">
+      </div>
+      <div class="fm-field">
+        <label for="fm-asked">Extra / asked amount (₹)</label>
+        <input id="fm-asked" type="number" min="0" step="1" value="0" required>
+      </div>
+      <div class="fm-field is-wide">
+        <label for="fm-note">Procedural gap (no names)</label>
+        <textarea id="fm-note" maxlength="320" placeholder="e.g. Fee chart not displayed; told file needs repeat visits without written checklist."></textarea>
+      </div>
+      <div class="fm-actions is-wide">
+        <button type="submit" class="fm-btn">Add to local risk map</button>
+        <button type="button" class="fm-btn is-sec" id="fm-export">Export JSON</button>
+        <label class="fm-btn is-sec" style="cursor:pointer;">Import JSON<input type="file" id="fm-import" accept="application/json" hidden></label>
+        <button type="button" class="fm-btn is-sec" id="fm-clear">Clear local log</button>
+      </div>
+    </form>
+    <p class="fm-msg" id="fm-msg" aria-live="polite"></p>
+  </section>
+
+  <section class="fm-card" id="fm-agg-card">
+    <h2>Aggregated risk density (Department × Procedure)</h2>
+    <p class="fm-muted">Grouped strictly by office and workflow so recurring friction surfaces as a systemic reform priority rather than an isolated story.</p>
+    <div class="fm-scroll">
+      <table class="fm-table">
+        <thead>
+          <tr><th>Department</th><th>Procedure</th><th class="n">Reports</th><th class="n">Median extra (₹)</th><th>Risk</th><th>Action</th></tr>
+        </thead>
+        <tbody id="fm-agg-body"><tr><td colspan="6" class="fm-muted">No local entries yet. Add a procedure friction event above or import a shared JSON file.</td></tr></tbody>
+      </table>
+    </div>
+    <pre class="fm-brief" id="fm-brief" hidden></pre>
+  </section>
+
+  <div class="fm-footer">
+    <a href="analytics.html">Public analytics</a>
+    <a href="radar.html">Public-audit radar</a>
+    <a href="scams.html">Scams &amp; BillScan</a>
+    <a href="open-data.html">Open data</a>
+    <a href="rti-letter.html">RTI letter</a>
+    <a href="escalate.html">Escalate</a>
+  </div>
+</main>
+
+<script>
+  (function () {
+    const KEY = 'parishkar_friction_log_v1';
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const load = () => { try { const x = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(x) ? x : []; } catch (_) { return []; } };
+    const save = rows => { try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (_) {} };
+    const median = xs => { if (!xs.length) return 0; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2); };
+
+    const monthEl = document.getElementById('fm-month');
+    if (monthEl && !monthEl.value) {
+      const d = new Date();
+      monthEl.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    const msgEl = document.getElementById('fm-msg');
+    const bodyEl = document.getElementById('fm-agg-body');
+    const briefEl = document.getElementById('fm-brief');
+
+    function render() {
+      const rows = load();
+      if (!rows.length) {
+        bodyEl.innerHTML = '<tr><td colspan="6" class="fm-muted">No local entries yet. Add a procedure friction event above or import a shared JSON file.</td></tr>';
+        return;
+      }
+      const map = new Map();
+      for (const r of rows) {
+        const key = `${r.dept}||${(r.proc || '').trim().toLowerCase()}`;
+        if (!map.has(key)) map.set(key, { dept: r.dept, proc: r.proc, extras: [], locs: new Set(), notes: [], count: 0 });
+        const g = map.get(key);
+        g.count++;
+        g.extras.push(Number(r.asked || 0));
+        if (r.loc) g.locs.add(r.loc);
+        if (r.note) g.notes.push(r.note);
+      }
+      const groups = [...map.values()].sort((a, b) => b.count - a.count || median(b.extras) - median(a.extras));
+      bodyEl.innerHTML = groups.map((g, i) => {
+        const med = median(g.extras);
+        const cls = g.count >= 3 ? 'fm-hi' : g.count === 2 ? 'fm-md' : 'fm-lo';
+        const lbl = g.count >= 3 ? 'High' : g.count === 2 ? 'Watch' : 'Logged';
+        return `<tr>
+          <td>${esc(g.dept)}</td>
+          <td>${esc(g.proc)}</td>
+          <td class="n">${g.count}</td>
+          <td class="n">₹${med.toLocaleString('en-IN')}</td>
+          <td><span class="fm-pill ${cls}">${lbl}</span></td>
+          <td><button type="button" class="fm-btn is-sec" data-brief="${i}" style="padding:.25rem .65rem;font-size:.75rem;">Reform brief</button></td>
+        </tr>`;
+      }).join('');
+      bodyEl.querySelectorAll('button[data-brief]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const g = groups[Number(btn.dataset.brief)];
+          if (!g) return;
+          const text = [
+            `SYSTEMIC PROCEDURE REFORM BRIEF (Unverified Resident Log)`,
+            `Department: ${g.dept}`,
+            `Procedure: ${g.proc}`,
+            `Cluster size: ${g.count} logged friction report(s)`,
+            `Median extra amount reported: ₹${median(g.extras).toLocaleString('en-IN')}`,
+            `Areas cited: ${[...g.locs].join(', ') || '—'}`,
+            g.notes.length ? `Common workflow gaps: ${g.notes.slice(0, 3).join(' | ')}` : null,
+            `Recommended systemic fix: Publish a standardized fee & document checklist at the counter/portal, set a dated SLA, and enable online receipt tracking.`,
+            `Next step: File a Section 6(1) RTI requesting the official Citizen Charter, fee schedule, and average disposal time for this procedure.`
+          ].filter(Boolean).join('\n');
+          briefEl.hidden = false;
+          briefEl.textContent = text;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              msgEl.textContent = 'Reform brief generated and copied to clipboard.';
+            }).catch(() => {});
+          }
+          briefEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+    }
+
+    document.getElementById('fm-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const entry = {
+        dept: document.getElementById('fm-dept').value,
+        proc: document.getElementById('fm-proc').value.trim(),
+        loc: document.getElementById('fm-loc').value.trim(),
+        month: document.getElementById('fm-month').value,
+        official: Math.max(0, Number(document.getElementById('fm-official').value || 0)),
+        asked: Math.max(0, Number(document.getElementById('fm-asked').value || 0)),
+        note: document.getElementById('fm-note').value.trim(),
+        logged_at: new Date().toISOString()
+      };
+      if (!entry.proc || !entry.loc) return;
+      const rows = load();
+      rows.push(entry);
+      save(rows);
+      document.getElementById('fm-proc').value = '';
+      document.getElementById('fm-note').value = '';
+      document.getElementById('fm-asked').value = '0';
+      msgEl.textContent = `Saved locally (${rows.length} total entries in this browser).`;
+      render();
+    });
+
+    document.getElementById('fm-export').addEventListener('click', () => {
+      const rows = load();
+      if (!rows.length) { msgEl.textContent = 'Nothing to export yet.'; return; }
+      const blob = new Blob([JSON.stringify({ schema: 'parishkar-friction-log/v1', unverified: true, entries: rows }, null, 2) + '\n'], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `parishkar-friction-log-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      msgEl.textContent = `Exported ${rows.length} anonymized entries as JSON.`;
+    });
+
+    document.getElementById('fm-import').addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.entries) ? parsed.entries : []);
+        const valid = incoming.filter(x => x && typeof x.dept === 'string' && typeof x.proc === 'string');
+        const rows = load().concat(valid);
+        save(rows);
+        msgEl.textContent = `Imported ${valid.length} entries (${rows.length} total in local storage).`;
+        render();
+      } catch (_) {
+        msgEl.textContent = 'Could not read that JSON file.';
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('fm-clear').addEventListener('click', () => {
+      localStorage.removeItem(KEY);
+      briefEl.hidden = true;
+      msgEl.textContent = 'Local friction log cleared.';
+      render();
+    });
+
+    render();
+  })();
+</script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>

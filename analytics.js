@@ -606,6 +606,7 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
       forest.querySelector('.an-card-sub').innerHTML = forest.querySelector('.an-card-sub').innerHTML.replace('opens on Purulia', `opens on ${n}`);
       forest.querySelectorAll('.an-card-sub')[1].innerHTML = `<a href="${esc(url)}" target="_blank" rel="noopener">Open the Global Forest Watch map of ${n} ↗</a> · Data: Global Forest Watch, CC BY 4.0`;
     } else hide(forest);
+    riskMatrix();
     moderation();
     addCsv();
   }
@@ -659,6 +660,95 @@ const rgbaCream = a => 'rgba(' + (getComputedStyle(document.documentElement).get
       data.map(o => `<tr><td>${esc(o.title)}${o.office === 'dm' ? ' <small>(reports 14+ days past deadline)</small>' : ''}</td><td class="n">${o.letters}</td>
         <td>${day(o.first)}</td><td>${day(o.last)}</td><td class="n">${o.last_count ?? '—'}</td></tr>`),
       'No letter has been sent yet. An office gets one only in a week when a report in its area is open.');
+  }
+
+  function riskMatrix(){
+    const host = document.getElementById('an-risk');
+    const box = document.getElementById('an-reform-box');
+    const pre = document.getElementById('an-reform-pre');
+    const copyBtn = document.getElementById('an-reform-copy');
+    if (!host) return;
+    const DAY = 86400000, now = Date.now();
+    const map = new Map();
+    for (const r of all){
+      if (r.status === 'resolved') continue;
+      const area = r.area_kind === 'rural' && r.block_name
+        ? `${r.block_name} Block`
+        : r.ward_no
+          ? `Ward ${r.ward_no}`
+          : (r.place || 'Other / Unmapped');
+      const cat = String(r.category || 'other');
+      const key = `${area}||${cat}`;
+      if (!map.has(key)) map.set(key, { area, cat, open: 0, over21: 0, over7: 0, waits: [], isRural: r.area_kind === 'rural' && !!r.block_name });
+      const g = map.get(key);
+      const wait = Math.max(0, Math.floor((now - Date.parse(r.created_at)) / DAY));
+      g.open++;
+      if (wait > 21) g.over21++;
+      if (wait > Number(r.sla_days || 7)) g.over7++;
+      g.waits.push(wait);
+    }
+    const med = xs => { if (!xs.length) return 0; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2); };
+    const rows = [...map.values()].sort((a, b) => (b.over21 - a.over21) || (b.open - a.open) || (med(b.waits) - med(a.waits))).slice(0, 18);
+    if (!rows.length){
+      host.innerHTML = '<div class="an-empty">No unresolved hotspot clusters right now.</div>';
+      return;
+    }
+    host.innerHTML = table(
+      '<th>Area</th><th>Category</th><th class="n">Open</th><th class="n">Over 21d</th><th class="n">Median wait</th><th>Risk</th><th>Action</th>',
+      rows.map((g, i) => {
+        const isHigh = g.open >= 3 || g.over21 > 0;
+        const isWatch = !isHigh && (g.open >= 2 || g.over7 > 0);
+        const risk = isHigh
+          ? '<span style="color:#B91C1C;font-weight:700;">High</span>'
+          : isWatch
+            ? '<span style="color:#B45309;font-weight:700;">Watch</span>'
+            : '<span style="color:#15803D;">Normal</span>';
+        const catLabel = g.cat.replace(/_/g, ' ');
+        return `<tr>
+          <td>${esc(g.area)}</td>
+          <td style="text-transform:capitalize;">${esc(catLabel)}</td>
+          <td class="n">${g.open}</td>
+          <td class="n">${g.over21}</td>
+          <td class="n">${med(g.waits)}d</td>
+          <td>${risk}</td>
+          <td><button type="button" class="an-pill-btn is-sec" data-reform="${i}" style="padding:.22rem .65rem;font-size:.75rem;cursor:pointer;">Reform brief</button></td>
+        </tr>`;
+      }),
+      'No unresolved hotspots.'
+    );
+    let currentBrief = '';
+    host.querySelectorAll('button[data-reform]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const g = rows[Number(btn.dataset.reform)];
+        if (!g || !box || !pre) return;
+        const office = g.isRural ? `Block Development Officer (BDO), ${g.area}` : 'Executive Officer, Purulia Municipality (CC: DM Purulia)';
+        currentBrief = [
+          `SYSTEMIC REFORM BRIEF — ${g.area} · ${g.cat.replace(/_/g, ' ').toUpperCase()}`,
+          `Generated from live Parishkar public record (${dayKey(now)})`,
+          `- Unresolved reports in cluster: ${g.open}`,
+          `- Overdue beyond 21-day SLA benchmark: ${g.over21}`,
+          `- Median wait time: ${med(g.waits)} days`,
+          `- Responsible office: ${office}`,
+          `- Pattern insight: Multiple unresolved ${g.cat.replace(/_/g, ' ')} reports in ${g.area} indicate a recurring workflow or capacity bottleneck rather than an isolated complaint.`,
+          `- Recommended action: Publish the maintenance schedule/SLA for ${g.area}, assign a single nodal desk with dated photo-verified closure, or file a Section 6(1) RTI requesting work orders and inspection logs.`,
+          `- Open data: download raw JSON/CSV from open-data.html (CC BY 4.0).`
+        ].join('\n');
+        pre.textContent = currentBrief;
+        box.hidden = false;
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+    if (copyBtn && !copyBtn.dataset.bound){
+      copyBtn.dataset.bound = '1';
+      copyBtn.addEventListener('click', () => {
+        if (!currentBrief || !navigator.clipboard || !navigator.clipboard.writeText) return;
+        navigator.clipboard.writeText(currentBrief).then(() => {
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1600);
+        }).catch(() => {});
+      });
+    }
   }
 
   async function moderation(){
