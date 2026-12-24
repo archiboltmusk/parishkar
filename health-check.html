@@ -56,7 +56,7 @@
   [data-theme="dark"] .hc-route{background:rgba(30,58,138,.25);border-color:rgba(147,197,253,.4);color:#DBEAFE;}
   [data-theme="dark"] .hc-ok{background:rgba(20,83,45,.25);border-color:rgba(134,239,172,.35);color:#DCFCE7;}
   [data-theme="dark"] .hc-btn-primary{background:#ef4444;border-color:#ef4444;color:#090D16;}
-  @media print{.no-print{display:none!important;}}
+  @media print{body *{visibility:hidden;}#hc-panel-complaint:not(.hc-hidden),#hc-panel-complaint:not(.hc-hidden) *,#hc-panel-rti:not(.hc-hidden),#hc-panel-rti:not(.hc-hidden) *{visibility:visible;}#hc-panel-complaint:not(.hc-hidden),#hc-panel-rti:not(.hc-hidden){position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;padding:0;background:#fff;color:#111;}#hc-panel-complaint .hc-pre,#hc-panel-rti .hc-pre{max-height:none!important;overflow:visible!important;border:0!important;background:#fff!important;color:#111!important;padding:0!important;font-size:12.5px!important;line-height:1.58!important;}.no-print{display:none!important;}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Check &amp; Report a Clinic / Practitioner — Parishkar">
@@ -204,7 +204,7 @@
         <p class="hc-muted" style="margin:0 0 8px;">Use this Section 6(1) RTI if the authority does not acknowledge or act within 30 days (enclose ₹10 IPO/DD or online fee; BPL exempt).</p>
         <div class="hc-actions no-print" style="margin:0 0 8px;">
           <button type="button" id="hcCopyRti" class="hc-btn hc-btn-primary">Copy RTI Draft</button>
-          <a class="hc-btn" href="rti-letter.html">Full RTI Builder →</a>
+          <a class="hc-btn" id="hcOpenFullRti" href="rti-letter.html">Full RTI Builder →</a>
         </div>
         <pre id="hcRtiOut" class="hc-pre"></pre>
       </div>
@@ -213,6 +213,8 @@
         <p class="hc-muted" style="margin:0 0 8px;">Local-only intake lifecycle: <strong>submitted → verified → escalated → action taken</strong>. Nothing leaves this browser unless you file it.</p>
         <div id="hcQueueList" style="display:flex;flex-direction:column;gap:8px;"></div>
         <div class="hc-actions no-print">
+          <button type="button" id="hcExportAggJson" class="hc-btn">Export Aggregate JSON</button>
+          <button type="button" id="hcExportAggCsv" class="hc-btn">Export Aggregate CSV</button>
           <button type="button" id="hcClearQueue" class="hc-btn">Clear Local Queue</button>
         </div>
       </div>
@@ -597,7 +599,7 @@
     var rows = loadQueue();
     rows.unshift({
       clinic: d.clinic, district: d.district, state: d.state, date: d.date,
-      authority: d.route.authority, status: 'submitted', saved_at: new Date().toISOString()
+      category: d.issue, authority: d.route.authority, status: 'submitted', saved_at: new Date().toISOString()
     });
     if (rows.length > 50) rows.pop();
     saveQueue(rows);
@@ -617,6 +619,73 @@
     toast('Downloaded complaint letter (.txt).');
   });
   $('hcPrintBtn').addEventListener('click', function () { window.print(); });
+  function buildAggregates() {
+    var rows = loadQueue();
+    var map = {};
+    rows.forEach(function (item) {
+      var st = (item.state || 'Unknown').trim();
+      var dist = (item.district || 'Unknown').trim();
+      var cat = (item.category || 'unregistered').trim();
+      var status = (item.status || 'submitted').trim();
+      var month = String(item.date || item.saved_at || '').slice(0, 7) || 'unknown';
+      var k = [st, dist, cat, status, month].join('|');
+      if (!map[k]) map[k] = { state: st, district: dist, category: cat, status: status, month: month, count: 0 };
+      map[k].count += 1;
+    });
+    return Object.keys(map).sort().map(function (k) { return map[k]; });
+  }
+  function triggerDownload(content, mime, filename) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.download = filename; a.href = url;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+  $('hcExportAggJson').addEventListener('click', function () {
+    var agg = buildAggregates();
+    if (!agg.length) { toast('No saved entries to aggregate.'); return; }
+    var payload = {
+      schema: 'parishkar_health_aggregates_v1',
+      privacy_note: 'Aggregate counts only; establishment names, registration numbers, and personal data excluded.',
+      exported_at: new Date().toISOString(),
+      buckets: agg
+    };
+    triggerDownload(JSON.stringify(payload, null, 2) + '\n', 'application/json;charset=utf-8', 'health-aggregates-' + new Date().toISOString().slice(0, 10) + '.json');
+    toast('Exported aggregate JSON (no names).');
+  });
+  $('hcExportAggCsv').addEventListener('click', function () {
+    var agg = buildAggregates();
+    if (!agg.length) { toast('No saved entries to aggregate.'); return; }
+    function csvCell(v) {
+      var s = String(v == null ? '' : v);
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    var lines = ['state,district,category,status,month,count'];
+    agg.forEach(function (b) {
+      lines.push([b.state, b.district, b.category, b.status, b.month, b.count].map(csvCell).join(','));
+    });
+    triggerDownload(lines.join('\n') + '\n', 'text/csv;charset=utf-8', 'health-aggregates-' + new Date().toISOString().slice(0, 10) + '.csv');
+    toast('Exported aggregate CSV (no names).');
+  });
+  var fullRtiLink = $('hcOpenFullRti');
+  if (fullRtiLink) {
+    fullRtiLink.addEventListener('click', function () {
+      try {
+        var d = formData();
+        sessionStorage.setItem('parishkar_rti_handoff_v1', JSON.stringify({
+          source: 'health-check',
+          state: d.state.indexOf('[') === 0 ? '' : d.state,
+          district: d.district.indexOf('[') === 0 ? '' : d.district,
+          date: d.date,
+          authority: d.route.authority,
+          law: d.route.law,
+          category: d.issue
+        }));
+      } catch (_) {}
+    });
+  }
   $('hcClearQueue').addEventListener('click', function () {
     localStorage.removeItem(KEY); renderQueue(); toast('Private local queue cleared.');
   });
@@ -667,9 +736,33 @@
     }).catch(function () {});
   }
 
+  function loadSchemaRoutes() {
+    if (!window.fetch) return;
+    fetch('accountability-schema.json').then(function (res) {
+      return res.ok ? res.json() : null;
+    }).then(function (schema) {
+      if (!schema || !Array.isArray(schema.sectors)) return;
+      var hcSector = schema.sectors.find(function (s) { return s && s.id === 'healthcare'; });
+      var vRoutes = hcSector && hcSector.responsible && Array.isArray(hcSector.responsible.verification_routes)
+        ? hcSector.responsible.verification_routes : null;
+      if (!vRoutes || !vRoutes.length) return;
+      vRoutes.forEach(function (vr) {
+        if (!vr || !vr.id || !ROUTES[vr.id]) return;
+        if (vr.authority) ROUTES[vr.id].authority = vr.authority;
+        if (vr.law) ROUTES[vr.id].law = vr.law;
+        if (vr.sla_days || vr.rti_followup_days) {
+          ROUTES[vr.id].sla = (vr.sla_days ? vr.sla_days + 'd target' : 'Local check') +
+            ' · ' + (vr.rti_followup_days || 30) + 'd RTI follow-up';
+        }
+      });
+      renderLetters();
+    }).catch(function () {});
+  }
+
   syncLangButtons();
   renderLetters();
   renderQueue();
+  loadSchemaRoutes();
   prefillFromPack();
 })();
 </script>

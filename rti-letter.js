@@ -91,6 +91,27 @@
     });
   }
 
+  /* One-shot sessionStorage handoff from health-check.html (keeps context out of URL history) */
+  try {
+    var rawHandoff = sessionStorage.getItem('parishkar_rti_handoff_v1');
+    if (rawHandoff) {
+      sessionStorage.removeItem('parishkar_rti_handoff_v1');
+      var h = JSON.parse(rawHandoff);
+      if (h && typeof h === 'object') {
+        if (h.state && form.elements.state && !form.elements.state.value) form.elements.state.value = String(h.state).slice(0, 80);
+        if (h.district && form.elements.district && !form.elements.district.value) form.elements.district.value = String(h.district).slice(0, 80);
+        if (h.district && form.elements.place && !form.elements.place.value) form.elements.place.value = String(h.district).slice(0, 80);
+        if (h.date && form.elements.date && !form.elements.date.value) form.elements.date.value = String(h.date).slice(0, 10);
+        var hb = document.getElementById('rl-handoff-banner');
+        var ht = document.getElementById('rl-handoff-text');
+        if (hb && ht && h.authority) {
+          ht.textContent = 'Prefilled from Clinic Check for ' + h.authority + (h.law ? ' (' + h.law + ')' : '') + '. Review all fields before printing.';
+          hb.hidden = false;
+        }
+      }
+    }
+  } catch (_) {}
+
   /* ── All-India State / UT RTI portal & leadership quick links ── */
   var stateSelect = document.getElementById('rl-state-select');
   var stateLinks = document.getElementById('rl-state-links');
