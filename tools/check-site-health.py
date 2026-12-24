@@ -82,6 +82,30 @@ def main() -> int:
             if not re.search(r"\btarget\s*=", m.group(1), re.I):
                 errors.append(f"{sp}: kasa.html link missing target=\"_top\" inside slide-out iframe")
 
+    # Ratchet guard: prevent new hardcoded Purulia strings in shared JS modules.
+    # Exempt official handles/domains; use {place} in kasa-i18n.js or KasaPacks data instead.
+    place_re = re.compile(r"purulia|পুরুলিয়া|पुरुलिया", re.I)
+    place_exempt_re = re.compile(r"parishkarpurulia|purulia\.gov\.in|archiboltmusk\.github\.io/parishkar", re.I)
+    place_allowlist = {
+        "kasa-i18n.js": 15,
+        "kasa-packs.js": 17,
+        "site-shell.js": 8,
+        "kasa-upgrades.js": 17,
+        "kasa-slideout.js": 1,
+    }
+    for rel, max_hits in place_allowlist.items():
+        fp = ROOT / rel
+        if not fp.exists():
+            continue
+        hits = 0
+        for line in fp.read_text(encoding="utf-8", errors="replace").splitlines():
+            hits += len(place_re.findall(place_exempt_re.sub("", line)))
+        if hits > max_hits:
+            errors.append(
+                f"{rel}: {hits} hardcoded Purulia reference(s) exceeds ratchet limit {max_hits} "
+                f"(use {{place}} or KasaPacks config instead)"
+            )
+
     if errors:
         print(f"FAIL ({len(errors)} issue(s)):")
         for e in errors:
@@ -109,7 +133,7 @@ def main() -> int:
             print("  -", e)
         return 1
 
-    print(f"OK: {len(html_files)} HTML pages verified (0 broken links, 100% shell, theme & Indic font coverage, 0 abbreviated 'বাং' labels, 0 legacy accents/aliases, sw.js valid).")
+    print(f"OK: {len(html_files)} HTML pages verified (0 broken links, 100% shell, theme & Indic font coverage, 0 abbreviated 'বাং' labels, 0 legacy accents/aliases, hardcoding ratchet OK, sw.js valid).")
     return 0
 
 
