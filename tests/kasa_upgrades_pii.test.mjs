@@ -15,9 +15,10 @@ const ctx = {
 ctx.globalThis = ctx;
 vm.runInNewContext(src, ctx);
 
-const { scrubPII, classifyTier } = ctx.KasaSafety;
+const { scrubPII, classifyTier, normalizeRedactBox } = ctx.KasaSafety;
 assert.equal(typeof scrubPII, 'function');
 assert.equal(typeof classifyTier, 'function');
+assert.equal(typeof normalizeRedactBox, 'function');
 
 // Indian mobile numbers (with and without +91)
 let res = scrubPII('Call inspector on +91 9876543210 or 9123456789 immediately');
@@ -53,4 +54,8 @@ assert.equal(classifyTier({ hasLiveExif: false, distinctDevices: 2 }).tier, 'cor
 assert.equal(classifyTier({ hasLiveExif: true, jurisdictionStatus: 'disputed' }).tier, 'disputed');
 assert.equal(classifyTier({ hasLiveExif: true, disputed: true }).tier, 'disputed');
 
-console.log('kasa-upgrades PII & tier tests passed');
+// Canvas redaction box clamping & reverse-drag normalization
+assert.deepEqual({ ...normalizeRedactBox(120, 90, 40, 20, 500, 400) }, { x: 40, y: 20, w: 80, h: 70 });
+assert.deepEqual({ ...normalizeRedactBox(-15, -10, 620, 510, 500, 400) }, { x: 0, y: 0, w: 500, h: 400 });
+
+console.log('kasa-upgrades PII, tier & redact tests passed');

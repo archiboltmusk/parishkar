@@ -72,7 +72,23 @@
     };
   }
 
-  root.KasaSafety = { scrubPII, classifyTier };
+  function normalizeRedactBox(x1, y1, x2, y2, maxW, maxH) {
+    const wBound = Math.max(0, Number(maxW) || 0);
+    const hBound = Math.max(0, Number(maxH) || 0);
+    const clamp = (v, hi) => Math.max(0, Math.min(hi, v));
+    const ax = clamp(Number(x1) || 0, wBound);
+    const ay = clamp(Number(y1) || 0, hBound);
+    const bx = clamp(Number(x2) || 0, wBound);
+    const by = clamp(Number(y2) || 0, hBound);
+    return {
+      x: Math.round(Math.min(ax, bx)),
+      y: Math.round(Math.min(ay, by)),
+      w: Math.round(Math.abs(bx - ax)),
+      h: Math.round(Math.abs(by - ay))
+    };
+  }
+
+  root.KasaSafety = { scrubPII, classifyTier, normalizeRedactBox };
   if (typeof document === "undefined") return;
 
   function loadMeToo() {
@@ -416,6 +432,270 @@
     }
   }
 
+  function pixelateBox(ctx, sourceCanvas, box) {
+    if (!box || box.w < 2 || box.h < 2) return;
+    const blockSize = Math.max(10, Math.round(Math.max(sourceCanvas.width, sourceCanvas.height) / 48));
+    const sw = Math.max(2, Math.round(box.w / blockSize));
+    const sh = Math.max(2, Math.round(box.h / blockSize));
+    const tiny = document.createElement("canvas");
+    tiny.width = sw;
+    tiny.height = sh;
+    const tctx = tiny.getContext("2d");
+    tctx.imageSmoothingEnabled = true;
+    tctx.drawImage(sourceCanvas, box.x, box.y, box.w, box.h, 0, 0, sw, sh);
+    const prevSmooth = ctx.imageSmoothingEnabled;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(tiny, 0, 0, sw, sh, box.x, box.y, box.w, box.h);
+    ctx.imageSmoothingEnabled = prevSmooth;
+  }
+
+  function openRedactModal(imgEl) {
+    if (!imgEl || !imgEl.src) return;
+    if (document.querySelector(".ku-redact-modal")) return;
+
+    const modal = document.createElement("div");
+    modal.className = "ku-redact-modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Blur or redact photo");
+
+    const card = document.createElement("div");
+    card.className = "ku-redact-card";
+
+    const head = document.createElement("div");
+    head.className = "ku-redact-head";
+    const headText = document.createElement("div");
+    const title = document.createElement("h3");
+    title.className = "ku-redact-title";
+    title.textContent = "Blur / redact photo on-device";
+    const sub = document.createElement("p");
+    sub.className = "ku-redact-sub";
+    sub.textContent = "Drag boxes over faces, vehicle plates, or IDs. Applied locally before upload.";
+    headText.appendChild(title);
+    headText.appendChild(sub);
+    head.appendChild(headText);
+
+    const stage = document.createElement("div");
+    stage.className = "ku-redact-stage";
+    const canvas = document.createElement("canvas");
+    canvas.className = "ku-redact-canvas";
+    stage.appendChild(canvas);
+
+    const toolbar = document.createElement("div");
+    toolbar.className = "ku-redact-toolbar";
+    const leftGroup = document.createElement("div");
+    leftGroup.className = "ku-redact-group";
+    const undoBtn = document.createElement("button");
+    undoBtn.type = "button";
+    undoBtn.className = "ku-redact-btn";
+    undoBtn.textContent = "Undo";
+    undoBtn.disabled = true;
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "ku-redact-btn";
+    clearBtn.textContent = "Clear";
+    clearBtn.disabled = true;
+    leftGroup.appendChild(undoBtn);
+    leftGroup.appendChild(clearBtn);
+
+    const rightGroup = document.createElement("div");
+    rightGroup.className = "ku-redact-group";
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.className = "ku-redact-btn";
+    cancelBtn.textContent = "Cancel";
+    const applyBtn = document.createElement("button");
+    applyBtn.type = "button";
+    applyBtn.className = "ku-redact-btn ku-redact-btn-apply";
+    applyBtn.textContent = "Apply redacted photo";
+    applyBtn.disabled = true;
+    rightGroup.appendChild(cancelBtn);
+    rightGroup.appendChild(applyBtn);
+
+    toolbar.appendChild(leftGroup);
+    toolbar.appendChild(rightGroup);
+
+    card.appendChild(head);
+    card.appendChild(stage);
+    card.appendChild(toolbar);
+    modal.appendChild(card);
+    document.body.appendChild(modal);
+
+    const boxes = [];
+    let dragStart = null;
+    let activeBox = null;
+    const srcCanvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    function updateButtons() {
+      const hasBoxes = boxes.length > 0;
+      undoBtn.disabled = !hasBoxes;
+      clearBtn.disabled = !hasBoxes;
+      applyBtn.disabled = !hasBoxes;
+    }
+
+    function render(showOutline) {
+      if (!srcCanvas.width || !srcCanvas.height) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(srcCanvas, 0, 0);
+      for (let i = 0; i < boxes.length; i++) {
+        pixelateBox(ctx, srcCanvas, boxes[i]);
+      }
+      if (showOutline && activeBox && activeBox.w >= 2 && activeBox.h >= 2) {
+        pixelateBox(ctx, srcCanvas, activeBox);
+        ctx.save();
+        ctx.strokeStyle = "#dc2626";
+        ctx.lineWidth = Math.max(2, Math.round(canvas.width / 240));
+        ctx.setLineDash([8, 6]);
+        ctx.strokeRect(activeBox.x, activeBox.y, activeBox.w, activeBox.h);
+        ctx.restore();
+      }
+    }
+
+    function close() {
+      document.removeEventListener("keydown", onKey);
+      modal.remove();
+    }
+
+    function onKey(e) {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        close();
+      }
+    }
+    document.addEventListener("keydown", onKey);
+
+    function toCanvasPoint(e) {
+      const rect = canvas.getBoundingClientRect();
+      const sx = rect.width ? canvas.width / rect.width : 1;
+      const sy = rect.height ? canvas.height / rect.height : 1;
+      return {
+        x: (e.clientX - rect.left) * sx,
+        y: (e.clientY - rect.top) * sy
+      };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (canvas.setPointerCapture) {
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      dragStart = toCanvasPoint(e);
+      activeBox = null;
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!dragStart) return;
+      e.preventDefault();
+      const pt = toCanvasPoint(e);
+      activeBox = normalizeRedactBox(dragStart.x, dragStart.y, pt.x, pt.y, canvas.width, canvas.height);
+      render(true);
+    });
+
+    function finishDrag() {
+      if (!dragStart) return;
+      if (activeBox && activeBox.w >= 6 && activeBox.h >= 6) {
+        boxes.push(activeBox);
+      }
+      dragStart = null;
+      activeBox = null;
+      updateButtons();
+      render(false);
+    }
+    canvas.addEventListener("pointerup", finishDrag);
+    canvas.addEventListener("pointercancel", finishDrag);
+
+    undoBtn.addEventListener("click", () => {
+      boxes.pop();
+      updateButtons();
+      render(false);
+    });
+    clearBtn.addEventListener("click", () => {
+      boxes.length = 0;
+      updateButtons();
+      render(false);
+    });
+    cancelBtn.addEventListener("click", close);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) close();
+    });
+
+    applyBtn.addEventListener("click", () => {
+      if (!boxes.length) return;
+      render(false);
+      applyBtn.disabled = true;
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          applyBtn.disabled = false;
+          showToast("Could not export redacted photo");
+          return;
+        }
+        const fileInput = document.getElementById("k-photo-file");
+        let appliedViaInput = false;
+        if (fileInput && typeof DataTransfer === "function" && typeof File === "function") {
+          try {
+            const redactedFile = new File([blob], `redacted-${Date.now()}.jpg`, { type: "image/jpeg" });
+            const dt = new DataTransfer();
+            dt.items.add(redactedFile);
+            fileInput.files = dt.files;
+            fileInput.dispatchEvent(new Event("change", { bubbles: true }));
+            appliedViaInput = true;
+          } catch (_) {}
+        }
+        if (!appliedViaInput && imgEl) {
+          const url = URL.createObjectURL(blob);
+          imgEl.src = url;
+        }
+        showToast("Redacted photo applied (original cleared)");
+        close();
+      }, "image/jpeg", 0.85);
+    });
+
+    const loader = new Image();
+    loader.crossOrigin = "anonymous";
+    loader.onload = () => {
+      const natW = loader.naturalWidth || loader.width;
+      const natH = loader.naturalHeight || loader.height;
+      const maxEdge = 1280;
+      const scale = Math.min(1, maxEdge / Math.max(natW, natH, 1));
+      const w = Math.max(1, Math.round(natW * scale));
+      const h = Math.max(1, Math.round(natH * scale));
+      srcCanvas.width = w;
+      srcCanvas.height = h;
+      canvas.width = w;
+      canvas.height = h;
+      srcCanvas.getContext("2d").drawImage(loader, 0, 0, w, h);
+      render(false);
+    };
+    loader.onerror = () => {
+      showToast("Unable to load photo for redaction");
+      close();
+    };
+    loader.src = imgEl.src;
+  }
+
+  function enhancePhotoPreview() {
+    const preview = document.getElementById("k-photo-preview");
+    if (!preview) return;
+    const img = preview.querySelector("img");
+    let trigger = document.querySelector(".ku-redact-trigger");
+    if (!img || !img.getAttribute("src")) {
+      if (trigger) trigger.remove();
+      return;
+    }
+    if (!trigger) {
+      trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "ku-redact-trigger";
+      trigger.textContent = "Blur / redact faces or plates";
+      trigger.addEventListener("click", () => {
+        const currentImg = preview.querySelector("img");
+        if (currentImg) openRedactModal(currentImg);
+      });
+      preview.insertAdjacentElement("afterend", trigger);
+    }
+  }
+
   function injectFab() {
     // kasa.html already has its own native bottom-right Report button (.k-map-report-btn).
   }
@@ -425,6 +705,16 @@
     injectFab();
     enhanceListItems();
     attachPiiGuards();
+    enhancePhotoPreview();
+    const photoPreview = document.getElementById("k-photo-preview");
+    if (photoPreview && window.MutationObserver) {
+      new MutationObserver(enhancePhotoPreview).observe(photoPreview, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["src"]
+      });
+    }
     const listBox = document.getElementById("k-list-items");
     if (listBox && window.MutationObserver) {
       new MutationObserver(enhanceListItems).observe(listBox, { childList: true, subtree: true });
