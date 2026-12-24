@@ -1305,6 +1305,14 @@
         "assets": 9135468,
         "liab": 1290574,
         "url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5308"
+      },
+      "photo": {
+        "url": "https://prsindia.org/files/mlatrack/gujarat/15/mla_images/P.%20K.%20Parmar.jpg",
+        "page": "https://prsindia.org/mlatrack/p-k-parmar",
+        "licence": "PRS Legislative Research (MLA Track)",
+        "author": "PRS India",
+        "article": null,
+        "source": "prs"
       }
     },
     "limdi": {
@@ -1841,6 +1849,14 @@
         "assets": 26347474,
         "liab": 1490155,
         "url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=4917"
+      },
+      "photo": {
+        "url": "https://prsindia.org/files/mlatrack/gujarat/15/mla_images/Hemantbhai%20Hardasbhai%20Ahir.jpg",
+        "page": "https://prsindia.org/mlatrack/hemantbhai-hardasbhai-ahir",
+        "licence": "PRS Legislative Research (MLA Track)",
+        "author": "PRS India",
+        "article": null,
+        "source": "prs"
       }
     },
     "khambhaliya": {
@@ -3479,6 +3495,14 @@
         "serious": true,
         "prevAssets": 182727624,
         "prevElection": "Gujarat2017"
+      },
+      "photo": {
+        "url": "https://prsindia.org/files/mlatrack/gujarat/15/mla_images/Shaileshbhai%20Kanaiyalal%20Mehta.jpg",
+        "page": "https://prsindia.org/mlatrack/shaileshbhai-kanaiyalal-mehta-1",
+        "licence": "PRS Legislative Research (MLA Track)",
+        "author": "PRS India",
+        "article": null,
+        "source": "prs"
       }
     },
     "vadodara-city": {
@@ -3610,6 +3634,14 @@
         "url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6019",
         "prevAssets": 208174744,
         "prevElection": "Gujarat2017"
+      },
+      "photo": {
+        "url": "https://prsindia.org/files/mlatrack/gujarat/15/mla_images/Satendrabhai%20Patel.jpg",
+        "page": "https://prsindia.org/mlatrack/satendrabhai-govindbhai-patel",
+        "licence": "PRS Legislative Research (MLA Track)",
+        "author": "PRS India",
+        "article": null,
+        "source": "prs"
       }
     },
     "padra": {
@@ -3731,6 +3763,14 @@
         "assets": 9999593,
         "liab": 7170000,
         "url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5071"
+      },
+      "photo": {
+        "url": "https://prsindia.org/files/mlatrack/gujarat/15/mla_images/Devkishordasji%20Bhaktisvarupdasji%20Swami.jpg",
+        "page": "https://prsindia.org/mlatrack/devkishordasji-bhaktisvarupdasji-swami",
+        "licence": "PRS Legislative Research (MLA Track)",
+        "author": "PRS India",
+        "article": null,
+        "source": "prs"
       }
     },
     "vagra": {
@@ -3903,7 +3943,15 @@
       "pcSlug": "bardoli",
       "mp": "Parbhubhai Vasava",
       "mpParty": "BJP",
-      "affidavit": null
+      "affidavit": null,
+      "photo": {
+        "url": "https://prsindia.org/files/mlatrack/gujarat/15/mla_images/Kunvarjibhai%20Narsinhbhai%20Halpati.jpg",
+        "page": "https://prsindia.org/mlatrack/kunvarjibhai-narsinhbhai-halpati",
+        "licence": "PRS Legislative Research (MLA Track)",
+        "author": "PRS India",
+        "article": null,
+        "source": "prs"
+      }
     },
     "kamrej": {
       "ac": 158,
