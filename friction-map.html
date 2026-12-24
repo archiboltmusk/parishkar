@@ -73,12 +73,30 @@
 
   <section class="fm-card fm-shield" aria-label="Privacy and no-names rule">
     <h2>Unverified resident log — risk map, not a blacklist</h2>
-    <p class="fm-muted" style="margin:0;"><strong>Do not enter names, phone numbers, vehicle plates, or personal accusations.</strong> Entries are stored <strong>only in this browser's local storage</strong> (<code>parishkar_friction_log_v1</code>) — nothing is sent to a server. You can export anonymized JSON to share patterns with a citizen group or include in a Section 6(1) RTI request.</p>
+    <p class="fm-muted" style="margin:0 0 .65rem;"><strong>Do not enter names, phone numbers, vehicle plates, or personal accusations.</strong> Entries are stored <strong>only in this browser's local storage</strong> (<code>parishkar_friction_log_v1</code>) — nothing is sent to a server. Export anonymized JSON to share patterns or attach to a Section 6(1) RTI request.</p>
+    <p class="fm-muted" style="margin:0;font-size:.81rem;"><strong>Why pair this with systemic tools?</strong> Standalone anonymous logs lose momentum unless tied to transparent budgets and checklists — cross-check patterns with <a href="analytics.html#an-risk-card">Risk Matrix</a>, <a href="money.html">Public Money &amp; Budgets</a>, and <a href="rti-letter.html">Section 6(1) RTI Letter</a>.</p>
   </section>
 
   <section class="fm-card" id="fm-log-card">
     <h2>Record a procedure friction event</h2>
     <form class="fm-form" id="fm-form">
+      <div class="fm-field">
+        <label for="fm-cat">Report category (IPAB model)</label>
+        <select id="fm-cat" required>
+          <option value="paid_extra">Paid extra fee / bribe</option>
+          <option value="resisted">Resisted a demand</option>
+          <option value="honest_service">Honest / smooth service</option>
+          <option value="avoided_clear">Avoided — clear procedure</option>
+        </select>
+      </div>
+      <div class="fm-field">
+        <label for="fm-ev">Evidence / signal quality</label>
+        <select id="fm-ev" required>
+          <option value="receipt_memo">Has receipt / written memo</option>
+          <option value="board_missing">Fee board / checklist missing</option>
+          <option value="verbal_only">Verbal only (unverified)</option>
+        </select>
+      </div>
       <div class="fm-field">
         <label for="fm-dept">Department</label>
         <select id="fm-dept" required>
@@ -134,9 +152,9 @@
     <div class="fm-scroll">
       <table class="fm-table">
         <thead>
-          <tr><th>Department</th><th>Procedure</th><th class="n">Reports</th><th class="n">Median extra (₹)</th><th>Risk</th><th>Action</th></tr>
+          <tr><th>Department</th><th>Procedure</th><th class="n">Extra</th><th class="n">Resisted</th><th class="n">Clean</th><th class="n">Med. extra</th><th>Quality</th><th>Risk</th><th>Action</th></tr>
         </thead>
-        <tbody id="fm-agg-body"><tr><td colspan="6" class="fm-muted">No local entries yet. Add a procedure friction event above or import a shared JSON file.</td></tr></tbody>
+        <tbody id="fm-agg-body"><tr><td colspan="9" class="fm-muted">No local entries yet. Add a procedure friction event above or import a shared JSON file.</td></tr></tbody>
       </table>
     </div>
     <pre class="fm-brief" id="fm-brief" hidden></pre>
@@ -170,32 +188,44 @@
     const bodyEl = document.getElementById('fm-agg-body');
     const briefEl = document.getElementById('fm-brief');
 
+    const evLabel = { receipt_memo: 'Receipt/memo', board_missing: 'No fee board', verbal_only: 'Verbal only' };
     function render() {
       const rows = load();
       if (!rows.length) {
-        bodyEl.innerHTML = '<tr><td colspan="6" class="fm-muted">No local entries yet. Add a procedure friction event above or import a shared JSON file.</td></tr>';
+        bodyEl.innerHTML = '<tr><td colspan="9" class="fm-muted">No local entries yet. Add a procedure friction event above or import a shared JSON file.</td></tr>';
         return;
       }
       const map = new Map();
       for (const r of rows) {
         const key = `${r.dept}||${(r.proc || '').trim().toLowerCase()}`;
-        if (!map.has(key)) map.set(key, { dept: r.dept, proc: r.proc, extras: [], locs: new Set(), notes: [], count: 0 });
+        if (!map.has(key)) map.set(key, { dept: r.dept, proc: r.proc, extras: [], locs: new Set(), notes: [], paid: 0, resisted: 0, clean: 0, evs: {}, count: 0 });
         const g = map.get(key);
+        const cat = r.cat || 'paid_extra';
         g.count++;
-        g.extras.push(Number(r.asked || 0));
+        if (cat === 'paid_extra') { g.paid++; g.extras.push(Number(r.asked || 0)); }
+        else if (cat === 'resisted') { g.resisted++; if (Number(r.asked || 0) > 0) g.extras.push(Number(r.asked || 0)); }
+        else { g.clean++; }
+        const ev = r.ev || 'verbal_only';
+        g.evs[ev] = (g.evs[ev] || 0) + 1;
         if (r.loc) g.locs.add(r.loc);
         if (r.note) g.notes.push(r.note);
       }
-      const groups = [...map.values()].sort((a, b) => b.count - a.count || median(b.extras) - median(a.extras));
+      const groups = [...map.values()].sort((a, b) => (b.paid + b.resisted) - (a.paid + a.resisted) || b.count - a.count || median(b.extras) - median(a.extras));
       bodyEl.innerHTML = groups.map((g, i) => {
         const med = median(g.extras);
-        const cls = g.count >= 3 ? 'fm-hi' : g.count === 2 ? 'fm-md' : 'fm-lo';
-        const lbl = g.count >= 3 ? 'High' : g.count === 2 ? 'Watch' : 'Logged';
+        const neg = g.paid + g.resisted;
+        const cls = neg >= 3 ? 'fm-hi' : neg >= 1 ? 'fm-md' : 'fm-lo';
+        const lbl = neg >= 3 ? 'High' : neg >= 1 ? 'Watch' : 'Clean';
+        const topEv = Object.entries(g.evs).sort((a, b) => b[1] - a[1])[0]?.[0] || 'verbal_only';
+        const qual = `${evLabel[topEv] || topEv}${g.evs.receipt_memo ? ` (${g.evs.receipt_memo} doc)` : ''}`;
         return `<tr>
           <td>${esc(g.dept)}</td>
           <td>${esc(g.proc)}</td>
-          <td class="n">${g.count}</td>
+          <td class="n">${g.paid}</td>
+          <td class="n">${g.resisted}</td>
+          <td class="n">${g.clean}</td>
           <td class="n">₹${med.toLocaleString('en-IN')}</td>
+          <td style="white-space:nowrap;font-size:.82rem;">${esc(qual)}</td>
           <td><span class="fm-pill ${cls}">${lbl}</span></td>
           <td><button type="button" class="fm-btn is-sec" data-brief="${i}" style="padding:.25rem .65rem;font-size:.75rem;">Reform brief</button></td>
         </tr>`;
@@ -204,15 +234,17 @@
         btn.addEventListener('click', () => {
           const g = groups[Number(btn.dataset.brief)];
           if (!g) return;
+          const evSummary = Object.entries(g.evs).map(([k, v]) => `${evLabel[k] || k}: ${v}`).join(', ');
           const text = [
-            `SYSTEMIC PROCEDURE REFORM BRIEF (Unverified Resident Log)`,
+            `SYSTEMIC PROCEDURE REFORM BRIEF (Unverified Resident Log — IPAB 4-Category Model)`,
             `Department: ${g.dept}`,
             `Procedure: ${g.proc}`,
-            `Cluster size: ${g.count} logged friction report(s)`,
-            `Median extra amount reported: ₹${median(g.extras).toLocaleString('en-IN')}`,
+            `Signal breakdown: ${g.paid} extra-fee/bribe · ${g.resisted} resisted · ${g.clean} honest/clear-procedure (${g.count} total)`,
+            `Median extra amount demanded/paid: ₹${median(g.extras).toLocaleString('en-IN')}`,
+            `Evidence quality: ${evSummary}`,
             `Areas cited: ${[...g.locs].join(', ') || '—'}`,
             g.notes.length ? `Common workflow gaps: ${g.notes.slice(0, 3).join(' | ')}` : null,
-            `Recommended systemic fix: Publish a standardized fee & document checklist at the counter/portal, set a dated SLA, and enable online receipt tracking.`,
+            `Recommended systemic fix: Publish a standardized fee & document checklist at the counter/portal, set a dated SLA, and highlight procedures that already deliver clean service.`,
             `Next step: File a Section 6(1) RTI requesting the official Citizen Charter, fee schedule, and average disposal time for this procedure.`
           ].filter(Boolean).join('\n');
           briefEl.hidden = false;
@@ -230,6 +262,8 @@
     document.getElementById('fm-form').addEventListener('submit', e => {
       e.preventDefault();
       const entry = {
+        cat: document.getElementById('fm-cat').value,
+        ev: document.getElementById('fm-ev').value,
         dept: document.getElementById('fm-dept').value,
         proc: document.getElementById('fm-proc').value.trim(),
         loc: document.getElementById('fm-loc').value.trim(),
