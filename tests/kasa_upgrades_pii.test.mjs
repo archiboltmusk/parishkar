@@ -92,4 +92,13 @@ assert.deepEqual(
   { reported: 3, open: 3, fixed: 0, fake: 0 }
 );
 
-console.log('kasa-upgrades PII, tier, redact, cluster, proof & ward card tests passed');
+// Low-light photo brightness assessment
+const { assessPhotoBrightness } = ctx.KasaSafety;
+assert.equal(assessPhotoBrightness(15).level, 'very_dark');
+assert.equal(assessPhotoBrightness(15).isDark, true);
+assert.equal(assessPhotoBrightness(50).level, 'dark');
+assert.equal(assessPhotoBrightness(50).isDark, true);
+assert.equal(assessPhotoBrightness(120).isDark, false);
+assert.equal(assessPhotoBrightness(NaN).level, 'unknown');
+
+console.log('kasa-upgrades PII, tier, redact, cluster, proof, ward card & brightness tests passed');

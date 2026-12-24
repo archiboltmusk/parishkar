@@ -180,6 +180,18 @@
     return qs ? `rti-letter.html?${qs}` : "rti-letter.html";
   }
 
+  function assessPhotoBrightness(avgLuma) {
+    const l = Number(avgLuma);
+    if (!Number.isFinite(l)) return { isDark: false, level: "unknown", hint: "" };
+    if (l < 25) {
+      return { isDark: true, level: "very_dark", hint: "Very dark photo — move into light or use flash" };
+    }
+    if (l < 65) {
+      return { isDark: true, level: "dark", hint: "It is dark. Stand close so the photo is clear" };
+    }
+    return { isDark: false, level: "ok", hint: "" };
+  }
+
   root.KasaSafety = {
     scrubPII,
     classifyTier,
@@ -189,7 +201,8 @@
     checkResolutionProof,
     parseWardStatsText,
     extractSheetMetrics,
-    buildRtiLetterUrl
+    buildRtiLetterUrl,
+    assessPhotoBrightness
   };
   if (typeof document === "undefined") return;
 
@@ -956,6 +969,45 @@
     loader.src = imgEl.src;
   }
 
+  function checkPreviewBrightness(img, preview) {
+    const existing = document.querySelector(".ku-bright-hint");
+    if (!img || !img.getAttribute("src")) {
+      if (existing) existing.remove();
+      return;
+    }
+    const probe = new Image();
+    probe.crossOrigin = "anonymous";
+    probe.onload = () => {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 32;
+        c.height = 32;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(probe, 0, 0, 32, 32);
+        const data = ctx.getImageData(0, 0, 32, 32).data;
+        let sum = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          sum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        }
+        const avg = sum / (data.length / 4);
+        const res = assessPhotoBrightness(avg);
+        let pill = document.querySelector(".ku-bright-hint");
+        if (!res.isDark) {
+          if (pill) pill.remove();
+          return;
+        }
+        if (!pill) {
+          pill = document.createElement("div");
+          pill.className = "ku-bright-hint";
+          pill.setAttribute("role", "status");
+          preview.insertAdjacentElement("afterend", pill);
+        }
+        pill.textContent = res.hint;
+      } catch (_) {}
+    };
+    probe.src = img.src;
+  }
+
   function enhancePhotoPreview() {
     const preview = document.getElementById("k-photo-preview");
     if (!preview) return;
@@ -963,6 +1015,8 @@
     let trigger = document.querySelector(".ku-redact-trigger");
     if (!img || !img.getAttribute("src")) {
       if (trigger) trigger.remove();
+      const oldHint = document.querySelector(".ku-bright-hint");
+      if (oldHint) oldHint.remove();
       return;
     }
     if (!trigger) {
@@ -976,6 +1030,7 @@
       });
       preview.insertAdjacentElement("afterend", trigger);
     }
+    checkPreviewBrightness(img, preview);
   }
 
   function injectFab() {

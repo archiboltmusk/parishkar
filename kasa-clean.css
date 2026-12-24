@@ -5517,3 +5517,57 @@ html[data-theme="dark"] .ku-ctr-meta b {
     transition: none !important;
   }
 }
+
+/* === City Picker Footer & Low-Light Photo Hint Pill === */
+.ku-place-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #eef2f6;
+}
+html[data-theme="dark"] .ku-place-foot {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+.ku-place-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 40px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #0f172a !important;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.ku-place-add:hover {
+  background: #e2e8f0;
+}
+html[data-theme="dark"] .ku-place-add {
+  background: #27272a;
+  color: #f4f4f5 !important;
+}
+.ku-place-ver {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: #64748b !important;
+  text-decoration: none;
+}
+.ku-place-ver:hover {
+  color: #dc2626 !important;
+}
+
+.ku-bright-hint {
+  margin-top: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-align: center;
+}
