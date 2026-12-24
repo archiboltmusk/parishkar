@@ -119,6 +119,28 @@
         "verifiedDate": "2026-11-17",
         "sourceUrl": "https://cdn.s3waas.gov.in/s343ec517d68b6edd3015b3edc9a11367b/uploads/2026/11/17938576467348.pdf"
       }
+    ],
+    "power": [
+      {
+        "name": "Smt. Seema Das (Roy)",
+        "job": "cgro",
+        "designation": "Chief Engineer & Central Grievance Redressal Officer (CGRO), WBSEDCL",
+        "scope": "state",
+        "phone": "033-23591943",
+        "email": "crmcell@wbsedcl.in",
+        "office": "CRM Cell, Vidyut Bhavan, 1st Floor, C Block, Karunamoyee, Salt Lake, Kolkata - 700091",
+        "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+      },
+      {
+        "name": "",
+        "officeOnly": true,
+        "job": "ombudsman",
+        "designation": "Office of the Ombudsman, West Bengal Electricity Regulatory Commission (WBERC)",
+        "scope": "state",
+        "phone": "033-29623756",
+        "office": "Plot No.-AH/5 (2nd Floor), Action Area-1A, New Town, Rajarhat, Kolkata - 700163",
+        "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+      }
     ]
   },
   "districts": {
@@ -157,6 +179,18 @@
           "email": "apd.dllro@gmail.com",
           "office": "Office of the District , Magistrate, Alipurduar DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
         }
+      ],
+      "power": [
+        {
+          "name": "Sri Pratim Kr Datta",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (Com) — Alipurduar Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "03564-295435 / 9332794033",
+          "email": "rgro.alipurduar@wbsedcl.in",
+          "office": "Dooars Kanya, Room No. 501, Alipurduar - 736121",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+        }
       ]
     },
     "bankura": {
@@ -193,6 +227,18 @@
           "cadre": "IAS",
           "phone": "03242-252715",
           "email": "dllrobku@gmail.com"
+        }
+      ],
+      "power": [
+        {
+          "name": "Sri Sourav Mondal",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (E) — Bankura Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "03242-250880 / 9332792940",
+          "email": "rgro.bnk@wbsedcl.in",
+          "office": "Bidyut Prasasonik Bhavan, Lalbazar, Bankura",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ]
     },
@@ -241,6 +287,18 @@
           "scope": "district",
           "verifiedDate": "2026-11-02",
           "sourceUrl": "https://birbhum.gov.in/collectorate/"
+        }
+      ],
+      "power": [
+        {
+          "name": "Sri Arpan Chaudhuri",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (Com) — Birbhum Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "03462-255682 / 9332791903",
+          "email": "rgro.birbhum@wbsedcl.in",
+          "office": "Super Market Complex, 2nd Floor, Suri, Birbhum - 731101",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ]
     },
@@ -294,6 +352,18 @@
           "email": "admlro-wb.cbr@coochbehar.gov.in",
           "office": "D.L.. & L.R. Office, Cooch Behar, 736101"
         }
+      ],
+      "power": [
+        {
+          "name": "Sri Utpal Das",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), S.E. (E) — Cooch Behar Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "03582-229049 / 9332789191",
+          "email": "rgro.coochbehar@wbsedcl.in",
+          "office": "N.N. Road by Lane, opposite to N.N. Park, Cooch Behar - 736101",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+        }
       ]
     },
     "dakshin-dinajpur": {
@@ -318,6 +388,18 @@
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
           "cadre": "IAS"
+        }
+      ],
+      "power": [
+        {
+          "name": "Sri Shubhadip Banerjee",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), S.E. (E) — Dakshin Dinajpur Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "03522-255035 / 9332789339",
+          "email": "rgro.dd@wbsedcl.in",
+          "office": "Beltala Park, Near Beltala Post Office, Balurghat, Dakshin Dinajpur - 733103",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ]
     },
@@ -354,6 +436,18 @@
           "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
           "cadre": "WBCS (Exe.)"
         }
+      ],
+      "power": [
+        {
+          "name": "Sri Pema Sherpa",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), S.E. (E) — Darjeeling Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "0353-2540571 / 9332789023",
+          "email": "rgro.darjeeling@wbsedcl.in",
+          "office": "3rd Floor, Administrative Building, Power House Campus, 2nd Mile, Sevoke Road, Siliguri - 734001",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+        }
       ]
     },
     "hooghly": {
@@ -378,6 +472,18 @@
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
           "cadre": "IAS"
+        }
+      ],
+      "power": [
+        {
+          "name": "Sri Partha Dutta",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (E) — Hooghly Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "033-26865487 / 9230966204",
+          "email": "rgro.hoogly@wbsedcl.in",
+          "office": "Hooghly Regional Office, Rammandir, Chinsurah R.S., Hooghly - 712102",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ]
     },
@@ -415,6 +521,18 @@
           "cadre": "IAS",
           "phone": "033-2641-2749",
           "email": "dllrohowrah2017@gmail.com"
+        }
+      ],
+      "power": [
+        {
+          "name": "Sri Amlan Kanti Nath",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (E) — Howrah Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "033-26370499 / 9230961378",
+          "email": "rgro.howrah@wbsedcl.in",
+          "office": "13, NS Road, Mallick Phatak, Howrah - 711101",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ]
     },
@@ -502,15 +620,14 @@
       ],
       "power": [
         {
-          "name": "",
-          "officeOnly": true,
+          "name": "Kaustav Das",
           "job": "rm_rgro",
-          "designation": "Superintending Engineer & Regional Manager, WBSEDCL, Jalpaiguri",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (E) — Jalpaiguri Regional Office, WBSEDCL",
           "scope": "district",
-          "email": "rmjpgwbsedcl@gmail.com",
-          "office": "SJDA Complex, Jalpaiguri",
-          "verifiedDate": "2025-06-10",
-          "sourceUrl": "https://jalpaiguri.gov.in/line-department/"
+          "phone": "03561-257840 / 9332789136",
+          "email": "rgro.jalpaiguri@wbsedcl.in",
+          "office": "SJDA Complex, P.O. Denguajhar, Jalpaiguri - 735121",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ],
       "forests": [
@@ -591,6 +708,18 @@
           "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "03221-259717"
+        }
+      ],
+      "power": [
+        {
+          "name": "Sri Rajesh Kundu",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), S.E. (E) — Jhargram Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "9332794105",
+          "email": "rm.jhargram@wbsedcl.in",
+          "office": "Office of the Regional Manager, Power House Complex, 1st Floor, Ghoradhara, Jhargram - 721507",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ]
     },
@@ -682,6 +811,18 @@
           "verifiedDate": "2026-05-27",
           "sourceUrl": "https://kalimpong.gov.in/police-3/"
         }
+      ],
+      "power": [
+        {
+          "name": "Sri Prabal Lama",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (Com) — Kalimpong Region, WBSEDCL",
+          "scope": "district",
+          "phone": "9332789117 / 9332789119",
+          "email": "rm.kalimpong@wbsedcl.in",
+          "office": "10th Mile, Tirpai Road, Power House Campus, Kalimpong",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+        }
       ]
     },
     "kolkata": {
@@ -733,6 +874,18 @@
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
           "cadre": "IAS"
+        }
+      ],
+      "power": [
+        {
+          "name": "Sri Santanu Roy",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), S.E. (E) — Malda Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "03512-220456 / 9332791363",
+          "email": "rm.malda@wbsedcl.in",
+          "office": "Malda Regional Office, 1st Floor, Administrative Building (WBSEDCL), Rabindra Avenue, Malda - 732101",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ]
     },
@@ -801,6 +954,18 @@
           "cadre": "WBCS (Exe.)",
           "office": "Office of The District Magistrate & Collectorate Berhampore"
         }
+      ],
+      "power": [
+        {
+          "name": "Sumit Sen",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (E) — Murshidabad Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "03482-250924 / 9332789534",
+          "email": "rgro.murshidabad@wbsedcl.in",
+          "office": "Cantonment Road, opp. Ritwik Sadan, Murshidabad - 742101",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+        }
       ]
     },
     "nadia": {
@@ -836,6 +1001,18 @@
           "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "email": "admlrnadia@gmail.com"
+        }
+      ],
+      "power": [
+        {
+          "name": "Sri Tanmoy Biswas",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (Com.) — Nadia Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "03472-251150 / 9332789659",
+          "email": "rgro.nadia@wbsedcl.in",
+          "office": "Administrative Building, Power House Complex, Bejikhali, Krishnanagar - 741101",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ]
     },
@@ -875,6 +1052,28 @@
           "email": "admlr-nprg@nic.in",
           "office": "Office of the District Magistrate, North 24 Parganas, Kolkata- 700124"
         }
+      ],
+      "power": [
+        {
+          "name": "Smt. Priyangbada Sarkar",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (E) — Bidhannagar Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "033-23248415 / 9230961519",
+          "email": "rgro.bidhannagar@wbsedcl.in",
+          "office": "Finance Center, 2nd Floor, CBD Plot No-1, Action Area-II, New Town, Rajarhat, Kolkata - 700161",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+        },
+        {
+          "name": "Md. Jiaur Rahaman Mondal",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), S.E. (E) — 24 Pgn (N) Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "033-25920353 / 9230959772",
+          "email": "rgro.north24pgs@wbsedcl.in",
+          "office": "Administrative Building (Ground & 1st Floor), B.T. Road, Vivek Nagar, Khardah, North 24 Parganas - 700119",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+        }
       ]
     },
     "paschim-bardhaman": {
@@ -898,6 +1097,18 @@
           "office": "Office of the District Magistrate, Paschim Bardhaman",
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+        }
+      ],
+      "power": [
+        {
+          "name": "Sri Samarendra Mondal",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (E) — Paschim Burdwan Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "0341-2251787 / 9332791709",
+          "email": "rgro.paschimburdwan@wbsedcl.in",
+          "office": "Kalyanpur Housing Estate, Kalyanpur Market, Ramkrishna Mission, Asansol - 713305",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ]
     },
@@ -934,6 +1145,18 @@
           "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
           "cadre": "WBCS (Exe.)",
           "phone": "8001347744"
+        }
+      ],
+      "power": [
+        {
+          "name": "Ms. Jayasree Paul",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (E) — Paschim Midnapur Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "03222-275655 / 9332792529",
+          "email": "rgro.paschimmedinipur@wbsedcl.in",
+          "office": "RGRO Administrative Building, 2nd Floor, Burdge Town, Paschim Midnapur - 721101",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ]
     },
@@ -983,6 +1206,18 @@
           "cadre": "WBCS (Exe.)",
           "phone": "0342-2634085",
           "email": "dlropurbabardhaman@gmail.com"
+        }
+      ],
+      "power": [
+        {
+          "name": "Sri Sujoy Dutta",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), S.E. (E) — Purba Burdwan Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "0342-2662424 / 9332791605",
+          "email": "rgro.purbaburdwan@wbsedcl.in",
+          "office": "1st Floor, New Administrative Building, Power House Complex, Frezer Avenue, Burdwan - 713101",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ]
     },
@@ -1096,6 +1331,18 @@
           "cadre": "IAS",
           "phone": "8373063002",
           "email": "admlr-purb-wb@nic.in"
+        }
+      ],
+      "power": [
+        {
+          "name": "Sri Rabi Kumar",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (E) — Purba Midnapore Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "03228-263256 / 9332792710",
+          "email": "rgro.purbamedinipur@wbsedcl.in",
+          "office": "3rd Floor, Bijli Bhavan, Daharpur, Tamluk, Purba Medinipur",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ]
     },
@@ -1244,14 +1491,13 @@
       ],
       "power": [
         {
-          "name": "",
-          "officeOnly": true,
+          "name": "Sri Chanchal Mondal",
           "job": "rm_rgro",
-          "designation": "Regional Manager / Regional Grievance Redressal Officer (WBSEDCL)",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (E) — Purulia Regional Office, WBSEDCL",
           "scope": "district",
-          "phone": "03252-255361",
+          "phone": "03252-255361 / 9332793054",
           "email": "rgro.purulia@wbsedcl.in",
-          "office": "Tarit Bhavan, First Floor, Deshbandhu Road, Purulia - 723101",
+          "office": "Office of the Regional Manager, Tarit Bhavan, 1st Floor, Deshbandhu Road, Purulia - 723101",
           "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
         }
       ],
@@ -1326,6 +1572,18 @@
           "phone": "2479-2196",
           "email": "dllro.s24pgs@gmail.com"
         }
+      ],
+      "power": [
+        {
+          "name": "Kaunish Bijali",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), S.E. (E) — 24 Pgn (S) Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "033-24230493 / 9230959527",
+          "email": "rgro.south24pgs@wbsedcl.in",
+          "office": "Administrative Building (1st Floor), Baruipur, Padmapukur, Kulpi Road, Kolkata - 700144",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+        }
       ]
     },
     "uttar-dinajpur": {
@@ -1351,21 +1609,33 @@
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
           "cadre": "IAS"
         }
+      ],
+      "power": [
+        {
+          "name": "Sidhartha Sahoo",
+          "job": "rm_rgro",
+          "designation": "Regional Grievance Redressal Officer (RGRO), D.E. (E) — Uttar Dinajpur Regional Office, WBSEDCL",
+          "scope": "district",
+          "phone": "03523-252529 / 9332794011",
+          "email": "rgro.ud@wbsedcl.in",
+          "office": "Administrative Building, WBSEDCL, Shivbari, Mohanbati, Raiganj - 733134",
+          "sourceUrl": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/Grievance_Redressal_for_consumers.html"
+        }
       ]
     }
   },
   "summary": {
     "districts_covered": 23,
     "districts_total": 23,
-    "district_desks_total": 105,
-    "district_desks_named": 88,
-    "state_heads_total": 5,
+    "district_desks_total": 126,
+    "district_desks_named": 111,
+    "state_heads_total": 7,
     "by_sector": {
       "forests": 4,
       "health": 48,
       "land_revenue": 18,
       "police": 22,
-      "power": 2,
+      "power": 23,
       "roads_pwd": 4,
       "water_phe": 2,
       "welfare_food": 5
