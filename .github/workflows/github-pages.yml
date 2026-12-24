@@ -30,6 +30,10 @@ jobs:
             --exclude 'tests' --exclude 'tools' --exclude 'deploy' --exclude 'mobile' --exclude 'desktop' --exclude '_archive' --exclude '*.md' --exclude 'og-card.html' --exclude 'nav-minimal.html' \
             --exclude '.gitignore' --exclude 'vercel.json' --exclude 'wrangler.jsonc' --exclude '.assetsignore' --exclude 'worker.js' --exclude 'WEST BENGAL*.geojson' ./ deploy/
           test -f deploy/kasa.html && test -f deploy/site-shell.js && test -f deploy/site-shell.css
+          if [ -f deploy/sw.js ]; then
+            SHORT_SHA="${GITHUB_SHA::7}"
+            sed -i.bak "s/const VERSION = 'kasa-v2-[^']*';/const VERSION = 'kasa-v2-${SHORT_SHA}';/" deploy/sw.js && rm -f deploy/sw.js.bak
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

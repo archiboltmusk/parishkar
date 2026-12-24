@@ -14,6 +14,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 
 concurrency:
   group: radar-daily
@@ -56,4 +57,18 @@ jobs:
             gh workflow run github-pages.yml --ref main
           else
             echo "no radar changes"
+          fi
+
+      - name: Alert on failure via GitHub Issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ISSUE_NUM=$(gh issue list --state open --label automation-alert --limit 1 --json number --jq '.[0].number // empty' || true)
+          if [ -z "$ISSUE_NUM" ]; then
+            gh label create automation-alert --color B91C1C --description "Automated workflow failure alerts" 2>/dev/null || true
+            gh issue create --title "Automation Alert: scheduled workflow failed" --label automation-alert --body "Workflow **${{ github.workflow }}** failed on run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} at $(date -u +'%Y-%m-%d %H:%M UTC')."
+          else
+            gh issue comment "$ISSUE_NUM" --body "Workflow **${{ github.workflow }}** failed on run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} at $(date -u +'%Y-%m-%d %H:%M UTC')."
           fi
