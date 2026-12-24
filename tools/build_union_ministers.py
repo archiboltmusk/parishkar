@@ -1,39 +1,34 @@
 #!/usr/bin/env python3
 """
 Union Ministers Seed Builder for Parishkar.
-Outputs structured, source-cited Union Minister records for public.ministers.
+Reads verified incumbent records from places/union_ministers.json and outputs
+structured, source-cited Union Minister records for public.ministers.
 """
 import json
+from pathlib import Path
 import sys
 
-UNION_MINISTERS_SEED = [
-    {
-        "name": "Narendra Modi",
-        "portfolio": "Prime Minister; Ministry of Personnel, Public Grievances and Pensions",
-        "party": "BJP",
-        "constituency": "Varanasi",
-        "rti_portal_url": "https://rtionline.gov.in/",
-        "source_url": "https://www.india.gov.in/my-government/whos-who/council-ministers",
-    },
-    {
-        "name": "Amit Shah",
-        "portfolio": "Ministry of Home Affairs; Ministry of Cooperation",
-        "party": "BJP",
-        "constituency": "Gandhinagar",
-        "rti_portal_url": "https://rtionline.gov.in/",
-        "source_url": "https://www.india.gov.in/my-government/whos-who/council-ministers",
-    },
-    {
-        "name": "Nirmala Sitharaman",
-        "portfolio": "Ministry of Finance; Ministry of Corporate Affairs",
-        "party": "BJP",
-        "constituency": "Rajya Sabha (Karnataka)",
-        "rti_portal_url": "https://rtionline.gov.in/",
-        "source_url": "https://www.india.gov.in/my-government/whos-who/council-ministers",
-    },
-]
+DATA_PATH = Path(__file__).resolve().parent.parent / "places" / "union_ministers.json"
+
+
+def build_seed():
+    payload = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    source_url = payload.get("source", "")
+    rti_url = payload.get("rti_portal_url", "")
+    return [
+        {
+            "name": m["name"],
+            "rank": m["rank"],
+            "portfolio": m["portfolio"],
+            "party": m["party"],
+            "state": m["state"],
+            "rti_portal_url": rti_url,
+            "source_url": source_url,
+        }
+        for m in payload.get("ministers", [])
+    ]
 
 
 if __name__ == "__main__":
-    json.dump(UNION_MINISTERS_SEED, sys.stdout, indent=2)
+    json.dump(build_seed(), sys.stdout, ensure_ascii=False, indent=2)
     print()

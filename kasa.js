@@ -8163,6 +8163,13 @@ function initPlacePicker(){
   if (!btn || !dlg || !window.KasaPlaces) { if (btn) btn.hidden = true; return; }
   const pick = async (key, label) => {
     dlg.close();
+    if (key === 'bengaluru' && mainMap){
+      userMovedMap = true;
+      KasaPlaces.remember(key);
+      mainMap.flyTo({ center: [77.5946, 12.9716], zoom: 10.5, duration: 800 });
+      mainMap.once('moveend', () => KasaPlaces.brand(key, label || 'Bengaluru'));
+      return;
+    }
     const b = await KasaPlaces.boxOf(key);
     if (!b || !mainMap) return;
     userMovedMap = true;
@@ -8176,7 +8183,7 @@ function initPlacePicker(){
     const cur = KasaPlaces.current || 'purulia';
     const towns = KasaPlaces.list.filter(p => p.bbox).map(p => [p.slug, p.name]);
     const districts = Object.entries(KasaPlaces.districts).filter(([k]) => k !== 'purulia').map(([k, v]) => ['district:' + k, t('pl_district', { d: v })]);
-    const items = [['bengal', t('pk_state'), 'k-place-wide'], ['purulia', 'Purulia'], ...towns,
+    const items = [['bengal', t('pk_state'), 'k-place-wide'], ['purulia', 'Purulia'], ['bengaluru', 'Bengaluru (GBA 2025 · 369 wards)', 'k-place-wide', 'Bengaluru'], ...towns,
       ...districts.sort((a, b) => a[1].localeCompare(b[1]))];
     // Every other state and district in India (places/in/index.json), after West Bengal's.
     const india = (await KasaPlaces.inPlaces().catch(() => [])).sort((a, b) => a.name.localeCompare(b.name));
