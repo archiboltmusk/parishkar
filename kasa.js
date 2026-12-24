@@ -3838,10 +3838,12 @@ function renderSheet(){
       <div class="nk-overdue-title">${days} days open</div>
       <p class="nk-overdue-sub">It’s past its ${r.slaDays}-day target. Posting it publicly puts it in front of officials and your neighbours.</p>
       <div class="nk-overdue-btns">
-        <a class="nk-btn-x" href="https://x.com/intent/tweet?text=${encodeURIComponent(`${place} (${placeLabel(r)}) — open for ${days} days on Parishkar Purulia. ${location.origin}${location.pathname}?report=${r.id}`)}" target="_blank" rel="noopener">𝕏 Post on X</a>
+        <a class="nk-btn-x" href="https://x.com/intent/tweet?text=${encodeURIComponent(`${place} (${placeLabel(r)}) — open for ${days} days on ${brandName(r)}. ${location.origin}${location.pathname}?report=${r.id}`)}" target="_blank" rel="noopener">𝕏 Post on X</a>
         <a class="nk-btn-esc" href="${r.ward ? `ward.html?ward=${encodeURIComponent(r.ward)}` : 'escalate.html'}">↗ Escalate</a>
       </div>
-      ${STATE_HELPLINE ? `<div class="nk-overdue-help">Or call the helpline <a href="tel:+91${esc(STATE_HELPLINE)}">${esc(CITY.stateHelplineDisplay || STATE_HELPLINE)}</a></div>` : ''}
+      ${r.area === 'place' && r.state && !/west bengal/i.test(r.state)
+        ? `<div class="nk-overdue-help">Or file on <a href="https://pgportal.gov.in/" target="_blank" rel="noopener">CPGRAMS (national portal)</a></div>`
+        : STATE_HELPLINE ? `<div class="nk-overdue-help">Or call the helpline <a href="tel:+91${esc(STATE_HELPLINE)}">${esc(CITY.stateHelplineDisplay || STATE_HELPLINE)}</a></div>` : ''}
     </div>` : ''}
     ${!r.pending && r.status !== 'resolved' ? `
     <a class="nk-letter-card" href="${r.ward ? `ward.html?ward=${encodeURIComponent(r.ward)}` : 'rti-letter.html'}">
@@ -4095,20 +4097,22 @@ const STATE_HELPLINE_EMAIL = CITY.stateHelplineEmail || '';
 const CENTRAL_CATS = ['road', 'water', 'hand_pump', 'anganwadi', 'health_centre', 'school', 'rural_jobs'];
 function renderEscalate(r){
   const msg = reportMessage(r);
+  const isOtherState = r.area === 'place' && r.state && !/west bengal/i.test(r.state);
   const items = [];
-  if (STATE_HELPLINE) items.push([`tel:+91${STATE_HELPLINE}`, t('esc_state', { n: CITY.stateHelplineDisplay || STATE_HELPLINE }), t('esc_state_s')]);
-  if (STATE_HELPLINE_EMAIL) items.push([`mailto:${STATE_HELPLINE_EMAIL}?subject=${encodeURIComponent(CITY_NAME + ' — ' + t('cat_' + r.category))}&body=${encodeURIComponent(msg)}`, t('esc_state_mail'), STATE_HELPLINE_EMAIL]);
+  if (!isOtherState && STATE_HELPLINE) items.push([`tel:+91${STATE_HELPLINE}`, t('esc_state', { n: CITY.stateHelplineDisplay || STATE_HELPLINE }), t('esc_state_s')]);
+  if (!isOtherState && STATE_HELPLINE_EMAIL) items.push([`mailto:${STATE_HELPLINE_EMAIL}?subject=${encodeURIComponent(placeLabel(r) + ' — ' + t('cat_' + r.category))}&body=${encodeURIComponent(msg)}`, t('esc_state_mail'), STATE_HELPLINE_EMAIL]);
   if (r.category === 'rural_jobs') items.push(['https://nrega.dord.gov.in/', t('esc_nrega'), t('esc_nrega_s')]);
-  if (CENTRAL_CATS.includes(r.category)) items.push(['https://pgportal.gov.in/', t('esc_cpgrams'), t('esc_cpgrams_s')]);
+  if (isOtherState || CENTRAL_CATS.includes(r.category)) items.push(['https://pgportal.gov.in/', t('esc_cpgrams'), t('esc_cpgrams_s')]);
   // WBSEDCL is Purulia's supplier; other places (Kolkata: CESC) have their own.
   if (r.category === 'streetlight' && CITY.powerUtilityUrl && r.area !== 'place') items.push([CITY.powerUtilityUrl, t('esc_power'), t('esc_power_s')]);
-  if (CITY.rtiPortalUrl) items.push([CITY.rtiPortalUrl, t('esc_rti'), t('esc_rti_s')]);
+  if (isOtherState) items.push(['https://rtionline.gov.in/', t('esc_rti'), 'Central government RTI Online portal']);
+  else if (CITY.rtiPortalUrl) items.push([CITY.rtiPortalUrl, t('esc_rti'), t('esc_rti_s')]);
   return `
     <div class="k-escalate">
       <div class="k-acc-reps-label">${esc(t('esc_title'))}</div>
       <p class="k-esc-note">${esc(t('esc_note'))}</p>
       ${items.map(([href, label, sub]) => `<a class="k-esc-item" href="${esc(href)}" ${href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}><b>${esc(label)}</b><small>${esc(sub)}</small></a>`).join('')}
-      ${isOverdue(r) && r.area !== 'place' ? `<button type="button" class="k-esc-item k-esc-rti-gen" data-rti="${esc(r.id)}"><b>${esc(t('esc_rti_gen'))}</b><small>${esc(t('esc_rti_gen_s'))}</small></button>` : ''}
+      ${isOverdue(r) ? `<button type="button" class="k-esc-item k-esc-rti-gen" data-rti="${esc(r.id)}"><b>${esc(t('esc_rti_gen'))}</b><small>${esc(t('esc_rti_gen_s'))}</small></button>` : ''}
       ${renderLetter(r)}
       <button type="button" class="k-btn k-btn-ghost k-esc-copy" data-copy-msg="${esc(r.id)}">📋 ${esc(t('esc_copy_msg'))}</button>
       <button type="button" class="k-btn k-btn-ghost k-esc-copy" data-copy-link="${esc(r.id)}">🔗 ${esc(t('ct_copy'))}</button>
@@ -4257,6 +4261,10 @@ function placeLabelEN(r){
 function rtiHTML(r){
   const catLabel = tEN('cat_' + r.category);
   const place = placeLabelEN(r);
+  const isPurulia = r.area !== 'place' && !r.state;
+  const locLine = isPurulia ? 'Purulia, West Bengal' : ([r.district, r.state].filter(Boolean).join(', ') || place);
+  const placeShort = isPurulia ? 'Purulia' : (r.district || r.state || place);
+  const brand = brandName(r);
   const filed = new Date(r.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
   const days = daysSince(r.createdAt);
   const link = reportLink(r.id);
@@ -4278,7 +4286,7 @@ li{margin:6px 0;}
 </style></head><body>
 
 <div class="banner">
-<strong>This is a filled draft, not a submitted application.</strong> Fill in your name and address below (RTI legally requires a named, addressed applicant — the report itself stays anonymous; this is a separate document you choose to file). Attach the ₹10 fee (postal order/court fee stamp, per the office's process; fee-exempt if you hold a BPL card). <strong>For Purulia Municipality: file this offline (by post or in person) to the Purulia Municipality office, not through any state or online portal.</strong> Confirm you have the correct Public Information Officer for the office named below before sending — this line is generated from the report's category, not verified against a live PIO directory.
+<strong>This is a filled draft, not a submitted application.</strong> Fill in your name and address below (RTI legally requires a named, addressed applicant — the report itself stays anonymous; this is a separate document you choose to file). Attach the ₹10 fee (postal order/court fee stamp, per the office's process; fee-exempt if you hold a BPL card). ${isPurulia ? '<strong>For Purulia Municipality: file this offline (by post or in person) to the Purulia Municipality office, not through any state or online portal.</strong>' : 'Confirm the Public Information Officer (PIO) for the local municipal or district office before sending, or file central-government matters online at <a href="https://rtionline.gov.in/">rtionline.gov.in</a>.'} This office line is generated from the report's category, not verified against a live PIO directory.
 </div>
 
 <h1>APPLICATION UNDER THE RIGHT TO INFORMATION ACT, 2005</h1>
@@ -4287,7 +4295,7 @@ li{margin:6px 0;}
 <p>To,<br>
 The Public Information Officer,<br>
 <strong>${esc(agencyLine)}</strong><br>
-Purulia, West Bengal — <span class="blank">&nbsp;</span></p>
+${esc(locLine)} — <span class="blank">&nbsp;</span></p>
 
 <p>From,<br>
 Name: <span class="blank">&nbsp;</span><br>
@@ -4319,11 +4327,11 @@ A report of <strong>${esc(catLabel)}</strong> at <strong>${esc(place)}</strong> 
 <p>I request the information be provided within 30 days as required under Section 7(1) of the Act.</p>
 
 <p style="margin-top:32px;">Date: <span class="blank">&nbsp;</span></p>
-<p>Place: Purulia</p>
+<p>Place: ${esc(placeShort)}</p>
 <p style="margin-top:24px;">Signature: <span class="blank">&nbsp;</span></p>
 
 <p class="foot">
-Generated from a public report on Parishkar Bengal. This platform did not file this application and is not the applicant — you are. If the reply is inadequate or doesn't arrive within 30 days, a First Appeal to the same department's appellate authority is the next legal step under Section 19(1) of the Act.
+Generated from a public report on ${esc(brand)}. This platform did not file this application and is not the applicant — you are. If the reply is inadequate or doesn't arrive within 30 days, a First Appeal to the same department's appellate authority is the next legal step under Section 19(1) of the Act.
 </p>
 
 </body></html>`;
