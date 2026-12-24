@@ -39,9 +39,9 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Install BeautifulSoup4
         run: pip install --quiet beautifulsoup4
       - name: Run Parishkar site health check
