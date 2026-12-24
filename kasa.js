@@ -1743,18 +1743,19 @@ function wardGeoWithCounts(){
 
 function addWardLayers(){
   if (!mainMap || !state.wardGeo || mainMap.getSource('wards')) return;
+  const _before = mainMap.getLayer('clusters') ? 'clusters' : undefined;
   mainMap.addSource('wards', { type: 'geojson', data: wardGeoWithCounts() });
   mainMap.addLayer({ id: 'wards-fill', type: 'fill', source: 'wards', paint: {
     'fill-color': '#ef4444',
     'fill-opacity': ['interpolate', ['linear'], ['coalesce', ['get', 'openCount'], 0], 0, 0.09, 1, 0.15, 3, 0.24, 6, 0.34, 12, 0.46]
-  } }, 'clusters');
+  } }, _before);
   mainMap.addLayer({ id: 'wards-hover', type: 'fill', source: 'wards', filter: ['==', ['get', 'ward'], -1],
-    paint: { 'fill-color': '#dc2626', 'fill-opacity': .11 } }, 'clusters');
+    paint: { 'fill-color': '#dc2626', 'fill-opacity': .11 } }, _before);
   mainMap.addLayer({ id: 'wards-selected', type: 'fill', source: 'wards', filter: ['==', ['get', 'ward'], -1],
-    paint: { 'fill-color': '#dc2626', 'fill-opacity': .22 } }, 'clusters');
-  mainMap.addLayer({ id: 'wards-line', type: 'line', source: 'wards', paint: { 'line-color': '#dc2626', 'line-opacity': .55, 'line-width': 1.1 } }, 'clusters');
+    paint: { 'fill-color': '#dc2626', 'fill-opacity': .22 } }, _before);
+  mainMap.addLayer({ id: 'wards-line', type: 'line', source: 'wards', paint: { 'line-color': '#dc2626', 'line-opacity': .55, 'line-width': 1.1 } }, _before);
   mainMap.addLayer({ id: 'wards-hover-line', type: 'line', source: 'wards', filter: ['==', ['get', 'ward'], -1],
-    paint: { 'line-color': '#dc2626', 'line-opacity': .95, 'line-width': 2.5 } }, 'clusters');
+    paint: { 'line-color': '#dc2626', 'line-opacity': .95, 'line-width': 2.5 } }, _before);
   mainMap.on('mousemove', 'wards-fill', e => {
     const n = Number(e.features?.[0]?.properties?.ward);
     if (!Number.isFinite(n)) return;
