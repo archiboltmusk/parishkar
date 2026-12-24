@@ -90,7 +90,106 @@
       if (v && el && !el.value) el.value = v;
     });
   }
-  form.addEventListener('input', render);
+
+  /* ── All-India State / UT RTI portal & leadership quick links ── */
+  var stateSelect = document.getElementById('rl-state-select');
+  var stateLinks = document.getElementById('rl-state-links');
+  var statesList = document.getElementById('rl-states-list');
+  var allPlaces = [];
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function findPlace(valOrSlug) {
+    var needle = String(valOrSlug || '').trim().toLowerCase();
+    if (!needle) return null;
+    for (var i = 0; i < allPlaces.length; i++) {
+      var p = allPlaces[i];
+      if ((p.slug || '').toLowerCase() === needle || (p.name || '').toLowerCase() === needle) return p;
+    }
+    return null;
+  }
+
+  function renderStateLinks(place) {
+    if (!stateLinks) return;
+    var base =
+      '<a class="rl-portal-chip is-primary" href="https://rtionline.gov.in/" target="_blank" rel="noopener noreferrer">RTI Online ↗</a>' +
+      '<a class="rl-portal-chip" href="https://pgportal.gov.in/" target="_blank" rel="noopener noreferrer">CPGRAMS ↗</a>';
+    if (place && place.slug) {
+      var sQ = encodeURIComponent(place.slug);
+      var nQ = encodeURIComponent(place.name);
+      stateLinks.innerHTML = base +
+        '<a class="rl-portal-chip" href="offices.html?state=' + sQ + '">' + escHtml(place.name) + ' Offices →</a>' +
+        '<a class="rl-portal-chip" href="mp.html?state=' + sQ + '">MPs →</a>' +
+        '<a class="rl-portal-chip" href="mlalad.html?state=' + sQ + '">MPLADS →</a>' +
+        '<a class="rl-portal-chip" href="promises.html?state=' + nQ + '">Promises →</a>';
+    } else {
+      stateLinks.innerHTML = base +
+        '<a class="rl-portal-chip" href="offices.html">Offices &amp; Executives →</a>' +
+        '<a class="rl-portal-chip" href="mlalad.html">MPLADS Explorer →</a>';
+    }
+  }
+
+  function syncUrlState(slug) {
+    try {
+      var u = new URL(window.location.href);
+      if (slug) u.searchParams.set('state', slug);
+      else u.searchParams.delete('state');
+      window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (_) {}
+  }
+
+  if (stateSelect) {
+    stateSelect.addEventListener('change', function () {
+      var place = findPlace(stateSelect.value);
+      if (form.elements.state) form.elements.state.value = place ? place.name : '';
+      renderStateLinks(place);
+      syncUrlState(place ? place.slug : '');
+      render();
+    });
+  }
+
+  form.addEventListener('input', function (e) {
+    if (e && e.target === form.elements.state && stateSelect) {
+      var match = findPlace(form.elements.state.value);
+      stateSelect.value = match ? match.slug : '';
+      renderStateLinks(match);
+    }
+    render();
+  });
+
+  if (typeof fetch === 'function') {
+    fetch('places/in_executives.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        allPlaces = (data.states || []).concat(data.union_territories || []);
+        if (stateSelect && allPlaces.length) {
+          stateSelect.innerHTML = '<option value="">All States &amp; UTs (' + allPlaces.length + ')</option>' +
+            allPlaces.map(function (p) {
+              return '<option value="' + escHtml(p.slug || '') + '">' + escHtml(p.name) + '</option>';
+            }).join('');
+        }
+        if (statesList && allPlaces.length) {
+          statesList.innerHTML = allPlaces.map(function (p) {
+            return '<option value="' + escHtml(p.name) + '"></option>';
+          }).join('');
+        }
+        var currentStateVal = form.elements.state ? form.elements.state.value : '';
+        var match = findPlace(currentStateVal);
+        if (match) {
+          if (stateSelect) stateSelect.value = match.slug;
+          if (form.elements.state) form.elements.state.value = match.name;
+          renderStateLinks(match);
+          render();
+        }
+      })
+      .catch(function () {});
+  }
+
   var printBtn = document.getElementById('rl-print');
   if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
 

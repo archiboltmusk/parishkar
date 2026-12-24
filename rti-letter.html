@@ -20,7 +20,15 @@
   .rl-form{display:grid;gap:.9rem;margin:1.2rem 0;padding:1.4rem 1.5rem;border:1px solid var(--border);border-radius:16px;background:var(--glass-bg,var(--surface));backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);}
   .rl-form .rl-two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
   .rl-form label{display:grid;gap:.35rem;font-size:.9rem;font-weight:500;color:var(--text-hi);}
-  .rl-form input{font:inherit;min-height:44px;padding:.55rem .75rem;border:1px solid var(--border);border-radius:10px;background:var(--bg,transparent);color:var(--text-hi,inherit);}
+  .rl-form input,.rl-form select{font:inherit;min-height:44px;padding:.55rem .75rem;border:1px solid var(--border);border-radius:10px;background:var(--bg,transparent);color:var(--text-hi,inherit);}
+  .rl-portal-panel{display:grid;gap:.7rem;margin:1.1rem 0 1.2rem;padding:1.1rem 1.35rem;border:1px solid var(--border);border-radius:16px;background:var(--glass-bg,var(--surface));}
+  .rl-portal-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem;}
+  .rl-portal-head select{font:inherit;min-height:40px;padding:.4rem .75rem;border:1px solid var(--border);border-radius:999px;background:var(--bg,transparent);color:var(--text-hi,inherit);font-size:.86rem;cursor:pointer;}
+  .rl-portal-links{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;}
+  .rl-portal-chip{display:inline-flex;align-items:center;gap:.25rem;padding:.34rem .8rem;border-radius:999px;border:1px solid var(--border);font-size:.8rem;font-weight:600;text-decoration:none;color:var(--text-hi,inherit);background:transparent;}
+  .rl-portal-chip.is-primary{background:#DC2626;border-color:#DC2626;color:#fff;}
+  .rl-portal-chip:hover{border-color:#DC2626;}
+  .rl-portal-guide{margin:0;font-size:.82rem;line-height:1.5;color:var(--text-md,var(--text-hi));}
   .rl-note{background:color-mix(in srgb,var(--pk-accent) 8%,var(--surface,transparent));border:1px solid var(--border);border-left:3px solid var(--pk-accent);border-radius:0 16px 16px 0;padding:1rem 1.25rem;margin:1.2rem 0 1.6rem;}
   .rl-note p{margin:.3rem 0;color:var(--text-hi);}
   .rl-paper{background:#fff;color:#111;border:1px solid var(--border);border-radius:12px;padding:2rem 2.2rem;margin:1rem 0 2rem;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.55;max-width:760px;}
@@ -69,6 +77,22 @@
     <a class="legal-action-pill" href="helplines.html">Helplines →</a>
   </nav>
 
+  <section class="rl-portal-panel" id="rl-state-panel" aria-label="All-India RTI portals and state leadership">
+    <div class="rl-portal-head">
+      <strong style="font-size:.9rem;">All-India RTI &amp; Grievance Portals (36 States &amp; UTs)</strong>
+      <select id="rl-state-select" aria-label="Choose state or union territory">
+        <option value="">All States &amp; UTs</option>
+      </select>
+    </div>
+    <div class="rl-portal-links" id="rl-state-links">
+      <a class="rl-portal-chip is-primary" href="https://rtionline.gov.in/" target="_blank" rel="noopener noreferrer">RTI Online ↗</a>
+      <a class="rl-portal-chip" href="https://pgportal.gov.in/" target="_blank" rel="noopener noreferrer">CPGRAMS ↗</a>
+      <a class="rl-portal-chip" href="offices.html">Offices &amp; Executives →</a>
+      <a class="rl-portal-chip" href="mlalad.html">MPLADS Explorer →</a>
+    </div>
+    <p class="rl-portal-guide">Central fee is ₹10 (RTI Rules, 2012); state RTI fees and online portals vary by state — confirm with your State Information Commission or send by Speed Post / Registered Post AD to the District Collectorate. BPL applicants are exempt under s.7(5). First appeal window: Day 60 (30 days after the PIO reply deadline).</p>
+  </section>
+
   <form class="rl-form" id="rl-form" autocomplete="off" onsubmit="return false">
     <label><span data-t="f_name">Applicant's full name</span>
       <input name="name" maxlength="120">
@@ -78,7 +102,7 @@
     </label>
     <div class="rl-two">
       <label><span data-t="f_district">District</span><input name="district" maxlength="80"></label>
-      <label><span data-t="f_state">State</span><input name="state" maxlength="80"></label>
+      <label><span data-t="f_state">State</span><input name="state" list="rl-states-list" maxlength="80"><datalist id="rl-states-list"></datalist></label>
     </div>
     <div class="rl-two">
       <label><span data-t="f_pin">PIN code</span><input name="pin" inputmode="numeric" maxlength="6"></label>
