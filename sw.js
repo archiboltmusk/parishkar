@@ -2,7 +2,7 @@
    - keeps the page usable offline (reports queue and upload later)
    - shows "new report near you" alerts and opens the report when tapped */
 
-const VERSION = 'kasa-v2-495';
+const VERSION = 'kasa-v2-496';
 const SHELL = ['kasa.html', 'cadre.html', 'cadre.js', 'audit.html', 'audit.js', 'rti-ledger.html', 'rti-ledger.js', 'power-tree.html', 'power-tree.js', 'accountability.html', 'accountability-data.js', 'accountability-schema.json', 'faq.html', 'accessibility.html', 'how-it-works.html', 'scams.html', 'radar.html', 'tokens.css', 'page-kit.css', 'site-shell.css', 'site-shell.js', 'theme-init.js', 'kasa.css', 'nav-minimal.css', 'liquid-glass.css', 'liquid-glass.js', 'kasa-upgrades.css', 'kasa-clean.css', 'subpages-clean.css', 'parishkar-mark.svg',
   'parishkar-wordmark.svg', 'rail-icons.svg', 'kasa-upgrades.js', 'kasa-slideout.js', 'kasa.js?v=map194', 'kasa-intelligence.css', 'kasa-intelligence.mjs', 'kasa-intelligence-feeds.mjs', 'live-intelligence-fallback.mjs', 'internet-speed-core.mjs', 'digest-sheet.css', 'digest-sheet.js', 'kasa-i18n.js', 'translate-fix.js', 'kasa-photo-meta.js', 'boundary-live.js', 'map-layers.js', 'money-metrics.js', 'config.js', 'categories.js', 'bug-report.js', 'source-fix.js', 'city.js', 'places.js', 'purulia_wards.geojson', 'purulia_blocks.geojson', 'purulia_towns.geojson', 'purulia_gps.geojson', 'version.js', 'maplibre-global.mjs',
   'purulia-ui.css', 'purulia-ui.js',
