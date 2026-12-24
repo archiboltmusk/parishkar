@@ -1,0 +1,71 @@
+name: Daily X Follow-up Queue
+
+# Free 1-tap tweet queue (zero X API cost).
+# Runs daily at 03:30 UTC (09:00 IST) to queue Day 7 / Day 14 / Day 30
+# unresolved reports as 1-tap X intent links inside a GitHub Issue.
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: tweet-queue
+  cancel-in-progress: false
+
+jobs:
+  build-queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Generate daily 1-tap X drafts
+        id: queue
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          python3 tools/tweet_queue.py --out /tmp/tweet-queue.md
+          if [ -s /tmp/tweet-queue.md ]; then
+            echo "has_drafts=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_drafts=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Post queue to GitHub Issue
+        if: steps.queue.outputs.has_drafts == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh label create tweet-queue --color 111827 --description "Daily 1-tap X follow-up queue" 2>/dev/null || true
+          ISSUE_NUM=$(gh issue list --state open --label tweet-queue --limit 1 --json number --jq '.[0].number // empty' || true)
+          if [ -z "$ISSUE_NUM" ]; then
+            gh issue create --title "Daily X Follow-up Queue" --label tweet-queue --body-file /tmp/tweet-queue.md
+          else
+            gh issue comment "$ISSUE_NUM" --body-file /tmp/tweet-queue.md
+          fi
+
+      - name: Persist queue dedupe state
+        if: steps.queue.outputs.has_drafts == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "parishkar-queue-bot"
+          git config user.email "parishkar-queue-bot@users.noreply.github.com"
+          git add data/tweet-queue-state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update daily X follow-up queue state $(date -u +%F)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
