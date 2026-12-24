@@ -20,7 +20,7 @@
       nav_home: 'Home', nav_money: 'Who runs the municipality',
       title: 'Who promised <em>what</em>, and what was delivered',
       sub: 'Promises made to Purulia by its MP, MLAs, the municipality and the state government. Every promise links to where and when it was said. A promise is only marked in progress, delivered or broken with a link that shows it. News links are added automatically every morning.',
-      tile_all: 'Promises', st_promised: 'Nothing shown yet', st_in_progress: 'In progress', st_delivered: 'Delivered', st_broken: 'Broken', st_stalled: 'Stalled (180d+)', ev_rti: 'RTI reply', ev_official: 'Official order / tender', ev_photo: 'On-site photo', ev_news: 'News / statement', ev_none: 'No proof linked', days_since: '{n}d elapsed', chain_h: 'Accountability chain', chain_min: 'Minister', chain_state: 'State', chain_dist: 'District', budget_h: 'Budget', ba_no_line_found: 'No dedicated line found', ba_announced: 'Announced only', ba_budgeted_be: 'Budgeted (BE)', ba_revised_re: 'Revised (RE)', ba_spent_verified: 'Spent (verified)', ba_cag_audited: 'CAG audited', ba_be: 'BE', ba_re: 'RE', ba_spent: 'Spent', ba_src: 'Official PDF', ba_reply: 'Office reply', draft_rti: 'Draft RTI', rti_copied: 'RTI draft copied', rti_fail: 'Could not copy RTI draft', ev_unverified: 'Unverified delivery claim', fresh_ok: 'Verified {d}', fresh_stale: 'Check transfer ({d})', fresh_unknown: 'Check transfer (undated)', rti_manual: 'Copy this RTI draft:', e_future_made: 'The date it was said cannot be in the future.', e_due_order: 'The promised-by date cannot be earlier than the date it was said.', e_status_order: 'The update date cannot be earlier than the date it was said.',
+      tile_all: 'Promises', st_promised: 'Nothing shown yet', st_in_progress: 'In progress', st_delivered: 'Delivered', st_broken: 'Broken', st_stalled: 'Stalled (180d+)', ev_rti: 'RTI reply', ev_official: 'Official order / tender', ev_photo: 'On-site photo', ev_news: 'News / statement', ev_none: 'No proof linked', days_since: '{n}d elapsed', chain_h: 'Accountability chain', chain_min: 'Minister', chain_state: 'State', chain_dist: 'District', budget_h: 'Budget', ba_no_line_found: 'No dedicated line found', ba_announced: 'Announced only', ba_budgeted_be: 'Budgeted (BE)', ba_revised_re: 'Revised (RE)', ba_spent_verified: 'Spent (verified)', ba_cag_audited: 'CAG audited', ba_be: 'BE', ba_re: 'RE', ba_spent: 'Spent', ba_src: 'Official PDF', ba_reply: 'Office reply', bf_all: 'All budgets', bf_linked: 'Budget linked', bf_unlinked: 'No budget line yet', b_linked: 'Budget linked', b_none: 'No budget line yet', bf_asof: 'Budget links registry updated {d} · {l} linked, {u} awaiting official budget line', draft_rti: 'Draft RTI', rti_copied: 'RTI draft copied', rti_fail: 'Could not copy RTI draft', ev_unverified: 'Unverified delivery claim', fresh_ok: 'Verified {d}', fresh_stale: 'Check transfer ({d})', fresh_unknown: 'Check transfer (undated)', rti_manual: 'Copy this RTI draft:', e_future_made: 'The date it was said cannot be in the future.', e_due_order: 'The promised-by date cannot be earlier than the date it was said.', e_status_order: 'The update date cannot be earlier than the date it was said.',
       list_h: 'Promises', all_people: 'Everyone', search_ph: 'Search promises', all_status: 'All', loading: 'Loading…',
       news_h: 'Latest news',
       news_sub: "Headlines about Purulia and the people above, collected automatically every morning from Google News. They link to the original reports. They are not checked by us and never change a promise's status on their own.",
@@ -56,7 +56,7 @@
       nav_home: 'হোম', nav_money: 'পুরসভা কে চালায়',
       title: 'কে <em>কী</em> প্রতিশ্রুতি দিয়েছিলেন, কী হয়েছে',
       sub: 'পুরুলিয়ার সাংসদ, বিধায়ক, পুরসভা ও রাজ্য সরকারের দেওয়া প্রতিশ্রুতি। প্রতিটি প্রতিশ্রুতির সঙ্গে কোথায় ও কবে বলা হয়েছিল তার লিঙ্ক আছে। প্রমাণের লিঙ্ক ছাড়া কোনও প্রতিশ্রুতিকে "কাজ চলছে", "পূরণ হয়েছে" বা "ভাঙা" বলা হয় না। খবরের লিঙ্ক প্রতিদিন সকালে নিজে থেকেই যোগ হয়।',
-      tile_all: 'প্রতিশ্রুতি', st_promised: 'এখনও কিছু দেখা যায়নি', st_in_progress: 'কাজ চলছে', st_delivered: 'পূরণ হয়েছে', st_broken: 'ভাঙা', st_stalled: 'থমকে আছে (১৮০+ দিন)', ev_rti: 'RTI উত্তর', ev_official: 'সরকারি নির্দেশ / টেন্ডার', ev_photo: 'ঘটনাস্থলের ছবি', ev_news: 'খবর / বক্তব্য', ev_none: 'প্রমাণ যুক্ত নেই', days_since: '{n} দিন পার', chain_h: 'দায়বদ্ধতার শৃঙ্খল', chain_min: 'মন্ত্রী', chain_state: 'রাজ্য', chain_dist: 'জেলা', budget_h: 'বাজেট', ba_no_line_found: 'আলাদা খাত পাওয়া যায়নি', ba_announced: 'শুধু ঘোষণা', ba_budgeted_be: 'বাজেট বরাদ্দ (BE)', ba_revised_re: 'সংশোধিত (RE)', ba_spent_verified: 'খরচ যাচাইকৃত', ba_cag_audited: 'CAG অডিটকৃত', ba_be: 'BE', ba_re: 'RE', ba_spent: 'খরচ', ba_src: 'সরকারি PDF', ba_reply: 'দপ্তরের উত্তর', draft_rti: 'RTI খসড়া', rti_copied: 'RTI খসড়া কপি হয়েছে', rti_fail: 'RTI খসড়া কপি করা যায়নি', ev_unverified: 'যাচাইবিহীন দাবি', fresh_ok: 'যাচাই {d}', fresh_stale: 'বদলি যাচাই করুন ({d})', fresh_unknown: 'বদলি যাচাই করুন (তারিখহীন)', rti_manual: 'এই RTI খসড়াটি কপি করুন:', e_future_made: 'বলার তারিখ ভবিষ্যতের হতে পারে না।', e_due_order: 'শেষ তারিখ বলার তারিখের আগে হতে পারে না।', e_status_order: 'আপডেটের তারিখ বলার তারিখের আগে হতে পারে না।',
+      tile_all: 'প্রতিশ্রুতি', st_promised: 'এখনও কিছু দেখা যায়নি', st_in_progress: 'কাজ চলছে', st_delivered: 'পূরণ হয়েছে', st_broken: 'ভাঙা', st_stalled: 'থমকে আছে (১৮০+ দিন)', ev_rti: 'RTI উত্তর', ev_official: 'সরকারি নির্দেশ / টেন্ডার', ev_photo: 'ঘটনাস্থলের ছবি', ev_news: 'খবর / বক্তব্য', ev_none: 'প্রমাণ যুক্ত নেই', days_since: '{n} দিন পার', chain_h: 'দায়বদ্ধতার শৃঙ্খল', chain_min: 'মন্ত্রী', chain_state: 'রাজ্য', chain_dist: 'জেলা', budget_h: 'বাজেট', ba_no_line_found: 'আলাদা খাত পাওয়া যায়নি', ba_announced: 'শুধু ঘোষণা', ba_budgeted_be: 'বাজেট বরাদ্দ (BE)', ba_revised_re: 'সংশোধিত (RE)', ba_spent_verified: 'খরচ যাচাইকৃত', ba_cag_audited: 'CAG অডিটকৃত', ba_be: 'BE', ba_re: 'RE', ba_spent: 'খরচ', ba_src: 'সরকারি PDF', ba_reply: 'দপ্তরের উত্তর', bf_all: 'সব বাজেট', bf_linked: 'বাজেট যুক্ত', bf_unlinked: 'বাজেট খাত এখনও নেই', b_linked: 'বাজেট যুক্ত', b_none: 'বাজেট খাত এখনও নেই', bf_asof: 'বাজেট লিঙ্ক তালিকা হালনাগাদ {d} · {l}টি যুক্ত, {u}টি সরকারি বাজেট খাতের অপেক্ষায়', draft_rti: 'RTI খসড়া', rti_copied: 'RTI খসড়া কপি হয়েছে', rti_fail: 'RTI খসড়া কপি করা যায়নি', ev_unverified: 'যাচাইবিহীন দাবি', fresh_ok: 'যাচাই {d}', fresh_stale: 'বদলি যাচাই করুন ({d})', fresh_unknown: 'বদলি যাচাই করুন (তারিখহীন)', rti_manual: 'এই RTI খসড়াটি কপি করুন:', e_future_made: 'বলার তারিখ ভবিষ্যতের হতে পারে না।', e_due_order: 'শেষ তারিখ বলার তারিখের আগে হতে পারে না।', e_status_order: 'আপডেটের তারিখ বলার তারিখের আগে হতে পারে না।',
       list_h: 'প্রতিশ্রুতি', all_people: 'সবাই', search_ph: 'প্রতিশ্রুতি খুঁজুন', all_status: 'সব', loading: 'লোড হচ্ছে…',
       news_h: 'সাম্প্রতিক খবর',
       news_sub: 'পুরুলিয়া ও ওপরের মানুষদের নিয়ে খবরের শিরোনাম, প্রতিদিন সকালে Google News থেকে নিজে থেকে সংগ্রহ করা। লিঙ্কগুলি মূল খবরে নিয়ে যায়। আমরা এগুলি যাচাই করি না, আর এগুলি নিজে থেকে কোনও প্রতিশ্রুতির অবস্থা বদলায় না।',
@@ -92,7 +92,7 @@
       nav_home: 'होम', nav_money: 'नगरपालिका कौन चलाता है',
       title: 'किसने <em>क्या</em> वादा किया, और क्या पूरा हुआ',
       sub: 'पुरुलिया के सांसद, विधायकों, नगरपालिका और राज्य सरकार के वादे। हर वादे के साथ लिंक है कि वह कहाँ और कब कहा गया। सबूत के लिंक के बिना किसी वादे को "काम जारी", "पूरा" या "टूटा" नहीं कहा जाता। ख़बरों के लिंक हर सुबह अपने-आप जुड़ते हैं।',
-      tile_all: 'वादे', st_promised: 'अभी कुछ नहीं दिखा', st_in_progress: 'काम जारी', st_delivered: 'पूरा हुआ', st_broken: 'टूटा', st_stalled: 'अटका हुआ (180+ दिन)', ev_rti: 'RTI जवाब', ev_official: 'सरकारी आदेश / टेंडर', ev_photo: 'मौके की फोटो', ev_news: 'ख़बर / बयान', ev_none: 'सबूत लिंक नहीं', days_since: '{n} दिन बीते', chain_h: 'जवाबदेही श्रृंखला', chain_min: 'मंत्री', chain_state: 'राज्य', chain_dist: 'ज़िला', budget_h: 'बजट', ba_no_line_found: 'अलग मद नहीं मिली', ba_announced: 'केवल घोषणा', ba_budgeted_be: 'बजट आवंटन (BE)', ba_revised_re: 'संशोधित (RE)', ba_spent_verified: 'व्यय सत्यापित', ba_cag_audited: 'CAG ऑडिटेड', ba_be: 'BE', ba_re: 'RE', ba_spent: 'खर्च', ba_src: 'सरकारी PDF', ba_reply: 'कार्यालय उत्तर', draft_rti: 'RTI ड्राफ्ट', rti_copied: 'RTI ड्राफ्ट कॉपी हुआ', rti_fail: 'RTI ड्राफ्ट कॉपी नहीं हुआ', ev_unverified: 'असत्यापित दावा', fresh_ok: 'सत्यापित {d}', fresh_stale: 'तबादला जांचें ({d})', fresh_unknown: 'तबादला जांचें (बिना तिथि)', rti_manual: 'यह RTI ड्राफ्ट कॉपी करें:', e_future_made: 'कहने की तिथि भविष्य की नहीं हो सकती।', e_due_order: 'लक्ष्य तिथि कहने की तिथि से पहले नहीं हो सकती।', e_status_order: 'अपडेट तिथि कहने की तिथि से पहले नहीं हो सकती।',
+      tile_all: 'वादे', st_promised: 'अभी कुछ नहीं दिखा', st_in_progress: 'काम जारी', st_delivered: 'पूरा हुआ', st_broken: 'टूटा', st_stalled: 'अटका हुआ (180+ दिन)', ev_rti: 'RTI जवाब', ev_official: 'सरकारी आदेश / टेंडर', ev_photo: 'मौके की फोटो', ev_news: 'ख़बर / बयान', ev_none: 'सबूत लिंक नहीं', days_since: '{n} दिन बीते', chain_h: 'जवाबदेही श्रृंखला', chain_min: 'मंत्री', chain_state: 'राज्य', chain_dist: 'ज़िला', budget_h: 'बजट', ba_no_line_found: 'अलग मद नहीं मिली', ba_announced: 'केवल घोषणा', ba_budgeted_be: 'बजट आवंटन (BE)', ba_revised_re: 'संशोधित (RE)', ba_spent_verified: 'व्यय सत्यापित', ba_cag_audited: 'CAG ऑडिटेड', ba_be: 'BE', ba_re: 'RE', ba_spent: 'खर्च', ba_src: 'सरकारी PDF', ba_reply: 'कार्यालय उत्तर', bf_all: 'सभी बजट', bf_linked: 'बजट लिंक', bf_unlinked: 'बजट मद अभी नहीं', b_linked: 'बजट लिंक', b_none: 'बजट मद अभी नहीं', bf_asof: 'बजट लिंक रजिस्ट्री अपडेट {d} · {l} लिंक, {u} आधिकारिक बजट मद की प्रतीक्षा में', draft_rti: 'RTI ड्राफ्ट', rti_copied: 'RTI ड्राफ्ट कॉपी हुआ', rti_fail: 'RTI ड्राफ्ट कॉपी नहीं हुआ', ev_unverified: 'असत्यापित दावा', fresh_ok: 'सत्यापित {d}', fresh_stale: 'तबादला जांचें ({d})', fresh_unknown: 'तबादला जांचें (बिना तिथि)', rti_manual: 'यह RTI ड्राफ्ट कॉपी करें:', e_future_made: 'कहने की तिथि भविष्य की नहीं हो सकती।', e_due_order: 'लक्ष्य तिथि कहने की तिथि से पहले नहीं हो सकती।', e_status_order: 'अपडेट तिथि कहने की तिथि से पहले नहीं हो सकती।',
       list_h: 'वादे', all_people: 'सभी', search_ph: 'वादे खोजें', all_status: 'सभी', loading: 'लोड हो रहा है…',
       news_h: 'ताज़ा ख़बरें',
       news_sub: 'पुरुलिया और ऊपर के लोगों से जुड़ी सुर्ख़ियाँ, हर सुबह Google News से अपने-आप जुटाई गईं। लिंक मूल ख़बर पर ले जाते हैं। हम इन्हें नहीं जाँचते, और ये अपने-आप किसी वादे की स्थिति नहीं बदलतीं।',
@@ -139,7 +139,7 @@
     return isNaN(+x) ? '' : x.toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' });
   };
 
-  const state = { promises: [], news: [], reps: [], checked: null, who: '', status: '', q: '', updateOf: null, loaded: false, failed: false, sectors: null, ministers: null, budgetLinks: null };
+  const state = { promises: [], news: [], reps: [], checked: null, who: '', status: '', budget: '', q: '', updateOf: null, loaded: false, failed: false, sectors: null, ministers: null, budgetLinks: null };
 
   function applyStatic(){
     document.documentElement.lang = lang;
@@ -359,9 +359,48 @@
       people.map(p => `<option value="${esc(p)}"${p === state.who ? ' selected' : ''}>${esc(p)}</option>`).join('');
   }
 
-  function renderBudgetLine(p){
+  const FUNDED_STAGES = new Set(['budgeted_be', 'revised_re', 'spent_verified', 'cag_audited']);
+  function budgetEntry(p){
     const map = (state.budgetLinks && state.budgetLinks.links) || null;
-    const b = p.budget_audit || (map && map[String(p.id)]) || null;
+    return p.budget_audit || (map && map[String(p.id)]) || null;
+  }
+  function hasBudgetLine(p){
+    const b = budgetEntry(p);
+    if (!b || !FUNDED_STAGES.has(b.audit_stage)) return false;
+    return hasValidUrl(b.source_pdf_url)
+      || typeof b.allocation_be_cr === 'number'
+      || typeof b.allocation_re_cr === 'number'
+      || typeof b.actual_spent_cr === 'number';
+  }
+
+  function renderBudgetChips(){
+    const box = document.getElementById('pr-budget-chips');
+    const asof = document.getElementById('pr-budget-asof');
+    if (!box) return;
+    const total = state.promises.length;
+    const linked = state.promises.filter(hasBudgetLine).length;
+    const unlinked = total - linked;
+    const counts = { '': total, linked, unlinked };
+    const keys = { '': 'bf_all', linked: 'bf_linked', unlinked: 'bf_unlinked' };
+    box.querySelectorAll('.pr-chip').forEach(btn => {
+      const k = btn.dataset.budget || '';
+      const label = t(keys[k]);
+      btn.textContent = state.loaded ? `${label} (${counts[k]})` : label;
+      btn.setAttribute('aria-pressed', String(state.budget === k));
+    });
+    if (asof){
+      const updated = state.budgetLinks && state.budgetLinks.updated;
+      if (state.loaded && updated){
+        asof.hidden = false;
+        asof.textContent = t('bf_asof', { d: fmtDate(updated) || updated, l: linked, u: unlinked });
+      } else {
+        asof.hidden = true;
+      }
+    }
+  }
+
+  function renderBudgetLine(p){
+    const b = budgetEntry(p);
     if (!b || !b.audit_stage) return '';
     const stageKey = 'ba_' + b.audit_stage;
     const stageLabel = T.en[stageKey] ? t(stageKey) : String(b.audit_stage);
@@ -386,6 +425,7 @@
     const q = state.q.toLowerCase();
     const rows = state.promises.filter(p => (!state.who || p.who === state.who) &&
       (!state.status || (state.status === 'stalled' ? isStalled(p) : p.status === state.status)) &&
+      (!state.budget || (state.budget === 'linked' ? hasBudgetLine(p) : !hasBudgetLine(p))) &&
       (!q || [p.who, p.role, p.promise, p.area].join(' ').toLowerCase().includes(q)));
     renderStrip(rows);
     if (!rows.length){ el.innerHTML = `<li class="an-empty">${esc(t('none'))}</li>`; return; }
@@ -408,6 +448,7 @@
           <span class="pr-status pr-s-${esc(p.status)}">${esc(t('st_' + p.status))}</span>
           ${stalled ? `<span class="pr-status pr-s-stalled">${esc(t('st_stalled'))}</span>` : ''}
           <span class="pr-ev is-${esc(ev)}">${esc(t('ev_' + ev))}</span>
+          <span class="pr-ev ${hasBudgetLine(p) ? 'is-budget-linked' : 'is-budget-none'}">${esc(t(hasBudgetLine(p) ? 'b_linked' : 'b_none'))}</span>
         </div>
         <div class="pr-who">${(() => {
           const hit = state.reps.find(r => (r.name || '').trim().toLowerCase() === String(p.who || '').trim().toLowerCase());
@@ -519,7 +560,7 @@
     }).join('');
   }
 
-  function renderAll(){ applyStatic(); renderTiles(); renderReps(); renderWho(); renderList(); renderNews(); renderForm(); }
+  function renderAll(){ applyStatic(); renderTiles(); renderReps(); renderWho(); renderBudgetChips(); renderList(); renderNews(); renderForm(); }
 
   // Ray-cast: is [lng, lat] inside a Polygon or MultiPolygon (outer rings)?
   function inside([x, y], geom){
@@ -613,6 +654,11 @@
   document.querySelectorAll('#pr-status-chips .pr-chip').forEach(b => b.addEventListener('click', () => {
     state.status = b.dataset.status;
     document.querySelectorAll('#pr-status-chips .pr-chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    renderList();
+  }));
+  document.querySelectorAll('#pr-budget-chips .pr-chip').forEach(b => b.addEventListener('click', () => {
+    state.budget = b.dataset.budget;
+    document.querySelectorAll('#pr-budget-chips .pr-chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     renderList();
   }));
   document.getElementById('pr-list').addEventListener('click', e => {

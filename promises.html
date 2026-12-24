@@ -84,7 +84,11 @@
   .pr-ev.is-rti,.pr-ev.is-official{color:#15803d;border-color:rgba(21,128,61,.4);background:rgba(21,128,61,.08);}
   .pr-ev.is-photo{color:#0369a1;border-color:rgba(3,105,161,.4);background:rgba(3,105,161,.08);}
   .pr-ev.is-none{color:var(--text-lo);}
-  :root[data-theme="dark"] .pr-ev.is-rti,:root[data-theme="dark"] .pr-ev.is-official{color:#86efac;border-color:rgba(134,239,172,.35);background:rgba(134,239,172,.1);}
+  .pr-ev.is-budget-linked{color:#15803d;border-color:rgba(21,128,61,.4);background:rgba(21,128,61,.08);}
+  .pr-ev.is-budget-none{color:#92400e;border-color:rgba(180,83,9,.35);background:rgba(180,83,9,.07);}
+  .pr-budget-asof{margin-top:.45rem;}
+  :root[data-theme="dark"] .pr-ev.is-rti,:root[data-theme="dark"] .pr-ev.is-official,:root[data-theme="dark"] .pr-ev.is-budget-linked{color:#86efac;border-color:rgba(134,239,172,.35);background:rgba(134,239,172,.1);}
+  :root[data-theme="dark"] .pr-ev.is-budget-none{color:#fcd34d;border-color:rgba(252,211,77,.35);background:rgba(252,211,77,.1);}
   :root[data-theme="dark"] .pr-ev.is-photo{color:#7dd3fc;border-color:rgba(125,211,252,.35);background:rgba(125,211,252,.1);}
   .pr-chain{margin-top:.65rem;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,rgba(var(--cream-rgb),.03));font-size:.82rem;line-height:1.45;display:grid;gap:.2rem;}
   .pr-chain-h{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-lo);margin-bottom:.1rem;}
@@ -210,6 +214,12 @@
         <button type="button" class="pr-chip" data-status="broken" aria-pressed="false" data-t="st_broken">Broken</button>
         <button type="button" class="pr-chip" data-status="stalled" aria-pressed="false" data-t="st_stalled">Stalled (180d+)</button>
       </div>
+      <div class="pr-tools" id="pr-budget-chips" role="group" aria-label="Budget link filter">
+        <button type="button" class="pr-chip" data-budget="" aria-pressed="true" data-t="bf_all">All budgets</button>
+        <button type="button" class="pr-chip" data-budget="linked" aria-pressed="false" data-t="bf_linked">Budget linked</button>
+        <button type="button" class="pr-chip" data-budget="unlinked" aria-pressed="false" data-t="bf_unlinked">No budget line yet</button>
+      </div>
+      <div class="pr-meta pr-budget-asof" id="pr-budget-asof" hidden></div>
       <div class="pr-strip" id="pr-strip" hidden></div>
       <ul class="pr-list" id="pr-list"><li class="an-empty" data-t="loading">Loading…</li></ul>
     </section>
@@ -289,7 +299,7 @@
 <script src="config.js"></script>
 <script src="city.js"></script>
 <script src="data-freshness.js"></script><script src="place-facts.js"></script>
-<script src="promises.js?v=20261001"></script>
+<script src="promises.js?v=20261224"></script>
   <script src="site-shell.js" defer></script>
 </body>
 </html>
