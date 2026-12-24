@@ -2,9 +2,9 @@
   "schema": "parishkar-open-data-manifest/v1",
   "license": "CC BY 4.0",
   "generated": "2026-12-24",
-  "datasetCount": 75,
-  "totalRecords": 17030,
-  "totalBytes": 20811242,
+  "datasetCount": 79,
+  "totalRecords": 17552,
+  "totalBytes": 21008702,
   "datasets": [
     {
       "name": "bengaluru_gba_2025.json",
@@ -50,8 +50,8 @@
       "name": "in/source_coverage.json",
       "url": "places/in/source_coverage.json",
       "records": 36,
-      "bytes": 14860,
-      "sha256": "cbb0521b59decd4868e85046fee00aef1442b02f1fe0f068b1f8c42837e1a114",
+      "bytes": 14852,
+      "sha256": "2b40cf509faeec0b78f23b6749a02748a3be1486b282bd8a86279f0402ed9c6b",
       "updated": "2026-12-24"
     },
     {
@@ -135,6 +135,14 @@
       "updated": "2026-12-24"
     },
     {
+      "name": "mla/kerala.json",
+      "url": "places/mla/kerala.json",
+      "records": 140,
+      "bytes": 52291,
+      "sha256": "dfbe0da8cb74ecc8d2eddfeaf61c7bcb3e7a84947bab5e4a492f0ffc08f56c4e",
+      "updated": "2026-12-24"
+    },
+    {
       "name": "mla/madhya-pradesh.json",
       "url": "places/mla/madhya-pradesh.json",
       "records": 223,
@@ -151,6 +159,22 @@
       "updated": "2026-12-24"
     },
     {
+      "name": "mla/odisha.json",
+      "url": "places/mla/odisha.json",
+      "records": 147,
+      "bytes": 55406,
+      "sha256": "6e977e7e5069a9b29b20e159e402049b002ef67de09556e0e1db36ec43c4b2d4",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "mla/punjab.json",
+      "url": "places/mla/punjab.json",
+      "records": 117,
+      "bytes": 44175,
+      "sha256": "c3b6f81759d9a2c7a0f30e26df0f109ccd474a25cac783d5b62d90139c287eb6",
+      "updated": "2026-12-24"
+    },
+    {
       "name": "mla/rajasthan.json",
       "url": "places/mla/rajasthan.json",
       "records": 196,
@@ -164,6 +188,14 @@
       "records": 231,
       "bytes": 86026,
       "sha256": "ad99f3f5ce32c80375cd738529564afc6c530127e2067623cb54a613fab5e5f6",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "mla/telangana.json",
+      "url": "places/mla/telangana.json",
+      "records": 118,
+      "bytes": 45596,
+      "sha256": "cf384cbb82d34782feb1e2fafb3966769b85af63916883e39ac44c9de635df9b",
       "updated": "2026-12-24"
     },
     {
