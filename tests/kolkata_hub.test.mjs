@@ -40,4 +40,10 @@ assert.ok(js.includes('function buildRtiUrl('), 'kolkata.js should pre-fill RTI 
 assert.ok(js.includes('function renderAgencies('), 'kolkata.js should power the Agency Jurisdiction Splitter');
 assert.ok(js.includes('function applyLang('), 'kolkata.js should support EN/BN toggle');
 
+
+assert.ok(html.includes('id="kl-emerg"'), 'Missing emergency quick-dial strip in kolkata.html');
+assert.ok(js.includes('function applyHashWard('), 'Missing #ward=N deep-link handler in kolkata.js');
+assert.ok(js.includes('function copyWardLink('), 'Missing shareable ward link copy helper in kolkata.js');
+assert.ok(js.includes("(br?.office || '').toLowerCase().includes(q)"), 'Search should match Borough office address & PIN');
+
 console.log('kolkata-hub tests passed');

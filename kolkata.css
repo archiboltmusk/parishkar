@@ -595,3 +595,55 @@
   gap: .4rem;
   margin-bottom: .75rem;
 }
+
+/* Emergency quick-dial strip */
+.kl-emerg{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .55rem;
+  padding: .65rem .9rem;
+  border-radius: 14px;
+  border: 1px solid rgba(220, 38, 38, .28);
+  background: rgba(220, 38, 38, .05);
+  margin-bottom: 1.05rem;
+}
+.kl-emerg-lbl{
+  font-size: .74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--accent, #dc2626);
+  margin-right: .25rem;
+}
+.kl-emerg a{
+  font-size: .76rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: .24rem .6rem;
+  border-radius: 999px;
+  background: var(--surface, #fff);
+  border: 1px solid rgba(220, 38, 38, .25);
+  color: var(--ink, #0f172a);
+}
+.kl-emerg a:hover{
+  border-color: var(--accent, #dc2626);
+  color: var(--accent, #dc2626);
+}
+.kl-copy-btn{
+  cursor: pointer;
+}
+.kl-ins-actions button{
+  font-size: .78rem;
+  font-weight: 700;
+  padding: .4rem .68rem;
+  border-radius: 999px;
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--surface, #fff);
+  color: var(--ink, #0f172a);
+  cursor: pointer;
+}
+.kl-ins-actions button:hover{
+  border-color: var(--accent, #dc2626);
+  color: var(--accent, #dc2626);
+}

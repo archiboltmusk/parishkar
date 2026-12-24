@@ -224,10 +224,33 @@
     });
   }
 
+  function copyWardLink(wNum, btn){
+    const url = `${location.origin}${location.pathname}#ward=${wNum}`;
+    const done = () => {
+      if (!btn) return;
+      const prev = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    };
+    if (navigator.clipboard?.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(() => {});
+    } else {
+      done();
+    }
+  }
+
+  function applyHashWard(){
+    const m = /^#ward=(\d{1,3})$/.exec(location.hash || '');
+    if (!m) return;
+    const wNum = Number(m[1]);
+    if (state.wards[String(wNum)]) focusWardOnMap(wNum);
+  }
+
   function updateInspector(wNum){
     const w = state.wards[String(wNum)];
     if (!w) return;
     state.selectedWard = Number(wNum);
+    try { if (location.hash !== '#ward=' + wNum) history.replaceState(null, '', '#ward=' + wNum); } catch {}
     const br = state.boroughs[w.borough];
     document.getElementById('kl-ins-kicker').textContent = `Borough ${w.borough || '—'}${state.mappedSet.has(Number(wNum)) ? '' : ' · Unmapped polygon'}`;
     document.getElementById('kl-ins-title').textContent = `Ward ${wNum}`;
@@ -249,7 +272,9 @@
     if (br?.phone) links.push(`<a href="tel:${esc(cleanTel(br.phone))}">Call SPIO</a>`);
     if (br?.email) links.push(`<a href="mailto:${esc(br.email)}?subject=${encodeURIComponent('Civic grievance / RTI — KMC Ward ' + wNum)}">Email SPIO</a>`);
     links.push(`<a href="${esc(buildRtiUrl(wNum, w))}">Draft RTI →</a>`);
+    links.push(`<button type="button" class="kl-copy-btn" id="kl-copy-ward">Copy link</button>`);
     acts.innerHTML = links.join('');
+    document.getElementById('kl-copy-ward')?.addEventListener('click', e => copyWardLink(wNum, e.currentTarget));
     document.querySelectorAll('.kl-ward-card').forEach(el => {
       el.classList.toggle('is-selected', Number(el.dataset.ward) === Number(wNum));
     });
@@ -282,7 +307,8 @@
         || (w.party || '').toLowerCase().includes(q)
         || (w.borough || '').toLowerCase() === q
         || ('borough ' + (w.borough || '')).toLowerCase().includes(q)
-        || (br?.name || '').toLowerCase().includes(q);
+        || (br?.name || '').toLowerCase().includes(q)
+        || (br?.office || '').toLowerCase().includes(q);
     });
     document.getElementById('kl-ward-count').textContent = `${filtered.length} of ${allNums.length}`;
     const grid = document.getElementById('kl-ward-grid');
@@ -311,12 +337,16 @@
           ${mapped ? `<button type="button" data-focus-ward="${n}">Show on map</button>` : '<span class="kl-meta-note">Polygon pending</span>'}
           <a href="kasa.html?place=kolkata#report">Report</a>
           <a href="${esc(buildRtiUrl(n, w))}">Draft RTI</a>
+          <button type="button" class="kl-copy-btn" data-copy-ward="${n}">Share</button>
           ${br?.phone ? `<a href="tel:${esc(cleanTel(br.phone))}">Call SPIO</a>` : ''}
         </div>
       </article>`;
     }).join('');
     grid.querySelectorAll('[data-focus-ward]').forEach(btn => {
       btn.addEventListener('click', () => focusWardOnMap(Number(btn.dataset.focusWard)));
+    });
+    grid.querySelectorAll('[data-copy-ward]').forEach(btn => {
+      btn.addEventListener('click', () => copyWardLink(Number(btn.dataset.copyWard), btn));
     });
   }
 
@@ -443,23 +473,41 @@
   const I18N = {
     en: {
       kicker: 'Kolkata Municipal Corporation · Civic Hub',
+      emerg_lbl: 'Emergency',
       gate_title: 'Ward Leaderboard Unlock Progress',
       report_cta: 'Report in Kolkata →',
       nav_agencies: 'Who Fixes What',
       nav_coverage: 'Coverage Tracker',
       nav_profile: 'City Profile',
+      map_h: 'Interactive KMC Ward Map (Boroughs I–XVI)',
+      hl_h: 'KMC Helplines & Official Complaint Desk',
+      exec_h: 'KMC Senior Executives & Department Heads',
+      br_h: 'Borough Offices & RTI State Public Information Officers (SPIOs)',
+      reps_h: 'Elected Representatives — Lok Sabha MPs & Assembly Constituencies',
+      wards_h: 'Complete 144-Ward Councillor Directory',
+      facts_h: 'Kolkata District Profile',
       agencies_h: 'Who Actually Fixes This? — Kolkata Agency Splitter',
-      coverage_h: 'Kolkata Dataset Coverage & Roadmap'
+      coverage_h: 'Kolkata Dataset Coverage & Roadmap',
+      search_ph: 'Search ward #, councillor, borough (e.g. VIII), PIN (e.g. 700002), road, or party…'
     },
     bn: {
       kicker: 'কলকাতা পৌরসংস্থা · নাগরিক হাব',
+      emerg_lbl: 'জরুরি',
       gate_title: 'ওয়ার্ড লিডারবোর্ড আনলক অগ্রগতি',
       report_cta: 'কলকাতায় অভিযোগ জানান →',
       nav_agencies: 'কে সমাধান করবেন',
       nav_coverage: 'ডেটা কভারেজ',
       nav_profile: 'শহরের তথ্য',
+      map_h: 'ইন্টারঅ্যাক্টিভ কেএমসি ওয়ার্ড মানচিত্র (বরো I–XVI)',
+      hl_h: 'কেএমসি হেল্পলাইন ও অভিযোগ ডেস্ক',
+      exec_h: 'কেএমসি শীর্ষ আধিকারিকবৃন্দ',
+      br_h: 'বরো অফিস ও আরটিআই এসপিআইও (SPIO)',
+      reps_h: 'নির্বাচিত জনপ্রতিনিধি — সাংসদ ও বিধায়ক',
+      wards_h: 'সম্পূর্ণ ১৪৪টি ওয়ার্ড কাউন্সিলর তালিকা',
+      facts_h: 'কলকাতা জেলার তথ্য',
       agencies_h: 'কোন দপ্তর দায়ী? — কলকাতা সংস্থা নির্দেশিকা',
-      coverage_h: 'কলকাতা ডেটাসেট কভারেজ ও রোডম্যাপ'
+      coverage_h: 'কলকাতা ডেটাসেট কভারেজ ও রোডম্যাপ',
+      search_ph: 'ওয়ার্ড নম্বর, কাউন্সিলর, বরো, পিন (যেমন 700002), রাস্তা বা দল খুঁজুন…'
     }
   };
 
@@ -468,6 +516,10 @@
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const k = el.getAttribute('data-i18n');
       if (dict[k]) el.textContent = dict[k];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const k = el.getAttribute('data-i18n-placeholder');
+      if (dict[k]) el.setAttribute('placeholder', dict[k]);
     });
     document.querySelectorAll('.kl-lang-toggle button').forEach(b => {
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
@@ -584,6 +636,8 @@
     searchEl?.addEventListener('input', e => {
       state.query = e.target.value;
       renderWardGrid();
+      applyHashWard();
+      window.addEventListener('hashchange', applyHashWard);
     });
 
     document.querySelectorAll('.kl-lang-toggle button').forEach(btn => {

@@ -55,6 +55,17 @@
     <div class="kl-stat"><b id="kl-st-lgd">—</b><span>LGD District Code</span></div>
   </div>
 
+  <div class="kl-emerg" id="kl-emerg" role="region" aria-label="Emergency quick-dial numbers">
+    <span class="kl-emerg-lbl" data-i18n="emerg_lbl">Emergency</span>
+    <a href="tel:112">112 · All-in-One</a>
+    <a href="tel:100">100 · Police</a>
+    <a href="tel:101">101 · Fire</a>
+    <a href="tel:102">102 · Ambulance</a>
+    <a href="tel:1091">1091 · Women</a>
+    <a href="tel:1098">1098 · Childline</a>
+    <a href="tel:18003453375">1800 345 3375 · KMC</a>
+  </div>
+
   <div class="kl-gate-strip" id="kl-gate-strip" aria-live="polite">
     <div class="kl-gate-main">
       <div class="kl-gate-title" id="kl-gate-title" data-i18n="gate_title">Ward Leaderboard Unlock Progress</div>
@@ -78,7 +89,7 @@
 
   <section class="kl-box" id="sec-map">
     <div class="kl-h-row">
-      <h2 class="kl-h">Interactive KMC Ward Map (Boroughs I–XVI)</h2>
+      <h2 class="kl-h" data-i18n="map_h">Interactive KMC Ward Map (Boroughs I–XVI)</h2>
       <span class="kl-meta-note">Boundary data: DataMeet Municipal Spatial Data (CC BY-SA 2.5 IN)</span>
     </div>
     <div class="kl-map-grid">
@@ -103,7 +114,7 @@
 
   <section class="kl-box" id="sec-helplines">
     <div class="kl-h-row">
-      <h2 class="kl-h">KMC Helplines &amp; Official Complaint Desk</h2>
+      <h2 class="kl-h" data-i18n="hl_h">KMC Helplines &amp; Official Complaint Desk</h2>
       <span class="kl-meta-note" id="kl-hl-meta">Loading verified KMC contacts…</span>
     </div>
     <div class="kl-cards" id="kl-helplines"><p class="kl-note">Loading helplines…</p></div>
@@ -111,7 +122,7 @@
 
   <section class="kl-box" id="sec-exec">
     <div class="kl-h-row">
-      <h2 class="kl-h">KMC Senior Executives &amp; Department Heads</h2>
+      <h2 class="kl-h" data-i18n="exec_h">KMC Senior Executives &amp; Department Heads</h2>
       <span class="kl-meta-note" id="kl-exec-meta">Source: SUDA West Bengal</span>
     </div>
     <div class="kl-cards" id="kl-exec-grid"><p class="kl-note">Loading KMC executives…</p></div>
@@ -119,7 +130,7 @@
 
   <section class="kl-box" id="sec-boroughs">
     <div class="kl-h-row">
-      <h2 class="kl-h">Borough Offices &amp; RTI State Public Information Officers (SPIOs)</h2>
+      <h2 class="kl-h" data-i18n="br_h">Borough Offices &amp; RTI State Public Information Officers (SPIOs)</h2>
       <span class="kl-meta-note" id="kl-br-meta">Source: KMC RTI SPIO List</span>
     </div>
     <div class="kl-table-wrap">
@@ -143,7 +154,7 @@
 
   <section class="kl-box" id="sec-reps">
     <div class="kl-h-row">
-      <h2 class="kl-h">Elected Representatives — Lok Sabha MPs &amp; Assembly Constituencies</h2>
+      <h2 class="kl-h" data-i18n="reps_h">Elected Representatives — Lok Sabha MPs &amp; Assembly Constituencies</h2>
       <span class="kl-meta-note" id="kl-reps-meta">Source: wb_leaders.json</span>
     </div>
     <div class="kl-cards" id="kl-pcs-grid" style="margin-bottom:.8rem"></div>
@@ -166,14 +177,14 @@
 
   <section class="kl-box" id="sec-wards">
     <div class="kl-h-row">
-      <h2 class="kl-h">Complete 144-Ward Councillor Directory</h2>
+      <h2 class="kl-h" data-i18n="wards_h">Complete 144-Ward Councillor Directory</h2>
       <span class="kl-meta-note" id="kl-wards-meta">Loading 144 wards…</span>
     </div>
     <div class="kl-party-bar" id="kl-party-bar" aria-label="KMC party composition"></div>
     <div class="kl-party-legend" id="kl-party-legend" style="margin-bottom:.85rem"></div>
 
     <div class="kl-search-row">
-      <input type="search" class="kl-search" id="kl-ward-q" placeholder="Search ward #, councillor name, borough (e.g. VIII), or party…" aria-label="Search KMC wards">
+      <input type="search" class="kl-search" id="kl-ward-q" placeholder="Search ward #, councillor, borough (e.g. VIII), PIN (e.g. 700002), road, or party…" data-i18n-placeholder="search_ph" aria-label="Search KMC wards">
       <span class="kl-count-pill" id="kl-ward-count">144 of 144</span>
     </div>
     <div class="kl-chips" id="kl-borough-chips" role="group" aria-label="Filter by borough"></div>
@@ -258,7 +269,7 @@
 
   <section class="kl-box" id="sec-facts">
     <div class="kl-h-row">
-      <h2 class="kl-h">Kolkata District Profile</h2>
+      <h2 class="kl-h" data-i18n="facts_h">Kolkata District Profile</h2>
       <span class="kl-meta-note">Census 2011 · LGD 315</span>
     </div>
     <p class="kl-sub" id="kl-about" style="margin-bottom:.6rem">Loading district profile…</p>
