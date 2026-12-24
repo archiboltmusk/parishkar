@@ -148,6 +148,19 @@
       return '<option value="' + esc(k) + '"' + (k === activeKey ? ' selected' : '') + '>' + esc(label) + '</option>';
     }).join('');
     picker.hidden = false;
+    var dirBtn = document.getElementById('mp-dir-toggle');
+    if (dirBtn) {
+      dirBtn.textContent = 'All ' + keys.length + ' MPs';
+      dirBtn.hidden = false;
+      dirBtn.onclick = function () {
+        renderMpDirectory(d);
+        try {
+          var u = new URL(location.href);
+          u.searchParams.set('dir', '1');
+          history.replaceState(null, '', u.pathname + u.search);
+        } catch (_) {}
+      };
+    }
     select.onchange = function () {
       var nextKey = select.value;
       if (!stateData || !stateData.seats[nextKey]) return;
@@ -228,7 +241,8 @@
     var s = d.seats[activeSeatKey];
     if (!s) throw new Error('no seat');
     populatePicker(d, activeSeatKey);
-    render(d, s);
+    if (q.get('dir') === '1') renderMpDirectory(d);
+    else render(d, s);
     msg.hidden = true; body.hidden = false;
     loadMlaIndex();
   }).catch(function () {
@@ -330,6 +344,24 @@
           (stAtt != null ? '<div class="mp-bar-row"><label>WB avg</label><div class="mp-bar-track"><div class="mp-bar-fill is-state" style="width:' + stAtt + '%"></div></div><span class="mp-bar-val">' + stAtt + '%</span></div>' : '') +
           (natAtt != null ? '<div class="mp-bar-row"><label>India avg</label><div class="mp-bar-track"><div class="mp-bar-fill is-nat" style="width:' + natAtt + '%"></div></div><span class="mp-bar-val">' + natAtt + '%</span></div>' : '') +
           '</div>' : '') +
+        (function () {
+          var specs = [
+            { label: 'Debates', val: p.debates, stV: st.debates, natV: nat.debates },
+            { label: 'Questions', val: p.questions, stV: st.questions, natV: nat.questions },
+            { label: 'Private bills', val: p.bills, stV: st.bills, natV: nat.bills }
+          ].filter(function (x) { return x.val != null && (x.stV != null || x.natV != null); });
+          if (!specs.length) return '';
+          return '<div class="mp-prs-grid">' + specs.map(function (x) {
+            var maxV = Math.max(Number(x.val) || 0, Number(x.stV) || 0, Number(x.natV) || 0, 1);
+            var pct = Math.min(100, Math.round((Number(x.val) || 0) / maxV * 100));
+            return '<div class="mp-prs-item">' +
+              '<span>' + x.label + '</span>' +
+              '<strong>' + num(x.val) + '</strong>' +
+              '<div class="mp-prs-mini"><i style="width:' + pct + '%"></i></div>' +
+              '<span>' + (x.stV != null ? 'WB ' + x.stV : '') + (x.stV != null && x.natV != null ? ' · ' : '') + (x.natV != null ? 'India ' + x.natV : '') + '</span>' +
+            '</div>';
+          }).join('') + '</div>';
+        })() +
         '</div>' +
         '<p class="mp-text">Period ' + esc(p.from || '?') + ' to ' + esc(p.to || '?') + '. Figures from <a href="' + esc(p.url) + '" target="_blank" rel="noopener">PRS Legislative Research</a>.</p>';
     } else h += '<p class="mp-nr">' + NR + ' on PRS for this MP.</p>';
@@ -399,5 +431,94 @@
       window.ParishkarRepReports.renderFromBanner(document.getElementById('mp-from-banner'), fromReportId, mp.name, '');
     }
     updateReportsTab(s);
+  }
+
+  function renderMpDirectory(d) {
+    if (!d || !d.seats) return;
+    msg.hidden = true;
+    body.hidden = false;
+    var entries = Object.keys(d.seats).map(function (k) { return { key: k, seat: d.seats[k] }; });
+    var parties = [];
+    entries.forEach(function (e) {
+      var pt = e.seat && e.seat.mp && e.seat.mp.party;
+      if (pt && parties.indexOf(pt) === -1) parties.push(pt);
+    });
+    parties.sort();
+    document.title = 'All ' + entries.length + ' ' + (d.state || '') + ' MPs — Parishkar';
+    var h = '<h1 class="mp-name" style="margin:.15rem 0 .25rem;">All ' + entries.length + ' ' + esc(d.state || '') + ' MPs</h1>' +
+      '<p class="mp-sub" style="margin:0 0 .5rem;">Compare Lok Sabha MPs by MPLADS spending, PRS attendance, declared assets, and pending cases.</p>' +
+      '<div class="mp-dir-ctl">' +
+        '<input type="search" id="mp-dir-q" placeholder="Search MP, constituency, or party…" aria-label="Search MPs">' +
+        '<select id="mp-dir-party" aria-label="Filter by party"><option value="">All parties</option>' +
+          parties.map(function (pt) { return '<option value="' + esc(pt) + '">' + esc(pt) + '</option>'; }).join('') +
+        '</select>' +
+        '<select id="mp-dir-sort" aria-label="Sort MPs">' +
+          '<option value="seat">Sort: Seat (A–Z)</option>' +
+          '<option value="mplads">Sort: Highest MPLADS %</option>' +
+          '<option value="att">Sort: Highest attendance</option>' +
+          '<option value="assets">Sort: Highest assets</option>' +
+          '<option value="cases">Sort: Most cases</option>' +
+        '</select>' +
+      '</div>' +
+      '<div class="mp-src" id="mp-dir-count" style="margin:0 0 .5rem;"></div>' +
+      '<div class="mp-dir-grid" id="mp-dir-grid"></div>';
+    body.innerHTML = h;
+
+    function drawDir() {
+      var qv = (document.getElementById('mp-dir-q').value || '').trim().toLowerCase();
+      var pf = document.getElementById('mp-dir-party').value;
+      var sf = document.getElementById('mp-dir-sort').value;
+      var list = entries.filter(function (e) {
+        var s = e.seat || {}, m = s.mp || {};
+        if (pf && m.party !== pf) return false;
+        if (!qv) return true;
+        return ((s.name || '') + ' ' + (m.name || '') + ' ' + (m.party || '')).toLowerCase().indexOf(qv) !== -1;
+      });
+      list.sort(function (a, b) {
+        var sa = a.seat || {}, sb = b.seat || {};
+        if (sf === 'mplads') {
+          var pa = (sa.mplads && sa.mplads.allocated > 0 && sa.mplads.spent != null) ? sa.mplads.spent / sa.mplads.allocated : -1;
+          var pb = (sb.mplads && sb.mplads.allocated > 0 && sb.mplads.spent != null) ? sb.mplads.spent / sb.mplads.allocated : -1;
+          return pb - pa;
+        }
+        if (sf === 'att') return ((sb.prs && sb.prs.attendance) || -1) - ((sa.prs && sa.prs.attendance) || -1);
+        if (sf === 'assets') return ((sb.affidavit && sb.affidavit.assets) || -1) - ((sa.affidavit && sa.affidavit.assets) || -1);
+        if (sf === 'cases') return ((sb.affidavit && sb.affidavit.cases) || 0) - ((sa.affidavit && sa.affidavit.cases) || 0);
+        return String(sa.name || a.key).localeCompare(String(sb.name || b.key));
+      });
+      document.getElementById('mp-dir-count').textContent = 'Showing ' + list.length + ' of ' + entries.length + ' MPs';
+      var grid = document.getElementById('mp-dir-grid');
+      if (!list.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;padding:1.4rem;border:1px dashed var(--pk-border,var(--line));border-radius:14px;text-align:center;color:var(--mute);">No MPs match your filters. <button type="button" class="mp-dir-btn" id="mp-dir-reset" style="margin-left:.5rem;">Reset</button></div>';
+        var rb = document.getElementById('mp-dir-reset');
+        if (rb) rb.onclick = function () {
+          document.getElementById('mp-dir-q').value = '';
+          document.getElementById('mp-dir-party').value = '';
+          document.getElementById('mp-dir-sort').value = 'seat';
+          drawDir();
+        };
+        return;
+      }
+      grid.innerHTML = list.map(function (e) {
+        var s = e.seat || {}, m = s.mp || {}, mpL = s.mplads, p = s.prs, a = s.affidavit;
+        var pUrl = !s.vacant && MP_PHOTOS[state + '/' + e.key];
+        var av = pUrl
+          ? '<img class="mp-dir-av" src="' + esc(pUrl) + '" alt="" loading="lazy" onerror="var d=document.createElement(\'div\');d.className=\'mp-dir-av\';d.textContent=\'' + esc(initials(m.name)) + '\';this.replaceWith(d);">'
+          : '<div class="mp-dir-av">' + esc(initials(s.vacant ? '?' : m.name)) + '</div>';
+        var chips = [];
+        if (mpL && mpL.allocated > 0 && mpL.spent != null) chips.push('<span class="mp-dir-chip">Fund ' + Math.min(100, Math.round(mpL.spent / mpL.allocated * 100)) + '%</span>');
+        if (p && p.attendance != null) chips.push('<span class="mp-dir-chip">Att ' + Math.round(p.attendance) + '%</span>');
+        if (a && a.cases > 0) chips.push('<span class="mp-dir-chip is-warn">' + a.cases + (a.cases === 1 ? ' case' : ' cases') + '</span>');
+        return '<a class="mp-dir-card" href="mp.html?state=' + encodeURIComponent(state) + '&seat=' + encodeURIComponent(e.key) + '">' + av +
+          '<div><div class="mp-dir-n">' + esc(s.vacant ? 'Seat vacant' : (m.name || NR)) + '</div>' +
+          '<div class="mp-dir-s">' + esc(s.name || e.key) + (m.party ? ' · <span class="' + partyClass(m.party) + '">' + esc(m.party) + '</span>' : '') + '</div>' +
+          (chips.length ? '<div class="mp-dir-meta">' + chips.join('') + '</div>' : '') +
+          '</div></a>';
+      }).join('');
+    }
+    ['mp-dir-q', 'mp-dir-party', 'mp-dir-sort'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', drawDir);
+    });
+    drawDir();
   }
 })();

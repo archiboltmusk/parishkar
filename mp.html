@@ -106,6 +106,27 @@
   .mp-status-links{display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin-top:.65rem;padding-top:.6rem;border-top:1px solid var(--pk-border,var(--line));font-size:.82rem;font-weight:600;}
   .mp-status-links a{color:var(--accent);text-decoration:none;}
   .mp-status-links a:hover{text-decoration:underline;}
+  .mp-prs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:.85rem;padding-top:.8rem;border-top:1px solid var(--pk-border,var(--line));}
+  .mp-prs-item{font-size:.78rem;color:var(--mute);display:flex;flex-direction:column;gap:.22rem;}
+  .mp-prs-item strong{color:var(--text-main);font-size:.86rem;}
+  .mp-prs-mini{height:5px;border-radius:999px;background:var(--soft);overflow:hidden;position:relative;}
+  .mp-prs-mini>i{display:block;height:100%;border-radius:999px;background:var(--accent);}
+  .mp-dir-btn{background:none;border:1px solid var(--pk-border,var(--line));border-radius:999px;padding:.38rem .85rem;font:inherit;font-size:.8rem;font-weight:600;color:var(--text-main);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;}
+  .mp-dir-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .mp-dir-ctl{display:flex;flex-wrap:wrap;gap:.55rem;margin:.85rem 0;}
+  .mp-dir-ctl input,.mp-dir-ctl select{background:var(--pk-surface,var(--panel));color:var(--pk-text,var(--text-main));border:1px solid var(--pk-border,var(--line));border-radius:999px;padding:.42rem .9rem;font:inherit;font-size:.85rem;font-weight:600;}
+  .mp-dir-ctl input{flex:1 1 220px;min-width:0;font-weight:500;}
+  .mp-dir-ctl select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L2 4h8z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .75rem center;background-size:9px 9px;padding-right:2rem;cursor:pointer;}
+  .mp-dir-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.65rem;margin-top:.5rem;}
+  .mp-dir-card{display:flex;gap:.75rem;align-items:center;padding:.75rem .85rem;background:var(--pk-surface,var(--panel));border:1px solid var(--pk-border,var(--line));border-radius:14px;text-decoration:none;color:inherit;transition:border-color .15s;}
+  .mp-dir-card:hover{border-color:var(--accent);}
+  .mp-dir-av{flex:0 0 44px;width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--text-main);}
+  .mp-dir-n{font-weight:700;font-size:.92rem;line-height:1.2;}
+  .mp-dir-s{font-size:.76rem;color:var(--mute);margin-top:.15rem;}
+  .mp-dir-meta{display:flex;flex-wrap:wrap;gap:.28rem;margin-top:.3rem;}
+  .mp-dir-chip{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--text-main);}
+  .mp-dir-chip.is-warn{background:rgba(180,83,9,.12);color:var(--warn);}
+  @media(max-width:560px){.mp-prs-grid{grid-template-columns:1fr;}}
   @media print{.mp-topbar,.mp-actions,.mp-actions-primary,.mp-footer,.rr-tabs,#site-shell-nav{display:none!important;}body{background:#fff!important;color:#000!important;}.mp-head,.mp-stats,.mp-box{border:1px solid #999!important;box-shadow:none!important;}[id^="mp-pane-"][hidden]{display:block!important;}}
   [hidden]{display:none!important;}
 </style>
@@ -117,9 +138,12 @@
 <main class="mp" id="mp">
   <div class="mp-topbar">
     <a class="mp-back" href="kasa.html" target="_top">← Report map</a>
-    <div class="mp-picker" id="mp-picker" hidden>
-      <label for="mp-seat-select">Seat</label>
-      <select id="mp-seat-select" aria-label="Select Lok Sabha constituency"></select>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;">
+      <button type="button" class="mp-dir-btn" id="mp-dir-toggle" hidden>All MPs</button>
+      <div class="mp-picker" id="mp-picker" hidden>
+        <label for="mp-seat-select">Seat</label>
+        <select id="mp-seat-select" aria-label="Select Lok Sabha constituency"></select>
+      </div>
     </div>
   </div>
   <p class="mp-err" id="mp-msg">Loading…</p>
