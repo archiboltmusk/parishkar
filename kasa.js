@@ -2420,7 +2420,7 @@ function renderAreaCard(){
         const rowHtml = (o, sectorKey, roleTag, highlighted) => {
           const isNamed = !!o.name && !o.officeOnly;
           const sLabel = meta[sectorKey]?.label || sectorKey;
-          const q = `${o.name||''} ${o.designation||''} ${o.cadre||''} ${o.office||''} ${o.phone||''} ${o.email||''} ${sLabel}`.toLowerCase();
+          const q = `${o.name||''} ${o.designation||''} ${o.cadre||''} ${o.placeOfPosting||''} ${o.office||''} ${o.phone||''} ${o.email||''} ${sLabel}`.toLowerCase();
           const phClean = o.phone ? String(o.phone).split('/')[0].replace(/[^0-9+]/g, '') : '';
           const cadreCls = o.cadre && /ias/i.test(o.cadre) ? 'is-ias' : o.cadre && /wbcs|wbhs|wbmes|ips|ifs|wbps/i.test(o.cadre) ? 'is-wbcs' : '';
           let badge = '';
@@ -2443,7 +2443,7 @@ function renderAreaCard(){
           return `<div class="${cls}" data-wbcs-q="${esc(q)}" data-sec="${esc(roleTag === 'minister' ? sectorKey : sectorKey)}" data-is-match="${highlighted ? '1' : '0'}">
             <div class="k-wbcs-top"><b>${title}</b>${badge}${fresh}${matchBadge}</div>
             <div class="k-wbcs-desig">${esc(o.designation || '')}</div>
-            ${o.office ? `<div class="k-wbcs-office">${esc(o.office)}</div>` : ''}
+            ${o.placeOfPosting ? `<div class="k-wbcs-office"><b>Posted at:</b> ${esc(o.placeOfPosting)}</div>` : ''}${o.office && o.office !== o.placeOfPosting ? `<div class="k-wbcs-office">${esc(o.office)}</div>` : ''}
             ${actions ? `<div class="k-counc-actions k-wbcs-actions">${actions}</div>` : ''}
           </div>`;
         };

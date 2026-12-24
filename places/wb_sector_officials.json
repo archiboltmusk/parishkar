@@ -137,7 +137,8 @@
         "phone": "033-23330403",
         "email": "prin.secy.wbhealth@gmail.com",
         "office": "Swasthya Bhawan, Kolkata",
-        "sourceUrl": "https://mcc.admissions.nic.in/Counseling/Handler/ViewInstituteProfileDetailsDynamic.ashx?boardId=140012521&InstituteId=701273"
+        "sourceUrl": "https://mcc.admissions.nic.in/Counseling/Handler/ViewInstituteProfileDetailsDynamic.ashx?boardId=140012521&InstituteId=701273",
+        "placeOfPosting": "Swasthya Bhawan, Kolkata"
       }
     ],
     "forests": [
@@ -223,7 +224,8 @@
           "cadre": "IAS",
           "phone": "03564-255062",
           "email": "dmapd20@gmail.com",
-          "office": "Office of the District , Magistrate, Alipurduar “DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+          "office": "Office of the District , Magistrate, Alipurduar “DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122",
+          "placeOfPosting": "Alipurduar Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Dr. Shubham Maurya",
@@ -233,7 +235,8 @@
           "sourceUrl": "https://alipurduar.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "email": "admapd20@gmail.com",
-          "office": "Office of the District Magistrate, Alipurduar DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122"
+          "office": "Office of the District Magistrate, Alipurduar DOOARSKANYA, -Integrated Administrative Building, Alipurduar Court , P.O-Alipurduar Court, Dist- Alipurduar , Pin-736122",
+          "placeOfPosting": "Alipurduar Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Smt. Debjani Ojha",
@@ -522,7 +525,8 @@
           "cadre": "IAS",
           "phone": "03242-250304",
           "email": "dm-bank@nic.in",
-          "office": "Administrative Building, Bankura Collectorate, Bankura, West Bengal 722101"
+          "office": "Administrative Building, Bankura Collectorate, Bankura, West Bengal 722101",
+          "placeOfPosting": "Bankura Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri Chirantan Pramanik",
@@ -581,7 +585,9 @@
           "sourceUrl": "https://bankura.gov.in/whos-who/",
           "cadre": "IAS",
           "phone": "03242-252715",
-          "email": "dllrobku@gmail.com"
+          "email": "dllrobku@gmail.com",
+          "office": "Administrative Building, Bankura Collectorate, Bankura, West Bengal 722101",
+          "placeOfPosting": "Bankura Collectorate (District HQ), West Bengal"
         }
       ],
       "panchayat_rd": [
@@ -832,7 +838,8 @@
           "email": "dm-bir@nic.in",
           "office": "Prashasan Bhavan, Suri, Birbhum",
           "phone": "03462-255222",
-          "contactSourceUrl": "https://birbhum.gov.in/contact-us/"
+          "contactSourceUrl": "https://birbhum.gov.in/contact-us/",
+          "placeOfPosting": "Birbhum Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri Kaushik Chattopadhyay",
@@ -861,7 +868,9 @@
           "scope": "subdivision",
           "sourceUrl": "https://birbhum.gov.in/whos-who/",
           "cadre": "IAS",
-          "email": "sdmrph@gmail.com"
+          "email": "sdmrph@gmail.com",
+          "office": "Office of the Sub-Divisional Officer (SDO), Rampurhat, Birbhum, West Bengal",
+          "placeOfPosting": "Rampurhat Sub-Division, Birbhum, West Bengal"
         },
         {
           "name": "Shri Debdulal Biswas",
@@ -919,7 +928,8 @@
           "sourceUrl": "https://birbhum.gov.in/whos-who/",
           "cadre": "IAS",
           "email": "dllro-bir@birbhum.gov.in",
-          "office": "Office of ADM & DL & LRO, Suri, Birbhum"
+          "office": "Office of ADM & DL & LRO, Suri, Birbhum",
+          "placeOfPosting": "Birbhum Collectorate (District HQ), West Bengal"
         }
       ],
       "panchayat_rd": [
@@ -942,7 +952,9 @@
           "cadre": "IPS",
           "scope": "district",
           "verifiedDate": "2026-11-02",
-          "sourceUrl": "https://birbhum.gov.in/collectorate/"
+          "sourceUrl": "https://birbhum.gov.in/collectorate/",
+          "office": "Office of the Superintendent of Police, Birbhum, West Bengal",
+          "placeOfPosting": "Birbhum District Police HQ, West Bengal"
         }
       ],
       "power": [
@@ -1018,7 +1030,8 @@
           "cadre": "IAS",
           "phone": "03582-227101",
           "email": "dm-cbr@nic.in",
-          "office": "District Magistrate’s Office, Cooch Behar, 736101"
+          "office": "District Magistrate’s Office, Cooch Behar, 736101",
+          "placeOfPosting": "Cooch Behar Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri Pritam Limboo",
@@ -1062,7 +1075,8 @@
           "cadre": "IAS",
           "phone": "03581-255001",
           "email": "sdodinhata@gmail.com",
-          "office": "Sub-Divisional Office, Dinhata, 736135"
+          "office": "Sub-Divisional Office, Dinhata, 736135",
+          "placeOfPosting": "Dinhata Sub-Division, Cooch Behar, West Bengal"
         },
         {
           "name": "Shri. Susovan Mandal",
@@ -1121,7 +1135,8 @@
           "office": "Office of the District Magistrate, Cooch Behar",
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "placeOfPosting": "Cooch Behar, West Bengal"
         }
       ],
       "land_revenue": [
@@ -1134,7 +1149,8 @@
           "cadre": "IAS",
           "phone": "03582-228490",
           "email": "admlro-wb.cbr@coochbehar.gov.in",
-          "office": "D.L.. & L.R. Office, Cooch Behar, 736101"
+          "office": "D.L.. & L.R. Office, Cooch Behar, 736101",
+          "placeOfPosting": "Cooch Behar Collectorate (District HQ), West Bengal"
         }
       ],
       "panchayat_rd": [
@@ -1293,7 +1309,8 @@
           "email": "spcbr@policewb.gov.in",
           "office": "SP Office, Cooch Behar - 736101",
           "verifiedDate": "2026-03-19",
-          "sourceUrl": "https://coochbehar.gov.in/police/"
+          "sourceUrl": "https://coochbehar.gov.in/police/",
+          "placeOfPosting": "Cooch Behar District Police HQ, West Bengal"
         }
       ],
       "power": [
@@ -1334,7 +1351,8 @@
           "office": "Office of the District Magistrate, Dakshin Dinajpur",
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "placeOfPosting": "Dakshin Dinajpur, West Bengal"
         }
       ],
       "panchayat_rd": [
@@ -1442,7 +1460,9 @@
           "designation": "Additional District Magistrate (Education)",
           "scope": "district",
           "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "office": "Lebong Cart Road, Kutchery Compound, Darjeeling - 734101",
+          "placeOfPosting": "Darjeeling Collectorate (District HQ), West Bengal"
         }
       ],
       "general_admin": [
@@ -1456,7 +1476,8 @@
           "email": "dm-darj@nic.in",
           "phone": "0354-2254233",
           "office": "Lebong Cart Road, Kutchery Compound, Darjeeling - 734101",
-          "contactSourceUrl": "https://tenderkart.in/deepdive/reports/festival-illumination-branding-district-magistrate-darjeeling-west-bengal-2026-dmd-5096615-1"
+          "contactSourceUrl": "https://tenderkart.in/deepdive/reports/festival-illumination-branding-district-magistrate-darjeeling-west-bengal-2026-dmd-5096615-1",
+          "placeOfPosting": "Darjeeling Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri. Sumit Kumar Rai",
@@ -1464,7 +1485,9 @@
           "designation": "Additional District Magistrate(General)",
           "scope": "district",
           "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "office": "Lebong Cart Road, Kutchery Compound, Darjeeling - 734101",
+          "placeOfPosting": "Darjeeling Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Sk. Rakibur Rahman",
@@ -1526,7 +1549,9 @@
           "designation": "SDO(Siliguri)",
           "scope": "subdivision",
           "sourceUrl": "https://darjeeling.gov.in/about-district/whos-who/",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "office": "Office of the Sub-Divisional Officer (SDO), Siliguri, Darjeeling, West Bengal",
+          "placeOfPosting": "Siliguri Sub-Division, Darjeeling, West Bengal"
         },
         {
           "name": "Shri. Pema Sherpa",
@@ -1571,7 +1596,8 @@
           "office": "Office of the District Magistrate, Darjeeling",
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "placeOfPosting": "Darjeeling, West Bengal"
         }
       ],
       "land_revenue": [
@@ -1700,7 +1726,8 @@
           "scope": "district",
           "sourceUrl": "https://thesecretariat.in/bureautrack/vivek-pankaj-01wb120x12",
           "cadre": "IAS",
-          "office": "Office of the District Magistrate, Hooghly"
+          "office": "Office of the District Magistrate, Hooghly",
+          "placeOfPosting": "Hooghly Collectorate (District HQ), West Bengal"
         }
       ],
       "health": [
@@ -1728,7 +1755,8 @@
           "office": "Office of the District Magistrate, Hooghly",
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "placeOfPosting": "Hooghly, West Bengal"
         },
         {
           "name": "Anindya Bhattacharya",
@@ -1810,7 +1838,8 @@
           "cadre": "IAS",
           "phone": "033-2641-2024",
           "email": "dm-how-wb@nic.in",
-          "office": "Office of the District Magistrate & Collector, Howrah, 3rd Floor, New Collectorate Building, 6, Rishi Bankim Chandra Road, Post + PS + District – Howrah, Pin – 711 101."
+          "office": "Office of the District Magistrate & Collector, Howrah, 3rd Floor, New Collectorate Building, 6, Rishi Bankim Chandra Road, Post + PS + District – Howrah, Pin – 711 101.",
+          "placeOfPosting": "Howrah Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Smt. Shinjan Shekhar",
@@ -1821,7 +1850,8 @@
           "cadre": "IAS",
           "phone": "033-2641-4721",
           "email": "admghowrah@gmail.com",
-          "office": "Office of the District Magistrate & Collector, Howrah, 3rd Floor, New Collectorate Building,6,Rishi Bankim Chandra Road, Post + PS + District – Howrah, Pin – 711 101."
+          "office": "Office of the District Magistrate & Collector, Howrah, 3rd Floor, New Collectorate Building,6,Rishi Bankim Chandra Road, Post + PS + District – Howrah, Pin – 711 101.",
+          "placeOfPosting": "Howrah Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri Abhra Adhikary",
@@ -1879,7 +1909,9 @@
           "sourceUrl": "https://howrah.gov.in/whos-who/",
           "cadre": "IAS",
           "phone": "03326613133",
-          "email": "sdoulu.dev@gmail.com"
+          "email": "sdoulu.dev@gmail.com",
+          "office": "Office of the Sub-Divisional Officer (SDO), Uluberia, Howrah, West Bengal",
+          "placeOfPosting": "Uluberia Sub-Division, Howrah, West Bengal"
         },
         {
           "name": "Sri Shantanu Das",
@@ -1943,7 +1975,9 @@
           "sourceUrl": "https://howrah.gov.in/whos-who/",
           "cadre": "IAS",
           "phone": "033-2641-2749",
-          "email": "dllrohowrah2017@gmail.com"
+          "email": "dllrohowrah2017@gmail.com",
+          "office": "Office of the District Magistrate & Collector, Howrah, 3rd Floor, New Collectorate Building, 6, Rishi Bankim Chandra Road, Post + PS + District – Howrah, Pin – 711 101.",
+          "placeOfPosting": "Howrah Collectorate (District HQ), West Bengal"
         }
       ],
       "panchayat_rd": [
@@ -2068,7 +2102,8 @@
           "cadre": "IAS",
           "phone": "03561-230127",
           "email": "dm-jlp@nic.in",
-          "office": "Collectorate Building, Office of the District Magistrate, Jalpaiguri"
+          "office": "Collectorate Building, Office of the District Magistrate, Jalpaiguri",
+          "placeOfPosting": "Jalpaiguri Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Smt. Sonam Doma Bhutia",
@@ -2105,7 +2140,8 @@
           "cadre": "IAS",
           "phone": "03561-232017",
           "email": "sdosadarjal@gmail.com",
-          "office": "SDO Office, Jalpaiguri, West Bengal 735101"
+          "office": "SDO Office, Jalpaiguri, West Bengal 735101",
+          "placeOfPosting": "Sadar Sub-Division, Jalpaiguri, West Bengal"
         },
         {
           "name": "Shri Utkarsh Khandal",
@@ -2114,7 +2150,8 @@
           "scope": "subdivision",
           "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
           "cadre": "IAS",
-          "office": "Malbazer,Jalpaiguri"
+          "office": "Malbazer,Jalpaiguri",
+          "placeOfPosting": "Jalpaiguri, West Bengal"
         },
         {
           "name": "Smt. Shraddha Subba",
@@ -2168,7 +2205,8 @@
           "office": "Office of the District Magistrate, Jalpaiguri",
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "placeOfPosting": "Jalpaiguri, West Bengal"
         },
         {
           "name": "Smt. Lakpa Doma Bhutia",
@@ -2190,7 +2228,8 @@
           "sourceUrl": "https://jalpaiguri.gov.in/whos-who/",
           "cadre": "IAS",
           "email": "adm.lr-wb@jalpaiguri.gov.in",
-          "office": "Collectorate Building, Office of the District Magistrate, Jalpaiguri"
+          "office": "Collectorate Building, Office of the District Magistrate, Jalpaiguri",
+          "placeOfPosting": "Jalpaiguri Collectorate (District HQ), West Bengal"
         }
       ],
       "panchayat_rd": [
@@ -2458,7 +2497,8 @@
           "phone": "03221-257915",
           "email": "dm-jhargram-wb@gov.in",
           "office": "O/o the District Magistrate and Collector, Jhargram - 721507",
-          "contactSourceUrl": "https://jhargram.gov.in/contact-us/"
+          "contactSourceUrl": "https://jhargram.gov.in/contact-us/",
+          "placeOfPosting": "Jhargram Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Sri Gobinda Dutta",
@@ -2512,7 +2552,8 @@
           "office": "Office of the District Magistrate, Jhargram",
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "placeOfPosting": "Jhargram, West Bengal"
         }
       ],
       "land_revenue": [
@@ -2523,7 +2564,9 @@
           "scope": "district",
           "sourceUrl": "https://jhargram.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "phone": "03221-259717"
+          "phone": "03221-259717",
+          "office": "O/o the District Magistrate and Collector, Jhargram - 721507",
+          "placeOfPosting": "Jhargram Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Sri Lakshmana Perumal R.",
@@ -2533,7 +2576,9 @@
           "scope": "district",
           "phone": "03221-259717",
           "verifiedDate": "2026-12-18",
-          "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/"
+          "sourceUrl": "https://jhargram.gov.in/divisions/district-level-officers/",
+          "office": "O/o the District Magistrate and Collector, Jhargram - 721507",
+          "placeOfPosting": "Jhargram Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Sri Dhruba Chandra Biswas",
@@ -2760,7 +2805,9 @@
           "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "03552-255009",
-          "email": "dmkalimpong2017@gmail.com"
+          "email": "dmkalimpong2017@gmail.com",
+          "office": "Office of the District Magistrate & Collector, Kalimpong, West Bengal",
+          "placeOfPosting": "Kalimpong Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri Sudipta Das",
@@ -2870,7 +2917,9 @@
           "designation": "ADM (LR)",
           "scope": "district",
           "sourceUrl": "https://kalimpong.gov.in/about-district/whos-who/",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "office": "Office of the District Magistrate & Collector, Kalimpong, West Bengal",
+          "placeOfPosting": "Kalimpong Collectorate (District HQ), West Bengal"
         }
       ],
       "panchayat_rd": [
@@ -2932,7 +2981,9 @@
           "scope": "district",
           "phone": "03552-255741",
           "verifiedDate": "2026-05-27",
-          "sourceUrl": "https://kalimpong.gov.in/police-3/"
+          "sourceUrl": "https://kalimpong.gov.in/police-3/",
+          "office": "Office of the Superintendent of Police, Kalimpong, West Bengal",
+          "placeOfPosting": "Kalimpong District Police HQ, West Bengal"
         },
         {
           "name": "Ms. Shubhanwita Upadhayay",
@@ -2942,7 +2993,9 @@
           "scope": "district",
           "phone": "03552-255359",
           "verifiedDate": "2026-05-27",
-          "sourceUrl": "https://kalimpong.gov.in/police-3/"
+          "sourceUrl": "https://kalimpong.gov.in/police-3/",
+          "office": "Office of the Superintendent of Police, Kalimpong, West Bengal",
+          "placeOfPosting": "Kalimpong District Police HQ, West Bengal"
         },
         {
           "name": "Shri Bhanu Rai",
@@ -3066,7 +3119,8 @@
           "scope": "district",
           "office": "18 Lalbazar Street, Kolkata",
           "verifiedDate": "2026-03-17",
-          "sourceUrl": "https://en.wikipedia.org/wiki/Commissioner_of_the_Kolkata_Police"
+          "sourceUrl": "https://en.wikipedia.org/wiki/Commissioner_of_the_Kolkata_Police",
+          "placeOfPosting": "Kolkata District Police HQ, West Bengal"
         }
       ]
     },
@@ -3103,7 +3157,8 @@
           "cadre": "IAS",
           "phone": "03512252381",
           "email": "dm-malda@nic.in",
-          "office": "Room Number-101,Collectorate Building , Malda , West Bengal, 732101"
+          "office": "Room Number-101,Collectorate Building , Malda , West Bengal, 732101",
+          "placeOfPosting": "Malda Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri Anindya Sarkar",
@@ -3205,7 +3260,8 @@
           "office": "Office of the District Magistrate, Malda",
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "placeOfPosting": "Malda, West Bengal"
         }
       ],
       "panchayat_rd": [
@@ -3418,7 +3474,8 @@
           "phone": "03482251650",
           "office": "District Magistrate & Collector Murshidabad",
           "email": "dm-mur-wb@nic.in",
-          "contactSourceUrl": "https://www.sarkaritel.com/district-magistrate-west-bengal-government/"
+          "contactSourceUrl": "https://www.sarkaritel.com/district-magistrate-west-bengal-government/",
+          "placeOfPosting": "Murshidabad Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri Krishanu Roy",
@@ -3455,7 +3512,8 @@
           "scope": "subdivision",
           "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "office": "SDO Jangipur"
+          "office": "SDO Jangipur",
+          "placeOfPosting": "Murshidabad, West Bengal"
         },
         {
           "name": "Shri Subhankar Bala",
@@ -3464,7 +3522,8 @@
           "scope": "subdivision",
           "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "office": "SDO Domkal"
+          "office": "SDO Domkal",
+          "placeOfPosting": "Murshidabad, West Bengal"
         },
         {
           "name": "Shri Samiran Barik",
@@ -3482,7 +3541,8 @@
           "scope": "subdivision",
           "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "office": "SDO Lalbagh"
+          "office": "SDO Lalbagh",
+          "placeOfPosting": "Murshidabad, West Bengal"
         },
         {
           "name": "Ms Madhusree",
@@ -3491,7 +3551,8 @@
           "scope": "subdivision",
           "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "office": "SDO Kandi"
+          "office": "SDO Kandi",
+          "placeOfPosting": "Murshidabad, West Bengal"
         },
         {
           "name": "Shri Biplab Sarkar",
@@ -3563,7 +3624,8 @@
           "office": "Office of the District Magistrate, Murshidabad",
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "placeOfPosting": "Murshidabad, West Bengal"
         }
       ],
       "land_revenue": [
@@ -3574,7 +3636,8 @@
           "scope": "district",
           "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "office": "Office of the District Magistrate & Collector ,Berhampore ,Murshidabad"
+          "office": "Office of the District Magistrate & Collector ,Berhampore ,Murshidabad",
+          "placeOfPosting": "Murshidabad Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri Achintya Singha",
@@ -3741,7 +3804,9 @@
           "scope": "district",
           "phone": "03482-250751",
           "verifiedDate": "2026-03-20",
-          "sourceUrl": "https://murshidabad.gov.in/police/"
+          "sourceUrl": "https://murshidabad.gov.in/police/",
+          "office": "Office of the SP, Murshidabad Police District, Murshidabad, West Bengal",
+          "placeOfPosting": "Murshidabad Police District, Murshidabad, West Bengal"
         },
         {
           "name": "Shri Surinder Singh",
@@ -3751,7 +3816,9 @@
           "scope": "district",
           "phone": "03483-266201",
           "verifiedDate": "2026-03-20",
-          "sourceUrl": "https://murshidabad.gov.in/police/"
+          "sourceUrl": "https://murshidabad.gov.in/police/",
+          "office": "Office of the SP, Jangipur Police District, Murshidabad, West Bengal",
+          "placeOfPosting": "Jangipur Police District, Murshidabad, West Bengal"
         }
       ],
       "power": [
@@ -3787,7 +3854,9 @@
           "scope": "district",
           "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "email": "admedunadia@gmail.com"
+          "email": "admedunadia@gmail.com",
+          "office": "Collectorate Administrative Building (2nd Floor), Krishnanagar, Nadia - 741101",
+          "placeOfPosting": "Nadia Collectorate (District HQ), West Bengal"
         }
       ],
       "general_admin": [
@@ -3801,7 +3870,8 @@
           "email": "dm-ndi@nic.in",
           "phone": "03472-251001",
           "office": "Collectorate Administrative Building (2nd Floor), Krishnanagar, Nadia - 741101",
-          "contactSourceUrl": "https://wbjswsa.org/Home/officers_profile_details/5"
+          "contactSourceUrl": "https://wbjswsa.org/Home/officers_profile_details/5",
+          "placeOfPosting": "Nadia Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Sri Bharat Singh",
@@ -3810,7 +3880,9 @@
           "scope": "district",
           "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "email": "admg-ndi@nic.in"
+          "email": "admg-ndi@nic.in",
+          "office": "Collectorate Administrative Building (2nd Floor), Krishnanagar, Nadia - 741101",
+          "placeOfPosting": "Nadia Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Sri Debojit Bose",
@@ -3864,7 +3936,9 @@
           "scope": "subdivision",
           "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "email": "sdorgt01@rediffmail.com"
+          "email": "sdorgt01@rediffmail.com",
+          "office": "Office of the Sub-Divisional Officer (SDO), Ranaghat, Nadia, West Bengal",
+          "placeOfPosting": "Ranaghat Sub-Division, Nadia, West Bengal"
         },
         {
           "name": "Sri Nilanjan Tarafdar",
@@ -3882,7 +3956,9 @@
           "scope": "subdivision",
           "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "email": "sdonadiatehatta@gmail.com"
+          "email": "sdonadiatehatta@gmail.com",
+          "office": "Office of the Sub-Divisional Officer (SDO), Tehatta, Nadia, West Bengal",
+          "placeOfPosting": "Tehatta Sub-Division, Nadia, West Bengal"
         }
       ],
       "health": [
@@ -3909,7 +3985,8 @@
           "office": "Office of the District Magistrate, Nadia",
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "placeOfPosting": "Nadia, West Bengal"
         }
       ],
       "land_revenue": [
@@ -3920,7 +3997,9 @@
           "scope": "district",
           "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "email": "admlrnadia@gmail.com"
+          "email": "admlrnadia@gmail.com",
+          "office": "Collectorate Administrative Building (2nd Floor), Krishnanagar, Nadia - 741101",
+          "placeOfPosting": "Nadia Collectorate (District HQ), West Bengal"
         }
       ],
       "panchayat_rd": [
@@ -4168,7 +4247,8 @@
           "cadre": "IAS",
           "phone": "03325846200",
           "email": "dm-bar-wb@nic.in",
-          "office": "Office of the District Magistrate, North 24 Parganas, Kolkata- 700124"
+          "office": "Office of the District Magistrate, North 24 Parganas, Kolkata- 700124",
+          "placeOfPosting": "North 24 Parganas Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri Vishnu Das",
@@ -4179,7 +4259,8 @@
           "cadre": "IAS",
           "phone": "3325846206",
           "email": "admgn24p@gmail.com",
-          "office": "Office of the District Magistrate, North 24 Parganas, Kolkata- 700124"
+          "office": "Office of the District Magistrate, North 24 Parganas, Kolkata- 700124",
+          "placeOfPosting": "North 24 Parganas Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Ms.Ahinsa Jain",
@@ -4188,7 +4269,8 @@
           "scope": "district",
           "sourceUrl": "https://north24parganas.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "office": "Office of the District Magistrate, North 24 Parganas, Kolkata- 700124"
+          "office": "Office of the District Magistrate, North 24 Parganas, Kolkata- 700124",
+          "placeOfPosting": "North 24 Parganas Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri Anjan Ghosh",
@@ -4485,7 +4567,9 @@
           "sourceUrl": "https://paschimbardhaman.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "0341-2254545",
-          "email": "dmpaschimbardhaman@gmail.com"
+          "email": "dmpaschimbardhaman@gmail.com",
+          "office": "Office of the District Magistrate & Collector, Paschim Bardhaman, West Bengal",
+          "placeOfPosting": "Paschim Bardhaman Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri Mithun Biswas",
@@ -4495,7 +4579,9 @@
           "sourceUrl": "https://paschimbardhaman.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "0341-2250066",
-          "email": "admg.psbdn-wb@gov.in"
+          "email": "admg.psbdn-wb@gov.in",
+          "office": "Office of the District Magistrate & Collector, Paschim Bardhaman, West Bengal",
+          "placeOfPosting": "Paschim Bardhaman Collectorate (District HQ), West Bengal"
         }
       ],
       "health": [
@@ -4549,7 +4635,8 @@
           "email": "dmpmid@gmail.com",
           "phone": "03222-275571",
           "office": "Collectorate Administrative Building, Midnapore - 721101",
-          "contactSourceUrl": "https://wbjswsa.org/Home/officers_profile_details/11"
+          "contactSourceUrl": "https://wbjswsa.org/Home/officers_profile_details/11",
+          "placeOfPosting": "Paschim Medinipur Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Sri Subhankar Bala",
@@ -4558,7 +4645,9 @@
           "scope": "district",
           "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "email": "admg09@gmail.com"
+          "email": "admg09@gmail.com",
+          "office": "Collectorate Administrative Building, Midnapore - 721101",
+          "placeOfPosting": "Paschim Medinipur Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Saurav Pandey",
@@ -4567,7 +4656,9 @@
           "scope": "district",
           "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "email": "dllro.mid@gmail.com"
+          "email": "dllro.mid@gmail.com",
+          "office": "Collectorate Administrative Building, Midnapore - 721101",
+          "placeOfPosting": "Paschim Medinipur Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Sri Samrat Mandal",
@@ -4595,7 +4686,9 @@
           "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "8348691721",
-          "email": "kharagpursdo@gmail.com"
+          "email": "kharagpursdo@gmail.com",
+          "office": "Office of the Sub-Divisional Officer (SDO), Kharagpur, Paschim Medinipur, West Bengal",
+          "placeOfPosting": "Kharagpur Sub-Division, Paschim Medinipur, West Bengal"
         },
         {
           "name": "Sri Ananya Jana",
@@ -4750,7 +4843,8 @@
           "office": "Office of the District Magistrate, Paschim Medinipur",
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "placeOfPosting": "Paschim Medinipur, West Bengal"
         }
       ],
       "land_revenue": [
@@ -5031,7 +5125,9 @@
           "cadre": "IPS",
           "scope": "district",
           "verifiedDate": "2026-04-22",
-          "sourceUrl": "https://cdn.s3waas.gov.in/s319ca14e7ea6328a42e0eb13d585e4c22/uploads/2026/04/17768701171436.pdf"
+          "sourceUrl": "https://cdn.s3waas.gov.in/s319ca14e7ea6328a42e0eb13d585e4c22/uploads/2026/04/17768701171436.pdf",
+          "office": "Office of the Superintendent of Police, Paschim Medinipur, West Bengal",
+          "placeOfPosting": "Paschim Medinipur District Police HQ, West Bengal"
         }
       ],
       "power": [
@@ -5068,7 +5164,9 @@
           "sourceUrl": "https://purbabardhaman.nic.in/divisions/additional-district-magistrate/",
           "cadre": "IAS",
           "phone": "0342-2662443",
-          "email": "admprbdn.edu-wb@gov.in"
+          "email": "admprbdn.edu-wb@gov.in",
+          "office": "Kachhari Road, Kalibazar, Burdwan - 713101",
+          "placeOfPosting": "Purba Bardhaman Collectorate (District HQ), West Bengal"
         }
       ],
       "general_admin": [
@@ -5082,7 +5180,8 @@
           "phone": "0342-2662428",
           "email": "dm-burd@nic.in",
           "office": "Kachhari Road, Kalibazar, Burdwan - 713101",
-          "contactSourceUrl": "https://indiankanoon.org/doc/75000788/"
+          "contactSourceUrl": "https://indiankanoon.org/doc/75000788/",
+          "placeOfPosting": "Purba Bardhaman Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Anup Kumar Dutta",
@@ -5132,7 +5231,9 @@
           "sourceUrl": "https://purbabardhaman.nic.in/divisions/subdivisional-officer/",
           "cadre": "IAS",
           "phone": "03454-255028",
-          "email": "sdokalna@gmail.com"
+          "email": "sdokalna@gmail.com",
+          "office": "Office of the Sub-Divisional Officer (SDO), Kalna, Purba Bardhaman, West Bengal",
+          "placeOfPosting": "Kalna Sub-Division, Purba Bardhaman, West Bengal"
         },
         {
           "name": "Smt. Rina Ghosh",
@@ -5193,7 +5294,8 @@
           "scope": "district",
           "office": "Office of the Superintendent of Police, Purba Bardhaman",
           "verifiedDate": "2026-06-08",
-          "sourceUrl": "https://www.thehansindia.com/news/national/massive-reshuffle-in-bengal-police-179-ips-officers-transferred-1084127"
+          "sourceUrl": "https://www.thehansindia.com/news/national/massive-reshuffle-in-bengal-police-179-ips-officers-transferred-1084127",
+          "placeOfPosting": "Purba Bardhaman District Police HQ, West Bengal"
         }
       ],
       "power": [
@@ -5221,7 +5323,8 @@
           "phone": "03228-262098",
           "email": "dmpurb-wb@nic.in",
           "office": "Collectorate, Tamluk, Purba Medinipur - 721636",
-          "contactSourceUrl": "https://indiankanoon.org/doc/75000788/"
+          "contactSourceUrl": "https://indiankanoon.org/doc/75000788/",
+          "placeOfPosting": "Purba Medinipur Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Smt.Taneeya Parveen",
@@ -5250,7 +5353,9 @@
           "scope": "district",
           "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "phone": "7501420600"
+          "phone": "7501420600",
+          "office": "Collectorate, Tamluk, Purba Medinipur - 721636",
+          "placeOfPosting": "Purba Medinipur Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri Karmveer Keshav",
@@ -5260,7 +5365,9 @@
           "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "8373063009",
-          "email": "sdoegra-purb-wb@nic.in"
+          "email": "sdoegra-purb-wb@nic.in",
+          "office": "Office of the Sub-Divisional Officer (SDO), Egra, Purba Medinipur, West Bengal",
+          "placeOfPosting": "Egra Sub-Division, Purba Medinipur, West Bengal"
         },
         {
           "name": "Shri Rohit Tyagi",
@@ -5270,7 +5377,9 @@
           "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "8373063008",
-          "email": "sdocontai-purb-wb@nic.in"
+          "email": "sdocontai-purb-wb@nic.in",
+          "office": "Office of the Sub-Divisional Officer (SDO), Contai, Purba Medinipur, West Bengal",
+          "placeOfPosting": "Contai Sub-Division, Purba Medinipur, West Bengal"
         },
         {
           "name": "Ms. Surbhi Singla",
@@ -5280,7 +5389,9 @@
           "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "8373063007",
-          "email": "sdohaldia-purb-wb@nic.in"
+          "email": "sdohaldia-purb-wb@nic.in",
+          "office": "Office of the Sub-Divisional Officer (SDO), Haldia, Purba Medinipur, West Bengal",
+          "placeOfPosting": "Haldia Sub-Division, Purba Medinipur, West Bengal"
         },
         {
           "name": "Shri Manas Kumar Panda",
@@ -5407,7 +5518,9 @@
           "sourceUrl": "https://purbamedinipur.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "8373063002",
-          "email": "admlr-purb-wb@nic.in"
+          "email": "admlr-purb-wb@nic.in",
+          "office": "Collectorate, Tamluk, Purba Medinipur - 721636",
+          "placeOfPosting": "Purba Medinipur Collectorate (District HQ), West Bengal"
         }
       ],
       "panchayat_rd": [
@@ -5492,7 +5605,8 @@
           "phone": "9147888650",
           "email": "sppurbamedinipur@gmail.com",
           "office": "SP Office, Administrative Building, Nimtouri, Tamluk",
-          "sourceUrl": "https://www.purbamedinipurpolice.gov.in/contact/"
+          "sourceUrl": "https://www.purbamedinipurpolice.gov.in/contact/",
+          "placeOfPosting": "Purba Medinipur District Police HQ, West Bengal"
         },
         {
           "name": "Shri Tanmoy Mukherjee",
@@ -5510,7 +5624,9 @@
           "cadre": "IPS",
           "scope": "subdivision",
           "phone": "9147888653",
-          "sourceUrl": "https://www.purbamedinipurpolice.gov.in/contact/"
+          "sourceUrl": "https://www.purbamedinipurpolice.gov.in/contact/",
+          "office": "Office of the Additional SP, Haldia, Purba Medinipur, West Bengal",
+          "placeOfPosting": "Haldia, Purba Medinipur, West Bengal"
         },
         {
           "name": "Shri Shyamal Kumar Mondal",
@@ -5537,7 +5653,9 @@
           "cadre": "IPS",
           "scope": "subdivision",
           "phone": "9147888657",
-          "sourceUrl": "https://www.purbamedinipurpolice.gov.in/contact/"
+          "sourceUrl": "https://www.purbamedinipurpolice.gov.in/contact/",
+          "office": "Office of the SDPO, Haldia, Purba Medinipur, West Bengal",
+          "placeOfPosting": "Haldia Police Sub-Division, Purba Medinipur, West Bengal"
         },
         {
           "name": "Shri Shoubhik Patra",
@@ -5623,7 +5741,8 @@
           "cadre": "IAS",
           "phone": "03252222490",
           "email": "dm-pur-wb@nic.in",
-          "office": "Old Collectorate Building, Purulia , West Bengal 723101"
+          "office": "Old Collectorate Building, Purulia , West Bengal 723101",
+          "placeOfPosting": "Purulia Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri Utkarsh Singh",
@@ -5634,7 +5753,8 @@
           "cadre": "IAS",
           "phone": "03252223130",
           "email": "admg-prl@nic.in",
-          "office": "Collectorate compound Purulia"
+          "office": "Collectorate compound Purulia",
+          "placeOfPosting": "Purulia Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri Debasish Chowdhury",
@@ -5656,7 +5776,8 @@
           "cadre": "IAS",
           "phone": "8373068608",
           "email": "sdo_raghunathpur@nic.in",
-          "office": "Raghunathpur"
+          "office": "Raghunathpur",
+          "placeOfPosting": "Raghunathpur Sub-Division, Purulia, West Bengal"
         },
         {
           "name": "Shri Sudarshan Chowdhury",
@@ -5678,7 +5799,8 @@
           "cadre": "IAS",
           "phone": "8373068630",
           "email": "sdomanbazar@gmail.com",
-          "office": "Manbazar"
+          "office": "Manbazar",
+          "placeOfPosting": "Manbazar Sub-Division, Purulia, West Bengal"
         },
         {
           "name": "Shri Umasankar Das",
@@ -5805,7 +5927,8 @@
           "phone": "03252222560",
           "email": "admlr-prl@nic.in",
           "office": "Ranchi Road, Purulia",
-          "sourceUrl": "https://purulia.gov.in/whos-who/"
+          "sourceUrl": "https://purulia.gov.in/whos-who/",
+          "placeOfPosting": "Purulia Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Sri Avijit Saha",
@@ -5974,7 +6097,8 @@
           "verifiedDate": "2026-06-08",
           "sourceUrl": "https://www.thehansindia.com/news/national/massive-reshuffle-in-bengal-police-179-ips-officers-transferred-1084127",
           "phone": "03252-222304",
-          "email": "sp-pla@policewb.gov.in"
+          "email": "sp-pla@policewb.gov.in",
+          "placeOfPosting": "Purulia District Police HQ, West Bengal"
         }
       ],
       "power": [
@@ -6090,7 +6214,9 @@
           "sourceUrl": "https://s24pgs.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "033-24499944",
-          "email": "dm-ali@nic.in"
+          "email": "dm-ali@nic.in",
+          "office": "Office of the District Magistrate & Collector, South 24 Parganas, West Bengal",
+          "placeOfPosting": "South 24 Parganas Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Sri Manjeet Kumar Yadav",
@@ -6100,7 +6226,9 @@
           "sourceUrl": "https://s24pgs.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "2479-1469",
-          "email": "admgs24p@gmail.com"
+          "email": "admgs24p@gmail.com",
+          "office": "Office of the District Magistrate & Collector, South 24 Parganas, West Bengal",
+          "placeOfPosting": "South 24 Parganas Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Smt. Smita Sanyal Shukla",
@@ -6137,7 +6265,8 @@
           "office": "Office of the District Magistrate, South 24 Parganas",
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "placeOfPosting": "South 24 Parganas, West Bengal"
         }
       ],
       "land_revenue": [
@@ -6149,7 +6278,9 @@
           "sourceUrl": "https://s24pgs.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "2479-2196",
-          "email": "dllro.s24pgs@gmail.com"
+          "email": "dllro.s24pgs@gmail.com",
+          "office": "Office of the District Magistrate & Collector, South 24 Parganas, West Bengal",
+          "placeOfPosting": "South 24 Parganas Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Ms. Tamil Oviya S.",
@@ -6159,7 +6290,9 @@
           "sourceUrl": "https://s24pgs.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "2479-1215",
-          "email": "admlasouth24p@gmail.com"
+          "email": "admlasouth24p@gmail.com",
+          "office": "Office of the District Magistrate & Collector, South 24 Parganas, West Bengal",
+          "placeOfPosting": "South 24 Parganas Collectorate (District HQ), West Bengal"
         }
       ],
       "panchayat_rd": [
@@ -6210,7 +6343,8 @@
           "cadre": "IAS",
           "phone": "03523-246025",
           "email": "dm-rgj-wb@nic.in",
-          "office": "Karnajora, Raiganj"
+          "office": "Karnajora, Raiganj",
+          "placeOfPosting": "Uttar Dinajpur Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri. Vandavasi Teja Deepak",
@@ -6221,7 +6355,8 @@
           "cadre": "IAS",
           "phone": "03523-246455",
           "email": "admlrudi@gmail.com",
-          "office": "Karnajora, Raiganj"
+          "office": "Karnajora, Raiganj",
+          "placeOfPosting": "Uttar Dinajpur Collectorate (District HQ), West Bengal"
         },
         {
           "name": "Shri. Ananta Chandra Sarkar.",
@@ -6254,7 +6389,8 @@
           "cadre": "IAS",
           "phone": "03526-256001",
           "email": "sdo.islampur@gmail.com",
-          "office": "Islampur, Uttar Dinajpur"
+          "office": "Islampur, Uttar Dinajpur",
+          "placeOfPosting": "Islampur Sub-Division, Uttar Dinajpur, West Bengal"
         }
       ],
       "health": [
@@ -6279,7 +6415,8 @@
           "office": "Office of the District Magistrate, Uttar Dinajpur",
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
-          "cadre": "IAS"
+          "cadre": "IAS",
+          "placeOfPosting": "Uttar Dinajpur, West Bengal"
         }
       ],
       "panchayat_rd": [
