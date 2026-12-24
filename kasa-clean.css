@@ -2996,7 +2996,7 @@ html[data-theme="dark"] body[data-app-layout] .k-ward-card .k-ward-nums {
   }
   body[data-app-layout] .k-nav:hover,
   body[data-app-layout] .k-nav:focus-within {
-    width: 216px !important;
+    width: 200px !important;
     align-items: stretch !important;
     padding: 14px 10px !important;
     box-shadow: 6px 0 28px rgba(15, 23, 42, 0.12) !important;
@@ -3311,4 +3311,122 @@ body[data-app-layout] .k-list .k-list-item:hover {
 html[data-theme="dark"] body[data-app-layout] .k-list .k-list-item:hover {
   background: rgba(255, 255, 255, 0.05) !important;
   border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* --- Compact vertical Filters popover card + expanded left-rail divider & border polish --- */
+@media (min-width: 900px) {
+  body[data-app-layout] .k-nav:hover,
+  body[data-app-layout] .k-nav:focus-within {
+    border-right: 1px solid rgba(15, 23, 42, 0.09) !important;
+  }
+  html[data-theme="dark"] body[data-app-layout] .k-nav:hover,
+  html[data-theme="dark"] body[data-app-layout] .k-nav:focus-within {
+    border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+  body[data-app-layout] .k-nav:hover .k-rail-sep,
+  body[data-app-layout] .k-nav:focus-within .k-rail-sep {
+    width: calc(100% - 16px) !important;
+    align-self: center !important;
+    margin: 6px 0 !important;
+  }
+}
+
+/* Turn #k-filter-bar into a clean vertical floating popover card (matches NammaKasa Filters popover) */
+body[data-app-layout] .k-map-topbar.k-filters-open .k-filter-bar {
+  position: fixed !important;
+  top: 64px !important;
+  left: 72px !important;
+  right: auto !important;
+  z-index: 940 !important;
+  width: min(332px, calc(100vw - 88px)) !important;
+  max-height: calc(100dvh - 104px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  padding: 14px !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-map-topbar.k-filters-open .k-filter-bar {
+  background: rgba(24, 24, 27, 0.97) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5) !important;
+}
+body[data-app-layout] .k-map-topbar.k-filters-open .k-filter-bar .k-filter-select,
+body[data-app-layout] .k-map-topbar.k-filters-open .k-filter-bar .k-filter-ward {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  flex: 0 0 auto !important;
+  height: 40px !important;
+  padding: 0 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  background: #f9fafb !important;
+  color: #111827 !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+  transition: background 0.14s ease, border-color 0.14s ease !important;
+}
+body[data-app-layout] .k-map-topbar.k-filters-open .k-filter-bar .k-filter-select:hover,
+body[data-app-layout] .k-map-topbar.k-filters-open .k-filter-bar .k-filter-ward:hover {
+  background: #f3f4f6 !important;
+  border-color: rgba(15, 23, 42, 0.24) !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-map-topbar.k-filters-open .k-filter-bar .k-filter-select,
+html[data-theme="dark"] body[data-app-layout] .k-map-topbar.k-filters-open .k-filter-bar .k-filter-ward {
+  background: #27272a !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f4f4f5 !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-map-topbar.k-filters-open .k-filter-bar .k-filter-select:hover,
+html[data-theme="dark"] body[data-app-layout] .k-map-topbar.k-filters-open .k-filter-bar .k-filter-ward:hover {
+  background: #3f3f46 !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+}
+body[data-app-layout] .k-map-topbar.k-filters-open .k-filter-bar .k-filter-apply {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 42px !important;
+  margin-top: 4px !important;
+  padding: 0 16px !important;
+  border-radius: 11px !important;
+  background: #111827 !important;
+  color: #ffffff !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: background 0.14s ease !important;
+}
+body[data-app-layout] .k-map-topbar.k-filters-open .k-filter-bar .k-filter-apply:hover {
+  background: #1f2937 !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-map-topbar.k-filters-open .k-filter-bar .k-filter-apply {
+  background: #f4f4f5 !important;
+  color: #09090b !important;
+}
+html[data-theme="dark"] body[data-app-layout] .k-map-topbar.k-filters-open .k-filter-bar .k-filter-apply:hover {
+  background: #e4e4e7 !important;
+}
+@media (max-width: 899px) {
+  body[data-app-layout] .k-map-topbar.k-filters-open .k-filter-bar {
+    top: 110px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+  }
 }
