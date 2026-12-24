@@ -470,7 +470,7 @@
       '<div class="rd-mono" style="font-size:11px;margin-top:4px;color:var(--text-secondary,#374151);">Source: ' + esc(r.source_url || 'N/A') + ' · Hash: ' + esc(String(r.record_hash || '').slice(0, 16)) + '</div>';
 
     $('rdSelFlags').innerHTML = (r.flags && r.flags.length)
-      ? r.flags.map(function (f) { return '<span class="rd-flag">' + esc(f) + '</span>'; }).join('')
+      ? r.flags.map(function (f) { var lbl = String(f).replace(/_/g, ' ').replace(/^./, function (c) { return c.toUpperCase(); }).replace(/\bEcv\b/g, 'ECV').replace(/\bRti\b/g, 'RTI'); return '<span class="rd-flag" title="' + esc(f) + '">' + esc(lbl) + '</span>'; }).join('')
       : '<span class="rd-badge rd-b-low">No deterministic flags triggered</span>';
 
     var edges = ((state.report.entity_graph && state.report.entity_graph.edges) || []);
