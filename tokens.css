@@ -192,3 +192,18 @@ td,
 @media (prefers-reduced-motion: reduce) {
   .pk-skel { animation: none !important; }
 }
+
+/* === Global tabular numerals for aligned metrics, INR totals & tables === */
+.pk-num,
+.mp-stat b,
+.mp-quad b,
+.mp-trio b,
+.mp-bar-val,
+.mp-cmp-tbl td,
+.an-kpi b,
+.an-num,
+.pk-kpi b,
+.rr-tab-count,
+table td:not(:first-child) {
+  font-variant-numeric: tabular-nums;
+}

@@ -739,3 +739,59 @@ html[data-theme="dark"] .k-nav {
   color: #334155 !important;
   font-weight: 600 !important;
 }
+
+/* === Shared UI polish: sticky tabs, 44px mobile touch targets & dark contrast === */
+@media (max-width: 640px) {
+  .rr-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 12;
+    padding: 6px 0;
+    background: rgba(248, 250, 252, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  html[data-theme="dark"] .rr-tabs {
+    background: rgba(15, 15, 18, 0.92);
+  }
+  .mp-picker select,
+  .mla-ctl input,
+  .mla-ctl select,
+  .mp-dir-ctl input,
+  .mp-dir-ctl select,
+  .mp-dir-btn,
+  .rr-tab,
+  .rr-pill,
+  .mp-btn {
+    min-height: 44px;
+  }
+}
+html[data-theme="dark"] .mp-sub,
+html[data-theme="dark"] .mp-src,
+html[data-theme="dark"] .mp-nr,
+html[data-theme="dark"] .mla-card-s,
+html[data-theme="dark"] .mp-dir-s {
+  color: #b4b4be !important;
+}
+.pk-skel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px 0;
+}
+.pk-skel-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
