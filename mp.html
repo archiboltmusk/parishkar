@@ -103,6 +103,10 @@
     .mp-stat,.mp-trio>div{display:flex;justify-content:space-between;align-items:baseline;padding:.35rem .5rem;}
     .mp-actions-primary{grid-template-columns:1fr;}
   }
+  .mp-status-links{display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin-top:.65rem;padding-top:.6rem;border-top:1px solid var(--pk-border,var(--line));font-size:.82rem;font-weight:600;}
+  .mp-status-links a{color:var(--accent);text-decoration:none;}
+  .mp-status-links a:hover{text-decoration:underline;}
+  @media print{.mp-topbar,.mp-actions,.mp-actions-primary,.mp-footer,.rr-tabs,#site-shell-nav{display:none!important;}body{background:#fff!important;color:#000!important;}.mp-head,.mp-stats,.mp-box{border:1px solid #999!important;box-shadow:none!important;}[id^="mp-pane-"][hidden]{display:block!important;}}
   [hidden]{display:none!important;}
 </style>
 <script src="bug-report.js"></script>

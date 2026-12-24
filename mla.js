@@ -247,6 +247,7 @@
       <div class="mp-actions">
         ${nv.mobile && nv.email ? `<a class="mp-btn mp-btn-sec" href="mailto:${esc(nv.email)}">${ICON_MAIL}<span>Email</span></a>` : ''}
         ${nv.profileUrl ? `<a class="mp-btn mp-btn-sec" href="${esc(nv.profileUrl)}" target="_blank" rel="noopener">NeVA profile ↗</a>` : ''}
+        <button class="mp-btn mp-btn-sec" type="button" id="mla-copy-brief">Copy brief</button>
         <button class="mp-btn mp-btn-sec" type="button" onclick="window.print()">${ICON_PRINT}<span>Print</span></button>
         ${nv.mobile || nv.email ? `<a class="mp-btn mp-btn-sec" href="${esc(rtiHref)}">Draft RTI</a>` : ''}
         <a class="mp-btn mp-btn-sec" href="kasa.html" target="_top">Show on map</a>
@@ -272,18 +273,20 @@
     }
 
     if (hasPuruliaReports) {
-      body.querySelectorAll('[data-mla-tab]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const tab = btn.getAttribute('data-mla-tab');
-          body.querySelectorAll('[data-mla-tab]').forEach(b => {
-            const on = b.getAttribute('data-mla-tab') === tab;
-            b.classList.toggle('is-active', on);
-            b.setAttribute('aria-selected', on ? 'true' : 'false');
-          });
-          $('mla-pane-overview').hidden = tab !== 'overview';
-          $('mla-pane-reports').hidden = tab !== 'reports';
+      const setMlaTab = tab => {
+        body.querySelectorAll('[data-mla-tab]').forEach(b => {
+          const on = b.getAttribute('data-mla-tab') === tab;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
+        $('mla-pane-overview').hidden = tab !== 'overview';
+        $('mla-pane-reports').hidden = tab !== 'reports';
+        try { history.replaceState(null, '', location.pathname + location.search + (tab === 'overview' ? '' : '#' + tab)); } catch (_) {}
+      };
+      body.querySelectorAll('[data-mla-tab]').forEach(btn => {
+        btn.addEventListener('click', () => setMlaTab(btn.getAttribute('data-mla-tab')));
       });
+      if ((location.hash || '').replace(/^#/, '') === 'reports') setMlaTab('reports');
       if (window.ParishkarRepReports) {
         const apply = rows => {
           const filtered = window.ParishkarRepReports.filterForMla(rows, s.ac);
@@ -299,6 +302,25 @@
       }
     }
 
+    const copyBriefBtn = $('mla-copy-brief');
+    if (copyBriefBtn) {
+      copyBriefBtn.addEventListener('click', async () => {
+        const aff = s.affidavit || {};
+        const lines = [
+          `${s.person} — MLA, ${s.name} (AC ${s.ac}, ${s.party})`,
+          s.district ? `District: ${s.district}` : '',
+          aff.assets != null ? `Affidavit: Assets ${shortInr(aff.assets)}${aff.cases != null ? ` · Cases: ${aff.cases}` : ''}` : '',
+          nv.mobile ? `Office phone: +91 ${nv.mobile}` : '',
+          nv.email ? `Email: ${nv.email}` : '',
+          location.href.split('#')[0]
+        ].filter(Boolean).join('\n');
+        try {
+          await navigator.clipboard.writeText(lines);
+          copyBriefBtn.textContent = 'Brief copied';
+          setTimeout(() => { copyBriefBtn.textContent = 'Copy brief'; }, 1800);
+        } catch (_) { prompt('Copy brief:', lines); }
+      });
+    }
     $('mla-share').addEventListener('click', async () => {
       const btn = $('mla-share');
       const url = location.href;
@@ -376,16 +398,29 @@
       else list.sort((a, b) => a.ac - b.ac);
 
       $('mla-count').textContent = `Showing ${list.length} of ${seats.length} MLAs`;
+      if (!list.length) {
+        $('mla-grid').innerHTML = `<div class="mla-empty"><div>No MLAs match your current search or filters.</div><button type="button" class="mp-btn mp-btn-sec" id="mla-reset-filters">Reset filters</button></div>`;
+        const rb = $('mla-reset-filters');
+        if (rb) rb.addEventListener('click', () => {
+          $('mla-q').value = ''; $('mla-party').value = ''; $('mla-dist').value = ''; $('mla-flag').value = ''; $('mla-sort').value = 'ac';
+          draw();
+        });
+        return;
+      }
       $('mla-grid').innerHTML = list.map(s => {
         const ini = esc(initials(s.person));
         const av = s.photo && s.photo.url
           ? `<img class="mla-card-av" src="${esc(s.photo.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="var d=document.createElement('div');d.className='mla-card-av';d.setAttribute('aria-hidden','true');d.textContent='${ini}';this.replaceWith(d);">`
           : `<div class="mla-card-av" aria-hidden="true">${ini}</div>`;
         const assets = s.affidavit && s.affidavit.assets != null ? ` · ${shortInr(s.affidavit.assets)}` : '';
+        const cases = s.affidavit && s.affidavit.cases > 0 ? s.affidavit.cases : 0;
+        const badges = [];
+        if (s.minister) badges.push(`<span class="mla-badge">${esc(RANK[s.minister.rank] || 'Minister')}</span>`);
+        if (cases) badges.push(`<span class="mla-badge mla-badge-cases">${cases} ${cases === 1 ? 'case' : 'cases'}</span>`);
         return `<a class="mla-card" href="mla.html?ac=${s.ac}">${av}<div>
           <div class="mla-card-n">${esc(s.person)}</div>
           <div class="mla-card-s">${s.ac}. ${esc(s.name)} · <span class="${partyClass(s.party)}">${esc(s.party)}</span>${esc(assets)}</div>
-          ${s.minister ? `<span class="mla-badge">${esc(RANK[s.minister.rank] || 'Minister')}</span>` : ''}
+          ${badges.length ? `<div class="mla-badges">${badges.join('')}</div>` : ''}
         </div></a>`;
       }).join('');
     };

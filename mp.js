@@ -11,6 +11,8 @@
 
   var ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
   var ICON_MAP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+  var ICON_PRINT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
+  var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]; }); }
   function inr(n) {
@@ -39,7 +41,9 @@
 
   var stateData = null;
   var activeSeatKey = seatKey;
-  var activeTab = 'overview';
+  var initHash = (location.hash || '').replace(/^#/, '');
+  var activeTab = (initHash === 'reports' || initHash === 'funds' || initHash === 'overview') ? initHash : 'overview';
+  var currentMpBrief = '';
   var worksFilter = 'all';
   var worksQuery = '';
   var mlaAcByName = {};
@@ -57,6 +61,7 @@
       var pane = document.getElementById('mp-pane-' + name);
       if (pane) pane.hidden = name !== tab;
     });
+    try { history.replaceState(null, '', location.pathname + location.search + (tab === 'overview' ? '' : '#' + tab)); } catch (_) {}
   }
 
   function renderWorksList(s) {
@@ -113,6 +118,16 @@
           setTimeout(function () { share.innerHTML = ICON_SHARE + '<span>Share profile</span>'; }, 1800);
         }).catch(function () {});
       }
+    }
+    var copyBrief = e.target.closest('#mp-copy-brief');
+    if (copyBrief && currentMpBrief) {
+      e.preventDefault();
+      var done = function () {
+        copyBrief.innerHTML = ICON_COPY + '<span>Brief copied</span>';
+        setTimeout(function () { copyBrief.innerHTML = ICON_COPY + '<span>Copy brief</span>'; }, 1800);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(currentMpBrief).then(done).catch(function () { prompt('Copy brief:', currentMpBrief); });
+      else prompt('Copy brief:', currentMpBrief);
     }
   });
 
@@ -258,6 +273,8 @@
         : '<a class="mp-btn mp-btn-sec" href="kasa.html" target="_top">' + ICON_MAP + '<span>Report map</span></a>') +
       '</div>' +
       '<div class="mp-actions">' +
+      '<button type="button" class="mp-btn mp-btn-sec" id="mp-copy-brief">' + ICON_COPY + '<span>Copy brief</span></button>' +
+      '<button type="button" class="mp-btn mp-btn-sec" onclick="window.print()">' + ICON_PRINT + '<span>Print</span></button>' +
       '<a class="mp-btn mp-btn-sec" href="' + esc(rtiHref) + '">Draft RTI</a>' +
       '<a class="mp-btn mp-btn-sec" href="mlalad.html">MLA/MP Funds →</a>' +
       '<a class="mp-btn mp-btn-sec" href="promises.html">Promises →</a>' +
@@ -334,10 +351,22 @@
         '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">MyNeta</a>.</p>';
     } else h += '<p class="mp-nr">' + NR + ' on MyNeta for this MP.</p>';
 
-    h += '<div class="mp-h">Updates</div><div class="mp-box">' +
-      row('Promises', '<span class="mp-nr">' + NR + '</span>') +
-      row('Asked by residents', '<span class="mp-nr">' + NR + '</span>') + '</div>';
-    h += '<div class="mp-h">Reply from this leader</div><p class="mp-nr">' + NR + '.</p>';
+    var briefLines = [
+      (s.vacant ? 'Seat vacant' : (mp.name || 'MP')) + ' — ' + (s.name || '') + ' (Lok Sabha' + (mp.party ? ', ' + mp.party : '') + ')'
+    ];
+    if (m && m.allocated > 0 && m.spent != null) briefLines.push('MPLADS: ' + inr(m.spent) + ' spent of ' + inr(m.allocated) + ' (' + Math.min(100, Math.round(m.spent / m.allocated * 100)) + '%)');
+    if (p && p.attendance != null) briefLines.push('Lok Sabha attendance: ' + Math.round(p.attendance) + '% (Debates: ' + (p.debates != null ? p.debates : '—') + ', Questions: ' + (p.questions != null ? p.questions : '—') + ')');
+    if (a && a.assets != null) briefLines.push('Affidavit: Assets ' + inr(a.assets) + (a.cases != null ? ' · Cases: ' + a.cases : ''));
+    briefLines.push(location.href.split('#')[0]);
+    currentMpBrief = briefLines.join('\n');
+
+    h += '<div class="mp-h">Accountability &amp; reply status</div><div class="mp-box">' +
+      '<p class="mp-text" style="margin:0;">Promises, resident questions, and official replies from this MP are not on record yet. Use the links below to track or request a sourced update.</p>' +
+      '<div class="mp-status-links">' +
+        '<a href="' + esc(rtiHref) + '">Draft RTI →</a>' +
+        '<a href="promises.html">Promise tracker →</a>' +
+        '<a href="escalate.html">Escalate / right to reply →</a>' +
+      '</div></div>';
     h += '</div>';
 
     // REPORTS PANE

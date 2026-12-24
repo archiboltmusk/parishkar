@@ -82,7 +82,11 @@
   .mla-card-av{flex:0 0 46px;width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--soft);border:1.5px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--text-main);}
   .mla-card-n{font-size:.94rem;font-weight:700;line-height:1.2;}
   .mla-card-s{font-size:.78rem;color:var(--mute);margin-top:.18rem;line-height:1.3;}
-  .mla-badge{display:inline-block;margin-top:.22rem;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:700;background:rgba(220,38,38,.09);color:var(--accent);}
+  .mla-badges{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.28rem;}
+  .mla-badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:700;background:rgba(220,38,38,.09);color:var(--accent);}
+  .mla-badge-cases{background:rgba(180,83,9,.12);color:var(--warn);}
+  .mla-empty{grid-column:1/-1;padding:1.4rem 1.2rem;border:1px dashed var(--pk-border,var(--line));border-radius:14px;text-align:center;color:var(--mute);background:var(--pk-surface,var(--panel));}
+  .mla-empty button{margin-top:.65rem;}
   .mp-footer{margin-top:2.5rem;padding-top:1.3rem;border-top:1px solid var(--pk-border,var(--line));display:flex;flex-wrap:wrap;gap:1rem 1.25rem;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
   .mp-footer a{color:var(--accent);text-decoration:none;}
   @media(max-width:560px){
