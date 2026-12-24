@@ -2,9 +2,9 @@
   "schema": "parishkar-open-data-manifest/v1",
   "license": "CC BY 4.0",
   "generated": "2026-12-24",
-  "datasetCount": 18,
-  "totalRecords": 1656,
-  "totalBytes": 1125926,
+  "datasetCount": 19,
+  "totalRecords": 1659,
+  "totalBytes": 1126414,
   "datasets": [
     {
       "name": "godseye.json",
@@ -68,6 +68,14 @@
       "records": 334,
       "bytes": 78198,
       "sha256": "7f6df10162b00187b232892136ee45a2ade4f6ad03b62ef286165559650f21f9",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "wb_budget_links.json",
+      "url": "places/wb_budget_links.json",
+      "records": 3,
+      "bytes": 488,
+      "sha256": "da0ff711e31edf2bfdf1a1e4bb96baa94ce6e83e53ca91f4ad8ad8e293014a32",
       "updated": "2026-12-24"
     },
     {

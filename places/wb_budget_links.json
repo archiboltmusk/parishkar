@@ -1,0 +1,15 @@
+{
+  "schema": "parishkar-budget-links/v1",
+  "license": "CC BY 4.0",
+  "updated": "2026-12-24",
+  "notes": "Optional read-only budget-line & audit-stage links keyed by kasa_promises id. Every entry beyond 'announced' requires an official .gov.in or .nic.in PDF URL and checked_on date. Zero entries are pre-populated or estimated.",
+  "auditStages": [
+    "no_line_found",
+    "announced",
+    "budgeted_be",
+    "revised_re",
+    "spent_verified",
+    "cag_audited"
+  ],
+  "links": {}
+}
