@@ -200,7 +200,7 @@
       <div class="mp-box" style="margin-top:.75rem;">
         ${hasMoney ? `<div class="mp-row"><div>Net worth (assets − liabilities)</div><div class="mp-val">${esc(inr(netWorth))}</div></div>` : `<div class="mp-row"><div>Declared assets &amp; liabilities</div><div class="mp-val" style="color:var(--mute);font-weight:500;font-size:.9rem;">Not parsed yet — see MyNeta</div></div>`}
         <div class="mp-row"><div>Education</div><div class="mp-val" style="white-space:normal;max-width:58%;">${esc(a.edu || '—')}</div></div>
-        ${a.prevAssets != null ? `<div class="mp-row"><div>Previous election (${esc(a.prevElection || 'prior')})<small>${growth != null ? `${growth >= 0 ? '+' : ''}${growth}% asset change` : ''}</small></div><div class="mp-val">${esc(shortInr(a.prevAssets))}</div></div>` : ''}
+        ${a.prevAssets != null ? `<div class="mp-row"><div>Previous election (${esc(a.prevElection || 'prior')})<small>${growth != null ? `${growth >= 0 ? '+' : ''}${growth}% asset change` : ''}${a.growthRemarks ? ` · ${esc(a.growthRemarks)}` : ''}</small></div><div class="mp-val">${esc(shortInr(a.prevAssets))}</div></div>` : ''}
         <p class="mp-src">Source: <a href="${esc(a.url)}" target="_blank" rel="noopener">MyNeta / ADR candidate affidavit ↗</a>${a.cmp ? ` · <a href="${esc(a.cmp)}" target="_blank" rel="noopener">Asset comparison</a>` : ''} · Checked ${esc(data.sources.affidavitsChecked || data.checked)}.</p>
       </div>` : `
       <h2 class="mp-h">Sworn election affidavit</h2>

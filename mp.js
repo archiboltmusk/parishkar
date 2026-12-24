@@ -320,13 +320,16 @@
     h += '<div class="mp-h">Sworn affidavit (ADR / MyNeta)</div>';
     if (a) {
       var assetDiff = (a.assets != null && a.prevAssets != null) ? (a.assets - a.prevAssets) : null;
+      var assetPct = (a.assetChangePct != null) ? a.assetChangePct : ((assetDiff != null && a.prevAssets > 0) ? Math.round(assetDiff / a.prevAssets * 100) : null);
+      var netAssets = (a.assets != null && a.liab != null) ? (a.assets - a.liab) : null;
       h += '<div class="mp-stats">' +
         '<div class="mp-stat"><b>' + inr(a.assets) + '</b><span>Assets</span></div>' +
         '<div class="mp-stat"><b>' + inr(a.liab) + '</b><span>Liabilities</span></div>' +
         '<div class="mp-stat' + (a.cases > 0 ? ' is-warn' : '') + '"><b>' + num(a.cases) + '</b><span>Criminal cases</span></div></div>' +
-        '<p class="mp-text">' + (a.serious ? 'Includes charges ADR classes as serious. ' : '') +
+        '<p class="mp-text">' + (netAssets != null ? 'Net declared assets: ' + (netAssets < 0 ? '−' : '') + inr(Math.abs(netAssets)) + '. ' : '') +
+        (a.serious ? 'Includes charges ADR classes as serious. ' : '') +
         (a.edu ? 'Education: ' + esc(a.edu) + '. ' : '') +
-        (assetDiff != null ? 'Change in assets since ' + esc(a.prevElection || 'previous') + ': ' + inr(assetDiff) + '. ' : '') +
+        (assetDiff != null ? 'Change in assets since ' + esc(a.prevElection || 'previous') + ': ' + (assetDiff > 0 ? '+' : assetDiff < 0 ? '−' : '') + inr(Math.abs(assetDiff)) + (assetPct != null ? ' (' + (assetPct > 0 ? '+' : '') + assetPct + '%)' : '') + (a.growthRemarks ? ' [' + esc(a.growthRemarks) + ']' : '') + '. ' : '') +
         'Self-declared in the 2024 Lok Sabha election affidavit. Cases are pending, not convictions. ' +
         '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">MyNeta</a>.</p>';
     } else h += '<p class="mp-nr">' + NR + ' on MyNeta for this MP.</p>';

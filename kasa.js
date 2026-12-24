@@ -6840,7 +6840,7 @@ let wbMplads = null, wbMinisters = null, wbRecord = null, wbPhotos = null, wbRep
 // Sourced photo + credit per seat (tools/build-leader-photos.py). Empty when the leader has none on record.
 const leaderPhoto = (group, n) => {
   const p = wbPhotos?.[group]?.[n];
-  return p ? { photo: p.photo, photoCredit: [p.author, p.licence && 'Licence: ' + p.licence, 'Wikimedia Commons'].filter(Boolean).join(' · '), photoUrl: p.page } : {};
+  return p ? { photo: p.photo, photoCredit: [p.author, p.licence && 'Licence: ' + p.licence, p.source || 'Wikimedia Commons'].filter(Boolean).join(' · '), photoUrl: p.page } : {};
 };
 function loadWbReps(){
   wbRepsLoading ||= Promise.all([wbLeaders || getJson('places/wb_leaders.json'), wbAssembly || getJson('places/wb_assembly.geojson'),
@@ -6950,10 +6950,17 @@ function renderRepAffidavit(rep){
       : '₹' + (n >= 1e7 ? (n / 1e7).toFixed(2) + ' ' + t('rep_crore') : (n / 1e5).toFixed(1) + ' ' + t('rep_lakh'));
     const ek = 'rep_edu_' + String(a.edu || '').toLowerCase().replace(/\W+/g, '_');
     const diff = a.assets != null && a.prevAssets > 0 ? a.assets - a.prevAssets : null;
+    const net = a.assets != null && a.liab != null ? a.assets - a.liab : null;
     const sign = diff > 0 ? '+' : diff < 0 ? '−' : '';
-    const lines = [a.serious && esc(t('rep_aff_serious')), a.edu && esc(t('rep_aff_edu', { e: I18N.en[ek] ? t(ek) : a.edu })),
+    const netSign = net < 0 ? '−' : '';
+    const lines = [
+      net != null && `Net declared assets (assets − liabilities): ${netSign}${esc(inr(Math.abs(net)))}`,
+      a.serious && esc(t('rep_aff_serious')),
+      a.edu && esc(t('rep_aff_edu', { e: I18N.en[ek] ? t(ek) : a.edu })),
       diff != null && esc(t('rep_aff_change', { e: a.prevElection, d: sign + inr(Math.abs(diff)), p: sign + Math.round(Math.abs(diff) / a.prevAssets * 100) + '%' }))
-        + (a.cmp ? ` <a href="${esc(safeUrl(a.cmp) || '#')}" target="_blank" rel="noopener nofollow">${esc(t('rep_aff_cmp'))} ↗</a>` : '')].filter(Boolean);
+        + (a.growthRemarks ? ` (${esc(a.growthRemarks)})` : '')
+        + (a.cmp ? ` <a href="${esc(safeUrl(a.cmp) || '#')}" target="_blank" rel="noopener nofollow">${esc(t('rep_aff_cmp'))} ↗</a>` : '')
+    ].filter(Boolean);
     el.innerHTML = `<div class="k-rep-worst-title">${esc(t('rep_aff'))}</div>
     <div class="k-rep-stats">
       <div class="k-rep-stat"><div class="k-rep-stat-n">${esc(inr(a.assets))}</div><div class="k-rep-stat-l">${esc(t('rep_aff_assets'))}</div></div>
