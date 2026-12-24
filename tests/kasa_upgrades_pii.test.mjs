@@ -93,7 +93,7 @@ assert.deepEqual(
 );
 
 // Low-light photo brightness assessment
-const { assessPhotoBrightness } = ctx.KasaSafety;
+const { assessPhotoBrightness, assessGpsAccuracy } = ctx.KasaSafety;
 assert.equal(assessPhotoBrightness(15).level, 'very_dark');
 assert.equal(assessPhotoBrightness(15).isDark, true);
 assert.equal(assessPhotoBrightness(50).level, 'dark');
@@ -101,4 +101,11 @@ assert.equal(assessPhotoBrightness(50).isDark, true);
 assert.equal(assessPhotoBrightness(120).isDark, false);
 assert.equal(assessPhotoBrightness(NaN).level, 'unknown');
 
-console.log('kasa-upgrades PII, tier, redact, cluster, proof, ward card & brightness tests passed');
+// GPS accuracy lock assessment
+assert.equal(assessGpsAccuracy(0).status, 'searching');
+assert.equal(assessGpsAccuracy(18).locked, true);
+assert.equal(assessGpsAccuracy(18).status, 'locked');
+assert.equal(assessGpsAccuracy(42).status, 'settling');
+assert.equal(assessGpsAccuracy(95).status, 'weak');
+
+console.log('kasa-upgrades PII, tier, redact, cluster, proof, ward card, brightness & GPS tests passed');

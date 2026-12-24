@@ -192,6 +192,20 @@
     return { isDark: false, level: "ok", hint: "" };
   }
 
+  function assessGpsAccuracy(meters) {
+    const m = Number(meters);
+    if (!Number.isFinite(m) || m <= 0) {
+      return { locked: false, status: "searching", label: "Finding your location — stand still for a moment" };
+    }
+    if (m <= 25) {
+      return { locked: true, status: "locked", label: `Exact spot locked (±${Math.round(m)} m)` };
+    }
+    if (m <= 60) {
+      return { locked: false, status: "settling", label: `Improving accuracy (±${Math.round(m)} m)` };
+    }
+    return { locked: false, status: "weak", label: `Stand still for a moment (±${Math.round(m)} m)` };
+  }
+
   root.KasaSafety = {
     scrubPII,
     classifyTier,
@@ -202,7 +216,8 @@
     parseWardStatsText,
     extractSheetMetrics,
     buildRtiLetterUrl,
-    assessPhotoBrightness
+    assessPhotoBrightness,
+    assessGpsAccuracy
   };
   if (typeof document === "undefined") return;
 
@@ -1287,8 +1302,47 @@
     });
   }
 
+  async function initCityLaunchSheet() {
+    const pack = await ensureActivePack();
+    if (!pack || !pack.slug || pack.slug === "purulia") return;
+    const seenKey = `pk_launch_seen_${pack.slug}`;
+    try { if (localStorage.getItem(seenKey)) return; } catch (_) {}
+    if (document.querySelector(".ku-launch-modal")) return;
+
+    const modal = document.createElement("div");
+    modal.className = "ku-launch-modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", `Parishkar is now in ${pack.name || pack.slug}`);
+
+    const sheet = document.createElement("div");
+    sheet.className = "ku-launch-sheet";
+    const escL = (s) => String(s || "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    const name = escL(pack.name || pack.slug);
+    sheet.innerHTML = `
+      <div class="ku-launch-handle" aria-hidden="true"></div>
+      <div class="ku-launch-kicker">New city pack</div>
+      <h2 class="ku-launch-title">Parishkar is now in ${name}</h2>
+      <p class="ku-launch-sub">Report civic issues anywhere in ${name}. Every pin stays public until verified fixed on the spot.</p>
+      <button type="button" class="ku-launch-btn">Open the ${name} map</button>
+    `;
+    modal.appendChild(sheet);
+    document.body.appendChild(modal);
+
+    const dismiss = () => {
+      try { localStorage.setItem(seenKey, "1"); } catch (_) {}
+      modal.remove();
+    };
+    sheet.querySelector(".ku-launch-btn").addEventListener("click", dismiss);
+    modal.addEventListener("click", (e) => { if (e.target === modal) dismiss(); });
+    document.addEventListener("keydown", function onEsc(e) {
+      if (e.key === "Escape") { document.removeEventListener("keydown", onEsc); dismiss(); }
+    });
+  }
+
   function init() {
     ensureActivePack();
+    initCityLaunchSheet();
     injectFab();
     initMobileBottomBar();
     initMobileDropdowns();

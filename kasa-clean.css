@@ -5571,3 +5571,90 @@ html[data-theme="dark"] .ku-place-add {
   font-weight: 600;
   text-align: center;
 }
+
+/* === Reusable City Launch Announcement Bottom Sheet === */
+.ku-launch-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(9, 9, 11, 0.48);
+  backdrop-filter: blur(4px);
+}
+.ku-launch-sheet {
+  width: 100%;
+  max-width: 480px;
+  padding: 18px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  border-radius: 22px 22px 0 0;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 -16px 48px rgba(15, 23, 42, 0.24);
+  text-align: center;
+}
+html[data-theme="dark"] .ku-launch-sheet {
+  background: #18181b;
+  color: #f4f4f5;
+}
+@media (min-width: 641px) {
+  .ku-launch-modal {
+    align-items: center;
+  }
+  .ku-launch-sheet {
+    border-radius: 22px;
+    padding: 24px 24px 22px;
+  }
+}
+.ku-launch-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  margin: 0 auto 14px;
+}
+@media (min-width: 641px) {
+  .ku-launch-handle { display: none; }
+}
+.ku-launch-kicker {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.ku-launch-title {
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #dc2626;
+  letter-spacing: -0.02em;
+}
+.ku-launch-sub {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #475569;
+}
+html[data-theme="dark"] .ku-launch-sub {
+  color: #a1a1aa;
+}
+.ku-launch-btn {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ku-launch-btn:hover {
+  background: #b91c1c;
+}
