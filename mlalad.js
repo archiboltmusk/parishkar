@@ -1,8 +1,16 @@
 (function () {
-  const AC_IDS = ["238", "239", "240", "241", "242", "243", "244", "245", "246"];
+  const PURULIA_ACS = ["238", "239", "240", "241", "242", "243", "244", "245", "246"];
+  const qp = new URLSearchParams(location.search);
   let lang = localStorage.getItem("jago_lang") || "en";
   let data = null;
-  let selectedAc = "242";
+  let districtMap = { purulia: PURULIA_ACS };
+  let acToDistrict = {};
+  PURULIA_ACS.forEach((id) => { acToDistrict[id] = "purulia"; });
+  let selectedDistrict = (qp.get("d") || "").toLowerCase().trim() || "purulia";
+  let selectedAc = (qp.get("ac") || "").trim() || "242";
+  function distLabel(slug) {
+    return String(slug || "purulia").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  }
 
   const UI = {
     en: {
@@ -101,15 +109,22 @@
   }
 
   function buildRtiLetter(acId) {
-    const mla = (data && data.leaders.ac[acId]) || { name: "Purulia", person: "[MLA Name]", party: "" };
-    const dm = (data && data.officials.districts.purulia && data.officials.districts.purulia.dm) || {};
+    const dSlug = acToDistrict[acId] || selectedDistrict || "purulia";
+    const dName = distLabel(dSlug);
+    const mla = (data && data.leaders.ac[acId]) || { name: dName, person: "[MLA Name]", party: "" };
+    const dm = (data && data.officials.districts[dSlug] && data.officials.districts[dSlug].dm) || {};
+    const phoneFallback = dSlug === "purulia" ? "03252222302" : "";
+    const emailFallback = dSlug === "purulia" ? "dm-pur-wb@nic.in" : "";
+    const refParts = [dm.phone || phoneFallback, dm.email || emailFallback].filter(Boolean);
+    const refLineEn = refParts.length ? `(DM Office Ref: ${refParts.join(" | ")})` : `(DM Office: Collectorate, ${dName})`;
+    const refLineBn = refParts.length ? `(জেলাশাসক কার্যালয়: ${refParts.join(", ")})` : `(জেলাশাসক কার্যালয়: ${dName})`;
     if (lang === "bn") {
       return [
         "প্রাপক,",
         "জনতথ্য আধিকারিক (SPIO),",
         "জেলা পরিকল্পনা দপ্তর (District Planning Section),",
-        "পুরুলিয়া কালেক্টরেট / জেলা প্রশাসনিক ভবন, পুরুলিয়া, পশ্চিমবঙ্গ।",
-        `(জেলাশাসক কার্যালয়: ${dm.phone || "03252222302"}, ইমেইল: ${dm.email || "dm-pur-wb@nic.in"})`,
+        `${dName} কালেক্টরেট / জেলা প্রশাসনিক ভবন, পশ্চিমবঙ্গ।`,
+        refLineBn,
         "",
         `বিষয়: তথ্য জানার অধিকার আইন, ২০০৫ (RTI Act)-এর অধীনে ${mla.name} (AC-${acId}) বিধানসভার বিগত ৫ বছরের BEUP (বিধায়ক এলাকা উন্নয়ন প্রকল্প / MLALAD) তহবিলের তথ্য প্রদান।`,
         "",
@@ -130,8 +145,8 @@
       "To,",
       "The State Public Information Officer (SPIO),",
       "Office of the District Planning Officer (District Planning Section),",
-      "Purulia Collectorate / District Administrative Building, Purulia, West Bengal.",
-      `(DM Office Ref: ${dm.phone || "03252222302"} | ${dm.email || "dm-pur-wb@nic.in"})`,
+      `${dName} Collectorate / District Administrative Building, West Bengal.`,
+      refLineEn,
       "",
       `Subject: Request for certified 5-year BEUP (Bidhayak Elaka Unnayan Prakalpa / MLALAD) fund & work ledger for ${mla.name} Assembly Constituency (AC-${acId}) under RTI Act, 2005.`,
       "",
@@ -151,13 +166,81 @@
     ].join("\n");
   }
 
+  function ensureDistrictPicker() {
+    const grid = $("mlaGrid");
+    if (!grid || $("districtSelect")) return;
+    const keys = Object.keys(districtMap).sort();
+    if (keys.length < 2) return;
+    const bar = document.createElement("div");
+    bar.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;";
+    const lbl = document.createElement("label");
+    lbl.htmlFor = "districtSelect";
+    lbl.style.cssText = "font-size:13px;font-weight:600;color:var(--text-md);";
+    lbl.textContent = lang === "bn" ? "জেলা বেছে নিন:" : "District:";
+    const sel = document.createElement("select");
+    sel.id = "districtSelect";
+    sel.style.cssText = "padding:7px 12px;border-radius:10px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,#fff);color:var(--pk-text,var(--text-hi));font:inherit;font-size:14px;cursor:pointer;";
+    keys.forEach((slug) => {
+      const opt = document.createElement("option");
+      opt.value = slug;
+      opt.textContent = `${distLabel(slug)} (${districtMap[slug].length})`;
+      if (slug === selectedDistrict) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener("change", () => {
+      selectedDistrict = sel.value;
+      const list = districtMap[selectedDistrict] || PURULIA_ACS;
+      selectedAc = list[0];
+      try {
+        const u = new URL(location.href);
+        u.searchParams.set("d", selectedDistrict);
+        u.searchParams.delete("ac");
+        history.replaceState(null, "", u.toString());
+      } catch (e) {}
+      render();
+    });
+    bar.appendChild(lbl);
+    bar.appendChild(sel);
+    grid.parentNode.insertBefore(bar, grid);
+  }
+
   function render() {
     applyI18n();
     if (!data) return;
 
-    const dm = (data.officials.districts.purulia && data.officials.districts.purulia.dm) || null;
-    if (dm && $("dmContactInline")) {
-      $("dmContactInline").innerHTML = `DM: ${dm.name} · <a href="tel:${dm.phone}">${dm.phone}</a> · <a href="mailto:${dm.email}">${dm.email}</a>`;
+    if (!districtMap[selectedDistrict]) selectedDistrict = "purulia";
+    const activeAcs = districtMap[selectedDistrict] || PURULIA_ACS;
+    if (!activeAcs.includes(selectedAc)) selectedAc = activeAcs[0];
+
+    const dName = distLabel(selectedDistrict);
+    const n = activeAcs.length;
+    document.title = `WB MLALAD (BEUP) Tracker — ${dName} — Parishkar`;
+    const titleEl = document.querySelector("[data-i18n='title']");
+    if (titleEl) titleEl.textContent = lang === "bn" ? `${dName} MLALAD (BEUP) তহবিল ট্র্যাকার` : `${dName} MLALAD (BEUP) Fund Tracker`;
+    const k3El = document.querySelector("[data-i18n='k3']");
+    if (k3El) {
+      const boxStrong = k3El.parentNode && k3El.parentNode.querySelector("strong");
+      if (boxStrong) boxStrong.textContent = `₹${n} Cr / yr`;
+      k3El.textContent = lang === "bn"
+        ? `${n} জন বিধায়কের মোট (৫ বছরে ₹${n * 5} কোটি)`
+        : `Total across ${n} ${dName} MLAs (₹${n * 5} Cr / term)`;
+    }
+    const mlaTitleEl = document.querySelector("[data-i18n='mlaTitle']");
+    if (mlaTitleEl && activeAcs.length) {
+      const range = activeAcs.length > 1 ? `AC ${activeAcs[0]}–${activeAcs[activeAcs.length - 1]}` : `AC ${activeAcs[0]}`;
+      mlaTitleEl.textContent = lang === "bn"
+        ? `${dName}-র ${n}টি বিধানসভা কেন্দ্র (${range})`
+        : `All ${n} ${dName} Assembly Constituencies (${range})`;
+    }
+    ensureDistrictPicker();
+    const dSel = $("districtSelect");
+    if (dSel && dSel.value !== selectedDistrict) dSel.value = selectedDistrict;
+
+    const dm = (data.officials.districts[selectedDistrict] && data.officials.districts[selectedDistrict].dm) || null;
+    if ($("dmContactInline")) {
+      $("dmContactInline").innerHTML = dm
+        ? `DM (${dName}): ${dm.name} · <a href="tel:${dm.phone}">${dm.phone}</a> · <a href="mailto:${dm.email}">${dm.email}</a>`
+        : `${dName} District Planning Office — see district portal for current DM contact.`;
     }
 
     const grid = $("mlaGrid");
@@ -165,7 +248,7 @@
     grid.innerHTML = "";
     sel.innerHTML = "";
 
-    AC_IDS.forEach((acId) => {
+    activeAcs.forEach((acId) => {
       const mla = data.leaders.ac[acId];
       if (!mla) return;
       const aff = (data.affidavits.ac && data.affidavits.ac[acId]) || {};
@@ -207,11 +290,33 @@
   async function init() {
     applyI18n();
     try {
-      const [leaders, affidavits, officials] = await Promise.all([
+      const [leaders, affidavits, officials, assemblyGeo] = await Promise.all([
         fetch("places/wb_leaders.json").then((r) => r.json()),
         fetch("places/wb_affidavits.json").then((r) => r.json()),
-        fetch("places/wb_officials.json").then((r) => r.json())
+        fetch("places/wb_officials.json").then((r) => r.json()),
+        fetch("places/wb_assembly.geojson").then((r) => r.ok ? r.json() : null).catch(() => null)
       ]);
+      if (assemblyGeo && Array.isArray(assemblyGeo.features)) {
+        const map = {};
+        const rev = {};
+        assemblyGeo.features.forEach((f) => {
+          const p = f && f.properties;
+          if (!p || !p.ac || !p.d) return;
+          const id = String(p.ac);
+          const slug = String(p.d).toLowerCase();
+          if (!map[slug]) map[slug] = [];
+          if (!map[slug].includes(id)) map[slug].push(id);
+          rev[id] = slug;
+        });
+        Object.keys(map).forEach((s) => map[s].sort((a, b) => Number(a) - Number(b)));
+        if (Object.keys(map).length) {
+          districtMap = map;
+          acToDistrict = rev;
+        }
+      }
+      if (qp.get("ac") && acToDistrict[selectedAc]) {
+        selectedDistrict = acToDistrict[selectedAc];
+      }
       data = { leaders, affidavits, officials };
       render();
     } catch (e) {
