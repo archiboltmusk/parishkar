@@ -240,13 +240,59 @@
     if (a >= 1e5) return `${sign}₹${(a / 1e5).toFixed(2)} L`;
     return `${sign}₹${Math.round(a).toLocaleString('en-IN')}`;
   };
+  let rawData = null;
+  let kind = 'pc';
   let rows = [];
   const qEl = document.getElementById('rc-aff-q');
   const partyEl = document.getElementById('rc-aff-party');
   const sortEl = document.getElementById('rc-aff-sort');
   const metaEl = document.getElementById('rc-aff-meta');
+  const titleEl = document.getElementById('rc-aff-title');
+  const thName = document.getElementById('rc-aff-th-name');
+  const thPrev = document.getElementById('rc-aff-th-prev');
+  const thCur = document.getElementById('rc-aff-th-cur');
+  const sortCur = document.getElementById('rc-aff-sort-cur');
+  const tabPc = document.getElementById('rc-aff-tab-pc');
+  const tabAc = document.getElementById('rc-aff-tab-ac');
+
+  const CFG = {
+    pc: { title: 'Sworn Form 26 asset comparison (West Bengal MPs)', ph: 'Search MP or party', thName: 'MP (Party)', prevYr: '2019', curYr: '2024', prof: id => `mp.html?mp=${encodeURIComponent(id)}` },
+    ac: { title: 'Sworn Form 26 asset comparison (West Bengal MLAs)', ph: 'Search MLA or party', thName: 'MLA (Party)', prevYr: '2021', curYr: '2026', prof: id => `mla.html?ac=${encodeURIComponent(id)}` }
+  };
+
+  function loadKind(next){
+    if (!rawData || !rawData[next]) return;
+    kind = next;
+    const c = CFG[kind];
+    if (titleEl) titleEl.textContent = c.title;
+    if (qEl) qEl.placeholder = c.ph;
+    if (thName) thName.textContent = c.thName;
+    if (thPrev) thPrev.textContent = `${c.prevYr} Assets`;
+    if (thCur) thCur.textContent = `${c.curYr} Assets`;
+    if (sortCur) sortCur.textContent = `Sort: ${c.curYr} assets`;
+    if (tabPc) { tabPc.classList.toggle('pri', kind === 'pc'); tabPc.setAttribute('aria-pressed', kind === 'pc'); }
+    if (tabAc) { tabAc.classList.toggle('pri', kind === 'ac'); tabAc.setAttribute('aria-pressed', kind === 'ac'); }
+    rows = Object.entries(rawData[kind]).map(([seat, v]) => ({
+      seat,
+      person: v.person || '',
+      party: v.party || '',
+      assets: v.assets ?? null,
+      prevAssets: v.prevAssets ?? null,
+      liab: v.liab ?? null,
+      net: (v.assets != null && v.liab != null) ? (v.assets - v.liab) : null,
+      assetChange: v.assetChange ?? ((v.assets != null && v.prevAssets != null) ? (v.assets - v.prevAssets) : null),
+      assetChangePct: v.assetChangePct ?? null,
+      cases: v.cases ?? null,
+      growthRemarks: v.growthRemarks || '',
+      url: v.url || ''
+    }));
+    const parties = [...new Set(rows.map(r => r.party).filter(Boolean))].sort();
+    partyEl.innerHTML = '<option value="">All parties</option>' + parties.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+    render();
+  }
 
   function render(){
+    const c = CFG[kind];
     const q = (qEl.value || '').trim().toLowerCase();
     const party = partyEl.value;
     const sortKey = sortEl.value;
@@ -263,7 +309,7 @@
       const chg = r.assetChange != null ? `${r.assetChange > 0 ? '+' : ''}${fmtInr(r.assetChange)}` : '—';
       const rem = r.growthRemarks ? ` <small class="rc-muted">(${esc(r.growthRemarks)})</small>` : '';
       return `<tr style="border-bottom:1px solid var(--pk-border,var(--border));">
-        <td style="padding:.55rem .5rem;"><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener nofollow" style="color:var(--pk-accent);font-weight:600;text-decoration:none;">${esc(r.person)}</a> <span class="rc-muted">(${esc(r.party)})</span>${rem}</td>
+        <td style="padding:.55rem .5rem;"><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener nofollow" style="color:var(--pk-accent);font-weight:600;text-decoration:none;">${esc(r.person)}</a> <span class="rc-muted">(${esc(r.party)})</span> · <a href="${c.prof(r.seat)}" class="rc-muted" style="text-decoration:underline;font-size:.78rem;">profile</a>${rem}</td>
         <td style="padding:.55rem .5rem;text-align:right;font-variant-numeric:tabular-nums;">${fmtInr(r.prevAssets)}</td>
         <td style="padding:.55rem .5rem;text-align:right;font-variant-numeric:tabular-nums;">${fmtInr(r.assets)}</td>
         <td style="padding:.55rem .5rem;text-align:right;font-variant-numeric:tabular-nums;">${fmtInr(r.liab)}</td>
@@ -275,32 +321,19 @@
     }).join('');
     if (metaEl){
       const cmp = rows.filter(r => r.assetChange != null).length;
-      metaEl.textContent = `${filtered.length} shown · ${cmp}/${rows.length} with 2019→2024 comparison`;
+      metaEl.textContent = `${filtered.length} shown · ${cmp}/${rows.length} with ${c.prevYr}→${c.curYr} comparison`;
     }
   }
 
   fetch('places/wb_affidavits.json').then(r => r.ok ? r.json() : null).then(d => {
-    if (!d || !d.pc) return;
-    rows = Object.entries(d.pc).map(([pc, v]) => ({
-      pc,
-      person: v.person || '',
-      party: v.party || '',
-      assets: v.assets ?? null,
-      prevAssets: v.prevAssets ?? null,
-      liab: v.liab ?? null,
-      net: (v.assets != null && v.liab != null) ? (v.assets - v.liab) : null,
-      assetChange: v.assetChange ?? ((v.assets != null && v.prevAssets != null) ? (v.assets - v.prevAssets) : null),
-      assetChangePct: v.assetChangePct ?? null,
-      cases: v.cases ?? null,
-      growthRemarks: v.growthRemarks || '',
-      url: v.url || ''
-    }));
-    const parties = [...new Set(rows.map(r => r.party).filter(Boolean))].sort();
-    partyEl.innerHTML = '<option value="">All parties</option>' + parties.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+    if (!d || (!d.pc && !d.ac)) return;
+    rawData = d;
     card.hidden = false;
+    if (tabPc) tabPc.addEventListener('click', () => loadKind('pc'));
+    if (tabAc) tabAc.addEventListener('click', () => loadKind('ac'));
     qEl.addEventListener('input', render);
     partyEl.addEventListener('change', render);
     sortEl.addEventListener('change', render);
-    render();
+    loadKind(d.pc ? 'pc' : 'ac');
   }).catch(() => {});
 })();
