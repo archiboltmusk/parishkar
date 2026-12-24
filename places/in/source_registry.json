@@ -1,0 +1,127 @@
+{
+  "schema": "parishkar-source-registry/v1",
+  "generated": "2026-12-24",
+  "policy": "Only official public records and cited open datasets. Missing fields stay null and are surfaced in source_coverage.json.",
+  "sources": [
+    {
+      "id": "empowered-indian-mplads",
+      "name": "Empowered Indian — Official MPLADS API",
+      "category": "Funds & Works",
+      "scope": "all-india",
+      "url": "https://empoweredindian.in/mplads",
+      "script": "tools/build-mp-profiles.py",
+      "cadence": "On refresh",
+      "status": "active"
+    },
+    {
+      "id": "prs-mp-track",
+      "name": "PRS Legislative Research — 18th Lok Sabha MP Track",
+      "category": "Parliamentary Performance",
+      "scope": "all-india",
+      "url": "https://prsindia.org/mptrack/18th-lok-sabha",
+      "script": "tools/build-mp-profiles.py",
+      "cadence": "Session-wise",
+      "status": "active"
+    },
+    {
+      "id": "myneta-adr",
+      "name": "ADR / MyNeta — Election Affidavits",
+      "category": "Assets & Criminal Cases",
+      "scope": "all-india",
+      "url": "https://myneta.info/LokSabha2024/",
+      "script": "tools/build-mp-profiles.py",
+      "cadence": "Per election / by-election",
+      "status": "active"
+    },
+    {
+      "id": "lgd-boundaries",
+      "name": "Local Government Directory Boundaries (CC0, india-geodata)",
+      "category": "Boundaries & Maps",
+      "scope": "all-india",
+      "url": "https://lgdirectory.gov.in/",
+      "script": "tools/build-in-map.py",
+      "cadence": "Delimitation / boundary updates",
+      "status": "active"
+    },
+    {
+      "id": "rti-online",
+      "name": "Central RTI Online Portal",
+      "category": "Citizen Redressal",
+      "scope": "all-india",
+      "url": "https://rtionline.gov.in/",
+      "script": "rti-letter.js",
+      "cadence": "Live portal link",
+      "status": "active"
+    },
+    {
+      "id": "cpgrams",
+      "name": "CPGRAMS — Central Public Grievance Portal",
+      "category": "Citizen Redressal",
+      "scope": "all-india",
+      "url": "https://pgportal.gov.in/",
+      "script": "kasa.js / rti-letter.js",
+      "cadence": "Live portal link",
+      "status": "active"
+    },
+    {
+      "id": "cityfinance",
+      "name": "MoHUA CityFinance — Municipal Finances",
+      "category": "Municipal Finances",
+      "scope": "all-india",
+      "url": "https://www.cityfinance.in/",
+      "script": "municipality.html",
+      "cadence": "Live portal link",
+      "status": "active"
+    },
+    {
+      "id": "openaq",
+      "name": "OpenAQ — Air Quality Stations",
+      "category": "Environment",
+      "scope": "all-india",
+      "url": "https://openaq.org/",
+      "script": "tools/build-openaq.py",
+      "cadence": "Daily workflow (.github/workflows/openaq-refresh.yml)",
+      "status": "active"
+    },
+    {
+      "id": "rbi-cag-money",
+      "name": "RBI State Finances & CAG Audit Reports",
+      "category": "State Finances",
+      "scope": "all-india",
+      "url": "https://rbi.org.in/",
+      "script": "tools/build-money.py",
+      "cadence": "Annual",
+      "status": "active"
+    },
+    {
+      "id": "wbla-neva",
+      "name": "West Bengal Legislative Assembly (NeVA)",
+      "category": "MLA Contacts & Profiles",
+      "scope": "west-bengal",
+      "url": "https://wbla.neva.gov.in/",
+      "script": "tools/build-wb-neva-mlas.py",
+      "cadence": "On refresh",
+      "status": "active"
+    },
+    {
+      "id": "wb-sec-councillors",
+      "name": "WB State Election Commission — Councillors",
+      "category": "Municipal Representatives",
+      "scope": "west-bengal",
+      "url": "https://portal.wbme.org/",
+      "script": "tools/build-wb-councillors.py",
+      "cadence": "Per municipal election",
+      "status": "active"
+    },
+    {
+      "id": "wbtenders",
+      "name": "WB e-Tenders Portal (Manual / Inbox Export)",
+      "category": "Public Works Tenders",
+      "scope": "west-bengal",
+      "url": "https://wbtenders.gov.in/",
+      "script": "tools/radar_daily_fetch.py",
+      "cadence": "CAPTCHA-gated (data/radar-inbox)",
+      "status": "manual_inbox"
+    }
+  ]
+}

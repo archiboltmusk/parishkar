@@ -85,10 +85,10 @@
   <p id="od-csv-status" style="margin:.55rem 0 0;font-size:.82rem;color:var(--text-md);" aria-live="polite"></p>
 
   <div class="od-tiles" aria-label="Open data summary">
-    <div class="od-tile"><div class="od-tile-n">Open311 v2</div><div class="od-tile-l">Public API</div><div class="od-tile-s">Read-only GeoReport JSON</div></div>
-    <div class="od-tile"><div class="od-tile-n">7 Codes</div><div class="od-tile-l">MoHUA MGR</div><div class="od-tile-s">Standardized SLA taxonomy</div></div>
-    <div class="od-tile"><div class="od-tile-n">14 Feeds</div><div class="od-tile-l">Static Catalog</div><div class="od-tile-s">GeoJSON boundaries &amp; JSON</div></div>
-    <div class="od-tile"><div class="od-tile-n">CC BY 4.0</div><div class="od-tile-l">Open Licence</div><div class="od-tile-s">UTF-8 CSV &amp; CC0 boundaries</div></div>
+    <div class="od-tile"><div class="od-tile-n">66 Files</div><div class="od-tile-l">Manifest Catalog</div><div class="od-tile-s">All-India, MP, MLA &amp; district JSON</div></div>
+    <div class="od-tile"><div class="od-tile-n">106,641</div><div class="od-tile-l">MPLADS Works</div><div class="od-tile-s">539 of 543 LS seats covered</div></div>
+    <div class="od-tile"><div class="od-tile-n">4,737</div><div class="od-tile-l">Govt Officials</div><div class="od-tile-s">36 states &amp; UTs indexed</div></div>
+    <div class="od-tile"><div class="od-tile-n">CC BY 4.0</div><div class="od-tile-l">Open Licence</div><div class="od-tile-s">Open311 v2 + CC0 boundaries</div></div>
   </div>
 
   <section class="od-card" id="od-open311">
@@ -150,6 +150,30 @@
       </tbody>
     </table></div>
     <p style="margin-top:1.2rem">Found a wrong figure? Every page has "Suggest a correction" at the foot. The scripts that build these files are in the <a href="https://github.com/archiboltmusk/parishkar/tree/main/tools" target="_blank" rel="noopener">tools folder</a>.</p>
+  </section>
+
+  <section class="od-card" id="od-coverage-card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;">
+      <h2>All-India Data Coverage &amp; Gaps (36 States &amp; UTs)</h2>
+      <span id="od-cov-meta" style="font-family:var(--mono);font-size:11px;color:var(--text-lo);">Loading source_coverage.json…</span>
+    </div>
+    <p>Live completeness audit built by <code>tools/build-source-coverage.py</code>. Missing fields stay <code>null</code> rather than estimated. <a href="places/in/source_coverage.json" target="_blank" rel="noopener">Download source_coverage.json ↗</a></p>
+    <div class="od-scroll"><table class="od-table">
+      <thead><tr><th>State / UT</th><th style="text-align:right;">LS Seats</th><th style="text-align:right;">MPLADS</th><th style="text-align:right;">Works</th><th style="text-align:right;">PRS</th><th style="text-align:right;">Affidavits</th><th style="text-align:right;">MLAs</th><th>Links</th></tr></thead>
+      <tbody id="od-cov-body"><tr><td colspan="8" style="color:var(--text-lo);">Loading coverage…</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="od-card" id="od-registry-card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;">
+      <h2>Verified Source Registry</h2>
+      <span id="od-reg-meta" style="font-family:var(--mono);font-size:11px;color:var(--text-lo);">Loading source_registry.json…</span>
+    </div>
+    <p>Canonical catalog of every official and open source powering Parishkar. <a href="places/in/source_registry.json" target="_blank" rel="noopener">Download source_registry.json ↗</a></p>
+    <div class="od-scroll"><table class="od-table">
+      <thead><tr><th>Source</th><th>Category</th><th>Scope</th><th>Refresh Cadence</th><th>Script / Page</th></tr></thead>
+      <tbody id="od-reg-body"><tr><td colspan="5" style="color:var(--text-lo);">Loading registry…</td></tr></tbody>
+    </table></div>
   </section>
 
   <section class="od-card" id="od-manifest-card">
@@ -326,6 +350,51 @@
       }).catch(() => {
         if (mMeta) mMeta.textContent = 'Manifest unavailable';
         mBody.innerHTML = '<tr><td colspan="5" style="color:var(--text-lo);">Could not load <code>places/manifest.json</code>.</td></tr>';
+      });
+    }
+
+    const covBody = document.getElementById('od-cov-body');
+    const covMeta = document.getElementById('od-cov-meta');
+    if (covBody) {
+      fetch('places/in/source_coverage.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(c => {
+        const t = c.totals || {};
+        if (covMeta) covMeta.textContent = `${t.states_and_uts || 0} states/UTs · ${t.mplads_covered || 0}/${t.lok_sabha_seats || 0} MPLADS · ${Number(t.itemized_works || 0).toLocaleString('en-IN')} works · ${t.prs_covered || 0} PRS · ${t.affidavit_covered || 0} affidavits`;
+        covBody.innerHTML = (c.states || []).map(s => {
+          const sQ = encodeURIComponent(s.slug || '');
+          const mlaTag = s.mla_tier === 'full' ? `${s.mla_seats} (full)` : s.mla_seats ? `${s.mla_seats}` : (s.mla_tier === 'no_legislature' ? '—' : 'pending');
+          return `<tr>
+            <td style="white-space:nowrap;font-weight:600;">${escHtml(s.name)}</td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums;">${s.lok_sabha_seats}</td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums;">${s.mplads_covered}/${s.lok_sabha_seats}</td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums;">${Number(s.itemized_works || 0).toLocaleString('en-IN')}</td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums;">${s.prs_covered}</td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums;">${s.affidavit_covered}</td>
+            <td style="text-align:right;white-space:nowrap;">${escHtml(mlaTag)}</td>
+            <td style="white-space:nowrap;font-size:.8rem;"><a href="mp.html?state=${sQ}">MPs</a> · <a href="mlalad.html?state=${sQ}">Funds</a> · <a href="offices.html?state=${sQ}">Offices</a></td>
+          </tr>`;
+        }).join('');
+      }).catch(() => {
+        if (covMeta) covMeta.textContent = 'Coverage unavailable';
+        covBody.innerHTML = '<tr><td colspan="8" style="color:var(--text-lo);">Could not load <code>places/in/source_coverage.json</code>.</td></tr>';
+      });
+    }
+
+    const regBody = document.getElementById('od-reg-body');
+    const regMeta = document.getElementById('od-reg-meta');
+    if (regBody) {
+      fetch('places/in/source_registry.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(reg => {
+        const list = reg.sources || [];
+        if (regMeta) regMeta.textContent = `${list.length} verified sources · updated ${reg.generated || ''}`;
+        regBody.innerHTML = list.map(s => `<tr>
+          <td><a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escHtml(s.name)} ↗</a></td>
+          <td style="white-space:nowrap;">${escHtml(s.category)}</td>
+          <td style="white-space:nowrap;">${escHtml(s.scope)}</td>
+          <td>${escHtml(s.cadence)}</td>
+          <td><code>${escHtml(s.script)}</code></td>
+        </tr>`).join('');
+      }).catch(() => {
+        if (regMeta) regMeta.textContent = 'Registry unavailable';
+        regBody.innerHTML = '<tr><td colspan="5" style="color:var(--text-lo);">Could not load <code>places/in/source_registry.json</code>.</td></tr>';
       });
     }
   })();

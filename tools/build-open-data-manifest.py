@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build places/manifest.json with row counts, byte sizes, SHA-256 checksums,
-last-updated dates, and direct download URLs for every JSON dataset in places/."""
+last-updated dates, and direct download URLs for every JSON dataset in places/
+(including places/mp/, places/mla/, and places/in/)."""
 
 from __future__ import annotations
 
@@ -13,26 +14,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PLACES_DIR = ROOT / "places"
 OUT_PATH = PLACES_DIR / "manifest.json"
+SUBDIRS = ("in", "mp", "mla")
 
 
 def count_records(data: object) -> int:
     if isinstance(data, list):
         return len(data)
     if isinstance(data, dict):
-        # Prefer well-known collection keys if present as lists/dicts
-        for key in ("items", "records", "rows", "data", "features", "officials", "desks", "entries"):
+        for key in ("items", "records", "rows", "data", "features", "officials", "desks", "entries", "sources"):
             val = data.get(key)
             if isinstance(val, list):
                 return len(val)
-        # Paired election/representative maps (e.g. ac/pc in wb_affidavits, wb_leaders, leader-photos)
         sub_maps = [
             len(v) for k, v in data.items()
-            if k in ("ac", "pc", "districts", "blocks", "states", "towns", "wards", "ministers", "mlas", "mps", "seats")
+            if k in ("ac", "pc", "districts", "blocks", "states", "towns", "wards", "ministers", "mlas", "mps", "seats", "union_territories")
             and isinstance(v, (dict, list))
         ]
         if sub_maps:
             return sum(sub_maps)
-        # Fallback: count non-metadata keys or nested list/dict lengths if uniform
         meta_keys = {"checked", "updated", "generated_at", "as_of", "source", "sources", "note", "notes", "meta", "version", "description", "license", "licence"}
         content_keys = [k for k in data.keys() if k not in meta_keys]
         return len(content_keys) if content_keys else len(data)
@@ -67,11 +66,20 @@ def extract_updated(data: object, path: Path) -> str:
     return mtime.strftime("%Y-%m-%d")
 
 
-def main() -> None:
-    files = sorted(
+def collect_files() -> list[Path]:
+    files = [
         p for p in PLACES_DIR.glob("*.json")
         if p.name != "manifest.json" and p.is_file()
-    )
+    ]
+    for sub in SUBDIRS:
+        sub_dir = PLACES_DIR / sub
+        if sub_dir.is_dir():
+            files.extend(p for p in sub_dir.glob("*.json") if p.is_file())
+    return sorted(files, key=lambda p: p.relative_to(PLACES_DIR).as_posix())
+
+
+def main() -> None:
+    files = collect_files()
     datasets = []
     total_bytes = 0
     total_records = 0
@@ -83,10 +91,11 @@ def main() -> None:
         data = json.loads(raw.decode("utf-8"))
         records = count_records(data)
         updated = extract_updated(data, p)
-        rel = f"places/{p.name}"
+        rel_name = p.relative_to(PLACES_DIR).as_posix()
+        rel_url = f"places/{rel_name}"
         datasets.append({
-            "name": p.name,
-            "url": rel,
+            "name": rel_name,
+            "url": rel_url,
             "records": records,
             "bytes": size,
             "sha256": sha256,
