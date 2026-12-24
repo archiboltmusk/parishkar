@@ -1207,7 +1207,12 @@ function filtered(){
 
 const primaries = () => state.reports.filter(r => !r.duplicate);
 /* Reports of the place the page is named after: Purulia, or the town or district the map is on (places.js). */
-const inScope = r => window.KasaPlaces?.current === 'bengal' || (r.place || null) === (window.KasaPlaces?.current || null);
+const inScope = r => {
+  const cur = window.KasaPlaces?.current || null;
+  if (cur === 'bengal') return true;
+  if (!cur || cur === 'purulia' || cur === 'district:purulia') return !r.place || r.place === 'purulia' || r.place === 'district:purulia';
+  return (r.place || null) === cur;
+};
 const scopedPrimaries = () => primaries().filter(inScope);
 const daysSince = (iso) => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 86400000));
 const isOverdue = (r) => r.status !== 'resolved' && daysSince(r.createdAt) > r.slaDays;
@@ -9286,6 +9291,12 @@ init();
     const dEl = document.getElementById('k-drawer');
     if (dEl && dEl.classList.contains('open')) setDrawer(false);
     if (trigger) lastSideTrigger = trigger;
+    try {
+      if (window.KasaPlaces?.onView && typeof mainMap?.getCenter === 'function' && typeof mainMap?.getZoom === 'function'){
+        const c = mainMap.getCenter();
+        KasaPlaces.onView(c.lat, c.lng, mainMap.getZoom());
+      }
+    } catch {}
     activeMode = mode;
     if (mode === 'places') renderPlaces();
     else if (mode === 'communities') renderCommunities();
@@ -9294,6 +9305,15 @@ init();
     document.body.classList.add('k-side-open');
     setSideActive(mode);
     setTimeout(() => { try { mainMap?.resize?.(); } catch {} }, 120);
+  }
+
+  if (window.KasaPlaces && typeof KasaPlaces.on === 'function'){
+    KasaPlaces.on(what => {
+      if (what !== 'brand' || !activeMode || drawer.hidden) return;
+      if (activeMode === 'places') renderPlaces(document.getElementById('k-pl-search')?.value || '');
+      else if (activeMode === 'communities') renderCommunities();
+      else renderLeaderboard();
+    });
   }
 
   document.addEventListener('keydown', e => {

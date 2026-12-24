@@ -29,4 +29,9 @@ assert.ok(analyticsJs.includes('No recent events recorded in ${esc(_actCityName)
 // 6. site-shell.js must hide home-only campaign links on non-Purulia packs
 assert.ok(siteShellJs.includes('[a-z]+-digest|jago|events'), 'site-shell.js missing home-only nav link filter');
 
+
+// 7. Slide-out drawer must re-sync on KasaPlaces brand change and map center on open
+assert.ok(kasaJs.includes("if (what !== 'brand' || !activeMode || drawer.hidden) return;"), 'Slide-out drawer must listen for KasaPlaces brand updates');
+assert.ok(kasaJs.includes('KasaPlaces.onView(c.lat, c.lng, mainMap.getZoom());'), 'openSide must sync KasaPlaces.onView from current map view');
+
 console.log('kasa-multicity leak guard passed');
