@@ -1319,7 +1319,8 @@
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
           "email": "cmohdd@wbhealth.gov.in",
           "office": "Nelson Mandela Sarani, PO: Balurghat, Dakshin Dinajpur - 733101",
-          "contactSourceUrl": "https://cdn.s3waas.gov.in/s3a5bfc9e07964f8dddeb95fc584cd965d/uploads/2026/12/17968967172224.pdf"
+          "contactSourceUrl": "https://cdn.s3waas.gov.in/s3a5bfc9e07964f8dddeb95fc584cd965d/uploads/2026/12/17968967172224.pdf",
+          "phone": "03522-255640"
         },
         {
           "name": "Sri Naveen Kumar Chandra",
@@ -1707,7 +1708,8 @@
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
           "office": "DRS Building Campus, Beside Chinsurah Court Auto Stand, Chinsurah, Hooghly - 712101",
-          "contactSourceUrl": "https://cdn.s3waas.gov.in/s3aff1621254f7c1be92f64550478c56e6/uploads/2021/03/2021030435.pdf"
+          "contactSourceUrl": "https://cdn.s3waas.gov.in/s3aff1621254f7c1be92f64550478c56e6/uploads/2021/03/2021030435.pdf",
+          "phone": "033-26802505"
         },
         {
           "name": "Sri Anuj Pratap Singh",
@@ -1908,7 +1910,9 @@
           "verifiedDate": "2026-11-13",
           "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
           "phone": "033-26384326",
-          "contactSourceUrl": "https://swasthyasathi.gov.in/DistrictWiseHealth"
+          "contactSourceUrl": "https://swasthyasathi.gov.in/DistrictWiseHealth",
+          "email": "cmoh_hwh@wbhealth.gov.in",
+          "office": "11-B, Church Road, Biplabi Haren Ghosh Sarani, Howrah - 711101"
         },
         {
           "name": "Sri Arindam Biswas",
@@ -6103,7 +6107,11 @@
           "cadre": "WBHS",
           "scope": "district",
           "verifiedDate": "2026-11-13",
-          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "phone": "033-24221037",
+          "email": "cmohs24pgs@gmail.com",
+          "office": "Administrative Building, M R Bangur Hospital Complex, 241 Deshapran Sashmal Road, Tollygunge, Kolkata - 700033",
+          "contactSourceUrl": "https://s24pgs.in/pdf/recruitment/10553_CMOH.pdf"
         },
         {
           "name": "Prashant Raj Sukla",
