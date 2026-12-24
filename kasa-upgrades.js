@@ -6,7 +6,15 @@
    5. Credibility Tier Badges (Unverified / Corroborated / Disputed) */
 (function (root) {
   const METOO_KEY = "pk_metoo_ids_v1";
+  const DEFAULT_PACK = {
+    slug: "purulia",
+    name: "Purulia",
+    district_slug: "purulia",
+    ulb_id: "purulia-municipality",
+    seasonal_anchors: []
+  };
   let bdoMap = null;
+  let activePack = DEFAULT_PACK;
 
   // --- Pure safety helpers (exposed as KasaSafety for tests & reuse) ---
   function scrubPII(input) {
@@ -90,6 +98,22 @@
     showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
   }
 
+  async function ensureActivePack() {
+    if (activePack && activePack !== DEFAULT_PACK) return activePack;
+    if (root.KasaPacks && typeof root.KasaPacks.loadPack === "function") {
+      try {
+        const loaded = await root.KasaPacks.loadPack(window.location.search);
+        if (loaded && loaded.slug) {
+          activePack = loaded;
+          root.__kasaActivePack = loaded;
+          return activePack;
+        }
+      } catch (_) {}
+    }
+    root.__kasaActivePack = activePack;
+    return activePack;
+  }
+
   async function loadBdos() {
     if (bdoMap) return bdoMap;
     bdoMap = {};
@@ -134,7 +158,13 @@
     return cy + lh;
   }
 
-  function downloadReportCard(title, meta, statusText) {
+  function downloadReportCard(title, meta, statusText, tierInfo) {
+    const pack = activePack || DEFAULT_PACK;
+    const anchor = (root.KasaPacks && typeof root.KasaPacks.activeSeasonalAnchor === "function")
+      ? root.KasaPacks.activeSeasonalAnchor(pack, new Date().getMonth() + 1)
+      : null;
+    const tier = tierInfo || classifyTier({});
+
     const c = document.createElement("canvas");
     c.width = 1080;
     c.height = 1080;
@@ -144,45 +174,67 @@
     ctx.fillRect(0, 0, 1080, 1080);
 
     const g = ctx.createLinearGradient(0, 0, 1080, 0);
-    g.addColorStop(0, "#1D4ED8");
-    g.addColorStop(1, "#60a5fa");
+    g.addColorStop(0, "#DC2626");
+    g.addColorStop(1, "#f87171");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 1080, 16);
 
-    ctx.fillStyle = "#60a5fa";
-    ctx.font = "700 26px 'JetBrains Mono', monospace";
-    ctx.fillText("PARISHKAR BENGAL · PUBLIC CIVIC REPORT", 72, 96);
+    ctx.fillStyle = "#f87171";
+    ctx.font = "700 24px 'JetBrains Mono', monospace";
+    ctx.fillText(`PARISHKAR. · ${(pack.name || "PURULIA").toUpperCase()} · WARD RECEIPT`, 72, 92);
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "600 20px 'JetBrains Mono', monospace";
+    const scopeText = [pack.district_slug, pack.ulb_id].filter(Boolean).join(" · ");
+    ctx.fillText(scopeText.toUpperCase().slice(0, 56), 72, 128);
 
     const isFixed = /fix|resolv|done|closed/i.test(statusText || "");
     ctx.fillStyle = isFixed ? "rgba(52, 211, 153, 0.18)" : "rgba(248, 113, 113, 0.18)";
-    ctx.fillRect(72, 138, 420, 58);
+    ctx.fillRect(72, 158, 300, 56);
     ctx.fillStyle = isFixed ? "#34d399" : "#f87171";
-    ctx.font = "800 24px 'JetBrains Mono', monospace";
-    ctx.fillText((statusText || "OPEN REPORT").toUpperCase().slice(0, 26), 96, 176);
+    ctx.font = "800 22px 'JetBrains Mono', monospace";
+    ctx.fillText((statusText || "OPEN REPORT").toUpperCase().slice(0, 18), 96, 194);
+
+    const tierColor = tier.tier === "corroborated" ? "#34d399" : (tier.tier === "disputed" ? "#fbbf24" : "#cbd5e1");
+    const tierBg = tier.tier === "corroborated" ? "rgba(52, 211, 153, 0.16)" : (tier.tier === "disputed" ? "rgba(251, 191, 36, 0.16)" : "rgba(148, 163, 184, 0.16)");
+    ctx.fillStyle = tierBg;
+    ctx.fillRect(392, 158, 380, 56);
+    ctx.fillStyle = tierColor;
+    ctx.font = "800 20px 'JetBrains Mono', monospace";
+    ctx.fillText(tier.label.toUpperCase().slice(0, 26), 416, 194);
 
     ctx.fillStyle = "#f1f5f9";
-    ctx.font = "800 50px 'Plus Jakarta Sans', system-ui, sans-serif";
-    let y = wrapText(ctx, title || "Reported Civic Issue", 72, 276, 936, 64);
+    ctx.font = "800 48px 'Plus Jakarta Sans', system-ui, sans-serif";
+    let y = wrapText(ctx, scrubPII(title || "Reported Civic Issue").text, 72, 290, 936, 62);
 
     ctx.fillStyle = "#cbd5e1";
     ctx.font = "500 28px 'Plus Jakarta Sans', system-ui, sans-serif";
-    wrapText(ctx, scrubPII((meta || "").slice(0, 220)).text, 72, Math.max(y + 28, 480), 936, 40);
+    wrapText(ctx, scrubPII((meta || "").slice(0, 240)).text, 72, Math.max(y + 28, 480), 936, 40);
+
+    if (anchor && anchor.label) {
+      ctx.fillStyle = "rgba(220, 38, 38, 0.16)";
+      ctx.fillRect(72, 774, 936, 56);
+      ctx.fillStyle = "#fca5a5";
+      ctx.font = "700 22px 'JetBrains Mono', monospace";
+      ctx.fillText(`AUDIT ANCHOR · ${anchor.label.toUpperCase().slice(0, 46)}`, 96, 810);
+    }
 
     ctx.fillStyle = "rgba(255,255,255,0.08)";
     ctx.fillRect(72, 850, 936, 110);
     ctx.fillStyle = "#f1f5f9";
-    ctx.font = "700 26px 'Plus Jakarta Sans', system-ui, sans-serif";
+    ctx.font = "700 25px 'Plus Jakarta Sans', system-ui, sans-serif";
     ctx.fillText("Verified with live GPS. Stays open until confirmed fixed.", 104, 914);
 
     ctx.fillStyle = "#94a3b8";
-    ctx.font = "600 22px 'JetBrains Mono', monospace";
-    ctx.fillText("archiboltmusk.github.io/parishkar/kasa.html", 72, 1020);
+    ctx.font = "600 21px 'JetBrains Mono', monospace";
+    const suffix = pack.slug && pack.slug !== "purulia" ? `?pack=${encodeURIComponent(pack.slug)}` : "";
+    ctx.fillText(`archiboltmusk.github.io/parishkar/kasa.html${suffix}`, 72, 1020);
 
     const a = document.createElement("a");
-    a.download = `parishkar-report-${Date.now()}.png`;
+    a.download = `parishkar-${pack.slug || "purulia"}-receipt-${Date.now()}.png`;
     a.href = c.toDataURL("image/png");
     a.click();
-    showToast("Report PNG card downloaded!");
+    showToast("Ward Receipt Card downloaded!");
   }
 
   function enhanceListItems() {
@@ -326,7 +378,7 @@
       pngBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Share PNG';
       pngBtn.addEventListener("click", () => {
         const statusMatch = text.match(/fixed|resolved|open|pending|overdue/i);
-        downloadReportCard(heading.trim(), text.replace(/\s+/g, " ").trim(), statusMatch ? statusMatch[0] : "OPEN REPORT");
+        downloadReportCard(heading.trim(), text.replace(/\s+/g, " ").trim(), statusMatch ? statusMatch[0] : "OPEN REPORT", tierInfo);
       });
       bar.appendChild(pngBtn);
 
@@ -369,6 +421,7 @@
   }
 
   function init() {
+    ensureActivePack();
     injectFab();
     enhanceListItems();
     attachPiiGuards();
