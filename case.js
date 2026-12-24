@@ -178,6 +178,8 @@
 
   /* The counter: days open (ticking), or days it took to fix. */
   const sla = Number(r.sla_days || 7);
+  const CPGRAMS_SLA = 21;
+  const APPEAL_WINDOW = 30;
   function tick(){
     const end = status === 'resolved' && r.resolved_at ? new Date(r.resolved_at) : new Date();
     const ms = Math.max(0, end - new Date(r.created_at));
@@ -190,6 +192,28 @@
       ? (over ? t('cf_sla_fixed_late', { n: d - sla, s: sla }) : t('cf_sla_fixed_ok', { s: sla }))
       : (over ? t('cf_sla_over', { n: d - sla, s: sla }) : t('cf_sla_left', { n: sla - d, s: sla }));
     $('cf-counter').classList.toggle('cf-over', over && status !== 'resolved');
+    const badge = $('cf-sla-badge');
+    if (badge){
+      badge.hidden = false;
+      if (status === 'resolved'){
+        badge.className = 'cf-sla-badge ' + (d > CPGRAMS_SLA ? 'cf-sla-warn' : 'cf-sla-ok');
+        badge.textContent = d > CPGRAMS_SLA
+          ? `Resolved · ${d}d vs 21d SLA`
+          : `Resolved on time · ${d}d / 21d SLA`;
+      } else {
+        const left21 = CPGRAMS_SLA - d;
+        if (left21 < 0){
+          badge.className = 'cf-sla-badge cf-sla-over';
+          badge.textContent = `Overdue · ${d}d elapsed · ${-left21}d overdue (21d SLA)`;
+        } else if (left21 <= 5){
+          badge.className = 'cf-sla-badge cf-sla-warn';
+          badge.textContent = `Due soon · ${d}d elapsed · ${left21}d left (21d SLA)`;
+        } else {
+          badge.className = 'cf-sla-badge cf-sla-ok';
+          badge.textContent = `On track · ${d}d elapsed · ${left21}d left (21d SLA)`;
+        }
+      }
+    }
   }
   tick(); setInterval(tick, 60000);
   const STATE = { open: t('cf_st_open'), claimed: t('cf_st_claimed'), resolved: t('cf_st_resolved') };
@@ -294,7 +318,7 @@
       <div class="cf-action-row">
         <a class="cf-pill cf-pill-pri" href="rti-letter.html">Draft RTI letter →</a>
         <a class="cf-pill" href="${esc(reportHref)}">Log official docket →</a>
-        <a class="cf-pill cf-pill-warn" href="escalate.html">Escalation ladder →</a>
+        <a class="cf-pill cf-pill-warn" href="escalate.html?case=${encodeURIComponent(r.id)}">Escalation ladder →</a>
       </div>
     </aside>` : '';
   let letterOpen = false;
@@ -511,6 +535,16 @@
   const nowParts = [];
   nowParts.push(`<p class="cf-big">${esc(STATE[status] || STATE.open)}${status === 'resolved' && r.resolved_at ? `, ${esc(fmt(r.resolved_at))}` : ''}.</p>`);
   if (status === 'claimed' || status === 'resolved'){
+    let appealNote = '';
+    if (status === 'resolved' && r.resolved_at){
+      const sinceFix = Math.floor(Math.max(0, Date.now() - Date.parse(r.resolved_at)) / 86400000);
+      const appealLeft = APPEAL_WINDOW - sinceFix;
+      appealNote = appealLeft >= 0
+        ? `<p class="cf-appeal-note">30-day appeal window: <strong>${appealLeft} ${appealLeft === 1 ? 'day' : 'days'} left</strong> to reopen or escalate if the fix did not hold.</p>`
+        : `<p class="cf-appeal-note">30-day appeal window closed (${sinceFix} days since resolution). If the issue returned, file a fresh report on the map.</p>`;
+    } else {
+      appealNote = `<p class="cf-appeal-note">After resolution, citizens have a 30-day appeal window (aligned with CPGRAMS) to reopen or escalate.</p>`;
+    }
     nowParts.push(`
       <div class="cf-feedback-bar">
         <strong>Citizen verification &amp; appeal</strong>
@@ -518,8 +552,9 @@
         <div class="cf-action-row">
           <a class="cf-pill cf-pill-pri" href="${esc(reportHref)}">✓ Confirm fixed on the spot</a>
           <a class="cf-pill cf-pill-warn" href="${esc(reportHref)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> Not fixed — Reopen / Dispute</a>
-          <a class="cf-pill" href="escalate.html">Appeal &amp; escalation ladder →</a>
+          <a class="cf-pill" href="escalate.html?case=${encodeURIComponent(r.id)}">Escalate / Appeal →</a>
         </div>
+        ${appealNote}
       </div>`);
   }
   (replies || []).forEach(x => nowParts.push(`<blockquote>“${esc(x.body)}” <small>${esc(x.responder_name)}, ${esc(x.responder_role)}, ${esc(fmt(x.created_at))}${x.verified_note ? ' · ✓ ' + esc(x.verified_note) : ''}</small></blockquote>`));

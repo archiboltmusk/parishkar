@@ -35,6 +35,15 @@
   .cf-counter.cf-over{border-color:#B91C1C;} .cf-counter.cf-over b{color:#B91C1C;}
   [data-theme="dark"] .cf-counter.cf-over{border-color:#F87171;} [data-theme="dark"] .cf-counter.cf-over b{color:#F87171;}
   .cf-sla{margin-top:.4rem;font-size:.82rem;color:var(--text-md);}
+  .cf-sla-badge{display:inline-flex;align-items:center;gap:.3rem;margin-top:.45rem;padding:.24rem .62rem;border-radius:999px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1.5px solid currentColor;}
+  .cf-sla-badge[hidden]{display:none;}
+  .cf-sla-ok{color:#15803D;background:rgba(21,128,61,.08);}
+  .cf-sla-warn{color:#B45309;background:rgba(180,83,9,.09);}
+  .cf-sla-over{color:#B91C1C;background:rgba(185,28,28,.09);}
+  [data-theme="dark"] .cf-sla-ok{color:#4ADE80;}
+  [data-theme="dark"] .cf-sla-warn{color:#FBBF24;}
+  [data-theme="dark"] .cf-sla-over{color:#F87171;}
+  .cf-appeal-note{margin:.55rem 0 0 !important;font-family:var(--mono);font-size:11.5px;color:var(--text-md) !important;}
   .cf-top-links{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.55rem .9rem;align-items:center;font-family:var(--mono);font-size:12px;}
   .cf-top-links a{color:var(--pk-accent,var(--pk-accent));}
   .cf-hub-links{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;}
@@ -166,6 +175,7 @@
     <div>
       <div class="cf-counter" id="cf-counter"><b id="cf-days">—</b><small id="cf-days-l" data-t="cf_days_open">days open</small><small id="cf-hours"></small></div>
       <div class="cf-sla" id="cf-sla"></div>
+      <div class="cf-sla-badge" id="cf-sla-badge" hidden></div>
     </div>
   </header>
 

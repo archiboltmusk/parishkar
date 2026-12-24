@@ -1,0 +1,154 @@
+{
+  "schema": "parishkar-open-data-manifest/v1",
+  "license": "CC BY 4.0",
+  "generated": "2026-12-24",
+  "datasetCount": 18,
+  "totalRecords": 1656,
+  "totalBytes": 1125747,
+  "datasets": [
+    {
+      "name": "godseye.json",
+      "url": "places/godseye.json",
+      "records": 23,
+      "bytes": 23235,
+      "sha256": "786d367b7c88181456cb9f80b3ccd11c730816d98763bc31f5792cacdbc29f40",
+      "updated": "2026-12-22"
+    },
+    {
+      "name": "in_state_population.json",
+      "url": "places/in_state_population.json",
+      "records": 1,
+      "bytes": 1945,
+      "sha256": "3771579a6d598903efa731f94227e9b7dfa25d7edd6877c399be6a64a78475bc",
+      "updated": "2026-10-15"
+    },
+    {
+      "name": "kolkata_councillors.json",
+      "url": "places/kolkata_councillors.json",
+      "records": 144,
+      "bytes": 46325,
+      "sha256": "9c53f426f37b104040248f1f157c83e70491d7c9c68113eaa363ca320200ab66",
+      "updated": "2026-09-30"
+    },
+    {
+      "name": "leader-photos.json",
+      "url": "places/leader-photos.json",
+      "records": 301,
+      "bytes": 120669,
+      "sha256": "7682d167e8919f07a3a586cf1f4e90b7245ff79e9e288e1d295b715bd9629865",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "money.json",
+      "url": "places/money.json",
+      "records": 5,
+      "bytes": 37880,
+      "sha256": "20abcf86afb9494f0aa78eed6784378b4398fa48373e75d7180b5d00b8643352",
+      "updated": "2026-10-14"
+    },
+    {
+      "name": "nirmalya.json",
+      "url": "places/nirmalya.json",
+      "records": 2,
+      "bytes": 257,
+      "sha256": "9ca65d0478adb5196fef43bdaf7fe5ceccdfa653d1a6bcec578ffab27193e907",
+      "updated": "2026-10-21"
+    },
+    {
+      "name": "purulia_bdo_extra.json",
+      "url": "places/purulia_bdo_extra.json",
+      "records": 1,
+      "bytes": 1398,
+      "sha256": "177acfd5a521dfbab31d76b4f5854a70e708285e428916ae55cce16f63485abe",
+      "updated": "2026-12-22"
+    },
+    {
+      "name": "wb_affidavits.json",
+      "url": "places/wb_affidavits.json",
+      "records": 334,
+      "bytes": 78198,
+      "sha256": "7f6df10162b00187b232892136ee45a2ade4f6ad03b62ef286165559650f21f9",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "wb_district_facts.json",
+      "url": "places/wb_district_facts.json",
+      "records": 23,
+      "bytes": 44894,
+      "sha256": "c53e7e185d917b68a3f542dd8b7f65c867f1a553a7f4f930bafa11ea08235391",
+      "updated": "2026-12-04"
+    },
+    {
+      "name": "wb_leaders.json",
+      "url": "places/wb_leaders.json",
+      "records": 336,
+      "bytes": 26255,
+      "sha256": "55cb582e39378736f6729c1f05eae249e95a1d00b406f95e3c8da0bc0986b97f",
+      "updated": "2026-09-30"
+    },
+    {
+      "name": "wb_ministers.json",
+      "url": "places/wb_ministers.json",
+      "records": 41,
+      "bytes": 5687,
+      "sha256": "f50075fceeb9fd2df5e8872813e99a04e699103deca065a0526d85e61f173783",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "wb_mplads.json",
+      "url": "places/wb_mplads.json",
+      "records": 41,
+      "bytes": 14420,
+      "sha256": "971b6aff6bba704359ecb610da3f3583519445364541f7001ecc109e2b901e7b",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "wb_neva_mlas.json",
+      "url": "places/wb_neva_mlas.json",
+      "records": 293,
+      "bytes": 217103,
+      "sha256": "ae4bdeba6f9b7d87942f8d8873a65ae565faf2f374371fd67cb22994cd8423df",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "wb_officials.json",
+      "url": "places/wb_officials.json",
+      "records": 21,
+      "bytes": 20026,
+      "sha256": "99f13d6c4630763881dada46370c647adc012937233febc7fdaa76ab52ea5abd",
+      "updated": "2026-12-04"
+    },
+    {
+      "name": "wb_record.json",
+      "url": "places/wb_record.json",
+      "records": 41,
+      "bytes": 7917,
+      "sha256": "75fd61f161f11a50619c96dace72268166ad0d89ddf1af53d5e1ebd3c617eeed",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "wb_sector_officials.json",
+      "url": "places/wb_sector_officials.json",
+      "records": 23,
+      "bytes": 237982,
+      "sha256": "e5f903bec06ff9b56cdb4bfa78171cb9a3c4758fd0aaeb69bdce0047a61147d3",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "wb_ulb_executives.json",
+      "url": "places/wb_ulb_executives.json",
+      "records": 3,
+      "bytes": 135896,
+      "sha256": "400c8a7ba937ca8e7a61293c953b6b3dd4890dddd363c69ce9377cb3ee3a37f5",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "wb_wbcs_officers.json",
+      "url": "places/wb_wbcs_officers.json",
+      "records": 23,
+      "bytes": 105660,
+      "sha256": "1204ea611b82abeda6f67b9dd07c76dc66b0d709efc34cdc3a0a44cd4f75c8ce",
+      "updated": "2026-12-24"
+    }
+  ]
+}
