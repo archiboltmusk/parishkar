@@ -1,12 +1,71 @@
 /* Non-invasive Namma Kasa feature layer for kasa.html:
    1. +1 "Me Too" civic confirmation (localStorage-persisted, zero login)
    2. 1-Tap 1080×1080 WhatsApp PNG Report Poster inside #k-sheet
-   3. Interactive Before / After Swipe Slider when a report has 2+ photos
-   4. Auto BDO Call / BEUP RTI lookup when a Purulia block is detected in #k-sheet
-   5. Floating Liquid Glass "Report +" button triggering existing [data-action="report"] */
-(function () {
+   3. Auto BDO Call / BEUP RTI lookup when a Purulia block is detected in #k-sheet
+   4. Client-side PII Scrubber (phone, 12-digit ID, email, vehicle plate)
+   5. Credibility Tier Badges (Unverified / Corroborated / Disputed) */
+(function (root) {
   const METOO_KEY = "pk_metoo_ids_v1";
   let bdoMap = null;
+
+  // --- Pure safety helpers (exposed as KasaSafety for tests & reuse) ---
+  function scrubPII(input) {
+    let text = String(input || "");
+    const redacted = { phones: 0, ids: 0, emails: 0, plates: 0, total: 0 };
+
+    // Emails first so numeric parts aren't misread
+    text = text.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, () => {
+      redacted.emails += 1;
+      return "[email redacted]";
+    });
+
+    // Aadhaar-like 12-digit IDs (grouped 4-4-4 or contiguous 12 digits)
+    text = text.replace(/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g, () => {
+      redacted.ids += 1;
+      return "[ID redacted]";
+    });
+
+    // Indian mobile numbers (+91 / 91 / 0 prefix optional, starts with 6-9)
+    text = text.replace(/(?:\+?91[\s-]?|0)?\b[6-9]\d{4}[\s-]?\d{5}\b/g, () => {
+      redacted.phones += 1;
+      return "[phone redacted]";
+    });
+
+    // Indian vehicle plates (e.g. WB 55 AB 1234, KA-01-MJ-4321)
+    text = text.replace(/\b[A-Z]{2}[\s-]?\d{1,2}[\s-]?[A-Z]{1,3}[\s-]?\d{4}\b/gi, () => {
+      redacted.plates += 1;
+      return "[plate redacted]";
+    });
+
+    redacted.total = redacted.phones + redacted.ids + redacted.emails + redacted.plates;
+    return { text, redacted };
+  }
+
+  function classifyTier(opts) {
+    const o = opts || {};
+    if (o.disputed || o.jurisdictionStatus === "disputed") {
+      return {
+        tier: "disputed",
+        label: "Disputed",
+        reason: o.jurisdictionStatus === "disputed" ? "Jurisdiction disputed" : "Claim disputed"
+      };
+    }
+    if (o.hasLiveExif || Number(o.distinctDevices || 0) >= 2 || o.hasClaimPhoto) {
+      return {
+        tier: "corroborated",
+        label: "Corroborated",
+        reason: o.hasLiveExif ? "Live GPS/EXIF verified" : "Confirmed by distinct reports"
+      };
+    }
+    return {
+      tier: "unverified",
+      label: "Unverified · Citizen Log",
+      reason: "Awaiting GPS/EXIF or second confirmation"
+    };
+  }
+
+  root.KasaSafety = { scrubPII, classifyTier };
+  if (typeof document === "undefined") return;
 
   function loadMeToo() {
     try { return new Set(JSON.parse(localStorage.getItem(METOO_KEY) || "[]")); }
@@ -84,7 +143,6 @@
     ctx.fillStyle = "#09090b";
     ctx.fillRect(0, 0, 1080, 1080);
 
-    // GOV.UK Civic Blue top accent bar
     const g = ctx.createLinearGradient(0, 0, 1080, 0);
     g.addColorStop(0, "#1D4ED8");
     g.addColorStop(1, "#60a5fa");
@@ -108,7 +166,7 @@
 
     ctx.fillStyle = "#cbd5e1";
     ctx.font = "500 28px 'Plus Jakarta Sans', system-ui, sans-serif";
-    wrapText(ctx, (meta || "").slice(0, 220), 72, Math.max(y + 28, 480), 936, 40);
+    wrapText(ctx, scrubPII((meta || "").slice(0, 220)).text, 72, Math.max(y + 28, 480), 936, 40);
 
     ctx.fillStyle = "rgba(255,255,255,0.08)";
     ctx.fillRect(72, 850, 936, 110);
@@ -157,9 +215,67 @@
     });
   }
 
+  function inferSheetTier(text) {
+    const disputed = /disput|jurisdiction\s+disput/i.test(text);
+    const hasLiveExif = /live\s*gps|exif|camera\s+verified|verified\s+photo/i.test(text);
+    const hasClaimPhoto = /fixed\s+photo|resolution\s+photo|before\s*\/\s*after/i.test(text);
+    const m = text.match(/(\d+)\s*(?:people|neighbours|neighbors|confirmed|corroborat)/i);
+    const distinctDevices = m ? parseInt(m[1], 10) : 1;
+    return classifyTier({
+      disputed,
+      jurisdictionStatus: /jurisdiction\s+disput/i.test(text) ? "disputed" : "assigned",
+      hasLiveExif,
+      hasClaimPhoto,
+      distinctDevices
+    });
+  }
+
+  function attachPiiGuards() {
+    document.querySelectorAll("#k-sheet textarea, #k-report-form textarea").forEach((ta) => {
+      if (ta.dataset.kuPiiBound) return;
+      ta.dataset.kuPiiBound = "1";
+      const hint = document.createElement("div");
+      hint.className = "ku-pii-hint";
+      hint.hidden = true;
+      const msg = document.createElement("span");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ku-pii-btn";
+      btn.textContent = "Scrub PII";
+      btn.addEventListener("click", () => {
+        const res = scrubPII(ta.value);
+        ta.value = res.text;
+        ta.dispatchEvent(new Event("input", { bubbles: true }));
+        hint.hidden = true;
+        showToast("Redacted " + res.redacted.total + " personal detail(s)");
+      });
+      hint.appendChild(msg);
+      hint.appendChild(btn);
+      ta.insertAdjacentElement("afterend", hint);
+
+      const check = () => {
+        const res = scrubPII(ta.value);
+        if (res.redacted.total > 0) {
+          const parts = [];
+          if (res.redacted.phones) parts.push(res.redacted.phones + " phone");
+          if (res.redacted.ids) parts.push(res.redacted.ids + " ID");
+          if (res.redacted.emails) parts.push(res.redacted.emails + " email");
+          if (res.redacted.plates) parts.push(res.redacted.plates + " plate");
+          msg.textContent = "Detected " + parts.join(", ") + " — redact before posting:";
+          hint.hidden = false;
+        } else {
+          hint.hidden = true;
+        }
+      };
+      ta.addEventListener("input", check);
+      ta.addEventListener("blur", check);
+    });
+  }
+
   async function enhanceSheet() {
     const sheet = document.querySelector("#k-sheet .k-sheet");
     if (!sheet) return;
+    attachPiiGuards();
     if (sheet.dataset.kuEnhancing === "1") return;
     const existing = sheet.querySelectorAll(".ku-sheet-bar");
     if (existing.length > 0) {
@@ -175,9 +291,16 @@
       const heading = (sheet.querySelector("h2, h3, .k-sheet-title") || {}).textContent || "Civic Issue Report";
       const idAttr = (sheet.querySelector("[data-report-id]") || {}).dataset?.reportId || heading.slice(0, 32);
 
-      // 1. Action bar: +1 Me Too, PNG Poster, BDO Call, BEUP RTI
       const bar = document.createElement("div");
       bar.className = "ku-sheet-bar";
+
+      // Credibility tier badge
+      const tierInfo = inferSheetTier(text);
+      const badge = document.createElement("span");
+      badge.className = "ku-tier-badge is-" + tierInfo.tier;
+      badge.title = tierInfo.reason;
+      badge.textContent = tierInfo.label;
+      bar.appendChild(badge);
 
       const set = loadMeToo();
       const meTooBtn = document.createElement("button");
@@ -239,21 +362,16 @@
     } finally {
       delete sheet.dataset.kuEnhancing;
     }
-
-    // 2. Do NOT auto-scrape arbitrary <img> tags inside #k-sheet into a fake Before/After slider.
-    // Representative portraits (e.g. /reps/*.webp, .k-rep-photo) live inside the sheet and were
-    // mistakenly paired with the report photo on unresolved issues. Genuine Before/After pairs
-    // are rendered natively by kasa.js beforeAfter(r.photo, r.claim.photo | r.resolvedPhoto).
   }
 
   function injectFab() {
     // kasa.html already has its own native bottom-right Report button (.k-map-report-btn).
-    // Do NOT inject a second overlapping FAB.
   }
 
   function init() {
     injectFab();
     enhanceListItems();
+    attachPiiGuards();
     const listBox = document.getElementById("k-list-items");
     if (listBox && window.MutationObserver) {
       new MutationObserver(enhanceListItems).observe(listBox, { childList: true, subtree: true });
@@ -268,7 +386,6 @@
         }
       }).observe(sheetModal, { attributes: true, attributeFilter: ["aria-hidden"], childList: true, subtree: true });
     }
-    // Loophole guard: if map canvas hasn't rendered after 6s, guide user to List view gracefully.
     setTimeout(() => {
       const m = document.getElementById("k-map");
       if (m && !m.querySelector("canvas")) {
@@ -280,7 +397,6 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 
-  // Global '/' shortcut to focus search (#k-place-search), 'Esc' to blur
   if (!window.__pkSlashShortcutBound) {
     window.__pkSlashShortcutBound = true;
     document.addEventListener("keydown", function (e) {
@@ -301,4 +417,4 @@
       }
     });
   }
-})();
+})(typeof globalThis !== "undefined" ? globalThis : window);
