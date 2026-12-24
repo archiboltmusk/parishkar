@@ -38,4 +38,15 @@ assert.equal(activeSeasonalAnchor(purulia, 7).id, 'monsoon-drainage');
 assert.equal(activeSeasonalAnchor(purulia, 10).id, 'puja-sanitation');
 assert.equal(activeSeasonalAnchor(purulia, 2), null);
 
+// Pack link propagator
+const { decoratePackLink } = ctx.KasaPacks;
+assert.equal(decoratePackLink('ward.html', 'purulia'), 'ward.html');
+assert.equal(decoratePackLink('ward.html', 'bengaluru'), 'ward.html?pack=bengaluru');
+assert.equal(decoratePackLink('ward.html#top', 'bengaluru'), 'ward.html?pack=bengaluru#top');
+assert.equal(decoratePackLink('kasa.html?view=list', 'bengaluru'), 'kasa.html?view=list&pack=bengaluru');
+assert.equal(decoratePackLink('kasa.html?pack=other', 'bengaluru'), 'kasa.html?pack=other');
+assert.equal(decoratePackLink('https://example.com/a.html', 'bengaluru'), 'https://example.com/a.html');
+assert.equal(decoratePackLink('tel:+9112345', 'bengaluru'), 'tel:+9112345');
+assert.equal(decoratePackLink('#section', 'bengaluru'), '#section');
+
 console.log('kasa-packs tests passed');

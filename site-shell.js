@@ -675,6 +675,31 @@
         topBtn.classList.toggle('is-visible', showTop);
       }
     }, { passive: true });
+    // Propagate active city pack (?pack=<slug>) across shared internal links
+    try {
+      var qm = String(window.location.search || '').match(/[?&]pack=([a-zA-Z0-9_-]+)/);
+      var activeSlug = '';
+      if (qm) {
+        activeSlug = qm[1].toLowerCase().replace(/_/g, '-');
+        if (/^[a-z0-9-]+$/.test(activeSlug)) {
+          if (activeSlug === 'purulia') localStorage.removeItem('pk_active_pack_v1');
+          else localStorage.setItem('pk_active_pack_v1', activeSlug);
+        }
+      } else {
+        activeSlug = String(localStorage.getItem('pk_active_pack_v1') || '');
+      }
+      if (activeSlug && activeSlug !== 'purulia' && /^[a-z0-9-]+$/.test(activeSlug)) {
+        document.querySelectorAll('a[href]').forEach(function (a) {
+          var raw = String(a.getAttribute('href') || '').trim();
+          if (!raw || /^(?:[a-z]+:|\/\/|#)/i.test(raw) || /[?&]pack=/i.test(raw)) return;
+          var hi = raw.indexOf('#');
+          var hash = hi >= 0 ? raw.slice(hi) : '';
+          var base = hi >= 0 ? raw.slice(0, hi) : raw;
+          if (!/\.html(?:\?|$)/i.test(base)) return;
+          a.setAttribute('href', base + (base.indexOf('?') >= 0 ? '&' : '?') + 'pack=' + encodeURIComponent(activeSlug) + hash);
+        });
+      }
+    } catch (_) {}
   }
 
   if (document.readyState === 'loading') {
