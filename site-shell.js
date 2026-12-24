@@ -28,7 +28,7 @@
       t_blueprint: 'Blueprint', t_how: 'Methodology', t_lifecycle: 'How It Works', t_faq: 'Help & FAQ', t_accessibility: 'Accessibility', t_rules: 'Rules', t_grievance: 'Grievance', t_privacy: 'Privacy', t_terms: 'Terms', t_changelog: 'Changelog',
       bc_home: 'Home',
       case_title: 'Still unresolved past the fix date?', case_sub: 'Take official next steps using this case record.',
-      grp_layers: 'Civic Layers', grp_about: 'About & Governance'
+      grp_layers: 'Civic Layers', grp_about: 'About & Governance', util_h: 'Share or verify this page', util_wa: 'WhatsApp', util_copy: 'Copy link', util_copied: 'Copied', util_print: 'Print', util_verify: 'Verify claims', util_fix: 'Report an error'
     },
     bn: {
       brand: 'পরিষ্কার',
@@ -49,7 +49,7 @@
       t_blueprint: 'পরিকল্পনা', t_how: 'পদ্ধতি', t_lifecycle: 'কীভাবে কাজ করে', t_faq: 'সহায়তা ও FAQ', t_accessibility: 'অ্যাক্সেসিবিলিটি', t_rules: 'নিয়মাবলি', t_grievance: 'অভিযোগ আধিকারিক', t_privacy: 'গোপনীয়তা', t_terms: 'শর্তাবলি', t_changelog: 'পরিবর্তন তালিকা',
       bc_home: 'হোম',
       case_title: 'নির্ধারিত তারিখের পরেও সমাধান হয়নি?', case_sub: 'এই নথি ব্যবহার করে পরবর্তী সরকারি পদক্ষেপ নিন।',
-      grp_layers: 'নাগরিক পরিষেবা', grp_about: 'পরিচিতি ও নিয়ম'
+      grp_layers: 'নাগরিক পরিষেবা', grp_about: 'পরিচিতি ও নিয়ম', util_h: 'এই পাতা শেয়ার বা যাচাই করুন', util_wa: 'WhatsApp', util_copy: 'লিঙ্ক কপি', util_copied: 'কপি হয়েছে', util_print: 'প্রিন্ট', util_verify: 'তথ্য যাচাই', util_fix: 'ভুল জানান'
     },
     hi: {
       brand: 'परिष्कार',
@@ -70,7 +70,7 @@
       t_blueprint: 'ब्लूप्रिंट', t_how: 'पद्धति', t_lifecycle: 'कैसे काम करता है', t_faq: 'सहायता और FAQ', t_accessibility: 'अभिगम्यता', t_rules: 'नियम', t_grievance: 'शिकायत अधिकारी', t_privacy: 'गोपनीयता', t_terms: 'शर्तें', t_changelog: 'बदलाव लॉग',
       bc_home: 'होम',
       case_title: 'तय तारीख के बाद भी समाधान नहीं हुआ?', case_sub: 'इस रिकॉर्ड के साथ अगला आधिकारिक कदम उठाएं।',
-      grp_layers: 'नागरिक सेवाएं', grp_about: 'परिचय और नियम'
+      grp_layers: 'नागरिक सेवाएं', grp_about: 'परिचय और नियम', util_h: 'इस पेज को शेयर या जांचें', util_wa: 'WhatsApp', util_copy: 'लिंक कॉपी', util_copied: 'कॉपी हुआ', util_print: 'प्रिंट', util_verify: 'दावे जांचें', util_fix: 'गलती बताएं'
     }
   };
 
@@ -531,6 +531,42 @@
         wrap.className = 'ps-table-wrap';
         tbl.parentNode.insertBefore(wrap, tbl);
         wrap.appendChild(tbl);
+      }
+    }
+
+    // Shared utility strip (Share, Copy link, Print, Verify claims, Report an error)
+    if (path !== 'index.html' && path !== 'admin.html' && path !== 'poster.html') {
+      var utilBar = document.createElement('section');
+      utilBar.className = 'ps-util-bar';
+      utilBar.setAttribute('aria-label', tr('util_h'));
+      var shareUrl = location.href.split('#')[0];
+      var waHref = 'https://wa.me/?text=' + encodeURIComponent((document.title || 'Parishkar') + ' — ' + shareUrl);
+      utilBar.innerHTML =
+        '<span class="ps-util-label" data-ps-i18n="util_h">' + tr('util_h') + '</span>' +
+        '<div class="ps-util-actions">' +
+          '<a class="ps-util-btn" href="' + waHref + '" target="_blank" rel="noopener noreferrer" data-ps-i18n="util_wa">' + tr('util_wa') + '</a>' +
+          '<button type="button" class="ps-util-btn" id="psUtilCopy" data-ps-i18n="util_copy">' + tr('util_copy') + '</button>' +
+          '<button type="button" class="ps-util-btn" id="psUtilPrint" data-ps-i18n="util_print">' + tr('util_print') + '</button>' +
+          '<a class="ps-util-btn" href="verify.html" data-ps-i18n="util_verify">' + tr('util_verify') + '</a>' +
+          '<a class="ps-util-btn" href="grievance.html" data-ps-i18n="util_fix">' + tr('util_fix') + '</a>' +
+        '</div>';
+      var host = document.querySelector('main') || document.body;
+      host.appendChild(utilBar);
+      var copyBtn = document.getElementById('psUtilCopy');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var done = function () {
+            copyBtn.textContent = tr('util_copied');
+            setTimeout(function () { copyBtn.textContent = tr('util_copy'); }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(done).catch(function () {});
+          }
+        });
+      }
+      var printBtn = document.getElementById('psUtilPrint');
+      if (printBtn) {
+        printBtn.addEventListener('click', function () { window.print(); });
       }
     }
 
