@@ -165,4 +165,50 @@
     $(id).addEventListener('input', () => render(true));
   });
   render(true);
+
+  // National Pattern & Disclosure Gap Index (evidence-only, SHA-verified snapshot)
+  fetch('data/national-risk-index.json')
+    .then(r => r.ok ? r.json() : null)
+    .then(idx => {
+      if (!idx || !Array.isArray(idx.states) || !idx.states.length) return;
+      const sec = $('au-risk-index');
+      const body = $('au-risk-body');
+      const meta = $('au-risk-meta');
+      const note = $('au-risk-note');
+      if (!sec || !body) return;
+
+      const day = String(idx.generated_at || '').slice(0, 10);
+      const rs = idx.radar_snapshot || {};
+      if (meta) {
+        meta.textContent = `${idx.state_count} states/UTs · radar screened ${rs.total_screened || 0} (${rs.high_risk_count || 0} high-risk) · ${day}`;
+      }
+      if (note) {
+        const w = (idx.formula && idx.formula.weights) || {};
+        note.textContent = `${idx.safety_note || ''} Formula: ${Math.round((w.asset_jump_100pct || 0) * 100)}% asset jump ≥100% + ${Math.round((w.serious_criminal_cases || 0) * 100)}% serious cases + ${Math.round((w.disclosure_gap_ratio || 0) * 100)}% disclosure gap ratio.`;
+      }
+
+      body.innerHTML = idx.states.slice(0, 8).map(s => {
+        const gaps = Array.isArray(s.missing_disclosure_fields) && s.missing_disclosure_fields.length
+          ? s.missing_disclosure_fields.map(g => g.replace(/_covered$/, '').replace(/_/g, ' ')).join(', ')
+          : 'Complete';
+        const scoreColor = s.risk_score >= 30 ? 'color:var(--pk-accent,#dc2626);font-weight:700;' : 'font-weight:600;';
+        return `<tr style="border-bottom:1px solid rgba(128,128,128,0.16);">
+          <td style="padding:6px 8px;"><a href="#au-screener" data-risk-st="${esc(s.slug)}" style="font-weight:600;text-decoration:underline;color:inherit;">${esc(s.name)}</a></td>
+          <td style="padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums;${scoreColor}">${s.risk_score.toFixed(1)}</td>
+          <td style="padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums;">${s.jump100_rate_pct}%</td>
+          <td style="padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums;">${s.serious_cases_rate_pct}%</td>
+          <td style="padding:6px 8px;font-size:0.78rem;opacity:0.85;">${esc(gaps)}</td>
+        </tr>`;
+      }).join('');
+
+      body.addEventListener('click', e => {
+        const a = e.target.closest('a[data-risk-st]');
+        if (!a || !$('au-state')) return;
+        $('au-state').value = a.dataset.riskSt;
+        render(true);
+      });
+
+      sec.hidden = false;
+    })
+    .catch(() => {});
 })();

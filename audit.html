@@ -93,6 +93,28 @@
     <div class="au-tile"><div class="au-tile-n is-warn" id="au-t-ser">—</div><div class="au-tile-l">Serious Cases (ADR)</div><div class="au-tile-s" id="au-t-ser-s">Flagged on MyNeta / ADR</div></div>
   </div>
 
+  <section class="au-card" id="au-risk-index" hidden aria-labelledby="au-risk-title">
+    <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;">
+      <h2 id="au-risk-title" style="margin:0;">National Pattern &amp; Disclosure Gap Index</h2>
+      <span id="au-risk-meta" style="font-size:0.78rem;opacity:0.78;"></span>
+    </div>
+    <p id="au-risk-note" style="margin:0 0 12px;font-size:0.84rem;line-height:1.45;opacity:0.88;"></p>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+        <thead>
+          <tr style="border-bottom:1px solid rgba(128,128,128,0.28);text-align:left;">
+            <th style="padding:6px 8px;">State / UT</th>
+            <th style="padding:6px 8px;text-align:right;">Pattern Score</th>
+            <th style="padding:6px 8px;text-align:right;">Asset Jump ≥100%</th>
+            <th style="padding:6px 8px;text-align:right;">Serious Cases</th>
+            <th style="padding:6px 8px;">Missing Disclosures</th>
+          </tr>
+        </thead>
+        <tbody id="au-risk-body"></tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="au-card" id="au-screener">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;">
       <h2>Affidavit Anomaly Screener</h2>
