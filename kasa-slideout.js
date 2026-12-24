@@ -34,7 +34,11 @@
     "promises.html": { title: "Promises tracker", mode: "wide" },
     "works.html": { title: "Public works", mode: "wide" },
     "record.html": { title: "The record", mode: "wide" },
-    "districts.html": { title: "Districts", mode: "wide" }
+    "districts.html": { title: "Districts", mode: "wide" },
+    "changelog.html": { title: "What's new", mode: "narrow" },
+    "verify.html": { title: "Verify before you share", mode: "narrow" },
+    "bengaluru.html": { title: "Namma Kasa — Bengaluru", mode: "wide" },
+    "municipality.html": { title: "Who runs the municipality", mode: "wide" }
   };
 
   var drawer = null;
