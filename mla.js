@@ -470,6 +470,30 @@
         mp: p.mp || ''
       }));
 
+    if (!acs.length){
+      const stMeta = (idxData && idxData.states && idxData.states[slug]) || {};
+      const execRow = execData ? [].concat(execData.states || [], execData.union_territories || []).find(x => x.slug === slug) : null;
+      const note = stMeta.note || 'Assembly constituency boundaries for this state/UT are being updated following delimitation.';
+      body.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.35rem;">
+          <h1 class="mp-name" style="margin:0;">${esc(stateName)} MLAs</h1>
+          ${stateSelectHtml(stateList, slug)}
+        </div>
+        <p class="mp-sub" style="margin-top:0;">
+          ${execRow && execRow.cm ? `CM: <b>${esc(execRow.cm)}</b> (${esc(execRow.cm_party || '')}) · ` : ''}${execRow && execRow.governor ? `${esc(execRow.head_title || 'Governor')}: <b>${esc(execRow.governor)}</b>` : ''}
+        </p>
+        <div class="mla-empty" style="text-align:left;margin-top:.8rem;">
+          <div style="font-weight:700;color:var(--text-main);margin-bottom:.35rem;">Constituency list pending delimitation update</div>
+          <div style="margin-bottom:.85rem;">${esc(note)}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.55rem;">
+            <a class="mp-btn" href="mp.html?state=${encodeURIComponent(slug)}">View ${esc(stateName)} Lok Sabha MPs →</a>
+            ${stMeta.mla_list ? `<a class="mp-btn mp-btn-sec" href="${esc(stMeta.mla_list)}" target="_blank" rel="noopener">Official MLA list ↗</a>` : ''}
+          </div>
+        </div>`;
+      bindStateSwitch();
+      return;
+    }
+
     const sitting = acs.filter(a => a.mla).length;
     const vacant = acs.length - sitting;
     const parties = [...new Set(acs.map(a => a.party).filter(Boolean))].sort();
@@ -633,9 +657,9 @@
       $('mla-all-grid').innerHTML = shown.map(r => {
         const display = r.m || 'Vacant';
         const ini = esc(r.m ? initials(r.m) : '—');
-        const mpLink = r.mp && r.pc
-          ? `<a href="mp.html?state=${encodeURIComponent(r.s)}&amp;seat=${encodeURIComponent(slugify(r.pc))}" style="color:var(--accent);text-decoration:none;font-weight:600;">MP: ${esc(r.mp)}</a>`
-          : (r.pc ? `<span>PC: ${esc(r.pc)}</span>` : '');
+        const mpLink = r.mp && r.pcs
+          ? `<a href="mp.html?state=${encodeURIComponent(r.s)}&amp;seat=${encodeURIComponent(r.pcs)}" style="color:var(--accent);text-decoration:none;font-weight:600;">MP: ${esc(r.mp)}</a>`
+          : (r.mp ? `<span>MP: ${esc(r.mp)}</span>` : (r.pc ? `<span>PC: ${esc(r.pc)}</span>` : ''));
         const inner = `<div class="mla-card-av" aria-hidden="true">${ini}</div>
           <div style="min-width:0;">
             <div class="mla-card-n">${esc(display)}</div>
