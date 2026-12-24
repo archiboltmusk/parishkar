@@ -34,6 +34,7 @@
     selectedWard: null,
     boroughFilter: 'ALL',
     partyFilter: 'ALL',
+    acFilter: 'ALL',
     query: '',
     map: null,
     popup: null,
@@ -214,7 +215,10 @@
 
     const bChips = document.getElementById('kl-borough-chips');
     bChips.innerHTML = `<button type="button" class="kl-chip" data-borough="ALL" aria-pressed="${state.boroughFilter === 'ALL'}">All Boroughs</button>` +
-      BOROUGH_ORDER.map(b => `<button type="button" class="kl-chip" data-borough="${esc(b)}" aria-pressed="${state.boroughFilter === b}">Br ${esc(b)}</button>`).join('');
+      BOROUGH_ORDER.map(b => {
+        const cnt = vals.filter(w => w.borough === b).length;
+        return `<button type="button" class="kl-chip" data-borough="${esc(b)}" aria-pressed="${state.boroughFilter === b}">Br ${esc(b)} (${cnt})</button>`;
+      }).join('');
     bChips.querySelectorAll('[data-borough]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.boroughFilter = btn.dataset.borough;
@@ -273,8 +277,10 @@
     if (br?.email) links.push(`<a href="mailto:${esc(br.email)}?subject=${encodeURIComponent('Civic grievance / RTI — KMC Ward ' + wNum)}">Email SPIO</a>`);
     links.push(`<a href="${esc(buildRtiUrl(wNum, w))}">Draft RTI →</a>`);
     links.push(`<button type="button" class="kl-copy-btn" id="kl-copy-ward">Copy link</button>`);
+    links.push(`<button type="button" id="kl-print-ward">Print</button>`);
     acts.innerHTML = links.join('');
     document.getElementById('kl-copy-ward')?.addEventListener('click', e => copyWardLink(wNum, e.currentTarget));
+    document.getElementById('kl-print-ward')?.addEventListener('click', () => window.print());
     document.querySelectorAll('.kl-ward-card').forEach(el => {
       el.classList.toggle('is-selected', Number(el.dataset.ward) === Number(wNum));
     });
@@ -299,6 +305,7 @@
       const w = state.wards[String(n)];
       if (state.boroughFilter !== 'ALL' && w.borough !== state.boroughFilter) return false;
       if (state.partyFilter !== 'ALL' && (w.party || 'Unknown') !== state.partyFilter) return false;
+      if (state.acFilter !== 'ALL' && String(state.wardAc?.get(n)?.acNum || '') !== state.acFilter) return false;
       if (!q) return true;
       const br = state.boroughs[w.borough];
       return String(n) === numQ
@@ -631,8 +638,86 @@
     }
   }
 
+  function renderAcChips(){
+    const el = document.getElementById('kl-ac-chips');
+    if (!el || !state.wardAc || !state.wardAc.size) return;
+    const seen = new Map();
+    for (const info of state.wardAc.values()){
+      if (!info?.acNum) continue;
+      const cur = seen.get(info.acNum) || { name: info.acInfo?.name || ('AC ' + info.acNum), count: 0 };
+      cur.count++;
+      seen.set(info.acNum, cur);
+    }
+    const sorted = [...seen.entries()].sort((a, b) => Number(a[0]) - Number(b[0]));
+    el.innerHTML = `<button type="button" class="kl-chip" data-ac="ALL" aria-pressed="${state.acFilter === 'ALL'}">All ACs</button>` +
+      sorted.map(([num, meta]) => `<button type="button" class="kl-chip" data-ac="${esc(num)}" aria-pressed="${state.acFilter === num}">AC ${esc(num)} ${esc(meta.name)} (${meta.count})</button>`).join('');
+    el.querySelectorAll('[data-ac]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.acFilter = btn.dataset.ac;
+        el.querySelectorAll('[data-ac]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderWardGrid();
+      });
+    });
+  }
+
+  function csvCell(v){
+    let s = String(v == null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function exportWardsCsv(){
+    const q = state.query.trim().toLowerCase();
+    const numQ = q.replace(/^ward\s*/, '');
+    const nums = Object.keys(state.wards).map(Number).sort((a, b) => a - b).filter(n => {
+      const w = state.wards[String(n)];
+      if (state.boroughFilter !== 'ALL' && w.borough !== state.boroughFilter) return false;
+      if (state.partyFilter !== 'ALL' && (w.party || 'Unknown') !== state.partyFilter) return false;
+      if (state.acFilter !== 'ALL' && String(state.wardAc?.get(n)?.acNum || '') !== state.acFilter) return false;
+      if (!q) return true;
+      const br = state.boroughs[w.borough];
+      return String(n) === numQ || String(n).includes(numQ)
+        || (w.councillor || '').toLowerCase().includes(q)
+        || (w.party || '').toLowerCase().includes(q)
+        || (w.borough || '').toLowerCase() === q
+        || ('borough ' + (w.borough || '')).toLowerCase().includes(q)
+        || (br?.name || '').toLowerCase().includes(q)
+        || (br?.office || '').toLowerCase().includes(q);
+    });
+    const header = ['Ward', 'Borough', 'Councillor', 'Party', 'AC', 'PC', 'SPIO Name', 'SPIO Phone', 'SPIO Email', 'Borough Office'];
+    const lines = [header.map(csvCell).join(',')];
+    for (const n of nums){
+      const w = state.wards[String(n)];
+      const br = state.boroughs[w.borough] || {};
+      const ac = state.wardAc?.get(n);
+      lines.push([
+        n, w.borough || '', w.councillor || '', w.party || '',
+        ac?.acInfo ? `AC ${ac.acNum} ${ac.acInfo.name}` : '',
+        ac?.pcInfo ? `PC ${ac.pcNum} ${ac.pcInfo.name}` : '',
+        br.name || '', br.phone || '', br.email || '', br.office || ''
+      ].map(csvCell).join(','));
+    }
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `kolkata-kmc-wards-${nums.length}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   async function boot(){
     const searchEl = document.getElementById('kl-ward-q');
+    document.getElementById('kl-export-csv')?.addEventListener('click', exportWardsCsv);
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA'){
+        e.preventDefault(); searchEl?.focus();
+      } else if (e.key === 'Escape' && document.activeElement === searchEl && searchEl.value){
+        searchEl.value = ''; state.query = ''; renderWardGrid();
+      }
+    });
     searchEl?.addEventListener('input', e => {
       state.query = e.target.value;
       renderWardGrid();
@@ -679,6 +764,7 @@
       }
       if (acGeo.status === 'fulfilled' && wl.status === 'fulfilled'){
         mapWardsToAc(acGeo.value, wl.value);
+        renderAcChips();
       }
       renderWardGrid();
     }

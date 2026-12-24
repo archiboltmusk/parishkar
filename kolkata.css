@@ -647,3 +647,25 @@
   border-color: var(--accent, #dc2626);
   color: var(--accent, #dc2626);
 }
+
+.kl-csv-btn{
+  padding: .48rem .85rem;
+  border-radius: 12px;
+  border: 1px solid var(--line, #cbd5e1);
+  background: var(--surface, #fff);
+  color: var(--ink, #0f172a);
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kl-csv-btn:hover{
+  border-color: var(--accent, #dc2626);
+  color: var(--accent, #dc2626);
+}
+@media print{
+  .kl-jump, .kl-cta-row, .kl-lang-toggle, .kl-map-shell, .kl-search-row, .kl-chips, .kl-footer, .kl-ins-actions{
+    display: none !important;
+  }
+  .kl-box{ break-inside: avoid; border-color: #cbd5e1; }
+  body{ background: #fff !important; color: #000 !important; }
+}

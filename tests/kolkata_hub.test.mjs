@@ -46,4 +46,11 @@ assert.ok(js.includes('function applyHashWard('), 'Missing #ward=N deep-link han
 assert.ok(js.includes('function copyWardLink('), 'Missing shareable ward link copy helper in kolkata.js');
 assert.ok(js.includes("(br?.office || '').toLowerCase().includes(q)"), 'Search should match Borough office address & PIN');
 
+
+assert.ok(html.includes('id="kl-export-csv"'), 'Missing Export CSV button in kolkata.html');
+assert.ok(html.includes('id="kl-ac-chips"'), 'Missing AC filter chips container in kolkata.html');
+assert.ok(js.includes('function exportWardsCsv('), 'Missing CSV export helper in kolkata.js');
+assert.ok(js.includes('function renderAcChips('), 'Missing AC filter chip renderer in kolkata.js');
+assert.ok(css.includes('@media print'), 'Missing print stylesheet in kolkata.css');
+
 console.log('kolkata-hub tests passed');
