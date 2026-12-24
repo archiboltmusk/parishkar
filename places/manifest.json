@@ -2,9 +2,9 @@
   "schema": "parishkar-open-data-manifest/v1",
   "license": "CC BY 4.0",
   "generated": "2026-12-24",
-  "datasetCount": 67,
-  "totalRecords": 15178,
-  "totalBytes": 20107993,
+  "datasetCount": 68,
+  "totalRecords": 15580,
+  "totalBytes": 20263408,
   "datasets": [
     {
       "name": "bengaluru_gba_2025.json",
@@ -50,8 +50,8 @@
       "name": "in/source_coverage.json",
       "url": "places/in/source_coverage.json",
       "records": 36,
-      "bytes": 14875,
-      "sha256": "7ea4fb770934fccdcf314d17beeeaa8eb8c3af8aa8144a37ed7d0d40384b0451",
+      "bytes": 14873,
+      "sha256": "6406190e448eb1adbdd95b29aadbcfd3465b2d7e35c6bf598550955dd14a032c",
       "updated": "2026-12-24"
     },
     {
@@ -108,6 +108,14 @@
       "records": 287,
       "bytes": 116758,
       "sha256": "8cadbf8a5e83ac8b544708756aab6f93d2afb32cdc556a87b2fcbe31d0482bde",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "mla/uttar-pradesh.json",
+      "url": "places/mla/uttar-pradesh.json",
+      "records": 402,
+      "bytes": 155417,
+      "sha256": "051c6a1f63f2929a6752040ec1f95d078341e0dcd9993c9785a7184f0fcec8d8",
       "updated": "2026-12-24"
     },
     {

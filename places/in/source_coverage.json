@@ -9,7 +9,7 @@
     "affidavit_covered": 483,
     "itemized_works": 106779,
     "mla_seats": 3866,
-    "mla_full_dossier_states": 2,
+    "mla_full_dossier_states": 3,
     "union_ministers": 67,
     "former_ministers_2026": 5,
     "total_officials": 4737
@@ -571,7 +571,7 @@
       "affidavit_covered": 70,
       "itemized_works": 20153,
       "mla_seats": 402,
-      "mla_tier": "roster",
+      "mla_tier": "full",
       "officials_count": 488,
       "checked": "2026-10-15"
     },
