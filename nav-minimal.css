@@ -8,8 +8,8 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-  background: var(--ink);
-  border-top: 1px solid var(--border);
+  background: var(--pk-surface, var(--ink));
+  border-top: 1px solid var(--pk-border, var(--border));
   font-family: var(--serif);
   box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
 }
@@ -19,11 +19,11 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   padding: 6px 2px;
   border: 0;
   background: transparent;
-  color: var(--text-md);
+  color: var(--pk-text, var(--text-md));
   text-decoration: none;
   font-family: var(--serif);
   font-size: 11px;
@@ -38,17 +38,44 @@
 
 .pk-tab[aria-current="page"],
 .pk-tab.is-active {
-  color: var(--amber);
+  color: var(--pk-accent, var(--amber));
 }
 
 .pk-tab-report {
-  color: var(--amber);
+  color: var(--pk-accent, var(--amber));
   font-weight: 700;
 }
 
 .pk-tab-icon {
-  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
   line-height: 1;
+}
+
+.pk-tab-icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+/* Subtle horizontal group divider inside the desktop left rail */
+.k-rail-sep {
+  display: block;
+  width: 24px;
+  height: 1px;
+  margin: 4px auto;
+  background: var(--pk-border, var(--border));
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .k-rail-sep {
+    display: none;
+  }
 }
 
 /* Keep mobile map controls and page footer clear of the fixed tab bar */
