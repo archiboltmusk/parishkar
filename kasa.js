@@ -1439,6 +1439,9 @@ function boostRoadLabels(map){
     for (const lyr of (map.getStyle()?.layers || [])){
       if (lyr.type === 'symbol' && lyr.id !== 'in-states-label' && /(^|[-_])state([-_]|$)|place[_-]state|label[_-]state/i.test(lyr.id)){
         try { map.setLayoutProperty(lyr.id, 'visibility', 'none'); } catch {}
+      } else if (lyr.type === 'symbol' && /country|continent/i.test(lyr.id)){
+        try { map.setPaintProperty(lyr.id, 'text-opacity', daylightMap ? 0.45 : 0.4); } catch {}
+        try { map.setLayoutProperty(lyr.id, 'text-padding', 24); } catch {}
       } else if (lyr.type === 'symbol' && /place|label_other|label_village|label_town|hamlet|suburb/i.test(lyr.id)){
         try { map.setLayoutProperty(lyr.id, 'text-padding', 36); } catch {}
         try { map.setLayoutProperty(lyr.id, 'text-allow-overlap', false); } catch {}
@@ -1773,7 +1776,7 @@ async function addDistrictLayers(){
   // Every district's blocks from the first screen, drawn and named like Purulia's (coarse file;
   // each district's detailed outlines take over from zoom 8).
   mainMap.addSource('wb-blocks', { type: 'geojson', data: 'places/wb_blocks.geojson' });
-  mainMap.addLayer({ id: 'wb-blocks-line', type: 'line', source: 'wb-blocks', maxzoom: WB_LOCAL_ZOOM,
+  mainMap.addLayer({ id: 'wb-blocks-line', type: 'line', source: 'wb-blocks', minzoom: 7, maxzoom: WB_LOCAL_ZOOM,
     paint: { 'line-color': daylightMap ? '#a16207' : '#facc15', 'line-opacity': .35, 'line-width': 1, 'line-dasharray': [3, 2] } }, 'clusters');
   mainMap.addLayer({ id: 'wb-blocks-label', type: 'symbol', source: 'wb-blocks', minzoom: WB_LOCAL_ZOOM, maxzoom: 12,
     layout: { 'text-field': ['get', 'block'], 'text-size': 11, 'text-font': ['Noto Sans Regular'] },
@@ -1831,7 +1834,7 @@ async function addIndiaLayers(){
   mainMap.addLayer({ id: 'in-states-line', type: 'line', source: 'in-states',
     paint: { 'line-color': '#e8d9b8', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 3.5, .5, 8, .3], 'line-width': 1.3 } }, 'clusters');
   mainMap.addLayer({ id: 'in-states-label', type: 'symbol', source: 'in-states', minzoom: 3.5, maxzoom: 6.5,
-    layout: { 'text-field': ['get', 'state'], 'text-size': 12.5, 'text-font': ['Noto Sans Bold'], 'text-letter-spacing': .14, 'text-transform': 'uppercase', 'text-padding': 14, 'text-allow-overlap': false, 'text-optional': true, 'symbol-avoid-edges': true },
+    layout: { 'text-field': ['get', 'state'], 'text-size': ['interpolate', ['linear'], ['zoom'], 3.5, 9.5, 5.5, 11.5], 'text-font': ['Noto Sans Bold'], 'text-letter-spacing': .06, 'text-transform': 'uppercase', 'text-padding': 4, 'text-allow-overlap': false, 'symbol-avoid-edges': true },
     paint: { 'text-color': TXT_STATE, 'text-opacity': 1, 'text-halo-color': HALO, 'text-halo-width': 2 } }, 'clusters');
   mainMap.on('moveend', loadIndiaInView);
   mainMap.on('moveend', loadWardsInView);
@@ -1956,10 +1959,27 @@ function indiaMp(info, district){
 }
 
 function slugOf(s){ return String(s || '').normalize('NFKD').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+let inExecPromise = null, inExecCache = null;
+function loadInExecutives(){
+  return inExecPromise || (inExecPromise = getJson('places/in_executives.json').then(j => (inExecCache = j)));
+}
+function findInExecutive(slug, name){
+  if (!inExecCache) return null;
+  const all = [...(inExecCache.states || []), ...(inExecCache.union_territories || [])];
+  const ns = slugOf(slug), nn = slugOf(name);
+  return all.find(x => x.slug === slug || x.slug === ns || slugOf(x.name) === nn || (nn.startsWith('delhi') && x.slug === 'delhi')) || null;
+}
+function renderInExecutiveRows(exec, row){
+  if (!exec) return '';
+  let out = '';
+  if (exec.cm) out += row('Chief Minister', esc(exec.cm), exec.cm_party || '');
+  if (exec.governor) out += row(exec.head_title || 'Governor', esc(exec.governor), '');
+  return out;
+}
 function renderIndiaCard(el){
   const a = state.area, { india: I, state: S, district, ac, town, ward } = a.areas, f = areaFeature();
   const atTown = town && ['town', 'ward'].includes(a.level);
-  const sname = S.properties.state, P = ac?.properties || {};
+  const sname = S.properties.state, sslug = S.properties.slug || slugOf(sname), P = ac?.properties || {};
   const crumb = (lvl, g) => g ? `<button type="button" class="k-area-crumb${lvl === a.level ? ' on' : ''}" data-area-level="${lvl}">${esc(areaName(g))}</button>` : '';
   const row = (role, who, extra) => `<div class="k-area-row"><span class="k-area-role">${esc(role)}</span><span class="k-area-who">${who}</span>${extra ? `<span class="k-area-extra">${esc(extra)}</span>` : ''}</div>`;
   const none = `<span class="k-area-none">${esc(t('in_unmatched'))}</span>`;
@@ -1971,11 +1991,14 @@ function renderIndiaCard(el){
             : a.level === 'district' ? t('in_district_sub', { s: sname }) : t('in_state_sub');
   const mp = !I.seats && indiaMp(I, district);
   const wg = town && inWardGeo[town.properties.ulb];   // a city file swapped in for the SBM upload names its own source
+  const execHtml = a.level === 'state' ? renderInExecutiveRows(findInExecutive(sslug, sname), row) : '';
   let reps = '';
+  const recordLinks = [];
   if (ac){
+    if (a.level === 'state') reps += `<div class="k-area-role" style="margin:6px 0 2px;opacity:.75">Selected seat · ${esc(P.name || '')}</div>`;
     reps += row(t('ar_mla', { c: P.name }), P.mla ? esc(P.mla) : P.mla_vacant ? esc(t('in_vacant')) : none, P.mla_party);
     reps += row(t('ar_mp', { c: P.pc }), P.mp ? esc(P.mp) : P.mp_vacant ? esc(t('in_vacant')) : none, P.mp ? t('ar_elected', { p: P.mp_party, y: 2024 }) : '');
-    if (P.mp && S.properties.slug) reps += row('', link(`mp.html?state=${S.properties.slug}&seat=${slugOf(P.pc)}`, t('ar_mp_record')));
+    if (P.mp && sslug) recordLinks.push(link(`mp.html?state=${encodeURIComponent(sslug)}&seat=${encodeURIComponent(slugOf(P.pc))}`, t('ar_mp_record')));
   } else {
     if (I.note) reps += row(t('in_mlas'), `<span class="k-area-none">${esc(t('in_seat_old'))}</span> ${link(I.mla_list, t('in_mla_list', { s: sname }))}`);
     else if (!I.seats && !I.mla_list) reps += row(t('in_mlas'), `<span class="k-area-none">${esc(t('in_no_assembly'))}</span>`);
@@ -1983,16 +2006,20 @@ function renderIndiaCard(el){
     if (mp) reps += row(t('ar_mp', { c: mp.name }), mp.person ? esc(mp.person) : esc(t('in_vacant')), mp.person ? t('ar_elected', { p: mp.party, y: 2024 }) : '');
     else if (!I.seats) reps += row(t('in_mps', { n: I.mps }), link(inIndexCache?.sources.mp || '', t('in_mp_list', { s: sname })));
   }
+  if (sslug && (I.seats || I.mla_list || ac)) recordLinks.push(link(`mla.html?state=${encodeURIComponent(sslug)}`, "MLA's record →"));
+  recordLinks.push(link(`promises.html?state=${encodeURIComponent(sname)}`, 'Promises →'));
+  if (recordLinks.length) reps += `<div class="k-area-row" style="display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:4px">${recordLinks.join('')}</div>`;
   el.innerHTML = `
     <button type="button" class="k-ward-close" data-area-close aria-label="${esc(t('sheet_close'))}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <div class="k-area-crumbs">${[crumb('state', S), crumb('district', district), crumb('town', town), crumb('ward', ward), crumb('ac', ac)].filter(Boolean).join('<span aria-hidden="true">›</span>')}</div>
     <div class="k-ward-title">${esc(areaName(f))}</div>
     <div class="k-ward-sub">${esc(sub)}</div>
     <div class="k-area-leaders">
+      ${a.level === 'state' ? `<div data-in-exec-slot>${execHtml}</div>` : ''}
       ${reps}
     </div>
     <div class="k-ward-actions">
-      <button type="button" class="k-ward-filter" data-area-share>${esc(t('ar_share'))}</button>
+      <button type="button" class="k-ward-filter" data-area-share style="border-radius:999px">${esc(t('ar_share'))}</button>
     </div>
     <details class="k-area-more">
       <summary>${esc(t('ar_more'))}</summary>
@@ -2007,6 +2034,13 @@ function renderIndiaCard(el){
       <div class="k-ward-note">${esc(t('ar_note'))} ${link(inIndexCache?.sources.boundaries || '', t('in_src_bounds'))}${town ? ' · ' + link(wg?.source || inTownsSrc, t(wg?.source ? 'in_src_wards_city' : 'in_src_wards')) : ''}${I.mla_list ? ' · ' + link(I.mla_list, t('in_src_mla')) : ''} · ${link(inIndexCache?.sources.mp || '', t('in_src_mp'))}
         · <a href="#" data-source-fix data-what="${esc(t('ar_fix_what', { place: areaName(f) }))}">${esc(t('ar_fix_data'))}</a></div>
     </details>`;
+  if (a.level === 'state' && !inExecCache){
+    loadInExecutives().then(() => {
+      const slot = el.querySelector('[data-in-exec-slot]');
+      if (!slot || !slot.isConnected) return;
+      slot.innerHTML = renderInExecutiveRows(findInExecutive(sslug, sname), row);
+    });
+  }
 }
 
 async function loadLocalInView(){
@@ -3242,7 +3276,7 @@ function syncRailPlace(){
   const isPurulia = !cur || cur === 'purulia' || cur === 'district:purulia';
   document.querySelectorAll('.k-nav-links [data-side="leaderboard"], .k-nav-links a[href="ward.html"]').forEach(el => {
     el.classList.toggle('is-place-dim', !isPurulia);
-    el.setAttribute('data-place-badge', isPurulia ? '' : 'PRL');
+    el.setAttribute('data-place-badge', '');
     el.title = isPurulia ? 'Ward Leaderboard' : 'Ward Leaderboard (Purulia data)';
   });
 }
@@ -3252,8 +3286,14 @@ function updateStats(){
   const open = all.filter(isUnresolved).length;
   const verified = all.filter(r => r.status === 'resolved' && r.resolution !== 'legacy_unverified').length;
   const fake = all.reduce((n, r) => n + r.rejectedClaims, 0);
-  countUp('k-pill-active', open);
-  countUp('k-pill-total', all.length);
+  const allMap = primaries();
+  const showAll = all.length === 0 && allMap.length > 0;
+  const pillAll = showAll ? allMap : all;
+  const pillOpen = showAll ? allMap.filter(isUnresolved).length : open;
+  countUp('k-pill-active', pillOpen);
+  countUp('k-pill-total', pillAll.length);
+  const pillEl = document.querySelector('.k-map-pill');
+  if (pillEl) pillEl.title = showAll ? 'Showing all reports on the map (none filed in the selected area yet)' : '';
   setText('k-stat-total', all.length);
   setText('k-stat-open', open);
   setText('k-stat-resolved', verified);
