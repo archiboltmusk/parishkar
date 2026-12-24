@@ -88,7 +88,7 @@
 
   function applyI18n() {
     document.documentElement.lang = lang;
-    $("langLabel").textContent = lang === "en" ? "বাংলা" : "English";
+    if ($("langLabel")) $("langLabel").textContent = lang === "en" ? "বাংলা" : "English";
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const v = t(el.getAttribute("data-i18n"));
       if (v.includes("<")) el.innerHTML = v;
@@ -270,12 +270,12 @@
   }
 
   // Controls
-  $("langToggle").addEventListener("click", () => {
+  if ($("langToggle")) $("langToggle").addEventListener("click", () => {
     lang = lang === "en" ? "bn" : "en";
     localStorage.setItem("jago_lang", lang);
     renderAll();
   });
-  $("themeToggle").addEventListener("click", () => {
+  if ($("themeToggle")) $("themeToggle").addEventListener("click", () => {
     const root = document.documentElement;
     const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
     root.setAttribute("data-theme", next);
@@ -292,7 +292,7 @@
     $("hfDate").value = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
     $("hostDialog").showModal();
   };
-  $("openHostBtn").addEventListener("click", openHost);
+  if ($("openHostBtn")) $("openHostBtn").addEventListener("click", openHost);
   $("heroHostBtn").addEventListener("click", openHost);
   $("closeHost").addEventListener("click", () => $("hostDialog").close());
   $("hostDialog").addEventListener("click", (e) => { if (e.target === $("hostDialog")) $("hostDialog").close(); });

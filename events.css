@@ -107,7 +107,7 @@ button, input, select, textarea { font: inherit; }
 .ev-cta-btn:hover { transform: translateY(-1px); }
 
 /* Hero */
-.ev-hero { padding: clamp(3.2rem, 8vw, 5.8rem) 0 clamp(2.2rem, 5vw, 3.6rem); }
+.ev-hero { padding: clamp(2rem, 4.5vw, 3.2rem) 0 clamp(2rem, 4vw, 3rem); }
 .ev-live-badge {
   display: inline-flex; align-items: center; gap: 0.52rem;
   padding: 0.34rem 0.78rem; border-radius: 999px;
