@@ -146,8 +146,12 @@ def load_service_csv(csv_path, service, latest_postings=None, source_label=""):
     with open(csv_path, encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
         for r in reader:
+            # When DoPT on_current_list exists, strictly keep only currently serving officers.
+            ocl = clean(r.get("on_current_list")).lower()
+            if "on_current_list" in r and ocl not in ("true", "1", "yes"):
+                continue
             status = clean(r.get("status") or r.get("serving_status")).lower()
-            if status in ("retired", "superannuated", "deceased", "resigned"):
+            if status in ("retired", "superannuated", "deceased", "resigned", "n.a."):
                 continue
             name = clean(r.get("name") or r.get("officer_name"))
             if not name:
@@ -156,17 +160,19 @@ def load_service_csv(csv_path, service, latest_postings=None, source_label=""):
             cadre = clean(r.get("cadre")).upper()
             state = CADRE_TO_STATE.get(cadre, clean(r.get("state")) or cadre or "India")
             batch = clean(r.get("allotment_year") or r.get("batch"))
-            desig = clean(r.get("designation") or r.get("present_post") or r.get("post"))
-            posting = clean(r.get("place_of_posting") or r.get("posting") or r.get("location"))
-            org = clean(r.get("office") or r.get("organisation") or r.get("department"))
-            since = clean(r.get("posting_date") or r.get("since"))
+            desig = clean(r.get("posting_designation") or r.get("designation") or r.get("present_post") or r.get("post"))
+            posting_place = clean(r.get("posting_place") or r.get("place_of_posting") or r.get("location"))
+            posting_full = clean(r.get("posting"))
+            posting = posting_place or posting_full
+            org = posting_full if (posting_place and posting_full and posting_full != posting_place) else clean(r.get("office") or r.get("organisation") or r.get("department"))
+            since = clean(r.get("posting_since") or r.get("posting_date") or r.get("since"))
             if ok in latest_postings:
                 _, p_desig, p_post, p_org, p_start = latest_postings[ok]
                 if not desig and p_desig:
                     desig = p_desig
                 if not posting and p_post:
                     posting = p_post
-                if not org and p_org:
+                if not org and p_org and p_org.lower() != "cadre (ais)":
                     org = p_org
                 if not since and p_start:
                     since = p_start
