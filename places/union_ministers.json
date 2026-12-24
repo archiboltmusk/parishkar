@@ -1,0 +1,515 @@
+{
+  "updated": "2026-12-24",
+  "ministry": "Third Modi ministry (26th Union Council of Ministers)",
+  "source": "https://en.wikipedia.org/wiki/Third_Modi_ministry",
+  "rti_portal_url": "https://rtionline.gov.in/",
+  "counts": {
+    "total": 67,
+    "cabinet": 30,
+    "mos_ic": 5,
+    "mos": 32
+  },
+  "former_ministers_2026": [
+    {
+      "name": "Dharmendra Pradhan",
+      "rank": "Cabinet",
+      "portfolio": "Education",
+      "left_office": "2026-07-25"
+    },
+    {
+      "name": "George Kurian",
+      "rank": "MoS",
+      "portfolio": "Fisheries, Animal Husbandry & Dairying; Minority Affairs",
+      "left_office": "2026-06-23"
+    },
+    {
+      "name": "Ravneet Singh Bittu",
+      "rank": "MoS",
+      "portfolio": "Railways; Food Processing Industries",
+      "left_office": "2026-07-24"
+    },
+    {
+      "name": "L. Murugan",
+      "rank": "MoS",
+      "portfolio": "Parliamentary Affairs; Information & Broadcasting",
+      "left_office": "2026-10-13"
+    },
+    {
+      "name": "B. L. Verma",
+      "rank": "MoS",
+      "portfolio": "Social Justice & Empowerment; Consumer Affairs",
+      "left_office": "2026-11-30"
+    }
+  ],
+  "ministers": [
+    {
+      "name": "Narendra Modi",
+      "rank": "Cabinet",
+      "portfolio": "Prime Minister; Personnel, Public Grievances and Pensions; Atomic Energy; Space",
+      "party": "BJP",
+      "state": "Uttar Pradesh"
+    },
+    {
+      "name": "Rajnath Singh",
+      "rank": "Cabinet",
+      "portfolio": "Defence",
+      "party": "BJP",
+      "state": "Uttar Pradesh"
+    },
+    {
+      "name": "Amit Shah",
+      "rank": "Cabinet",
+      "portfolio": "Home Affairs; Co-operation",
+      "party": "BJP",
+      "state": "Gujarat"
+    },
+    {
+      "name": "Nitin Gadkari",
+      "rank": "Cabinet",
+      "portfolio": "Road Transport and Highways",
+      "party": "BJP",
+      "state": "Maharashtra"
+    },
+    {
+      "name": "Jagat Prakash Nadda",
+      "rank": "Cabinet",
+      "portfolio": "Health and Family Welfare; Chemicals and Fertilizers",
+      "party": "BJP",
+      "state": "Gujarat"
+    },
+    {
+      "name": "Shivraj Singh Chouhan",
+      "rank": "Cabinet",
+      "portfolio": "Agriculture and Farmers' Welfare; Rural Development",
+      "party": "BJP",
+      "state": "Madhya Pradesh"
+    },
+    {
+      "name": "Nirmala Sitharaman",
+      "rank": "Cabinet",
+      "portfolio": "Finance; Corporate Affairs",
+      "party": "BJP",
+      "state": "Karnataka"
+    },
+    {
+      "name": "S. Jaishankar",
+      "rank": "Cabinet",
+      "portfolio": "External Affairs",
+      "party": "BJP",
+      "state": "Gujarat"
+    },
+    {
+      "name": "Manohar Lal Khattar",
+      "rank": "Cabinet",
+      "portfolio": "Power; Housing and Urban Affairs",
+      "party": "BJP",
+      "state": "Haryana"
+    },
+    {
+      "name": "H. D. Kumaraswamy",
+      "rank": "Cabinet",
+      "portfolio": "Heavy Industries; Steel",
+      "party": "JD(S)",
+      "state": "Karnataka"
+    },
+    {
+      "name": "Piyush Goyal",
+      "rank": "Cabinet",
+      "portfolio": "Commerce and Industry",
+      "party": "BJP",
+      "state": "Maharashtra"
+    },
+    {
+      "name": "Jitan Ram Manjhi",
+      "rank": "Cabinet",
+      "portfolio": "Micro, Small and Medium Enterprises",
+      "party": "HAM(S)",
+      "state": "Bihar"
+    },
+    {
+      "name": "Lalan Singh",
+      "rank": "Cabinet",
+      "portfolio": "Panchayati Raj; Fisheries, Animal Husbandry and Dairying",
+      "party": "JD(U)",
+      "state": "Bihar"
+    },
+    {
+      "name": "Sarbananda Sonowal",
+      "rank": "Cabinet",
+      "portfolio": "Ports, Shipping and Waterways",
+      "party": "BJP",
+      "state": "Assam"
+    },
+    {
+      "name": "Virendra Kumar Khatik",
+      "rank": "Cabinet",
+      "portfolio": "Social Justice and Empowerment",
+      "party": "BJP",
+      "state": "Madhya Pradesh"
+    },
+    {
+      "name": "Kinjarapu Ram Mohan Naidu",
+      "rank": "Cabinet",
+      "portfolio": "Civil Aviation",
+      "party": "TDP",
+      "state": "Andhra Pradesh"
+    },
+    {
+      "name": "Pralhad Joshi",
+      "rank": "Cabinet",
+      "portfolio": "Consumer Affairs, Food and Public Distribution; New and Renewable Energy; Education (additional charge)",
+      "party": "BJP",
+      "state": "Karnataka"
+    },
+    {
+      "name": "Jual Oram",
+      "rank": "Cabinet",
+      "portfolio": "Tribal Affairs",
+      "party": "BJP",
+      "state": "Odisha"
+    },
+    {
+      "name": "Giriraj Singh",
+      "rank": "Cabinet",
+      "portfolio": "Textiles",
+      "party": "BJP",
+      "state": "Bihar"
+    },
+    {
+      "name": "Ashwini Vaishnaw",
+      "rank": "Cabinet",
+      "portfolio": "Railways; Information and Broadcasting; Electronics and Information Technology",
+      "party": "BJP",
+      "state": "Odisha"
+    },
+    {
+      "name": "Jyotiraditya Scindia",
+      "rank": "Cabinet",
+      "portfolio": "Communications; Development of North Eastern Region",
+      "party": "BJP",
+      "state": "Madhya Pradesh"
+    },
+    {
+      "name": "Bhupender Yadav",
+      "rank": "Cabinet",
+      "portfolio": "Environment, Forest and Climate Change",
+      "party": "BJP",
+      "state": "Rajasthan"
+    },
+    {
+      "name": "Gajendra Singh Shekhawat",
+      "rank": "Cabinet",
+      "portfolio": "Culture; Tourism",
+      "party": "BJP",
+      "state": "Rajasthan"
+    },
+    {
+      "name": "Annpurna Devi",
+      "rank": "Cabinet",
+      "portfolio": "Women and Child Development",
+      "party": "BJP",
+      "state": "Jharkhand"
+    },
+    {
+      "name": "Kiren Rijiju",
+      "rank": "Cabinet",
+      "portfolio": "Parliamentary Affairs; Minority Affairs",
+      "party": "BJP",
+      "state": "Arunachal Pradesh"
+    },
+    {
+      "name": "Hardeep Singh Puri",
+      "rank": "Cabinet",
+      "portfolio": "Petroleum and Natural Gas",
+      "party": "BJP",
+      "state": "Madhya Pradesh"
+    },
+    {
+      "name": "Mansukh L. Mandaviya",
+      "rank": "Cabinet",
+      "portfolio": "Labour and Employment; Youth Affairs and Sports",
+      "party": "BJP",
+      "state": "Gujarat"
+    },
+    {
+      "name": "G. Kishan Reddy",
+      "rank": "Cabinet",
+      "portfolio": "Coal; Mines",
+      "party": "BJP",
+      "state": "Telangana"
+    },
+    {
+      "name": "Chirag Paswan",
+      "rank": "Cabinet",
+      "portfolio": "Food Processing Industries",
+      "party": "LJP(RV)",
+      "state": "Bihar"
+    },
+    {
+      "name": "C. R. Patil",
+      "rank": "Cabinet",
+      "portfolio": "Jal Shakti",
+      "party": "BJP",
+      "state": "Gujarat"
+    },
+    {
+      "name": "Rao Inderjit Singh",
+      "rank": "MoS (I/C)",
+      "portfolio": "Statistics and Programme Implementation (I/C); Planning (I/C); Culture",
+      "party": "BJP",
+      "state": "Haryana"
+    },
+    {
+      "name": "Jitendra Singh",
+      "rank": "MoS (I/C)",
+      "portfolio": "Science and Technology (I/C); Earth Sciences (I/C); PMO; Personnel; Atomic Energy; Space",
+      "party": "BJP",
+      "state": "Jammu and Kashmir"
+    },
+    {
+      "name": "Arjun Ram Meghwal",
+      "rank": "MoS (I/C)",
+      "portfolio": "Law and Justice (I/C); Parliamentary Affairs",
+      "party": "BJP",
+      "state": "Rajasthan"
+    },
+    {
+      "name": "Prataprao Ganpatrao Jadhav",
+      "rank": "MoS (I/C)",
+      "portfolio": "AYUSH (I/C); Health and Family Welfare",
+      "party": "SHS",
+      "state": "Maharashtra"
+    },
+    {
+      "name": "Jayant Chaudhary",
+      "rank": "MoS (I/C)",
+      "portfolio": "Skill Development and Entrepreneurship (I/C); Education",
+      "party": "RLD",
+      "state": "Uttar Pradesh"
+    },
+    {
+      "name": "Anupriya Patel",
+      "rank": "MoS",
+      "portfolio": "Health and Family Welfare; Chemicals and Fertilizers",
+      "party": "AD(S)",
+      "state": "Uttar Pradesh"
+    },
+    {
+      "name": "Sukanta Majumdar",
+      "rank": "MoS",
+      "portfolio": "Education; Development of North Eastern Region",
+      "party": "BJP",
+      "state": "West Bengal"
+    },
+    {
+      "name": "Jitin Prasada",
+      "rank": "MoS",
+      "portfolio": "Commerce and Industry; Electronics and Information Technology",
+      "party": "BJP",
+      "state": "Uttar Pradesh"
+    },
+    {
+      "name": "Shripad Yesso Naik",
+      "rank": "MoS",
+      "portfolio": "Power; New and Renewable Energy",
+      "party": "BJP",
+      "state": "Goa"
+    },
+    {
+      "name": "Pankaj Chaudhary",
+      "rank": "MoS",
+      "portfolio": "Finance",
+      "party": "BJP",
+      "state": "Uttar Pradesh"
+    },
+    {
+      "name": "Krishan Pal Gurjar",
+      "rank": "MoS",
+      "portfolio": "Co-operation",
+      "party": "BJP",
+      "state": "Haryana"
+    },
+    {
+      "name": "Murlidhar Mohol",
+      "rank": "MoS",
+      "portfolio": "Co-operation; Civil Aviation",
+      "party": "BJP",
+      "state": "Maharashtra"
+    },
+    {
+      "name": "Ramdas Athawale",
+      "rank": "MoS",
+      "portfolio": "Social Justice and Empowerment",
+      "party": "RPI(A)",
+      "state": "Maharashtra"
+    },
+    {
+      "name": "Ram Nath Thakur",
+      "rank": "MoS",
+      "portfolio": "Agriculture and Farmers' Welfare",
+      "party": "JD(U)",
+      "state": "Bihar"
+    },
+    {
+      "name": "Bhagirath Choudhary",
+      "rank": "MoS",
+      "portfolio": "Agriculture and Farmers' Welfare",
+      "party": "BJP",
+      "state": "Rajasthan"
+    },
+    {
+      "name": "Nityanand Rai",
+      "rank": "MoS",
+      "portfolio": "Home Affairs",
+      "party": "BJP",
+      "state": "Bihar"
+    },
+    {
+      "name": "Bandi Sanjay Kumar",
+      "rank": "MoS",
+      "portfolio": "Home Affairs",
+      "party": "BJP",
+      "state": "Telangana"
+    },
+    {
+      "name": "V. Somanna",
+      "rank": "MoS",
+      "portfolio": "Jal Shakti; Railways",
+      "party": "BJP",
+      "state": "Karnataka"
+    },
+    {
+      "name": "Raj Bhushan Choudhary",
+      "rank": "MoS",
+      "portfolio": "Jal Shakti",
+      "party": "BJP",
+      "state": "Bihar"
+    },
+    {
+      "name": "Pemmasani Chandra Sekhar",
+      "rank": "MoS",
+      "portfolio": "Rural Development; Communications",
+      "party": "TDP",
+      "state": "Andhra Pradesh"
+    },
+    {
+      "name": "Kamlesh Paswan",
+      "rank": "MoS",
+      "portfolio": "Rural Development",
+      "party": "BJP",
+      "state": "Uttar Pradesh"
+    },
+    {
+      "name": "S. P. Singh Baghel",
+      "rank": "MoS",
+      "portfolio": "Fisheries, Animal Husbandry and Dairying; Panchayati Raj",
+      "party": "BJP",
+      "state": "Uttar Pradesh"
+    },
+    {
+      "name": "Shobha Karandlaje",
+      "rank": "MoS",
+      "portfolio": "Micro, Small and Medium Enterprises; Labour and Employment",
+      "party": "BJP",
+      "state": "Karnataka"
+    },
+    {
+      "name": "Kirti Vardhan Singh",
+      "rank": "MoS",
+      "portfolio": "Environment, Forest and Climate Change; External Affairs",
+      "party": "BJP",
+      "state": "Uttar Pradesh"
+    },
+    {
+      "name": "Pabitra Margherita",
+      "rank": "MoS",
+      "portfolio": "External Affairs; Textiles",
+      "party": "BJP",
+      "state": "Assam"
+    },
+    {
+      "name": "Nimuben Bambhaniya",
+      "rank": "MoS",
+      "portfolio": "Consumer Affairs, Food and Public Distribution",
+      "party": "BJP",
+      "state": "Gujarat"
+    },
+    {
+      "name": "Shantanu Thakur",
+      "rank": "MoS",
+      "portfolio": "Ports, Shipping and Waterways",
+      "party": "BJP",
+      "state": "West Bengal"
+    },
+    {
+      "name": "Suresh Gopi",
+      "rank": "MoS",
+      "portfolio": "Petroleum and Natural Gas; Tourism",
+      "party": "BJP",
+      "state": "Kerala"
+    },
+    {
+      "name": "Ajay Tamta",
+      "rank": "MoS",
+      "portfolio": "Road Transport and Highways",
+      "party": "BJP",
+      "state": "Uttarakhand"
+    },
+    {
+      "name": "Harsh Malhotra",
+      "rank": "MoS",
+      "portfolio": "Road Transport and Highways; Corporate Affairs",
+      "party": "BJP",
+      "state": "Delhi"
+    },
+    {
+      "name": "Satish Chandra Dubey",
+      "rank": "MoS",
+      "portfolio": "Coal; Mines",
+      "party": "BJP",
+      "state": "Bihar"
+    },
+    {
+      "name": "Sanjay Seth",
+      "rank": "MoS",
+      "portfolio": "Defence",
+      "party": "BJP",
+      "state": "Jharkhand"
+    },
+    {
+      "name": "Durga Das Uikey",
+      "rank": "MoS",
+      "portfolio": "Tribal Affairs",
+      "party": "BJP",
+      "state": "Madhya Pradesh"
+    },
+    {
+      "name": "Raksha Khadse",
+      "rank": "MoS",
+      "portfolio": "Youth Affairs and Sports",
+      "party": "BJP",
+      "state": "Maharashtra"
+    },
+    {
+      "name": "Savitri Thakur",
+      "rank": "MoS",
+      "portfolio": "Women and Child Development",
+      "party": "BJP",
+      "state": "Madhya Pradesh"
+    },
+    {
+      "name": "Tokhan Sahu",
+      "rank": "MoS",
+      "portfolio": "Housing and Urban Affairs",
+      "party": "BJP",
+      "state": "Chhattisgarh"
+    },
+    {
+      "name": "Bhupathi Raju Srinivasa Varma",
+      "rank": "MoS",
+      "portfolio": "Heavy Industries; Steel",
+      "party": "BJP",
+      "state": "Andhra Pradesh"
+    }
+  ]
+}
