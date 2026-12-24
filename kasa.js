@@ -1698,8 +1698,8 @@ function addBlockLayers(){
   if (!mainMap || !state.blockGeo || mainMap.getSource('blocks')) return;
   mainMap.addSource('blocks', { type: 'geojson', data: state.blockGeo });
   const below = mainMap.getLayer('wards-fill') ? 'wards-fill' : 'clusters';
-  mainMap.addLayer({ id: 'blocks-line', type: 'line', source: 'blocks',
-    paint: { 'line-color': daylightMap ? '#a16207' : '#facc15', 'line-opacity': .55, 'line-width': 1.4, 'line-dasharray': [3, 2] } }, below);
+  mainMap.addLayer({ id: 'blocks-line', type: 'line', source: 'blocks', minzoom: WB_LOCAL_ZOOM,
+    paint: { 'line-color': '#6db88a', 'line-opacity': .35, 'line-width': 1, 'line-dasharray': [3, 2] } }, below);
   mainMap.addSource('blocks-lbl', { type: 'geojson', data: largestRingLabels(state.blockGeo, 'block') });
   mainMap.addLayer({ id: 'blocks-label', type: 'symbol', source: 'blocks-lbl', minzoom: WB_LOCAL_ZOOM, maxzoom: 12,
     layout: { 'text-field': ['get', 'block'], 'text-size': 11, 'text-font': ['Noto Sans Regular'], 'text-padding': 10, 'text-allow-overlap': false },
