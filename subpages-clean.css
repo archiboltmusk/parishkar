@@ -795,3 +795,28 @@ html[data-theme="dark"] .mp-dir-s {
   white-space: nowrap;
   border: 0;
 }
+
+/* === Global print stylesheet for all subpages === */
+@media print {
+  .k-nav, #site-shell-nav, .an-footer, .mc-footer, .vf-footer, .mp-footer,
+  .pr-actions, .pr-tools, .pr-card-acts, .pr-lang, .vf-reset, .mp-topbar,
+  .rr-tabs, button.pr-btn, button.pr-chip, .bug-report-btn {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .an-card, .an-tile, .pr-item, .mc-box, .vf-box, .mp-box, .mp-head, .od-card {
+    border: 1px solid #999999 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #444444;
+    word-break: break-all;
+  }
+}
