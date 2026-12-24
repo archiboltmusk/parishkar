@@ -2796,16 +2796,45 @@ function bboxOfGeometry(geom){
   return { min_lng: Math.min(...pts.map(q => q[0])), min_lat: Math.min(...pts.map(q => q[1])),
            max_lng: Math.max(...pts.map(q => q[0])), max_lat: Math.max(...pts.map(q => q[1])) };
 }
+function boxArrToObj(bb){
+  return Array.isArray(bb) && bb.length === 4 ? { min_lng: bb[0], min_lat: bb[1], max_lng: bb[2], max_lat: bb[3] } : null;
+}
 function loadFindIndex(){
   if (findIndexPromise) return findIndexPromise;
-  const towns = KasaPlaces.list.filter(p => p.bbox).map(p => ({ key: p.slug, name: p.name, kind: 'town' }));
-  const districts = Object.entries(KasaPlaces.districts).filter(([k]) => k !== 'purulia')
-    .map(([k, v]) => ({ key: 'district:' + k, name: v, kind: 'district' }));
-  findIndexPromise = fetch('places/wb_blocks.geojson').then(r => r.ok ? r.json() : { features: [] }).catch(() => ({ features: [] }))
-    .then(g => towns.concat(districts, g.features.map(f => ({
+  const towns = KasaPlaces.list.filter(p => p.bbox).map(p => ({ key: p.slug, name: p.name, kind: 'town', state: 'West Bengal' }));
+  const wbDistricts = Object.entries(KasaPlaces.districts).filter(([k]) => k !== 'purulia')
+    .map(([k, v]) => ({ key: 'district:' + k, name: v, kind: 'district', state: 'West Bengal' }));
+  wbDistricts.push({ key: 'purulia', name: 'Purulia', kind: 'district', state: 'West Bengal' });
+  findIndexPromise = Promise.all([
+    fetch('places/wb_blocks.geojson').then(r => r.ok ? r.json() : { features: [] }).catch(() => ({ features: [] })),
+    loadInIndex().catch(() => null),
+    loadInStates().catch(() => null)
+  ]).then(([wbBlocks, idx, stGeo]) => {
+    const inItems = [];
+    const seenStates = new Set();
+    for (const [slug, st] of Object.entries(idx?.states || {})){
+      const sbox = boxArrToObj(st.bbox);
+      if (sbox && st.name){
+        seenStates.add(slug);
+        inItems.push({ name: st.name, kind: 'state', stateSlug: slug, box: sbox });
+      }
+      for (const [dname, dbb] of Object.entries(st.district_boxes || {})){
+        const dbox = boxArrToObj(dbb);
+        if (dbox) inItems.push({ name: dname, kind: 'district', state: st.name, stateSlug: slug, box: dbox });
+      }
+    }
+    for (const f of (stGeo?.features || [])){
+      const slug = f.properties?.slug, name = f.properties?.state;
+      if (!slug || !name || seenStates.has(slug)) continue;
+      const sbox = boxArrToObj(f.bbox);
+      if (sbox) inItems.push({ name, kind: 'state', stateSlug: slug, box: sbox });
+    }
+    const blocks = (wbBlocks.features || []).map(f => ({
       name: f.properties.block, kind: 'block', district: KasaPlaces.districts[f.properties.d] || f.properties.d,
       box: bboxOfGeometry(f.geometry)
-    }))));
+    }));
+    return inItems.concat(wbDistricts, towns, blocks);
+  });
   return findIndexPromise;
 }
 
@@ -2816,8 +2845,8 @@ class PlaceFindControl {
     this._box.innerHTML = '<input type="search" class="k-find-input" autocomplete="off" spellcheck="false"><ul class="k-find-list" hidden></ul>';
     this._input = this._box.querySelector('.k-find-input');
     this._list = this._box.querySelector('.k-find-list');
-    this._input.placeholder = t('map_find');
-    this._input.setAttribute('aria-label', t('map_find'));
+    this._input.placeholder = 'Find a state, district, town or block';
+    this._input.setAttribute('aria-label', 'Find a state, district, town or block');
     this._onOutside = e => { if (this._box && !this._box.contains(e.target)) this._hide(); };
     document.addEventListener('pointerdown', this._onOutside);
     this._input.addEventListener('focus', () => { loadFindIndex(); this._render(); });
@@ -2854,6 +2883,17 @@ class PlaceFindControl {
   async _render(){
     const q = this._input.value.trim().toLowerCase();
     if (!q){
+      const cur = window.KasaPlaces?.current || '';
+      const isPurulia = !cur || cur === 'purulia' || cur === 'district:purulia';
+      if (!isPurulia){
+        const index = await loadFindIndex();
+        const featured = ['west-bengal', 'maharashtra', 'delhi', 'karnataka', 'odisha', 'tamil-nadu', 'uttar-pradesh'];
+        this._found = featured.map(sl => index.find(x => x.kind === 'state' && x.stateSlug === sl)).filter(Boolean);
+        const rows = this._found.map((x, i) => `<li><button type="button" data-i="${i}"><b>${esc(x.name)}</b> <span>State / UT</span></button></li>`).join('');
+        this._list.innerHTML = `<li class="k-find-head">Jump to a state</li>${rows}${this._foot()}`;
+        this._list.hidden = false;
+        return;
+      }
       this._found = [];
       const top = Object.values(wardStats())
         .filter(s => s.open > 0)
@@ -2873,10 +2913,19 @@ class PlaceFindControl {
     const seq = this._seq = (this._seq || 0) + 1;
     const index = await loadFindIndex();
     if (seq !== this._seq) return;
-    this._found = index.filter(x => x.name.toLowerCase().includes(q)).slice(0, 12);
-    const label = { town: 'map_find_town', district: 'map_find_district', block: 'map_find_block' };
+    const rank = x => {
+      const n = x.name.toLowerCase();
+      const pref = n.startsWith(q) ? 0 : 1;
+      const kRank = x.kind === 'state' ? 0 : x.kind === 'district' ? 1 : x.kind === 'town' ? 2 : 3;
+      return pref * 10 + kRank;
+    };
+    this._found = index.filter(x => x.name.toLowerCase().includes(q) || (x.state && x.state.toLowerCase().includes(q) && x.kind === 'district' && q.length >= 4 && x.name.toLowerCase().includes(q)))
+      .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name))
+      .slice(0, 14);
+    const label = { state: 'State / UT', town: t('map_find_town'), district: t('map_find_district'), block: t('map_find_block') };
+    const subOf = x => x.kind === 'block' ? x.district : x.kind === 'district' && x.state ? `District · ${x.state}` : label[x.kind];
     const rows = this._found.length
-      ? this._found.map((x, i) => `<li><button type="button" data-i="${i}"><b>${esc(x.name)}</b> <span>${esc(x.kind === 'block' ? x.district : t(label[x.kind]))}</span></button></li>`).join('')
+      ? this._found.map((x, i) => `<li><button type="button" data-i="${i}"><b>${esc(x.name)}</b> <span>${esc(subOf(x))}</span></button></li>`).join('')
       : `<li class="k-find-none">${esc(t('map_find_none'))}</li>`;
     this._list.innerHTML = rows + this._foot();
     this._list.hidden = false;
@@ -2884,11 +2933,11 @@ class PlaceFindControl {
   async _go(x){
     this._input.value = '';
     this._hide();
-    const b = x.box || await KasaPlaces.boxOf(x.key);
+    const b = x.box || (x.key && await KasaPlaces.boxOf(x.key));
     if (!b || !mainMap) return;
     userMovedMap = true;
-    if (x.kind !== 'block') KasaPlaces.remember(x.key);
-    mainMap.fitBounds([[b.min_lng, b.min_lat], [b.max_lng, b.max_lat]], { padding: 20, duration: 800 });
+    if (x.key && x.kind !== 'block') KasaPlaces.remember(x.key);
+    mainMap.fitBounds([[b.min_lng, b.min_lat], [b.max_lng, b.max_lat]], { padding: 36, duration: 800 });
   }
 }
 
