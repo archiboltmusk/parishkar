@@ -98,13 +98,14 @@
       var doc = frame && frame.contentDocument;
       if (!doc || !doc.head) return;
       if (!doc.getElementById("k-slideout-embed")) {
+        doc.documentElement.classList.add("k-embed");
         var st = doc.createElement("style");
         st.id = "k-slideout-embed";
         st.textContent =
           "html{scroll-behavior:smooth;}" +
-          ".k-nav,.k-footer,.an-footer,.ps-nav,.ps-hub-bar,.ps-breadcrumb,.ps-tabs,.ps-footer,.ps-top-btn,.ps-offline-pill,.ps-skip-link,.br-fab,.br-back{display:none!important;}" +
-          "body{padding-top:0!important;padding-bottom:20px!important;margin-top:0!important;}" +
-          "main{padding:1rem 14px 2rem!important;}";
+          ".k-nav,.k-footer,.an-footer,.ps-nav,.ps-hub-bar,.ps-breadcrumb,.ps-tabs,.ps-footer,.ps-top-btn,.ps-offline-pill,.ps-skip-link,.br-fab,.br-back,.mp-footer,.mp-topbar .mp-back{display:none!important;}" +
+          "body{padding-top:0!important;padding-bottom:20px!important;margin-top:0!important;background:#fff!important;}" +
+          "main{padding:.75rem 14px 2rem!important;}";
         doc.head.appendChild(st);
       }
       if (!doc.documentElement.dataset.kSlideoutEsc) {

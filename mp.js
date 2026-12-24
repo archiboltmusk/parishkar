@@ -226,8 +226,42 @@
     });
   }
 
+  var unionMinistersByKey = {};
+  var unionMinistersLoaded = false;
+  function normPerson(name) {
+    return String(name || '').toLowerCase()
+      .replace(/\b(dr|shri|smt|prof|adv|mr|mrs|ms)\.?/g, '')
+      .replace(/[^a-z]+/g, ' ')
+      .trim()
+      .replace(/majumder/g, 'majumdar');
+  }
+  function loadUnionMinisters() {
+    if (unionMinistersLoaded) return;
+    unionMinistersLoaded = true;
+    fetch('places/union_ministers.json').then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (data) {
+      if (!data || !Array.isArray(data.ministers)) return;
+      data.ministers.forEach(function (m) {
+        var k = normPerson(m.name);
+        if (k) unionMinistersByKey[k] = m;
+      });
+      if (stateData && stateData.seats[activeSeatKey]) {
+        render(stateData, stateData.seats[activeSeatKey]);
+      }
+    }).catch(function () {});
+  }
+  loadUnionMinisters();
+
   function assemblyChipsHtml(s) {
-    return (s.assembly || []).map(function (x) {
+    var list = (s.assembly || []).slice();
+    list.sort(function (a, b) {
+      var acA = Number(mlaAcByName[String(a.name || '').trim().toLowerCase()]);
+      var acB = Number(mlaAcByName[String(b.name || '').trim().toLowerCase()]);
+      if (!isNaN(acA) && !isNaN(acB) && acA !== acB) return acA - acB;
+      return String(a.name || '').localeCompare(String(b.name || ''));
+    });
+    return list.map(function (x) {
       var ac = mlaAcByName[String(x.name || '').trim().toLowerCase()];
       var inner = (ac ? '<span class="mp-chip-ac">AC ' + esc(ac) + '</span>' : '') +
         '<span>' + esc(x.name) + ' · ' + esc(x.mla || NR) + '</span>';
@@ -340,7 +374,7 @@
       '<a class="mp-btn mp-btn-sec" href="' + esc(rtiHref) + '">Draft RTI</a>' +
       '<a class="mp-btn mp-btn-sec" href="mlalad.html">MLA/MP Funds →</a>' +
       '<a class="mp-btn mp-btn-sec" href="promises.html">Promises →</a>' +
-      '<a class="mp-btn mp-btn-sec" href="mla.html">All 294 MLAs →</a></div>';
+      '<a class="mp-btn mp-btn-sec" href="mla.html?state=' + encodeURIComponent(state) + '">All MLAs →</a></div>';
 
     h += '<div class="rr-tabs" role="tablist" aria-label="MP profile views">' +
       '<button type="button" class="rr-tab' + (activeTab === 'overview' ? ' is-active' : '') + '" data-mp-tab="overview" role="tab" aria-selected="' + (activeTab === 'overview' ? 'true' : 'false') + '">Overview</button>' +
@@ -377,7 +411,9 @@
     h += '<div class="mp-h">Assembly seats in this constituency</div><div class="mp-chips" id="mp-assembly-chips">' + assemblyChipsHtml(s) + '</div>';
 
     h += '<div class="mp-h">Work in the Lok Sabha</div>';
-    if (p) {
+    var ministerInfo = !s.vacant ? unionMinistersByKey[normPerson(mp.name)] : null;
+    var hasAnyPrs = p && (p.attendance != null || p.debates != null || p.questions != null || p.bills != null);
+    if (p && hasAnyPrs) {
       var avg = p.avg || {}, nat = avg.national || {}, st = avg.state || {};
       var mpAtt = p.attendance != null ? Math.min(100, Math.round(p.attendance)) : null;
       var stAtt = st.attendance != null ? Math.min(100, Math.round(st.attendance)) : null;
@@ -412,7 +448,13 @@
         })() +
         '</div>' +
         '<p class="mp-text">Period ' + esc(p.from || '?') + ' to ' + esc(p.to || '?') + '. Figures from <a href="' + esc(p.url) + '" target="_blank" rel="noopener">PRS Legislative Research</a>.</p>';
-    } else h += '<p class="mp-nr">' + NR + ' on PRS for this MP.</p>';
+    } else if (ministerInfo) {
+      h += '<div class="mp-prs-notice"><strong>Union Minister (' + esc(ministerInfo.rank || 'Minister') + ')</strong> · ' + esc(ministerInfo.portfolio || '') + '. PRS does not track ministerial attendance, questions, or private member bills the same way as non-minister MPs.' +
+        (p && p.url ? ' <a href="' + esc(p.url) + '" target="_blank" rel="noopener">PRS profile →</a>' : '') + '</div>';
+    } else {
+      h += '<div class="mp-prs-notice">Lok Sabha participation metrics (attendance, debates, questions, private bills) are not on record on PRS yet.' +
+        (p && p.url ? ' <a href="' + esc(p.url) + '" target="_blank" rel="noopener">PRS profile →</a>' : '') + '</div>';
+    }
 
     h += '<div class="mp-h">Sworn affidavit (ADR / MyNeta)</div>';
     if (a) {
@@ -420,7 +462,7 @@
       var assetPct = (a.assetChangePct != null) ? a.assetChangePct : ((assetDiff != null && a.prevAssets > 0) ? Math.round(assetDiff / a.prevAssets * 100) : null);
       var netAssets = (a.assets != null && a.liab != null) ? (a.assets - a.liab) : null;
       h += '<div class="mp-stats">' +
-        '<div class="mp-stat"><b>' + inr(a.assets) + '</b><span>Assets</span></div>' +
+        '<div class="mp-stat"><b>' + inr(a.assets) + '</b><span>Gross assets</span></div>' +
         '<div class="mp-stat"><b>' + inr(a.liab) + '</b><span>Liabilities</span></div>' +
         '<div class="mp-stat' + (a.cases > 0 ? ' is-warn' : '') + '"><b>' + num(a.cases) + '</b><span>Criminal cases</span></div></div>' +
         '<p class="mp-text">' + (netAssets != null ? 'Net declared assets: ' + (netAssets < 0 ? '−' : '') + inr(Math.abs(netAssets)) + '. ' : '') +
