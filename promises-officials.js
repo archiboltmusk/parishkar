@@ -62,6 +62,7 @@
         '<input type="search" id="pr-off-q" placeholder="Search name, role, constituency, state, or party…" aria-label="Search government officials">' +
         '<select id="pr-off-state" aria-label="Filter by State or UT"><option value="">All States &amp; UTs</option></select>' +
       '</div>' +
+      '<div class="pr-off-acts" id="pr-off-state-links" style="margin:.6rem 0 0;"></div>' +
       '<div class="pr-meta" id="pr-off-count" style="margin:.6rem 0 0;">Loading officials…</div>' +
       '<ul class="pr-reps pr-off-grid" id="pr-off-grid"></ul>' +
       '<div style="margin-top:1rem;text-align:center;">' +
@@ -80,6 +81,12 @@
     });
     stEl.addEventListener('change', function () {
       activeState = stEl.value || '';
+      try {
+        var u = new URL(window.location.href);
+        if (activeState) u.searchParams.set('state', activeState);
+        else u.searchParams.delete('state');
+        window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch (_) {}
       shown = PAGE_SIZE;
       draw();
     });
@@ -159,6 +166,29 @@
       var hay = (o.n + ' ' + o.r + ' ' + o.s + ' ' + (o.p || '')).toLowerCase();
       return hay.indexOf(q) !== -1;
     });
+
+    function stateSlug(name) {
+      return String(name || '').trim().toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+
+    var stateLinksEl = document.getElementById('pr-off-state-links');
+    if (stateLinksEl) {
+      if (activeState && activeState !== 'India') {
+        var slugQ = encodeURIComponent(stateSlug(activeState));
+        var nameQ = encodeURIComponent(activeState);
+        stateLinksEl.innerHTML =
+          '<a class="pr-rti" href="offices.html?state=' + slugQ + '">' + esc(activeState) + ' Offices →</a>' +
+          '<a class="pr-rti" href="mp.html?state=' + slugQ + '">MPs →</a>' +
+          '<a class="pr-rti" href="mlalad.html?state=' + slugQ + '">MPLADS →</a>' +
+          '<a class="pr-rti" href="rti-letter.html?state=' + nameQ + '">Draft RTI →</a>';
+      } else {
+        stateLinksEl.innerHTML =
+          '<a class="pr-rti" href="offices.html">Offices &amp; Executives →</a>' +
+          '<a class="pr-rti" href="mlalad.html">MPLADS Explorer →</a>' +
+          '<a class="pr-rti" href="rti-letter.html">Draft RTI →</a>' +
+          '<a class="pr-rti" href="https://rtionline.gov.in/" target="_blank" rel="noopener noreferrer">RTI Online ↗</a>';
+      }
+    }
 
     countEl.textContent = 'Showing ' + Math.min(shown, filtered.length).toLocaleString('en-IN') + ' of ' + filtered.length.toLocaleString('en-IN') + ' officials';
     moreEl.hidden = filtered.length <= shown;
