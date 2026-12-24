@@ -1,0 +1,86 @@
+name: Weekly Data Freshness & Gap Check
+
+on:
+  schedule:
+    - cron: '0 2 * * 0' # Every Sunday 02:00 UTC (07:30 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  refresh-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Rebuild source coverage, anomaly audit & national risk index
+        run: |
+          python3 tools/build-source-coverage.py
+          python3 tools/build-anomaly-audit.py
+          python3 tools/build-national-risk-index.py
+
+      - name: Verify unit tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+
+      - name: Commit refreshed snapshots if changed
+        run: |
+          if [ -n "$(git status --porcelain places/in/source_coverage.json places/in/anomaly_audit.json data/national-risk-index.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add places/in/source_coverage.json places/in/anomaly_audit.json data/national-risk-index.json
+            git commit -m "chore(data): weekly freshness, coverage & national risk index refresh [skip ci]"
+            git push
+          else
+            echo "No changes to commit."
+          fi
+
+      - name: Report missing-data gaps to a single tracking issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const data = JSON.parse(fs.readFileSync('data/national-risk-index.json', 'utf8'));
+            const gapStates = data.states.filter(s => s.missing_disclosure_fields.length > 0);
+            const topGapLines = gapStates.slice(0, 15)
+              .map(s => `- **${s.name}**: missing \`${s.missing_disclosure_fields.join(', ')}\``)
+              .join('\n');
+            const body = [
+              `Updated: \`${data.generated_at}\``,
+              `States/UTs tracked: **${data.state_count}** | With disclosure gaps: **${gapStates.length}**`,
+              `Daily radar screened: **${data.radar_snapshot.total_screened}** (${data.radar_snapshot.high_risk_count} high-risk patterns)`,
+              '',
+              '### Top missing-data gaps',
+              topGapLines || '_None — all tracked fields populated._',
+              '',
+              `> ${data.safety_note}`,
+            ].join('\n');
+
+            const title = 'Weekly Data Freshness & Missing-Gap Tracker';
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 50,
+            });
+            const found = existing.data.find(i => i.title === title);
+            if (found) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: found.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+            }
