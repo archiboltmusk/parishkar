@@ -438,11 +438,12 @@
     msg.textContent = 'Loading MLA profile…';
     body.hidden = true;
 
-    const [idxData, execData, stateGeo, mpData] = await Promise.all([
+    const [idxData, execData, stateGeo, mpData, mlaDossier] = await Promise.all([
       fetch('places/in/index.json').then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('places/in_executives.json').then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('places/in/' + encodeURIComponent(slug) + '.geojson').then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch('places/mp/' + encodeURIComponent(slug) + '.json').then(r => r.ok ? r.json() : null).catch(() => null)
+      fetch('places/mp/' + encodeURIComponent(slug) + '.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('places/mla/' + encodeURIComponent(slug) + '.json').then(r => r.ok ? r.json() : null).catch(() => null)
     ]);
 
     msg.hidden = true;
@@ -514,10 +515,18 @@
       $('mla-back').textContent = `← ${stateName} MLAs`;
       document.title = `${display} — MLA, ${a.name} (${stateName}) — Parishkar`;
 
+      const dRec = (mlaDossier && mlaDossier.seats) ? (mlaDossier.seats[slugify(a.name)] || null) : null;
+      const aff = dRec && dRec.affidavit ? dRec.affidavit : null;
+      const hasMoney = aff && (aff.assets != null || aff.liab != null);
+      const netWorth = aff && aff.assets != null && aff.liab != null ? aff.assets - aff.liab : null;
+      const growth = aff && aff.prevAssets != null && aff.assets != null && aff.prevAssets > 0
+        ? Math.round((aff.assets - aff.prevAssets) / aff.prevAssets * 100) : null;
+
       const chips = [
         a.ac !== '' ? `<span class="mp-chip">${esc(acLabel)}</span>` : '',
         `<span class="mp-chip">${esc(stateName)}</span>`,
-        a.vacant ? `<span class="mp-chip is-warn">Seat vacant</span>` : `<span class="mp-chip">Sitting MLA</span>`
+        a.vacant ? `<span class="mp-chip is-warn">Seat vacant</span>` : `<span class="mp-chip">Sitting MLA</span>`,
+        aff && aff.serious ? `<span class="mp-chip is-warn">Serious case declared (ADR)</span>` : ''
       ].filter(Boolean).join('');
 
       let mpPhoto = '';
@@ -567,7 +576,19 @@
           </div>
         </div>`;
 
-      const affHtml = `
+      const affHtml = aff ? `
+        <h2 class="mp-h">Sworn election affidavit (MyNeta / ADR)</h2>
+        <div class="mp-stats">
+          <div class="mp-stat"><b>${aff.assets != null ? esc(shortInr(aff.assets)) : '—'}</b><span>Declared assets</span></div>
+          <div class="mp-stat"><b>${aff.liab != null ? esc(shortInr(aff.liab)) : '—'}</b><span>Liabilities</span></div>
+          <div class="mp-stat${aff.cases > 0 ? ' is-warn' : ''}"><b>${aff.cases != null ? aff.cases : '—'}</b><span>Criminal cases</span></div>
+        </div>
+        <div class="mp-box" style="margin-top:.75rem;">
+          ${hasMoney ? `<div class="mp-row"><div>Net worth (assets − liabilities)</div><div class="mp-val">${esc(inr(netWorth))}</div></div>` : ''}
+          <div class="mp-row"><div>Education</div><div class="mp-val" style="white-space:normal;max-width:58%;">${esc(aff.edu || '—')}</div></div>
+          ${aff.prevAssets != null ? `<div class="mp-row"><div>Previous election (${esc(aff.prevElection || 'prior')})<small>${growth != null ? `${growth >= 0 ? '+' : ''}${growth}% asset change` : ''}</small></div><div class="mp-val">${esc(shortInr(aff.prevAssets))}</div></div>` : ''}
+          <p class="mp-src">Source: <a href="${esc(aff.url)}" target="_blank" rel="noopener">MyNeta / ADR candidate affidavit ↗</a> · Checked ${esc((mlaDossier.sources && mlaDossier.sources.affidavitsChecked) || mlaDossier.checked || '')}.</p>
+        </div>` : `
         <h2 class="mp-h">Sworn election affidavit (MyNeta / ADR)</h2>
         <div class="mp-box">
           <div class="mp-row"><div>Assets, liabilities &amp; cases</div><div class="mp-val" style="color:var(--mute);font-weight:500;font-size:.9rem;">Not indexed yet</div></div>
@@ -609,6 +630,7 @@
         copyBriefBtn.addEventListener('click', async () => {
           const lines = [
             `${display} — MLA, ${a.name}${a.ac !== '' ? ` (AC ${a.ac})` : ''}, ${stateName}${a.party ? ` (${a.party})` : ''}`,
+            aff && aff.assets != null ? `Affidavit: Assets ${shortInr(aff.assets)}${aff.cases != null ? ` · Cases: ${aff.cases}` : ''}` : '',
             a.pc ? `Lok Sabha MP: ${a.mp || 'Vacant'} (${a.pc}${a.mpParty ? ', ' + a.mpParty : ''})` : '',
             execRow && execRow.cm ? `CM: ${execRow.cm} (${execRow.cm_party || ''})` : '',
             location.href.split('#')[0]
@@ -646,10 +668,11 @@
     msg.textContent = 'Loading state MLAs…';
     body.hidden = true;
 
-    const [idxData, execData, stateGeo] = await Promise.all([
+    const [idxData, execData, stateGeo, stateDossier] = await Promise.all([
       fetch('places/in/index.json').then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('places/in_executives.json').then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch('places/in/' + encodeURIComponent(slug) + '.geojson').then(r => r.ok ? r.json() : null).catch(() => null)
+      fetch('places/in/' + encodeURIComponent(slug) + '.geojson').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('places/mla/' + encodeURIComponent(slug) + '.json').then(r => r.ok ? r.json() : null).catch(() => null)
     ]);
 
     msg.hidden = true;
@@ -764,7 +787,14 @@
       $('mla-in-grid').innerHTML = list.map(a => {
         const display = a.mla || 'Vacant';
         const ini = esc(a.mla ? initials(a.mla) : '—');
-        const acHref = `mla.html?state=${encodeURIComponent(slug)}&amp;seat=${encodeURIComponent(slugify(a.name))}`;
+        const acSlug = slugify(a.name);
+        const acHref = `mla.html?state=${encodeURIComponent(slug)}&amp;seat=${encodeURIComponent(acSlug)}`;
+        const dRec = (stateDossier && stateDossier.seats) ? stateDossier.seats[acSlug] : null;
+        const aff = dRec && dRec.affidavit ? dRec.affidavit : null;
+        const assetsStr = aff && aff.assets != null ? ` · ${shortInr(aff.assets)}` : '';
+        const cases = aff && aff.cases > 0 ? aff.cases : 0;
+        const badges = [];
+        if (cases) badges.push(`<span class="mla-badge mla-badge-cases">${cases} ${cases === 1 ? 'case' : 'cases'}</span>`);
         const mpText = a.mp
           ? `MP: ${esc(a.mp)}${a.pc ? ` (${esc(a.pc)})` : ''}`
           : (a.pc ? `PC: ${esc(a.pc)}` : '');
@@ -772,8 +802,9 @@
           <div class="mla-card-av" aria-hidden="true">${ini}</div>
           <div style="min-width:0;">
             <div class="mla-card-n">${esc(display)}</div>
-            <div class="mla-card-s">${a.ac !== '' ? esc(a.ac) + '. ' : ''}${esc(a.name)}${a.party ? ` · <span class="${partyClass(a.party)}">${esc(a.party)}</span>` : ''}</div>
+            <div class="mla-card-s">${a.ac !== '' ? esc(a.ac) + '. ' : ''}${esc(a.name)}${a.party ? ` · <span class="${partyClass(a.party)}">${esc(a.party)}</span>` : ''}${esc(assetsStr)}</div>
             ${mpText ? `<div class="mla-card-s" style="margin-top:.12rem;">${mpText}</div>` : ''}
+            ${badges.length ? `<div class="mla-badges">${badges.join('')}</div>` : ''}
           </div>
         </a>`;
       }).join('');
