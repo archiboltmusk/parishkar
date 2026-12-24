@@ -2796,7 +2796,10 @@
           "cadre": "WBHS",
           "scope": "district",
           "verifiedDate": "2026-11-13",
-          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam"
+          "sourceUrl": "https://swasthyasathi.gov.in/OurTeam",
+          "email": "cmohkalimpong1@gmail.com",
+          "office": "Office of the CMOH, Kalimpong - 734301",
+          "contactSourceUrl": "https://cdn.s3waas.gov.in/s368053af2923e00204c3ca7c6a3150cf7/uploads/2026/01/17697668903995.pdf"
         },
         {
           "name": "Smt. Maitree Chakraborty",
@@ -3360,7 +3363,9 @@
           "sourceUrl": "https://murshidabad.gov.in/about-district/whos-who/",
           "cadre": "IAS",
           "phone": "03482251650",
-          "office": "District Magistrate & Collector Murshidabad"
+          "office": "District Magistrate & Collector Murshidabad",
+          "email": "dm-mur-wb@nic.in",
+          "contactSourceUrl": "https://www.sarkaritel.com/district-magistrate-west-bengal-government/"
         },
         {
           "name": "Shri Krishanu Roy",
@@ -3740,7 +3745,10 @@
           "scope": "district",
           "sourceUrl": "https://nadia.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "email": "dm-ndi@nic.in"
+          "email": "dm-ndi@nic.in",
+          "phone": "03472-251001",
+          "office": "Collectorate Administrative Building (2nd Floor), Krishnanagar, Nadia - 741101",
+          "contactSourceUrl": "https://wbjswsa.org/Home/officers_profile_details/5"
         },
         {
           "name": "Sri Bharat Singh",
@@ -4477,7 +4485,10 @@
           "scope": "district",
           "sourceUrl": "https://paschimmedinipur.gov.in/about-district/whos-who/",
           "cadre": "IAS",
-          "email": "dmpmid@gmail.com"
+          "email": "dmpmid@gmail.com",
+          "phone": "03222-275571",
+          "office": "Collectorate Administrative Building, Midnapore - 721101",
+          "contactSourceUrl": "https://wbjswsa.org/Home/officers_profile_details/11"
         },
         {
           "name": "Sri Subhankar Bala",
