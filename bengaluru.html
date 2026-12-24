@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bengaluru Detailed Map: 369 GBA Wards, Constituencies &amp; MPs — Parishkar</title>
+<meta name="description" content="Interactive Bengaluru civic map showing real Assembly Constituency polygons, district and city boundaries, 4 Lok Sabha MPs, and the complete 369-ward Greater Bengaluru Authority (GBA 2025) directory across 5 corporations.">
+<meta property="og:title" content="Bengaluru Detailed Map: 369 GBA Wards, Constituencies &amp; MPs — Parishkar">
+<meta property="og:description" content="Explore Bengaluru's Assembly Constituencies, 4 Lok Sabha MP records, and all 369 final GBA 2025 wards across West, North, South, Central, and East corporations.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="vendor/maplibre-gl-6.14.0/maplibre-gl.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root{--accent:#DC2626;--text-main:#111827;--mute:#6b7280;--line:#e5e7eb;--panel:#ffffff;--soft:#f1f5f9;--ok:#15803d;--warn:#b45309;}
+  :root[data-theme="dark"]{--accent:#EF4444;--text-main:#f4f4f5;--mute:#a1a1aa;--line:rgba(255,255,255,.11);--panel:#111114;--soft:#18181b;--ok:#4ade80;--warn:#fbbf24;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#EF4444;--text-main:#f4f4f5;--mute:#a1a1aa;--line:rgba(255,255,255,.11);--panel:#111114;--soft:#18181b;--ok:#4ade80;--warn:#fbbf24;}}
+  body{margin:0;background:var(--pk-bg,#f8fafc);color:var(--pk-text,var(--text-main));font-family:var(--pk-font-sans,"Plus Jakarta Sans",system-ui,sans-serif);}
+  .bl-wrap{max-width:1240px;margin:0 auto;padding:1.8rem clamp(1rem,3vw,2rem) 5rem;}
+  .bl-back{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;font-weight:600;}
+  .bl-back:hover{text-decoration:underline;}
+  .bl-title{margin:.6rem 0 .4rem;font-size:clamp(1.9rem,4vw,2.75rem);font-weight:800;letter-spacing:-.025em;line-height:1.08;color:var(--text-main);}
+  .bl-title em{font-style:italic;color:var(--accent);}
+  .bl-sub{margin:0;color:var(--mute);line-height:1.58;max-width:780px;font-size:.95rem;}
+  .bl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.65rem;margin-top:1.15rem;}
+  .bl-stat{background:var(--pk-surface,var(--panel));border:1px solid var(--pk-border,var(--line));border-radius:14px;padding:.9rem 1rem;}
+  .bl-stat b{display:block;font-size:1.45rem;font-weight:800;color:var(--text-main);font-variant-numeric:tabular-nums;line-height:1.1;}
+  .bl-stat span{display:block;margin-top:.28rem;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);}
+  .bl-box{margin-top:1.25rem;background:var(--pk-surface,var(--panel));border:1px solid var(--pk-border,var(--line));border-radius:16px;padding:1.15rem 1.25rem;}
+  .bl-h-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem;margin-bottom:.75rem;}
+  .bl-h{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0;font-weight:700;}
+  .bl-toggles{display:flex;flex-wrap:wrap;gap:.45rem;}
+  .bl-chip{background:var(--soft);border:1px solid var(--pk-border,var(--line));border-radius:999px;color:var(--text-main);padding:.36rem .85rem;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,color .15s;}
+  .bl-chip:hover{border-color:var(--accent);color:var(--accent);}
+  .bl-chip[aria-pressed="true"]{background:var(--accent);border-color:transparent;color:#ffffff;}
+  #bl-map{width:100%;height:500px;border-radius:12px;overflow:hidden;border:1px solid var(--pk-border,var(--line));background:var(--soft);}
+  @media(max-width:640px){#bl-map{height:380px;}}
+  .bl-legend{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;margin-top:.65rem;font-size:.78rem;color:var(--mute);align-items:center;}
+  .bl-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle;}
+  .bl-mp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.7rem;}
+  .bl-mp-card{display:block;border:1px solid var(--pk-border,var(--line));border-radius:12px;padding:.9rem 1rem;background:var(--soft);text-decoration:none;color:inherit;transition:border-color .15s;}
+  .bl-mp-card:hover{border-color:var(--accent);}
+  .bl-mp-name{font-weight:800;font-size:1rem;color:var(--text-main);}
+  .bl-mp-sub{font-size:.8rem;color:var(--mute);margin-top:.15rem;}
+  .bl-mp-meta{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem;font-family:"JetBrains Mono",monospace;font-size:10.5px;}
+  .bl-pill{padding:2px 8px;border-radius:999px;background:var(--pk-surface,var(--panel));border:1px solid var(--pk-border,var(--line));color:var(--text-main);font-weight:600;}
+  .bl-ward-ctl{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:.75rem;}
+  .bl-ward-ctl input{flex:1 1 220px;min-width:0;border:1px solid var(--pk-border,var(--line));border-radius:999px;background:var(--soft);color:var(--text-main);padding:.46rem .95rem;font:inherit;font-size:.88rem;}
+  .bl-ward-ctl input:focus-visible,.bl-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .bl-ward-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.5rem;max-height:520px;overflow-y:auto;padding-right:4px;}
+  .bl-ward-card{border:1px solid var(--pk-border,var(--line));border-radius:10px;padding:.6rem .75rem;background:var(--soft);font-size:.84rem;}
+  .bl-ward-card small{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;}
+  .bl-ward-card b{display:block;color:var(--text-main);margin-top:.14rem;line-height:1.3;}
+  .bl-res{margin-top:.75rem;font-size:.82rem;color:var(--mute);line-height:1.5;}
+  .bl-note{font-size:.8rem;color:var(--mute);line-height:1.55;margin:.6rem 0 0;}
+  .bl-note a{color:var(--accent);font-weight:600;}
+  .maplibregl-popup-content{color:#111827;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:12.5px;border-radius:10px;padding:10px 12px;}
+  .maplibregl-popup-content a{color:#DC2626;font-weight:700;text-decoration:none;}
+  .bl-footer{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--pk-border,var(--line));display:flex;flex-wrap:wrap;gap:1rem 1.25rem;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .bl-footer a{color:var(--accent);text-decoration:none;}
+  .bl-footer a:hover{text-decoration:underline;}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="stylesheet" href="subpages-clean.css">
+<link rel="canonical" href="https://archiboltmusk.github.io/parishkar/bengaluru.html">
+<meta property="og:image" content="https://archiboltmusk.github.io/parishkar/og-bengal.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Bengaluru Detailed Map: 369 GBA Wards, Constituencies & MPs — Parishkar", "url": "https://archiboltmusk.github.io/parishkar/bengaluru.html", "description": "Interactive Bengaluru civic map showing real Assembly Constituency polygons, district and city boundaries, 4 Lok Sabha MPs, and the complete 369-ward Greater Bengaluru Authority (GBA 2025) directory across 5 corporations.", "isPartOf": {"@type": "WebSite", "name": "Parishkar", "url": "https://archiboltmusk.github.io/parishkar/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Parishkar", "item": "https://archiboltmusk.github.io/parishkar/"}, {"@type": "ListItem", "position": 2, "name": "Bengaluru Detailed Map: 369 GBA Wards, Constituencies & MPs", "item": "https://archiboltmusk.github.io/parishkar/bengaluru.html"}]}}</script>
+</head>
+<body>
+<main class="bl-wrap">
+  <a class="bl-back" href="kasa.html">← Report map</a>
+  <h1 class="bl-title">Bengaluru <em>detailed</em> map</h1>
+  <p class="bl-sub">Interactive civic map of Bengaluru combining real Assembly Constituency, district, and city boundaries with all 4 Lok Sabha MP records and the final <strong>369-ward Greater Bengaluru Authority (GBA 2025)</strong> delimitation across 5 corporations.</p>
+
+  <div class="bl-stats" aria-label="GBA 2025 summary">
+    <div class="bl-stat"><b>369</b><span>GBA final wards</span></div>
+    <div class="bl-stat"><b>5</b><span>City corporations</span></div>
+    <div class="bl-stat"><b>28+</b><span>Assembly seats</span></div>
+    <div class="bl-stat"><b>4</b><span>Lok Sabha MPs</span></div>
+    <div class="bl-stat"><b>176</b><span>Women-reserved</span></div>
+    <div class="bl-stat"><b>19 Nov 2025</b><span>Final notification</span></div>
+  </div>
+
+  <section class="bl-box">
+    <div class="bl-h-row">
+      <h2 class="bl-h">Interactive boundary map</h2>
+      <div class="bl-toggles" role="group" aria-label="Map layers">
+        <button type="button" class="bl-chip" data-layer="ac" aria-pressed="true">Assembly seats</button>
+        <button type="button" class="bl-chip" data-layer="city" aria-pressed="true">BBMP/GBA outline</button>
+        <button type="button" class="bl-chip" data-layer="district" aria-pressed="false">Urban &amp; Rural districts</button>
+      </div>
+    </div>
+    <div id="bl-map" aria-label="Interactive Bengaluru boundary map"></div>
+    <div class="bl-legend">
+      <span><i class="bl-dot" style="background:#ea580c;"></i>BJP MLA</span>
+      <span><i class="bl-dot" style="background:#2563eb;"></i>INC MLA</span>
+      <span><i class="bl-dot" style="background:#16a34a;"></i>JD(S) MLA</span>
+      <span><i class="bl-dot" style="background:#7c3aed;"></i>IND / Other</span>
+      <span><i class="bl-dot" style="background:#111827;"></i>BBMP/GBA footprint</span>
+      <span style="margin-left:auto;">Click any constituency polygon for MLA &amp; MP details</span>
+    </div>
+    <p class="bl-note">Polygons are rendered from verified repository GeoJSON (<code>places/in/karnataka.geojson</code>). For the full 4.4 MB 369-ward GBA polygon file (GeoJSON/KML/Shapefile, CC0-1.0), download from <a href="https://bharatlas.com/view/wards_bengaluru_gba" target="_blank" rel="noopener">OpenCity via Bharatlas ↗</a>.</p>
+  </section>
+
+  <section class="bl-box">
+    <div class="bl-h-row">
+      <h2 class="bl-h">Bengaluru Lok Sabha MPs (live public records)</h2>
+      <a class="bl-back" href="mp.html?state=karnataka&amp;dir=1">All Karnataka MPs →</a>
+    </div>
+    <div class="bl-mp-grid" id="bl-mps"><p class="bl-note">Loading MP profiles…</p></div>
+  </section>
+
+  <section class="bl-box">
+    <div class="bl-h-row">
+      <h2 class="bl-h">GBA 2025 Final 369-Ward Directory</h2>
+      <span class="bl-note" id="bl-ward-count" style="margin:0;"></span>
+    </div>
+    <div class="bl-toggles" id="bl-corp-chips" role="group" aria-label="Filter by GBA corporation" style="margin-bottom:.65rem;">
+      <button type="button" class="bl-chip" data-corp="" aria-pressed="true">All (369)</button>
+      <button type="button" class="bl-chip" data-corp="West" aria-pressed="false">West (112)</button>
+      <button type="button" class="bl-chip" data-corp="North" aria-pressed="false">North (72)</button>
+      <button type="button" class="bl-chip" data-corp="South" aria-pressed="false">South (72)</button>
+      <button type="button" class="bl-chip" data-corp="Central" aria-pressed="false">Central (63)</button>
+      <button type="button" class="bl-chip" data-corp="East" aria-pressed="false">East (50)</button>
+    </div>
+    <div class="bl-ward-ctl">
+      <input type="search" id="bl-ward-q" placeholder="Search ward name or number (e.g. Indiranagar, Koramangala, Whitefield, 25)…" aria-label="Search GBA wards">
+    </div>
+    <div class="bl-ward-grid" id="bl-ward-grid"><p class="bl-note">Loading 369 wards…</p></div>
+    <p class="bl-res"><strong>2026 final ward reservations (notified 7 March 2026):</strong> 176 Women · 198 General · 97 Backward Class A · 24 Backward Class B · 43 SC · 7 ST. Old 198-ward BBMP numbers no longer match new GBA ward numbers.</p>
+  </section>
+
+  <div class="bl-footer">
+    <a href="kasa.html">Report map</a>
+    <a href="mp.html?state=karnataka&amp;seat=bangalore-central">Bangalore Central MP</a>
+    <a href="mp.html?state=karnataka&amp;seat=bangalore-north">Bangalore North MP</a>
+    <a href="mp.html?state=karnataka&amp;seat=bangalore-south">Bangalore South MP</a>
+    <a href="mp.html?state=karnataka&amp;seat=bangalore-rural">Bangalore Rural MP</a>
+    <a href="verify.html">Verify claims</a>
+    <a href="open-data.html">Open Data</a>
+  </div>
+</main>
+
+<script type="module" src="maplibre-global.mjs"></script>
+<script>
+(function () {
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
+  var partyColor = function (p) {
+    var s = String(p || '').toUpperCase();
+    if (s.indexOf('BJP') !== -1) return '#ea580c';
+    if (s.indexOf('INC') !== -1) return '#2563eb';
+    if (s.indexOf('JD') !== -1) return '#16a34a';
+    return '#7c3aed';
+  };
+  var pcSlug = function (name) {
+    return String(name || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  };
+
+  function bootMap() {
+    if (!window.maplibregl) { setTimeout(bootMap, 120); return; }
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var map = new window.maplibregl.Map({
+      container: 'bl-map',
+      style: {
+        version: 8,
+        sources: {},
+        layers: [{ id: 'bg', type: 'background', paint: { 'background-color': isDark ? '#111827' : '#eef2f6' } }]
+      },
+      center: [77.5946, 12.9716],
+      zoom: 10.1,
+      maxBounds: [[76.6, 12.1], [78.3, 13.7]]
+    });
+    map.addControl(new window.maplibregl.NavigationControl(), 'top-right');
+
+    map.on('load', function () {
+      fetch('places/in/karnataka.geojson').then(function (r) { return r.json(); }).then(function (g) {
+        var acFeats = [], cityFeats = [], distFeats = [];
+        (g.features || []).forEach(function (f) {
+          var p = f.properties || {};
+          if (p.kind === 'district' && (p.district === 'Bengaluru Urban' || p.district === 'Bengaluru Rural')) {
+            distFeats.push(f);
+          } else if (p.kind === 'town' && String(p.name || '').toLowerCase().indexOf('bengaluru') !== -1) {
+            cityFeats.push(f);
+          } else if (p.kind === 'ac' && /bangalore/i.test(String(p.pc || ''))) {
+            var copy = Object.assign({}, f, { properties: Object.assign({}, p, { _color: partyColor(p.mla_party) }) });
+            acFeats.push(copy);
+          }
+        });
+
+        map.addSource('bl-dist', { type: 'geojson', data: { type: 'FeatureCollection', features: distFeats } });
+        map.addSource('bl-ac', { type: 'geojson', data: { type: 'FeatureCollection', features: acFeats } });
+        map.addSource('bl-city', { type: 'geojson', data: { type: 'FeatureCollection', features: cityFeats } });
+
+        map.addLayer({
+          id: 'bl-dist-line',
+          type: 'line',
+          source: 'bl-dist',
+          layout: { visibility: 'none' },
+          paint: { 'line-color': isDark ? '#94a3b8' : '#475569', 'line-width': 2.2, 'line-dasharray': [4, 3] }
+        });
+        map.addLayer({
+          id: 'bl-ac-fill',
+          type: 'fill',
+          source: 'bl-ac',
+          paint: { 'fill-color': ['get', '_color'], 'fill-opacity': 0.28 }
+        });
+        map.addLayer({
+          id: 'bl-ac-line',
+          type: 'line',
+          source: 'bl-ac',
+          paint: { 'line-color': ['get', '_color'], 'line-width': 1.6, 'line-opacity': 0.92 }
+        });
+        map.addLayer({
+          id: 'bl-city-line',
+          type: 'line',
+          source: 'bl-city',
+          paint: { 'line-color': isDark ? '#f8fafc' : '#111827', 'line-width': 2.6 }
+        });
+
+        map.on('mouseenter', 'bl-ac-fill', function () { map.getCanvas().style.cursor = 'pointer'; });
+        map.on('mouseleave', 'bl-ac-fill', function () { map.getCanvas().style.cursor = ''; });
+        map.on('click', 'bl-ac-fill', function (e) {
+          var f = e.features && e.features[0];
+          if (!f) return;
+          var p = f.properties || {};
+          var mpHref = 'mp.html?state=karnataka&seat=' + encodeURIComponent(pcSlug(p.pc));
+          new window.maplibregl.Popup({ maxWidth: '280px' })
+            .setLngLat(e.lngLat)
+            .setHTML(
+              '<div style="font-family:JetBrains Mono,monospace;font-size:10px;color:#6b7280;text-transform:uppercase;">AC ' + esc(p.ac) + ' · ' + esc(p.pc || '') + '</div>' +
+              '<div style="font-weight:800;font-size:14px;margin:2px 0 4px;">' + esc(p.name) + '</div>' +
+              '<div><strong>MLA:</strong> ' + esc(p.mla || '—') + ' (' + esc(p.mla_party || '—') + ')</div>' +
+              '<div><strong>MP:</strong> ' + esc(p.mp || '—') + ' (' + esc(p.mp_party || '—') + ')</div>' +
+              '<div style="margin-top:6px;"><a href="' + esc(mpHref) + '">Open MP scorecard →</a></div>'
+            )
+            .addTo(map);
+        });
+
+        document.querySelectorAll('[data-layer]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var on = btn.getAttribute('aria-pressed') !== 'true';
+            btn.setAttribute('aria-pressed', String(on));
+            var vis = on ? 'visible' : 'none';
+            var k = btn.getAttribute('data-layer');
+            if (k === 'ac') {
+              map.setLayoutProperty('bl-ac-fill', 'visibility', vis);
+              map.setLayoutProperty('bl-ac-line', 'visibility', vis);
+            } else if (k === 'city') {
+              map.setLayoutProperty('bl-city-line', 'visibility', vis);
+            } else if (k === 'district') {
+              map.setLayoutProperty('bl-dist-line', 'visibility', vis);
+            }
+          });
+        });
+      }).catch(function () {});
+    });
+  }
+  bootMap();
+
+  // Load 4 Bengaluru Lok Sabha MP cards
+  fetch('places/mp/karnataka.json').then(function (r) { return r.json(); }).then(function (d) {
+    var seats = ['bangalore-central', 'bangalore-north', 'bangalore-south', 'bangalore-rural'];
+    var el = document.getElementById('bl-mps');
+    el.innerHTML = seats.map(function (k) {
+      var s = d.seats && d.seats[k];
+      if (!s) return '';
+      var mp = s.mp || {}, m = s.mplads, p = s.prs;
+      var spentPct = (m && m.allocated > 0 && m.spent != null) ? Math.min(100, Math.round(m.spent / m.allocated * 100)) : null;
+      return '<a class="bl-mp-card" href="mp.html?state=karnataka&amp;seat=' + encodeURIComponent(k) + '">' +
+        '<div class="bl-mp-name">' + esc(mp.name || '—') + '</div>' +
+        '<div class="bl-mp-sub">' + esc(s.name) + ' · ' + esc(mp.party || '') + '</div>' +
+        '<div class="bl-mp-meta">' +
+          (spentPct != null ? '<span class="bl-pill">MPLADS ' + spentPct + '%</span>' : '') +
+          (p && p.attendance != null ? '<span class="bl-pill">Att ' + Math.round(p.attendance) + '%</span>' : '') +
+          (p && p.questions != null ? '<span class="bl-pill">' + p.questions + ' Q</span>' : '') +
+        '</div></a>';
+    }).join('');
+  }).catch(function () {});
+
+  // Load GBA 2025 369-ward directory
+  var allWards = [], activeCorp = '', wardQ = '';
+  function drawWards() {
+    var q = wardQ.trim().toLowerCase();
+    var rows = allWards.filter(function (w) {
+      if (activeCorp && w[0] !== activeCorp) return false;
+      if (!q) return true;
+      return (w[0] + ' ' + w[1] + ' ' + w[2]).toLowerCase().indexOf(q) !== -1;
+    });
+    document.getElementById('bl-ward-count').textContent = 'Showing ' + rows.length + ' of ' + allWards.length + ' wards';
+    var grid = document.getElementById('bl-ward-grid');
+    if (!rows.length) { grid.innerHTML = '<p class="bl-note">No wards match your filter.</p>'; return; }
+    grid.innerHTML = rows.map(function (w) {
+      return '<div class="bl-ward-card"><small>' + esc(w[0]) + ' · Ward ' + esc(w[1]) + '</small><b>' + esc(w[2]) + '</b></div>';
+    }).join('');
+  }
+  fetch('places/bengaluru_gba_2025.json').then(function (r) { return r.json(); }).then(function (d) {
+    allWards = Array.isArray(d && d.wards) ? d.wards : [];
+    drawWards();
+  }).catch(function () {});
+  document.querySelectorAll('#bl-corp-chips [data-corp]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeCorp = btn.getAttribute('data-corp');
+      document.querySelectorAll('#bl-corp-chips [data-corp]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === btn)); });
+      drawWards();
+    });
+  });
+  document.getElementById('bl-ward-q').addEventListener('input', function (e) {
+    wardQ = e.target.value || '';
+    drawWards();
+  });
+})();
+</script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>
