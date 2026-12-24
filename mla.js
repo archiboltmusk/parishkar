@@ -543,8 +543,126 @@
     drawIn();
   }
 
+  async function renderAllIndiaAll(){
+    picker.hidden = true;
+    $('mla-back').href = 'kasa.html';
+    $('mla-back').textContent = '← Report map';
+    msg.hidden = false;
+    msg.textContent = 'Loading all-India MLA index…';
+    body.hidden = true;
+
+    const [idxData, execData, allData] = await Promise.all([
+      fetch('places/in/index.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('places/in_executives.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('places/in/all_mlas.json').then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+
+    msg.hidden = true;
+    body.hidden = false;
+    document.title = 'All India MLAs — Parishkar';
+    const stateList = buildStateList(idxData, execData);
+    if (!allData || !Array.isArray(allData.mlas)){
+      body.innerHTML = `<div class="mla-ctl">${stateSelectHtml(stateList, 'all')}</div><div class="mla-empty">Could not load places/in/all_mlas.json.</div>`;
+      bindStateSwitch();
+      return;
+    }
+
+    const rows = allData.mlas;
+    const c = allData.counts || {};
+    const parties = [...new Set(rows.map(r => r.p).filter(Boolean))].sort();
+    const stateOpts = [...new Set(rows.map(r => r.s))].map(slug => {
+      const match = rows.find(r => r.s === slug);
+      return [slug, match ? match.sn : slug];
+    }).sort((a, b) => a[1].localeCompare(b[1]));
+    const curQ = q.get('q') || '', curParty = q.get('party') || '', curSort = q.get('sort') || 'sn';
+
+    body.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.35rem;">
+        <h1 class="mp-name" style="margin:0;">All India MLAs</h1>
+        ${stateSelectHtml(stateList, 'all')}
+      </div>
+      <p class="mp-sub" style="margin-top:0;">Searchable nationwide index across ${c.states || stateOpts.length} states &amp; UTs. Updated ${esc(allData.updated || '—')}.</p>
+      <div class="mp-stats-4">
+        <div class="mp-stat is-accent"><b>${(c.total || rows.length).toLocaleString('en-IN')}</b><span>Seats</span></div>
+        <div class="mp-stat"><b>${(c.sitting || 0).toLocaleString('en-IN')}</b><span>Sitting MLAs</span></div>
+        <div class="mp-stat is-warn"><b>${c.vacant || 0}</b><span>Vacant</span></div>
+        <div class="mp-stat"><b>${c.states || stateOpts.length}</b><span>States / UTs</span></div>
+      </div>
+      <div class="mla-ctl">
+        <input type="search" id="mla-all-q" value="${esc(curQ)}" placeholder="Search any MLA, constituency, state, or MP…" aria-label="Search all India MLAs">
+        <select id="mla-all-st" aria-label="Filter by state"><option value="">All states &amp; UTs</option>${stateOpts.map(([sl, nm]) => `<option value="${esc(sl)}">${esc(nm)}</option>`).join('')}</select>
+        <select id="mla-all-party" aria-label="Filter by party"><option value="">All parties</option>${parties.map(p => `<option value="${esc(p)}"${p === curParty ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select>
+        <select id="mla-all-sort" aria-label="Sort MLAs">
+          <option value="sn"${curSort === 'sn' ? ' selected' : ''}>Sort: State</option>
+          <option value="m"${curSort === 'm' ? ' selected' : ''}>Sort: MLA (A–Z)</option>
+          <option value="n"${curSort === 'n' ? ' selected' : ''}>Sort: Constituency (A–Z)</option>
+          <option value="p"${curSort === 'p' ? ' selected' : ''}>Sort: Party</option>
+        </select>
+      </div>
+      <div class="mp-src" id="mla-all-count" style="margin:0 0 .7rem;"></div>
+      <div class="mla-grid" id="mla-all-grid"></div>
+      <div id="mla-all-more" style="text-align:center;margin-top:1.1rem;"></div>`;
+
+    bindStateSwitch();
+    let limit = 120;
+
+    const drawAll = (resetLimit) => {
+      if (resetLimit) limit = 120;
+      const term = $('mla-all-q').value.trim().toLowerCase();
+      const sfState = $('mla-all-st').value;
+      const pf = $('mla-all-party').value;
+      const sf = $('mla-all-sort').value;
+      let list = rows.filter(r => {
+        if (sfState && r.s !== sfState) return false;
+        if (pf && r.p !== pf) return false;
+        if (term && !(r.m + ' ' + r.n + ' ' + r.sn + ' ' + r.p + ' ' + r.pc + ' ' + r.mp).toLowerCase().includes(term)) return false;
+        return true;
+      });
+      if (sf === 'm') list.sort((a, b) => (a.m || 'zzz').localeCompare(b.m || 'zzz'));
+      else if (sf === 'n') list.sort((a, b) => a.n.localeCompare(b.n));
+      else if (sf === 'p') list.sort((a, b) => (a.p || 'zzz').localeCompare(b.p || 'zzz') || a.sn.localeCompare(b.sn));
+      else list.sort((a, b) => a.sn.localeCompare(b.sn) || a.n.localeCompare(b.n));
+
+      const shown = list.slice(0, limit);
+      $('mla-all-count').textContent = `Showing ${shown.length.toLocaleString('en-IN')} of ${list.length.toLocaleString('en-IN')} matching constituencies`;
+      if (!shown.length){
+        $('mla-all-grid').innerHTML = `<div class="mla-empty"><div>No MLAs match your search or filters.</div></div>`;
+        $('mla-all-more').innerHTML = '';
+        return;
+      }
+      $('mla-all-grid').innerHTML = shown.map(r => {
+        const display = r.m || 'Vacant';
+        const ini = esc(r.m ? initials(r.m) : '—');
+        const mpLink = r.mp && r.pc
+          ? `<a href="mp.html?state=${encodeURIComponent(r.s)}&amp;seat=${encodeURIComponent(slugify(r.pc))}" style="color:var(--accent);text-decoration:none;font-weight:600;">MP: ${esc(r.mp)}</a>`
+          : (r.pc ? `<span>PC: ${esc(r.pc)}</span>` : '');
+        const inner = `<div class="mla-card-av" aria-hidden="true">${ini}</div>
+          <div style="min-width:0;">
+            <div class="mla-card-n">${esc(display)}</div>
+            <div class="mla-card-s">${esc(r.n)}, ${esc(r.sn)}${r.p ? ` · <span class="${partyClass(r.p)}">${esc(r.p)}</span>` : ''}</div>
+            ${mpLink ? `<div class="mla-card-s" style="margin-top:.12rem;">${mpLink}</div>` : ''}
+          </div>`;
+        return r.wb && r.ac
+          ? `<a class="mla-card" href="mla.html?ac=${r.ac}">${inner}</a>`
+          : `<div class="mla-card" style="cursor:default;">${inner}</div>`;
+      }).join('');
+
+      $('mla-all-more').innerHTML = list.length > shown.length
+        ? `<button type="button" class="mp-btn mp-btn-sec" id="mla-all-more-btn">Show more (${(list.length - shown.length).toLocaleString('en-IN')} left)</button>`
+        : '';
+      const mb = $('mla-all-more-btn');
+      if (mb) mb.addEventListener('click', () => { limit += 120; drawAll(false); });
+    };
+
+    ['mla-all-q', 'mla-all-st', 'mla-all-party', 'mla-all-sort'].forEach(id => $(id).addEventListener('input', () => drawAll(true)));
+    drawAll(true);
+  }
+
   function buildStateList(idxData, execData){
-    const out = [{ slug: 'west-bengal', name: 'West Bengal (294 full dossiers)' }];
+    const out = [
+      { slug: 'all', name: 'All India (3,866 seats)' },
+      { slug: 'west-bengal', name: 'West Bengal (294 full dossiers)' }
+    ];
     const seen = new Set(['west-bengal']);
     const states = (idxData && idxData.states) || {};
     Object.keys(states).sort((a, b) => (states[a].name || a).localeCompare(states[b].name || b)).forEach(slug => {
@@ -598,6 +716,8 @@
     const hit = seats.find(s => String(s.ac) === acParam.trim());
     if (hit) renderProfile(hit);
     else renderDirectory();
+  } else if (stateParam === 'all'){
+    renderAllIndiaAll();
   } else if (stateParam && stateParam !== 'west-bengal'){
     renderAllIndiaState(stateParam);
   } else {
