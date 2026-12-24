@@ -669,3 +669,58 @@
   .kl-box{ break-inside: avoid; border-color: #cbd5e1; }
   body{ background: #fff !important; color: #000 !important; }
 }
+
+/* Dark-mode map readability */
+html[data-theme="dark"] #kl-map .maplibregl-canvas{
+  filter: invert(.92) hue-rotate(180deg) brightness(.95) contrast(.92);
+}
+
+/* My Saved Ward pinned bar */
+.kl-my-ward{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  padding: .75rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(220, 38, 38, .35);
+  background: var(--surface, #fff);
+  margin-bottom: 1.05rem;
+}
+.kl-my-ward[hidden]{ display: none; }
+.kl-my-ward-info{
+  font-size: .86rem;
+  color: var(--ink, #0f172a);
+}
+.kl-my-ward-info small{
+  display: block;
+  font-size: .76rem;
+  color: var(--muted, #64748b);
+  margin-top: .12rem;
+}
+.kl-my-ward-acts{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.kl-my-ward-acts button, .kl-my-ward-acts a{
+  font-size: .76rem;
+  font-weight: 700;
+  padding: .32rem .65rem;
+  border-radius: 999px;
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--bg, #f8fafc);
+  color: var(--ink, #0f172a);
+  text-decoration: none;
+  cursor: pointer;
+}
+.kl-my-ward-acts .is-pri{
+  background: var(--accent, #dc2626);
+  color: #fff;
+  border-color: var(--accent, #dc2626);
+}
+.kl-star-btn[aria-pressed="true"]{
+  border-color: #d97706 !important;
+  color: #b45309 !important;
+}

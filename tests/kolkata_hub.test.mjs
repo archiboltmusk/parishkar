@@ -53,4 +53,12 @@ assert.ok(js.includes('function exportWardsCsv('), 'Missing CSV export helper in
 assert.ok(js.includes('function renderAcChips('), 'Missing AC filter chip renderer in kolkata.js');
 assert.ok(css.includes('@media print'), 'Missing print stylesheet in kolkata.css');
 
+
+assert.ok(html.includes('id="kl-near-me"'), 'Missing Near me GPS button in kolkata.html');
+assert.ok(html.includes('id="kl-my-ward"'), 'Missing My Saved Ward banner in kolkata.html');
+assert.ok(js.includes('function findMyWard('), 'Missing GPS findMyWard helper in kolkata.js');
+assert.ok(js.includes('function copyWhatsAppSummary('), 'Missing WhatsApp summary helper in kolkata.js');
+assert.ok(css.includes('html[data-theme="dark"] #kl-map'), 'Missing dark-mode basemap filter in kolkata.css');
+assert.ok(kasaJs.includes('Open Kolkata Hub →'), 'kasa.js non-home leaderboard should link to kolkata.html');
+
 console.log('kolkata-hub tests passed');

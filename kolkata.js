@@ -228,6 +228,96 @@
     });
   }
 
+  const MY_WARD_KEY = 'parishkar_kl_my_ward';
+  function getSavedWard(){
+    try { const v = Number(localStorage.getItem(MY_WARD_KEY)); return v > 0 ? v : null; } catch { return null; }
+  }
+  function toggleSavedWard(wNum){
+    const cur = getSavedWard();
+    try {
+      if (cur === Number(wNum)) localStorage.removeItem(MY_WARD_KEY);
+      else localStorage.setItem(MY_WARD_KEY, String(wNum));
+    } catch {}
+    renderMyWardBanner();
+    updateInspector(wNum);
+    renderWardGrid();
+  }
+  function renderMyWardBanner(){
+    const wrap = document.getElementById('kl-my-ward');
+    const infoEl = document.getElementById('kl-my-ward-info');
+    const actsEl = document.getElementById('kl-my-ward-acts');
+    if (!wrap || !infoEl || !actsEl) return;
+    const wNum = getSavedWard();
+    const w = wNum ? state.wards[String(wNum)] : null;
+    if (!w){ wrap.hidden = true; return; }
+    const br = state.boroughs[w.borough];
+    const ac = state.wardAc?.get(wNum);
+    infoEl.innerHTML = `<strong>★ My Ward: Ward ${esc(wNum)}</strong> · Borough ${esc(w.borough || '—')} · ${esc(w.councillor || '—')} (${esc(w.party || '—')})<small>${br ? `SPIO: ${esc(br.name)}${br.phone ? ' · ' + esc(br.phone) : ''}` : 'Borough SPIO not listed yet'}${ac?.acInfo ? ` · AC ${esc(ac.acNum)} ${esc(ac.acInfo.name)}` : ''}</small>`;
+    actsEl.innerHTML = `
+      <button type="button" id="kl-mw-show">Show on map</button>
+      <a class="is-pri" href="kasa.html?place=kolkata#report">Report</a>
+      <a href="${esc(buildRtiUrl(wNum, w))}">Draft RTI</a>
+      ${br?.phone ? `<a href="tel:${esc(cleanTel(br.phone))}">Call SPIO</a>` : ''}
+      <button type="button" id="kl-mw-clear">Unpin</button>
+    `;
+    document.getElementById('kl-mw-show')?.addEventListener('click', () => focusWardOnMap(wNum));
+    document.getElementById('kl-mw-clear')?.addEventListener('click', () => toggleSavedWard(wNum));
+    wrap.hidden = false;
+  }
+
+  function copyWhatsAppSummary(wNum, btn){
+    const w = state.wards[String(wNum)];
+    if (!w) return;
+    const br = state.boroughs[w.borough];
+    const ac = state.wardAc?.get(Number(wNum));
+    const lines = [
+      `KMC Ward ${wNum} (Borough ${w.borough || '—'})`,
+      `Councillor: ${w.councillor || '—'} (${w.party || '—'})`,
+      ac?.acInfo ? `AC ${ac.acNum} ${ac.acInfo.name}: ${ac.acInfo.person || ''}` : '',
+      br ? `Borough SPIO: ${br.name}${br.phone ? ' · ' + br.phone : ''}${br.email ? ' · ' + br.email : ''}` : '',
+      br?.office ? `Office: ${br.office}` : '',
+      `Details: ${location.origin}${location.pathname}#ward=${wNum}`
+    ].filter(Boolean);
+    const done = () => {
+      if (!btn) return;
+      const prev = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    };
+    if (navigator.clipboard?.writeText){
+      navigator.clipboard.writeText(lines.join('\n')).then(done).catch(() => {});
+    } else {
+      done();
+    }
+  }
+
+  function findMyWard(btn){
+    if (!navigator.geolocation || !state.geo?.features?.length){
+      if (btn) btn.textContent = 'Unavailable';
+      return;
+    }
+    const prev = btn ? btn.textContent : 'Near me';
+    if (btn){ btn.disabled = true; btn.textContent = 'Locating…'; }
+    navigator.geolocation.getCurrentPosition(pos => {
+      const pt = [pos.coords.longitude, pos.coords.latitude];
+      const hit = state.geo.features.find(f => pointInGeom(pt, f.geometry));
+      if (btn){ btn.disabled = false; btn.textContent = prev; }
+      const wNum = Number(hit?.properties?.ward);
+      if (wNum){
+        focusWardOnMap(wNum);
+      } else if (btn){
+        btn.textContent = 'Outside KMC';
+        setTimeout(() => { btn.textContent = prev; }, 2200);
+      }
+    }, () => {
+      if (btn){
+        btn.disabled = false;
+        btn.textContent = 'Location off';
+        setTimeout(() => { btn.textContent = prev; }, 2200);
+      }
+    }, { timeout: 8000 });
+  }
+
   function copyWardLink(wNum, btn){
     const url = `${location.origin}${location.pathname}#ward=${wNum}`;
     const done = () => {
@@ -277,9 +367,14 @@
     if (br?.email) links.push(`<a href="mailto:${esc(br.email)}?subject=${encodeURIComponent('Civic grievance / RTI — KMC Ward ' + wNum)}">Email SPIO</a>`);
     links.push(`<a href="${esc(buildRtiUrl(wNum, w))}">Draft RTI →</a>`);
     links.push(`<button type="button" class="kl-copy-btn" id="kl-copy-ward">Copy link</button>`);
+    const isPinned = getSavedWard() === Number(wNum);
+    links.push(`<button type="button" class="kl-star-btn" id="kl-star-ward" aria-pressed="${isPinned}">${isPinned ? '★ My Ward' : '☆ Pin Ward'}</button>`);
+    links.push(`<button type="button" class="kl-copy-btn" id="kl-wa-ward">WhatsApp</button>`);
     links.push(`<button type="button" id="kl-print-ward">Print</button>`);
     acts.innerHTML = links.join('');
     document.getElementById('kl-copy-ward')?.addEventListener('click', e => copyWardLink(wNum, e.currentTarget));
+    document.getElementById('kl-star-ward')?.addEventListener('click', () => toggleSavedWard(wNum));
+    document.getElementById('kl-wa-ward')?.addEventListener('click', e => copyWhatsAppSummary(wNum, e.currentTarget));
     document.getElementById('kl-print-ward')?.addEventListener('click', () => window.print());
     document.querySelectorAll('.kl-ward-card').forEach(el => {
       el.classList.toggle('is-selected', Number(el.dataset.ward) === Number(wNum));
@@ -344,6 +439,7 @@
           ${mapped ? `<button type="button" data-focus-ward="${n}">Show on map</button>` : '<span class="kl-meta-note">Polygon pending</span>'}
           <a href="kasa.html?place=kolkata#report">Report</a>
           <a href="${esc(buildRtiUrl(n, w))}">Draft RTI</a>
+          <button type="button" class="kl-star-btn" data-star-ward="${n}" aria-pressed="${getSavedWard() === n}">${getSavedWard() === n ? '★' : '☆'}</button>
           <button type="button" class="kl-copy-btn" data-copy-ward="${n}">Share</button>
           ${br?.phone ? `<a href="tel:${esc(cleanTel(br.phone))}">Call SPIO</a>` : ''}
         </div>
@@ -351,6 +447,9 @@
     }).join('');
     grid.querySelectorAll('[data-focus-ward]').forEach(btn => {
       btn.addEventListener('click', () => focusWardOnMap(Number(btn.dataset.focusWard)));
+    });
+    grid.querySelectorAll('[data-star-ward]').forEach(btn => {
+      btn.addEventListener('click', () => toggleSavedWard(Number(btn.dataset.starWard)));
     });
     grid.querySelectorAll('[data-copy-ward]').forEach(btn => {
       btn.addEventListener('click', () => copyWardLink(Number(btn.dataset.copyWard), btn));
@@ -710,6 +809,7 @@
 
   async function boot(){
     const searchEl = document.getElementById('kl-ward-q');
+    document.getElementById('kl-near-me')?.addEventListener('click', e => findMyWard(e.currentTarget));
     document.getElementById('kl-export-csv')?.addEventListener('click', exportWardsCsv);
     document.addEventListener('keydown', e => {
       if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA'){
@@ -721,6 +821,7 @@
     searchEl?.addEventListener('input', e => {
       state.query = e.target.value;
       renderWardGrid();
+      renderMyWardBanner();
       applyHashWard();
       window.addEventListener('hashchange', applyHashWard);
     });

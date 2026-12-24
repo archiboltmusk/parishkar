@@ -75,6 +75,11 @@
     <a class="kl-btn is-pri" href="kasa.html?place=kolkata#report" data-i18n="report_cta">Report in Kolkata →</a>
   </div>
 
+  <div class="kl-my-ward" id="kl-my-ward" hidden aria-live="polite">
+    <div class="kl-my-ward-info" id="kl-my-ward-info"></div>
+    <div class="kl-my-ward-acts" id="kl-my-ward-acts"></div>
+  </div>
+
   <nav class="kl-jump" aria-label="Jump to section">
     <a href="#sec-map">Ward Map (141)</a>
     <a href="#sec-helplines">Helplines</a>
@@ -185,6 +190,7 @@
 
     <div class="kl-search-row">
       <input type="search" class="kl-search" id="kl-ward-q" placeholder="Search ward #, councillor, borough (e.g. VIII), PIN (e.g. 700002), road, or party…" data-i18n-placeholder="search_ph" aria-label="Search KMC wards">
+      <button type="button" class="kl-csv-btn" id="kl-near-me">Near me</button>
       <button type="button" class="kl-csv-btn" id="kl-export-csv">Export CSV</button>
       <span class="kl-count-pill" id="kl-ward-count">144 of 144</span>
     </div>
