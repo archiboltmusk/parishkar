@@ -113,7 +113,195 @@
     return new Promise((resolve) => setTimeout(() => resolve(waitForMapLibre(attempt + 1)), 100));
   }
 
-  function renderWardDetail(id, town, geo, meta) {
+  const slugKey = (s) => String(s || '')
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+  const fmtMoney = (n) => {
+    const v = Number(n);
+    if (!isFinite(v) || v < 0) return '—';
+    if (v >= 1e7) return `₹${(v / 1e7).toFixed(2)} Cr`;
+    if (v >= 1e5) return `₹${(v / 1e5).toFixed(1)} L`;
+    return `₹${Math.round(v).toLocaleString('en-IN')}`;
+  };
+
+  function pipRing(x, y, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const xi = ring[i][0], yi = ring[i][1];
+      const xj = ring[j][0], yj = ring[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-12) + xi)) {
+        inside = !inside;
+      }
+    }
+    return inside;
+  }
+
+  function pipGeom(x, y, geom) {
+    if (!geom || !geom.coordinates) return false;
+    if (geom.type === 'Polygon') {
+      if (!pipRing(x, y, geom.coordinates[0])) return false;
+      for (let h = 1; h < geom.coordinates.length; h++) {
+        if (pipRing(x, y, geom.coordinates[h])) return false;
+      }
+      return true;
+    }
+    if (geom.type === 'MultiPolygon') {
+      for (let p = 0; p < geom.coordinates.length; p++) {
+        const poly = geom.coordinates[p];
+        if (pipRing(x, y, poly[0])) {
+          let inHole = false;
+          for (let h = 1; h < poly.length; h++) {
+            if (pipRing(x, y, poly[h])) { inHole = true; break; }
+          }
+          if (!inHole) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function findAcByPoint(acFeatures, x, y) {
+    for (let i = 0; i < acFeatures.length; i++) {
+      const f = acFeatures[i];
+      const b = f._bbox;
+      if (b && (x < b[0][0] || x > b[1][0] || y < b[0][1] || y > b[1][1])) continue;
+      if (pipGeom(x, y, f.geometry)) return f;
+    }
+    return null;
+  }
+
+  function findSeat(seats, name, acNo) {
+    if (!seats || typeof seats !== 'object') return null;
+    const rawKey = slugKey(name);
+    if (rawKey && seats[rawKey]) return seats[rawKey];
+    const entries = Object.values(seats);
+    for (let i = 0; i < entries.length; i++) {
+      const s = entries[i];
+      if (!s) continue;
+      if (acNo != null && s.ac != null && Number(s.ac) === Number(acNo)) return s;
+      if (rawKey && slugKey(s.name) === rawKey) return s;
+    }
+    return null;
+  }
+
+  function renderReps(opts) {
+    const el = document.getElementById('ch-reps');
+    if (!el) return;
+    const { acProps, mlaSeat, mpSeat, stateSlug, scopeLabel, multiAcCount } = opts;
+    if (!acProps) {
+      el.hidden = true;
+      el.innerHTML = '';
+      return;
+    }
+
+    const acName = acProps.name || 'Assembly Constituency';
+    const acNum = acProps.ac != null ? `AC #${esc(acProps.ac)} · ` : '';
+    const mlaName = (mlaSeat && mlaSeat.person) || acProps.mla || '—';
+    const mlaParty = (mlaSeat && mlaSeat.party) || acProps.mla_party || '';
+    const mlaAff = mlaSeat && mlaSeat.affidavit;
+    const mlaPhoto = mlaSeat && mlaSeat.photo && mlaSeat.photo.url;
+
+    const pcName = (mpSeat && mpSeat.name) || acProps.pc || (mlaSeat && mlaSeat.pcName) || 'Lok Sabha';
+    const mpName = (mpSeat && mpSeat.mp && mpSeat.mp.name) || acProps.mp || (mlaSeat && mlaSeat.mp) || '—';
+    const mpParty = (mpSeat && mpSeat.mp && mpSeat.mp.party) || acProps.mp_party || (mlaSeat && mlaSeat.mpParty) || '';
+    const mplads = mpSeat && mpSeat.mplads;
+    const prs = mpSeat && mpSeat.prs;
+    const mpAff = mpSeat && mpSeat.affidavit;
+
+    const spentPct = mplads && Number(mplads.allocated) > 0
+      ? Math.min(100, Math.round((Number(mplads.spent || 0) / Number(mplads.allocated)) * 1000) / 10)
+      : null;
+
+    const mlaMeta = [];
+    if (mlaAff) {
+      if (mlaAff.edu) mlaMeta.push(esc(mlaAff.edu));
+      if (mlaAff.assets != null) mlaMeta.push(`Assets ${esc(fmtMoney(mlaAff.assets))}`);
+      if (mlaAff.liab != null) mlaMeta.push(`Liab ${esc(fmtMoney(mlaAff.liab))}`);
+      if (mlaAff.cases != null) mlaMeta.push(`${esc(mlaAff.cases)} case${Number(mlaAff.cases) === 1 ? '' : 's'}`);
+    }
+
+    const mpMeta = [];
+    if (mpAff) {
+      if (mpAff.edu) mpMeta.push(esc(mpAff.edu));
+      if (mpAff.assets != null) mpMeta.push(`Assets ${esc(fmtMoney(mpAff.assets))}`);
+      if (mpAff.liab != null) mpMeta.push(`Liab ${esc(fmtMoney(mpAff.liab))}`);
+      if (mpAff.cases != null) {
+        mpMeta.push(`${esc(mpAff.cases)} case${Number(mpAff.cases) === 1 ? '' : 's'}${mpAff.serious ? ' (serious)' : ''}`);
+      }
+    }
+
+    const mlaCard = [
+      '<article class="ch-rep-card">',
+      '  <div class="ch-rep-head">',
+      '    <div>',
+      `      <div class="ch-rep-role">MLA · ${acNum}${esc(acName)}</div>`,
+      `      <div class="ch-rep-name">${esc(mlaName)}${mlaParty ? ` <span class="ch-party">${esc(mlaParty)}</span>` : ''}</div>`,
+      '    </div>',
+      mlaPhoto ? `    <img class="ch-rep-photo" src="${esc(mlaPhoto)}" alt="${esc(mlaName)}" loading="lazy">` : '',
+      '  </div>',
+      mlaMeta.length ? `  <div class="ch-rep-meta">${mlaMeta.join(' · ')}</div>` : '  <div class="ch-rep-meta">Loading affidavit details…</div>',
+      '  <div class="ch-rep-links">',
+      mlaAff && mlaAff.url ? `    <a class="ch-act-link" href="${esc(mlaAff.url)}" target="_blank" rel="noopener">MyNeta Affidavit</a>` : '',
+      mlaSeat && mlaSeat.photo && mlaSeat.photo.page ? `    <a class="ch-act-link" href="${esc(mlaSeat.photo.page)}" target="_blank" rel="noopener">Official Assembly Profile</a>` : '',
+      `    <a class="ch-act-link" href="mla.html?state=${encodeURIComponent(stateSlug || '')}">All MLAs</a>`,
+      '  </div>',
+      '</article>',
+    ].join('');
+
+    const mpladsHtml = mplads ? [
+      '<div class="ch-mplads">',
+      `  <div class="ch-mplads-row"><span>MPLADS Spent</span><strong>${esc(fmtMoney(mplads.spent))} / ${esc(fmtMoney(mplads.allocated))}${spentPct != null ? ` (${spentPct}%)` : ''}</strong></div>`,
+      `  <div class="ch-bar"><span style="width:${spentPct != null ? spentPct : 0}%"></span></div>`,
+      `  <div class="ch-mplads-sub">Recommended ${esc(fmtMoney(mplads.recommended))} · ${esc(mplads.worksCompleted ?? 0)} / ${esc(mplads.worksRecommended ?? 0)} works completed</div>`,
+      '</div>',
+    ].join('') : '';
+
+    const prsHtml = prs ? [
+      '<div class="ch-prs">',
+      `  <div><span class="ch-prs-k">Attendance</span><span class="ch-prs-v">${esc(prs.attendance ?? '—')}%</span><span class="ch-prs-avg">Nat ${esc(prs.avg?.national?.attendance ?? '—')}% · State ${esc(prs.avg?.state?.attendance ?? '—')}%</span></div>`,
+      `  <div><span class="ch-prs-k">Debates</span><span class="ch-prs-v">${esc(prs.debates ?? '—')}</span><span class="ch-prs-avg">Nat ${esc(prs.avg?.national?.debates ?? '—')} · State ${esc(prs.avg?.state?.debates ?? '—')}</span></div>`,
+      `  <div><span class="ch-prs-k">Questions</span><span class="ch-prs-v">${esc(prs.questions ?? '—')}</span><span class="ch-prs-avg">Nat ${esc(prs.avg?.national?.questions ?? '—')} · State ${esc(prs.avg?.state?.questions ?? '—')}</span></div>`,
+      '</div>',
+    ].join('') : '';
+
+    const mpCard = [
+      '<article class="ch-rep-card">',
+      '  <div class="ch-rep-head">',
+      '    <div>',
+      `      <div class="ch-rep-role">Lok Sabha MP · ${esc(pcName)} PC</div>`,
+      `      <div class="ch-rep-name">${esc(mpName)}${mpParty ? ` <span class="ch-party">${esc(mpParty)}</span>` : ''}</div>`,
+      '    </div>',
+      '  </div>',
+      mpladsHtml,
+      prsHtml,
+      mpMeta.length ? `  <div class="ch-rep-meta">${mpMeta.join(' · ')}</div>` : '',
+      '  <div class="ch-rep-links">',
+      prs && prs.url ? `    <a class="ch-act-link" href="${esc(prs.url)}" target="_blank" rel="noopener">PRS Track</a>` : '',
+      mpAff && mpAff.url ? `    <a class="ch-act-link" href="${esc(mpAff.url)}" target="_blank" rel="noopener">MyNeta Affidavit</a>` : '',
+      `    <a class="ch-act-link" href="mps.html?state=${encodeURIComponent(stateSlug || '')}">All MPs</a>`,
+      '  </div>',
+      '</article>',
+    ].join('');
+
+    const headNote = multiAcCount > 1
+      ? ` · showing ${esc(scopeLabel)} (city spans ${esc(multiAcCount)} constituencies — click any ward to switch)`
+      : ` · ${esc(scopeLabel)}`;
+
+    el.innerHTML = [
+      `<div class="ch-reps-kicker">Elected Representatives${headNote}</div>`,
+      `<div class="ch-reps-grid">${mlaCard}${mpCard}</div>`,
+    ].join('');
+    el.hidden = false;
+
+    el.querySelectorAll('.ch-rep-photo').forEach((img) => {
+      img.addEventListener('error', () => { img.hidden = true; });
+    });
+  }
+
+  function renderWardDetail(id, town, geo, meta, stateSlug) {
     const detail = document.getElementById('ch-detail');
     const title = document.getElementById('ch-title');
     const sub = document.getElementById('ch-sub');
@@ -148,6 +336,59 @@
       ].join('');
     }
 
+    const repState = { acFeatures: [], mlaSeats: null, mpSeats: null, multiAcCount: 0 };
+    let lastRepPoint = bbox ? [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2] : null;
+    let lastRepLabel = town.name;
+
+    function updateRepsForPoint(pt, label) {
+      if (!pt || !repState.acFeatures.length) return;
+      lastRepPoint = pt;
+      lastRepLabel = label;
+      const acFeat = findAcByPoint(repState.acFeatures, pt[0], pt[1]);
+      if (!acFeat) return;
+      const p = acFeat.properties || {};
+      const mlaSeat = findSeat(repState.mlaSeats, p.name, p.ac);
+      const mpSeat = findSeat(repState.mpSeats, p.pc || (mlaSeat && mlaSeat.pcName), null);
+      renderReps({
+        acProps: p,
+        mlaSeat,
+        mpSeat,
+        stateSlug,
+        scopeLabel: label,
+        multiAcCount: repState.multiAcCount,
+      });
+    }
+
+    if (stateSlug && bbox) {
+      getJson(`places/in/${encodeURIComponent(stateSlug)}.geojson`).then((stGeo) => {
+        if (!stGeo || !Array.isArray(stGeo.features)) return;
+        const acs = [];
+        let overlapCount = 0;
+        for (let i = 0; i < stGeo.features.length; i++) {
+          const f = stGeo.features[i];
+          if (!f || !f.properties || f.properties.kind !== 'ac') continue;
+          const b = geomBounds(f.geometry);
+          f._bbox = b;
+          acs.push(f);
+          if (b && !(b[1][0] < bbox[0] || b[0][0] > bbox[2] || b[1][1] < bbox[1] || b[0][1] > bbox[3])) {
+            overlapCount++;
+          }
+        }
+        repState.acFeatures = acs;
+        repState.multiAcCount = overlapCount;
+        updateRepsForPoint(lastRepPoint, lastRepLabel);
+
+        Promise.all([
+          getJson(`places/mla/${encodeURIComponent(stateSlug)}.json`),
+          getJson(`places/mp/${encodeURIComponent(stateSlug)}.json`),
+        ]).then(([mlaData, mpData]) => {
+          if (mlaData && mlaData.seats) repState.mlaSeats = mlaData.seats;
+          if (mpData && mpData.seats) repState.mpSeats = mpData.seats;
+          updateRepsForPoint(lastRepPoint, lastRepLabel);
+        });
+      });
+    }
+
     const sorted = geo.features.slice().sort((a, b) => Number(a.properties?.ward || 0) - Number(b.properties?.ward || 0));
     let activeWard = null;
     let map = null;
@@ -157,6 +398,10 @@
       const p = f.properties || {};
       const wNo = p.ward != null ? String(p.ward) : '';
       const wName = p.name || '';
+      const wb = geomBounds(f.geometry);
+      if (wb) {
+        updateRepsForPoint([(wb[0][0] + wb[1][0]) / 2, (wb[0][1] + wb[1][1]) / 2], `Ward #${wNo}${wName ? ` ${wName}` : ''}`);
+      }
       if (wardCard) {
         wardCard.hidden = false;
         wardCard.innerHTML = [
@@ -318,13 +563,17 @@
       if (sub) sub.textContent = `City ID "${id}" not found in All-India towns index. Pick or search another city below.`;
       return;
     }
-    const geo = await getJson(`places/in/wards/${encodeURIComponent(id)}.geojson`);
+    const [geo, townStateMap] = await Promise.all([
+      getJson(`places/in/wards/${encodeURIComponent(id)}.geojson`),
+      getJson('places/in/town_state.json'),
+    ]);
     if (!geo || !Array.isArray(geo.features)) {
       const sub = document.getElementById('ch-sub');
       if (sub) sub.textContent = `Ward boundary file missing for ${town.name} (${id}).`;
       return;
     }
-    renderWardDetail(id, town, geo, meta);
+    const stateSlug = townStateMap && townStateMap[id] ? townStateMap[id] : null;
+    renderWardDetail(id, town, geo, meta, stateSlug);
   }
 
   if (document.readyState === 'loading') {

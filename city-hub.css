@@ -307,3 +307,164 @@
   color: #e6edf3;
   border-color: rgba(255, 255, 255, 0.18);
 }
+
+/* Representatives (MLA / MP / MPLADS / PRS / Affidavit) */
+.ch-reps {
+  margin-bottom: 14px;
+}
+.ch-reps[hidden] { display: none !important; }
+
+.ch-reps-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.72;
+  margin-bottom: 8px;
+}
+
+.ch-reps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ch-rep-card {
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line, rgba(20, 25, 35, 0.14));
+  background: var(--surface, #fff);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ch-rep-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ch-rep-role {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.68;
+}
+
+.ch-rep-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-top: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ch-party {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(20, 25, 35, 0.2));
+  opacity: 0.85;
+}
+
+.ch-rep-photo {
+  width: 46px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line, rgba(20, 25, 35, 0.14));
+  flex: 0 0 auto;
+}
+
+.ch-rep-meta {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  line-height: 1.4;
+}
+
+.ch-rep-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.ch-mplads {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ch-mplads-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.18);
+  overflow: hidden;
+}
+
+.ch-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent, #dc2626);
+  border-radius: 999px;
+}
+
+.ch-mplads-sub {
+  font-size: 0.74rem;
+  opacity: 0.72;
+}
+
+.ch-prs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ch-prs > div {
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line, rgba(20, 25, 35, 0.11));
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ch-prs-k {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.66;
+  font-weight: 700;
+}
+
+.ch-prs-v {
+  font-size: 0.94rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-prs-avg {
+  font-size: 0.66rem;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 860px) {
+  .ch-reps-grid {
+    grid-template-columns: 1fr;
+  }
+}
