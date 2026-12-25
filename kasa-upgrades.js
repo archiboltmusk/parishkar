@@ -446,7 +446,7 @@
       };
       btn.addEventListener("click", toggle);
       btn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") toggle(e); });
-      item.appendChild(btn);
+      (item.querySelector(".k-list-main") || item).appendChild(btn);
     });
   }
 

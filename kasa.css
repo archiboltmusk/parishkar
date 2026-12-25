@@ -221,7 +221,7 @@ body[data-app-layout] .maplibregl-ctrl-attrib a{color:#374151!important;}
 .k-list-group span:last-child{color:var(--text-md);text-transform:none;letter-spacing:0;}
 .k-list-item{display:flex;gap:.85rem;align-items:center;text-align:left;padding:.6rem;background:var(--ink2);border:1px solid var(--border);border-radius:6px;transition:border-color .15s;}
 .k-list-item:hover{border-color:var(--border2);}
-.k-list-item img,.k-list-noimg{width:64px;height:64px;border-radius:4px;object-fit:cover;flex-shrink:0;background:var(--ink3);display:flex;align-items:center;justify-content:center;font-size:1.6rem;}
+.k-list-item img,.k-list-noimg{width:64px;height:64px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--surface2,#f1f5f9);display:flex;align-items:center;justify-content:center;font-size:1.5rem;}
 .k-list-main{display:flex;flex-direction:column;gap:.2rem;min-width:0;}
 .k-list-title{font-family:var(--serif);font-weight:600;font-size:1.02rem;color:var(--cream);}
 .k-list-where{font-size:.85rem;color:var(--text-md);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -1419,3 +1419,6 @@ body[data-app-layout] .k-toast.k-toast-warn{background:#0f172a;color:#ffffff;bor
 .k-nav-links .is-place-dim{position:relative;opacity:.58;transition:opacity .15s ease;}
 .k-nav-links .is-place-dim:hover,.k-nav-links .is-place-dim:focus-visible{opacity:1;}
 .k-nav-links .is-place-dim[data-place-badge]:not([data-place-badge=""])::after{content:attr(data-place-badge);position:absolute;top:2px;right:2px;padding:1px 4px;border-radius:999px;background:#f1f5f9;border:1px solid #cbd5e1;color:#475569;font:700 8px/1.15 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;letter-spacing:.04em;pointer-events:none;}
+
+.k-wc-stats{display:flex;flex-wrap:wrap;align-items:center;gap:4px;}
+.k-wc-sep{opacity:.55;}

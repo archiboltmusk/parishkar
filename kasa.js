@@ -1848,7 +1848,7 @@ function addPlaceLayers(slug){
       if (card && state.selectedWard == null && !document.body.classList.contains('k-sheet-open')) {
         const wReports = (state.reports || []).filter(r => r.place === slug && Number(r.placeWard) === n);
         const wOpen = wReports.filter(isUnresolved).length;
-        card.innerHTML = `<div class="k-wc-head"><b>Ward ${n}</b></div><div class="k-wc-councillor">${esc(p.name)}</div><div class="k-wc-stats"><span class="k-wc-open">${wOpen} unresolved</span><span>${wReports.length} reported</span></div>`;
+        card.innerHTML = `<div class="k-wc-head"><b>Ward ${n}</b></div><div class="k-wc-councillor">${esc(p.name)}</div><div class="k-wc-stats"><span class="k-wc-open">${wOpen} unresolved</span><span class="k-wc-sep" aria-hidden="true"> · </span><span>${wReports.length} reported</span></div>`;
         card.hidden = false;
       }
     }
@@ -3481,19 +3481,42 @@ function matchesQuery(r, q){
 function renderList(){
   if (state.view !== 'list') return;
   if (intelligence?.list(state.listQuery)) return;
-  const list = sortReports(filtered().filter(onMap).filter(r => matchesQuery(r, state.listQuery)));
+  const cur = window.KasaPlaces?.current || '';
+  const isPurulia = !cur || cur === 'purulia' || cur === 'district:purulia';
+  const curObj = !isPurulia && window.KasaPlaces?.bySlug ? window.KasaPlaces.bySlug(cur) : null;
+  const curName = curObj?.name || (cur ? cur.replace(/^district:/, '').replace(/-/g, ' ') : 'Purulia');
+  const list = sortReports(filtered().filter(inScope).filter(onMap).filter(r => matchesQuery(r, state.listQuery)));
   document.getElementById('k-list-count').textContent = t('list_count', { n: list.length });
   const box = document.getElementById('k-list-items');
+  if (box && !box.dataset.imgErrBound){
+    box.dataset.imgErrBound = '1';
+    box.addEventListener('error', (e) => {
+      const img = e.target;
+      if (img && img.tagName === 'IMG' && img.parentElement){
+        const fallback = document.createElement('span');
+        fallback.className = 'k-list-noimg';
+        fallback.setAttribute('aria-hidden', 'true');
+        fallback.textContent = img.dataset.icon || '📍';
+        img.replaceWith(fallback);
+      }
+    }, true);
+  }
   if (!state.reports.length && state.loading){
     box.innerHTML = Array.from({ length: 4 }, () => '<div class="k-list-skel" aria-hidden="true"><i></i><i></i><i></i></div>').join('');
     return;
   }
   if (!list.length){
     const hasFilter = !!(state.listQuery || (state.filters && (state.filters.severity || state.filters.status || state.filters.category || state.filters.ward || state.filters.place)) || state.nearbyOnly);
+    const hubHref = cur === 'kolkata' ? 'kolkata.html' : cur === 'bengaluru' ? 'bengaluru.html' : '';
+    const emptyTitle = (!isPurulia && !hasFilter) ? `No reports in ${curName} yet` : t('list_empty');
+    const emptySub = hasFilter
+      ? 'Try clearing one or more active filters to see reports.'
+      : (!isPurulia ? `Reports filed in ${curName} will appear here.` : 'No reports have been filed in this view yet.');
     box.innerHTML = `<div class="k-list-empty-card">
-      <b>${esc(t('list_empty'))}</b>
-      <small>${hasFilter ? 'Try clearing one or more active filters to see reports.' : 'No reports have been filed in this view yet.'}</small>
+      <b>${esc(emptyTitle)}</b>
+      <small>${esc(emptySub)}</small>
       ${hasFilter ? '<button type="button" class="k-chip-clear" data-reset-all-filters>Reset filters</button>' : ''}
+      ${!hasFilter && hubHref ? `<a class="k-chip-clear" href="${esc(hubHref)}" style="display:inline-block;margin-top:8px;text-decoration:none">Open ${esc(curName)} Hub →</a>` : ''}
     </div>`;
     box.querySelector('[data-reset-all-filters]')?.addEventListener('click', () => clearAllFilters());
     return;
@@ -3519,7 +3542,7 @@ function renderList(){
     const head = groupOf && groupOf(r) !== prev ? heads(prev = groupOf(r)) : '';
     return `${head}
     <button type="button" class="k-list-item" data-open="${esc(r.id)}">
-      ${r.photo ? `<img src="${esc(r.photo)}" alt="" loading="lazy" width="64" height="64">` : `<span class="k-list-noimg">${c.icon}</span>`}
+      ${r.photo ? `<img src="${esc(r.photo)}" alt="" loading="lazy" width="64" height="64" data-icon="${esc(c.icon)}">` : `<span class="k-list-noimg">${c.icon}</span>`}
       <span class="k-list-main">
         <span class="k-list-title">${c.icon} ${esc(t('cat_' + r.category))}</span>
         <span class="k-list-where">${esc(placeText(r))}${(r.landmark || r.address) && (r.ward || r.block) ? ' · ' + esc(placeLabel(r)) : ''}</span>
@@ -3586,13 +3609,24 @@ function updateStats(){
 function renderPillTray(){
   const tray = document.getElementById('k-pill-tray');
   if (!tray) return;
-  const stats = Object.values(wardStats())
+  const cur = window.KasaPlaces?.current || '';
+  const isPurulia = !cur || cur === 'purulia' || cur === 'district:purulia';
+  const curObj = !isPurulia && window.KasaPlaces?.bySlug ? window.KasaPlaces.bySlug(cur) : null;
+  const curName = isPurulia ? ((typeof CITY_NAME === 'string' && CITY_NAME) ? CITY_NAME : 'Purulia') : (curObj?.name || cur.replace(/^district:/, '').replace(/-/g, ' '));
+  const place = curName.toUpperCase();
+  const stats = Object.values(wardStats(isPurulia ? undefined : cur))
     .filter(s => s.open > 0)
     .sort((a, b) => b.open - a.open || b.fake - a.fake || a.ward - b.ward)
     .slice(0, 5);
   const totalOpen = scopedPrimaries().filter(isUnresolved).length;
   if (!stats.length){
-    tray.innerHTML = `<span class="k-pill-tray-empty">${esc(t('lb_all_clear'))}</span>`;
+    if (!isPurulia){
+      const hubHref = cur === 'kolkata' ? 'kolkata.html' : cur === 'bengaluru' ? 'bengaluru.html' : '';
+      const hubLink = hubHref ? ` <a href="${esc(hubHref)}" style="color:inherit;font-weight:700;text-decoration:underline;margin-left:4px">${esc(curName)} Hub →</a>` : '';
+      tray.innerHTML = `<div class="k-pill-tray-head">${esc(place)} WARDS</div><span class="k-pill-tray-empty">No open reports in ${esc(curName)} yet.${hubLink}</span>`;
+    } else {
+      tray.innerHTML = `<span class="k-pill-tray-empty">${esc(t('lb_all_clear'))}</span>`;
+    }
     return;
   }
   const allBtn = `<button type="button" class="k-pill-tray-item${state.selectedWard == null ? ' is-active' : ''}" data-pill-ward="">
@@ -3601,7 +3635,7 @@ function renderPillTray(){
     <span class="k-pill-tray-cnt">${totalOpen}</span>
   </button>`;
   const wardBtns = stats.map(s => {
-    const c = state.wards[s.ward]?.councillor_name || '';
+    const c = isPurulia ? (state.wards[s.ward]?.councillor_name || '') : '';
     const active = Number(state.selectedWard) === Number(s.ward);
     return `<button type="button" class="k-pill-tray-item${active ? ' is-active' : ''}" data-pill-ward="${s.ward}" title="${esc(c ? t('acc_ward', { n: s.ward }) + ' · ' + c : t('acc_ward', { n: s.ward }))}">
       <span class="k-pill-avatar">W${s.ward}</span>
@@ -3610,7 +3644,6 @@ function renderPillTray(){
     </button>`;
   }).join('');
   const verified = scopedPrimaries().filter(r => r.status === 'resolved' && r.resolution !== 'legacy_unverified').length;
-  const place = (typeof CITY_NAME === 'string' && CITY_NAME) ? CITY_NAME.toUpperCase() : 'AREA';
   const fixedNote = verified > 0 ? `<div class="k-pill-tray-foot"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ${verified} ${esc(t('fixed_chip') || 'fixed')}</div>` : '';
   tray.innerHTML = `<div class="k-pill-tray-head">${esc(place)} WARDS</div><div class="k-pill-tray-row">${allBtn + wardBtns}</div>${fixedNote}`;
 }

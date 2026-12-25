@@ -34,4 +34,10 @@ assert.ok(siteShellJs.includes('[a-z]+-digest|jago|events'), 'site-shell.js miss
 assert.ok(kasaJs.includes("if (what !== 'brand' || !activeMode || drawer.hidden) return;"), 'Slide-out drawer must listen for KasaPlaces brand updates');
 assert.ok(kasaJs.includes('KasaPlaces.onView(c.lat, c.lng, mainMap.getZoom());'), 'openSide must sync KasaPlaces.onView from current map view');
 
+
+// 8. renderList and renderPillTray must scope strictly to active city & format tooltip separator
+assert.ok(kasaJs.includes('filtered().filter(inScope).filter(onMap)'), 'renderList must filter by inScope');
+assert.ok(kasaJs.includes('wardStats(isPurulia ? undefined : cur)'), 'renderPillTray must pass active city slug to wardStats');
+assert.ok(kasaJs.includes('<span class="k-wc-sep" aria-hidden="true"> · </span>'), 'ward tooltip must separate unresolved and reported counts');
+
 console.log('kasa-multicity leak guard passed');
