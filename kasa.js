@@ -1914,11 +1914,52 @@ async function addDistrictLayers(){
       paint: { 'text-color': TXT_GREEN, 'text-opacity': LABEL_OP(.7), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
   });
   mainMap.on('moveend', loadLocalInView);
+  mainMap.on('moveend', loadPuruliaVillagesInView);
   mainMap.on('moveend', loadReportsInView);
   mainMap.on('click', onAreaTap);
   loadLocalInView();
+  loadPuruliaVillagesInView();
   addTownLayers();
   addIndiaLayers();
+}
+
+/* Lazy per-block Purulia village (mouza) outlines from tools/build-purulia-villages.py.
+   Downloads nothing until zoom >= 12.2 over Purulia; loads only intersecting blocks (~90-150 KB each). */
+let _pvIndexPromise = null, _pvLoaded = new Set(), _pvFeatures = [], _pvSourceAdded = false;
+const _pvLoadBlock = b => {
+  if (_pvLoaded.has(b.id)) return;
+  _pvLoaded.add(b.id);
+  getJson(b.file).then(g => {
+    if (!g?.features?.length || !mainMap) return;
+    _pvFeatures.push(...g.features);
+    const data = { type: 'FeatureCollection', features: _pvFeatures };
+    if (!_pvSourceAdded && !mainMap.getSource('purulia-villages')){
+      _pvSourceAdded = true;
+      mainMap.addSource('purulia-villages', { type: 'geojson', data });
+      mainMap.addLayer({ id: 'purulia-villages-line', type: 'line', source: 'purulia-villages', minzoom: 12.2,
+        paint: { 'line-color': daylightMap ? '#0f766e' : '#5eead4', 'line-opacity': .45, 'line-width': .9, 'line-dasharray': [2, 2] } }, 'clusters');
+      mainMap.addLayer({ id: 'purulia-villages-label', type: 'symbol', source: 'purulia-villages', minzoom: 12.8,
+        layout: { 'text-field': ['get', 'n'], 'text-size': 10.5, 'text-font': ['Noto Sans Regular'], 'text-padding': 6, 'text-allow-overlap': false },
+        paint: { 'text-color': daylightMap ? '#115e59' : '#99f6e4', 'text-opacity': LABEL_OP(.82), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
+    } else if (mainMap.getSource('purulia-villages')){
+      mainMap.getSource('purulia-villages').setData(data);
+    }
+  }).catch(() => { _pvLoaded.delete(b.id); });
+};
+function loadPuruliaVillagesInView(){
+  if (!mainMap || mainMap.getZoom() < 12.2) return;
+  const b = mainMap.getBounds();
+  const w = b.getWest(), s = b.getSouth(), e = b.getEast(), n = b.getNorth();
+  if (e < 85.8 || w > 86.95 || n < 22.7 || s > 23.75) return;
+  _pvIndexPromise ||= getJson('places/villages/purulia/index.json');
+  _pvIndexPromise.then(idx => {
+    if (!idx?.blocks?.length) return;
+    for (const blk of idx.blocks){
+      const [bw, bs, be, bn] = blk.bbox;
+      if (be < w || bw > e || bn < s || bs > n) continue;
+      _pvLoadBlock(blk);
+    }
+  }).catch(() => { _pvIndexPromise = null; });
 }
 
 /* Every municipality and corporation (places/wb_towns.geojson, tools/build-wb-towns.py): its limits where
