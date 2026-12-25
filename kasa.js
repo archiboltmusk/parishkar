@@ -2031,13 +2031,13 @@ async function addTownLayers(){
   if (!mainMap || !g?.features?.length || mainMap.getSource('wb-towns')) return;
   mainMap.addSource('wb-towns', { type: 'geojson', data: g, attribution: g.attribution });
   const pt = ['==', ['geometry-type'], 'Point'], amber = '#DD3333';
-  mainMap.addLayer({ id: 'wb-towns-line', type: 'line', source: 'wb-towns', minzoom: 8, filter: ['!', pt],
-    paint: { 'line-color': amber, 'line-opacity': .55, 'line-width': 1.2 } }, 'clusters');
-  mainMap.addLayer({ id: 'wb-towns-dot', type: 'circle', source: 'wb-towns', minzoom: 8, filter: pt,
-    paint: { 'circle-radius': 5, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#DD3333', 'circle-stroke-width': 1.5, 'circle-stroke-opacity': .7 } }, 'clusters');
-  mainMap.addLayer({ id: 'wb-towns-label', type: 'symbol', source: 'wb-towns', minzoom: 9, maxzoom: 13.5,
-    layout: { 'text-field': ['get', 'name'], 'text-size': 11, 'text-font': ['Noto Sans Regular'], 'text-offset': ['case', pt, ['literal', [0, 1.1]], ['literal', [0, 0]]], 'text-padding': 12, 'text-allow-overlap': false },
-    paint: { 'text-color': amber, 'text-opacity': LABEL_OP(.8), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
+  mainMap.addLayer({ id: 'wb-towns-line', type: 'line', source: 'wb-towns', minzoom: 7, filter: ['!', pt],
+    paint: { 'line-color': amber, 'line-opacity': .68, 'line-width': 1.3 } }, 'clusters');
+  mainMap.addLayer({ id: 'wb-towns-dot', type: 'circle', source: 'wb-towns', minzoom: 7, filter: pt,
+    paint: { 'circle-radius': 5, 'circle-color': 'rgba(221,51,51,0.18)', 'circle-stroke-color': '#DD3333', 'circle-stroke-width': 1.5, 'circle-stroke-opacity': .85 } }, 'clusters');
+  mainMap.addLayer({ id: 'wb-towns-label', type: 'symbol', source: 'wb-towns', minzoom: 8, maxzoom: 15,
+    layout: { 'text-field': ['get', 'name'], 'text-size': 11, 'text-font': ['Noto Sans Regular'], 'text-offset': ['case', pt, ['literal', [0, 1.1]], ['literal', [0, 0]]], 'text-padding': 4, 'text-allow-overlap': false },
+    paint: { 'text-color': amber, 'text-opacity': LABEL_OP(.9), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
 }
 
 /* All India outside West Bengal (tools/build-in-map.py): state outlines always; each state's districts
@@ -2109,20 +2109,20 @@ function addStateLocal(slug){
       paint: { 'text-color': TXT_GREEN, 'text-opacity': LABEL_OP(.38), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
     // Towns with a ward map (Swachh Bharat Mission GIS): limits, or a dot; wards load from zoom 11.
     const pt = ['==', ['geometry-type'], 'Point'], amber = '#DD3333', town = ['all', kind('town'), ['!', pt]];
-    mainMap.addLayer({ id: src + '-town-line', type: 'line', source: src, minzoom: 8, filter: town,
-      paint: { 'line-color': amber, 'line-opacity': .32, 'line-width': .9 } }, 'clusters');
-    mainMap.addLayer({ id: src + '-town-dot', type: 'circle', source: src, minzoom: 8, filter: ['all', kind('town'), pt],
-      paint: { 'circle-radius': 5, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#DD3333', 'circle-stroke-width': 1.5, 'circle-stroke-opacity': .7 } }, 'clusters');
-    mainMap.addLayer({ id: src + '-town-label', type: 'symbol', source: src, minzoom: 9, maxzoom: IN_WARD_ZOOM + 1.5, filter: kind('town'),
+    mainMap.addLayer({ id: src + '-town-line', type: 'line', source: src, minzoom: 7, filter: town,
+      paint: { 'line-color': amber, 'line-opacity': .52, 'line-width': 1.1 } }, 'clusters');
+    mainMap.addLayer({ id: src + '-town-dot', type: 'circle', source: src, minzoom: 7, filter: ['all', kind('town'), pt],
+      paint: { 'circle-radius': 5, 'circle-color': 'rgba(221,51,51,0.18)', 'circle-stroke-color': '#DD3333', 'circle-stroke-width': 1.5, 'circle-stroke-opacity': .85 } }, 'clusters');
+    mainMap.addLayer({ id: src + '-town-label', type: 'symbol', source: src, minzoom: 8, maxzoom: 15, filter: kind('town'),
       layout: {
         'text-field': ['match', ['get', 'ulb'], '803162', 'Bengaluru (GBA · 369 wards)', ['get', 'name']],
         'text-size': 11,
         'text-font': ['Noto Sans Regular'],
-        'text-padding': 40,
+        'text-padding': 4,
         'symbol-avoid-edges': true,
         'text-allow-overlap': false
       },
-      paint: { 'text-color': amber, 'text-opacity': LABEL_OP(.8), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
+      paint: { 'text-color': amber, 'text-opacity': LABEL_OP(.9), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
     loadWardsInView();
   }).catch(() => { delete inLoading[slug]; });
 }
