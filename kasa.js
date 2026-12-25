@@ -1919,6 +1919,7 @@ async function addDistrictLayers(){
   mainMap.on('click', onAreaTap);
   loadLocalInView();
   loadPuruliaVillagesInView();
+  addParliamentLayer();
   addTownLayers();
   addIndiaLayers();
 }
@@ -1936,11 +1937,30 @@ const _pvLoadBlock = b => {
     if (!_pvSourceAdded && !mainMap.getSource('purulia-villages')){
       _pvSourceAdded = true;
       mainMap.addSource('purulia-villages', { type: 'geojson', data });
+      mainMap.addLayer({ id: 'purulia-villages-fill', type: 'fill', source: 'purulia-villages', minzoom: 12.2,
+        paint: { 'fill-color': '#0f766e', 'fill-opacity': 0 } }, 'clusters');
       mainMap.addLayer({ id: 'purulia-villages-line', type: 'line', source: 'purulia-villages', minzoom: 12.2,
         paint: { 'line-color': daylightMap ? '#0f766e' : '#5eead4', 'line-opacity': .45, 'line-width': .9, 'line-dasharray': [2, 2] } }, 'clusters');
       mainMap.addLayer({ id: 'purulia-villages-label', type: 'symbol', source: 'purulia-villages', minzoom: 12.8,
         layout: { 'text-field': ['get', 'n'], 'text-size': 10.5, 'text-font': ['Noto Sans Regular'], 'text-padding': 6, 'text-allow-overlap': false },
         paint: { 'text-color': daylightMap ? '#115e59' : '#99f6e4', 'text-opacity': LABEL_OP(.82), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
+      mainMap.on('click', 'purulia-villages-fill', e => {
+        if (e.originalEvent?.cancelBubble) return;
+        const hits = mainMap.queryRenderedFeatures(e.point, { layers: ['report-points', 'clusters'] });
+        if (hits.length) return;
+        const p = e.features?.[0]?.properties;
+        if (!p?.n) return;
+        const lines = [
+          p.gp ? 'GP: ' + esc(p.gp) : '',
+          p.b ? 'Block: ' + esc(p.b) : '',
+          p.ac ? 'AC #' + esc(p.ac) : '',
+          p.lgd ? 'LGD: ' + esc(p.lgd) : ''
+        ].filter(Boolean).join(' · ');
+        new maplibregl.Popup({ closeButton: true, maxWidth: '260px' })
+          .setLngLat(e.lngLat)
+          .setHTML(`<div style="font-size:.82rem;line-height:1.4"><b>${esc(p.n)}</b><div style="color:#64748b;margin-top:2px">${lines}</div></div>`)
+          .addTo(mainMap);
+      });
     } else if (mainMap.getSource('purulia-villages')){
       mainMap.getSource('purulia-villages').setData(data);
     }
@@ -1960,6 +1980,21 @@ function loadPuruliaVillagesInView(){
       _pvLoadBlock(blk);
     }
   }).catch(() => { _pvIndexPromise = null; });
+}
+
+/* West Bengal Lok Sabha (42 parliamentary constituencies) compiled by tools/build-wb-parliament.py. */
+let _wbParl = null;
+async function addParliamentLayer(){
+  if (!mainMap || mainMap.getSource('wb-parliament')) return;
+  const g = await (_wbParl ||= getJson('places/wb_parliament.geojson').catch(() => null));
+  if (!g?.features?.length || !mainMap || mainMap.getSource('wb-parliament')) return;
+  mainMap.addSource('wb-parliament', { type: 'geojson', data: g, attribution: g.attribution });
+  mainMap.addLayer({ id: 'wb-parliament-line', type: 'line', source: 'wb-parliament', minzoom: 6, maxzoom: 10.5,
+    paint: { 'line-color': daylightMap ? '#6d28d9' : '#c4b5fd', 'line-opacity': .4, 'line-width': 1.4, 'line-dasharray': [5, 3] } }, 'clusters');
+  mainMap.addSource('wb-parliament-lbl', { type: 'geojson', data: largestRingLabels(g, 'pc_name') });
+  mainMap.addLayer({ id: 'wb-parliament-label', type: 'symbol', source: 'wb-parliament-lbl', minzoom: 6.5, maxzoom: 9.2,
+    layout: { 'text-field': ['concat', ['get', 'pc_name'], ' LS'], 'text-size': 10.5, 'text-font': ['Noto Sans Regular'], 'text-letter-spacing': .04, 'text-padding': 14, 'text-allow-overlap': false },
+    paint: { 'text-color': daylightMap ? '#5b21b6' : '#ddd6fe', 'text-opacity': LABEL_OP(.72), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
 }
 
 /* Every municipality and corporation (places/wb_towns.geojson, tools/build-wb-towns.py): its limits where
