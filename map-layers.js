@@ -20,6 +20,117 @@
   const MONEY_KEYS = ['selfPaid', 'unspent', 'ucs', 'mplads', 'seats'];
 
   let map = null, current = 'reports', fetched = {}, money = null, mp = null, seats = null, demands = null, note = null, schoolDistrict = () => 'purulia', schools = {};
+  let railStationsMap = null, railTimer = null;
+
+  function istMinutesNow() {
+    const d = new Date(Date.now() + 330 * 60000);
+    return d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60;
+  }
+
+  function fmtMin(m) {
+    const x = ((Math.round(m) % 1440) + 1440) % 1440;
+    return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0');
+  }
+
+  function interpolateTrains(trains, stMap, nowMin) {
+    const features = [];
+    for (const tr of trains) {
+      const stops = tr.s;
+      if (!stops || stops.length < 2) continue;
+      let hit = null;
+      for (const k of [0, 1, 2]) {
+        const t = nowMin + k * 1440;
+        const start = stops[0][2];
+        const end = stops[stops.length - 1][1];
+        if (t < start || t > end) continue;
+        for (let i = 0; i < stops.length; i++) {
+          const [code, arr, dep] = stops[i];
+          const pt = stMap.get(code);
+          if (!pt) continue;
+          if (t >= arr && t <= dep) {
+            hit = { lng: pt[2], lat: pt[3], status: `At ${pt[1]} (${code})`, next: stops[i + 1] ? `${stops[i + 1][0]} ${fmtMin(stops[i + 1][1])}` : 'Terminus' };
+            break;
+          }
+          if (i < stops.length - 1) {
+            const [ncode, narr] = stops[i + 1];
+            const npt = stMap.get(ncode);
+            if (!npt) continue;
+            if (t > dep && t < narr) {
+              const span = Math.max(1, narr - dep);
+              const f = (t - dep) / span;
+              hit = {
+                lng: pt[2] + (npt[2] - pt[2]) * f,
+                lat: pt[3] + (npt[3] - pt[3]) * f,
+                status: `${pt[0]} (${fmtMin(dep)}) → ${ncode} (${fmtMin(narr)})`,
+                next: `${npt[1]} (${ncode}) at ${fmtMin(narr)}`,
+              };
+              break;
+            }
+          }
+        }
+        if (hit) break;
+      }
+      if (!hit) continue;
+      features.push({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [hit.lng, hit.lat] },
+        properties: {
+          n: tr.n, name: tr.name, from: tr.f, to: tr.to,
+          corridor: tr.c || 'national', status: hit.status, next: hit.next,
+        },
+      });
+    }
+    return { type: 'FeatureCollection', features };
+  }
+
+  async function paintRail() {
+    const [stDoc, trDoc] = await Promise.all([
+      get('rail-stations', 'places/rail/stations.json'),
+      get('rail-trains', 'places/rail/trains.json'),
+    ]);
+    const stations = stDoc.stations || [];
+    const trains = trDoc.trains || [];
+    if (!railStationsMap) {
+      railStationsMap = new Map();
+      for (const s of stations) railStationsMap.set(s[0], s);
+    }
+    if (!datasets.has('rail-stations-painted')) {
+      map?.getSource('rail-stations')?.setData({
+        type: 'FeatureCollection',
+        features: stations.map(s => ({
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [s[2], s[3]] },
+          properties: { code: s[0], name: s[1], zone: s[4] || '', state: s[5] || '' },
+        })),
+      });
+      const lineFeats = [];
+      for (const tr of trains) {
+        if (tr.c !== 'purulia') continue;
+        const coords = [];
+        for (const st of tr.s) {
+          const p = railStationsMap.get(st[0]);
+          if (p) coords.push([p[2], p[3]]);
+        }
+        if (coords.length >= 2) {
+          lineFeats.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: { n: tr.n } });
+        }
+      }
+      map?.getSource('rail-lines')?.setData({ type: 'FeatureCollection', features: lineFeats });
+      datasets.set('rail-stations-painted', true);
+    }
+    const trGeo = interpolateTrains(trains, railStationsMap, istMinutesNow());
+    publish('rail', 'rail-trains', trGeo);
+    if (note) {
+      const built = (trDoc.meta && trDoc.meta.built) || 'snapshot';
+      note.innerHTML = `${trGeo.features.length} scheduled trains en route now (IST · <strong>not live GPS</strong>) · ${stations.length.toLocaleString('en-IN')} stations · ${esc(built)} <span style="display:inline-flex;gap:6px;margin-left:4px;"><button type="button" data-rail-zoom="prr" style="padding:1px 6px;border-radius:4px;border:1px solid #888;background:transparent;color:#f0e6d0;font-size:11px;cursor:pointer;">Purulia–Howrah</button><button type="button" data-rail-zoom="in" style="padding:1px 6px;border-radius:4px;border:1px solid #888;background:transparent;color:#f0e6d0;font-size:11px;cursor:pointer;">All India</button></span>`;
+      note.querySelector('[data-rail-zoom="prr"]')?.addEventListener('click', () => {
+        map?.fitBounds([[85.9, 22.1], [88.6, 23.8]], { padding: 36, maxZoom: 10 });
+      });
+      note.querySelector('[data-rail-zoom="in"]')?.addEventListener('click', () => {
+        map?.fitBounds([[68.0, 7.5], [97.0, 35.5]], { padding: 28, maxZoom: 6 });
+      });
+    }
+  }
 
   const datasets = new Map();
   function publish(key, source, data) {
@@ -158,7 +269,7 @@
   }
 
   function choose(key) {
-    const k = MONEY_KEYS.includes(key.replace(/^money-/, '')) && key.startsWith('money-') ? key : ['demands', 'schools', 'nirmalya', 'quake', 'speed', 'weather', 'air'].includes(key) ? key : 'reports';
+    const k = MONEY_KEYS.includes(key.replace(/^money-/, '')) && key.startsWith('money-') ? key : ['demands', 'schools', 'nirmalya', 'rail', 'quake', 'speed', 'weather', 'air'].includes(key) ? key : 'reports';
     current = k;
     const sel = document.getElementById('k-layer-select');
     if (sel && sel.value !== k) sel.value = k;
@@ -170,6 +281,12 @@
     if (k === 'schools') paintSchools().catch(() => {});
     setVisible('nirmalya-points', k === 'nirmalya');
     if (k === 'nirmalya') paintNirmalya().catch(() => {});
+    ['rail-lines', 'rail-stations', 'rail-trains'].forEach(id => setVisible(id, k === 'rail'));
+    if (railTimer) { clearInterval(railTimer); railTimer = null; }
+    if (k === 'rail') {
+      paintRail().catch(() => {});
+      railTimer = setInterval(() => { if (current === 'rail') paintRail().catch(() => {}); }, 30000);
+    }
     if (k.startsWith('money-')) {
       paintMoney(k).catch(() => {});
       setVisible('money-states-fill', k !== 'money-seats'); setVisible('money-states-line', k !== 'money-seats');
@@ -193,6 +310,15 @@
     map.addSource('demands', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({ id: 'demand-points', type: 'circle', source: 'demands', layout: { visibility: 'none' }, paint: {
       'circle-radius': ['+', 6, ['min', 8, ['sqrt', ['get', 'supports']]]], 'circle-color': '#d4882a', 'circle-stroke-color': '#0a0805', 'circle-stroke-width': 1.5 } });
+    map.addSource('rail-lines', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'rail-lines', type: 'line', source: 'rail-lines', layout: { visibility: 'none' }, paint: {
+      'line-color': '#2563eb', 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1, 10, 2], 'line-opacity': 0.35 } });
+    map.addSource('rail-stations', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'rail-stations', type: 'circle', source: 'rail-stations', layout: { visibility: 'none' }, paint: {
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 1.4, 8, 3, 12, 5.5], 'circle-color': '#64748b', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 0.6, 'circle-opacity': 0.78 } });
+    map.addSource('rail-trains', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'rail-trains', type: 'circle', source: 'rail-trains', layout: { visibility: 'none' }, paint: {
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 4.5, 9, 7], 'circle-color': ['match', ['get', 'corridor'], 'purulia', '#dc2626', '#2563eb'], 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.5 } });
     map.addSource('money-states', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({ id: 'money-states-fill', type: 'fill', source: 'money-states', layout: { visibility: 'none' }, paint: { 'fill-color': ['get', 'c'], 'fill-opacity': 0.85 } });
     map.addLayer({ id: 'money-states-line', type: 'line', source: 'money-states', layout: { visibility: 'none' }, paint: { 'line-color': '#0a0805', 'line-width': 0.6 } });
@@ -208,6 +334,21 @@
     map.on('click', 'demand-points', e => {
       const p = e.features[0].properties;
       new maplibregl.Popup({ offset: 12 }).setLngLat(e.lngLat).setHTML(`<strong>${esc(p.title)}</strong><br>To: ${esc(p.leader)}<br>${esc(p.supports)} supported<br><a href="noticeboard.html#d-${esc(p.id)}">Read it on the noticeboard →</a>`).addTo(map);
+    });
+    map.on('click', 'rail-trains', e => {
+      const p = e.features[0].properties;
+      new maplibregl.Popup({ offset: 10 }).setLngLat(e.lngLat).setHTML(
+        `<strong>${esc(p.n)} · ${esc(p.name)}</strong><br>${esc(p.from)} → ${esc(p.to)}<br>${esc(p.status)}<br>Next: ${esc(p.next)}<br><small>Scheduled timetable estimate (not live GPS)</small><br><a href="https://enquiry.indianrail.gov.in/" target="_blank" rel="noopener">Check live status on NTES ↗</a>`
+      ).addTo(map);
+    });
+    map.on('click', 'rail-stations', e => {
+      const p = e.features[0].properties;
+      const cityQ = encodeURIComponent(String(p.name || '').replace(/\bJN\b/ig, '').trim());
+      new maplibregl.Popup({ offset: 8 }).setLngLat(e.lngLat).setHTML(
+        `<strong>${esc(p.name)} (${esc(p.code)})</strong>` +
+        ((p.zone || p.state) ? `<br>${esc([p.zone, p.state].filter(Boolean).join(' · '))}` : '') +
+        `<br><a href="demands.html?city=${cityQ}">Station civic demands</a> · <a href="rti-letter.html?issue=${encodeURIComponent('Station civic issue at ' + p.name + ' (' + p.code + ')')}">Draft RTI</a><br><a href="https://enquiry.indianrail.gov.in/" target="_blank" rel="noopener">Live trains on NTES ↗</a>`
+      ).addTo(map);
     });
     map.on('click', 'money-states-fill', e => {
       const p = e.features[0].properties;
@@ -230,7 +371,7 @@
         (p.checked ? `Score ${esc(p.score)}/${esc(p.of)}` : 'Not checked yet') +
         `<br><a href="kasa.html?school=${code}">${p.checked ? 'Check again' : 'Check this school'}</a> · <a href="kasa.html?fix=${code}">Wrong place? Fix it</a>`).addTo(map);
     });
-    ['demand-points', 'school-dots', 'nirmalya-points', 'money-states-fill', 'money-seats-fill'].forEach(id => {
+    ['demand-points', 'rail-trains', 'rail-stations', 'school-dots', 'nirmalya-points', 'money-states-fill', 'money-seats-fill'].forEach(id => {
       map.on('mouseenter', id, () => { map.getCanvas().style.cursor = 'pointer'; });
       map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; });
     });

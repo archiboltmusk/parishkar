@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+
+test('places/rail shards contain valid national stations and scheduled trains (not live GPS)', () => {
+  const st = JSON.parse(fs.readFileSync(path.join(ROOT, 'places/rail/stations.json'), 'utf8'));
+  const tr = JSON.parse(fs.readFileSync(path.join(ROOT, 'places/rail/trains.json'), 'utf8'));
+
+  assert.ok(st.stations.length >= 8000, `expected >=8000 stations, got ${st.stations.length}`);
+  assert.equal(tr.meta.live_gps, false);
+  assert.ok(tr.trains.length >= 250, `expected >=250 trains, got ${tr.trains.length}`);
+
+  const prr = st.stations.find((s) => s[0] === 'PRR');
+  const hwh = st.stations.find((s) => s[0] === 'HWH');
+  assert.ok(prr && hwh, 'PRR and HWH stations must exist');
+
+  for (const s of st.stations) {
+    assert.ok(s[2] >= 67 && s[2] <= 98, `lng out of India bbox: ${s[0]} ${s[2]}`);
+    assert.ok(s[3] >= 6 && s[3] <= 38, `lat out of India bbox: ${s[0]} ${s[3]}`);
+  }
+
+  const prrCorridor = tr.trains.filter((t) => t.c === 'purulia');
+  assert.ok(prrCorridor.length >= 50, `expected >=50 Purulia corridor trains, got ${prrCorridor.length}`);
+});
+
+test('map-layers.js and kasa.html expose the scheduled rail layer safely', () => {
+  const ml = fs.readFileSync(path.join(ROOT, 'map-layers.js'), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'kasa.html'), 'utf8');
+
+  assert.ok(ml.includes("paintRail"), 'map-layers.js should define paintRail');
+  assert.ok(ml.includes("not live GPS"), 'map-layers.js should explicitly label scheduled positions as not live GPS');
+  assert.ok(ml.includes("https://enquiry.indianrail.gov.in/"), 'map-layers.js should link to NTES for live status');
+  assert.ok(html.includes('<option value="rail">'), 'kasa.html should expose rail option in #k-layer-select');
+});
