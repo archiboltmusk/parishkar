@@ -479,11 +479,12 @@
     const renderCmp = () => {
       const wa = Number(cmpA.value), wb = Number(cmpB.value);
       const statsFor = n => {
-        const list = (typeof reports !== 'undefined' && Array.isArray(reports)) ? reports.filter(r => Number(r.ward) === n && !r.duplicate) : [];
+        const list = all.filter(r => r.area_kind !== 'rural' && Number(r.ward_no) === n);
         const open = list.filter(r => r.status !== 'resolved').length;
+        const late = list.filter(overdue).length;
         const fixed = list.length - open;
-        const wMeta = (typeof wards !== 'undefined' && wards) ? (wards[n] || {}) : {};
-        return { name: wMeta.councillor_name || '—', total: list.length, open, fixed, pct: list.length ? Math.round((fixed / list.length) * 100) + '%' : '—' };
+        const wMeta = wards.find(x => Number(x.ward_no) === n) || {};
+        return { name: wMeta.councillor_name || '—', total: list.length, open, late, fixed, pct: list.length ? Math.round((fixed / list.length) * 100) + '%' : '—' };
       };
       const a = statsFor(wa), b = statsFor(wb);
       const row = (lbl, va, vb) => `<tr><td style="padding:.45rem .5rem;border-bottom:1px solid var(--border);color:var(--text-md);font-size:.82rem;">${lbl}</td><td style="padding:.45rem .5rem;border-bottom:1px solid var(--border);font-weight:700;text-align:right;">${esc(va)}</td><td style="padding:.45rem .5rem;border-bottom:1px solid var(--border);font-weight:700;text-align:right;">${esc(vb)}</td></tr>`;
@@ -493,6 +494,7 @@
           ${row('Councillor', a.name, b.name)}
           ${row('Total reports', a.total, b.total)}
           ${row('Unresolved', a.open, b.open)}
+          ${row('Overdue SLA', a.late, b.late)}
           ${row('Fixed', a.fixed, b.fixed)}
           ${row('Fix rate', a.pct, b.pct)}
         </tbody>
@@ -501,6 +503,7 @@
     cmpBtn.addEventListener('click', () => { fillCmp(); renderCmp(); cmpModal.hidden = false; });
     cmpClose?.addEventListener('click', () => { cmpModal.hidden = true; });
     cmpModal.addEventListener('click', e => { if (e.target === cmpModal) cmpModal.hidden = true; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !cmpModal.hidden) cmpModal.hidden = true; });
     cmpA.addEventListener('change', renderCmp);
     cmpB.addEventListener('change', renderCmp);
   }

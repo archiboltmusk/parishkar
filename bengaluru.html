@@ -39,7 +39,7 @@
     <a class="bl-btn is-pri" href="kasa.html?place=bengaluru#report">Report Civic Issue →</a>
     <a class="bl-btn is-sec" href="rti-letter.html?state=karnataka&district=bengaluru&place=bengaluru">Draft RTI Letter →</a>
     <a class="bl-btn is-sec" href="cities.html">All City Hubs →</a>
-    <button type="button" class="bl-btn is-sec" onclick="window.print()">Print Hub Sheet</button>
+    <button type="button" class="bl-btn is-sec" id="bl-print-btn">Print Hub Sheet</button>
     <a class="bl-btn is-sec" href="verify.html">Verify Before Sharing</a>
     <a class="bl-btn is-sec" href="mp.html?state=karnataka&amp;dir=1">All Karnataka MPs →</a>
     <a class="bl-btn is-sec" href="escalate.html">Escalate Issue</a>
@@ -181,5 +181,6 @@
 <script type="module" src="maplibre-global.mjs"></script>
 <script src="bengaluru.js" defer></script>
 <script src="site-shell.js" defer></script>
+<script>document.getElementById("bl-print-btn")?.addEventListener("click",()=>window.print());</script>
 </body>
 </html>

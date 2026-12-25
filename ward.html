@@ -75,7 +75,7 @@
   .wd-empty a{color:var(--pk-accent,#DC2626);}
   .wd-chapters{list-style:none;margin-top:1rem;display:grid;gap:.7rem;padding:0;}
   .wd-chapters li{display:grid;grid-template-columns:44px 1fr auto;gap:.8rem;align-items:center;}
-  .wd-chap-n{width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--pk-accent,#DC2626);border-radius:50%;font-family:var(--serif);font-weight:700;color:var(--pk-accent,#DC2626);}
+  .wd-chap-n{width:40px;height:40px;border:2px solid var(--pk-accent,#DC2626);border-radius:50%;font-family:var(--serif);font-weight:700;color:var(--pk-accent,#DC2626);}
   .wd-chapters b{display:block;font-family:var(--serif);font-size:1.1rem;color:var(--pk-text);}
   .wd-chapters small{color:var(--text-md);font-size:.84rem;}
   .wd-chap-bar{grid-column:2 / -1;height:8px;border:1px solid var(--pk-border,var(--pk-text));border-radius:999px;overflow:hidden;}
@@ -117,7 +117,7 @@
 .wd-rep-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem;margin:0 0 1.4rem;}
 .wd-rcard{display:flex;align-items:center;gap:.75rem;padding:.9rem 1rem;border:1px solid var(--pk-border,var(--border));border-radius:14px;background:var(--pk-surface,rgba(var(--cream-rgb),.02));}
 .wd-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top center;border:1px solid var(--pk-border,var(--border2));flex-shrink:0;background:var(--pk-bg-strong,var(--pk-surface-alt));}
-.wd-avatar-fallback{display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--pk-accent,#DC2626);}
+.wd-avatar-fallback{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--pk-accent,#DC2626);}
 .wd-rcard-body{min-width:0;}
 .wd-rcard-name{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--pk-text);line-height:1.2;}
 .wd-rcard-meta{margin-top:.18rem;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--text-md);}
@@ -135,6 +135,9 @@
 [data-theme="dark"] .wd-badge.is-ok{color:#4ade80;border-color:rgba(74,222,128,.45);}
 .wd-sev-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.75rem;}
 .wd-sev-pill{font-family:var(--mono);font-size:11px;padding:.24rem .65rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));color:var(--text-md);background:var(--pk-bg-strong,var(--pk-surface-alt));font-variant-numeric:tabular-nums;}
+#wd-aq-strip:not([hidden]){}
+#wd-compare-modal:not([hidden]){}
+#wd-aq-strip[hidden],#wd-compare-modal[hidden]{display:none!important;}
 @media print {
   .wd-controls, .wd-esc-bar, .wd-letter-actions, #wd-prio, .an-footer, .pk-skel-stack { display: none !important; }
   body { background: #ffffff !important; color: #0f172a !important; }
@@ -182,7 +185,7 @@
     <a href="kasa.html#12.5/23.33/86.37" target="_top" style="padding:.36rem .8rem;border-radius:999px;border:1px solid var(--pk-border,var(--border2));font-size:.82rem;font-weight:600;text-decoration:none;color:var(--pk-text,var(--text-hi));background:var(--pk-surface,transparent);">20 Blocks · 170 GPs · 2,638 Villages</a>
   </div>
 
-  <div id="wd-aq-strip" hidden style="margin-bottom:1.1rem;padding:.75rem 1rem;border:1px solid var(--pk-border,var(--border));border-radius:12px;background:var(--pk-surface,rgba(var(--cream-rgb),.02));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;font-size:.86rem;">
+  <div id="wd-aq-strip" hidden style="margin-bottom:1.1rem;padding:.75rem 1rem;border:1px solid var(--pk-border,var(--border));border-radius:12px;background:var(--pk-surface,rgba(var(--cream-rgb),.02));font-size:.86rem;">
     <div><strong id="wd-aq-val" style="font-family:var(--mono);">—</strong> <span id="wd-aq-meta" style="color:var(--text-md);">Loading nearest OpenAQ station…</span></div>
     <span style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-lo);">Nearest active monitor</span>
   </div>
@@ -198,7 +201,7 @@
     <button type="button" id="wd-share" data-t="w7">Share this page</button>
   </div>
 
-  <div id="wd-compare-modal" hidden role="dialog" aria-modal="true" aria-label="Compare two Purulia wards" style="position:fixed;inset:0;z-index:1200;background:rgba(15,23,42,.58);display:grid;place-items:center;padding:1rem;">
+  <div id="wd-compare-modal" hidden role="dialog" aria-modal="true" aria-label="Compare two Purulia wards" style="position:fixed;inset:0;z-index:1200;background:rgba(15,23,42,.58);padding:1rem;">
     <div style="width:min(640px,100%);background:var(--pk-surface,#fff);color:var(--pk-text,#0f172a);border:1px solid var(--pk-border,var(--border2));border-radius:16px;padding:1.3rem 1.4rem;box-shadow:0 20px 50px rgba(0,0,0,.25);">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem;">
         <h2 style="font-family:var(--serif);font-size:1.35rem;margin:0;">Compare 2 Purulia Wards</h2>
