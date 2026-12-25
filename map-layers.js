@@ -22,6 +22,20 @@
   let map = null, current = 'reports', fetched = {}, money = null, mp = null, seats = null, demands = null, note = null, schoolDistrict = () => 'purulia', schools = {};
   let railStationsMap = null, railTimer = null, railOrmOn = false, railTrainsCache = [], railStationsCache = [], trackedTrainNo = null, railTownsIndex = null;
 
+  function bearingDeg(lng1, lat1, lng2, lat2) {
+    const r = Math.PI / 180;
+    const y = Math.sin((lng2 - lng1) * r) * Math.cos(lat2 * r);
+    const x = Math.cos(lat1 * r) * Math.sin(lat2 * r) - Math.sin(lat1 * r) * Math.cos(lat2 * r) * Math.cos((lng2 - lng1) * r);
+    return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  }
+
+  function parseScopedSearch(raw) {
+    const s = String(raw || '').trim();
+    const m = s.match(/^(rail|train|station|town|city|schools|demands)\s*:\s*(.*)$/i);
+    if (!m) return { scope: null, query: s };
+    return { scope: m[1].toLowerCase(), query: m[2].trim() };
+  }
+
   function haversineKm(lng1, lat1, lng2, lat2) {
     const r = Math.PI / 180;
     const dLat = (lat2 - lat1) * r;
@@ -164,12 +178,26 @@
   }
 
   async function runRailSearch(raw) {
-    const qRaw = String(raw || '').trim();
+    const { scope, query } = parseScopedSearch(raw);
+    const qRaw = String(query || '').trim();
     const q = qRaw.toUpperCase();
-    if (!q || !map) return;
+    if (!map) return;
     const msg = note?.querySelector('[data-rail-msg]');
+    if (scope === 'schools' || scope === 'demands') {
+      choose(scope);
+      if (msg) msg.textContent = `Switched to ${scope} layer`;
+      return;
+    }
+    if (!q) {
+      if (scope && msg) msg.textContent = `Type a query after "${scope}:"`;
+      return;
+    }
+    const allowCoords = !scope;
+    const allowTrains = !scope || scope === 'rail' || scope === 'train';
+    const allowStations = !scope || scope === 'rail' || scope === 'station';
+    const allowTowns = !scope || scope === 'town' || scope === 'city';
     // 0. Keyless decimal coordinates or geo: URI
-    const coord = parseCoordQuery(qRaw);
+    const coord = allowCoords ? parseCoordQuery(qRaw) : null;
     if (coord) {
       map.flyTo({ center: [coord.lng, coord.lat], zoom: Math.max(map.getZoom(), 11) });
       new maplibregl.Popup({ offset: 8 }).setLngLat([coord.lng, coord.lat]).setHTML(
@@ -181,9 +209,9 @@
       return;
     }
     // 1. Check currently en-route scheduled train markers first
-    const live = (datasets.get('rail')?.features || []).find(f =>
+    const live = allowTrains ? (datasets.get('rail')?.features || []).find(f =>
       String(f.properties.n).toUpperCase() === q || String(f.properties.name).toUpperCase().includes(q)
-    );
+    ) : null;
     if (live) {
       const [lng, lat] = live.geometry.coordinates;
       const p = live.properties;
@@ -193,7 +221,7 @@
       return;
     }
     // 2. Check all scheduled trains (not currently en route)
-    const tr = railTrainsCache.find(t => String(t.n).toUpperCase() === q || String(t.name).toUpperCase().includes(q));
+    const tr = allowTrains ? railTrainsCache.find(t => String(t.n).toUpperCase() === q || String(t.name).toUpperCase().includes(q)) : null;
     if (tr && tr.s?.length) {
       const st = railStationsMap?.get(tr.s[0][0]);
       if (st) {
@@ -209,7 +237,7 @@
       }
     }
     // 3. Check exact station code, then station name
-    const st = railStationsMap?.get(q) || railStationsCache.find(s => String(s[1]).toUpperCase().includes(q));
+    const st = allowStations ? (railStationsMap?.get(q) || railStationsCache.find(s => String(s[1]).toUpperCase().includes(q))) : null;
     if (st) {
       map.flyTo({ center: [st[2], st[3]], zoom: Math.max(map.getZoom(), 11) });
       const cityQ = encodeURIComponent(String(st[1] || '').replace(/\bJN\b/ig, '').trim());
@@ -223,22 +251,24 @@
       return;
     }
     // 4. Fallback to bundled 3,290 Indian ULB gazetteer (places/in/towns.json)
-    const towns = await ensureTownsIndex();
-    const ql = qRaw.toLowerCase();
-    const town = towns.find(t => t.key === ql) || towns.find(t => t.key.startsWith(ql)) || towns.find(t => t.key.includes(ql));
-    if (town) {
-      map.flyTo({ center: [town.lng, town.lat], zoom: Math.max(map.getZoom(), 11) });
-      const cityQ = encodeURIComponent(town.name);
-      new maplibregl.Popup({ offset: 8 }).setLngLat([town.lng, town.lat]).setHTML(
-        `<strong>${esc(town.name)}</strong>` + (town.state ? `<br>${esc(town.state)}` : '')
-        + nearbyStationsHtml(town.lng, town.lat, 35)
-        + `<br><a href="city.html?city=${cityQ}">Open city hub →</a>`
-      ).addTo(map);
-      syncUrlState();
-      if (msg) msg.textContent = `Centered on ${town.name}`;
-      return;
+    if (allowTowns) {
+      const towns = await ensureTownsIndex();
+      const ql = qRaw.toLowerCase();
+      const town = towns.find(t => t.key === ql) || towns.find(t => t.key.startsWith(ql)) || towns.find(t => t.key.includes(ql));
+      if (town) {
+        map.flyTo({ center: [town.lng, town.lat], zoom: Math.max(map.getZoom(), 11) });
+        const cityQ = encodeURIComponent(town.name);
+        new maplibregl.Popup({ offset: 8 }).setLngLat([town.lng, town.lat]).setHTML(
+          `<strong>${esc(town.name)}</strong>` + (town.state ? `<br>${esc(town.state)}` : '')
+          + nearbyStationsHtml(town.lng, town.lat, 35)
+          + `<br><a href="city.html?city=${cityQ}">Open city hub →</a>`
+        ).addTo(map);
+        syncUrlState();
+        if (msg) msg.textContent = `Centered on ${town.name}`;
+        return;
+      }
     }
-    if (msg) msg.textContent = `No match for "${raw}"`;
+    if (msg) msg.textContent = scope ? `No ${scope} match for "${qRaw}"` : `No match for "${raw}"`;
   }
 
   function istMinutesNow() {
@@ -267,7 +297,10 @@
           const pt = stMap.get(code);
           if (!pt) continue;
           if (t >= arr && t <= dep) {
-            hit = { lng: pt[2], lat: pt[3], status: `At ${pt[1]} (${code})`, next: stops[i + 1] ? `${stops[i + 1][0]} ${fmtMin(stops[i + 1][1])}` : 'Terminus' };
+            const nextPt = stops[i + 1] ? stMap.get(stops[i + 1][0]) : null;
+            const prevPt = stops[i - 1] ? stMap.get(stops[i - 1][0]) : null;
+            const bearing = nextPt ? bearingDeg(pt[2], pt[3], nextPt[2], nextPt[3]) : (prevPt ? bearingDeg(prevPt[2], prevPt[3], pt[2], pt[3]) : 0);
+            hit = { lng: pt[2], lat: pt[3], bearing, status: `At ${pt[1]} (${code})`, next: stops[i + 1] ? `${stops[i + 1][0]} ${fmtMin(stops[i + 1][1])}` : 'Terminus' };
             break;
           }
           if (i < stops.length - 1) {
@@ -280,6 +313,7 @@
               hit = {
                 lng: pt[2] + (npt[2] - pt[2]) * f,
                 lat: pt[3] + (npt[3] - pt[3]) * f,
+                bearing: bearingDeg(pt[2], pt[3], npt[2], npt[3]),
                 status: `${pt[0]} (${fmtMin(dep)}) → ${ncode} (${fmtMin(narr)})`,
                 next: `${npt[1]} (${ncode}) at ${fmtMin(narr)}`,
               };
@@ -296,6 +330,7 @@
         properties: {
           n: tr.n, name: tr.name, from: tr.f, to: tr.to,
           corridor: tr.c || 'national', status: hit.status, next: hit.next,
+          bearing: Math.round(hit.bearing || 0),
         },
       });
     }
@@ -356,7 +391,7 @@
           + `<button type="button" data-rail-copy style="padding:2px 6px;border-radius:4px;border:1px solid #888;background:transparent;color:#f0e6d0;font-size:11px;cursor:pointer;">Copy link</button>`
           + `</div>`
           + `<form data-rail-form style="display:flex;gap:4px;margin-top:5px;">`
-          + `<input type="search" data-rail-search placeholder="Train #, station, town or lat,lng" aria-label="Search train number, station, town, or coordinates" style="flex:1;min-width:140px;padding:3px 6px;border-radius:4px;border:1px solid #777;background:#1a1714;color:#f0e6d0;font-size:11px;">`
+          + `<input type="search" data-rail-search placeholder="rail:12866, PRR, town or lat,lng" aria-label="Search trains, stations, towns, coordinates, or layer scopes" style="flex:1;min-width:140px;padding:3px 6px;border-radius:4px;border:1px solid #777;background:#1a1714;color:#f0e6d0;font-size:11px;">`
           + `<button type="submit" style="padding:3px 8px;border-radius:4px;border:1px solid #888;background:#333;color:#f0e6d0;font-size:11px;cursor:pointer;">Go</button>`
           + `</form>`
           + `<div data-rail-msg aria-live="polite" style="font-size:11px;opacity:.85;margin-top:2px;"></div>`;
@@ -529,7 +564,7 @@
     if (k === 'schools') paintSchools().catch(() => {});
     setVisible('nirmalya-points', k === 'nirmalya');
     if (k === 'nirmalya') paintNirmalya().catch(() => {});
-    ['rail-lines', 'rail-stations', 'rail-track-trail', 'rail-trains-halo', 'rail-trains', 'rail-train-labels'].forEach(id => setVisible(id, k === 'rail'));
+    ['rail-lines', 'rail-stations', 'rail-track-trail', 'rail-trains-halo', 'rail-trains', 'rail-train-arrows', 'rail-train-labels'].forEach(id => setVisible(id, k === 'rail'));
     setVisible('rail-orm-tiles', k === 'rail' && railOrmOn);
     const railBtn = document.getElementById('k-rail-btn');
     if (railBtn) railBtn.setAttribute('aria-pressed', k === 'rail' ? 'true' : 'false');
@@ -582,6 +617,9 @@
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 10, 9, 15], 'circle-color': ['match', ['get', 'corridor'], 'purulia', '#dc2626', '#2563eb'], 'circle-opacity': 0.28 } });
     map.addLayer({ id: 'rail-trains', type: 'circle', source: 'rail-trains', layout: { visibility: 'none' }, paint: {
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 6, 9, 9], 'circle-color': ['match', ['get', 'corridor'], 'purulia', '#dc2626', '#2563eb'], 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2 } });
+    map.addLayer({ id: 'rail-train-arrows', type: 'symbol', source: 'rail-trains', layout: {
+      visibility: 'none', 'text-field': '▲', 'text-size': ['interpolate', ['linear'], ['zoom'], 4, 8, 9, 11], 'text-rotate': ['get', 'bearing'], 'text-rotation-alignment': 'map', 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: {
+      'text-color': '#ffffff' } });
     map.addLayer({ id: 'rail-train-labels', type: 'symbol', source: 'rail-trains', minzoom: 5.5, layout: {
       visibility: 'none', 'text-field': ['get', 'n'], 'text-size': 10.5, 'text-offset': [0, 1.35], 'text-anchor': 'top', 'text-allow-overlap': false, 'text-optional': true }, paint: {
       'text-color': ['match', ['get', 'corridor'], 'purulia', '#991b1b', '#1e3a8a'], 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 } });
@@ -664,5 +702,5 @@
 
   document.getElementById('k-layer-select')?.addEventListener('change', e => choose(e.target.value));
   document.getElementById('k-rail-btn')?.addEventListener('click', () => choose(current === 'rail' ? 'reports' : 'rail'));
-  window.KasaLayers = { mount, choose, datasets, parseCoordQuery, haversineKm };
+  window.KasaLayers = { mount, choose, datasets, parseCoordQuery, haversineKm, bearingDeg, parseScopedSearch };
 })();
