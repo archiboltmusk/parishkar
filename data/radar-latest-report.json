@@ -46,8 +46,10 @@
     "coercion_records": [],
     "right_of_reply": []
   },
-  "generated_at": "2026-12-24T07:47:23Z",
-  "source_label": "Daily automated run (2026-12-24) · 0 live sources configured yet",
+  "generated_at": "2026-12-25T07:58:53Z",
+  "source_label": "Daily automated run (2026-12-25) · 0 live sources configured yet",
+  "official_notices": [],
+  "official_feed_log": [],
   "fetch_log": [],
   "feed_hash": "fbbe714d43d7356c9bef9631a2a5e5157c82ab983487565c34aefa4d9eb5f2ee"
 }
