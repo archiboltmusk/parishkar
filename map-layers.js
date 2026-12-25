@@ -192,32 +192,37 @@
     const trGeo = interpolateTrains(trains, railStationsMap, istMinutesNow());
     publish('rail', 'rail-trains', trGeo);
     if (note) {
-      const prevInput = note.querySelector('[data-rail-search]')?.value || '';
       const built = (trDoc.meta && trDoc.meta.built) || 'snapshot';
-      note.innerHTML = `<div>${trGeo.features.length} scheduled trains en route now (IST · <strong>not live GPS</strong>) · ${stations.length.toLocaleString('en-IN')} stations · ${esc(built)}</div>`
-        + `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;align-items:center;">`
-        + `<button type="button" data-rail-zoom="prr" style="padding:2px 6px;border-radius:4px;border:1px solid #888;background:transparent;color:#f0e6d0;font-size:11px;cursor:pointer;">Purulia–Howrah</button>`
-        + `<button type="button" data-rail-zoom="in" style="padding:2px 6px;border-radius:4px;border:1px solid #888;background:transparent;color:#f0e6d0;font-size:11px;cursor:pointer;">All India</button>`
-        + `<button type="button" data-rail-orm aria-pressed="${railOrmOn ? 'true' : 'false'}" style="padding:2px 6px;border-radius:4px;border:1px solid #888;background:${railOrmOn ? '#2563eb' : 'transparent'};color:#f0e6d0;font-size:11px;cursor:pointer;">Track tiles</button>`
-        + `</div>`
-        + `<form data-rail-form style="display:flex;gap:4px;margin-top:5px;">`
-        + `<input type="search" data-rail-search placeholder="Train # or station (12866, PRR)" value="${esc(prevInput)}" aria-label="Search train number or station code" style="flex:1;min-width:140px;padding:3px 6px;border-radius:4px;border:1px solid #777;background:#1a1714;color:#f0e6d0;font-size:11px;">`
-        + `<button type="submit" style="padding:3px 8px;border-radius:4px;border:1px solid #888;background:#333;color:#f0e6d0;font-size:11px;cursor:pointer;">Go</button>`
-        + `</form>`
-        + `<div data-rail-msg aria-live="polite" style="font-size:11px;opacity:.85;margin-top:2px;"></div>`;
-      note.querySelector('[data-rail-zoom="prr"]')?.addEventListener('click', () => {
-        map?.fitBounds([[85.9, 22.1], [88.6, 23.8]], { padding: 36, maxZoom: 10 });
-      });
-      note.querySelector('[data-rail-zoom="in"]')?.addEventListener('click', () => {
-        map?.fitBounds([[68.0, 7.5], [97.0, 35.5]], { padding: 28, maxZoom: 6 });
-      });
-      note.querySelector('[data-rail-orm]')?.addEventListener('click', () => {
-        setRailOrm(!railOrmOn);
-      });
-      note.querySelector('[data-rail-form]')?.addEventListener('submit', e => {
-        e.preventDefault();
-        runRailSearch(note.querySelector('[data-rail-search]')?.value);
-      });
+      const summary = `${trGeo.features.length} scheduled trains en route now (IST · <strong>not live GPS</strong>) · ${stations.length.toLocaleString('en-IN')} stations · ${esc(built)}`;
+      const countEl = note.querySelector('[data-rail-count]');
+      if (countEl && note.querySelector('[data-rail-form]')) {
+        countEl.innerHTML = summary;
+      } else {
+        note.innerHTML = `<div data-rail-count>${summary}</div>`
+          + `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;align-items:center;">`
+          + `<button type="button" data-rail-zoom="prr" style="padding:2px 6px;border-radius:4px;border:1px solid #888;background:transparent;color:#f0e6d0;font-size:11px;cursor:pointer;">Purulia–Howrah</button>`
+          + `<button type="button" data-rail-zoom="in" style="padding:2px 6px;border-radius:4px;border:1px solid #888;background:transparent;color:#f0e6d0;font-size:11px;cursor:pointer;">All India</button>`
+          + `<button type="button" data-rail-orm aria-pressed="${railOrmOn ? 'true' : 'false'}" style="padding:2px 6px;border-radius:4px;border:1px solid #888;background:${railOrmOn ? '#2563eb' : 'transparent'};color:#f0e6d0;font-size:11px;cursor:pointer;">Track tiles</button>`
+          + `</div>`
+          + `<form data-rail-form style="display:flex;gap:4px;margin-top:5px;">`
+          + `<input type="search" data-rail-search placeholder="Train # or station (12866, PRR)" aria-label="Search train number or station code" style="flex:1;min-width:140px;padding:3px 6px;border-radius:4px;border:1px solid #777;background:#1a1714;color:#f0e6d0;font-size:11px;">`
+          + `<button type="submit" style="padding:3px 8px;border-radius:4px;border:1px solid #888;background:#333;color:#f0e6d0;font-size:11px;cursor:pointer;">Go</button>`
+          + `</form>`
+          + `<div data-rail-msg aria-live="polite" style="font-size:11px;opacity:.85;margin-top:2px;"></div>`;
+        note.querySelector('[data-rail-zoom="prr"]')?.addEventListener('click', () => {
+          map?.fitBounds([[85.9, 22.1], [88.6, 23.8]], { padding: 36, maxZoom: 10 });
+        });
+        note.querySelector('[data-rail-zoom="in"]')?.addEventListener('click', () => {
+          map?.fitBounds([[68.0, 7.5], [97.0, 35.5]], { padding: 28, maxZoom: 6 });
+        });
+        note.querySelector('[data-rail-orm]')?.addEventListener('click', () => {
+          setRailOrm(!railOrmOn);
+        });
+        note.querySelector('[data-rail-form]')?.addEventListener('submit', e => {
+          e.preventDefault();
+          runRailSearch(note.querySelector('[data-rail-search]')?.value);
+        });
+      }
     }
   }
 
@@ -370,12 +375,17 @@
     if (k === 'schools') paintSchools().catch(() => {});
     setVisible('nirmalya-points', k === 'nirmalya');
     if (k === 'nirmalya') paintNirmalya().catch(() => {});
-    ['rail-lines', 'rail-stations', 'rail-trains'].forEach(id => setVisible(id, k === 'rail'));
+    ['rail-lines', 'rail-stations', 'rail-trains-halo', 'rail-trains', 'rail-train-labels'].forEach(id => setVisible(id, k === 'rail'));
     setVisible('rail-orm-tiles', k === 'rail' && railOrmOn);
+    const railBtn = document.getElementById('k-rail-btn');
+    if (railBtn) railBtn.setAttribute('aria-pressed', k === 'rail' ? 'true' : 'false');
     if (railTimer) { clearInterval(railTimer); railTimer = null; }
     if (k === 'rail') {
+      if (map && map.getZoom() > 10.5) {
+        map.fitBounds([[85.9, 22.1], [88.6, 23.8]], { padding: 36, maxZoom: 9.5, duration: 600 });
+      }
       paintRail().catch(() => {});
-      railTimer = setInterval(() => { if (current === 'rail') paintRail().catch(() => {}); }, 30000);
+      railTimer = setInterval(() => { if (current === 'rail') paintRail().catch(() => {}); }, 2000);
     }
     if (k.startsWith('money-')) {
       paintMoney(k).catch(() => {});
@@ -407,8 +417,13 @@
     map.addLayer({ id: 'rail-stations', type: 'circle', source: 'rail-stations', layout: { visibility: 'none' }, paint: {
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 1.4, 8, 3, 12, 5.5], 'circle-color': '#64748b', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 0.6, 'circle-opacity': 0.78 } });
     map.addSource('rail-trains', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'rail-trains-halo', type: 'circle', source: 'rail-trains', layout: { visibility: 'none' }, paint: {
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 10, 9, 15], 'circle-color': ['match', ['get', 'corridor'], 'purulia', '#dc2626', '#2563eb'], 'circle-opacity': 0.28 } });
     map.addLayer({ id: 'rail-trains', type: 'circle', source: 'rail-trains', layout: { visibility: 'none' }, paint: {
-      'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 4.5, 9, 7], 'circle-color': ['match', ['get', 'corridor'], 'purulia', '#dc2626', '#2563eb'], 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.5 } });
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 6, 9, 9], 'circle-color': ['match', ['get', 'corridor'], 'purulia', '#dc2626', '#2563eb'], 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2 } });
+    map.addLayer({ id: 'rail-train-labels', type: 'symbol', source: 'rail-trains', minzoom: 5.5, layout: {
+      visibility: 'none', 'text-field': ['get', 'n'], 'text-size': 10.5, 'text-offset': [0, 1.35], 'text-anchor': 'top', 'text-allow-overlap': false, 'text-optional': true }, paint: {
+      'text-color': ['match', ['get', 'corridor'], 'purulia', '#991b1b', '#1e3a8a'], 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 } });
     map.addSource('money-states', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({ id: 'money-states-fill', type: 'fill', source: 'money-states', layout: { visibility: 'none' }, paint: { 'fill-color': ['get', 'c'], 'fill-opacity': 0.85 } });
     map.addLayer({ id: 'money-states-line', type: 'line', source: 'money-states', layout: { visibility: 'none' }, paint: { 'line-color': '#0a0805', 'line-width': 0.6 } });
@@ -475,5 +490,6 @@
   }
 
   document.getElementById('k-layer-select')?.addEventListener('change', e => choose(e.target.value));
+  document.getElementById('k-rail-btn')?.addEventListener('click', () => choose(current === 'rail' ? 'reports' : 'rail'));
   window.KasaLayers = { mount, choose, datasets };
 })();
