@@ -1437,13 +1437,20 @@ function showMapFallback(reason){
 
 /* The map library loads in parallel (async script), so buttons, list and reports don't wait for it. */
 function mapLibrary(){
-  if (window.maplibregl) return Promise.resolve(true);
+  if (window.maplibregl && typeof window.maplibregl.Map === 'function') return Promise.resolve(true);
   const tag = document.getElementById('k-maplibre');
   return new Promise(resolve => {
     if (!tag){ console.error('Parishkar: map library missing'); resolve(false); return; }
-    tag.addEventListener('load', () => resolve(!!window.maplibregl));
-    tag.addEventListener('error', () => { console.error('Parishkar: map library failed to load'); resolve(false); });
-    if (window.maplibregl) resolve(true);
+    let settled = false, tries = 0;
+    const done = ok => { if (settled) return; settled = true; clearInterval(timer); resolve(ok); };
+    const check = () => !!(window.maplibregl && typeof window.maplibregl.Map === 'function');
+    const timer = setInterval(() => {
+      if (check()) done(true);
+      else if (++tries >= 200) { console.error('Parishkar: map library timed out'); done(false); }
+    }, 50);
+    tag.addEventListener('load', () => { if (check()) done(true); });
+    tag.addEventListener('error', () => { console.error('Parishkar: map library failed to load'); done(false); });
+    if (check()) done(true);
   });
 }
 
