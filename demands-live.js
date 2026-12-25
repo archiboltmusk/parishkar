@@ -1,0 +1,429 @@
+/* Parishkar Live Public Demands & Fix-Fast Queue (Phase 1 on demands.html)
+   Read-only direct REST fetch from kasa_public_reports + local draft suggestions/votes
+   + SLA countdown + Fix-Fast priority sorting + public CSV/JSON export. */
+(function () {
+  'use strict';
+
+  const DAY_MS = 86400000;
+  const DEFAULT_SLA = {
+    garbage: 2,
+    dead_animal: 2,
+    drain: 5,
+    drains: 5,
+    streetlight: 7,
+    streetlights: 7,
+    water: 7,
+    road: 15,
+    roads: 15,
+  };
+  const SEV_WEIGHT = { critical: 3, high: 2.5, safety: 3, essential: 2, medium: 1.5, low: 1 };
+  const STORE_VOTES = 'parishkar_demand_votes_v1';
+  const STORE_LOCAL = 'parishkar_local_demands_v1';
+
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+  const readJson = (k, fallback) => {
+    try { return JSON.parse(localStorage.getItem(k) || 'null') ?? fallback; }
+    catch (_) { return fallback; }
+  };
+  const writeJson = (k, v) => {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+  };
+
+  const state = {
+    items: [],
+    filter: 'all',
+    sort: 'priority',
+    query: '',
+    votes: readJson(STORE_VOTES, {}),
+    loading: true,
+    error: '',
+  };
+
+  function voteCount(id) {
+    return state.votes[id] ? 1 : 0;
+  }
+
+  function isResolved(status) {
+    return /fix|resolv|clos|done/i.test(String(status || ''));
+  }
+
+  function computeMeta(item) {
+    const created = Date.parse(item.created_at || '') || Date.now();
+    const ageDays = Math.max(0, (Date.now() - created) / DAY_MS);
+    const catKey = String(item.category || '').toLowerCase();
+    const slaDays = Number(item.sla_days) > 0 ? Number(item.sla_days) : (DEFAULT_SLA[catKey] || 7);
+    const fixed = isResolved(item.status);
+    const overdueDays = (!fixed && item.kind !== 'suggestion') ? (ageDays - slaDays) : 0;
+    const isOverdue = !fixed && item.kind !== 'suggestion' && overdueDays > 0;
+    const sevKey = String(item.severity || 'medium').toLowerCase();
+    const sevW = SEV_WEIGHT[sevKey] || 1.5;
+    const votes = Number(item.baseVotes || 0) + voteCount(item.id);
+    const priority = fixed ? 0 : Math.round((1 + votes * 2) * sevW * (1 + ageDays / 5) * 10) / 10;
+    return { ageDays, slaDays, fixed, overdueDays, isOverdue, votes, priority };
+  }
+
+  function rtiUrl(item, meta) {
+    const p = new URLSearchParams();
+    if (item.area) p.set('district', item.area);
+    if (item.category) p.set('topic', item.category);
+    if (meta.isOverdue) p.set('days_overdue', String(Math.ceil(meta.overdueDays)));
+    if (item.id && !item.local) p.set('case', String(item.id));
+    return `rti-letter.html?${p.toString()}`;
+  }
+
+  function normalizeReport(r) {
+    const area = r.area_kind === 'block' && r.block_name
+      ? `Block: ${r.block_name}`
+      : (r.ward_no ? `Ward ${r.ward_no}` : (r.landmark || 'Purulia'));
+    return {
+      id: r.id,
+      kind: 'report',
+      local: false,
+      title: r.landmark || `${r.category || 'Civic issue'} — ${area}`,
+      category: r.category || 'general',
+      area,
+      status: r.status || 'open',
+      severity: r.severity || 'medium',
+      sla_days: r.sla_days,
+      created_at: r.created_at,
+      baseVotes: 0,
+    };
+  }
+
+  function buildShell() {
+    const main = document.querySelector('main');
+    if (!main || document.getElementById('dl-panel')) return null;
+
+    const section = document.createElement('section');
+    section.id = 'dl-panel';
+    section.className = 'dl-panel';
+    section.setAttribute('aria-label', 'Live public demands and fix-fast queue');
+    section.innerHTML = [
+      '<div class="dl-head">',
+      '  <div>',
+      '    <div class="dl-eyebrow">Open to All · Live Accountability Queue</div>',
+      '    <h2 class="dl-title">Public Demands, Complaints &amp; Suggestions</h2>',
+      '    <p class="dl-sub">Live citizen reports ranked by Fix-Fast Priority (severity × days open × support), SLA countdowns, and one-click RTI/escalation. Need another city? Browse <a href="city.html">3,289 City Ward Hubs</a>.</p>',
+      '  </div>',
+      '  <div class="dl-head-actions">',
+      '    <button type="button" class="dl-btn dl-btn-primary" id="dl-toggle-form">+ Post Demand / Suggestion</button>',
+      '    <button type="button" class="dl-btn" id="dl-export-csv">Export CSV</button>',
+      '    <button type="button" class="dl-btn" id="dl-export-json">Export JSON</button>',
+      '  </div>',
+      '</div>',
+      '<div class="dl-kpis" id="dl-kpis"></div>',
+      '<form class="dl-form" id="dl-form" hidden>',
+      '  <div class="dl-form-grid">',
+      '    <label class="dl-field">Type',
+      '      <select name="kind">',
+      '        <option value="complaint">Broken / Not Working</option>',
+      '        <option value="suggestion">New Suggestion for Govt</option>',
+      '        <option value="policy">Policy / Budget Request</option>',
+      '      </select>',
+      '    </label>',
+      '    <label class="dl-field">Area (Ward / Village / Block / City)',
+      '      <input name="area" type="text" required placeholder="e.g. Ward 7, Purulia or Arsha Block">',
+      '    </label>',
+      '    <label class="dl-field">Category',
+      '      <select name="category">',
+      '        <option value="roads">Roads / Potholes</option>',
+      '        <option value="water">Water / Hand Pump</option>',
+      '        <option value="drains">Drains / Waterlogging</option>',
+      '        <option value="garbage">Garbage / Waste</option>',
+      '        <option value="streetlights">Streetlights</option>',
+      '        <option value="health">Health / Sanitation</option>',
+      '        <option value="other">Other</option>',
+      '      </select>',
+      '    </label>',
+      '    <label class="dl-field">Severity',
+      '      <select name="severity">',
+      '        <option value="essential">Essential Service</option>',
+      '        <option value="safety">Safety Risk</option>',
+      '        <option value="medium">Quality of Life</option>',
+      '      </select>',
+      '    </label>',
+      '  </div>',
+      '  <label class="dl-field">What needs fixing or your suggestion',
+      '    <input name="title" type="text" required maxlength="180" placeholder="Short, specific description of the problem or idea…">',
+      '  </label>',
+      '  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">',
+      '    <button type="submit" class="dl-btn dl-btn-primary">Add to Queue</button>',
+      '    <button type="button" class="dl-btn" id="dl-cancel-form">Cancel</button>',
+      '  </div>',
+      '  <p class="dl-form-note">Saved locally on this device right now so it ranks and exports with the live queue. To file a GPS-pinned public photo report directly to Supabase, use the <a href="kasa.html#report">Report Map</a>.</p>',
+      '</form>',
+      '<div class="dl-controls">',
+      '  <div class="dl-chips" role="group" aria-label="Filter queue">',
+      '    <button type="button" class="dl-chip" data-filter="all" aria-pressed="true">All</button>',
+      '    <button type="button" class="dl-chip" data-filter="overdue" aria-pressed="false">Overdue / Fix Fast</button>',
+      '    <button type="button" class="dl-chip" data-filter="open" aria-pressed="false">Open</button>',
+      '    <button type="button" class="dl-chip" data-filter="fixed" aria-pressed="false">Fixed</button>',
+      '    <button type="button" class="dl-chip" data-filter="suggestion" aria-pressed="false">Suggestions</button>',
+      '  </div>',
+      '  <input type="search" id="dl-search" class="dl-search" placeholder="Filter area or issue…" autocomplete="off">',
+      '  <select id="dl-sort" class="dl-sort" aria-label="Sort queue">',
+      '    <option value="priority">Sort: Fix-Fast Priority</option>',
+      '    <option value="overdue">Sort: Most Overdue</option>',
+      '    <option value="votes">Sort: Most Supported</option>',
+      '    <option value="newest">Sort: Newest</option>',
+      '  </select>',
+      '</div>',
+      '<div class="dl-list" id="dl-list" aria-live="polite"></div>',
+    ].join('');
+
+    const kpiStrip = document.getElementById('kpiStrip');
+    if (kpiStrip && kpiStrip.parentNode === main) {
+      main.insertBefore(section, kpiStrip);
+    } else {
+      main.insertBefore(section, main.firstChild);
+    }
+    return section;
+  }
+
+  function filteredItems() {
+    const q = state.query.trim().toLowerCase();
+    const enriched = state.items.map((item) => ({ item, meta: computeMeta(item) }));
+    const kept = enriched.filter(({ item, meta }) => {
+      if (state.filter === 'overdue' && !meta.isOverdue) return false;
+      if (state.filter === 'open' && meta.fixed) return false;
+      if (state.filter === 'fixed' && !meta.fixed) return false;
+      if (state.filter === 'suggestion' && item.kind !== 'suggestion' && item.kind !== 'policy') return false;
+      if (q) {
+        const hay = `${item.title} ${item.area} ${item.category} ${item.status}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    kept.sort((a, b) => {
+      if (state.sort === 'overdue') return b.meta.overdueDays - a.meta.overdueDays;
+      if (state.sort === 'votes') return b.meta.votes - a.meta.votes;
+      if (state.sort === 'newest') return (Date.parse(b.item.created_at) || 0) - (Date.parse(a.item.created_at) || 0);
+      return b.meta.priority - a.meta.priority;
+    });
+    return kept;
+  }
+
+  function render() {
+    const kpis = document.getElementById('dl-kpis');
+    const list = document.getElementById('dl-list');
+    if (!kpis || !list) return;
+
+    const allMeta = state.items.map((item) => ({ item, meta: computeMeta(item) }));
+    const openN = allMeta.filter((x) => !x.meta.fixed).length;
+    const overdueN = allMeta.filter((x) => x.meta.isOverdue).length;
+    const fixedN = allMeta.filter((x) => x.meta.fixed).length;
+    const sugN = allMeta.filter((x) => x.item.kind === 'suggestion' || x.item.kind === 'policy').length;
+
+    kpis.innerHTML = [
+      `<div class="dl-kpi"><div class="dl-kpi-val">${openN}</div><div class="dl-kpi-lbl">Open Now</div></div>`,
+      `<div class="dl-kpi"><div class="dl-kpi-val is-bad">${overdueN}</div><div class="dl-kpi-lbl">Overdue (SLA)</div></div>`,
+      `<div class="dl-kpi"><div class="dl-kpi-val is-good">${fixedN}</div><div class="dl-kpi-lbl">Fixed</div></div>`,
+      `<div class="dl-kpi"><div class="dl-kpi-val">${sugN}</div><div class="dl-kpi-lbl">Suggestions</div></div>`,
+    ].join('');
+
+    if (state.loading) {
+      list.innerHTML = '<div class="dl-status-msg">Loading live public reports…</div>';
+      return;
+    }
+
+    const rows = filteredItems();
+    if (!rows.length) {
+      list.innerHTML = `<div class="dl-status-msg">${state.error ? esc(state.error) : 'No items match this filter.'}</div>`;
+      return;
+    }
+
+    list.innerHTML = rows.slice(0, 60).map(({ item, meta }) => {
+      const cls = meta.fixed ? 'dl-card is-fixed' : (meta.isOverdue ? 'dl-card is-overdue' : (item.kind === 'suggestion' || item.kind === 'policy' ? 'dl-card is-suggestion' : 'dl-card'));
+      const slaBadge = meta.fixed
+        ? '<span class="dl-badge dl-badge-good">Fixed</span>'
+        : (item.kind === 'suggestion' || item.kind === 'policy'
+          ? `<span class="dl-badge dl-badge-blue">${esc(item.kind === 'policy' ? 'Policy' : 'Suggestion')}</span>`
+          : (meta.isOverdue
+            ? `<span class="dl-badge dl-badge-bad">Overdue ${Math.ceil(meta.overdueDays)}d</span>`
+            : `<span class="dl-badge dl-badge-amber">Due in ${Math.max(1, Math.ceil(meta.slaDays - meta.ageDays))}d</span>`));
+      const voted = !!state.votes[item.id];
+      const mapLink = !item.local ? `<a href="kasa.html?report=${encodeURIComponent(item.id)}">View on Map</a>` : '';
+      return [
+        `<article class="${cls}">`,
+        '  <div>',
+        '    <div class="dl-badges">',
+        `      ${slaBadge}`,
+        `      <span class="dl-badge">${esc(item.category)}</span>`,
+        `      ${item.local ? '<span class="dl-badge">Local draft</span>' : ''}`,
+        `      <span class="dl-badge">Priority ${meta.priority}</span>`,
+        '    </div>',
+        `    <h3 class="dl-card-title">${esc(item.title)}</h3>`,
+        `    <div class="dl-card-meta">${esc(item.area)} · ${Math.floor(meta.ageDays)}d old · Status: ${esc(item.status)}</div>`,
+        '    <div class="dl-card-actions">',
+        `      ${mapLink}`,
+        `      <a href="${esc(rtiUrl(item, meta))}">Draft RTI</a>`,
+        '      <a href="escalate.html">Escalate</a>',
+        '    </div>',
+        '  </div>',
+        `  <button type="button" class="dl-vote" data-vote="${esc(item.id)}" aria-pressed="${voted ? 'true' : 'false'}">`,
+        `    <strong>+${meta.votes}</strong><span>${voted ? 'Supported' : 'Support'}</span>`,
+        '  </button>',
+        '</article>',
+      ].join('');
+    }).join('');
+
+    list.querySelectorAll('[data-vote]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.vote;
+        if (state.votes[id]) delete state.votes[id];
+        else state.votes[id] = 1;
+        writeJson(STORE_VOTES, state.votes);
+        render();
+      });
+    });
+  }
+
+  function downloadFile(name, content, type) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportData(fmt) {
+    const rows = filteredItems().map(({ item, meta }) => ({
+      id: item.id,
+      kind: item.kind,
+      title: item.title,
+      area: item.area,
+      category: item.category,
+      severity: item.severity,
+      status: item.status,
+      overdue_days: meta.isOverdue ? Math.ceil(meta.overdueDays) : 0,
+      priority: meta.priority,
+      votes: meta.votes,
+      created_at: item.created_at,
+      source: item.local ? 'local_device' : 'supabase_public_reports',
+    }));
+    if (fmt === 'json') {
+      downloadFile('parishkar-demands-queue.json', JSON.stringify(rows, null, 2), 'application/json');
+      return;
+    }
+    const cols = ['id', 'kind', 'title', 'area', 'category', 'severity', 'status', 'overdue_days', 'priority', 'votes', 'created_at', 'source'];
+    const csv = [cols.join(',')].concat(
+      rows.map((r) => cols.map((c) => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))
+    ).join('\n');
+    downloadFile('parishkar-demands-queue.csv', csv, 'text/csv;charset=utf-8');
+  }
+
+  async function fetchLiveReports() {
+    const cfg = window.KASA_CONFIG;
+    if (!cfg || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return [];
+    const cols = 'id,created_at,ward_no,category,severity,status,landmark,sla_days,area_kind,block_name';
+    const url = `${cfg.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/kasa_public_reports?select=${cols}&order=created_at.desc&limit=100`;
+    const res = await fetch(url, {
+      headers: {
+        apikey: cfg.SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${cfg.SUPABASE_ANON_KEY}`,
+      },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    return Array.isArray(data) ? data.map(normalizeReport) : [];
+  }
+
+  function wireControls() {
+    const form = document.getElementById('dl-form');
+    const toggle = document.getElementById('dl-toggle-form');
+    const cancel = document.getElementById('dl-cancel-form');
+    if (toggle && form) {
+      toggle.addEventListener('click', () => { form.hidden = !form.hidden; });
+    }
+    if (cancel && form) {
+      cancel.addEventListener('click', () => { form.hidden = true; });
+    }
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const item = {
+          id: `local-${Date.now()}`,
+          kind: String(fd.get('kind') || 'complaint'),
+          local: true,
+          title: String(fd.get('title') || '').trim(),
+          area: String(fd.get('area') || '').trim(),
+          category: String(fd.get('category') || 'other'),
+          severity: String(fd.get('severity') || 'essential'),
+          status: 'open',
+          sla_days: null,
+          created_at: new Date().toISOString(),
+          baseVotes: 0,
+        };
+        if (!item.title || !item.area) return;
+        const locals = readJson(STORE_LOCAL, []);
+        locals.unshift(item);
+        writeJson(STORE_LOCAL, locals);
+        state.items.unshift(item);
+        state.votes[item.id] = 1;
+        writeJson(STORE_VOTES, state.votes);
+        form.reset();
+        form.hidden = true;
+        render();
+      });
+    }
+
+    document.querySelectorAll('.dl-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.dataset.filter || 'all';
+        document.querySelectorAll('.dl-chip').forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        render();
+      });
+    });
+
+    const sort = document.getElementById('dl-sort');
+    if (sort) sort.addEventListener('change', () => { state.sort = sort.value; render(); });
+
+    const search = document.getElementById('dl-search');
+    if (search) {
+      let t = null;
+      search.addEventListener('input', () => {
+        clearTimeout(t);
+        t = setTimeout(() => { state.query = search.value; render(); }, 80);
+      });
+    }
+
+    const csvBtn = document.getElementById('dl-export-csv');
+    if (csvBtn) csvBtn.addEventListener('click', () => exportData('csv'));
+    const jsonBtn = document.getElementById('dl-export-json');
+    if (jsonBtn) jsonBtn.addEventListener('click', () => exportData('json'));
+  }
+
+  async function init() {
+    if (!buildShell()) return;
+    wireControls();
+    const locals = readJson(STORE_LOCAL, []);
+    state.items = Array.isArray(locals) ? locals.slice() : [];
+    render();
+
+    try {
+      const live = await fetchLiveReports();
+      state.items = state.items.concat(live);
+    } catch (_) {
+      if (!state.items.length) state.error = 'Live reports could not be loaded right now. You can still add a local demand or suggestion above.';
+    }
+    state.loading = false;
+    render();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
