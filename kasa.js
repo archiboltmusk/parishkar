@@ -29,7 +29,7 @@ let daylightMap = false;
 try { daylightMap = localStorage.getItem('kasa_daylight') !== '0'; } catch (e) {}
 // Crisp Namma Kasa–grade CARTO GL vector basemap (free, no API key), with OpenFreeMap fallback.
 const MAP_STYLE = 'https://tiles.openfreemap.org/styles/' + (daylightMap ? 'positron' : 'dark');
-const MAP_FALLBACK_STYLE = 'https://basemaps.cartocdn.com/gl/' + (daylightMap ? 'positron-gl-style' : 'dark-matter-gl-style') + '/style.json';
+const MAP_FALLBACK_STYLE = { version: 8, sources: { osm: { type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], tileSize: 256, attribution: '&copy; OpenStreetMap contributors' } }, layers: [{ id: 'osm', type: 'raster', source: 'osm' }] };
 // Preserve CARTO's crisp native streets, parks, water, and typography untouched.
 const INK = '#0a0a0a';
 const HALO = daylightMap ? '#FFFFFF' : '#0a0a0a';
@@ -1626,7 +1626,7 @@ function initMainMapNow(){
   }
   let _usedFallback = false;
   mainMap.on('error', (ev) => {
-    if (!_usedFallback && ev && ev.error && /style\.json|cartocdn/i.test(String(ev.error.message || ev.error.url || ''))) {
+    if (!_usedFallback && ev && ev.error && /style\.json|openfreemap/i.test(String(ev.error.message || ev.error.url || ''))) {
       _usedFallback = true;
       try { mainMap.setStyle(MAP_FALLBACK_STYLE); } catch (_) {}
     }
@@ -8233,8 +8233,22 @@ function openMineReport(id){
 }
 
 /* Caches the app shell so repeat visits open instantly (see sw.js). */
+function showSwUpdateBanner(){
+  if (document.getElementById('k-sw-update')) return;
+  const b = document.createElement('div');
+  b.id = 'k-sw-update';
+  b.setAttribute('role', 'status');
+  b.style.cssText = 'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9999;background:#0F172A;color:#fff;padding:8px 14px;border-radius:999px;font:600 13px/1.2 system-ui,sans-serif;display:flex;align-items:center;gap:10px;box-shadow:0 10px 28px rgba(0,0,0,.28);';
+  b.innerHTML = '<span>Update ready</span><button type="button" style="border:0;border-radius:999px;background:#DC2626;color:#fff;padding:5px 10px;font:700 12px/1 system-ui,sans-serif;cursor:pointer;">Reload</button>';
+  b.querySelector('button').addEventListener('click', () => location.reload());
+  document.body.appendChild(b);
+}
 function registerServiceWorker(){
   if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController) showSwUpdateBanner();
+  });
   const go = () => navigator.serviceWorker.register('sw.js').catch(e => console.info('Parishkar: service worker not registered', e));
   setTimeout(() => (window.requestIdleCallback || setTimeout)(go), 3000);
 }

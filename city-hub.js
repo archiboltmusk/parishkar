@@ -265,6 +265,24 @@
           source: 'ch-sel',
           paint: { 'fill-color': '#0f766e', 'fill-opacity': 0.34 },
         });
+        const lblPts = geo.features.map((f) => {
+          const b = geomBounds(f.geometry);
+          if (!b || f.properties?.ward == null) return null;
+          return {
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2] },
+            properties: { lbl: '#' + String(f.properties.ward) },
+          };
+        }).filter(Boolean);
+        map.addSource('ch-ward-labels', { type: 'geojson', data: { type: 'FeatureCollection', features: lblPts } });
+        map.addLayer({
+          id: 'ch-ward-labels-txt',
+          type: 'symbol',
+          source: 'ch-ward-labels',
+          minzoom: 11.5,
+          layout: { 'text-field': ['get', 'lbl'], 'text-size': 11, 'text-allow-overlap': false },
+          paint: { 'text-color': '#7f1d1d', 'text-halo-color': '#ffffff', 'text-halo-width': 1.2 },
+        });
         map.addLayer({
           id: 'ch-sel-line',
           type: 'line',
