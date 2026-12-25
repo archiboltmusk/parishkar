@@ -158,8 +158,10 @@
     if (issueParts.length) {
       activeIssueCtx = issueParts.join(' | ');
       var ib = document.getElementById('rl-handoff-banner');
+      var il = document.getElementById('rl-handoff-label');
       var it = document.getElementById('rl-handoff-text');
       if (ib && it) {
+        if (il) il.textContent = 'Pre-filled Civic Context:';
         it.textContent = 'Pre-filled from your selected place/issue — ' + issueParts.join(' · ') + '. Review all fields before printing.';
         ib.hidden = false;
       }
@@ -179,8 +181,10 @@
         if (h.district && form.elements.place && !form.elements.place.value) form.elements.place.value = String(h.district).slice(0, 80);
         if (h.date && form.elements.date && !form.elements.date.value) form.elements.date.value = String(h.date).slice(0, 10);
         var hb = document.getElementById('rl-handoff-banner');
+        var hl = document.getElementById('rl-handoff-label');
         var ht = document.getElementById('rl-handoff-text');
         if (hb && ht && h.authority) {
+          if (hl) hl.textContent = 'Healthcare Verification Context:';
           ht.textContent = 'Healthcare verification RTI mode active for ' + h.authority + (h.law ? ' (' + h.law + ')' : '') + '. Review all fields before printing.';
           hb.hidden = false;
         }
