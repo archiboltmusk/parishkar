@@ -18,8 +18,61 @@
   const NONE = 'rgba(128,120,104,0.28)';
   const REPORT_LAYERS = ['clusters', 'cluster-count', 'report-halo', 'report-points'];
   const MONEY_KEYS = ['selfPaid', 'unspent', 'ucs', 'mplads', 'seats'];
+  const FRESHNESS_COLORS = { Live: '#16a34a', Estimated: '#d97706', Snapshot: '#64748b', 'Public feed': '#2563eb' };
+  const LAYER_MANIFEST = [
+    { id: 'reports', label: 'Reports', freshness: 'Live', scope: 'reports' },
+    { id: 'demands', label: 'Demands', freshness: 'Live', scope: 'demands' },
+    { id: 'schools', label: 'Schools', freshness: 'Live', scope: 'schools' },
+    { id: 'nirmalya', label: 'Nirmalya', freshness: 'Snapshot', scope: 'nirmalya' },
+    { id: 'rail', label: 'Railways', freshness: 'Estimated', scope: 'rail' },
+    { id: 'money-selfPaid', label: 'Self-paid share', freshness: 'Snapshot', scope: 'money' },
+    { id: 'money-unspent', label: 'Unspent funds', freshness: 'Snapshot', scope: 'money' },
+    { id: 'money-ucs', label: 'Utilisation cert.', freshness: 'Snapshot', scope: 'money' },
+    { id: 'money-mplads', label: 'MPLADS spend', freshness: 'Snapshot', scope: 'money' },
+    { id: 'money-seats', label: 'WB seats MPLADS', freshness: 'Snapshot', scope: 'money' },
+    { id: 'quake', label: 'Earthquakes', freshness: 'Public feed', scope: 'quake' },
+    { id: 'speed', label: 'Internet speed', freshness: 'Public feed', scope: 'speed' },
+    { id: 'weather', label: 'Weather', freshness: 'Public feed', scope: 'weather' },
+    { id: 'air', label: 'Air quality', freshness: 'Public feed', scope: 'air' },
+  ];
 
-  let map = null, current = 'reports', fetched = {}, money = null, mp = null, seats = null, demands = null, note = null, schoolDistrict = () => 'purulia', schools = {};
+  function countInBounds(fc, bounds) {
+    const feats = (fc && fc.features) || [];
+    if (!bounds || !feats.length) return { inView: 0, total: feats.length };
+    let inView = 0;
+    for (const f of feats) {
+      const g = f && f.geometry;
+      if (!g) continue;
+      if (g.type === 'Point' && Array.isArray(g.coordinates)) {
+        const [lng, lat] = g.coordinates;
+        if (lng >= bounds.west && lng <= bounds.east && lat >= bounds.south && lat <= bounds.north) inView++;
+      } else {
+        inView++;
+      }
+    }
+    return { inView, total: feats.length };
+  }
+
+  let map = null, current = 'reports', fetched = {}, money = null, mp = null, seats = null, demands = null, note = null, inspect = null, schoolDistrict = () => 'purulia', schools = {};
+
+  function updateInspect() {
+    if (!inspect) return;
+    const meta = LAYER_MANIFEST.find(l => l.id === current) || { id: current, label: current, freshness: 'Live' };
+    const lbl = inspect.querySelector('[data-ins-label]');
+    const badge = inspect.querySelector('[data-ins-badge]');
+    const cnt = inspect.querySelector('[data-ins-count]');
+    if (lbl) lbl.textContent = meta.label;
+    if (badge) {
+      badge.textContent = meta.freshness;
+      badge.style.background = FRESHNESS_COLORS[meta.freshness] || '#64748b';
+    }
+    if (!cnt) return;
+    const fc = datasets.get(current);
+    if (!fc || !fc.features) { cnt.textContent = ''; return; }
+    const b = map?.getBounds?.();
+    const { inView, total } = countInBounds(fc, b ? { west: b.getWest(), east: b.getEast(), south: b.getSouth(), north: b.getNorth() } : null);
+    cnt.textContent = b ? `${inView} in view · ${total} total` : `${total} total`;
+  }
   let railStationsMap = null, railTimer = null, railOrmOn = false, railTrainsCache = [], railStationsCache = [], trackedTrainNo = null, railTownsIndex = null;
 
   function bearingDeg(lng1, lat1, lng2, lat2) {
@@ -580,6 +633,7 @@
       map?.getSource('rail-track-trail')?.setData({ type: 'FeatureCollection', features: [] });
     }
     syncUrlState();
+    updateInspect();
     if (k.startsWith('money-')) {
       paintMoney(k).catch(() => {});
       setVisible('money-states-fill', k !== 'money-seats'); setVisible('money-states-line', k !== 'money-seats');
@@ -634,6 +688,32 @@
     note.id = 'k-layer-note'; note.hidden = true;
     note.style.cssText = 'position:absolute;left:12px;bottom:12px;max-width:min(360px,70vw);margin:0;padding:6px 10px;border-radius:6px;font-size:12px;line-height:1.4;background:rgba(10,8,5,.85);color:#f0e6d0;z-index:5;';
     el.appendChild(note);
+
+    inspect = document.createElement('div');
+    inspect.id = 'k-layer-inspect';
+    inspect.setAttribute('aria-live', 'polite');
+    inspect.style.cssText = 'position:absolute;right:12px;bottom:34px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:min(340px,80vw);padding:5px 8px;border-radius:6px;font-size:11px;line-height:1.3;background:rgba(10,8,5,.86);color:#f0e6d0;border:1px solid rgba(255,255,255,.16);z-index:5;';
+    inspect.innerHTML = `<span data-ins-label style="font-weight:600;">Reports</span>`
+      + `<span data-ins-badge style="padding:1px 5px;border-radius:4px;font-size:10px;font-weight:600;color:#fff;background:#16a34a;">Live</span>`
+      + `<span data-ins-count style="opacity:.85;"></span>`
+      + `<button type="button" data-cam-tilt aria-pressed="false" title="Toggle 2D / 35° tilt" style="padding:1px 5px;border-radius:4px;border:1px solid #888;background:transparent;color:#f0e6d0;font-size:10px;cursor:pointer;">35°</button>`
+      + `<button type="button" data-cam-north title="Reset North &amp; flat view" style="padding:1px 5px;border-radius:4px;border:1px solid #888;background:transparent;color:#f0e6d0;font-size:10px;cursor:pointer;">N↑</button>`;
+    el.appendChild(inspect);
+    inspect.querySelector('[data-cam-tilt]')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      const is3D = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', is3D ? 'false' : 'true');
+      btn.style.background = is3D ? 'transparent' : '#2563eb';
+      map?.easeTo({ pitch: is3D ? 0 : 35, duration: 350 });
+    });
+    inspect.querySelector('[data-cam-north]')?.addEventListener('click', () => {
+      const tiltBtn = inspect?.querySelector('[data-cam-tilt]');
+      if (tiltBtn) { tiltBtn.setAttribute('aria-pressed', 'false'); tiltBtn.style.background = 'transparent'; }
+      map?.easeTo({ bearing: 0, pitch: 0, duration: 300 });
+    });
+    map.on('moveend', updateInspect);
+    document.addEventListener('kasa-layer-data', updateInspect);
+    updateInspect();
 
     map.on('click', 'demand-points', e => {
       const p = e.features[0].properties;
@@ -702,5 +782,5 @@
 
   document.getElementById('k-layer-select')?.addEventListener('change', e => choose(e.target.value));
   document.getElementById('k-rail-btn')?.addEventListener('click', () => choose(current === 'rail' ? 'reports' : 'rail'));
-  window.KasaLayers = { mount, choose, datasets, parseCoordQuery, haversineKm, bearingDeg, parseScopedSearch };
+  window.KasaLayers = { mount, choose, datasets, parseCoordQuery, haversineKm, bearingDeg, parseScopedSearch, LAYER_MANIFEST, countInBounds };
 })();
