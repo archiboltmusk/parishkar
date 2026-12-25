@@ -1,5 +1,5 @@
 /* Parishkar All-India dynamic City & Ward Hub (city.html?id=<town_id>)
-   Backed by places/in/towns.json (3,289 towns/cities) and places/in/wards/<id>.geojson. */
+   Backed by places/in/towns.json (3,290 towns/cities) and places/in/wards/<id>.geojson. */
 (function () {
   'use strict';
 

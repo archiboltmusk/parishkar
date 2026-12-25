@@ -2127,8 +2127,8 @@ function addStateLocal(slug){
   }).catch(() => { delete inLoading[slug]; });
 }
 
-/* A town's wards (places/in/wards/<ulb>.geojson, tools/build-in-wards.py), once it is in view from zoom 11. */
-const IN_WARD_ZOOM = 11, inWardLoading = {}, inWardGeo = {};
+/* A town's wards (places/in/wards/<ulb>.geojson, tools/build-in-wards.py), once it is in view from zoom 10. */
+const IN_WARD_ZOOM = 10, inWardLoading = {}, inWardGeo = {};
 const inTownsSrc = 'https://github.com/yashveeeeeeer/india-geodata/releases/tag/urban%2Fboundaries';
 function inTowns(){ return Object.values(inGeo).flatMap(g => g.features.filter(f => f.properties.kind === 'town')); }
 function loadWardsInView(){

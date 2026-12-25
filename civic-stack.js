@@ -620,7 +620,7 @@
         '  </div>',
         '  <button type="button" class="cs-close" aria-label="Close civic stack">×</button>',
         '</div>',
-        '<div class="cs-rows"><div class="cs-row"><div class="cs-row-label">Coverage</div><div class="cs-row-val">No matching district or constituency polygon</div><div class="cs-row-sub">Tap <a href="city.html">3,289 City Ward Hubs</a> to browse Indian towns.</div></div></div>',
+        '<div class="cs-rows"><div class="cs-row"><div class="cs-row-label">Coverage</div><div class="cs-row-val">No matching district or constituency polygon</div><div class="cs-row-sub">Tap <a href="city.html">3,290 City Ward Hubs</a> to browse Indian towns.</div></div></div>',
       ].join('');
       card.hidden = false;
       card.querySelector('.cs-close').addEventListener('click', () => { card.hidden = true; highlightFeature(map, null); });

@@ -111,8 +111,8 @@
       `    <div class="dl-eyebrow">${CITY_FILTER ? `Filtered to ${esc(CITY_FILTER)} · ` : ''}Open to All · Live Accountability Queue</div>`,
       `    <h2 class="dl-title">${CITY_FILTER ? `${esc(CITY_FILTER)} — ` : ''}Public Demands, Complaints &amp; Suggestions</h2>`,
       CITY_FILTER
-        ? `    <p class="dl-sub">Showing demands, complaints &amp; suggestions matching <strong>${esc(CITY_FILTER)}</strong>. <a href="demands.html">Clear city filter</a> or browse <a href="city.html">3,289 City Ward Hubs</a>.</p>`
-        : '    <p class="dl-sub">Live citizen reports ranked by Fix-Fast Priority (severity × days open × support), clear deadlines, and one-click RTI or escalation. Need another city? Browse <a href="city.html">3,289 City Ward Hubs</a>.</p>',
+        ? `    <p class="dl-sub">Showing demands, complaints &amp; suggestions matching <strong>${esc(CITY_FILTER)}</strong>. <a href="demands.html">Clear city filter</a> or browse <a href="city.html">3,290 City Ward Hubs</a>.</p>`
+        : '    <p class="dl-sub">Live citizen reports ranked by Fix-Fast Priority (severity × days open × support), clear deadlines, and one-click RTI or escalation. Need another city? Browse <a href="city.html">3,290 City Ward Hubs</a>.</p>',
       '  </div>',
       '  <div class="dl-head-actions">',
       '    <button type="button" class="dl-btn dl-btn-primary" id="dl-toggle-form">+ Post Demand / Suggestion</button>',
