@@ -6,6 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>City Hubs Directory — All-India Local-First Civic Maps — Parishkar</title>
 <meta name="description" content="Explore active Parishkar city civic hubs across India (Purulia, Kolkata, Bengaluru) — each scoped strictly to its own wards, officials, RTI SPIOs, and local density threshold.">
+<meta property="og:title" content="City Hubs Directory — All-India Local-First Civic Maps — Parishkar">
+<meta property="og:description" content="Explore active Parishkar city civic hubs across India (Purulia, Kolkata, Bengaluru) and all 23 West Bengal districts with live air quality and ward maps.">
+<meta property="og:image" content="https://archiboltmusk.github.io/parishkar/og-bengal.jpg">
+<meta property="og:url" content="https://archiboltmusk.github.io/parishkar/cities.html">
+<link rel="canonical" href="https://archiboltmusk.github.io/parishkar/cities.html">
 <meta name="theme-color" content="#DC2626">
 <link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +49,27 @@
       <span class="kl-meta-note">Loaded live from <code>places/index.json</code></span>
     </div>
     <div class="kl-cards" id="ct-hub-grid"><p class="kl-note">Loading active city hubs…</p></div>
+  </section>
+
+  <section class="kl-box" id="sec-districts">
+    <div class="kl-h-row">
+      <h2 class="kl-h">West Bengal · All 23 Districts &amp; Air Quality</h2>
+      <input type="search" id="ct-search" placeholder="Search district or city…" aria-label="Search districts and cities" style="padding:.42rem .8rem;border-radius:999px;border:1px solid var(--pk-border,var(--border2));background:var(--pk-bg-strong,var(--pk-surface-alt));color:inherit;font:inherit;font-size:.86rem;min-width:210px;">
+    </div>
+    <p class="kl-note" style="margin:.25rem 0 .8rem">Covers 23 districts, 346 blocks, and <strong>39,146 lazy-loaded villages</strong> on the map. PM2.5 readings from <code>places/air/openaq.json</code>.</p>
+    <div class="kl-table-wrap">
+      <table class="kl-table" aria-label="West Bengal districts directory">
+        <thead>
+          <tr>
+            <th>District</th>
+            <th>PM2.5 (µg/m³)</th>
+            <th>vs WHO 24h</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ct-dist-body"><tr><td colspan="4" class="kl-note">Loading districts…</td></tr></tbody>
+      </table>
+    </div>
   </section>
 
   <section class="kl-box" id="sec-planned">

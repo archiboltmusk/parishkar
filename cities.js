@@ -54,6 +54,38 @@
           </div>
         </div>`;
       }).join('');
+      const distBody = document.getElementById('ct-dist-body');
+      const searchEl = document.getElementById('ct-search');
+      const aqList = (aqRes.status === 'fulfilled' && Array.isArray(aqRes.value?.districts)) ? aqRes.value.districts : [];
+      const who = Number(aqRes.status === 'fulfilled' ? aqRes.value?.who_pm25_24h : 15) || 15;
+      const renderDistricts = (q) => {
+        if (!distBody) return;
+        const ql = (q || '').trim().toLowerCase();
+        const rows = aqList.filter(d => !ql || String(d.district || '').toLowerCase().includes(ql) || String(d.slug || '').toLowerCase().includes(ql));
+        if (!rows.length){
+          distBody.innerHTML = '<tr><td colspan="4" class="kl-note">No matching district found.</td></tr>';
+          return;
+        }
+        distBody.innerHTML = rows.map(d => {
+          const slug = d.slug || String(d.district || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          const pm = (typeof d?.pm25?.value === 'number' && isFinite(d.pm25.value)) ? d.pm25.value : null;
+          const ratio = pm != null ? (pm / who).toFixed(1) + '×' : '—';
+          const badgeCls = pm == null ? '' : pm > 60 ? 'is-pending' : pm > 30 ? '' : 'is-live';
+          return `<tr>
+            <td><strong>${H.esc(d.district || slug)}</strong></td>
+            <td>${pm != null ? pm.toFixed(1) : '—'}</td>
+            <td><span class="kl-badge ${badgeCls}">${ratio}</span></td>
+            <td>
+              <a href="kasa.html?place=${encodeURIComponent(slug === 'kolkata' || slug === 'purulia' ? slug : 'district:' + slug)}">Map →</a> ·
+              <a href="data.html?district=${encodeURIComponent(slug)}">Data</a>
+            </td>
+          </tr>`;
+        }).join('');
+      };
+      renderDistricts('');
+      if (searchEl){
+        searchEl.addEventListener('input', e => renderDistricts(e.target.value));
+      }
     } catch {
       grid.innerHTML = '<p class="kl-note">Could not load places/index.json right now.</p>';
     }
