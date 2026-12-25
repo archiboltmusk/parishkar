@@ -384,12 +384,13 @@
       '  <button type="button" class="cs-crumb-btn" data-zoom="wb">West Bengal</button>',
       '</nav>',
       '<div class="cs-chips" role="group" aria-label="Boundary layers">',
-      '  <button type="button" class="cs-chip" data-layer="ls" aria-pressed="false">LS</button>',
-      '  <button type="button" class="cs-chip" data-layer="ac" aria-pressed="false">AC</button>',
-      '  <button type="button" class="cs-chip" data-layer="dist" aria-pressed="false">District</button>',
-      '  <button type="button" class="cs-chip" data-layer="block" aria-pressed="false">Block</button>',
-      '  <button type="button" class="cs-chip" data-layer="vil" aria-pressed="false">Village</button>',
+      '  <button type="button" class="cs-chip" data-layer="ls" aria-pressed="false" title="Lok Sabha MP boundaries">MP Area</button>',
+      '  <button type="button" class="cs-chip" data-layer="ac" aria-pressed="false" title="Assembly MLA boundaries">MLA Area</button>',
+      '  <button type="button" class="cs-chip" data-layer="dist" aria-pressed="false" title="District boundaries">District</button>',
+      '  <button type="button" class="cs-chip" data-layer="block" aria-pressed="false" title="Block boundaries">Block</button>',
+      '  <button type="button" class="cs-chip" data-layer="vil" aria-pressed="false" title="Village / mouza boundaries">Village</button>',
       '</div>',
+      '<div class="cs-hint" id="cs-hint">Tap anywhere on the map to see who is responsible</div>',
     ].join('');
     container.appendChild(bar);
     return bar;
@@ -452,6 +453,7 @@
 
   function showCivicCard(map, lng, lat, villageProps, forcedPcFeature) {
     dismissCompetingCards();
+    const h = document.getElementById('cs-hint'); if (h) h.hidden = true;
     const card = buildCard();
     const dist = findFeature(DATA.districts, lng, lat);
     const blk = findFeature(DATA.blocks, lng, lat);
@@ -513,7 +515,7 @@
     if (acNo || mla) {
       rows.push(
         `<div class="cs-row">` +
-        `<div class="cs-row-label">Assembly Constituency (MLA)</div>` +
+        `<div class="cs-row-label">Your MLA (State Assembly)</div>` +
         `<div class="cs-row-val">${esc(mla?.name || `AC #${acNo}`)}${acNo ? ` <span class="cs-pill">AC ${esc(acNo)}</span>` : ''}</div>` +
         `<div class="cs-row-sub">${mla ? `${esc(mla.person)}${mla.party ? ` (${esc(mla.party)})` : ''}` : 'Leader record unavailable'}</div>` +
         `</div>`
@@ -529,7 +531,7 @@
         : '';
       rows.push(
         `<div class="cs-row">` +
-        `<div class="cs-row-label">Lok Sabha Constituency (MP)</div>` +
+        `<div class="cs-row-label">Your MP (Parliament)</div>` +
         `<div class="cs-row-val">${esc(mp?.name || pcName || `PC #${pcNo}`)}${pcNo ? ` <span class="cs-pill">PC ${esc(pcNo)}</span>` : ''}</div>` +
         `<div class="cs-row-sub">${mp ? `${esc(mp.person)}${mp.party ? ` (${esc(mp.party)})` : ''}` : 'Leader record unavailable'}</div>` +
         `<div class="cs-row-sub">${mpStats}${mpLink}</div>` +
@@ -580,9 +582,9 @@
       '</div>',
       `<div class="cs-rows">${rows.join('')}</div>`,
       '<div class="cs-actions">',
-      '  <button type="button" class="cs-btn cs-btn-primary" data-action="report">Report Here</button>',
-      `  <a class="cs-btn" href="rti-letter.html?${esc(rtiParams.toString())}">Draft RTI Here</a>`,
-      `  <a class="cs-btn" href="${esc(hubHref)}">Open Hub</a>`,
+      '  <button type="button" class="cs-btn cs-btn-primary" data-action="report">Report Issue</button>',
+      `  <a class="cs-btn" href="rti-letter.html?${esc(rtiParams.toString())}">Write RTI</a>`,
+      `  <a class="cs-btn" href="${esc(hubHref)}">City Details</a>`,
       '</div>',
       '<div class="cs-card-foot">Source: Survey of India / LGD boundaries, wb_leaders.json, wb_mplads.json &amp; OpenAQ.</div>',
     ].join('');
@@ -664,7 +666,7 @@
       ].filter(Boolean).join(' · ');
       rows.push(
         `<div class="cs-row">` +
-        `<div class="cs-row-label">Assembly Constituency (MLA)</div>` +
+        `<div class="cs-row-label">Your MLA (State Assembly)</div>` +
         `<div class="cs-row-val">${esc(acP.name || 'AC')}${acP.ac != null ? ` <span class="cs-pill">AC ${esc(acP.ac)}</span>` : ''}</div>` +
         `<div class="cs-row-sub">${mlaSub}${mlaAff && mlaAff.url ? ` · <a href="${esc(mlaAff.url)}" target="_blank" rel="noopener">MyNeta</a>` : ''}</div>` +
         `</div>`
@@ -684,7 +686,7 @@
       ].filter(Boolean).join(' · ');
       rows.push(
         `<div class="cs-row">` +
-        `<div class="cs-row-label">Lok Sabha Constituency (MP)</div>` +
+        `<div class="cs-row-label">Your MP (Parliament)</div>` +
         `<div class="cs-row-val">${esc(acP.pc || (mpSeat && mpSeat.name) || 'Lok Sabha')}</div>` +
         `<div class="cs-row-sub">${mpName ? `${esc(mpName)}${mpParty ? ` (${esc(mpParty)})` : ''}` : 'Leader record unavailable'}</div>` +
         (mpMeta ? `<div class="cs-row-sub">${mpMeta}</div>` : '') +
@@ -714,9 +716,9 @@
       '</div>',
       `<div class="cs-rows">${rows.join('')}</div>`,
       '<div class="cs-actions">',
-      '  <button type="button" class="cs-btn cs-btn-primary" data-action="report">Report Here</button>',
-      `  <a class="cs-btn" href="rti-letter.html?${esc(rtiParams.toString())}">Draft RTI Here</a>`,
-      `  <a class="cs-btn" href="${esc(hubHref)}">Open Hub</a>`,
+      '  <button type="button" class="cs-btn cs-btn-primary" data-action="report">Report Issue</button>',
+      `  <a class="cs-btn" href="rti-letter.html?${esc(rtiParams.toString())}">Write RTI</a>`,
+      `  <a class="cs-btn" href="${esc(hubHref)}">City Details</a>`,
       '</div>',
       '<div class="cs-card-foot">Source: places/in/ state GeoJSONs, MLA/MP datasets, MPLADS, PRS India &amp; MyNeta.</div>',
     ].join('');

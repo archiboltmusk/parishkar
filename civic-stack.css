@@ -299,3 +299,22 @@
 .cs-ai-item:hover { border-color: var(--accent, #0f766e); }
 .cs-ai-item span { opacity: 0.7; font-size: 11.5px; }
 [data-theme="dark"] .cs-ai-item { color: #F8FAFC; border-color: rgba(255, 255, 255, 0.14); }
+
+.cs-hint {
+  pointer-events: none;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-surface, #FFFFFF) 90%, transparent);
+  color: var(--text-primary, #0F172A);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  opacity: 0.9;
+}
+.cs-hint[hidden] { display: none !important; }
+[data-theme="dark"] .cs-hint {
+  background: rgba(19, 27, 46, 0.92);
+  color: #F8FAFC;
+  border-color: rgba(255, 255, 255, 0.14);
+}

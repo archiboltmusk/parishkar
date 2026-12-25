@@ -326,3 +326,44 @@
     display: none !important;
   }
 }
+
+.dl-flow {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.dl-flow li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line, rgba(15, 23, 42, 0.12));
+  background: var(--bg-surface, #FFFFFF);
+  color: var(--text-primary, #0F172A);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.dl-flow li strong {
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  background: var(--accent, #dc2626);
+  color: #FFFFFF;
+  flex: 0 0 auto;
+}
+@media (max-width: 720px) {
+  .dl-flow { grid-template-columns: 1fr; }
+}
+[data-theme="dark"] .dl-flow li {
+  background: #131B2E;
+  color: #F8FAFC;
+  border-color: rgba(255, 255, 255, 0.14);
+}

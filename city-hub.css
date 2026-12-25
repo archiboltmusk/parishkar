@@ -468,3 +468,60 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Simple 3-step user flow strip */
+.ch-flow {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.ch-flow li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--line, rgba(15, 23, 42, 0.14));
+  background: var(--bg-surface, #FFFFFF);
+  color: var(--text-primary, #0F172A);
+  font-size: 0.82rem;
+  font-weight: 600;
+  opacity: 0.72;
+}
+.ch-flow li strong {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  background: rgba(15, 23, 42, 0.08);
+  flex: 0 0 auto;
+}
+.ch-flow li.is-active {
+  opacity: 1;
+  border-color: var(--accent, #dc2626);
+}
+.ch-flow li.is-active strong {
+  background: var(--accent, #dc2626);
+  color: #FFFFFF;
+}
+.ch-flow li.is-done {
+  opacity: 0.92;
+}
+.ch-flow li.is-done strong {
+  background: #0f766e;
+  color: #FFFFFF;
+}
+@media (max-width: 720px) {
+  .ch-flow { grid-template-columns: 1fr; }
+}
+[data-theme="dark"] .ch-flow li {
+  background: #131B2E;
+  color: #F8FAFC;
+  border-color: rgba(255, 255, 255, 0.14);
+}

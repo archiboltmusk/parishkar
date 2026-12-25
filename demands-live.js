@@ -111,7 +111,7 @@
       `    <h2 class="dl-title">${CITY_FILTER ? `${esc(CITY_FILTER)} — ` : ''}Public Demands, Complaints &amp; Suggestions</h2>`,
       CITY_FILTER
         ? `    <p class="dl-sub">Showing demands, complaints &amp; suggestions matching <strong>${esc(CITY_FILTER)}</strong>. <a href="demands.html">Clear city filter</a> or browse <a href="city.html">3,289 City Ward Hubs</a>.</p>`
-        : '    <p class="dl-sub">Live citizen reports ranked by Fix-Fast Priority (severity × days open × support), SLA countdowns, and one-click RTI/escalation. Need another city? Browse <a href="city.html">3,289 City Ward Hubs</a>.</p>',
+        : '    <p class="dl-sub">Live citizen reports ranked by Fix-Fast Priority (severity × days open × support), clear deadlines, and one-click RTI or escalation. Need another city? Browse <a href="city.html">3,289 City Ward Hubs</a>.</p>',
       '  </div>',
       '  <div class="dl-head-actions">',
       '    <button type="button" class="dl-btn dl-btn-primary" id="dl-toggle-form">+ Post Demand / Suggestion</button>',
@@ -119,6 +119,7 @@
       '    <button type="button" class="dl-btn" id="dl-export-json">Export JSON</button>',
       '  </div>',
       '</div>',
+      '<ol class="dl-flow" aria-label="How this queue works"><li><strong>1</strong> Check overdue issues</li><li><strong>2</strong> Support (+1) or add yours</li><li><strong>3</strong> Write RTI or escalate</li></ol>',
       '<div class="dl-kpis" id="dl-kpis"></div>',
       '<form class="dl-form" id="dl-form" hidden>',
       '  <div class="dl-form-grid">',
@@ -163,14 +164,14 @@
       '<div class="dl-controls">',
       '  <div class="dl-chips" role="group" aria-label="Filter queue">',
       '    <button type="button" class="dl-chip" data-filter="all" aria-pressed="true">All</button>',
-      '    <button type="button" class="dl-chip" data-filter="overdue" aria-pressed="false">Overdue / Fix Fast</button>',
+      '    <button type="button" class="dl-chip" data-filter="overdue" aria-pressed="false">Overdue</button>',
       '    <button type="button" class="dl-chip" data-filter="open" aria-pressed="false">Open</button>',
       '    <button type="button" class="dl-chip" data-filter="fixed" aria-pressed="false">Fixed</button>',
       '    <button type="button" class="dl-chip" data-filter="suggestion" aria-pressed="false">Suggestions</button>',
       '  </div>',
       `  <input type="search" id="dl-search" class="dl-search" value="${esc(CITY_FILTER)}" placeholder="Filter area or issue…" autocomplete="off">`, 
       '  <select id="dl-sort" class="dl-sort" aria-label="Sort queue">',
-      '    <option value="priority">Sort: Fix-Fast Priority</option>',
+      '    <option value="priority">Sort: Most Urgent</option>',
       '    <option value="overdue">Sort: Most Overdue</option>',
       '    <option value="votes">Sort: Most Supported</option>',
       '    <option value="newest">Sort: Newest</option>',
@@ -225,7 +226,7 @@
 
     kpis.innerHTML = [
       `<div class="dl-kpi"><div class="dl-kpi-val">${openN}</div><div class="dl-kpi-lbl">Open Now</div></div>`,
-      `<div class="dl-kpi"><div class="dl-kpi-val is-bad">${overdueN}</div><div class="dl-kpi-lbl">Overdue (SLA)</div></div>`,
+      `<div class="dl-kpi"><div class="dl-kpi-val is-bad">${overdueN}</div><div class="dl-kpi-lbl">Overdue Now</div></div>`,
       `<div class="dl-kpi"><div class="dl-kpi-val is-good">${fixedN}</div><div class="dl-kpi-lbl">Fixed</div></div>`,
       `<div class="dl-kpi"><div class="dl-kpi-val">${sugN}</div><div class="dl-kpi-lbl">Suggestions</div></div>`,
     ].join('');

@@ -301,6 +301,14 @@
     });
   }
 
+  function setFlowStep(step) {
+    document.querySelectorAll('#ch-flow [data-step]').forEach((li) => {
+      const n = Number(li.dataset.step);
+      li.classList.toggle('is-active', n === step);
+      li.classList.toggle('is-done', n < step);
+    });
+  }
+
   function renderWardDetail(id, town, geo, meta, stateSlug) {
     const detail = document.getElementById('ch-detail');
     const title = document.getElementById('ch-title');
@@ -314,6 +322,7 @@
     const wardCard = document.getElementById('ch-ward-card');
 
     if (detail) detail.hidden = false;
+    setFlowStep(2);
     if (printBtn) {
       printBtn.hidden = false;
       printBtn.addEventListener('click', () => window.print());
@@ -333,8 +342,8 @@
       stats.innerHTML = [
         `<div class="ch-stat"><div class="ch-stat-label">Wards</div><div class="ch-stat-val">${esc(geo.features.length)}</div></div>`,
         `<div class="ch-stat"><div class="ch-stat-label">District</div><div class="ch-stat-val">${esc(town.district || '—')}</div></div>`,
-        `<div class="ch-stat"><div class="ch-stat-label">ULB Code</div><div class="ch-stat-val">${esc(id)}</div></div>`,
-        `<div class="ch-stat"><div class="ch-stat-label">Center</div><div class="ch-stat-val">${bbox ? `${((bbox[1] + bbox[3]) / 2).toFixed(3)}, ${((bbox[0] + bbox[2]) / 2).toFixed(3)}` : '—'}</div></div>`,
+        `<div class="ch-stat"><div class="ch-stat-label">City Code</div><div class="ch-stat-val">${esc(id)}</div></div>`,
+        `<div class="ch-stat"><div class="ch-stat-label">Map Center</div><div class="ch-stat-val">${bbox ? `${((bbox[1] + bbox[3]) / 2).toFixed(3)}, ${((bbox[0] + bbox[2]) / 2).toFixed(3)}` : '—'}</div></div>`,
       ].join('');
     }
 
@@ -404,6 +413,7 @@
       if (wb) {
         updateRepsForPoint([(wb[0][0] + wb[1][0]) / 2, (wb[0][1] + wb[1][1]) / 2], `Ward #${wNo}${wName ? ` ${wName}` : ''}`);
       }
+      setFlowStep(3);
       if (wardCard) {
         wardCard.hidden = false;
         wardCard.innerHTML = [
