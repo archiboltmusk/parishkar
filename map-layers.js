@@ -20,7 +20,76 @@
   const MONEY_KEYS = ['selfPaid', 'unspent', 'ucs', 'mplads', 'seats'];
 
   let map = null, current = 'reports', fetched = {}, money = null, mp = null, seats = null, demands = null, note = null, schoolDistrict = () => 'purulia', schools = {};
-  let railStationsMap = null, railTimer = null;
+  let railStationsMap = null, railTimer = null, railOrmOn = false, railTrainsCache = [], railStationsCache = [];
+
+  function setRailOrm(on) {
+    railOrmOn = !!on;
+    if (!map) return;
+    if (railOrmOn && !map.getSource('rail-orm-tiles')) {
+      map.addSource('rail-orm-tiles', {
+        type: 'raster',
+        tiles: ['https://tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png'],
+        tileSize: 256,
+        maxzoom: 18,
+        attribution: '© OpenRailwayMap',
+      });
+      const beforeId = map.getLayer('rail-lines') ? 'rail-lines' : undefined;
+      map.addLayer({ id: 'rail-orm-tiles', type: 'raster', source: 'rail-orm-tiles', layout: { visibility: 'visible' }, paint: { 'raster-opacity': 0.72 } }, beforeId);
+    }
+    setVisible('rail-orm-tiles', railOrmOn && current === 'rail');
+    const btn = note?.querySelector('[data-rail-orm]');
+    if (btn) {
+      btn.setAttribute('aria-pressed', railOrmOn ? 'true' : 'false');
+      btn.style.background = railOrmOn ? '#2563eb' : 'transparent';
+    }
+  }
+
+  function runRailSearch(raw) {
+    const q = String(raw || '').trim().toUpperCase();
+    if (!q || !map) return;
+    const msg = note?.querySelector('[data-rail-msg]');
+    // 1. Check currently en-route scheduled train markers first
+    const live = (datasets.get('rail')?.features || []).find(f =>
+      String(f.properties.n).toUpperCase() === q || String(f.properties.name).toUpperCase().includes(q)
+    );
+    if (live) {
+      const [lng, lat] = live.geometry.coordinates;
+      const p = live.properties;
+      map.flyTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), 8) });
+      new maplibregl.Popup({ offset: 10 }).setLngLat([lng, lat]).setHTML(
+        `<strong>${esc(p.n)} · ${esc(p.name)}</strong><br>${esc(p.from)} → ${esc(p.to)}<br>${esc(p.status)}<br>Next: ${esc(p.next)}<br><small>Scheduled timetable estimate (not live GPS)</small><br><a href="https://enquiry.indianrail.gov.in/" target="_blank" rel="noopener">Check live status on NTES ↗</a>`
+      ).addTo(map);
+      if (msg) msg.textContent = `Showing ${p.n} (en route)`;
+      return;
+    }
+    // 2. Check all scheduled trains (not currently en route)
+    const tr = railTrainsCache.find(t => String(t.n).toUpperCase() === q || String(t.name).toUpperCase().includes(q));
+    if (tr && tr.s?.length) {
+      const st = railStationsMap?.get(tr.s[0][0]);
+      if (st) {
+        map.flyTo({ center: [st[2], st[3]], zoom: Math.max(map.getZoom(), 8) });
+        new maplibregl.Popup({ offset: 10 }).setLngLat([st[2], st[3]]).setHTML(
+          `<strong>${esc(tr.n)} · ${esc(tr.name)}</strong><br>${esc(tr.f)} → ${esc(tr.to)}<br>Not en route right now · departs ${esc(tr.f)} at ${fmtMin(tr.s[0][2])} IST<br><small>Scheduled timetable estimate (not live GPS)</small><br><a href="https://enquiry.indianrail.gov.in/" target="_blank" rel="noopener">Check live status on NTES ↗</a>`
+        ).addTo(map);
+        if (msg) msg.textContent = `${tr.n} departs ${tr.f} at ${fmtMin(tr.s[0][2])} IST`;
+        return;
+      }
+    }
+    // 3. Check exact station code, then station name
+    const st = railStationsMap?.get(q) || railStationsCache.find(s => String(s[1]).toUpperCase().includes(q));
+    if (st) {
+      map.flyTo({ center: [st[2], st[3]], zoom: Math.max(map.getZoom(), 11) });
+      const cityQ = encodeURIComponent(String(st[1] || '').replace(/\bJN\b/ig, '').trim());
+      new maplibregl.Popup({ offset: 8 }).setLngLat([st[2], st[3]]).setHTML(
+        `<strong>${esc(st[1])} (${esc(st[0])})</strong>` +
+        ((st[4] || st[5]) ? `<br>${esc([st[4], st[5]].filter(Boolean).join(' · '))}` : '') +
+        `<br><a href="demands.html?city=${cityQ}">Station civic demands</a> · <a href="rti-letter.html?issue=${encodeURIComponent('Station civic issue at ' + st[1] + ' (' + st[0] + ')')}">Draft RTI</a><br><a href="https://enquiry.indianrail.gov.in/" target="_blank" rel="noopener">Live trains on NTES ↗</a>`
+      ).addTo(map);
+      if (msg) msg.textContent = `Centered on ${st[1]} (${st[0]})`;
+      return;
+    }
+    if (msg) msg.textContent = `No match for "${raw}"`;
+  }
 
   function istMinutesNow() {
     const d = new Date(Date.now() + 330 * 60000);
@@ -90,6 +159,8 @@
     ]);
     const stations = stDoc.stations || [];
     const trains = trDoc.trains || [];
+    railStationsCache = stations;
+    railTrainsCache = trains;
     if (!railStationsMap) {
       railStationsMap = new Map();
       for (const s of stations) railStationsMap.set(s[0], s);
@@ -121,13 +192,31 @@
     const trGeo = interpolateTrains(trains, railStationsMap, istMinutesNow());
     publish('rail', 'rail-trains', trGeo);
     if (note) {
+      const prevInput = note.querySelector('[data-rail-search]')?.value || '';
       const built = (trDoc.meta && trDoc.meta.built) || 'snapshot';
-      note.innerHTML = `${trGeo.features.length} scheduled trains en route now (IST · <strong>not live GPS</strong>) · ${stations.length.toLocaleString('en-IN')} stations · ${esc(built)} <span style="display:inline-flex;gap:6px;margin-left:4px;"><button type="button" data-rail-zoom="prr" style="padding:1px 6px;border-radius:4px;border:1px solid #888;background:transparent;color:#f0e6d0;font-size:11px;cursor:pointer;">Purulia–Howrah</button><button type="button" data-rail-zoom="in" style="padding:1px 6px;border-radius:4px;border:1px solid #888;background:transparent;color:#f0e6d0;font-size:11px;cursor:pointer;">All India</button></span>`;
+      note.innerHTML = `<div>${trGeo.features.length} scheduled trains en route now (IST · <strong>not live GPS</strong>) · ${stations.length.toLocaleString('en-IN')} stations · ${esc(built)}</div>`
+        + `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;align-items:center;">`
+        + `<button type="button" data-rail-zoom="prr" style="padding:2px 6px;border-radius:4px;border:1px solid #888;background:transparent;color:#f0e6d0;font-size:11px;cursor:pointer;">Purulia–Howrah</button>`
+        + `<button type="button" data-rail-zoom="in" style="padding:2px 6px;border-radius:4px;border:1px solid #888;background:transparent;color:#f0e6d0;font-size:11px;cursor:pointer;">All India</button>`
+        + `<button type="button" data-rail-orm aria-pressed="${railOrmOn ? 'true' : 'false'}" style="padding:2px 6px;border-radius:4px;border:1px solid #888;background:${railOrmOn ? '#2563eb' : 'transparent'};color:#f0e6d0;font-size:11px;cursor:pointer;">Track tiles</button>`
+        + `</div>`
+        + `<form data-rail-form style="display:flex;gap:4px;margin-top:5px;">`
+        + `<input type="search" data-rail-search placeholder="Train # or station (12866, PRR)" value="${esc(prevInput)}" aria-label="Search train number or station code" style="flex:1;min-width:140px;padding:3px 6px;border-radius:4px;border:1px solid #777;background:#1a1714;color:#f0e6d0;font-size:11px;">`
+        + `<button type="submit" style="padding:3px 8px;border-radius:4px;border:1px solid #888;background:#333;color:#f0e6d0;font-size:11px;cursor:pointer;">Go</button>`
+        + `</form>`
+        + `<div data-rail-msg aria-live="polite" style="font-size:11px;opacity:.85;margin-top:2px;"></div>`;
       note.querySelector('[data-rail-zoom="prr"]')?.addEventListener('click', () => {
         map?.fitBounds([[85.9, 22.1], [88.6, 23.8]], { padding: 36, maxZoom: 10 });
       });
       note.querySelector('[data-rail-zoom="in"]')?.addEventListener('click', () => {
         map?.fitBounds([[68.0, 7.5], [97.0, 35.5]], { padding: 28, maxZoom: 6 });
+      });
+      note.querySelector('[data-rail-orm]')?.addEventListener('click', () => {
+        setRailOrm(!railOrmOn);
+      });
+      note.querySelector('[data-rail-form]')?.addEventListener('submit', e => {
+        e.preventDefault();
+        runRailSearch(note.querySelector('[data-rail-search]')?.value);
       });
     }
   }
@@ -282,6 +371,7 @@
     setVisible('nirmalya-points', k === 'nirmalya');
     if (k === 'nirmalya') paintNirmalya().catch(() => {});
     ['rail-lines', 'rail-stations', 'rail-trains'].forEach(id => setVisible(id, k === 'rail'));
+    setVisible('rail-orm-tiles', k === 'rail' && railOrmOn);
     if (railTimer) { clearInterval(railTimer); railTimer = null; }
     if (k === 'rail') {
       paintRail().catch(() => {});

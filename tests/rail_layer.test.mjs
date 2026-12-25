@@ -33,5 +33,7 @@ test('map-layers.js and kasa.html expose the scheduled rail layer safely', () =>
   assert.ok(ml.includes("paintRail"), 'map-layers.js should define paintRail');
   assert.ok(ml.includes("not live GPS"), 'map-layers.js should explicitly label scheduled positions as not live GPS');
   assert.ok(ml.includes("https://enquiry.indianrail.gov.in/"), 'map-layers.js should link to NTES for live status');
+  assert.ok(ml.includes("https://tiles.openrailwaymap.org/standard/"), 'map-layers.js should support OpenRailwayMap track tiles');
+  assert.ok(ml.includes("runRailSearch"), 'map-layers.js should include train/station search');
   assert.ok(html.includes('<option value="rail">'), 'kasa.html should expose rail option in #k-layer-select');
 });
