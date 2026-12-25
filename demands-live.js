@@ -46,7 +46,7 @@
   };
 
   function voteCount(id) {
-    return state.votes[id] ? 1 : 0;
+    return state.votes[id] === 1 ? 1 : 0;
   }
 
   function isResolved(status) {
@@ -287,8 +287,24 @@
     }).join('');
 
     list.querySelectorAll('[data-vote]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const id = btn.dataset.vote;
+        const found = rows.find((x) => x.item.id === id);
+        if (found && found.item.shared) {
+          if (state.votes[id]) return;
+          btn.disabled = true;
+          const serverCount = await supportSharedDemand(id);
+          btn.disabled = false;
+          if (typeof serverCount === 'number') {
+            found.item.baseVotes = serverCount;
+            state.votes[id] = 'server';
+          } else {
+            state.votes[id] = 1;
+          }
+          writeJson(STORE_VOTES, state.votes);
+          render();
+          return;
+        }
         if (state.votes[id]) delete state.votes[id];
         else state.votes[id] = 1;
         writeJson(STORE_VOTES, state.votes);
@@ -405,6 +421,28 @@
       if (!res.ok) return null;
       const rows = await res.json();
       return Array.isArray(rows) && rows[0] ? rows[0] : null;
+    } catch (_) { return null; }
+  }
+
+  async function supportSharedDemand(demandId) {
+    const cfg = window.KASA_CONFIG;
+    if (!cfg || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return null;
+    try {
+      const res = await fetch(`${cfg.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/rpc/support_citizen_demand`, {
+        method: 'POST',
+        headers: {
+          apikey: cfg.SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${cfg.SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          p_demand_id: demandId,
+          p_voter_hash: getVoterHash(),
+        }),
+      });
+      if (!res.ok) return null;
+      const count = await res.json();
+      return typeof count === 'number' ? count : null;
     } catch (_) { return null; }
   }
 
