@@ -103,15 +103,58 @@
 
   async function paintDemands() {
     if (!demands) {
-      const res = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/kasa_demands`, { method: 'POST',
-        headers: { apikey: CFG.SUPABASE_ANON_KEY, Authorization: `Bearer ${CFG.SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' }, body: '{}' });
-      demands = res.ok ? await res.json() : [];
+      const [legacyRes, sharedRes, townsDoc] = await Promise.all([
+        fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/kasa_demands`, {
+          method: 'POST',
+          headers: { apikey: CFG.SUPABASE_ANON_KEY, Authorization: `Bearer ${CFG.SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' },
+          body: '{}',
+        }).catch(() => null),
+        fetch(`${CFG.SUPABASE_URL}/rest/v1/citizen_demands?select=id,title,area,city,category,status,vote_count&order=created_at.desc&limit=100`, {
+          headers: { apikey: CFG.SUPABASE_ANON_KEY, Authorization: `Bearer ${CFG.SUPABASE_ANON_KEY}` },
+        }).catch(() => null),
+        get('in-towns', 'places/in/towns.json').catch(() => null),
+      ]);
+      const legacy = legacyRes && legacyRes.ok ? await legacyRes.json() : [];
+      const shared = sharedRes && sharedRes.ok ? await sharedRes.json() : [];
+      const townLookup = new Map();
+      const townsObj = (townsDoc && townsDoc.towns) || {};
+      for (const info of Object.values(townsObj)) {
+        if (!info || !info.bbox || !info.name) continue;
+        const [x0, y0, x1, y1] = info.bbox;
+        const center = [(x0 + x1) / 2, (y0 + y1) / 2];
+        const clean = String(info.name).toLowerCase().replace(/\s*\([^)]*\)\s*/g, '').replace(/\b(municipal corporation|municipal council|municipality|nagar palika|nagar panchayat|town council|m\.?b\.?|tc)\b/g, '').trim();
+        if (clean && !townLookup.has(clean)) townLookup.set(clean, center);
+        townLookup.set(String(info.name).toLowerCase().trim(), center);
+      }
+      const mappedShared = (Array.isArray(shared) ? shared : []).map(d => {
+        const keyCity = String(d.city || '').toLowerCase().trim();
+        const keyArea = String(d.area || '').toLowerCase().trim();
+        const pt = townLookup.get(keyCity) || townLookup.get(keyArea) || null;
+        if (!pt) return null;
+        return {
+          id: d.id,
+          title: d.title,
+          leader_name: d.city || d.area || 'Citizen demand',
+          supports: Number(d.vote_count || 0),
+          lat: pt[1],
+          lng: pt[0],
+          src: 'citizen_demands',
+        };
+      }).filter(Boolean);
+      demands = [
+        ...(Array.isArray(legacy) ? legacy : []).map(d => ({ ...d, src: 'noticeboard' })),
+        ...mappedShared,
+      ];
     }
     const pins = demands.filter(d => d.lat != null && d.lng != null);
+    const sharedN = pins.filter(d => d.src === 'citizen_demands').length;
+    const legacyN = pins.length - sharedN;
     publish('demands', 'demands', { type: 'FeatureCollection', features: pins.map(d => ({
       type: 'Feature', geometry: { type: 'Point', coordinates: [d.lng, d.lat] },
-      properties: { id: d.id, title: d.title, leader: d.leader_name, supports: d.supports || 0 } })) });
-    note && (note.textContent = pins.length ? 'Demands to leaders that have a pin. Tap one to read it on the noticeboard.' : 'No demand has a pin yet.');
+      properties: { id: d.id, title: d.title, leader: d.leader_name, supports: d.supports || 0, src: d.src || 'noticeboard' } })) });
+    note && (note.textContent = pins.length
+      ? `${pins.length} live demand pin${pins.length === 1 ? '' : 's'} (${legacyN} noticeboard · ${sharedN} citizen demands). Tap one to inspect.`
+      : 'No demand has a pin yet.');
   }
 
   function choose(key) {
