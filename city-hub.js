@@ -233,9 +233,9 @@
           sources: {
             osm: {
               type: 'raster',
-              tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png'],
+              tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
               tileSize: 256,
-              attribution: '&copy; OpenStreetMap &copy; CARTO',
+              attribution: '&copy; OpenStreetMap contributors',
             },
           },
           layers: [{ id: 'osm', type: 'raster', source: 'osm' }],

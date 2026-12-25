@@ -165,9 +165,9 @@
   cursor: pointer;
 }
 .dl-chip[aria-pressed="true"] {
-  background: var(--ink, #141923);
-  border-color: var(--ink, #141923);
-  color: #ffffff;
+  background: var(--text-primary, #0F172A);
+  border-color: var(--text-primary, #0F172A);
+  color: #FFFFFF;
 }
 
 .dl-search,

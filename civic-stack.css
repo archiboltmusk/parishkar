@@ -2,7 +2,7 @@
 
 .cs-bar {
   position: absolute;
-  top: 10px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 6;
@@ -236,7 +236,7 @@
 
 @media (max-width: 640px) {
   .cs-bar {
-    top: 8px;
+    bottom: 66px;
     max-width: calc(100vw - 16px);
   }
   .cs-card {

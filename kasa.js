@@ -28,8 +28,8 @@ const MAP_ZOOM = CITY.mapZoom || 13;
 let daylightMap = false;
 try { daylightMap = localStorage.getItem('kasa_daylight') !== '0'; } catch (e) {}
 // Crisp Namma Kasa–grade CARTO GL vector basemap (free, no API key), with OpenFreeMap fallback.
-const MAP_STYLE = 'https://basemaps.cartocdn.com/gl/' + (daylightMap ? 'positron-gl-style' : 'dark-matter-gl-style') + '/style.json';
-const MAP_FALLBACK_STYLE = 'https://tiles.openfreemap.org/styles/' + (daylightMap ? 'positron' : 'dark');
+const MAP_STYLE = 'https://tiles.openfreemap.org/styles/' + (daylightMap ? 'positron' : 'dark');
+const MAP_FALLBACK_STYLE = 'https://basemaps.cartocdn.com/gl/' + (daylightMap ? 'positron-gl-style' : 'dark-matter-gl-style') + '/style.json';
 // Preserve CARTO's crisp native streets, parks, water, and typography untouched.
 const INK = '#0a0a0a';
 const HALO = daylightMap ? '#FFFFFF' : '#0a0a0a';
