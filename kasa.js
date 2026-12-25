@@ -1914,37 +1914,38 @@ async function addDistrictLayers(){
       paint: { 'text-color': TXT_GREEN, 'text-opacity': LABEL_OP(.7), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
   });
   mainMap.on('moveend', loadLocalInView);
-  mainMap.on('moveend', loadPuruliaVillagesInView);
+  mainMap.on('moveend', loadWbVillagesInView);
   mainMap.on('moveend', loadReportsInView);
   mainMap.on('click', onAreaTap);
   loadLocalInView();
-  loadPuruliaVillagesInView();
+  loadWbVillagesInView();
   addParliamentLayer();
   addTownLayers();
   addIndiaLayers();
 }
 
-/* Lazy per-block Purulia village (mouza) outlines from tools/build-purulia-villages.py.
-   Downloads nothing until zoom >= 12.2 over Purulia; loads only intersecting blocks (~90-150 KB each). */
-let _pvIndexPromise = null, _pvLoaded = new Set(), _pvFeatures = [], _pvSourceAdded = false;
-const _pvLoadBlock = b => {
-  if (_pvLoaded.has(b.id)) return;
-  _pvLoaded.add(b.id);
-  getJson(b.file).then(g => {
+/* Lazy per-block West Bengal village (mouza) outlines from tools/build-wb-villages.py.
+   Covers 23 districts / 346 blocks / 39,146 villages; downloads nothing until zoom >= 12.2 inside WB,
+   then loads only intersecting blocks (~84 KB avg each) via the 31 KB master index. */
+let _wbvIndexPromise = null, _wbvLoaded = new Set(), _wbvFeatures = [], _wbvSourceAdded = false;
+const _wbvLoadBlock = (id, file) => {
+  if (_wbvLoaded.has(id)) return;
+  _wbvLoaded.add(id);
+  getJson(file).then(g => {
     if (!g?.features?.length || !mainMap) return;
-    _pvFeatures.push(...g.features);
-    const data = { type: 'FeatureCollection', features: _pvFeatures };
-    if (!_pvSourceAdded && !mainMap.getSource('purulia-villages')){
-      _pvSourceAdded = true;
-      mainMap.addSource('purulia-villages', { type: 'geojson', data });
-      mainMap.addLayer({ id: 'purulia-villages-fill', type: 'fill', source: 'purulia-villages', minzoom: 12.2,
+    _wbvFeatures.push(...g.features);
+    const data = { type: 'FeatureCollection', features: _wbvFeatures };
+    if (!_wbvSourceAdded && !mainMap.getSource('wb-villages')){
+      _wbvSourceAdded = true;
+      mainMap.addSource('wb-villages', { type: 'geojson', data });
+      mainMap.addLayer({ id: 'wb-villages-fill', type: 'fill', source: 'wb-villages', minzoom: 12.2,
         paint: { 'fill-color': '#0f766e', 'fill-opacity': 0 } }, 'clusters');
-      mainMap.addLayer({ id: 'purulia-villages-line', type: 'line', source: 'purulia-villages', minzoom: 12.2,
+      mainMap.addLayer({ id: 'wb-villages-line', type: 'line', source: 'wb-villages', minzoom: 12.2,
         paint: { 'line-color': daylightMap ? '#0f766e' : '#5eead4', 'line-opacity': .45, 'line-width': .9, 'line-dasharray': [2, 2] } }, 'clusters');
-      mainMap.addLayer({ id: 'purulia-villages-label', type: 'symbol', source: 'purulia-villages', minzoom: 12.8,
+      mainMap.addLayer({ id: 'wb-villages-label', type: 'symbol', source: 'wb-villages', minzoom: 12.8,
         layout: { 'text-field': ['get', 'n'], 'text-size': 10.5, 'text-font': ['Noto Sans Regular'], 'text-padding': 6, 'text-allow-overlap': false },
         paint: { 'text-color': daylightMap ? '#115e59' : '#99f6e4', 'text-opacity': LABEL_OP(.82), 'text-halo-color': HALO, 'text-halo-width': HALO_W } }, 'clusters');
-      mainMap.on('click', 'purulia-villages-fill', e => {
+      mainMap.on('click', 'wb-villages-fill', e => {
         if (e.originalEvent?.cancelBubble) return;
         const hits = mainMap.queryRenderedFeatures(e.point, { layers: ['report-points', 'clusters'] });
         if (hits.length) return;
@@ -1961,25 +1962,26 @@ const _pvLoadBlock = b => {
           .setHTML(`<div style="font-size:.82rem;line-height:1.4"><b>${esc(p.n)}</b><div style="color:#64748b;margin-top:2px">${lines}</div></div>`)
           .addTo(mainMap);
       });
-    } else if (mainMap.getSource('purulia-villages')){
-      mainMap.getSource('purulia-villages').setData(data);
+    } else if (mainMap.getSource('wb-villages')){
+      mainMap.getSource('wb-villages').setData(data);
     }
-  }).catch(() => { _pvLoaded.delete(b.id); });
+  }).catch(() => { _wbvLoaded.delete(id); });
 };
-function loadPuruliaVillagesInView(){
+function loadWbVillagesInView(){
   if (!mainMap || mainMap.getZoom() < 12.2) return;
   const b = mainMap.getBounds();
   const w = b.getWest(), s = b.getSouth(), e = b.getEast(), n = b.getNorth();
-  if (e < 85.8 || w > 86.95 || n < 22.7 || s > 23.75) return;
-  _pvIndexPromise ||= getJson('places/villages/purulia/index.json');
-  _pvIndexPromise.then(idx => {
+  // West Bengal rough bounds
+  if (e < 85.8 || w > 89.9 || n < 21.5 || s > 27.3) return;
+  _wbvIndexPromise ||= getJson('places/villages/index.json');
+  _wbvIndexPromise.then(idx => {
     if (!idx?.blocks?.length) return;
-    for (const blk of idx.blocks){
-      const [bw, bs, be, bn] = blk.bbox;
+    for (const row of idx.blocks){
+      const [id, bw, bs, be, bn, file] = row;
       if (be < w || bw > e || bn < s || bs > n) continue;
-      _pvLoadBlock(blk);
+      _wbvLoadBlock(id, file);
     }
-  }).catch(() => { _pvIndexPromise = null; });
+  }).catch(() => { _wbvIndexPromise = null; });
 }
 
 /* West Bengal Lok Sabha (42 parliamentary constituencies) compiled by tools/build-wb-parliament.py. */
