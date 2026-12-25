@@ -198,14 +198,14 @@ def fetch_open_reports(supabase_url: str, anon_key: str) -> list[dict]:
         raise RuntimeError("Missing SUPABASE_URL or SUPABASE_ANON_KEY")
     qs = urllib.parse.urlencode(
         {
-            "select": "id,category,status,severity,ward,body,block,created_at,upvotes",
+            "select": "id,created_at,ward_no,category,severity,status,landmark,sla_days,area_kind,block_name",
             "status": "eq.open",
             "order": "created_at.asc",
             "limit": "200",
         }
     )
     req = urllib.request.Request(
-        f"{supabase_url}/rest/v1/reports?{qs}",
+        f"{supabase_url}/rest/v1/kasa_public_reports?{qs}",
         headers={
             "apikey": anon_key,
             "Authorization": f"Bearer {anon_key}",
@@ -215,7 +215,17 @@ def fetch_open_reports(supabase_url: str, anon_key: str) -> list[dict]:
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
         data = json.loads(resp.read().decode("utf-8"))
-    return data if isinstance(data, list) else []
+    if not isinstance(data, list):
+        return []
+    out = []
+    for r in data:
+        row = dict(r)
+        row.setdefault("ward", r.get("ward_no"))
+        row.setdefault("body", r.get("landmark"))
+        row.setdefault("block", r.get("block_name"))
+        row.setdefault("upvotes", r.get("upvotes") or 0)
+        out.append(row)
+    return out
 
 
 def format_markdown(items: list[dict], today: str) -> str:
