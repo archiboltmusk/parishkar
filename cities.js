@@ -17,9 +17,10 @@
     const grid = document.getElementById('ct-hub-grid');
     if (!grid) return;
     try {
-      const [idxRes, aqRes] = await Promise.allSettled([
+      const [idxRes, aqRes, inRes] = await Promise.allSettled([
         getJson('places/index.json'),
-        getJson('places/air/openaq.json')
+        getJson('places/air/openaq.json'),
+        getJson('places/in/index.json')
       ]);
       if (idxRes.status !== 'fulfilled') throw new Error('index missing');
       const idx = idxRes.value;
@@ -82,9 +83,43 @@
           </tr>`;
         }).join('');
       };
+      const inBody = document.getElementById('ct-in-body');
+      const inSum = document.getElementById('ct-in-summary');
+      const inData = inRes.status === 'fulfilled' ? inRes.value : null;
+      const inStates = Array.isArray(inData?.states) ? inData.states : [];
+      if (inSum && inData?.summary){
+        const s = inData.summary;
+        inSum.textContent = `${H.fmtNum(s.total_mlas)} MLAs · ${H.fmtNum(s.total_mps)} MPs · ${s.geojson_files} GeoJSONs`;
+      }
+      const renderStates = (q) => {
+        if (!inBody) return;
+        const ql = (q || '').trim().toLowerCase();
+        const rows = inStates.filter(s => !ql || String(s.name || '').toLowerCase().includes(ql) || String(s.slug || '').toLowerCase().includes(ql));
+        if (!rows.length){
+          inBody.innerHTML = '<tr><td colspan="4" class="kl-note">No matching state or UT found.</td></tr>';
+          return;
+        }
+        inBody.innerHTML = rows.map(s => {
+          const links = [
+            s.geojson ? `<a href="${H.esc(s.geojson)}" target="_blank" rel="noopener">GeoJSON</a>` : '',
+            s.mla ? `<a href="${H.esc(s.mla)}" target="_blank" rel="noopener">MLA</a>` : '',
+            s.mp ? `<a href="${H.esc(s.mp)}" target="_blank" rel="noopener">MP</a>` : ''
+          ].filter(Boolean).join(' · ') || '—';
+          return `<tr>
+            <td><strong>${H.esc(s.name)}</strong></td>
+            <td>${s.mla_count ? H.fmtNum(s.mla_count) : '—'}</td>
+            <td>${s.mp_count ? H.fmtNum(s.mp_count) : '—'}</td>
+            <td>${links}</td>
+          </tr>`;
+        }).join('');
+      };
       renderDistricts('');
+      renderStates('');
       if (searchEl){
-        searchEl.addEventListener('input', e => renderDistricts(e.target.value));
+        searchEl.addEventListener('input', e => {
+          renderDistricts(e.target.value);
+          renderStates(e.target.value);
+        });
       }
     } catch {
       grid.innerHTML = '<p class="kl-note">Could not load places/index.json right now.</p>';
