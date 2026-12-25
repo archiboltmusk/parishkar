@@ -1214,6 +1214,19 @@ const inScope = r => {
   return (r.place || null) === cur;
 };
 const scopedPrimaries = () => primaries().filter(inScope);
+const _CITY_HUB_FALLBACK = { kolkata: 'kolkata.html', bengaluru: 'bengaluru.html' };
+let _cityHubMap = null;
+const cityHubHref = slug => {
+  if (!slug) return '';
+  if (_cityHubMap && _cityHubMap[slug]) return _cityHubMap[slug];
+  return _CITY_HUB_FALLBACK[slug] || '';
+};
+getJson('places/index.json').then(idx => {
+  if (!idx?.hubs) return;
+  const m = {};
+  for (const h of idx.hubs){ if (h?.slug && h?.page) m[h.slug] = h.page; }
+  _cityHubMap = m;
+}).catch(() => {});
 const daysSince = (iso) => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 86400000));
 const isOverdue = (r) => r.status !== 'resolved' && daysSince(r.createdAt) > r.slaDays;
 const peopleSaw = (r) => r.seen + 1;
@@ -1928,7 +1941,7 @@ async function addDistrictLayers(){
    Covers 23 districts / 346 blocks / 39,146 villages; downloads nothing until zoom >= 12.2 inside WB,
    then loads only intersecting blocks (~84 KB avg each) via the 31 KB master index. */
 let _wbvIndexPromise = null, _wbvLoaded = new Set(), _wbvFeatures = [], _wbvSourceAdded = false;
-let _pvSearchData = null, _pvSearchLoading = false;
+let _pvSearchCache = {}, _pvSearchLoading = {};
 const _wbvLoadBlock = (id, file) => {
   if (_wbvLoaded.has(id)) return;
   _wbvLoaded.add(id);
@@ -3586,7 +3599,7 @@ function renderList(){
   }
   if (!list.length){
     const hasFilter = !!(state.listQuery || (state.filters && (state.filters.severity || state.filters.status || state.filters.category || state.filters.ward || state.filters.place)) || state.nearbyOnly);
-    const hubHref = cur === 'kolkata' ? 'kolkata.html' : cur === 'bengaluru' ? 'bengaluru.html' : '';
+    const hubHref = cityHubHref(cur);
     const emptyTitle = (!isPurulia && !hasFilter) ? `No reports in ${curName} yet` : t('list_empty');
     const emptySub = hasFilter
       ? 'Try clearing one or more active filters to see reports.'
@@ -3700,7 +3713,7 @@ function renderPillTray(){
   const totalOpen = scopedPrimaries().filter(isUnresolved).length;
   if (!stats.length){
     if (!isPurulia){
-      const hubHref = cur === 'kolkata' ? 'kolkata.html' : cur === 'bengaluru' ? 'bengaluru.html' : '';
+      const hubHref = cityHubHref(cur);
       const hubLink = hubHref ? ` <a href="${esc(hubHref)}" style="color:inherit;font-weight:700;text-decoration:underline;margin-left:4px">${esc(curName)} Hub →</a>` : '';
       tray.innerHTML = `<div class="k-pill-tray-head">${esc(place)} WARDS</div><span class="k-pill-tray-empty">No open reports in ${esc(curName)} yet.${hubLink}</span>`;
     } else {
@@ -9169,7 +9182,7 @@ init();
       const localReports = (state.reports || []).filter(r => (r.place || null) === curSlug);
       const localWards = new Set(localReports.map(r => r.placeWard || r.ward).filter(Boolean)).size;
       const gatePct = Math.min(100, Math.round((localReports.length / LB_MIN_REPORTS) * 100));
-      bodyEl.innerHTML = `<div class="k-sd-card"><div class="k-sd-name">Ward leaderboard not populated for ${esc(curName)} yet</div><div class="k-sd-meta">${esc(curName)} · ${localReports.length}/${LB_MIN_REPORTS} reports · ${localWards}/${LB_MIN_WARDS} wards to unlock</div><div class="k-lb-bar" style="margin:.55rem 0"><span class="k-lb-bar-fill" style="width:${gatePct}%"></span></div><p class="k-sd-desc">Rankings unlock automatically once ${esc(curName)} reaches ${LB_MIN_REPORTS} verified reports across ${LB_MIN_WARDS} wards—so one test pin never looks like a citywide rank. Hover any ward on the ${esc(curName)} map to inspect it, or pin the first civic issue in your area.</p><div class="k-sd-links">${curSlug === 'kolkata' ? '<a href="kolkata.html">Open Kolkata Hub →</a>' : curSlug === 'bengaluru' ? '<a href="bengaluru.html">Open Bengaluru Hub →</a>' : ''}<a href="kasa.html?place=${encodeURIComponent(curSlug)}#report">Report in ${esc(curName)}</a><a href="analytics.html?place=${encodeURIComponent(curSlug)}">${esc(curName)} Analytics</a></div></div>`;
+      bodyEl.innerHTML = `<div class="k-sd-card"><div class="k-sd-name">Ward leaderboard not populated for ${esc(curName)} yet</div><div class="k-sd-meta">${esc(curName)} · ${localReports.length}/${LB_MIN_REPORTS} reports · ${localWards}/${LB_MIN_WARDS} wards to unlock</div><div class="k-lb-bar" style="margin:.55rem 0"><span class="k-lb-bar-fill" style="width:${gatePct}%"></span></div><p class="k-sd-desc">Rankings unlock automatically once ${esc(curName)} reaches ${LB_MIN_REPORTS} verified reports across ${LB_MIN_WARDS} wards—so one test pin never looks like a citywide rank. Hover any ward on the ${esc(curName)} map to inspect it, or pin the first civic issue in your area.</p><div class="k-sd-links">${cityHubHref(curSlug) ? `<a href="${esc(cityHubHref(curSlug))}">Open ${esc(curName)} Hub →</a>` : ''}<a href="kasa.html?place=${encodeURIComponent(curSlug)}#report">Report in ${esc(curName)}</a><a href="analytics.html?place=${encodeURIComponent(curSlug)}">${esc(curName)} Analytics</a></div></div>`;
       footEl.innerHTML = `<a class="k-side-cta" href="analytics.html?place=${encodeURIComponent(curSlug)}">Open ${esc(curName)} analytics →</a>`;
       return;
     }
@@ -9367,12 +9380,18 @@ init();
       <div class="k-pl-list">${shownTowns.map(it => rowHtml(it, cur === it.key)).join('')}</div>
       ${!q && towns.length > shownTowns.length ? `<div class="k-pl-more-note">Type above to search all ${towns.length} municipalities</div>` : ''}`
       : (q && !filtPinned.length ? '<div class="k-pl-more-note">No matching towns found.</div>' : '')}
-    ${q && q.length >= 2 && _pvSearchData ? (() => {
+    ${q && q.length >= 2 ? (() => {
+      const _curP = (window.KasaPlaces?.current || 'purulia').replace(/^district:/, '');
+      const _distSlug = (_curP === 'bengaluru' || _curP === 'bengal' || _curP === 'kolkata') ? 'purulia' : _curP;
+      const _data = _pvSearchCache[_distSlug];
+      if (!_data) return '';
       const ql = q.toLowerCase();
-      const hits = _pvSearchData.filter(v => v[0].toLowerCase().includes(ql) || v[1].toLowerCase().includes(ql)).slice(0, 8);
+      const hits = _data.filter(v => v[0].toLowerCase().includes(ql) || v[1].toLowerCase().includes(ql)).slice(0, 8);
       if (!hits.length) return '';
-      return `<div class="k-pl-sec">Purulia villages (${hits.length}${hits.length === 8 ? '+' : ''})</div>
-        <div class="k-pl-list">${hits.map(v => `<button type="button" class="k-pl-row" data-pl-key="purulia" data-pl-lat="${v[3]}" data-pl-lng="${v[4]}" data-pl-zoom="13.4"><span class="k-pl-txt"><b>${esc(v[0])}</b><small>${esc([v[1] ? v[1] + ' GP' : '', v[2] ? v[2] + ' Block' : ''].filter(Boolean).join(' · '))}</small></span></button>`).join('')}</div>`;
+      const dLabel = _distSlug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      const flyKey = _distSlug === 'purulia' ? 'purulia' : 'district:' + _distSlug;
+      return `<div class="k-pl-sec">${esc(dLabel)} villages (${hits.length}${hits.length === 8 ? '+' : ''})</div>
+        <div class="k-pl-list">${hits.map(v => `<button type="button" class="k-pl-row" data-pl-key="${esc(flyKey)}" data-pl-lat="${v[3]}" data-pl-lng="${v[4]}" data-pl-zoom="13.4"><span class="k-pl-txt"><b>${esc(v[0])}</b><small>${esc([v[1] ? v[1] + ' GP' : '', v[2] ? v[2] + ' Block' : ''].filter(Boolean).join(' · '))}</small></span></button>`).join('')}</div>`;
     })() : ''}
     <div class="k-pl-div"></div>
     <a class="k-pl-add k-pl-hub" href="kolkata.html">
@@ -9413,14 +9432,18 @@ init();
         closeSide();
       });
     });
-    if (!_pvSearchData && !_pvSearchLoading){
-      _pvSearchLoading = true;
-      getJson('places/villages/purulia/search.json').then(d => {
-        _pvSearchData = Array.isArray(d) ? d : [];
-        if (activeMode === 'places' && (document.getElementById('k-pl-search')?.value || '').trim().length >= 2){
-          renderPlaces(document.getElementById('k-pl-search').value);
-        }
-      }).catch(() => {}).finally(() => { _pvSearchLoading = false; });
+    {
+      const _curP = (window.KasaPlaces?.current || 'purulia').replace(/^district:/, '');
+      const _distSlug = (_curP === 'bengaluru' || _curP === 'bengal' || _curP === 'kolkata') ? 'purulia' : _curP;
+      if (!_pvSearchCache[_distSlug] && !_pvSearchLoading[_distSlug]){
+        _pvSearchLoading[_distSlug] = true;
+        getJson(`places/villages/${_distSlug}/search.json`).then(d => {
+          _pvSearchCache[_distSlug] = Array.isArray(d) ? d : [];
+          if (activeMode === 'places' && (document.getElementById('k-pl-search')?.value || '').trim().length >= 2){
+            renderPlaces(document.getElementById('k-pl-search').value);
+          }
+        }).catch(() => { _pvSearchCache[_distSlug] = []; }).finally(() => { _pvSearchLoading[_distSlug] = false; });
+      }
     }
     if (!townsGeo && typeof loadTowns === 'function'){
       loadTowns().then(() => { if (activeMode === 'places') renderPlaces(document.getElementById('k-pl-search')?.value || ''); }).catch(() => {});
