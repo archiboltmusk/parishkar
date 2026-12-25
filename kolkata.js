@@ -40,6 +40,8 @@
     query: '',
     map: null,
     popup: null,
+    mapColorMode: 'borough',
+    aqData: null,
     wardCenters: new Map(),
     mappedSet: new Set()
   };
@@ -375,13 +377,16 @@
     const isPinned = getSavedWard() === Number(wNum);
     links.push(`<button type="button" class="kl-star-btn" id="kl-star-ward" aria-pressed="${isPinned}">${isPinned ? '★ My Ward' : '☆ Pin Ward'}</button>`);
     links.push(`<button type="button" class="kl-copy-btn" id="kl-wa-ward">WhatsApp</button>`);
-    links.push(`<button type="button" id="kl-print-ward">Print</button>`);
+    links.push(`<button type="button" id="kl-cmp-ward">Compare</button>`);
+    links.push(`<button type="button" id="kl-print-ward">Print Sheet</button>`);
     acts.innerHTML = links.join('');
     document.getElementById('kl-copy-ward')?.addEventListener('click', e => copyWardLink(wNum, e.currentTarget));
     document.getElementById('kl-star-ward')?.addEventListener('click', () => toggleSavedWard(wNum));
     document.getElementById('kl-wa-ward')?.addEventListener('click', e => copyWhatsAppSummary(wNum, e.currentTarget));
     document.getElementById('kl-appeal-btn')?.addEventListener('click', () => openAppealModal(wNum));
-    document.getElementById('kl-print-ward')?.addEventListener('click', () => window.print());
+    document.getElementById('kl-cmp-ward')?.addEventListener('click', () => openCompareModal(wNum));
+    document.getElementById('kl-print-ward')?.addEventListener('click', () => printWardSheet());
+    if (state.aqData) renderAirQuality(state.aqData, Number(wNum));
     document.querySelectorAll('.kl-ward-card').forEach(el => {
       el.classList.toggle('is-selected', Number(el.dataset.ward) === Number(wNum));
     });
@@ -474,6 +479,8 @@
       f.properties.councillor = w?.councillor || '';
       f.properties.party = w?.party || '';
       f.properties.fill = BOROUGH_COLORS[w?.borough] || '#64748b';
+      f.properties.partyColor = PARTY_COLORS[w?.party] || '#64748b';
+      f.properties.spioColor = state.boroughs[w?.borough] ? '#16a34a' : '#f59e0b';
       const b = geomBounds(f.geometry);
       if (b){
         const c = [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2];
@@ -663,7 +670,7 @@
   /* --- Agency Jurisdiction Splitter --- */
   const AGENCIES = [
     { key:'civic', label:'Roads, Garbage, Water, Lights', agency:'KMC (Kolkata Municipal Corporation)', desc:'Internal ward roads, daily garbage collection, drinking water supply, street lights, building plan violations, drainage desilting, and birth/death certificates.', action:'Use KMC 1800 345 3375, WhatsApp 83359 88888, or Borough SPIO RTI.' },
-    { key:'power', label:'Power Cut & Street Transformers', agency:'CESC / WBSEDCL', desc:'Electricity supply in most of central, north, and south Kolkata is handled by CESC. Outlying southern/eastern pockets (parts of Jadavpur, Behala, New Town) fall under WBSEDCL.', action:'Check your electricity bill header before filing a grievance.' },
+    { key:'power', label:'Power Cut & Street Transformers', agency:'CESC vs. WBSEDCL', desc:'Core central, north, and south Kolkata is supplied by CESC. Several added/outlying pockets (parts of Behala, Joka, Kasba, Garden Reach, Jadavpur, and New Town) fall under WBSEDCL.', action:'Check the logo on your electricity bill before calling an outage desk — KMC only maintains street-light poles.' },
     { key:'arterial', label:'Flyovers, EM Bypass & Canals', agency:'KMDA / State PWD', desc:'Major arterial corridors (EM Bypass, flyovers, riverfront stretches) and primary canals are maintained by KMDA or West Bengal PWD rather than local KMC ward offices.', action:'Route structural/flyover repairs to KMDA or PWD via RTI / West Bengal grievance portal.' },
     { key:'police', label:'Traffic, Parking & Encroachment', agency:'Kolkata Police / Traffic Guard', desc:'Illegal parking, footpath encroachment blocking movement, noise pollution, and faulty traffic signals fall under the local Police Station or Traffic Guard.', action:'File directly with the jurisdictional Kolkata Police station or dial 112 in emergencies.' },
     { key:'health', label:'Fake Clinics & Drug Violations', agency:'CMOH / WBMC / Drug Inspector', desc:'Unregistered clinics, scope-of-practice violations, or illegal Schedule H/H1/X dispensing require statutory escalation — not a municipal sanitation ticket.', action:'Use Parishkar’s Clinic & Degree Check flow to generate a formal statutory letter.', href:'health-check.html', cta:'Open Clinic Check →' },
@@ -672,7 +679,7 @@
 
   const AGENCIES_BN = {
     civic: { label:'রাস্তা, আবর্জনা, জল ও আলো', desc:'ওয়ার্ডের রাস্তা, দৈনন্দিন আবর্জনা সংগ্রহ, পানীয় জল, পথবাতি, বেআইনি নির্মাণ, নিকাশি এবং জন্ম/মৃত্যু শংসাপত্র।', action:'কল করুন ১৮০০ ৩৪৫ ৩৩৭৫, হোয়াটসঅ্যাপ ৮৩৩৫৯ ৮৮৮৮৮, অথবা বরো এসপিআইও আরটিআই।' },
-    power: { label:'বিদ্যুৎ বিভ্রাট ও ট্রান্সফরমার', desc:'মধ্য, উত্তর ও দক্ষিণ কলকাতার অধিকাংশ এলাকায় CESC বিদ্যুৎ সরবরাহ করে। কিছু প্রান্তিক এলাকায় WBSEDCL কাজ করে।', action:'অভিযোগের আগে আপনার বিদ্যুৎ বিলের শীর্ষে সংস্থার নাম দেখুন।' },
+    power: { label:'বিদ্যুৎ বিভ্রাট ও ট্রান্সফরমার', desc:'মূল মধ্য, উত্তর ও দক্ষিণ কলকাতায় CESC বিদ্যুৎ সরবরাহ করে। বেহালা, জোকা, কসবা, গার্ডেনরিচ, যাদবপুর ও নিউ টাউনের কিছু অংশে WBSEDCL পরিষেবা দেয়।', action:'অভিযোগের আগে বিদ্যুৎ বিলের শীর্ষে সংস্থার নাম দেখুন — কেএমসি শুধু পথবাতি রক্ষণাবেক্ষণ করে।' },
     arterial: { label:'ফ্লাইওভার, ইএম বাইপাস ও খাল', desc:'বড় রাস্তা (ইএম বাইপাস, ফ্লাইওভার, রিভারফ্রন্ট) ও প্রধান খাল KMDA বা রাজ্য PWD রক্ষণাবেক্ষণ করে।', action:'KMDA বা PWD দপ্তরে আরটিআই / রাজ্য অভিযোগ পোর্টালে আবেদন করুন।' },
     police: { label:'ট্রাফিক, পার্কিং ও জবরদখল', desc:'বেআইনি পার্কিং, ফুটপাত দখল, শব্দদূষণ ও খারাপ ট্রাফিক সিগন্যাল স্থানীয় থানা বা ট্রাফিক গার্ডের অধীন।', action:'সংশ্লিষ্ট কলকাতা পুলিশ থানায় অভিযোগ জানান বা জরুরি প্রয়োজনে ১১২ ডায়াল করুন।' },
     health: { label:'ভুয়ো ক্লিনিক ও ওষুধ আইন লঙ্ঘন', desc:'অনিবন্ধিত ক্লিনিক, যোগ্যতাহীন চিকিৎসা বা অবৈধ ওষুধ বিক্রির ক্ষেত্রে সংবিধিবদ্ধ দপ্তরে অভিযোগ জরুরি।', action:'আনুষ্ঠানিক অভিযোগপত্র তৈরি করতে Parishkar-এর ক্লিনিক ও ডিগ্রি চেক ব্যবহার করুন।', cta:'ক্লিনিক চেক খুলুন →' },
@@ -920,14 +927,37 @@
     modal.hidden = false;
   }
 
-  function renderAirQuality(aq){
+  function haversineKm(a, b){
+    const R = 6371, rad = Math.PI / 180;
+    const dLat = (b[1] - a[1]) * rad, dLng = (b[0] - a[0]) * rad;
+    const x = Math.sin(dLat / 2) ** 2 + Math.cos(a[1] * rad) * Math.cos(b[1] * rad) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(x));
+  }
+
+  function renderAirQuality(aq, wardNum){
     const strip = document.getElementById('kl-aq-strip');
     const valEl = document.getElementById('kl-aq-val');
     const metaEl = document.getElementById('kl-aq-meta');
     const badgeEl = document.getElementById('kl-aq-badge');
     const linkEl = document.getElementById('kl-aq-link');
     if (!strip || !valEl || !metaEl || !badgeEl) return;
-    const row = (aq?.districts || []).find(d => d.slug === 'kolkata');
+    const valid = (aq?.districts || []).filter(d => typeof d?.pm25?.value === 'number' && isFinite(d.pm25.value));
+    let row = valid.find(d => d.slug === 'kolkata');
+    let distNote = '';
+    const wc = wardNum ? state.wardCenters.get(Number(wardNum)) : null;
+    if (wc && valid.length){
+      let best = null, bestKm = Infinity;
+      for (const d of valid){
+        if (typeof d.station?.lng === 'number' && typeof d.station?.lat === 'number'){
+          const km = haversineKm(wc, [d.station.lng, d.station.lat]);
+          if (km < bestKm){ bestKm = km; best = d; }
+        }
+      }
+      if (best){
+        row = best;
+        distNote = ` · ${bestKm.toFixed(1)} km from Ward ${wardNum}`;
+      }
+    }
     const pm = row?.pm25?.value;
     if (typeof pm !== 'number' || !isFinite(pm)) return;
     const who = Number(aq?.who_pm25_24h) || 15;
@@ -935,11 +965,92 @@
     const unit = row.pm25.unit || 'µg/m³';
     const utc = row.pm25.utc ? row.pm25.utc.replace('T', ' ').slice(0, 16) + ' UTC' : '';
     valEl.textContent = `PM2.5: ${pm.toFixed(1)} ${unit}`;
-    metaEl.textContent = `${row.station?.name || 'Kolkata'} (${row.station?.provider || 'OpenAQ'}) · ${ratio}× WHO 24h guideline (${who} ${unit})${utc ? ' · ' + utc : ''}`;
+    metaEl.textContent = `${row.station?.name || 'Kolkata'} (${row.station?.provider || 'OpenAQ'})${distNote} · ${ratio}× WHO 24h guideline (${who} ${unit})${utc ? ' · ' + utc : ''}`;
     badgeEl.textContent = pm > 60 ? 'Poor' : pm > 30 ? 'Moderate' : 'Good';
     badgeEl.className = 'kl-aq-badge ' + (pm > 60 ? 'is-high' : pm > 30 ? 'is-mod' : 'is-good');
     if (linkEl && row.station?.url) linkEl.setAttribute('href', row.station.url);
     strip.hidden = false;
+  }
+
+  function setMapColorMode(mode){
+    state.mapColorMode = mode;
+    document.querySelectorAll('#kl-map-modes [data-map-mode]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.mapMode === mode));
+    });
+    if (!state.map || !state.map.getLayer('kmc-fill')) return;
+    const prop = mode === 'party' ? 'partyColor' : mode === 'spio' ? 'spioColor' : 'fill';
+    state.map.setPaintProperty('kmc-fill', 'fill-color', ['get', prop]);
+    state.map.setPaintProperty('kmc-line', 'line-color', ['get', prop]);
+  }
+
+  function renderMissingCoverage(){
+    const el = document.getElementById('kl-missing-wards');
+    if (!el) return;
+    const allNums = Object.keys(state.wards).map(Number).sort((a, b) => a - b);
+    const unmapped = allNums.filter(n => !state.mappedSet.has(n));
+    const missingBr = BOROUGH_ORDER.filter(b => !state.boroughs[b]);
+    const parts = [];
+    if (unmapped.length){
+      parts.push(`<strong>Missing ward polygons (${unmapped.length}):</strong> Wards ${unmapped.join(', ')}.`);
+    } else {
+      parts.push(`<strong>All ${allNums.length} ward polygons mapped.</strong>`);
+    }
+    if (missingBr.length){
+      parts.push(`<strong>Unverified Borough SPIOs (${missingBr.length}):</strong> Borough ${missingBr.join(', ')}.`);
+    }
+    parts.push(`Have verified GeoJSON or an official SPIO link? <a href="add-town.html">Submit data</a> or <a href="grievance.html">send a source</a>.`);
+    el.innerHTML = parts.join(' ');
+  }
+
+  function printWardSheet(){
+    document.body.classList.add('kl-print-ward');
+    const cleanup = () => document.body.classList.remove('kl-print-ward');
+    window.addEventListener('afterprint', cleanup, { once: true });
+    window.print();
+    setTimeout(cleanup, 1200);
+  }
+
+  function renderCompareCols(){
+    const aSel = document.getElementById('kl-cmp-a');
+    const bSel = document.getElementById('kl-cmp-b');
+    const grid = document.getElementById('kl-cmp-grid');
+    if (!aSel || !bSel || !grid) return;
+    const col = num => {
+      const w = state.wards[String(num)];
+      if (!w) return '<div class="kl-cmp-col"><p class="kl-note">Select a ward.</p></div>';
+      const br = state.boroughs[w.borough];
+      const ac = state.wardAc?.get(Number(num));
+      const mapped = state.mappedSet.has(Number(num)) ? 'Mapped polygon' : 'Polygon pending';
+      return `<div class="kl-cmp-col">
+        <h4>Ward ${esc(num)} · Borough ${esc(w.borough || '—')}</h4>
+        <div class="kl-cmp-row"><small>Councillor</small>${esc(w.councillor || '—')}</div>
+        <div class="kl-cmp-row"><small>Party</small>${esc(w.party || '—')}</div>
+        <div class="kl-cmp-row"><small>Assembly / Lok Sabha</small>${ac?.acInfo ? `AC ${esc(ac.acNum)} ${esc(ac.acInfo.name)} (${esc(ac.acInfo.person || '')})` : '—'}${ac?.pcInfo ? `<br>PC ${esc(ac.pcNum)} ${esc(ac.pcInfo.name)}` : ''}</div>
+        <div class="kl-cmp-row"><small>Borough SPIO</small>${br ? `${esc(br.name)}${br.phone ? '<br>' + esc(br.phone) : ''}${br.email ? '<br>' + esc(br.email) : ''}` : 'Pending verification'}</div>
+        <div class="kl-cmp-row"><small>Map Status</small>${esc(mapped)}</div>
+      </div>`;
+    };
+    grid.innerHTML = col(aSel.value) + col(bSel.value);
+  }
+
+  function openCompareModal(w1, w2){
+    const modal = document.getElementById('kl-compare-modal');
+    const aSel = document.getElementById('kl-cmp-a');
+    const bSel = document.getElementById('kl-cmp-b');
+    if (!modal || !aSel || !bSel) return;
+    const allNums = Object.keys(state.wards).map(Number).sort((a, b) => a - b);
+    if (!allNums.length) return;
+    if (!aSel.options.length){
+      const opts = allNums.map(n => `<option value="${n}">Ward ${n} (Br ${esc(state.wards[String(n)]?.borough || '—')})</option>`).join('');
+      aSel.innerHTML = opts;
+      bSel.innerHTML = opts;
+    }
+    const first = Number(w1 || state.selectedWard || allNums[0]);
+    const second = Number(w2 || (first === allNums[allNums.length - 1] ? allNums[0] : first + 1));
+    aSel.value = String(state.wards[String(first)] ? first : allNums[0]);
+    bSel.value = String(state.wards[String(second)] ? second : allNums[Math.min(1, allNums.length - 1)]);
+    renderCompareCols();
+    modal.hidden = false;
   }
 
   async function boot(){
@@ -956,9 +1067,28 @@
     searchEl?.addEventListener('input', e => {
       state.query = e.target.value;
       renderWardGrid();
-      renderMyWardBanner();
-      applyHashWard();
-      window.addEventListener('hashchange', applyHashWard);
+    });
+    searchEl?.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      const m = /^\s*(?:ward\s*)?(\d{1,3})\s*$/i.exec(searchEl.value || '');
+      if (!m) return;
+      const wNum = Number(m[1]);
+      if (state.wards[String(wNum)]){
+        e.preventDefault();
+        focusWardOnMap(wNum);
+      }
+    });
+    document.querySelectorAll('#kl-map-modes [data-map-mode]').forEach(btn => {
+      btn.addEventListener('click', () => setMapColorMode(btn.dataset.mapMode));
+    });
+    const cmpModal = document.getElementById('kl-compare-modal');
+    document.getElementById('kl-compare-open')?.addEventListener('click', () => openCompareModal());
+    document.getElementById('kl-compare-close')?.addEventListener('click', () => { if (cmpModal) cmpModal.hidden = true; });
+    cmpModal?.addEventListener('click', e => { if (e.target === cmpModal) cmpModal.hidden = true; });
+    document.getElementById('kl-cmp-a')?.addEventListener('change', renderCompareCols);
+    document.getElementById('kl-cmp-b')?.addEventListener('change', renderCompareCols);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && cmpModal && !cmpModal.hidden) cmpModal.hidden = true;
     });
 
     document.querySelectorAll('.kl-lang-toggle button').forEach(btn => {
@@ -1020,11 +1150,18 @@
         renderAcChips();
       }
       renderWardGrid();
+      renderMissingCoverage();
+      renderMyWardBanner();
+      applyHashWard();
+      window.addEventListener('hashchange', applyHashWard);
     }
     if (ulb.status === 'fulfilled') renderExecutives(ulb.value);
     if (wl.status === 'fulfilled') renderRepresentatives(wl.value);
     if (df.status === 'fulfilled') renderDistrictFacts(df.value);
-    if (aqData.status === 'fulfilled') renderAirQuality(aqData.value);
+    if (aqData.status === 'fulfilled'){
+      state.aqData = aqData.value;
+      renderAirQuality(aqData.value, state.selectedWard);
+    }
   }
 
   if (document.readyState === 'loading'){

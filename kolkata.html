@@ -109,6 +109,12 @@
       <h2 class="kl-h" data-i18n="map_h">Interactive KMC Ward Map (Boroughs I–XVI)</h2>
       <span class="kl-meta-note">Boundary data: DataMeet Municipal Spatial Data (CC BY-SA 2.5 IN)</span>
     </div>
+    <div class="kl-map-modes" id="kl-map-modes" role="group" aria-label="Color map by">
+      <span class="kl-map-modes-lbl">Color by</span>
+      <button type="button" class="kl-chip" data-map-mode="borough" aria-pressed="true">Borough (I–XVI)</button>
+      <button type="button" class="kl-chip" data-map-mode="party" aria-pressed="false">Party</button>
+      <button type="button" class="kl-chip" data-map-mode="spio" aria-pressed="false">SPIO Status</button>
+    </div>
     <div class="kl-map-grid">
       <div class="kl-map-shell">
         <div id="kl-map" role="region" aria-label="Interactive Kolkata Municipal Corporation ward map"></div>
@@ -226,6 +232,7 @@
     <div class="kl-search-row">
       <input type="search" class="kl-search" id="kl-ward-q" placeholder="Search ward #, councillor, borough (e.g. VIII), PIN (e.g. 700002), road, or party…" data-i18n-placeholder="search_ph" aria-label="Search KMC wards">
       <button type="button" class="kl-csv-btn" id="kl-near-me">Near me</button>
+      <button type="button" class="kl-csv-btn" id="kl-compare-open">Compare 2</button>
       <button type="button" class="kl-csv-btn" id="kl-export-csv">Export CSV</button>
       <span class="kl-count-pill" id="kl-ward-count">144 of 144</span>
     </div>
@@ -313,6 +320,7 @@
         </tbody>
       </table>
     </div>
+    <div class="kl-gap-note" id="kl-missing-wards" aria-live="polite">Checking exact missing ward polygons &amp; Borough SPIO gaps…</div>
   </section>
 
   <section class="kl-box" id="sec-facts">
@@ -348,6 +356,20 @@
       <button type="button" class="kl-copy-btn" id="kl-appeal-copy">Copy Letter</button>
       <button type="button" id="kl-appeal-print">Print</button>
     </div>
+  </div>
+</div>
+
+<div class="kl-modal-backdrop" id="kl-compare-modal" hidden role="dialog" aria-modal="true" aria-labelledby="kl-compare-title">
+  <div class="kl-modal">
+    <div class="kl-modal-head">
+      <h3 id="kl-compare-title">Compare 2 KMC Wards</h3>
+      <button type="button" class="kl-tbl-btn" id="kl-compare-close" aria-label="Close comparison">Close</button>
+    </div>
+    <div class="kl-cmp-pickers">
+      <select id="kl-cmp-a" aria-label="First ward"></select>
+      <select id="kl-cmp-b" aria-label="Second ward"></select>
+    </div>
+    <div class="kl-cmp-grid" id="kl-cmp-grid"></div>
   </div>
 </div>
 

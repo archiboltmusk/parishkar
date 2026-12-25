@@ -823,3 +823,96 @@ html[data-theme="dark"] #kl-map .maplibregl-canvas{
 .kl-aq-badge.is-high{ background: rgba(220, 38, 38, .12); color: #b91c1c; }
 .kl-aq-badge.is-mod{ background: rgba(245, 158, 11, .16); color: #b45309; }
 .kl-aq-badge.is-good{ background: rgba(16, 185, 129, .14); color: #047857; }
+
+/* Map choropleth mode toggle */
+.kl-map-modes{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+  margin-bottom: .75rem;
+}
+.kl-map-modes-lbl{
+  font-size: .74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted, #64748b);
+  margin-right: .25rem;
+}
+
+/* Dynamic missing-data gap note */
+.kl-gap-note{
+  margin-top: .8rem;
+  padding: .7rem .9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 158, 11, .35);
+  background: rgba(245, 158, 11, .08);
+  font-size: .82rem;
+  line-height: 1.5;
+  color: var(--ink, #0f172a);
+}
+.kl-gap-note a{
+  color: var(--accent, #dc2626);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Compare 2 Wards modal */
+.kl-cmp-pickers{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .65rem;
+  margin-bottom: .85rem;
+}
+.kl-cmp-pickers select{
+  width: 100%;
+  padding: .48rem .65rem;
+  border-radius: 10px;
+  border: 1px solid var(--line, #cbd5e1);
+  background: var(--bg, #f8fafc);
+  color: var(--ink, #0f172a);
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 600;
+}
+.kl-cmp-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+}
+.kl-cmp-col{
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 12px;
+  padding: .8rem .9rem;
+  background: var(--bg, #f8fafc);
+  display: grid;
+  gap: .45rem;
+  font-size: .82rem;
+}
+.kl-cmp-col h4{
+  margin: 0 0 .15rem;
+  font-size: .96rem;
+  font-weight: 800;
+  color: var(--ink, #0f172a);
+}
+.kl-cmp-row small{
+  display: block;
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted, #64748b);
+}
+@media (max-width: 560px){
+  .kl-cmp-pickers, .kl-cmp-grid{ grid-template-columns: 1fr; }
+}
+
+/* Single-ward print handout mode */
+@media print{
+  body.kl-print-ward main > *:not(#sec-map){ display: none !important; }
+  body.kl-print-ward #sec-map{ border: 0; padding: 0; }
+  body.kl-print-ward .kl-map-grid{ grid-template-columns: 1fr; }
+  body.kl-print-ward .kl-map-modes{ display: none !important; }
+  body.kl-print-ward .kl-inspector{ border: 1px solid #999; background: #fff; }
+}
+
