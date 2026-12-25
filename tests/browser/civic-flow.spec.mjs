@@ -10,13 +10,19 @@ test('rti-letter pre-fills cross-page civic params with civic banner label', asy
   await expect(page.locator('#rl-letter')).toContainText('Category: roads');
   await expect(page.locator('#rl-letter')).toContainText('12 days overdue');
   await expect(page.locator('#rl-ics')).toBeVisible();
+  await expect(page.locator('#rl-cpgrams')).toBeVisible();
+
+  await page.locator('#rl-mode-appeal').click();
+  await expect(page.locator('#rl-appeal-fields')).toBeVisible();
+  await expect(page.locator('#rl-letter')).toContainText('FIRST APPEAL UNDER SECTION 19(1)');
 });
 
-test('city hub loads Manali with Demands link and readable contrast', async ({ page }) => {
+test('city hub loads Manali with Demands link, agency routing, and readable contrast', async ({ page }) => {
   await page.goto('city.html?id=800100');
   await expect(page.locator('#ch-detail')).toBeVisible();
   await expect(page.locator('#ch-demands')).toBeVisible();
   await expect(page.locator('#ch-demands')).toHaveAttribute('href', /demands\.html\?city=/);
+  await expect(page.locator('#ch-routing')).toBeVisible();
   const contrast = await page.evaluate(() => {
     const title = document.getElementById('ch-title');
     if (!title) return { ok: false, reason: 'missing title' };

@@ -153,13 +153,16 @@
       '    </label>',
       '  </div>',
       '  <label class="dl-field">What needs fixing or your suggestion',
-      '    <input name="title" type="text" required maxlength="180" placeholder="Short, specific description of the problem or idea…">',
+      '    <div style="display:flex;gap:8px;align-items:center;">',
+      '      <input name="title" id="dl-title-input" type="text" required maxlength="180" style="flex:1;" placeholder="Short, specific description of the problem or idea…">',
+      '      <button type="button" class="dl-btn" id="dl-voice-btn" hidden title="Speak in Bengali, Hindi or English">Speak</button>',
+      '    </div>',
       '  </label>',
       '  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">',
       '    <button type="submit" class="dl-btn dl-btn-primary">Add to Queue</button>',
       '    <button type="button" class="dl-btn" id="dl-cancel-form">Cancel</button>',
       '  </div>',
-      '  <p class="dl-form-note">Saved locally on this device right now so it ranks and exports with the live queue. To file a GPS-pinned public photo report directly to Supabase, use the <a href="kasa.html#report">Report Map</a>.</p>',
+      '  <p class="dl-form-note">Posted anonymously — no name or phone number required. Syncs to the shared public queue when online (saves locally on this device if offline). For a GPS-pinned photo report, use the <a href="kasa.html#report">Report Map</a>.</p>',
       '</form>',
       '<div class="dl-controls">',
       '  <div class="dl-chips" role="group" aria-label="Filter queue">',
@@ -490,17 +493,63 @@
           baseVotes: 0,
         };
         if (!item.title || !item.area) return;
-        postSharedDemand(item).then((saved) => {
-          if (saved && saved.id) { item.id = saved.id; item.local = false; item.shared = true; render(); }
-          else { const locals = readJson(STORE_LOCAL, []); locals.unshift(item); writeJson(STORE_LOCAL, locals); }
+        const tempId = item.id;
+        postSharedDemand(item).then(async (saved) => {
+          if (saved && saved.id) {
+            item.id = saved.id;
+            item.local = false;
+            item.shared = true;
+            delete state.votes[tempId];
+            const serverCount = await supportSharedDemand(saved.id);
+            if (typeof serverCount === 'number') {
+              item.baseVotes = serverCount;
+              state.votes[saved.id] = 'server';
+            } else {
+              state.votes[saved.id] = 1;
+            }
+            writeJson(STORE_VOTES, state.votes);
+            render();
+          } else {
+            const locals = readJson(STORE_LOCAL, []);
+            locals.unshift(item);
+            writeJson(STORE_LOCAL, locals);
+          }
         });
         state.items.unshift(item);
-        state.votes[item.id] = 1;
+        state.votes[tempId] = 1;
         writeJson(STORE_VOTES, state.votes);
         form.reset();
         if (CITY_FILTER && form.elements.area) form.elements.area.value = CITY_FILTER;
         form.hidden = true;
         render();
+      });
+    }
+
+    const voiceBtn = document.getElementById('dl-voice-btn');
+    const titleInput = document.getElementById('dl-title-input');
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (voiceBtn && titleInput && SpeechRec) {
+      voiceBtn.hidden = false;
+      let rec = null;
+      voiceBtn.addEventListener('click', () => {
+        if (rec) { try { rec.stop(); } catch (_) {} return; }
+        rec = new SpeechRec();
+        let lang = 'en-IN';
+        try {
+          const saved = localStorage.getItem('kasa_lang') || 'en';
+          lang = saved === 'bn' ? 'bn-IN' : (saved === 'hi' ? 'hi-IN' : 'en-IN');
+        } catch (_) {}
+        rec.lang = lang;
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        voiceBtn.textContent = 'Listening…';
+        rec.onresult = (ev) => {
+          const txt = ev && ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+          if (txt) titleInput.value = (titleInput.value ? titleInput.value + ' ' : '') + txt;
+        };
+        rec.onerror = () => {};
+        rec.onend = () => { voiceBtn.textContent = 'Speak'; rec = null; };
+        try { rec.start(); } catch (_) { voiceBtn.textContent = 'Speak'; rec = null; }
       });
     }
 
