@@ -1611,6 +1611,7 @@ function initMainMapNow(){
       minZoom: 3.5, maxZoom: 19,
       attributionControl: { compact: true }, cooperativeGestures: false
     });
+    window.__kasaMap = mainMap;
   } catch (e) {
     mainMap = null;
     showMapFallback('webgl_init_error');
