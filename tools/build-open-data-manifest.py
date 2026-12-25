@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PLACES_DIR = ROOT / "places"
 OUT_PATH = PLACES_DIR / "manifest.json"
-SUBDIRS = ("in", "mp", "mla")
+SUBDIRS = ("in", "mp", "mla", "mplads", "air")
 
 
 def count_records(data: object) -> int:

@@ -1,11 +1,19 @@
 {
   "schema": "parishkar-open-data-manifest/v1",
   "license": "CC BY 4.0",
-  "generated": "2026-12-24",
-  "datasetCount": 96,
-  "totalRecords": 22840,
-  "totalBytes": 22664780,
+  "generated": "2026-12-25",
+  "datasetCount": 154,
+  "totalRecords": 22980,
+  "totalBytes": 27672979,
   "datasets": [
+    {
+      "name": "air/openaq.json",
+      "url": "places/air/openaq.json",
+      "records": 23,
+      "bytes": 3706,
+      "sha256": "583f11f83aef522b333113510e0c8534df0dd4cbe0dc837921b8b4d26ad5f08c",
+      "updated": "2026-12-25"
+    },
     {
       "name": "bengaluru_gba_2025.json",
       "url": "places/bengaluru_gba_2025.json",
@@ -47,12 +55,20 @@
       "updated": "2026-12-24"
     },
     {
+      "name": "in/ias_ips_officers.json",
+      "url": "places/in/ias_ips_officers.json",
+      "records": 3,
+      "bytes": 2236718,
+      "sha256": "c0bba289232ef1501f535858c9bac86edcdc5dd9f9120d942c495a5bd1e699fb",
+      "updated": "2026-12-24"
+    },
+    {
       "name": "in/index.json",
       "url": "places/in/index.json",
-      "records": 35,
-      "bytes": 73386,
-      "sha256": "49ba4bc7e8235f33008f8fd624db882d93c5bf62e96c847d8b8487d94b3f8356",
-      "updated": "2026-10-02"
+      "records": 36,
+      "bytes": 10041,
+      "sha256": "0187afa1f6e185b54c555c103f99747a302327d184d0a83b7b6f4c7696d2cfaf",
+      "updated": "2026-10-09"
     },
     {
       "name": "in/source_coverage.json",
@@ -103,6 +119,14 @@
       "updated": "2026-10-15"
     },
     {
+      "name": "index.json",
+      "url": "places/index.json",
+      "records": 5,
+      "bytes": 2347,
+      "sha256": "96a99813fc9076baed28bbee909686db870aa4a93096e14f10095e0b37665977",
+      "updated": "2026-12-25"
+    },
+    {
       "name": "kolkata_councillors.json",
       "url": "places/kolkata_councillors.json",
       "records": 144,
@@ -122,224 +146,224 @@
       "name": "mla/andhra-pradesh.json",
       "url": "places/mla/andhra-pradesh.json",
       "records": 175,
-      "bytes": 69497,
-      "sha256": "621ade09e00497a81f746010ec0f31becb89353defb4e7f3ef073bef383dc078",
+      "bytes": 121638,
+      "sha256": "528bd07c400b5e1047442fa4872145627bd7918205fe4f6bc3bedc0286fcd270",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/arunachal-pradesh.json",
       "url": "places/mla/arunachal-pradesh.json",
       "records": 60,
-      "bytes": 23813,
-      "sha256": "696cdb901ccebea4b48946974be2d7e37d6a7e7feea4a385979d9b8c7db59003",
+      "bytes": 41734,
+      "sha256": "c757294820912392afd3b70e741812af1f208c3c6de104d1bf7728c4f4e8f4e9",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/bihar.json",
       "url": "places/mla/bihar.json",
       "records": 241,
-      "bytes": 90764,
-      "sha256": "4b99768676335ead48f798fd87817434f417fb4e5ffcc252555b2aa884734da7",
+      "bytes": 217344,
+      "sha256": "fd092c34d472bb4f43dcb56b7b4e3bc392e5e62406edef4b8f2a026666bf0db7",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/chhattisgarh.json",
       "url": "places/mla/chhattisgarh.json",
       "records": 90,
-      "bytes": 33277,
-      "sha256": "d6a785392a74792c1450fc0096a6bf82d7a4e25a19e060ef9a28c3489cf248ab",
+      "bytes": 60562,
+      "sha256": "125ead7584f5388aba02ebd702bcd948ae6aa0ed111d10101f2cf3d470b8eeb4",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/delhi.json",
       "url": "places/mla/delhi.json",
       "records": 70,
-      "bytes": 26571,
-      "sha256": "041742669d3431ffbe0167a5d6325ffd26cd0a1636bfeb8a0d8b507ecb77f921",
+      "bytes": 62998,
+      "sha256": "0ffdcb3a32754a5d35d1e7653246ab45423c2fb9b354032b8d08848ace3cc480",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/goa.json",
       "url": "places/mla/goa.json",
       "records": 40,
-      "bytes": 14807,
-      "sha256": "36c7c2e7d41cba3ab151477da91571fcf0e2ad1cd14a2182a326af7de58cfe7a",
+      "bytes": 26795,
+      "sha256": "3934f2fcc2ce40a67b5f5dd7cec683e6d6940a00acf9c5bca45b4341a92e5f6c",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/gujarat.json",
       "url": "places/mla/gujarat.json",
       "records": 160,
-      "bytes": 59537,
-      "sha256": "b9da92ec4623b56deb78ab80161485a1883a34c79b8bf8e2c204de7963421260",
+      "bytes": 103215,
+      "sha256": "37ad8894b15f78a4b4f13a68b4a03ad61db9b8d3cb9ac40ae256a5d763a6e9e3",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/haryana.json",
       "url": "places/mla/haryana.json",
       "records": 90,
-      "bytes": 33075,
-      "sha256": "50cd38b44c859d97b948a0e4055651181c0f1a2b27af8290eeaf1c90a0ffc662",
+      "bytes": 80069,
+      "sha256": "e33ce5c65a5886a9798f38d1cf16fb7cac3ea1cee3e1917662b77b2073675e6e",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/himachal-pradesh.json",
       "url": "places/mla/himachal-pradesh.json",
       "records": 68,
-      "bytes": 26398,
-      "sha256": "3b56541df50314b4601a1628494960ba1100bf2a479a370282442a29fc8648e9",
+      "bytes": 46160,
+      "sha256": "1c55547316e5fbf34e100c80320e6104064c286b51f80ace8aabbdcc6ed63a18",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/jharkhand.json",
       "url": "places/mla/jharkhand.json",
       "records": 81,
-      "bytes": 30851,
-      "sha256": "2012865a813bb3090b29dab25638928ed0ab49a2bd6067981b72422d49509985",
+      "bytes": 54139,
+      "sha256": "84d5c897810690c09a0b009ae8650303409ea67645bb5d6c4419f7a61668e32f",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/karnataka.json",
       "url": "places/mla/karnataka.json",
       "records": 224,
-      "bytes": 86955,
-      "sha256": "d90e902479cea34f6913f2c937e31ab176464163c06e7b05e2add08e99e4d543",
+      "bytes": 197223,
+      "sha256": "08c98c3e0e9d285f3dcdb2a6f93f2f280699fa6238efccfec740a1630ae71ad7",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/kerala.json",
       "url": "places/mla/kerala.json",
       "records": 140,
-      "bytes": 52453,
-      "sha256": "b7c103c14bcedf5487e937ab010b8fd7fca23fc055eb0521e33bc78e3e454899",
+      "bytes": 126121,
+      "sha256": "cc12554fcad8f4a5673004cae852d18a4f23ac37558cd124a72ac06b4b478977",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/madhya-pradesh.json",
       "url": "places/mla/madhya-pradesh.json",
       "records": 223,
-      "bytes": 85031,
-      "sha256": "b610dbe33f6f4937aad0023b1182ffd67e04d9e77fd7d5da64e17bfcfee3460c",
+      "bytes": 204954,
+      "sha256": "31556c15ae6669403ed4fc663e65324e13876867366b6209a8729c2738b8141f",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/maharashtra.json",
       "url": "places/mla/maharashtra.json",
       "records": 287,
-      "bytes": 117227,
-      "sha256": "d1469d00bbe4ecc722d03d40ffcd46ed71f865578008526bc0f9c08d059d99cb",
+      "bytes": 198161,
+      "sha256": "8f3717fec2eb095e130e24eb47be9b58ef130878b75af7294a5cdac54f160e07",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/manipur.json",
       "url": "places/mla/manipur.json",
       "records": 60,
-      "bytes": 24055,
-      "sha256": "fbaaf36fe89f83cbdecc9916a4f3ae896458495d1b84794bad1f81be2c084fd3",
+      "bytes": 56131,
+      "sha256": "2d7ecde5021e87e5467fc1d643d2b17be9d1169fd0d8de80ab37affd609ebf11",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/meghalaya.json",
       "url": "places/mla/meghalaya.json",
       "records": 59,
-      "bytes": 22177,
-      "sha256": "32051b065c8939c2da59bd6eac33f3842033f7cc0e6d38c291e515cf123ee507",
+      "bytes": 39292,
+      "sha256": "dbbb758a401a52e4168a74d0d2e26a9395c4fa7aa921f5001b9b68cb36ca6d5d",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/mizoram.json",
       "url": "places/mla/mizoram.json",
       "records": 40,
-      "bytes": 15705,
-      "sha256": "6e031b453d32933a9f3599aa001d7ed9e8e2a3fab80f6e8dfa53fda4a18fa231",
+      "bytes": 27102,
+      "sha256": "8143bf8c3e8ffea0b53359991c4d962d3809c8a3fc1f5dfe61088857cba9f923",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/nagaland.json",
       "url": "places/mla/nagaland.json",
       "records": 60,
-      "bytes": 22558,
-      "sha256": "3abe5a888ca5c4d824e88d1ed1820239e6ca478d6c5a3c1b63b9da5894881ebc",
+      "bytes": 54470,
+      "sha256": "9d88d53ae86fc075e35b6fffbfde0a867d6e7a9a3a775255c176a139200adeda",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/odisha.json",
       "url": "places/mla/odisha.json",
       "records": 147,
-      "bytes": 55406,
-      "sha256": "6e977e7e5069a9b29b20e159e402049b002ef67de09556e0e1db36ec43c4b2d4",
+      "bytes": 133229,
+      "sha256": "0a0a580472a96386a1883ffe6f8260622f0792a4d7b585aed2755df450348efc",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/puducherry.json",
       "url": "places/mla/puducherry.json",
       "records": 28,
-      "bytes": 11189,
-      "sha256": "08ebb49dbb60e5d91d5df88fe4e192c5514c47f2435ce2fc1138f313562ccec4",
+      "bytes": 26220,
+      "sha256": "535a6d50a9d10225c181dbb3fb0a0b1f735710d8354bead453bb3fc6f89703f4",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/punjab.json",
       "url": "places/mla/punjab.json",
       "records": 117,
-      "bytes": 44574,
-      "sha256": "9a1cb905dd89792331f42762dbf078da2d59d69bda7467aaae74a171ecd26302",
+      "bytes": 105209,
+      "sha256": "39afbb8cfc5046b3c00e0ad71fa2cf17675f3c3ec347802a614f99689dc3094c",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/rajasthan.json",
       "url": "places/mla/rajasthan.json",
       "records": 196,
-      "bytes": 73055,
-      "sha256": "21f79b7e217534f4b1370480235126d22d9fe4d66c19ff0dbdff59cbf02b2dac",
+      "bytes": 173963,
+      "sha256": "b3aa187d8ef0e6ac69544ef7b0eff6adb14cc77cf74372a1706efbaa69b57549",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/sikkim.json",
       "url": "places/mla/sikkim.json",
       "records": 31,
-      "bytes": 12601,
-      "sha256": "00c211a6a83b93575bb91584ed4a51d1b6a5ccc3bcc9047183f126521fdc45bd",
+      "bytes": 21434,
+      "sha256": "90a90a27d5a93927de78accb4b6bf7d95eb5b309b139fde3eb7453c1dec6bc25",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/tamil-nadu.json",
       "url": "places/mla/tamil-nadu.json",
       "records": 231,
-      "bytes": 86026,
-      "sha256": "ad99f3f5ce32c80375cd738529564afc6c530127e2067623cb54a613fab5e5f6",
+      "bytes": 208198,
+      "sha256": "b2f882b731301a3f51f7c6e2b3509504def0117386d28d2c27c0055defcd245d",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/telangana.json",
       "url": "places/mla/telangana.json",
       "records": 118,
-      "bytes": 45830,
-      "sha256": "482f95f01e9a3c9e7ab55dccf8ee87c11dcb9fb5f26f99caf4067c4ff7c67460",
+      "bytes": 81680,
+      "sha256": "87bc6c21847d890376de37b4afd971eeca06d6eb1696df02f0581dd701ccfdec",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/tripura.json",
       "url": "places/mla/tripura.json",
       "records": 60,
-      "bytes": 23492,
-      "sha256": "5bfa5770baafec161c59448d3055ebdadd9ab77ec561884c600a4f25b1af2e1b",
+      "bytes": 55466,
+      "sha256": "ee62befb826cad9732d94a0a27caa764a36cec38ba30cf30daa80d84e4782ad6",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/uttar-pradesh.json",
       "url": "places/mla/uttar-pradesh.json",
       "records": 402,
-      "bytes": 156789,
-      "sha256": "b0f830abc16b3876f2d85c716af2cfed63270155feff932e05bc1f5a04b46f12",
+      "bytes": 374050,
+      "sha256": "53c947bcf8e7c3fac3a8ed78c816316211a2dab23273cc79855c08d3274c17d0",
       "updated": "2026-12-24"
     },
     {
       "name": "mla/uttarakhand.json",
       "url": "places/mla/uttarakhand.json",
       "records": 70,
-      "bytes": 26975,
-      "sha256": "49ee8fa022264889cf784560396a0b151e455c0f51d13d9e447496f10e4820d5",
+      "bytes": 64326,
+      "sha256": "d94976889a63dcea6465b9d2a8b742f19ec1d6b2a719d4fd45b971c6e72539c8",
       "updated": "2026-12-24"
     },
     {
@@ -647,6 +671,438 @@
       "updated": "2026-12-23"
     },
     {
+      "name": "mplads/pc-1.json",
+      "url": "places/mplads/pc-1.json",
+      "records": 2,
+      "bytes": 36707,
+      "sha256": "731bb5aeafe10cff6b862be2e7a135f431ccffc665f73415a02f8c1903b8b5f8",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-10.json",
+      "url": "places/mplads/pc-10.json",
+      "records": 2,
+      "bytes": 46528,
+      "sha256": "4f23f5cc05c22877835f061cf27ee1202214f692acb1e3a5082e1ebc5f6e7bec",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-11.json",
+      "url": "places/mplads/pc-11.json",
+      "records": 2,
+      "bytes": 51417,
+      "sha256": "e29df7e5d35e8eaf874639bb3b0350ad167ee6ccce8f27584de2e6ac24e03059",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-12.json",
+      "url": "places/mplads/pc-12.json",
+      "records": 2,
+      "bytes": 10865,
+      "sha256": "dd06ade968cabe92b2fbf705715ab071a6fe2c2da4258a830079ea292ab49cec",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-13.json",
+      "url": "places/mplads/pc-13.json",
+      "records": 2,
+      "bytes": 78789,
+      "sha256": "243ccfc527d7b98811fda3df139dd261ce0ad23f6e2c3dca339b8979a9ec25de",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-14.json",
+      "url": "places/mplads/pc-14.json",
+      "records": 2,
+      "bytes": 12707,
+      "sha256": "5a47db0815b0766c297814c3ab61f709eba1c9c40ce036048d5fa1089d002d48",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-15.json",
+      "url": "places/mplads/pc-15.json",
+      "records": 2,
+      "bytes": 5485,
+      "sha256": "03091fdf0b7e586563fb4173d8ba5bdca224292237b49f74618394c40ca86891",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-16.json",
+      "url": "places/mplads/pc-16.json",
+      "records": 2,
+      "bytes": 13539,
+      "sha256": "3c013982141f278ded876b695add51b28c70c78d33c2c845c0cd6ad2c6a68a73",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-17.json",
+      "url": "places/mplads/pc-17.json",
+      "records": 2,
+      "bytes": 23793,
+      "sha256": "feaf0b6974f9a1ee27a8cb548c19f934435a457caba48c6e014bc91a72ffa57f",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-19.json",
+      "url": "places/mplads/pc-19.json",
+      "records": 2,
+      "bytes": 47018,
+      "sha256": "96f8c26ce51b4e958d6ff607b34aba0c7c4af1fe8d8363bb7c85f0bb1ae4a302",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-2.json",
+      "url": "places/mplads/pc-2.json",
+      "records": 2,
+      "bytes": 18114,
+      "sha256": "a7a89c1673b5bec633dc74a6648176c93bff14d576e6bd356b2fed8f8469d46e",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-20.json",
+      "url": "places/mplads/pc-20.json",
+      "records": 2,
+      "bytes": 26793,
+      "sha256": "520647da866149615edfc1c30c185da4f324ddecbbf2d465767e27c6b338ec4a",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-21.json",
+      "url": "places/mplads/pc-21.json",
+      "records": 2,
+      "bytes": 57355,
+      "sha256": "d3b0792c6c43c5a3a95de5cf7090d2e774cf7cac435984d8d3cef5e7046f8a38",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-22.json",
+      "url": "places/mplads/pc-22.json",
+      "records": 2,
+      "bytes": 53855,
+      "sha256": "c441f1be023a2da90c79a6ca26a2001a7da769c73a4f77e4b33dcbc84937d667",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-23.json",
+      "url": "places/mplads/pc-23.json",
+      "records": 2,
+      "bytes": 16347,
+      "sha256": "ae5c2a2b4ae62a037335576bd29f04d95dbd1bf621bb5f632ef640838297a0f2",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-24.json",
+      "url": "places/mplads/pc-24.json",
+      "records": 2,
+      "bytes": 6519,
+      "sha256": "c4fe385e32e7281f6caad3c9b96dbe65098de448448eb3b1bdea7491e889e8ca",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-25.json",
+      "url": "places/mplads/pc-25.json",
+      "records": 2,
+      "bytes": 48345,
+      "sha256": "f5003843e50345da99f94ceea809f23c4b81d72fe93f37fb62bf37dcf884f8e6",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-26.json",
+      "url": "places/mplads/pc-26.json",
+      "records": 2,
+      "bytes": 26319,
+      "sha256": "dbe1988bd46e29b445833d5320004cdefbd6439afb30e87df97cd7ef2bbc6b7f",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-27.json",
+      "url": "places/mplads/pc-27.json",
+      "records": 2,
+      "bytes": 27215,
+      "sha256": "e06d126996daaf43b531e313736ea6051569c4d69eef6c13cf286434a000a932",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-28.json",
+      "url": "places/mplads/pc-28.json",
+      "records": 2,
+      "bytes": 23917,
+      "sha256": "d08a8cf39ad70fe3a322427032601b344bc5e349ade776586eb1d574da5d6c62",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-29.json",
+      "url": "places/mplads/pc-29.json",
+      "records": 2,
+      "bytes": 47923,
+      "sha256": "e67faf0d76d0d39e947b41676f405ab6b72493f6a61012bfd766261278e91ab4",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-3.json",
+      "url": "places/mplads/pc-3.json",
+      "records": 2,
+      "bytes": 4808,
+      "sha256": "aa1018765f30b44abe69306d0636f54796d2321c9fd37bf831c06fcc043aa2f4",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-30.json",
+      "url": "places/mplads/pc-30.json",
+      "records": 2,
+      "bytes": 64784,
+      "sha256": "071b20c97b594fdc0d30bce6b70a5433e532ac3c36807f6de1e327b20dac9220",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-31.json",
+      "url": "places/mplads/pc-31.json",
+      "records": 2,
+      "bytes": 8855,
+      "sha256": "5822b58daa22ef80c3c605bd3ec2b13d14874e10ef302fb79415bb40e437bde8",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-32.json",
+      "url": "places/mplads/pc-32.json",
+      "records": 2,
+      "bytes": 21284,
+      "sha256": "ef44801c4768734bc337e4386959b40f2d9cd6781a02aca6d04ab81da4c89ce2",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-33.json",
+      "url": "places/mplads/pc-33.json",
+      "records": 2,
+      "bytes": 14855,
+      "sha256": "64fd7c2d3ed02a5b5051876cba8b286ebc2f425cef9f510b411044e9d6db6412",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-34.json",
+      "url": "places/mplads/pc-34.json",
+      "records": 2,
+      "bytes": 7492,
+      "sha256": "026d39333fd3091979325908bf1774cc5e24b5fd2e1267397eb9127177996480",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-35.json",
+      "url": "places/mplads/pc-35.json",
+      "records": 2,
+      "bytes": 8573,
+      "sha256": "1fbad1eb401d28d951269e4c2231aa88a0188dd6e40575452bca1850959dfb4e",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-36.json",
+      "url": "places/mplads/pc-36.json",
+      "records": 2,
+      "bytes": 23261,
+      "sha256": "8fcf5c490c0ac6c5a3d8f43596664ab8a18f4a7bc402f86a8c4067d8b2229770",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-37.json",
+      "url": "places/mplads/pc-37.json",
+      "records": 2,
+      "bytes": 16568,
+      "sha256": "5959c1da9c7c97949774db9eba0d5c46e7ecd4c474103d32fd4548c506326e78",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-38.json",
+      "url": "places/mplads/pc-38.json",
+      "records": 2,
+      "bytes": 15973,
+      "sha256": "f070579a7d32ad3a186ea4609fbcb935f0b0ef2d89f7456cd4627afb07eb221e",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-39.json",
+      "url": "places/mplads/pc-39.json",
+      "records": 2,
+      "bytes": 16303,
+      "sha256": "280d5c558a228d7ee20e3745e3af25542f0a7ca84ad089ca9aebda7efb1c1ab6",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-4.json",
+      "url": "places/mplads/pc-4.json",
+      "records": 2,
+      "bytes": 31262,
+      "sha256": "45d66caed558328895a5709ecc6c7b352c8076ef40f836560eef1c5646b044c5",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-40.json",
+      "url": "places/mplads/pc-40.json",
+      "records": 2,
+      "bytes": 8553,
+      "sha256": "bf9446e40c0606401ac98cb2e9a8ade249e150f3614998f3cb1ef3874a5efc20",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-41.json",
+      "url": "places/mplads/pc-41.json",
+      "records": 2,
+      "bytes": 43545,
+      "sha256": "7961a48cb1dc973efee0bc4bc7c57369918dfd4cbc3bcb97fec6ef46d6c2684f",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-42.json",
+      "url": "places/mplads/pc-42.json",
+      "records": 2,
+      "bytes": 22440,
+      "sha256": "1bbdcc1b08256d86df0d97762a785014a3d948b6e6488f8f762cfb9d3329a6bd",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-5.json",
+      "url": "places/mplads/pc-5.json",
+      "records": 2,
+      "bytes": 62521,
+      "sha256": "706dcc4fdc189067e12a2714f1dc42f01b4d9d19194494a29cfaa95a1abe1e70",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-6.json",
+      "url": "places/mplads/pc-6.json",
+      "records": 2,
+      "bytes": 27008,
+      "sha256": "c94f87fff639cb5d339dbefa0aeefa4d32ec26a16556cbfe1497dd886b840c19",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-7.json",
+      "url": "places/mplads/pc-7.json",
+      "records": 2,
+      "bytes": 42683,
+      "sha256": "6c44e6dec394202b30498ef31196a349067ce8ebf94ab71e50d200dfa21509ad",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-8.json",
+      "url": "places/mplads/pc-8.json",
+      "records": 2,
+      "bytes": 29801,
+      "sha256": "5fbf0fd1d1c74663b8aba835a9af5512b8df117da6b08e196e78b4dc8f5c2ba2",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/pc-9.json",
+      "url": "places/mplads/pc-9.json",
+      "records": 2,
+      "bytes": 15506,
+      "sha256": "391d4ca2db69206d40fcc95569fe3a8ff59b78456d51cd67f90171482d3d7f40",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/rs-biswajit-sinha-rahul-sinha.json",
+      "url": "places/mplads/rs-biswajit-sinha-rahul-sinha.json",
+      "records": 2,
+      "bytes": 1635,
+      "sha256": "47bf1d399c17bd08e8117ce88df8da844f11309526c716102b8f326a89765a01",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/rs-derek-o-brien.json",
+      "url": "places/mplads/rs-derek-o-brien.json",
+      "records": 2,
+      "bytes": 4257,
+      "sha256": "fa15f1c249b71d901be6bec511076ca356669b1b631abd133cd832159cdd538c",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/rs-dola-sen.json",
+      "url": "places/mplads/rs-dola-sen.json",
+      "records": 2,
+      "bytes": 3480,
+      "sha256": "a7a943231cc29a8dee3cacbca0297bebf50f5fd1b505e9510672c39b3297109c",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/rs-harsh-vardhan-shringla.json",
+      "url": "places/mplads/rs-harsh-vardhan-shringla.json",
+      "records": 2,
+      "bytes": 2117,
+      "sha256": "659222d20e77a6144eee59c0bbd5b0f56428c2ac1bb38bffaab69862a487d44b",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/rs-mamata-thakur.json",
+      "url": "places/mplads/rs-mamata-thakur.json",
+      "records": 2,
+      "bytes": 9812,
+      "sha256": "ccb3e836dfd2a313b47f8230cbea76e426793be5aecb6018488f092eec6145b6",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/rs-mohammed-nadimul-haque.json",
+      "url": "places/mplads/rs-mohammed-nadimul-haque.json",
+      "records": 2,
+      "bytes": 2737,
+      "sha256": "9942134274ba9d8803c01343684f99a6e7f60d8c9b64443b36193b481045f4ae",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/rs-nagendra-ray.json",
+      "url": "places/mplads/rs-nagendra-ray.json",
+      "records": 2,
+      "bytes": 4538,
+      "sha256": "37b7657e99f4db4515c7e694eef86e22b508326808f2a05e370af1c7a10646b4",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/rs-prakash-chik-baraik.json",
+      "url": "places/mplads/rs-prakash-chik-baraik.json",
+      "records": 2,
+      "bytes": 3332,
+      "sha256": "87a626f939cc143640b5d61151a5680daa7852679c1eb8bcc578d09ef98d066a",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/rs-rajeev-kumar.json",
+      "url": "places/mplads/rs-rajeev-kumar.json",
+      "records": 2,
+      "bytes": 33,
+      "sha256": "79bed21c6ba29ca96926f095a7cd084856259e8a2a23ee7b97a582413c8da371",
+      "updated": "2026-09-30"
+    },
+    {
+      "name": "mplads/rs-sagarika-ghose.json",
+      "url": "places/mplads/rs-sagarika-ghose.json",
+      "records": 2,
+      "bytes": 2258,
+      "sha256": "c382f0eeac5fdd9d8c8752e0dfb36eda200640d9076f26c99c2f807be23aa87d",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/rs-samik-bhattacharya.json",
+      "url": "places/mplads/rs-samik-bhattacharya.json",
+      "records": 2,
+      "bytes": 17362,
+      "sha256": "01d21fe830f0cccf9e3e119a79974c8000f9ec9ad6edd1041e4b22458e0ec6c3",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/rs-samirul-islam.json",
+      "url": "places/mplads/rs-samirul-islam.json",
+      "records": 2,
+      "bytes": 8419,
+      "sha256": "b80a5cd15451dd9ce58140820ce5f0a9f2bab8a2b52825915f6e74c90356c7bb",
+      "updated": "2026-12-23"
+    },
+    {
+      "name": "mplads/rs-sukhendu-sekhar-ray.json",
+      "url": "places/mplads/rs-sukhendu-sekhar-ray.json",
+      "records": 2,
+      "bytes": 517,
+      "sha256": "f67fe3ab6e22f13a96aa5edb829031988835be14f123f837a9e849ba779139d5",
+      "updated": "2026-12-23"
+    },
+    {
       "name": "nirmalya.json",
       "url": "places/nirmalya.json",
       "records": 2,
@@ -661,6 +1117,14 @@
       "bytes": 1398,
       "sha256": "177acfd5a521dfbab31d76b4f5854a70e708285e428916ae55cce16f63485abe",
       "updated": "2026-12-22"
+    },
+    {
+      "name": "purulia_contractors.json",
+      "url": "places/purulia_contractors.json",
+      "records": 0,
+      "bytes": 251,
+      "sha256": "dd7b58a80c282513102cbb9617afedf83c85873669ca2d877c7e0917770bf5a0",
+      "updated": "2026-12-24"
     },
     {
       "name": "union_ministers.json",
@@ -754,8 +1218,8 @@
       "name": "wb_sector_officials.json",
       "url": "places/wb_sector_officials.json",
       "records": 23,
-      "bytes": 238161,
-      "sha256": "9b19f0b45e41b8a0af5dc80f924c338953596e1215aef38556873e4b8c90b52a",
+      "bytes": 249366,
+      "sha256": "777c707f58a916212674bfd42b296e15e1b63c469330b0b729ad1beb06628c77",
       "updated": "2026-12-24"
     },
     {
