@@ -1221,7 +1221,7 @@ const cityHubHref = slug => {
   if (_cityHubMap && _cityHubMap[slug]) return _cityHubMap[slug];
   return _CITY_HUB_FALLBACK[slug] || '';
 };
-getJson('places/index.json').then(idx => {
+fetch('places/index.json').then(r => r.ok ? r.json() : null).then(idx => {
   if (!idx?.hubs) return;
   const m = {};
   for (const h of idx.hubs){ if (h?.slug && h?.page) m[h.slug] = h.page; }
@@ -2362,7 +2362,7 @@ const addedIn = slug => wbAdded[slug] ||= (sb ? sb.rpc('kasa_officials', { p_dis
   return addedRows[slug];
 }, () => []) : Promise.resolve([]));
 const PANCHAYAT_ACT = 'https://prsindia.org/files/bills_acts/acts_states/west-bengal/1973/ActNo-41of1973-WB.pdf';
-const getJson = url => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+function getJson(url){ return fetch(url).then(r => r.ok ? r.json() : null).catch(() => null); }
 const inBbox = (b, [x, y]) => !b || (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]);
 
 async function areasAt(lat, lng){
