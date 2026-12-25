@@ -34,6 +34,7 @@
 
   const urlParams = new URLSearchParams(window.location.search);
   const CITY_FILTER = (urlParams.get('city') || '').trim();
+  const IS_NON_PURULIA_CITY = !!CITY_FILTER && !CITY_FILTER.toLowerCase().includes('purulia');
 
   const state = {
     items: [],
@@ -221,7 +222,11 @@
     const list = document.getElementById('dl-list');
     if (!kpis || !list) return;
 
-    const allMeta = state.items.map((item) => ({ item, meta: computeMeta(item) }));
+    const cityNeedle = CITY_FILTER.toLowerCase();
+    const scopedItems = IS_NON_PURULIA_CITY
+      ? state.items.filter((item) => `${item.title} ${item.area} ${item.category} ${item.status}`.toLowerCase().includes(cityNeedle))
+      : state.items;
+    const allMeta = scopedItems.map((item) => ({ item, meta: computeMeta(item) }));
     const openN = allMeta.filter((x) => !x.meta.fixed).length;
     const overdueN = allMeta.filter((x) => x.meta.isOverdue).length;
     const fixedN = allMeta.filter((x) => x.meta.fixed).length;
@@ -583,13 +588,23 @@
 
   async function init() {
     if (!buildShell()) return;
+    if (IS_NON_PURULIA_CITY) {
+      document.title = `${CITY_FILTER} — Public Demands & Queue — Parishkar`;
+      document.querySelectorAll('main .memo-head, main #kpiStrip, main .filter-section, main #demandsList, main .signoff').forEach((el) => {
+        el.hidden = true;
+        el.style.display = 'none';
+      });
+    }
     wireControls();
     const locals = readJson(STORE_LOCAL, []);
     state.items = Array.isArray(locals) ? locals.slice() : [];
     render();
 
     try {
-      const [live, shared] = await Promise.all([fetchLiveReports(), fetchSharedDemands()]);
+      const [live, shared] = await Promise.all([
+        IS_NON_PURULIA_CITY ? Promise.resolve([]) : fetchLiveReports(),
+        fetchSharedDemands(),
+      ]);
       state.items = state.items.concat(shared, live);
     } catch (_) {
       if (!state.items.length) state.error = 'Live reports could not be loaded right now. You can still add a local demand or suggestion above.';

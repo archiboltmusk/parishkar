@@ -37,6 +37,8 @@ test('demands page opens cleanly with ?city= filter in default light theme', asy
   await page.goto('demands.html?city=Manali');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('body')).not.toBeEmpty();
+  await expect(page.locator('main .memo-head')).toBeHidden();
+  await expect(page.locator('main #demandsList')).toBeHidden();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
   expect(overflow).toBe(true);
 });
