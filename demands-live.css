@@ -78,7 +78,7 @@
   padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid var(--line, rgba(20, 25, 35, 0.12));
-  background: color-mix(in srgb, var(--ink, #141923) 3%, transparent);
+  background: color-mix(in srgb, var(--text-primary, #0F172A) 3%, transparent);
 }
 .dl-kpi-val {
   font-size: 1.3rem;
@@ -222,7 +222,7 @@
   letter-spacing: 0.04em;
   padding: 2px 7px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--ink, #141923) 8%, transparent);
+  background: color-mix(in srgb, var(--text-primary, #0F172A) 8%, transparent);
 }
 .dl-badge-bad { background: rgba(185, 28, 28, 0.14); color: #b91c1c; }
 .dl-badge-good { background: rgba(15, 118, 110, 0.14); color: #0f766e; }
@@ -305,7 +305,7 @@
 [data-theme="dark"] .dl-sort {
   background: var(--surface, #161b22);
   border-color: rgba(255, 255, 255, 0.14);
-  color: var(--ink, #e6edf3);
+  color: #F8FAFC;
 }
 [data-theme="dark"] .dl-chip[aria-pressed="true"] {
   background: #e6edf3;

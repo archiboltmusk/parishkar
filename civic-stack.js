@@ -386,7 +386,7 @@
     const blkName = blk?.properties?.block || '';
     const pcNo = pc?.properties?.pc_no != null ? String(pc.properties.pc_no) : '';
     const pcName = pc?.properties?.pc_name || '';
-    const acNo = ac?.properties?.ac != null ? String(ac.properties.ac) : (villageProps?.ac ? String(villageProps.ac) : '');
+    const acNo = villageProps?.ac ? String(villageProps.ac) : (ac?.properties?.ac != null ? String(ac.properties.ac) : '');
 
     const mp = pcNo && DATA.leaders?.pc ? DATA.leaders.pc[pcNo] : null;
     const mla = acNo && DATA.leaders?.ac ? DATA.leaders.ac[acNo] : null;
