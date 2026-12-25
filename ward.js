@@ -457,5 +457,79 @@
     catch (e) { prompt('Copy this link:', url); }
   });
 
+
+  // --- Purulia Upgrades: Print Ward Sheet, Compare 2 Wards, Nearest OpenAQ PM2.5 ---
+  const printBtn = $('wd-print-btn');
+  if (printBtn) printBtn.addEventListener('click', () => window.print());
+
+  const cmpBtn = $('wd-compare-btn');
+  const cmpModal = $('wd-compare-modal');
+  const cmpClose = $('wd-compare-close');
+  const cmpA = $('wd-cmp-a');
+  const cmpB = $('wd-cmp-b');
+  const cmpBody = $('wd-cmp-body');
+  if (cmpBtn && cmpModal && cmpA && cmpB && cmpBody){
+    const fillCmp = () => {
+      const opts = Array.from({ length: 22 }, (_, i) => `<option value="${i + 1}">Ward ${i + 1}</option>`).join('');
+      cmpA.innerHTML = opts;
+      cmpB.innerHTML = opts;
+      cmpA.value = String((area && area.kind === 'ward' && area.id) ? area.id : 1);
+      cmpB.value = String(cmpA.value === '1' ? 2 : 1);
+    };
+    const renderCmp = () => {
+      const wa = Number(cmpA.value), wb = Number(cmpB.value);
+      const statsFor = n => {
+        const list = (typeof reports !== 'undefined' && Array.isArray(reports)) ? reports.filter(r => Number(r.ward) === n && !r.duplicate) : [];
+        const open = list.filter(r => r.status !== 'resolved').length;
+        const fixed = list.length - open;
+        const wMeta = (typeof wards !== 'undefined' && wards) ? (wards[n] || {}) : {};
+        return { name: wMeta.councillor_name || '—', total: list.length, open, fixed, pct: list.length ? Math.round((fixed / list.length) * 100) + '%' : '—' };
+      };
+      const a = statsFor(wa), b = statsFor(wb);
+      const row = (lbl, va, vb) => `<tr><td style="padding:.45rem .5rem;border-bottom:1px solid var(--border);color:var(--text-md);font-size:.82rem;">${lbl}</td><td style="padding:.45rem .5rem;border-bottom:1px solid var(--border);font-weight:700;text-align:right;">${esc(va)}</td><td style="padding:.45rem .5rem;border-bottom:1px solid var(--border);font-weight:700;text-align:right;">${esc(vb)}</td></tr>`;
+      cmpBody.innerHTML = `<table style="width:100%;border-collapse:collapse;">
+        <thead><tr><th style="text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--border);font-size:.78rem;">Metric</th><th style="text-align:right;padding:.4rem .5rem;border-bottom:1px solid var(--border);font-size:.78rem;">Ward ${wa}</th><th style="text-align:right;padding:.4rem .5rem;border-bottom:1px solid var(--border);font-size:.78rem;">Ward ${wb}</th></tr></thead>
+        <tbody>
+          ${row('Councillor', a.name, b.name)}
+          ${row('Total reports', a.total, b.total)}
+          ${row('Unresolved', a.open, b.open)}
+          ${row('Fixed', a.fixed, b.fixed)}
+          ${row('Fix rate', a.pct, b.pct)}
+        </tbody>
+      </table>`;
+    };
+    cmpBtn.addEventListener('click', () => { fillCmp(); renderCmp(); cmpModal.hidden = false; });
+    cmpClose?.addEventListener('click', () => { cmpModal.hidden = true; });
+    cmpModal.addEventListener('click', e => { if (e.target === cmpModal) cmpModal.hidden = true; });
+    cmpA.addEventListener('change', renderCmp);
+    cmpB.addEventListener('change', renderCmp);
+  }
+
+  const aqStrip = $('wd-aq-strip');
+  if (aqStrip){
+    const hav = (lat1, lng1, lat2, lng2) => {
+      const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLng = (lng2 - lng1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    };
+    fetch('places/air/openaq.json').then(r => r.ok ? r.json() : null).then(aq => {
+      const valid = (aq?.districts || []).filter(d => typeof d?.pm25?.value === 'number' && isFinite(d.pm25.value) && d?.station?.lat != null && d?.station?.lng != null);
+      if (!valid.length) return;
+      let best = null, bestKm = Infinity;
+      for (const d of valid){
+        const km = hav(23.3321, 86.3655, d.station.lat, d.station.lng);
+        if (km < bestKm){ bestKm = km; best = d; }
+      }
+      if (!best) return;
+      const pm = best.pm25.value;
+      const unit = best.pm25.unit || 'µg/m³';
+      const who = Number(aq?.who_pm25_24h) || 15;
+      const ratio = (pm / who).toFixed(1);
+      set('wd-aq-val', `PM2.5: ${pm.toFixed(1)} ${unit}`);
+      set('wd-aq-meta', `· ${best.station.name || best.district} (${Math.round(bestKm)} km from Purulia) · ${ratio}× WHO 24h guideline`);
+      aqStrip.hidden = false;
+    }).catch(() => {});
+  }
+
   render();
 })();

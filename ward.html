@@ -175,13 +175,41 @@
     <div class="an-meta"><span id="an-updated">Loading…</span> · <a href="methodology.html">How it works</a></div>
   </div>
 
+  <div class="wd-scope-bar" aria-label="Purulia urban and rural switcher" style="display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem;align-items:center;">
+    <a href="ward.html" style="padding:.36rem .8rem;border-radius:999px;border:1px solid var(--pk-border,var(--border2));font-size:.82rem;font-weight:600;text-decoration:none;color:var(--pk-text,var(--text-hi));background:var(--pk-surface,transparent);">Purulia Town · 22 Wards</a>
+    <a href="municipality.html" style="padding:.36rem .8rem;border-radius:999px;border:1px solid var(--pk-border,var(--border2));font-size:.82rem;font-weight:600;text-decoration:none;color:var(--pk-text,var(--text-hi));background:var(--pk-surface,transparent);">Municipality &amp; Finances</a>
+    <a href="kasa.html#11/23.33/86.37" target="_top" style="padding:.36rem .8rem;border-radius:999px;border:1px solid var(--pk-border,var(--border2));font-size:.82rem;font-weight:600;text-decoration:none;color:var(--pk-text,var(--text-hi));background:var(--pk-surface,transparent);">2 Towns · Jhalda &amp; Raghunathpur</a>
+    <a href="kasa.html#12.5/23.33/86.37" target="_top" style="padding:.36rem .8rem;border-radius:999px;border:1px solid var(--pk-border,var(--border2));font-size:.82rem;font-weight:600;text-decoration:none;color:var(--pk-text,var(--text-hi));background:var(--pk-surface,transparent);">20 Blocks · 170 GPs · 2,638 Villages</a>
+  </div>
+
+  <div id="wd-aq-strip" hidden style="margin-bottom:1.1rem;padding:.75rem 1rem;border:1px solid var(--pk-border,var(--border));border-radius:12px;background:var(--pk-surface,rgba(var(--cream-rgb),.02));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;font-size:.86rem;">
+    <div><strong id="wd-aq-val" style="font-family:var(--mono);">—</strong> <span id="wd-aq-meta" style="color:var(--text-md);">Loading nearest OpenAQ station…</span></div>
+    <span style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-lo);">Nearest active monitor</span>
+  </div>
+
   <div class="wd-controls">
     <select id="wd-area" aria-label="Ward or block"></select>
     <a class="wd-report" id="wd-report" href="kasa.html?report=new" target="_top"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> Report a problem here</a>
     <a href="case.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Track Case</a>
     <a href="escalate.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Escalate overdue</a>
     <button type="button" id="wd-letter-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></svg> Write to EO / DM</button>
+    <button type="button" id="wd-compare-btn">Compare 2 Wards</button>
+    <button type="button" id="wd-print-btn">Print Ward Sheet</button>
     <button type="button" id="wd-share" data-t="w7">Share this page</button>
+  </div>
+
+  <div id="wd-compare-modal" hidden role="dialog" aria-modal="true" aria-label="Compare two Purulia wards" style="position:fixed;inset:0;z-index:1200;background:rgba(15,23,42,.58);display:grid;place-items:center;padding:1rem;">
+    <div style="width:min(640px,100%);background:var(--pk-surface,#fff);color:var(--pk-text,#0f172a);border:1px solid var(--pk-border,var(--border2));border-radius:16px;padding:1.3rem 1.4rem;box-shadow:0 20px 50px rgba(0,0,0,.25);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem;">
+        <h2 style="font-family:var(--serif);font-size:1.35rem;margin:0;">Compare 2 Purulia Wards</h2>
+        <button type="button" id="wd-compare-close" aria-label="Close" style="border:1px solid var(--pk-border,var(--border2));background:transparent;color:inherit;border-radius:999px;padding:.3rem .75rem;cursor:pointer;font-weight:700;">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem;">
+        <select id="wd-cmp-a" aria-label="First ward" style="padding:.5rem .7rem;border-radius:10px;border:1px solid var(--pk-border,var(--border2));background:var(--pk-bg-strong,var(--pk-surface-alt));color:inherit;font:inherit;"></select>
+        <select id="wd-cmp-b" aria-label="Second ward" style="padding:.5rem .7rem;border-radius:10px;border:1px solid var(--pk-border,var(--border2));background:var(--pk-bg-strong,var(--pk-surface-alt));color:inherit;font:inherit;"></select>
+      </div>
+      <div id="wd-cmp-body" style="overflow-x:auto;"></div>
+    </div>
   </div>
 
   <section class="wd-letter-box" id="wd-letter-box" hidden aria-label="Ready escalation letter">

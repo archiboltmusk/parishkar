@@ -1928,6 +1928,7 @@ async function addDistrictLayers(){
    Covers 23 districts / 346 blocks / 39,146 villages; downloads nothing until zoom >= 12.2 inside WB,
    then loads only intersecting blocks (~84 KB avg each) via the 31 KB master index. */
 let _wbvIndexPromise = null, _wbvLoaded = new Set(), _wbvFeatures = [], _wbvSourceAdded = false;
+let _pvSearchData = null, _pvSearchLoading = false;
 const _wbvLoadBlock = (id, file) => {
   if (_wbvLoaded.has(id)) return;
   _wbvLoaded.add(id);
@@ -9366,6 +9367,13 @@ init();
       <div class="k-pl-list">${shownTowns.map(it => rowHtml(it, cur === it.key)).join('')}</div>
       ${!q && towns.length > shownTowns.length ? `<div class="k-pl-more-note">Type above to search all ${towns.length} municipalities</div>` : ''}`
       : (q && !filtPinned.length ? '<div class="k-pl-more-note">No matching towns found.</div>' : '')}
+    ${q && q.length >= 2 && _pvSearchData ? (() => {
+      const ql = q.toLowerCase();
+      const hits = _pvSearchData.filter(v => v[0].toLowerCase().includes(ql) || v[1].toLowerCase().includes(ql)).slice(0, 8);
+      if (!hits.length) return '';
+      return `<div class="k-pl-sec">Purulia villages (${hits.length}${hits.length === 8 ? '+' : ''})</div>
+        <div class="k-pl-list">${hits.map(v => `<button type="button" class="k-pl-row" data-pl-key="purulia" data-pl-lat="${v[3]}" data-pl-lng="${v[4]}" data-pl-zoom="13.4"><span class="k-pl-txt"><b>${esc(v[0])}</b><small>${esc([v[1] ? v[1] + ' GP' : '', v[2] ? v[2] + ' Block' : ''].filter(Boolean).join(' · '))}</small></span></button>`).join('')}</div>`;
+    })() : ''}
     <div class="k-pl-div"></div>
     <a class="k-pl-add k-pl-hub" href="kolkata.html">
       <b>Open Parishkar — Kolkata →</b>
@@ -9405,6 +9413,15 @@ init();
         closeSide();
       });
     });
+    if (!_pvSearchData && !_pvSearchLoading){
+      _pvSearchLoading = true;
+      getJson('places/villages/purulia/search.json').then(d => {
+        _pvSearchData = Array.isArray(d) ? d : [];
+        if (activeMode === 'places' && (document.getElementById('k-pl-search')?.value || '').trim().length >= 2){
+          renderPlaces(document.getElementById('k-pl-search').value);
+        }
+      }).catch(() => {}).finally(() => { _pvSearchLoading = false; });
+    }
     if (!townsGeo && typeof loadTowns === 'function'){
       loadTowns().then(() => { if (activeMode === 'places') renderPlaces(document.getElementById('k-pl-search')?.value || ''); }).catch(() => {});
     }

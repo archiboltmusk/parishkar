@@ -7,20 +7,44 @@
   "ac_slug": "purulia",
   "pc_slug": "purulia",
   "mla_file": "places/mla/west-bengal.json",
-  "center": [23.3321, 86.3655],
+  "center": [
+    23.3321,
+    86.3655
+  ],
   "zoom": 13,
-  "languages": ["en", "bn"],
+  "languages": [
+    "en",
+    "bn",
+    "hi"
+  ],
   "boundaries": {
     "wards": "purulia_wards.geojson",
     "blocks": "purulia_blocks.geojson",
-    "towns": "purulia_towns.geojson"
+    "towns": "purulia_towns.geojson",
+    "gps": "purulia_gps.geojson",
+    "villages": "places/villages/index.json"
   },
   "routing": {
-    "garbage": { "primary_body": "Purulia Municipality (Sanitation)", "escalation_body": "District Magistrate, Purulia" },
-    "drain": { "primary_body": "Purulia Municipality (Engineering)", "escalation_body": "PHE / District Magistrate, Purulia" },
-    "road": { "primary_body": "Purulia Municipality / PWD Roads", "escalation_body": "District Magistrate, Purulia" },
-    "water": { "primary_body": "PHE Purulia", "escalation_body": "District Magistrate, Purulia" },
-    "streetlight": { "primary_body": "Purulia Municipality (Electrical)", "escalation_body": "WBSEDCL / District Magistrate" }
+    "garbage": {
+      "primary_body": "Purulia Municipality (Sanitation)",
+      "escalation_body": "District Magistrate, Purulia"
+    },
+    "drain": {
+      "primary_body": "Purulia Municipality (Engineering)",
+      "escalation_body": "PHE / District Magistrate, Purulia"
+    },
+    "road": {
+      "primary_body": "Purulia Municipality / PWD Roads",
+      "escalation_body": "District Magistrate, Purulia"
+    },
+    "water": {
+      "primary_body": "PHE Purulia",
+      "escalation_body": "District Magistrate, Purulia"
+    },
+    "streetlight": {
+      "primary_body": "Purulia Municipality (Electrical)",
+      "escalation_body": "WBSEDCL / District Magistrate"
+    }
   },
   "sla_days": {
     "garbage": 2,
@@ -30,8 +54,30 @@
     "streetlight": 5
   },
   "seasonal_anchors": [
-    { "id": "monsoon-drainage", "label": "Monsoon Drainage Audit", "months": [6, 7, 8, 9] },
-    { "id": "puja-sanitation", "label": "Swachh Pandal & Waste Check", "months": [10] },
-    { "id": "pre-winter-water", "label": "Pre-Winter Water Supply Audit", "months": [11, 12] }
+    {
+      "id": "monsoon-drainage",
+      "label": "Monsoon Drainage Audit",
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "puja-sanitation",
+      "label": "Swachh Pandal & Waste Check",
+      "months": [
+        10
+      ]
+    },
+    {
+      "id": "pre-winter-water",
+      "label": "Pre-Winter Water Supply Audit",
+      "months": [
+        11,
+        12
+      ]
+    }
   ]
 }
