@@ -59,7 +59,7 @@ assert.ok(html.includes('id="kl-my-ward"'), 'Missing My Saved Ward banner in kol
 assert.ok(js.includes('function findMyWard('), 'Missing GPS findMyWard helper in kolkata.js');
 assert.ok(js.includes('function copyWhatsAppSummary('), 'Missing WhatsApp summary helper in kolkata.js');
 assert.ok(css.includes('html[data-theme="dark"] #kl-map'), 'Missing dark-mode basemap filter in kolkata.css');
-assert.ok(kasaJs.includes('Open Kolkata Hub →'), 'kasa.js non-home leaderboard should link to kolkata.html');
+assert.ok(kasaJs.includes('cityHubHref(curSlug)') && kasaJs.includes("kolkata: 'kolkata.html'"), 'kasa.js non-home leaderboard should link to kolkata.html via cityHubHref');
 
 
 assert.ok(html.includes('id="sec-br-compare"'), 'Missing Borough comparison table in kolkata.html');
