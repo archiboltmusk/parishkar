@@ -14,6 +14,7 @@
 
   // Blocks: {c: 'p' | 'h' | 'item' | 'sub', t: text}. 'item' = numbered particular, 'sub' = indented line.
   var activeHealthCtx = null;
+  var activeIssueCtx = null;
 
   function blocks(input) {
     var f = {};
@@ -62,6 +63,7 @@
       { c: 'p', t: '4. Citizenship: Indian' },
       { c: 'p', t: 'Subject: Seeking information under Section 6(1) of the Right to Information Act, 2005 regarding MPLADS, MLALADS or BEUP development funds, project completion records, and DISHA committee minutes.' },
       { c: 'p', t: 'Period to which information relates: from ' + from + ' to date.' },
+      activeIssueCtx ? { c: 'p', t: 'Specific issue reference: ' + activeIssueCtx } : null,
       { c: 'h', t: 'Particulars of information sought:' },
       { c: 'h', t: 'Part A: Development fund sanctions and execution' },
       { c: 'item', t: '1. Certified copies of the comprehensive master list of all project recommendations submitted by the MP of ' + ls + ' under MPLADS, and the MLA of ' + ac + ' under MLALADS or BEUP scheme, from ' + from + ' to date.' },
@@ -87,7 +89,7 @@
       { c: 'p', t: 'Place: ' + blank(f.place) + '    Date: ' + fmtDate(f.date) },
       { c: 'p', t: '(Signature of Applicant)' },
       { c: 'p', t: blank(f.name) }
-    ];
+    ].filter(Boolean);
   }
 
   var api = { blocks: blocks, FIELDS: FIELDS };
@@ -107,6 +109,7 @@
   function render() {
     out.textContent = '';
     blocks(read()).forEach(function (b) {
+      if (!b) return;
       var el = document.createElement(b.c === 'h' ? 'h3' : 'p');
       el.className = 'rl-' + b.c;
       el.textContent = b.t;
@@ -121,6 +124,46 @@
       var el = form.elements[k];
       if (v && el && !el.value) el.value = v;
     });
+    // Map Parishkar cross-page query params (kasa.html, city.html, demands.html)
+    var qPc = qs.get('pc');
+    if (qPc && form.elements.ls && !form.elements.ls.value) form.elements.ls.value = qPc.slice(0, 80);
+
+    var qCity = (qs.get('city') || '').trim();
+    var qWard = (qs.get('ward') || '').trim();
+    var qArea = (qs.get('area') || '').trim();
+    var qBlock = (qs.get('block') || '').trim();
+    var qVillage = (qs.get('village') || '').trim();
+    var qTopic = (qs.get('topic') || '').trim();
+    var qOverdue = (qs.get('days_overdue') || '').trim();
+    var qCase = (qs.get('case') || '').trim();
+    var qLat = (qs.get('lat') || '').trim();
+    var qLng = (qs.get('lng') || '').trim();
+
+    var locParts = [];
+    if (qVillage) locParts.push(qVillage);
+    if (qWard) locParts.push('Ward ' + qWard);
+    if (qArea && qArea !== qVillage) locParts.push(qArea);
+    if (qBlock) locParts.push(qBlock + ' Block');
+    if (qCity) locParts.push(qCity);
+    if (locParts.length && form.elements.place && !form.elements.place.value) {
+      form.elements.place.value = locParts.join(', ').slice(0, 80);
+    }
+
+    var issueParts = [];
+    if (qTopic) issueParts.push('Category: ' + qTopic);
+    if (locParts.length) issueParts.push('Location: ' + locParts.join(', '));
+    if (qOverdue) issueParts.push(qOverdue + ' days overdue');
+    if (qCase) issueParts.push('Case ID: ' + qCase);
+    if (qLat && qLng) issueParts.push('GPS: ' + qLat + ', ' + qLng);
+    if (issueParts.length) {
+      activeIssueCtx = issueParts.join(' | ');
+      var ib = document.getElementById('rl-handoff-banner');
+      var it = document.getElementById('rl-handoff-text');
+      if (ib && it) {
+        it.textContent = 'Pre-filled from your selected place/issue — ' + issueParts.join(' · ') + '. Review all fields before printing.';
+        ib.hidden = false;
+      }
+    }
   }
 
   /* One-shot sessionStorage handoff from health-check.html (keeps context out of URL history) */
