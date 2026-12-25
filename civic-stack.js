@@ -1,5 +1,6 @@
 /* Parishkar Civic Stack: top-to-ground map inspector, layer toggle chips, live breadcrumb bar
-   and clickable Lok Sabha MP + MPLADS cards. Zero dependencies, lazy-loads only verified repo data. */
+   and clickable Lok Sabha MP + MPLADS cards. Zero dependencies, lazy-loads only on idle/interaction
+   with bbox-accelerated point-in-polygon lookups. */
 (function () {
   'use strict';
 
@@ -12,7 +13,8 @@
     parliament: null,
     assembly: null,
   };
-  let dataPromise = null;
+  let basePromise = null;
+  let detailPromise = null;
 
   const esc = (s) => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -20,27 +22,69 @@
 
   const getJson = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
-  function loadAllData() {
-    if (dataPromise) return dataPromise;
-    dataPromise = Promise.all([
-      getJson('places/wb_leaders.json'),
-      getJson('places/wb_mplads.json'),
-      getJson('places/air/openaq.json'),
+  function geomBounds(geom) {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    const walk = (arr) => {
+      if (!Array.isArray(arr)) return;
+      if (typeof arr[0] === 'number' && typeof arr[1] === 'number') {
+        if (arr[0] < minX) minX = arr[0];
+        if (arr[0] > maxX) maxX = arr[0];
+        if (arr[1] < minY) minY = arr[1];
+        if (arr[1] > maxY) maxY = arr[1];
+        return;
+      }
+      for (let i = 0; i < arr.length; i++) walk(arr[i]);
+    };
+    if (geom && geom.coordinates) walk(geom.coordinates);
+    if (!isFinite(minX)) return null;
+    return [minX, minY, maxX, maxY];
+  }
+
+  function indexBboxes(fc) {
+    if (!fc || !Array.isArray(fc.features)) return fc;
+    for (let i = 0; i < fc.features.length; i++) {
+      const f = fc.features[i];
+      if (!f._bbox) f._bbox = geomBounds(f.geometry);
+    }
+    return fc;
+  }
+
+  // Lightweight set for the idle breadcrumb bar (~1.0 MB cached by sw/browser).
+  function loadBaseData() {
+    if (basePromise) return basePromise;
+    basePromise = Promise.all([
       getJson('places/wb_districts.geojson'),
       getJson('places/wb_blocks.geojson'),
       getJson('places/wb_parliament.geojson'),
+    ]).then(([districts, blocks, parliament]) => {
+      DATA.districts = indexBboxes(districts);
+      DATA.blocks = indexBboxes(blocks);
+      DATA.parliament = indexBboxes(parliament);
+      return DATA;
+    });
+    return basePromise;
+  }
+
+  // Heavy details (including 837 KB assembly GeoJSON) load ONLY on click or AC chip toggle.
+  function loadDetailData() {
+    if (detailPromise) return detailPromise;
+    detailPromise = Promise.all([
+      getJson('places/wb_leaders.json'),
+      getJson('places/wb_mplads.json'),
+      getJson('places/air/openaq.json'),
       getJson('places/wb_assembly.geojson'),
-    ]).then(([leaders, mplads, openaq, districts, blocks, parliament, assembly]) => {
+    ]).then(([leaders, mplads, openaq, assembly]) => {
       DATA.leaders = leaders;
       DATA.mplads = mplads;
       DATA.openaq = openaq;
-      DATA.districts = districts;
-      DATA.blocks = blocks;
-      DATA.parliament = parliament;
-      DATA.assembly = assembly;
+      DATA.assembly = indexBboxes(assembly);
       return DATA;
     });
-    return dataPromise;
+    return detailPromise;
+  }
+
+  function loadAllData() {
+    return Promise.all([loadBaseData(), loadDetailData()]).then(() => DATA);
   }
 
   function pointInRing(lng, lat, ring) {
@@ -78,27 +122,11 @@
     if (!fc || !Array.isArray(fc.features)) return null;
     for (let i = 0; i < fc.features.length; i++) {
       const f = fc.features[i];
+      const b = f._bbox;
+      if (b && (lng < b[0] || lng > b[2] || lat < b[1] || lat > b[3])) continue;
       if (pointInGeom(lng, lat, f.geometry)) return f;
     }
     return null;
-  }
-
-  function geomBounds(geom) {
-    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-    const walk = (arr) => {
-      if (!Array.isArray(arr)) return;
-      if (typeof arr[0] === 'number' && typeof arr[1] === 'number') {
-        if (arr[0] < minX) minX = arr[0];
-        if (arr[0] > maxX) maxX = arr[0];
-        if (arr[1] < minY) minY = arr[1];
-        if (arr[1] > maxY) maxY = arr[1];
-        return;
-      }
-      for (let i = 0; i < arr.length; i++) walk(arr[i]);
-    };
-    if (geom && geom.coordinates) walk(geom.coordinates);
-    if (!isFinite(minX)) return null;
-    return [[minX, minY], [maxX, maxY]];
   }
 
   function fmtInrCrore(v) {
@@ -116,8 +144,7 @@
   }
 
   function ensureAcLayer(map) {
-    if (map.getSource('cs-ac')) return;
-    if (!DATA.assembly) return;
+    if (map.getSource('cs-ac') || !DATA.assembly) return;
     map.addSource('cs-ac', { type: 'geojson', data: DATA.assembly });
     map.addLayer({
       id: 'cs-ac-line',
@@ -149,10 +176,7 @@
     ensureHighlightLayer(map);
     const src = map.getSource('cs-pc-highlight');
     if (!src) return;
-    src.setData({
-      type: 'FeatureCollection',
-      features: feature ? [feature] : [],
-    });
+    src.setData({ type: 'FeatureCollection', features: feature ? [feature] : [] });
   }
 
   function setLayerVisible(map, ids, on, wideZoom) {
@@ -231,7 +255,7 @@
     )).join('');
 
     crumb.querySelectorAll('.cs-crumb-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const p = parts[Number(btn.dataset.idx)];
         if (!p) return;
         if (p.action === 'india') {
@@ -239,9 +263,12 @@
         } else if (p.action === 'wb') {
           map.easeTo({ center: [87.85, 24.3], zoom: 6.3 });
         } else if (p.feature) {
-          const b = geomBounds(p.feature.geometry);
-          if (b) map.fitBounds(b, { padding: 48, maxZoom: p.action === 'blk' ? 12.6 : 10 });
-          if (p.action === 'pc') showCivicCard(map, c.lng, c.lat, null, p.feature);
+          const b = p.feature._bbox || geomBounds(p.feature.geometry);
+          if (b) map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 48, maxZoom: p.action === 'blk' ? 12.6 : 10 });
+          if (p.action === 'pc') {
+            await loadAllData();
+            showCivicCard(map, c.lng, c.lat, null, p.feature);
+          }
         }
       });
     });
@@ -266,8 +293,7 @@
     const mplads = pcNo && DATA.mplads?.pc ? DATA.mplads.pc[pcNo] : null;
     const aq = distSlug ? findDistrictAq(distSlug) : null;
 
-    if (pc) highlightFeature(map, pc);
-    else highlightFeature(map, null);
+    highlightFeature(map, pc || null);
 
     const rows = [];
 
@@ -339,7 +365,7 @@
         `<div class="cs-row">` +
         `<div class="cs-row-label">Coverage</div>` +
         `<div class="cs-row-val">Outside West Bengal boundary polygons</div>` +
-        `<div class="cs-row-sub">Tap the Cities directory for All-India states &amp; UTs.</div>` +
+        `<div class="cs-row-sub">Tap <a href="city.html">3,289 City Ward Hubs</a> for All-India cities.</div>` +
         `</div>`
       );
     }
@@ -355,7 +381,7 @@
 
     const hubHref = distSlug === 'kolkata'
       ? 'kolkata.html'
-      : (distSlug === 'purulia' ? 'ward.html' : (dist ? 'districts.html' : 'cities.html'));
+      : (distSlug === 'purulia' ? 'ward.html' : (dist ? 'districts.html' : 'city.html'));
 
     card.innerHTML = [
       '<div class="cs-card-head">',
@@ -400,13 +426,13 @@
       btn.addEventListener('click', async () => {
         const key = btn.dataset.layer;
         if (!key) return;
-        await loadAllData();
         state[key] = !state[key];
         btn.setAttribute('aria-pressed', state[key] ? 'true' : 'false');
 
         if (key === 'ls') {
           setLayerVisible(map, ['wb-parliament-line', 'wb-parliament-label'], state.ls, true);
         } else if (key === 'ac') {
+          if (state.ac) await loadDetailData();
           ensureAcLayer(map);
           setLayerVisible(map, ['cs-ac-line'], state.ac, true);
         } else if (key === 'dist') {
@@ -414,13 +440,19 @@
         } else if (key === 'block') {
           setLayerVisible(map, ['wb-blocks-line', 'wb-blocks-label'], state.block, true);
         } else if (key === 'vil') {
-          if (state.vil && map.getZoom() < 12.2) {
-            map.easeTo({ zoom: 12.4 });
-          }
+          if (state.vil && map.getZoom() < 12.2) map.easeTo({ zoom: 12.4 });
           setLayerVisible(map, ['wb-villages-fill', 'wb-villages-line', 'wb-villages-label'], state.vil, false);
         }
       });
     });
+  }
+
+  function scheduleIdle(fn) {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(fn, { timeout: 2500 });
+    } else {
+      setTimeout(fn, 1500);
+    }
   }
 
   function attach(map) {
@@ -430,8 +462,9 @@
     const bar = buildBar(map);
     if (bar) wireChips(bar, map);
 
-    loadAllData().then(() => {
-      renderBreadcrumb(bar, map);
+    // Defer boundary fetch until idle so initial map paint stays fast.
+    scheduleIdle(() => {
+      loadBaseData().then(() => renderBreadcrumb(bar, map));
     });
 
     map.on('moveend', () => {
@@ -454,7 +487,6 @@
       }
 
       await loadAllData();
-      // If user clicked directly on a rendered LS line while LS chip is on, emphasize LS card.
       const lsHits = map.getLayer('wb-parliament-line')
         ? map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ['wb-parliament-line'] })
         : [];

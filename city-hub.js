@@ -89,7 +89,11 @@
       results.hidden = false;
     }
 
-    input.addEventListener('input', run);
+    let t = null;
+    input.addEventListener('input', () => {
+      clearTimeout(t);
+      t = setTimeout(run, 80);
+    });
   }
 
   function rtiHref(town, wardNo, wardName) {
@@ -210,7 +214,11 @@
 
     renderRows('');
     if (wardSearch) {
-      wardSearch.addEventListener('input', () => renderRows(wardSearch.value));
+      let wt = null;
+      wardSearch.addEventListener('input', () => {
+        clearTimeout(wt);
+        wt = setTimeout(() => renderRows(wardSearch.value), 80);
+      });
     }
 
     waitForMapLibre(0).then((ml) => {
