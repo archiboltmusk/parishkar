@@ -253,6 +253,9 @@
             : `<span class="dl-badge dl-badge-amber">Due in ${Math.max(1, Math.ceil(meta.slaDays - meta.ageDays))}d</span>`));
       const voted = !!state.votes[item.id];
       const mapLink = !item.local ? `<a href="kasa.html?report=${encodeURIComponent(item.id)}">View on Map</a>` : '';
+      const qTarget = meta.votes < 25 ? 25 : (meta.votes < 100 ? 100 : 500);
+      const qPct = Math.min(100, Math.round((meta.votes / qTarget) * 100));
+      const waText = encodeURIComponent(`${item.title} (${item.area}) — ${meta.votes}/${qTarget} local backers on Parishkar. Back this demand: https://archiboltmusk.github.io/parishkar/demands.html`);
       return [
         `<article class="${cls}">`,
         '  <div>',
@@ -264,10 +267,16 @@
         '    </div>',
         `    <h3 class="dl-card-title">${esc(item.title)}</h3>`,
         `    <div class="dl-card-meta">${esc(item.area)} · ${Math.floor(meta.ageDays)}d old · Status: ${esc(item.status)}</div>`,
+        `    <div class="dl-quorum" aria-label="Quorum progress: ${meta.votes} of ${qTarget} backers">`,
+        `      <div class="dl-quorum-bar"><span style="width:${qPct}%"></span></div>`,
+        `      <span class="dl-quorum-label">${meta.votes}/${qTarget} backers for formal sheet</span>`,
+        '    </div>',
         '    <div class="dl-card-actions">',
         `      ${mapLink}`,
         `      <a href="${esc(rtiUrl(item, meta))}">Draft RTI</a>`,
         '      <a href="escalate.html">Escalate</a>',
+        `      <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">WhatsApp</a>`,
+        `      <button type="button" class="dl-print-btn" data-print-demand="${esc(item.id)}">Print Sheet</button>`,
         '    </div>',
         '  </div>',
         `  <button type="button" class="dl-vote" data-vote="${esc(item.id)}" aria-pressed="${voted ? 'true' : 'false'}">`,
@@ -284,6 +293,29 @@
         else state.votes[id] = 1;
         writeJson(STORE_VOTES, state.votes);
         render();
+      });
+    });
+
+    list.querySelectorAll('[data-print-demand]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.printDemand;
+        const found = rows.find((x) => x.item.id === id);
+        if (!found) return;
+        const { item, meta } = found;
+        const html = [
+          '<!doctype html><html><head><meta charset="utf-8"><title>Demand Sheet</title>',
+          '<style>body{font-family:system-ui,sans-serif;max-width:680px;margin:32px auto;padding:0 20px;color:#0F172A;line-height:1.5;}h1{font-size:20px;margin:0 0 8px;}p{margin:6px 0;}.box{border:1px solid #CBD5E1;border-radius:8px;padding:14px;margin:14px 0;}.sig{margin-top:28px;border-top:1px dashed #94A3B8;padding-top:12px;font-size:13px;}@media print{.tip{display:none;}}</style></head><body>',
+          '<h1>Parishkar — Public Civic Demand Sheet</h1>',
+          `<div class="box"><p><strong>Issue:</strong> ${esc(item.title)}</p><p><strong>Area:</strong> ${esc(item.area)}</p><p><strong>Category:</strong> ${esc(item.category)} · <strong>Status:</strong> ${esc(item.status)}</p><p><strong>Days Open:</strong> ${Math.floor(meta.ageDays)} · <strong>Public Backers:</strong> ${meta.votes}</p></div>`,
+          '<p><strong>Requested Action:</strong> Please inspect the location, publish the responsible department/officer and sanction timeline, and confirm completion with dated on-spot photo proof.</p>',
+          `<p><strong>Date Printed:</strong> ${new Date().toISOString().slice(0, 10)}</p>`,
+          '<div class="sig">Submitted to: Office of Councillor / Pradhan / BDO / Municipal Commissioner / MLA<br>Copy retained for RTI / CPGRAMS escalation if unanswered.</div>',
+          '<p class="tip" style="margin-top:20px;font-size:13px;color:#475569;">Use Ctrl+P / Cmd+P (or browser menu → Print) to print or save as PDF.</p>',
+          '</body></html>',
+        ].join('');
+        const blobUrl = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+        window.open(blobUrl, '_blank', 'noopener');
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
       });
     });
   }

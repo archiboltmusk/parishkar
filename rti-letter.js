@@ -106,9 +106,44 @@
     return o;
   }
 
+  var letterMode = 'rti';
+  var appealFieldsEl = document.getElementById('rl-appeal-fields');
+  var origRefEl = document.getElementById('rl-orig-ref');
+  var origDateEl = document.getElementById('rl-orig-date');
+  var modeRtiBtn = document.getElementById('rl-mode-rti');
+  var modeAppealBtn = document.getElementById('rl-mode-appeal');
+
+  function appealBlocks(input) {
+    var d = v(input.district);
+    var st = v(input.state);
+    var ls = v(input.ls);
+    var ac = v(input.ac);
+    var pl = v(input.place);
+    var dt = input.date || '___________';
+    var origRef = origRefEl && origRefEl.value.trim() ? origRefEl.value.trim() : '[diary/reference no.]';
+    var origDt = origDateEl && origDateEl.value ? origDateEl.value : '[date filed]';
+    var applicant = [v(input.name), v(input.address), input.pin ? 'PIN ' + input.pin : '', input.mobile ? 'Mobile: ' + input.mobile : '', input.email ? 'Email: ' + input.email : ''].filter(Boolean).join(', ');
+    var where = [pl, ac ? 'AC: ' + ac : '', ls ? 'PC: ' + ls : '', d, st].filter(Boolean).join(', ');
+    return [
+      { c: 'h', t: 'FIRST APPEAL UNDER SECTION 19(1) OF THE RIGHT TO INFORMATION ACT, 2005' },
+      { c: 'p', t: 'To,\nThe First Appellate Authority (FAA),\nOffice of the District Magistrate / Municipal Commissioner / Competent Authority,\n' + (where || '[District / State]') },
+      { c: 'p', t: 'Date: ' + dt + '   |   Place: ' + (pl || d || '___________') },
+      { c: 'h', t: 'Subject: First Appeal for non-receipt of reply within 30 days under s.7(1)' },
+      { c: 'p', t: 'Appellant: ' + (applicant || '[Your name, address, mobile]') },
+      { c: 'p', t: 'Original RTI Application Ref.: ' + origRef + ' dated ' + origDt + '.' },
+      activeIssueCtx ? { c: 'p', t: 'Related Civic Issue / Context: ' + activeIssueCtx } : null,
+      { c: 'p', t: 'Sir / Madam,\n1. I submitted the above RTI application under Section 6(1) of the RTI Act, 2005 on ' + origDt + ' seeking public information concerning ' + (where || 'my area') + '.' },
+      { c: 'p', t: '2. More than 30 days have elapsed since submission and no complete reply has been provided by the Public Information Officer (PIO) within the statutory period under Section 7(1).' },
+      { c: 'p', t: '3. Prayer: I request that the PIO be directed to furnish the complete requested information free of charge under Section 7(6), and that the delay be noted on record.' },
+      { c: 'p', t: '4. No fee is payable for a First Appeal under the Central RTI Rules, 2012 (verify your state rules if filing with a state authority). Copies of the original RTI application and postal/acknowledgement receipt are attached.' },
+      { c: 'p', t: 'Signature of Appellant: ______________________\nName: ' + (v(input.name) || '______________________') }
+    ].filter(Boolean);
+  }
+
   function render() {
     out.textContent = '';
-    blocks(read()).forEach(function (b) {
+    var list = letterMode === 'appeal' ? appealBlocks(read()) : blocks(read());
+    list.forEach(function (b) {
       if (!b) return;
       var el = document.createElement(b.c === 'h' ? 'h3' : 'p');
       el.className = 'rl-' + b.c;
@@ -116,6 +151,27 @@
       out.appendChild(el);
     });
   }
+
+  function setMode(next) {
+    letterMode = next === 'appeal' ? 'appeal' : 'rti';
+    if (appealFieldsEl) appealFieldsEl.hidden = letterMode !== 'appeal';
+    if (modeRtiBtn && modeAppealBtn) {
+      var isAppeal = letterMode === 'appeal';
+      modeRtiBtn.setAttribute('aria-pressed', String(!isAppeal));
+      modeAppealBtn.setAttribute('aria-pressed', String(isAppeal));
+      modeRtiBtn.style.background = isAppeal ? 'transparent' : '';
+      modeRtiBtn.style.color = isAppeal ? 'var(--pk-text,#111827)' : '';
+      modeRtiBtn.style.borderColor = isAppeal ? 'var(--pk-border,#d1d5db)' : '';
+      modeAppealBtn.style.background = isAppeal ? '' : 'transparent';
+      modeAppealBtn.style.color = isAppeal ? '' : 'var(--pk-text,#111827)';
+      modeAppealBtn.style.borderColor = isAppeal ? '' : 'var(--pk-border,#d1d5db)';
+    }
+    render();
+  }
+  if (modeRtiBtn) modeRtiBtn.addEventListener('click', function () { setMode('rti'); });
+  if (modeAppealBtn) modeAppealBtn.addEventListener('click', function () { setMode('appeal'); });
+  if (origRefEl) origRefEl.addEventListener('input', render);
+  if (origDateEl) origDateEl.addEventListener('input', render);
 
   if (typeof location !== 'undefined' && location.search) {
     var qs = new URLSearchParams(location.search);
@@ -293,6 +349,29 @@
 
   var printBtn = document.getElementById('rl-print');
   if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
+  var cpgramsBtn = document.getElementById('rl-cpgrams');
+  if (cpgramsBtn) {
+    cpgramsBtn.addEventListener('click', function () {
+      var f = read();
+      var where = [f.place, f.ac ? 'AC: ' + f.ac : '', f.ls ? 'PC: ' + f.ls : '', f.district, f.state].filter(Boolean).join(', ');
+      var lines = [
+        (letterMode === 'appeal' ? 'RTI First Appeal / Escalation' : 'Public Grievance'),
+        'Location: ' + (where || 'Not specified'),
+        activeIssueCtx ? 'Issue Details: ' + activeIssueCtx : '',
+        letterMode === 'appeal' && origRefEl && origRefEl.value.trim() ? 'Original RTI Ref: ' + origRefEl.value.trim() : '',
+        'Complainant: ' + ([f.name, f.mobile, f.email].filter(Boolean).join(' | ') || 'Not specified'),
+        'Request: Please inspect the spot, publish the responsible department and action timeline, and confirm completion with dated photo proof.'
+      ].filter(Boolean).join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines).then(function () {
+          var prev = cpgramsBtn.textContent;
+          cpgramsBtn.textContent = 'Copied!';
+          setTimeout(function () { cpgramsBtn.textContent = prev; }, 1600);
+        }).catch(function () {});
+      }
+    });
+  }
 
   function icsDate(dt) {
     return dt.getUTCFullYear() +

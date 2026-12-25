@@ -136,10 +136,22 @@
     <p data-t="p_fee"><strong>Fee:</strong> ₹10 is the central rate (RTI Rules, 2012). States may set a different fee or method. Check your state's RTI rules before you pay. If you are below the poverty line, strike out the fee line and attach an attested BPL ration card under s.7(5).</p>
   </div>
 
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.75rem 0 .5rem;">
+    <button type="button" class="rl-print" id="rl-mode-rti" aria-pressed="true" style="font-size:.82rem;">1. RTI Application (s.6(1))</button>
+    <button type="button" class="rl-print" id="rl-mode-appeal" aria-pressed="false" style="font-size:.82rem;background:transparent;color:var(--pk-text,#111827);border-color:var(--pk-border,#d1d5db);">2. First Appeal (s.19(1), 30+ days)</button>
+  </div>
+  <div id="rl-appeal-fields" class="rl-grid" hidden style="margin:0 0 .75rem;padding:.75rem;border:1px solid var(--pk-border,#d1d5db);border-radius:10px;">
+    <label><span>Original RTI diary / ref. no. (optional)</span><input id="rl-orig-ref" maxlength="80" placeholder="e.g. WBRTI/2026/00123"></label>
+    <label><span>Original RTI filing date (optional)</span><input id="rl-orig-date" type="date"></label>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;">
     <h2 data-t="h_letter" style="margin:0;">Your letter</h2>
-    <button type="button" class="rl-print" id="rl-print" data-t="btn_print">Print / save as PDF</button>
-    <button type="button" class="rl-print" id="rl-ics" style="background:transparent;color:var(--pk-text,#111827);border-color:var(--pk-border,#d1d5db);margin-left:.5rem;">Download deadline reminder (.ics)</button>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="rl-print" id="rl-print" data-t="btn_print">Print / save as PDF</button>
+      <button type="button" class="rl-print" id="rl-cpgrams" style="background:transparent;color:var(--pk-text,#111827);border-color:var(--pk-border,#d1d5db);">Copy CPGRAMS text</button>
+      <button type="button" class="rl-print" id="rl-ics" style="background:transparent;color:var(--pk-text,#111827);border-color:var(--pk-border,#d1d5db);">Deadline reminder (.ics)</button>
+    </div>
   </div>
 
   <section class="rl-paper" id="rl-letter" aria-live="polite"></section>
