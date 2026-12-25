@@ -15,6 +15,99 @@
   };
   let basePromise = null;
   let detailPromise = null;
+  let stateIndexPromise = null;
+  const STATE_CACHE = {};
+
+  const slugKey = (s) => String(s || '')
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+  function loadStateIndex() {
+    if (stateIndexPromise) return stateIndexPromise;
+    stateIndexPromise = getJson('places/in/state_bboxes.json').then((d) => (d && d.states) || {});
+    return stateIndexPromise;
+  }
+
+  function loadStateBundle(slug, info) {
+    if (STATE_CACHE[slug]) return STATE_CACHE[slug];
+    const entry = { slug, name: info.name, info, geoPromise: null, repsPromise: null, geo: null, mlaSeats: null, mpSeats: null };
+    entry.geoPromise = getJson(info.geojson).then((g) => {
+      if (!g || !Array.isArray(g.features)) return null;
+      const districts = { features: [] };
+      const acs = { features: [] };
+      const towns = { features: [] };
+      for (let i = 0; i < g.features.length; i++) {
+        const f = g.features[i];
+        const k = f && f.properties && f.properties.kind;
+        if (!f._bbox) f._bbox = geomBounds(f.geometry);
+        if (k === 'district') districts.features.push(f);
+        else if (k === 'ac') acs.features.push(f);
+        else if (k === 'town') towns.features.push(f);
+      }
+      entry.geo = { districts, acs, towns };
+      return entry.geo;
+    });
+    entry.repsPromise = Promise.all([
+      info.mla ? getJson(info.mla) : Promise.resolve(null),
+      info.mp ? getJson(info.mp) : Promise.resolve(null),
+    ]).then(([mlaData, mpData]) => {
+      entry.mlaSeats = (mlaData && mlaData.seats) || null;
+      entry.mpSeats = (mpData && mpData.seats) || null;
+      return entry;
+    });
+    STATE_CACHE[slug] = entry;
+    return entry;
+  }
+
+  function findSeat(seats, name, acNo) {
+    if (!seats || typeof seats !== 'object') return null;
+    const rawKey = slugKey(name);
+    if (rawKey && seats[rawKey]) return seats[rawKey];
+    const vals = Object.values(seats);
+    for (let i = 0; i < vals.length; i++) {
+      const s = vals[i];
+      if (!s) continue;
+      if (acNo != null && s.ac != null && Number(s.ac) === Number(acNo)) return s;
+      if (rawKey && slugKey(s.name) === rawKey) return s;
+    }
+    return null;
+  }
+
+  async function resolveAllIndiaPoint(lng, lat) {
+    const states = await loadStateIndex();
+    const candidates = Object.entries(states).filter(([, info]) => {
+      const b = info && info.bbox;
+      return b && lng >= b[0] && lng <= b[2] && lat >= b[1] && lat <= b[3];
+    });
+    for (let i = 0; i < candidates.length; i++) {
+      const [slug, info] = candidates[i];
+      const bundle = loadStateBundle(slug, info);
+      const geo = await bundle.geoPromise;
+      if (!geo) continue;
+      const ac = findFeature(geo.acs, lng, lat);
+      const dist = findFeature(geo.districts, lng, lat);
+      const town = findFeature(geo.towns, lng, lat);
+      if (ac || dist || town) {
+        return { bundle, ac, dist, town };
+      }
+    }
+    return null;
+  }
+
+  function findLoadedIndiaState(lng, lat) {
+    const keys = Object.keys(STATE_CACHE);
+    for (let i = 0; i < keys.length; i++) {
+      const b = STATE_CACHE[keys[i]];
+      if (!b.geo) continue;
+      const bb = b.info && b.info.bbox;
+      if (bb && (lng < bb[0] || lng > bb[2] || lat < bb[1] || lat > bb[3])) continue;
+      const dist = findFeature(b.geo.districts, lng, lat);
+      if (dist) return { bundle: b, dist };
+    }
+    return null;
+  }
 
   const esc = (s) => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -231,22 +324,27 @@
     const crumb = bar.querySelector('#cs-crumb');
     if (!crumb) return;
     const c = map.getCenter();
-    const parts = [
-      { label: 'India', action: 'india' },
-      { label: 'West Bengal', action: 'wb' },
-    ];
-
     const dist = findFeature(DATA.districts, c.lng, c.lat);
     const blk = findFeature(DATA.blocks, c.lng, c.lat);
     const pc = findFeature(DATA.parliament, c.lng, c.lat);
+    const inHit = !dist && !pc ? findLoadedIndiaState(c.lng, c.lat) : null;
 
-    if (dist && dist.properties) {
-      parts.push({ label: dist.properties.district || dist.properties.slug, action: 'dist', feature: dist });
-    } else if (pc && pc.properties) {
-      parts.push({ label: `${pc.properties.pc_name} (LS)`, action: 'pc', feature: pc });
-    }
-    if (blk && blk.properties && blk.properties.block) {
-      parts.push({ label: blk.properties.block, action: 'blk', feature: blk });
+    const parts = [{ label: 'India', action: 'india' }];
+    if (inHit) {
+      parts.push({ label: inHit.bundle.name, action: 'in-state', bbox: inHit.bundle.info.bbox });
+      if (inHit.dist && inHit.dist.properties && inHit.dist.properties.district) {
+        parts.push({ label: inHit.dist.properties.district, action: 'dist', feature: inHit.dist });
+      }
+    } else {
+      parts.push({ label: 'West Bengal', action: 'wb' });
+      if (dist && dist.properties) {
+        parts.push({ label: dist.properties.district || dist.properties.slug, action: 'dist', feature: dist });
+      } else if (pc && pc.properties) {
+        parts.push({ label: `${pc.properties.pc_name} (LS)`, action: 'pc', feature: pc });
+      }
+      if (blk && blk.properties && blk.properties.block) {
+        parts.push({ label: blk.properties.block, action: 'blk', feature: blk });
+      }
     }
 
     crumb.innerHTML = parts.map((p, i) => (
@@ -262,6 +360,8 @@
           map.easeTo({ center: [78.96, 22.59], zoom: 4.3 });
         } else if (p.action === 'wb') {
           map.easeTo({ center: [87.85, 24.3], zoom: 6.3 });
+        } else if (p.action === 'in-state' && p.bbox) {
+          map.fitBounds([[p.bbox[0], p.bbox[1]], [p.bbox[2], p.bbox[3]]], { padding: 36, maxZoom: 8.5 });
         } else if (p.feature) {
           const b = p.feature._bbox || geomBounds(p.feature.geometry);
           if (b) map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 48, maxZoom: p.action === 'blk' ? 12.6 : 10 });
@@ -360,14 +460,23 @@
       );
     }
 
-    if (!rows.length) {
+    if (!rows.length && !forcedPcFeature) {
       rows.push(
         `<div class="cs-row">` +
-        `<div class="cs-row-label">Coverage</div>` +
-        `<div class="cs-row-val">Outside West Bengal boundary polygons</div>` +
-        `<div class="cs-row-sub">Tap <a href="city.html">3,289 City Ward Hubs</a> for All-India cities.</div>` +
+        `<div class="cs-row-label">All-India Lookup</div>` +
+        `<div class="cs-row-val">Loading state boundaries…</div>` +
         `</div>`
       );
+      resolveAllIndiaPoint(lng, lat).then((hit) => {
+        if (!hit) {
+          showAllIndiaCard(map, lng, lat, null);
+          return;
+        }
+        showAllIndiaCard(map, lng, lat, hit);
+        hit.bundle.repsPromise.then(() => {
+          if (!card.hidden) showAllIndiaCard(map, lng, lat, hit);
+        });
+      });
     }
 
     const rtiParams = new URLSearchParams();
@@ -416,6 +525,134 @@
         } else {
           window.location.hash = '#report';
         }
+      });
+    }
+  }
+
+  function showAllIndiaCard(map, lng, lat, hit) {
+    const card = buildCard();
+    if (!hit) {
+      card.innerHTML = [
+        '<div class="cs-card-head">',
+        '  <div>',
+        '    <div class="cs-card-kicker">Civic Stack</div>',
+        '    <h3 class="cs-card-title">Outside India Coverage</h3>',
+        `    <div class="cs-card-coords">${lat.toFixed(5)}, ${lng.toFixed(5)}</div>`,
+        '  </div>',
+        '  <button type="button" class="cs-close" aria-label="Close civic stack">×</button>',
+        '</div>',
+        '<div class="cs-rows"><div class="cs-row"><div class="cs-row-label">Coverage</div><div class="cs-row-val">No matching district or constituency polygon</div><div class="cs-row-sub">Tap <a href="city.html">3,289 City Ward Hubs</a> to browse Indian towns.</div></div></div>',
+      ].join('');
+      card.hidden = false;
+      card.querySelector('.cs-close').addEventListener('click', () => { card.hidden = true; highlightFeature(map, null); });
+      return;
+    }
+
+    const { bundle, ac, dist, town } = hit;
+    const acP = ac && ac.properties ? ac.properties : null;
+    const distName = dist && dist.properties ? (dist.properties.district || '') : '';
+    const townP = town && town.properties ? town.properties : null;
+    const mlaSeat = acP ? findSeat(bundle.mlaSeats, acP.name, acP.ac) : null;
+    const mpSeat = acP ? findSeat(bundle.mpSeats, acP.pc || (mlaSeat && mlaSeat.pcName), null) : null;
+
+    highlightFeature(map, ac || dist || null);
+
+    const rows = [];
+    if (townP && townP.name) {
+      const ulb = townP.ulb != null ? String(townP.ulb) : '';
+      rows.push(
+        `<div class="cs-row">` +
+        `<div class="cs-row-label">Town / Municipal Body</div>` +
+        `<div class="cs-row-val">${esc(townP.name)}</div>` +
+        `<div class="cs-row-sub">${townP.wards ? `${esc(townP.wards)} wards · ` : ''}${ulb ? `<a href="city.html?id=${encodeURIComponent(ulb)}">Open Ward Hub</a>` : ''}</div>` +
+        `</div>`
+      );
+    }
+    if (distName || bundle.name) {
+      rows.push(
+        `<div class="cs-row">` +
+        `<div class="cs-row-label">District · State</div>` +
+        `<div class="cs-row-val">${esc(distName || bundle.name)}${distName ? ` <span class="cs-pill">${esc(bundle.name)}</span>` : ''}</div>` +
+        `</div>`
+      );
+    }
+    if (acP) {
+      const mlaName = (mlaSeat && mlaSeat.person) || acP.mla || '';
+      const mlaParty = (mlaSeat && mlaSeat.party) || acP.mla_party || '';
+      const mlaAff = mlaSeat && mlaSeat.affidavit;
+      const mlaSub = [
+        mlaName ? `${esc(mlaName)}${mlaParty ? ` (${esc(mlaParty)})` : ''}` : 'Leader record unavailable',
+        mlaAff && mlaAff.assets != null ? `Assets ${fmtInrCrore(mlaAff.assets)}` : '',
+        mlaAff && mlaAff.cases != null ? `${esc(mlaAff.cases)} cases` : '',
+      ].filter(Boolean).join(' · ');
+      rows.push(
+        `<div class="cs-row">` +
+        `<div class="cs-row-label">Assembly Constituency (MLA)</div>` +
+        `<div class="cs-row-val">${esc(acP.name || 'AC')}${acP.ac != null ? ` <span class="cs-pill">AC ${esc(acP.ac)}</span>` : ''}</div>` +
+        `<div class="cs-row-sub">${mlaSub}${mlaAff && mlaAff.url ? ` · <a href="${esc(mlaAff.url)}" target="_blank" rel="noopener">MyNeta</a>` : ''}</div>` +
+        `</div>`
+      );
+
+      const mpName = (mpSeat && mpSeat.mp && mpSeat.mp.name) || acP.mp || (mlaSeat && mlaSeat.mp) || '';
+      const mpParty = (mpSeat && mpSeat.mp && mpSeat.mp.party) || acP.mp_party || (mlaSeat && mlaSeat.mpParty) || '';
+      const mplads = mpSeat && mpSeat.mplads;
+      const prs = mpSeat && mpSeat.prs;
+      const spentPct = mplads && Number(mplads.allocated) > 0
+        ? Math.round((Number(mplads.spent || 0) / Number(mplads.allocated)) * 1000) / 10
+        : null;
+      const mpMeta = [
+        mplads ? `MPLADS ${fmtInrCrore(mplads.spent)} / ${fmtInrCrore(mplads.allocated)}${spentPct != null ? ` (${spentPct}%)` : ''}` : '',
+        prs && prs.attendance != null ? `PRS ${esc(prs.attendance)}% att.` : '',
+        prs && prs.url ? `<a href="${esc(prs.url)}" target="_blank" rel="noopener">PRS</a>` : '',
+      ].filter(Boolean).join(' · ');
+      rows.push(
+        `<div class="cs-row">` +
+        `<div class="cs-row-label">Lok Sabha Constituency (MP)</div>` +
+        `<div class="cs-row-val">${esc(acP.pc || (mpSeat && mpSeat.name) || 'Lok Sabha')}</div>` +
+        `<div class="cs-row-sub">${mpName ? `${esc(mpName)}${mpParty ? ` (${esc(mpParty)})` : ''}` : 'Leader record unavailable'}</div>` +
+        (mpMeta ? `<div class="cs-row-sub">${mpMeta}</div>` : '') +
+        `</div>`
+      );
+    }
+
+    const rtiParams = new URLSearchParams();
+    if (bundle.name) rtiParams.set('state', bundle.name);
+    if (distName) rtiParams.set('district', distName);
+    if (townP && townP.name) rtiParams.set('city', townP.name);
+    if (acP && acP.ac != null) rtiParams.set('ac', String(acP.ac));
+    if (acP && acP.pc) rtiParams.set('pc', acP.pc);
+    rtiParams.set('lat', lat.toFixed(5));
+    rtiParams.set('lng', lng.toFixed(5));
+
+    const hubHref = townP && townP.ulb != null ? `city.html?id=${encodeURIComponent(String(townP.ulb))}` : 'city.html';
+
+    card.innerHTML = [
+      '<div class="cs-card-head">',
+      '  <div>',
+      `    <div class="cs-card-kicker">All-India Civic Stack · ${esc(bundle.name)}</div>`,
+      `    <h3 class="cs-card-title">${esc((townP && townP.name) || (acP && acP.name) || distName || bundle.name)}</h3>`,
+      `    <div class="cs-card-coords">${lat.toFixed(5)}, ${lng.toFixed(5)}</div>`,
+      '  </div>',
+      '  <button type="button" class="cs-close" aria-label="Close civic stack">×</button>',
+      '</div>',
+      `<div class="cs-rows">${rows.join('')}</div>`,
+      '<div class="cs-actions">',
+      '  <button type="button" class="cs-btn cs-btn-primary" data-action="report">Report Here</button>',
+      `  <a class="cs-btn" href="rti-letter.html?${esc(rtiParams.toString())}">Draft RTI Here</a>`,
+      `  <a class="cs-btn" href="${esc(hubHref)}">Open Hub</a>`,
+      '</div>',
+      '<div class="cs-card-foot">Source: places/in/ state GeoJSONs, MLA/MP datasets, MPLADS, PRS India &amp; MyNeta.</div>',
+    ].join('');
+    card.hidden = false;
+    card.querySelector('.cs-close').addEventListener('click', () => {
+      card.hidden = true;
+      highlightFeature(map, null);
+    });
+    const reportBtn = card.querySelector('[data-action="report"]');
+    if (reportBtn) {
+      reportBtn.addEventListener('click', () => {
+        const trigger = document.getElementById('k-fab') || document.querySelector('[data-open-report], .k-fab, #open-report');
+        if (trigger) { trigger.click(); card.hidden = true; } else { window.location.hash = '#report'; }
       });
     }
   }
