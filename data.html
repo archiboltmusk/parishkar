@@ -859,12 +859,12 @@
       <p>Each challenge below pairs a proposed solution with a timeline and owner. These are proposals, not sanctioned plans; unsourced rupee cost estimates were removed.</p>
     </div>
     <div class="sm-filters" role="group" aria-label="Filter solutions by category">
-      <button class="sf-btn sf-active" type="button" onclick="filterSM('all',this)">All</button>
-      <button class="sf-btn" type="button" onclick="filterSM('water',this)">Water</button>
-      <button class="sf-btn" type="button" onclick="filterSM('economy',this)">Economy</button>
-      <button class="sf-btn" type="button" onclick="filterSM('infra',this)">Infrastructure</button>
-      <button class="sf-btn" type="button" onclick="filterSM('health',this)">Health &amp; Education</button>
-      <button class="sf-btn" type="button" onclick="filterSM('governance',this)">Governance</button>
+      <button class="sf-btn sf-active" type="button" data-filter-sm="all">All</button>
+      <button class="sf-btn" type="button" data-filter-sm="water">Water</button>
+      <button class="sf-btn" type="button" data-filter-sm="economy">Economy</button>
+      <button class="sf-btn" type="button" data-filter-sm="infra">Infrastructure</button>
+      <button class="sf-btn" type="button" data-filter-sm="health">Health &amp; Education</button>
+      <button class="sf-btn" type="button" data-filter-sm="governance">Governance</button>
     </div>
     <div class="sm-grid" id="smGrid">
       <div class="sm-card" data-cat="water">
@@ -1125,5 +1125,10 @@ window.filterSM = function(cat, btn) {
 <script src="data-place.js"></script>
 <script src="stories.js"></script>
 <script src="site-shell.js" defer></script>
+<script>
+document.querySelectorAll('[data-filter-sm]').forEach(function(b){
+  b.addEventListener('click', function(){ if (typeof filterSM === 'function') filterSM(b.dataset.filterSm, b); });
+});
+</script>
 </body>
 </html>

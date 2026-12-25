@@ -103,7 +103,7 @@
     <p class="rl-portal-guide">Central fee is ₹10 (RTI Rules, 2012); state RTI fees and online portals vary by state — confirm with your State Information Commission or send by Speed Post / Registered Post AD to the District Collectorate. BPL applicants are exempt under s.7(5). First appeal window: Day 60 (30 days after the PIO reply deadline).</p>
   </section>
 
-  <form class="rl-form" id="rl-form" autocomplete="off" onsubmit="return false">
+  <form class="rl-form" id="rl-form" autocomplete="off">
     <label><span data-t="f_name">Applicant's full name</span>
       <input name="name" maxlength="120">
     </label>
@@ -172,5 +172,8 @@
 <script src="page-lang.js"></script>
 <script src="rti-letter.js"></script>
   <script src="site-shell.js" defer></script>
+<script>
+document.getElementById('rl-form')?.addEventListener('submit', function(e){ e.preventDefault(); });
+</script>
 </body>
 </html>

@@ -935,8 +935,8 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
     <p data-i18n="phone_req_body">For fastest on-site verification, scan the QR code to capture a live rear-camera photo on your phone. On desktop, you can also upload an existing photo from your device — timestamp and location metadata are checked automatically.</p>
     <div class="k-phone-qr" id="k-phone-qr"></div>
     <p class="k-phone-sub" data-i18n="qr_sub">Point a phone camera at this QR code to open the report page.</p>
-    <button type="button" class="k-btn k-btn-primary" onclick="document.getElementById('k-phone').hidden=true;document.getElementById('k-photo-file')?.click();" style="margin-bottom:.5rem;">📁 Upload photo from this device</button>
-    <button type="button" class="k-phone-close" id="k-phone-close" onclick="document.getElementById('k-phone').hidden=true" data-i18n="phone_req_close">Close</button>
+    <button type="button" class="k-btn k-btn-primary" id="k-phone-upload" style="margin-bottom:.5rem;">📁 Upload photo from this device</button>
+    <button type="button" class="k-phone-close" id="k-phone-close" data-i18n="phone_req_close">Close</button>
   </div>
 </div>
 <div class="k-cam" id="k-cam" hidden role="dialog" aria-modal="true" aria-labelledby="k-cam-title">
@@ -1098,5 +1098,14 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#09090b;}
 <script src="site-shell.js" defer></script>
 <script src="kasa-slideout.js?v=499" defer></script>
 <script src="civic-stack.js" defer></script>
+<script>
+document.getElementById('k-phone-upload')?.addEventListener('click', function(){
+  var p = document.getElementById('k-phone'); if (p) p.hidden = true;
+  document.getElementById('k-photo-file')?.click();
+});
+document.getElementById('k-phone-close')?.addEventListener('click', function(){
+  var p = document.getElementById('k-phone'); if (p) p.hidden = true;
+});
+</script>
 </body>
 </html>
