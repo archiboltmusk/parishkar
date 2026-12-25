@@ -322,6 +322,8 @@
     if (title) title.textContent = town.name;
     if (sub) sub.textContent = `${town.district ? `District: ${town.district} · ` : ''}${geo.features.length} ward polygons loaded from All-India open boundaries.`;
     if (rawLink) rawLink.href = `places/in/wards/${encodeURIComponent(id)}.geojson`;
+    const demBtn = document.getElementById('ch-demands');
+    if (demBtn) { demBtn.href = `demands.html?city=${encodeURIComponent(town.name || '')}`; demBtn.hidden = false; }
     if (srcEl) {
       srcEl.textContent = meta?.attribution || meta?.source || 'Source: places/in/towns.json & places/in/wards/';
     }
