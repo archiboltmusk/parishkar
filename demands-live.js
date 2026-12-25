@@ -325,6 +325,56 @@
     downloadFile('parishkar-demands-queue.csv', csv, 'text/csv;charset=utf-8');
   }
 
+  function getVoterHash() {
+    const k = 'parishkar_voter_id_v1';
+    try {
+      let id = localStorage.getItem(k);
+      if (!id) { id = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(k, id); }
+      return id;
+    } catch (_) { return 'anon_fallback_id'; }
+  }
+
+  async function fetchSharedDemands() {
+    const cfg = window.KASA_CONFIG;
+    if (!cfg || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return [];
+    const url = `${cfg.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/citizen_demands?select=id,kind,title,area,city,category,severity,status,vote_count,created_at&order=created_at.desc&limit=100`;
+    try {
+      const res = await fetch(url, { headers: { apikey: cfg.SUPABASE_ANON_KEY, Authorization: `Bearer ${cfg.SUPABASE_ANON_KEY}` } });
+      if (!res.ok) return [];
+      const rows = await res.json();
+      if (!Array.isArray(rows)) return [];
+      return rows.map((r) => ({
+        id: r.id, kind: r.kind || 'complaint', local: false, shared: true,
+        title: r.title, area: r.city && !r.area.toLowerCase().includes(r.city.toLowerCase()) ? `${r.area}, ${r.city}` : r.area,
+        category: r.category || 'other', severity: r.severity || 'essential',
+        status: r.status || 'open', sla_days: null, created_at: r.created_at, baseVotes: Number(r.vote_count || 0),
+      }));
+    } catch (_) { return []; }
+  }
+
+  async function postSharedDemand(item) {
+    const cfg = window.KASA_CONFIG;
+    if (!cfg || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return null;
+    try {
+      const res = await fetch(`${cfg.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/citizen_demands`, {
+        method: 'POST',
+        headers: {
+          apikey: cfg.SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${cfg.SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=representation',
+        },
+        body: JSON.stringify({
+          kind: item.kind, title: item.title, area: item.area,
+          city: CITY_FILTER || null, category: item.category, severity: item.severity,
+        }),
+      });
+      if (!res.ok) return null;
+      const rows = await res.json();
+      return Array.isArray(rows) && rows[0] ? rows[0] : null;
+    } catch (_) { return null; }
+  }
+
   async function fetchLiveReports() {
     const cfg = window.KASA_CONFIG;
     if (!cfg || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return [];
@@ -369,9 +419,10 @@
           baseVotes: 0,
         };
         if (!item.title || !item.area) return;
-        const locals = readJson(STORE_LOCAL, []);
-        locals.unshift(item);
-        writeJson(STORE_LOCAL, locals);
+        postSharedDemand(item).then((saved) => {
+          if (saved && saved.id) { item.id = saved.id; item.local = false; item.shared = true; render(); }
+          else { const locals = readJson(STORE_LOCAL, []); locals.unshift(item); writeJson(STORE_LOCAL, locals); }
+        });
         state.items.unshift(item);
         state.votes[item.id] = 1;
         writeJson(STORE_VOTES, state.votes);
@@ -418,8 +469,8 @@
     render();
 
     try {
-      const live = await fetchLiveReports();
-      state.items = state.items.concat(live);
+      const [live, shared] = await Promise.all([fetchLiveReports(), fetchSharedDemands()]);
+      state.items = state.items.concat(shared, live);
     } catch (_) {
       if (!state.items.length) state.error = 'Live reports could not be loaded right now. You can still add a local demand or suggestion above.';
     }

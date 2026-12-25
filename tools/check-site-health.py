@@ -127,6 +127,11 @@ def main() -> int:
         if dangerous_sink_re.search(jraw):
             errors.append(f"{j.name}: dangerous JS sink (eval/new Function/document.write) found")
 
+    for css_name in ("civic-stack.css", "demands-live.css", "city-hub.css"):
+        cp = ROOT / css_name
+        if cp.exists() and "var(--ink" in cp.read_text(encoding="utf-8", errors="replace"):
+            errors.append(f"{css_name}: uses reversed var(--ink) token; use var(--text-primary) instead")
+
     if errors:
         print(f"FAIL ({len(errors)} issue(s)):")
         for e in errors:

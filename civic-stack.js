@@ -282,6 +282,82 @@
     });
   }
 
+  function dismissCompetingCards() {
+    const wc = document.getElementById('k-ward-card');
+    if (wc) wc.hidden = true;
+    document.querySelectorAll('.maplibregl-popup-close-button').forEach((btn) => {
+      try { btn.click(); } catch (_) {}
+    });
+  }
+
+  let townsCachePromise = null;
+  function loadTownsIndex() {
+    if (townsCachePromise) return townsCachePromise;
+    townsCachePromise = getJson('places/in/towns.json').then((d) => (d && d.towns) || {});
+    return townsCachePromise;
+  }
+
+  function wireAllIndiaPlaceSearch(map) {
+    const input = document.getElementById('k-place-search');
+    const list = document.getElementById('k-place-list');
+    const dlg = document.getElementById('k-place-dialog');
+    if (!input || !list || list.dataset.csAiWired) return;
+    list.dataset.csAiWired = '1';
+
+    const box = document.createElement('div');
+    box.id = 'cs-ai-search-results';
+    box.className = 'cs-ai-search';
+    box.hidden = true;
+    list.parentNode.insertBefore(box, list.nextSibling);
+
+    let timer = null;
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      const q = input.value.trim().toLowerCase();
+      if (q.length < 2) {
+        box.hidden = true;
+        box.innerHTML = '';
+        return;
+      }
+      timer = setTimeout(async () => {
+        const towns = await loadTownsIndex();
+        const hits = [];
+        const entries = Object.entries(towns);
+        for (let i = 0; i < entries.length && hits.length < 10; i++) {
+          const [id, info] = entries[i];
+          const hay = `${id} ${info.name || ''} ${info.district || ''}`.toLowerCase();
+          if (hay.includes(q)) hits.push([id, info]);
+        }
+        if (!hits.length) {
+          box.hidden = true;
+          box.innerHTML = '';
+          return;
+        }
+        box.innerHTML = `<div class="cs-ai-head">All-India Cities &amp; Towns (${hits.length})</div>` +
+          hits.map(([id, info]) =>
+            `<button type="button" class="cs-ai-item" data-ulb="${esc(id)}">` +
+            `<strong>${esc(info.name || id)}</strong>` +
+            `<span>${esc(info.district || '')}${info.wards ? ` · ${esc(info.wards)} wards` : ''}</span>` +
+            `</button>`
+          ).join('');
+        box.hidden = false;
+        box.querySelectorAll('[data-ulb]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.ulb;
+            const info = towns[id];
+            if (!info || !Array.isArray(info.bbox)) return;
+            if (dlg && typeof dlg.close === 'function') dlg.close();
+            const b = info.bbox;
+            const cx = (b[0] + b[2]) / 2;
+            const cy = (b[1] + b[3]) / 2;
+            map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 48, maxZoom: 12.5 });
+            setTimeout(() => showCivicCard(map, cx, cy, null, null), 180);
+          });
+        });
+      }, 90);
+    });
+  }
+
   function buildCard() {
     let el = document.getElementById('cs-card');
     if (el) return el;
@@ -375,6 +451,7 @@
   }
 
   function showCivicCard(map, lng, lat, villageProps, forcedPcFeature) {
+    dismissCompetingCards();
     const card = buildCard();
     const dist = findFeature(DATA.districts, lng, lat);
     const blk = findFeature(DATA.blocks, lng, lat);
@@ -698,6 +775,14 @@
 
     const bar = buildBar(map);
     if (bar) wireChips(bar, map);
+    wireAllIndiaPlaceSearch(map);
+    const wc = document.getElementById('k-ward-card');
+    if (wc && !wc.dataset.csObs) {
+      wc.dataset.csObs = '1';
+      new MutationObserver(() => {
+        if (!wc.hidden) { const c = document.getElementById('cs-card'); if (c) c.hidden = true; }
+      }).observe(wc, { attributes: true, attributeFilter: ['hidden'] });
+    }
 
     // Defer boundary fetch until idle so initial map paint stays fast.
     scheduleIdle(() => {
