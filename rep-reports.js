@@ -363,9 +363,52 @@
           } else if (r.reopen_count && Number(r.reopen_count) > 0) {
             vbadge = '<span class="rr-vbadge is-reopened">Reopened &times;' + Number(r.reopen_count) + '</span>';
           }
-          return '<a class="rr-tile" href="kasa.html?report=' + encodeURIComponent(r.id) + '" target="_top">' +
-            inner + vbadge + '<span class="rr-age' + (fx ? ' is-fixed' : '') + '">' + (fx ? 'Fixed · ' : '') + d + 'd</span></a>';
+          var reopenBtn = fx
+            ? '<button type="button" class="rr-reopen-btn" data-rr-reopen="' + esc(r.id) + '" title="Mark still not fixed" style="position:absolute;right:6px;bottom:6px;border:0;border-radius:999px;padding:2px 6px;font-family:\'JetBrains Mono\',monospace;font-size:9px;font-weight:700;background:rgba(185,28,28,.92);color:#fff;cursor:pointer;">Not fixed?</button>'
+            : '';
+          return '<div class="rr-tile-wrap" style="position:relative;">' +
+            '<a class="rr-tile" href="kasa.html?report=' + encodeURIComponent(r.id) + '" target="_top">' +
+            inner + vbadge + '<span class="rr-age' + (fx ? ' is-fixed' : '') + '">' + (fx ? 'Fixed · ' : '') + d + 'd</span></a>' +
+            reopenBtn + '</div>';
         }).join('') : '<p class="mp-text" style="grid-column:1/-1;margin:.35rem 0;">No reports match this filter.</p>';
+        gridEl.querySelectorAll('[data-rr-reopen]').forEach(function (btn) {
+          btn.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            var rid = btn.getAttribute('data-rr-reopen');
+            var reason = window.prompt('Briefly describe why this spot is still not fixed (optional):', '');
+            if (reason === null) return;
+            var cfg = window.PARISHKAR_CONFIG || window.KASA_CONFIG;
+            if (!cfg || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return;
+            btn.disabled = true;
+            btn.textContent = 'Saving…';
+            fetch(cfg.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/rpc/kasa_reopen_report', {
+              method: 'POST',
+              headers: {
+                apikey: cfg.SUPABASE_ANON_KEY,
+                Authorization: 'Bearer ' + cfg.SUPABASE_ANON_KEY,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ p_report_id: rid, p_reason: reason })
+            }).then(function (res) { return res.ok ? res.json() : null; }).then(function (out) {
+              if (!out || !out.ok) {
+                btn.disabled = false;
+                btn.textContent = 'Try again';
+                return;
+              }
+              var match = rows.find(function (x) { return String(x.id) === String(rid); });
+              if (match) {
+                match.status = 'open';
+                match.resolved_at = null;
+                match.reopen_count = out.reopen_count || ((Number(match.reopen_count) || 0) + 1);
+              }
+              renderPanel(container, rows, opts);
+            }).catch(function () {
+              btn.disabled = false;
+              btn.textContent = 'Try again';
+            });
+          });
+        });
       }
       if (noteEl) {
         noteEl.innerHTML = 'Showing ' + shown.length + ' of ' + list.length + ' live reports (sorted ' + state.sort + ' first). ' +
