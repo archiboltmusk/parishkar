@@ -128,7 +128,12 @@
   function mountExecCounterpart(slotId, stName, distName){
     const slot = $(slotId);
     if (!slot || !stName) return;
-    (window.__parishkarCadrePromise ||= fetch('places/in/ias_ips_officers.json').then(r => r.ok ? r.json() : null).catch(() => null)).then(cd => {
+    const stSlug = String(stName || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const cacheKey = '__parishkarCadre_' + (stSlug || 'all');
+    const loadShard = stSlug
+      ? fetch(`places/in/cadre/${stSlug}.json`).then(r => r.ok ? r.json() : null).catch(() => null)
+      : Promise.resolve(null);
+    (window[cacheKey] ||= loadShard.then(sh => sh || (window.__parishkarCadrePromise ||= fetch('places/in/ias_ips_officers.json').then(r => r.ok ? r.json() : null).catch(() => null)))).then(cd => {
       if (!slot.isConnected || !cd?.officers) return;
       const norm = x => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
       const sn = norm(stName), dn = norm(distName);

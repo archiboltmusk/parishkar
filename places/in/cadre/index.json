@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0",
+  "generated": "2026-12-24",
+  "sourceTotal": 5565,
+  "dedupedTotal": 5488,
+  "duplicatesRemoved": 77,
+  "states": {
+    "andhra-pradesh": {
+      "name": "Andhra Pradesh",
+      "count": 193,
+      "duplicatesRemoved": 0,
+      "bytes": 59756
+    },
+    "assam-meghalaya": {
+      "name": "Assam-Meghalaya",
+      "count": 201,
+      "duplicatesRemoved": 0,
+      "bytes": 66713
+    },
+    "bihar": {
+      "name": "Bihar",
+      "count": 286,
+      "duplicatesRemoved": 13,
+      "bytes": 88583
+    },
+    "chhattisgarh": {
+      "name": "Chhattisgarh",
+      "count": 175,
+      "duplicatesRemoved": 0,
+      "bytes": 49877
+    },
+    "gujarat": {
+      "name": "Gujarat",
+      "count": 248,
+      "duplicatesRemoved": 0,
+      "bytes": 80882
+    },
+    "himachal-pradesh": {
+      "name": "Himachal Pradesh",
+      "count": 122,
+      "duplicatesRemoved": 0,
+      "bytes": 46321
+    },
+    "hy": {
+      "name": "HY",
+      "count": 176,
+      "duplicatesRemoved": 2,
+      "bytes": 55570
+    },
+    "jharkhand": {
+      "name": "Jharkhand",
+      "count": 165,
+      "duplicatesRemoved": 1,
+      "bytes": 47737
+    },
+    "kerala": {
+      "name": "Kerala",
+      "count": 154,
+      "duplicatesRemoved": 0,
+      "bytes": 45042
+    },
+    "kn": {
+      "name": "KN",
+      "count": 261,
+      "duplicatesRemoved": 0,
+      "bytes": 82925
+    },
+    "madhya-pradesh": {
+      "name": "Madhya Pradesh",
+      "count": 386,
+      "duplicatesRemoved": 2,
+      "bytes": 123705
+    },
+    "maharashtra": {
+      "name": "Maharashtra",
+      "count": 339,
+      "duplicatesRemoved": 1,
+      "bytes": 110854
+    },
+    "manipur": {
+      "name": "Manipur",
+      "count": 79,
+      "duplicatesRemoved": 1,
+      "bytes": 24862
+    },
+    "nagaland": {
+      "name": "Nagaland",
+      "count": 50,
+      "duplicatesRemoved": 0,
+      "bytes": 15507
+    },
+    "odisha": {
+      "name": "Odisha",
+      "count": 197,
+      "duplicatesRemoved": 0,
+      "bytes": 61622
+    },
+    "punjab": {
+      "name": "Punjab",
+      "count": 186,
+      "duplicatesRemoved": 1,
+      "bytes": 54113
+    },
+    "rajasthan": {
+      "name": "Rajasthan",
+      "count": 270,
+      "duplicatesRemoved": 0,
+      "bytes": 91215
+    },
+    "sikkim": {
+      "name": "Sikkim",
+      "count": 37,
+      "duplicatesRemoved": 0,
+      "bytes": 12933
+    },
+    "tamil-nadu": {
+      "name": "Tamil Nadu",
+      "count": 328,
+      "duplicatesRemoved": 1,
+      "bytes": 100326
+    },
+    "telangana": {
+      "name": "Telangana",
+      "count": 169,
+      "duplicatesRemoved": 0,
+      "bytes": 49195
+    },
+    "tripura": {
+      "name": "Tripura",
+      "count": 77,
+      "duplicatesRemoved": 0,
+      "bytes": 25706
+    },
+    "ud": {
+      "name": "UD",
+      "count": 108,
+      "duplicatesRemoved": 0,
+      "bytes": 28897
+    },
+    "uttar-pradesh": {
+      "name": "Uttar Pradesh",
+      "count": 552,
+      "duplicatesRemoved": 10,
+      "bytes": 176100
+    },
+    "uttarakhand": {
+      "name": "Uttarakhand",
+      "count": 425,
+      "duplicatesRemoved": 1,
+      "bytes": 133013
+    },
+    "west-bengal": {
+      "name": "West Bengal",
+      "count": 304,
+      "duplicatesRemoved": 44,
+      "bytes": 101598
+    }
+  }
+}
