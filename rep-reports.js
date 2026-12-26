@@ -77,6 +77,9 @@
       '.rr-tile-ph{width:100%;height:100%;display:grid;place-items:center;padding:.5rem;text-align:center;font-size:.74rem;font-weight:600;color:var(--mute,#6b7280);}' +
       '.rr-age{position:absolute;left:6px;bottom:6px;padding:2px 6px;border-radius:999px;background:rgba(17,24,39,.72);color:#fff;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;}' +
       '.rr-age.is-fixed{background:rgba(22,163,74,.88);}' +
+      '.rr-vbadge{position:absolute;right:6px;top:6px;padding:2px 6px;border-radius:999px;font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;color:#fff;background:rgba(15,23,42,.75);}' +
+      '.rr-vbadge.is-verified{background:rgba(22,163,74,.92);}' +
+      '.rr-vbadge.is-reopened{background:rgba(185,28,28,.92);}' +
       '.rr-works-ctl{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem;align-items:center;}' +
       '.rr-works-ctl input{flex:1 1 200px;min-width:160px;background:var(--panel,#ffffff);color:var(--text-main,#111827);border:1px solid var(--line,#e5e7eb);border-radius:999px;padding:.42rem .9rem;font:inherit;font-size:.84rem;}' +
       '.rr-works-ctl input:focus-visible{outline:3px solid var(--accent,#dc2626);outline-offset:2px;}' +
@@ -354,8 +357,14 @@
           var inner = p
             ? '<img src="' + esc(p) + '" alt="' + esc(r.landmark || r.category || 'Civic report') + '" loading="lazy">'
             : '<div class="rr-tile-ph">' + esc(r.landmark || r.category || 'Report') + '</div>';
+          var vbadge = '';
+          if (fx && r.closure_distance_m != null && Number(r.closure_distance_m) <= 50) {
+            vbadge = '<span class="rr-vbadge is-verified">Verified &le;50m</span>';
+          } else if (r.reopen_count && Number(r.reopen_count) > 0) {
+            vbadge = '<span class="rr-vbadge is-reopened">Reopened &times;' + Number(r.reopen_count) + '</span>';
+          }
           return '<a class="rr-tile" href="kasa.html?report=' + encodeURIComponent(r.id) + '" target="_top">' +
-            inner + '<span class="rr-age' + (fx ? ' is-fixed' : '') + '">' + (fx ? 'Fixed · ' : '') + d + 'd</span></a>';
+            inner + vbadge + '<span class="rr-age' + (fx ? ' is-fixed' : '') + '">' + (fx ? 'Fixed · ' : '') + d + 'd</span></a>';
         }).join('') : '<p class="mp-text" style="grid-column:1/-1;margin:.35rem 0;">No reports match this filter.</p>';
       }
       if (noteEl) {
