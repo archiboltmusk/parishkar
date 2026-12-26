@@ -50,7 +50,7 @@
     const lng = Number(((x0 + x1) / 2).toFixed(4));
     const span = Math.max(Math.abs(y1 - y0), Math.abs(x1 - x0));
     const zoom = span > 1.2 ? 9 : span > 0.6 ? 10 : span > 0.25 ? 11 : 12;
-    return { lat, lng, zoom };
+    return { lat, lng, zoom, bounds: [x0, y0, x1, y1] };
   }
   function wireMapBtn(btn, info){
     if (!btn || !info) return;
@@ -62,7 +62,7 @@
     btn.addEventListener('click', e => {
       if (window.parent && window.parent !== window){
         e.preventDefault();
-        window.parent.postMessage({ type: 'parishkar:focus-map', lat: info.lat, lng: info.lng, zoom: info.zoom, ac: info.ac, state: info.state || '' }, location.origin);
+        window.parent.postMessage({ type: 'parishkar:focus-map', lat: info.lat, lng: info.lng, zoom: info.zoom, bounds: info.bounds || null, ac: info.ac, state: info.state || '' }, location.origin);
       }
     });
   }
@@ -116,7 +116,11 @@
     const nextHit = seats.find(s => String(s.ac) === nextAc);
     if (nextHit) {
       renderProfile(nextHit);
-      if (history.replaceState) history.replaceState(null, '', `mla.html?ac=${encodeURIComponent(nextAc)}${fromReportId ? '&from=' + encodeURIComponent(fromReportId) : ''}`);
+      const nextUrl = `mla.html?ac=${encodeURIComponent(nextAc)}${fromReportId ? '&from=' + encodeURIComponent(fromReportId) : ''}`;
+      if (history.replaceState) history.replaceState(null, '', nextUrl);
+      if (window.parent && window.parent !== window) {
+        try { window.parent.postMessage({ type: 'parishkar:panel-url', url: nextUrl, rep: `ac:${nextAc}` }, location.origin); } catch (_) {}
+      }
       window.scrollTo(0, 0);
     }
   });
@@ -139,6 +143,15 @@
       let hits = dnRows.filter(isDm);
       if (!hits.length) hits = dnRows;
       if (!hits.length) return;
+      const nameKey = s => String(s || '').toLowerCase().replace(/\b(shri|sri|smt|dr|mr|mrs|ms|prof|adv)\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).sort().join(' ');
+      const byName = new Map();
+      const score = o => (o.batch ? 2 : 0) + (o.verifiedDate ? 2 : 0) + (o.sourceUrl ? 1 : 0);
+      hits.forEach(o => {
+        const k = nameKey(o.name) || norm(o.name);
+        const prev = byName.get(k);
+        if (!prev || score(o) > score(prev)) byName.set(k, o);
+      });
+      hits = Array.from(byName.values());
       slot.innerHTML = `<h2 class="mp-h">Executive counterpart (IAS / IPS)</h2><div class="mp-box">${hits.slice(0, 3).map(o => `<div class="mp-row" style="align-items:flex-start;"><div><b>${esc(o.name)}</b> <span class="mp-chip" style="font-size:11px;padding:1px 7px;">${esc(o.service)}${o.batch ? ' ' + esc(o.batch) : ''}</span><div class="mp-src" style="margin:2px 0 0;">${esc(o.designation || '')}${o.placeOfPosting ? ' · Posted at: ' + esc(o.placeOfPosting) : ''}${o.verifiedDate ? ' · Since ' + esc(o.verifiedDate) : ''}</div></div><div class="mp-val">${o.sourceUrl ? `<a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a>` : ''}</div></div>`).join('')}<p class="mp-src" style="margin:8px 0 0;"><a href="cadre.html">Browse all ${(cd.summary?.total || cd.officers.length).toLocaleString()} serving IAS &amp; IPS officers →</a></p></div>`;
     });
   }
@@ -304,16 +317,21 @@
           ? `<a class="mp-btn mp-btn-sec" href="tel:+91${esc(nv.mobile)}">${ICON_PHONE}<span>Call MLA</span></a>`
           : (nv.email ? `<a class="mp-btn mp-btn-sec" href="mailto:${esc(nv.email)}">${ICON_MAIL}<span>Email MLA</span></a>` : `<a class="mp-btn mp-btn-sec" href="${esc(rtiHref)}">Draft RTI →</a>`)}
       </div>
-      <div class="mp-actions">
-        ${nv.mobile && nv.email ? `<a class="mp-btn mp-btn-sec" href="mailto:${esc(nv.email)}">${ICON_MAIL}<span>Email</span></a>` : ''}
-        ${nv.profileUrl ? `<a class="mp-btn mp-btn-sec" href="${esc(nv.profileUrl)}" target="_blank" rel="noopener">NeVA profile ↗</a>` : ''}
-        <button class="mp-btn mp-btn-sec" type="button" id="mla-copy-brief">Copy brief</button>
-        <button class="mp-btn mp-btn-sec" type="button" onclick="window.print()">${ICON_PRINT}<span>Print</span></button>
-        ${nv.mobile || nv.email ? `<a class="mp-btn mp-btn-sec" href="${esc(rtiHref)}">Draft RTI</a>` : ''}
+      <div class="mp-actions" style="align-items:center;gap:6px;">
         <a class="mp-btn mp-btn-sec" id="mla-show-map" href="kasa.html" target="_top">${ICON_MAP}<span>Show on map</span></a>
-        <a class="mp-btn mp-btn-sec" href="mlalad.html">MLA/MP Funds →</a>
-        <a class="mp-btn mp-btn-sec" href="audit.html">Audit →</a>
-        ${s.ac === 242 ? '<a class="mp-btn mp-btn-sec" href="ward.html">Purulia town wards →</a>' : ''}
+        <details class="mp-more-tools" style="display:inline-block;">
+          <summary class="mp-btn mp-btn-sec" style="list-style:none;cursor:pointer;">More tools ▾</summary>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+            ${nv.mobile && nv.email ? `<a class="mp-btn mp-btn-sec" href="mailto:${esc(nv.email)}">${ICON_MAIL}<span>Email</span></a>` : ''}
+            ${nv.profileUrl ? `<a class="mp-btn mp-btn-sec" href="${esc(nv.profileUrl)}" target="_blank" rel="noopener">NeVA profile ↗</a>` : ''}
+            <button class="mp-btn mp-btn-sec" type="button" id="mla-copy-brief">Copy brief</button>
+            <button class="mp-btn mp-btn-sec" type="button" onclick="window.print()">${ICON_PRINT}<span>Print</span></button>
+            ${nv.mobile || nv.email ? `<a class="mp-btn mp-btn-sec" href="${esc(rtiHref)}">Draft RTI</a>` : ''}
+            <a class="mp-btn mp-btn-sec" href="mlalad.html">MLA/MP Funds →</a>
+            <a class="mp-btn mp-btn-sec" href="audit.html">Audit →</a>
+            ${s.ac === 242 ? '<a class="mp-btn mp-btn-sec" href="ward.html">Purulia town wards →</a>' : ''}
+          </div>
+        </details>
       </div>
       ${hasPuruliaReports ? `
         <div class="rr-tabs" role="tablist" aria-label="MLA profile views">

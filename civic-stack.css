@@ -3,15 +3,16 @@
 .cs-bar {
   position: absolute;
   bottom: 18px;
-  left: 50%;
+  left: calc(var(--map-inset-left, 0px) + (100vw - var(--map-inset-left, 0px)) / 2);
   transform: translateX(-50%);
   z-index: 6;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  max-width: min(94vw, 680px);
+  max-width: min(calc(100vw - var(--map-inset-left, 0px) - 32px), 680px);
   pointer-events: none;
+  transition: left .28s cubic-bezier(.32,.72,0,1), max-width .28s cubic-bezier(.32,.72,0,1);
 }
 
 .cs-crumb,

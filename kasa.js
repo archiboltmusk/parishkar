@@ -453,6 +453,25 @@ async function init(){
       userMovedMap = true;
       mapReady.then(() => { mainMap.jumpTo({ center: [at[1], at[0]], zoom: at[2] }); openArea(at[0], at[1]); });
     }
+    const getMapPadding = (overrides = {}) => {
+      const narrow = window.innerWidth <= 640;
+      const slideLeft = (!narrow && window.KasaSlideout && typeof window.KasaSlideout.getLeftInset === 'function')
+        ? window.KasaSlideout.getLeftInset()
+        : 0;
+      return {
+        top: overrides.top != null ? overrides.top : 96,
+        bottom: overrides.bottom != null ? overrides.bottom : (narrow ? 220 : 120),
+        left: overrides.left != null ? overrides.left : (narrow ? 36 : slideLeft + 48),
+        right: overrides.right != null ? overrides.right : (narrow ? 36 : 56)
+      };
+    };
+    window.__kasaGetMapPadding = getMapPadding;
+    window.addEventListener('parishkar:inset-change', () => {
+      mapReady.then(() => {
+        if (!mainMap) return;
+        mainMap.easeTo({ padding: getMapPadding(), duration: 280, essential: true });
+      });
+    });
     // Instant in-place map focus from slideout iframes (e.g. mla.html "Show on map").
     window.addEventListener('message', e => {
       if (e.origin !== location.origin || !e.data || e.data.type !== 'parishkar:focus-map') return;
@@ -460,11 +479,19 @@ async function init(){
       if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
       const rawZ = Number(e.data.zoom);
       const zoom = Number.isFinite(rawZ) ? Math.min(18, Math.max(3.5, rawZ)) : 10;
+      const b = Array.isArray(e.data.bounds) && e.data.bounds.length === 4 && e.data.bounds.every(v => Number.isFinite(Number(v)))
+        ? e.data.bounds.map(Number)
+        : null;
       userMovedMap = true;
       if (window.innerWidth <= 640 && window.KasaSlideout) window.KasaSlideout.close();
       mapReady.then(() => {
         if (!mainMap) return;
-        mainMap.flyTo({ center: [lng, lat], zoom, essential: true });
+        const pad = getMapPadding({ top: 96, bottom: window.innerWidth <= 640 ? 220 : 130, right: window.innerWidth <= 640 ? 36 : 64 });
+        if (b) {
+          mainMap.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: pad, maxZoom: 13, duration: 750, essential: true });
+        } else {
+          mainMap.flyTo({ center: [lng, lat], zoom, padding: pad, essential: true });
+        }
         openArea(lat, lng);
       });
     });
@@ -3078,7 +3105,7 @@ function areaBounds(f){
 
 function zoomToArea(){
   userMovedMap = true;
-  mainMap.fitBounds(areaBounds(areaFeature()), { padding: { top: 90, bottom: 260, left: 40, right: 40 }, duration: 900, essential: true });
+  mainMap.fitBounds(areaBounds(areaFeature()), { padding: window.__kasaGetMapPadding ? window.__kasaGetMapPadding({ top: 90, bottom: 260, right: 40 }) : { top: 90, bottom: 260, left: 40, right: 40 }, duration: 900, essential: true });
 }
 
 /* Map control: zoom back out to the whole area after the user has zoomed or panned in. */
@@ -3261,7 +3288,7 @@ class PlaceFindControl {
     if (!b || !mainMap) return;
     userMovedMap = true;
     if (x.key && x.kind !== 'block') KasaPlaces.remember(x.key);
-    mainMap.fitBounds([[b.min_lng, b.min_lat], [b.max_lng, b.max_lat]], { padding: 36, duration: 800 });
+    mainMap.fitBounds([[b.min_lng, b.min_lat], [b.max_lng, b.max_lat]], { padding: window.__kasaGetMapPadding ? window.__kasaGetMapPadding({ top: 90, bottom: 120, right: 48 }) : 36, duration: 800 });
   }
 }
 
@@ -3321,7 +3348,7 @@ function selectWard(n, place = null){
         userMovedMap = true;
         const narrow = window.innerWidth <= 640;
         mainMap.fitBounds(areaBounds(wf), {
-          padding: narrow ? { top: 90, bottom: 260, left: 36, right: 36 } : { top: 90, bottom: 140, left: 330, right: 60 },
+          padding: window.__kasaGetMapPadding ? window.__kasaGetMapPadding({ top: 90, bottom: narrow ? 260 : 140, right: narrow ? 36 : 60, left: narrow ? 36 : Math.max(330, (window.KasaSlideout?.getLeftInset?.() || 0) + 48) }) : (narrow ? { top: 90, bottom: 260, left: 36, right: 36 } : { top: 90, bottom: 140, left: 330, right: 60 }),
           maxZoom: 15.5,
           duration: 600,
           essential: true
@@ -7713,14 +7740,14 @@ async function openRepProfile(key){
     const raw = String(key || '');
     const mAc = raw.match(/^(?:ac|mla):(\d+)$/i);
     if (mAc){
-      window.KasaSlideout.open('mla.html?ac=' + encodeURIComponent(mAc[1]), { mode: 'wide', title: 'MLA profile' });
+      window.KasaSlideout.open('mla.html?ac=' + encodeURIComponent(mAc[1]), { mode: 'narrow', title: 'MLA profile' });
       return;
     }
     const mPc = raw.match(/^(?:pc|mp):(.+)$/i);
     if (mPc){
       const slug = mPc[1].trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       if (slug){
-        window.KasaSlideout.open('mp.html?state=west-bengal&seat=' + encodeURIComponent(slug), { mode: 'wide', title: 'MP profile' });
+        window.KasaSlideout.open('mp.html?state=west-bengal&seat=' + encodeURIComponent(slug), { mode: 'narrow', title: 'MP profile' });
         return;
       }
     }

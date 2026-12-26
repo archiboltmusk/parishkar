@@ -19,8 +19,8 @@
     "join.html": { title: "Join", mode: "narrow" },
     "suggest-feature.html": { title: "Suggest a feature", mode: "narrow" },
     "ward.html": { title: "Ward scorecard", mode: "wide" },
-    "mp.html": { title: "MP profile", mode: "wide" },
-    "mla.html": { title: "MLA profile", mode: "wide" },
+    "mp.html": { title: "MP profile", mode: "narrow" },
+    "mla.html": { title: "MLA profile", mode: "narrow" },
     "cadre.html": { title: "IAS & IPS Directory", mode: "wide" },
     "audit.html": { title: "Asset-Jump Audit", mode: "wide" },
     "rti-ledger.html": { title: "RTI Ledger", mode: "wide" },
@@ -85,7 +85,7 @@
       "@keyframes kSlideoutPulse{0%,100%{opacity:.55;}50%{opacity:1;}}" +
       "#k-slideout.k-slideout{--ks-bg:var(--pk-surface,#fff);--ks-bg-2:var(--pk-surface-2,#f8fafc);--ks-bd:var(--pk-border,rgba(17,24,39,.12));--ks-fg:var(--pk-text,#0f172a);--ks-muted:var(--text-md,#475569);--ks-skel:var(--pk-surface-2,#e5e7eb);--ks-w:min(420px,calc(100vw - 56px));position:fixed!important;top:0!important;bottom:0!important;left:56px!important;z-index:950!important;width:var(--ks-w)!important;max-width:calc(100vw - 56px)!important;height:100dvh!important;margin:0!important;transform:translateX(calc(-100% - 56px))!important;opacity:0;visibility:hidden;pointer-events:none;transition:transform .28s cubic-bezier(.32,.72,0,1),width .24s cubic-bezier(.32,.72,0,1),opacity .2s ease,visibility .28s!important;background:var(--ks-bg)!important;color:var(--ks-fg);border-right:1px solid var(--ks-bd)!important;box-shadow:10px 0 32px rgba(0,0,0,.18)!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;will-change:transform,opacity,width;}" +
       "html[data-theme='dark'] #k-slideout.k-slideout{--ks-bg:#111114;--ks-bg-2:#1c1c21;--ks-bd:rgba(255,255,255,.12);--ks-fg:#f4f4f5;--ks-muted:#a1a1aa;--ks-skel:#27272a;box-shadow:10px 0 36px rgba(0,0,0,.52)!important;}" +
-      "#k-slideout.k-slideout[data-mode='wide']{--ks-w:min(680px,calc(100vw - 56px));}" +
+      "#k-slideout.k-slideout[data-mode='wide']{--ks-w:min(680px,46vw,calc(100vw - 56px));}" +
       "#k-slideout.k-slideout.is-open{transform:translateX(0)!important;opacity:1;visibility:visible;pointer-events:auto;}" +
       "#k-slideout.k-slideout[hidden]{display:none!important;}" +
       "#k-slideout .k-slideout-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.7rem .95rem;background:var(--ks-bg);border-bottom:1px solid var(--ks-bd);touch-action:pan-y;}" +
@@ -113,7 +113,7 @@
       "#k-slideout .k-slideout-retry{padding:.42rem .9rem;border:0;border-radius:999px;background:#dc2626;color:#fff;font:600 .82rem/1.2 inherit;cursor:pointer;}" +
       "body.k-slideout-open .k-ward-card{display:none!important;}" +
       "@media(min-width:900px){.k-map-topbar,.k-map-pill{transition:left .26s cubic-bezier(.32,.72,0,1)!important;}body.k-slideout-open .k-map-topbar,body.k-slideout-open .k-map-pill{left:480px!important;}}" +
-      "@media(min-width:1180px){body.k-slideout-open[data-slideout-mode='wide'] .k-map-topbar,body.k-slideout-open[data-slideout-mode='wide'] .k-map-pill{left:740px!important;}}" +
+      "@media(min-width:1180px){body.k-slideout-open[data-slideout-mode='wide'] .k-map-topbar,body.k-slideout-open[data-slideout-mode='wide'] .k-map-pill{left:calc(min(680px,46vw,calc(100vw - 56px)) + 64px)!important;}}" +
       "@media(max-width:640px){#k-slideout.k-slideout,#k-slideout.k-slideout[data-mode='wide']{left:0!important;--ks-w:100vw;width:100vw!important;max-width:100vw!important;transform:translateX(-100%)!important;}#k-slideout.k-slideout.is-open{transform:translateX(0)!important;}}" +
       "@media(prefers-reduced-motion:reduce){#k-slideout.k-slideout,#k-slideout .k-slideout-frame,#k-slideout .k-slideout-skel,.k-map-topbar,.k-map-pill{transition:none!important;}#k-slideout .k-slideout-skel-bar{animation:none!important;}}";
     document.head.appendChild(st);
@@ -379,6 +379,50 @@
     }
   }
 
+
+  function getLeftInset() {
+    if (!drawer || drawer.hidden || !document.body.classList.contains("k-slideout-open")) return 0;
+    if (window.innerWidth <= 640) return 0;
+    var vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+    var mode = drawer.dataset.mode || "narrow";
+    var rail = 56;
+    var w = mode === "wide" ? Math.min(680, Math.round(vw * 0.46), vw - rail) : Math.min(420, vw - rail);
+    return Math.max(0, Math.round(rail + w));
+  }
+
+  function syncMapInset() {
+    var left = getLeftInset();
+    document.documentElement.style.setProperty("--map-inset-left", left + "px");
+    try {
+      window.dispatchEvent(new CustomEvent("parishkar:inset-change", { detail: { left: left } }));
+    } catch (_) {}
+  }
+
+  var _insetResizeTimer = null;
+  window.addEventListener("resize", function () {
+    if (_insetResizeTimer) clearTimeout(_insetResizeTimer);
+    _insetResizeTimer = setTimeout(syncMapInset, 80);
+  });
+
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data || e.data.type !== "parishkar:panel-url") return;
+    if (!drawer || drawer.hidden) return;
+    var nextUrl = e.data.url;
+    if (typeof nextUrl === "string" && nextUrl) {
+      var route = matchRoute(nextUrl);
+      if (route) {
+        openUrl = route.url;
+        if (fullLink) fullLink.href = route.url;
+        try {
+          var u = new URL(location.href);
+          u.searchParams.set("panel", route.url);
+          if (typeof e.data.rep === "string" && e.data.rep) u.searchParams.set("rep", e.data.rep);
+          history.replaceState(null, "", u.pathname + u.search + u.hash);
+        } catch (_) {}
+      }
+    }
+  });
+
   function open(href, opts) {
     var route = matchRoute(href);
     var url = route ? route.url : href;
@@ -411,6 +455,7 @@
     drawer.setAttribute("aria-hidden", "false");
     document.body.classList.add("k-slideout-open");
     document.body.dataset.slideoutMode = mode;
+    syncMapInset();
     if (!fromPopstate && route) syncUrl(route.url, false);
     requestAnimationFrame(function () {
       if (drawer && !drawer.hidden) {
@@ -429,6 +474,7 @@
     drawer.setAttribute("aria-hidden", "true");
     document.body.classList.remove("k-slideout-open");
     delete document.body.dataset.slideoutMode;
+    syncMapInset();
     historyStack = [];
     if (backBtn) backBtn.hidden = true;
     if (!fromPopstate) syncUrl("", replaceUrl);
@@ -500,7 +546,7 @@
     syncFromLocation();
   }
 
-  window.KasaSlideout = { open: open, close: close, routes: ROUTES };
+  window.KasaSlideout = { open: open, close: close, getLeftInset: getLeftInset, routes: ROUTES };
 })();
 
 

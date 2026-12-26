@@ -350,7 +350,8 @@
             const b = info.bbox;
             const cx = (b[0] + b[2]) / 2;
             const cy = (b[1] + b[3]) / 2;
-            map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 48, maxZoom: 12.5 });
+            const _l = (window.KasaSlideout && window.KasaSlideout.getLeftInset) ? window.KasaSlideout.getLeftInset() : 0;
+            map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: { top: 48, bottom: 88, left: _l + 48, right: 48 }, maxZoom: 12.5 });
             setTimeout(() => showCivicCard(map, cx, cy, null, null), 180);
           });
         });
@@ -390,7 +391,7 @@
       '  <button type="button" class="cs-chip" data-layer="block" aria-pressed="false" title="Block boundaries">Block</button>',
       '  <button type="button" class="cs-chip" data-layer="vil" aria-pressed="false" title="Village / mouza boundaries">Village</button>',
       '</div>',
-      '<div class="cs-hint" id="cs-hint">Tap anywhere on the map to see who is responsible</div>',
+      (function(){ try { return localStorage.getItem('cs_hint_dismissed') === '1' ? '' : '<div class="cs-hint" id="cs-hint">Tap anywhere on the map to see who is responsible</div>'; } catch(_) { return '<div class="cs-hint" id="cs-hint">Tap anywhere on the map to see who is responsible</div>'; } })(),
     ].join('');
     container.appendChild(bar);
     return bar;
@@ -438,10 +439,12 @@
         } else if (p.action === 'wb') {
           map.easeTo({ center: [87.85, 24.3], zoom: 6.3 });
         } else if (p.action === 'in-state' && p.bbox) {
-          map.fitBounds([[p.bbox[0], p.bbox[1]], [p.bbox[2], p.bbox[3]]], { padding: 36, maxZoom: 8.5 });
+          const _l = (window.KasaSlideout && window.KasaSlideout.getLeftInset) ? window.KasaSlideout.getLeftInset() : 0;
+          map.fitBounds([[p.bbox[0], p.bbox[1]], [p.bbox[2], p.bbox[3]]], { padding: { top: 48, bottom: 88, left: _l + 36, right: 36 }, maxZoom: 8.5 });
         } else if (p.feature) {
           const b = p.feature._bbox || geomBounds(p.feature.geometry);
-          if (b) map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 48, maxZoom: p.action === 'blk' ? 12.6 : 10 });
+          const _l = (window.KasaSlideout && window.KasaSlideout.getLeftInset) ? window.KasaSlideout.getLeftInset() : 0;
+          if (b) map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: { top: 48, bottom: 88, left: _l + 48, right: 48 }, maxZoom: p.action === 'blk' ? 12.6 : 10 });
           if (p.action === 'pc') {
             await loadAllData();
             showCivicCard(map, c.lng, c.lat, null, p.feature);
@@ -451,7 +454,14 @@
     });
   }
 
+  function dismissHint() {
+    try { localStorage.setItem('cs_hint_dismissed', '1'); } catch (_) {}
+    var h = document.getElementById('cs-hint');
+    if (h) h.hidden = true;
+  }
+
   function showCivicCard(map, lng, lat, villageProps, forcedPcFeature) {
+    dismissHint();
     dismissCompetingCards();
     const h = document.getElementById('cs-hint'); if (h) h.hidden = true;
     const card = buildCard();
@@ -544,6 +554,16 @@
         `<div class="cs-row-sub">${mp ? `${esc(mp.person)}${mp.party ? ` (${esc(mp.party)})` : ''}` : 'Leader record unavailable'}</div>` +
         `<div class="cs-row-sub">${mpStats}${mpLink}</div>` +
         `</div>`
+      );
+    }
+
+    if (rows.length) {
+      rows.push(
+        '<div class="cs-row">' +
+        '<div class="cs-row-label">Courts &amp; Open Reforms</div>' +
+        '<div class="cs-row-val"><a class="cs-row-link" href="courts.html"><span>Judiciary Upgrades Hub</span><span class="cs-row-chev" aria-hidden="true">›</span></a></div>' +
+        '<div class="cs-row-sub">5.31 Cr pending district cases · <a href="reforms.html">All 9 Sector Reforms →</a></div>' +
+        '</div>'
       );
     }
 
@@ -716,6 +736,13 @@
         `</div>`
       );
 
+      rows.push(
+        '<div class="cs-row">' +
+        '<div class="cs-row-label">Courts &amp; Open Reforms</div>' +
+        '<div class="cs-row-val"><a class="cs-row-link" href="courts.html"><span>Judiciary Upgrades Hub</span><span class="cs-row-chev" aria-hidden="true">›</span></a></div>' +
+        '<div class="cs-row-sub">5.31 Cr pending district cases · <a href="reforms.html">All 9 Sector Reforms →</a></div>' +
+        '</div>'
+      );
       if (bundle.slug) {
         rows.push(
           `<div class="cs-links">` +
