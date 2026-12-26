@@ -263,10 +263,16 @@
     if (oldestWait) rtiParams.set('days_overdue', String(oldestWait));
     if (opts && opts.areaLabel) rtiParams.set('area', opts.areaLabel);
     if (opts && opts.dept) rtiParams.set('dept', opts.dept);
+    var phoneHtml = (opts && opts.phone)
+      ? '<a class="mp-btn mp-btn-sec" style="padding:.4rem .85rem;font-size:.78rem;text-decoration:none;" href="tel:' + esc(String(opts.phone).replace(/[^+\d]/g, '')) + '">Call ' + esc(opts.phoneLabel || opts.phone) + '</a>'
+      : '';
     var escalateHtml = openRows.length
       ? '<div class="rr-from" style="margin-top:.75rem;border-color:rgba(15,23,42,.15);background:var(--pk-surface-2,#f8fafc);">' +
           '<span><strong>Not cleared yet?</strong> Ready letter with ' + openRows.length.toLocaleString('en-IN') + ' open report' + (openRows.length === 1 ? '' : 's') + (oldestWait ? ' (oldest ' + oldestWait + 'd)' : '') + '.</span>' +
-          '<a class="mp-btn" style="padding:.4rem .85rem;font-size:.78rem;text-decoration:none;" href="rti-letter.html?' + esc(rtiParams.toString()) + '" target="_top">Write to the Officer →</a>' +
+          '<div class="rr-from-btns">' +
+            phoneHtml +
+            '<a class="mp-btn" style="padding:.4rem .85rem;font-size:.78rem;text-decoration:none;" href="rti-letter.html?' + esc(rtiParams.toString()) + '" target="_top">Write to the Officer →</a>' +
+          '</div>' +
         '</div>'
       : '';
 

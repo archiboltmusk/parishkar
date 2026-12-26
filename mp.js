@@ -216,6 +216,9 @@
       }
       window.ParishkarRepReports.renderPanel(el, filtered, {
         mapHref: mapHref,
+        areaKey: 'pc:' + activeSeatKey,
+        areaLabel: (s && s.seat ? s.seat : activeSeatKey) + ' Lok Sabha',
+        dept: 'District Magistrate / DISHA Committee',
         emptyNote: 'Live civic reports are currently linked for Purulia Lok Sabha seat.'
       });
     };

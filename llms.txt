@@ -1,0 +1,26 @@
+# Parishkar
+
+> Free, zero-login civic accountability map and public records platform for Purulia, West Bengal, and India.
+
+## Core Pages
+- Report Map: `kasa.html`
+- Ward Accountability Pages: `ward.html`
+- MLA Profiles: `mla.html`
+- MP Profiles: `mp.html`
+- Municipality Hub: `municipality.html`
+- RTI Letter Generator: `rti-letter.html`
+- Escalation Guide: `escalate.html`
+- Courts & Judiciary Upgrades: `courts.html`
+- Sector Reforms Registry: `reforms.html`
+- Accountability Index: `accountability.html`
+
+## Public Data & Schemas
+- Reforms Registry: `data/reforms-registry.json`
+- Judiciary Upgrades: `data/judiciary-upgrades.json`
+- Verified Ward Contractors Schema: `data/ward-contractors.json`
+- Sharded IAS/IPS Cadre Officers (25 states, 5,488 unique): `places/in/cadre/`
+- Vector Boundary Archive (PMTiles, 7 layers): `places/parishkar-boundaries.pmtiles`
+
+## Read-Only API Scaffold
+- Aggregate civic report summary Edge Function: `supabase/functions/kasa-summary/index.ts`
+- Privacy guarantee: Zero reporter names, contacts, or personal identifiers. Read-only aggregate counts, median/oldest wait days, aging buckets, severity split, and top open areas only.

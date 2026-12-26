@@ -2,7 +2,7 @@
    - keeps the page usable offline (reports queue and upload later)
    - shows "new report near you" alerts and opens the report when tapped */
 
-const VERSION = 'kasa-v2-594';
+const VERSION = 'kasa-v2-595';
 const SHELL = [
   'kasa.html',
   'courts.html',
@@ -52,7 +52,7 @@ const SHELL = [
   'packs/kolkata.json',
   'kasa-upgrades.js',
   'kasa-slideout.js',
-  'kasa.js?v=503',
+  'kasa.js?v=506',
   'kasa-intelligence.css',
   'kasa-intelligence.mjs',
   'kasa-intelligence-feeds.mjs',

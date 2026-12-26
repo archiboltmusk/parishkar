@@ -380,6 +380,9 @@
           if (badge) { badge.textContent = filtered.length ? String(filtered.length) : ''; badge.hidden = !filtered.length; }
           window.ParishkarRepReports.renderPanel($('mla-reports-container'), filtered, {
             mapHref: 'kasa.html',
+            areaKey: 'ac:' + s.ac,
+            areaLabel: `${s.name} (AC ${s.ac})`,
+            dept: 'District Magistrate / BDO / Municipality',
             emptyNote: `No live civic reports mapped to ${s.name} (AC ${s.ac}) yet.`
           });
         };
