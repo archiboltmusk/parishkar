@@ -325,7 +325,7 @@
       <div class="mp-actions" style="align-items:center;gap:6px;">
         <a class="mp-btn mp-btn-sec" id="mla-show-map" href="kasa.html" target="_top">${ICON_MAP}<span>Show on map</span></a>
         <details class="mp-more-tools" style="display:inline-block;">
-          <summary class="mp-btn mp-btn-sec" style="list-style:none;cursor:pointer;">More tools ▾</summary>
+          <summary class="mp-btn mp-btn-sec" style="list-style:none;cursor:pointer;">${((document.documentElement.lang||"").startsWith("bn")?"আরও টুল ▾":(document.documentElement.lang||"").startsWith("hi")?"और टूल ▾":"More tools ▾")}</summary>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
             ${nv.mobile && nv.email ? `<a class="mp-btn mp-btn-sec" href="mailto:${esc(nv.email)}">${ICON_MAIL}<span>Email</span></a>` : ''}
             ${nv.profileUrl ? `<a class="mp-btn mp-btn-sec" href="${esc(nv.profileUrl)}" target="_blank" rel="noopener">NeVA profile ↗</a>` : ''}
