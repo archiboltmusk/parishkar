@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Convert GeoJSON boundary files under places/ into a single PMTiles vector archive.
+# Convert core GeoJSON boundary files under places/ into a single PMTiles vector archive.
 # Requires tippecanoe (brew install tippecanoe).
 set -euo pipefail
 
@@ -13,10 +13,13 @@ fi
 
 INPUTS=()
 for f in \
-  "$ROOT/places/purulia-wards.geojson" \
-  "$ROOT/places/west-bengal-districts.geojson" \
-  "$ROOT/places/wb-ac.geojson" \
-  "$ROOT/places/wb-pc.geojson"; do
+  "$ROOT/places/in_states.geojson" \
+  "$ROOT/places/wb_districts.geojson" \
+  "$ROOT/places/wb_parliament.geojson" \
+  "$ROOT/places/wb_assembly.geojson" \
+  "$ROOT/places/wb_blocks.geojson" \
+  "$ROOT/places/wb_towns.geojson" \
+  "$ROOT/places/kolkata_wards.geojson"; do
   [ -f "$f" ] && INPUTS+=("$f")
 done
 
@@ -26,5 +29,5 @@ if [ "${#INPUTS[@]}" -eq 0 ]; then
 fi
 
 echo "Building $OUT from ${#INPUTS[@]} files..."
-tippecanoe -o "$OUT" --force --zg --drop-densest-as-needed --extend-zooms-if-still-dropping "${INPUTS[@]}"
+tippecanoe -o "$OUT" --force -zg --drop-densest-as-needed --extend-zooms-if-still-dropping "${INPUTS[@]}"
 ls -lh "$OUT"
