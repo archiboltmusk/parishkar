@@ -5680,6 +5680,12 @@ html[data-theme="dark"] .ku-launch-sub {
     left: 696px !important;
     transition: left 0.18s ease;
   }
+  body[data-app-layout].k-side-open .cs-bar {
+    --map-inset-left: 432px;
+  }
+  body[data-app-layout].k-side-lb-open .cs-bar {
+    --map-inset-left: 688px;
+  }
 }
 
 /* #2 Tighter leaderboard rows & crisp two-way hover sync */
