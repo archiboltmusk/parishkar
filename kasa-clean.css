@@ -2047,12 +2047,14 @@ html[data-theme="dark"] body[data-app-layout] .k-map-topbar #k-filter-toggle {
   body[data-app-layout] .k-map-pill #k-fixed-chip {
     display: none !important;
   }
-  /* Centered floating circular chevron overlapping the bottom edge of the stats pill */
+  /* Inline chevron aligned on the right edge inside the stats pill */
   body[data-app-layout] .k-map-pill .k-pill-expand {
     position: absolute !important;
-    left: 50% !important;
-    bottom: -10px !important;
-    transform: translateX(-50%) !important;
+    right: 8px !important;
+    left: auto !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -2065,7 +2067,7 @@ html[data-theme="dark"] body[data-app-layout] .k-map-topbar #k-filter-toggle {
     border: 1px solid rgba(15, 23, 42, 0.1) !important;
     background: #ffffff !important;
     color: #334155 !important;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14) !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1) !important;
     z-index: 9 !important;
   }
   body[data-app-layout] .k-map-pill .k-pill-expand:hover {

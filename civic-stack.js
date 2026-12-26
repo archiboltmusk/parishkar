@@ -617,6 +617,7 @@
       '<div class="cs-card-foot">Source: Survey of India / LGD boundaries, wb_leaders.json, wb_mplads.json &amp; OpenAQ.</div>',
     ].join('');
 
+    document.querySelector('#k-slideout.is-open .k-slideout-close')?.click();
     card.hidden = false;
     card.querySelector('.cs-close').addEventListener('click', () => {
       card.hidden = true;
