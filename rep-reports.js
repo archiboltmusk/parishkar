@@ -205,8 +205,15 @@
       strip.type = 'button';
       strip.id = 'rr-ov-strip';
       strip.className = 'rr-ov-strip';
-      strip.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0 0 12px;padding:10px 14px;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc;color:#0f172a;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;cursor:pointer;text-align:left;';
-      strip.innerHTML = '<span><strong style="color:#dc2626">' + openRows.length + ' open</strong> · <strong>' + fixedRows.length + ' cleared</strong> · ' + medianWait + 'd median wait</span><span style="color:#475569;white-space:nowrap">View reports →</span>';
+      strip.style.cssText = 'display:block;width:100%;margin:0 0 14px;padding:12px 14px;border:1px solid var(--border,var(--pk-border,#e5e7eb));border-radius:14px;background:var(--pk-surface-2,#f8fafc);color:var(--text-hi,#0f172a);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;cursor:pointer;text-align:left;';
+      strip.innerHTML =
+        '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px;">' +
+          '<div><div style="font-size:20px;font-weight:800;line-height:1.1;color:#dc2626;">' + openRows.length.toLocaleString('en-IN') + '</div><div style="font-size:11px;color:var(--text-md,#475569);margin-top:2px;">open</div></div>' +
+          '<div style="border-left:1px solid var(--border,var(--pk-border,#e5e7eb));padding-left:10px;"><div style="font-size:20px;font-weight:800;line-height:1.1;">' + fixedRows.length.toLocaleString('en-IN') + '</div><div style="font-size:11px;color:var(--text-md,#475569);margin-top:2px;">cleared</div></div>' +
+          '<div style="border-left:1px solid var(--border,var(--pk-border,#e5e7eb));padding-left:10px;"><div style="font-size:20px;font-weight:800;line-height:1.1;">' + medianWait + '</div><div style="font-size:11px;color:var(--text-md,#475569);margin-top:2px;">days wait</div></div>' +
+        '</div>' +
+        '<div class="rr-spark" role="img" aria-label="12-week report volume trend" style="margin-bottom:6px;">' + bars + '</div>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-md,#475569);"><span>12 weeks ago</span><span style="font-weight:700;color:var(--text-hi,#0f172a);">View reports →</span></div>';
       strip.addEventListener('click', function () {
         var rTab = document.querySelector('[data-mp-tab="reports"],[data-mla-tab="reports"]');
         if (rTab) rTab.click();
