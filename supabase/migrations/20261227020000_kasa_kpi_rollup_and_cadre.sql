@@ -1,5 +1,5 @@
 -- Canonical officer directory + KPI rollup view + bbox report query RPC
--- Generated for Parishkar database & map architecture upgrade (2026-12-27)
+-- Targets live public.reports schema (id, lat, lng, status, created_at, resolved_at, moderation_status)
 
 CREATE TABLE IF NOT EXISTS public.cadre_officers (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -34,23 +34,26 @@ BEGIN
   END IF;
 END $$;
 
--- Fast pre-aggregated civic KPIs so record.html, mla.html, and analytics never render slow/zero counts
-CREATE MATERIALIZED VIEW IF NOT EXISTS public.kasa_kpi_rollup AS
+-- Recreate materialized view cleanly against public.reports
+DROP MATERIALIZED VIEW IF EXISTS public.kasa_kpi_rollup;
+
+CREATE MATERIALIZED VIEW public.kasa_kpi_rollup AS
 SELECT
   count(*)::bigint AS total_reports,
-  count(*) FILTER (WHERE coalesce(status, 'pending_review') NOT IN ('resolved', 'closed', 'rejected'))::bigint AS open_reports,
-  count(*) FILTER (WHERE status IN ('resolved', 'closed'))::bigint AS resolved_reports,
+  count(*) FILTER (WHERE coalesce(status, 'open') NOT IN ('resolved', 'fixed', 'closed', 'rejected'))::bigint AS open_reports,
+  count(*) FILTER (WHERE status IN ('resolved', 'fixed', 'closed'))::bigint AS resolved_reports,
   CASE
     WHEN count(*) = 0 THEN 0::numeric(5,1)
-    ELSE round((count(*) FILTER (WHERE status IN ('resolved', 'closed'))::numeric * 100.0) / count(*), 1)
+    ELSE round((count(*) FILTER (WHERE status IN ('resolved', 'fixed', 'closed'))::numeric * 100.0) / count(*), 1)
   END AS resolution_rate_pct,
   percentile_cont(0.5) WITHIN GROUP (
     ORDER BY extract(epoch FROM (coalesce(resolved_at, now()) - created_at)) / 86400.0
   ) FILTER (WHERE created_at IS NOT NULL) AS median_wait_days,
   count(*) FILTER (WHERE created_at >= now() - interval '30 days')::bigint AS filed_last_30d,
-  count(*) FILTER (WHERE status IN ('resolved', 'closed') AND resolved_at >= now() - interval '30 days')::bigint AS resolved_last_30d,
+  count(*) FILTER (WHERE status IN ('resolved', 'fixed', 'closed') AND resolved_at >= now() - interval '30 days')::bigint AS resolved_last_30d,
   now() AS refreshed_at
-FROM public.civic_reports;
+FROM public.reports
+WHERE coalesce(moderation_status, 'approved') = 'approved';
 
 CREATE OR REPLACE FUNCTION public.kasa_reports_in_bbox(
   p_west DOUBLE PRECISION,
@@ -61,19 +64,20 @@ CREATE OR REPLACE FUNCTION public.kasa_reports_in_bbox(
 )
 RETURNS TABLE (
   id UUID,
-  latitude DOUBLE PRECISION,
-  longitude DOUBLE PRECISION,
+  lat DOUBLE PRECISION,
+  lng DOUBLE PRECISION,
   status TEXT,
-  created_at TIMESTAMP,
-  resolved_at TIMESTAMP
+  created_at TIMESTAMPTZ,
+  resolved_at TIMESTAMPTZ
 )
 LANGUAGE sql
 STABLE
 AS $$
-  SELECT r.id, r.latitude, r.longitude, r.status, r.created_at, r.resolved_at
-  FROM public.civic_reports r
-  WHERE r.longitude BETWEEN p_west AND p_east
-    AND r.latitude BETWEEN p_south AND p_north
+  SELECT r.id, r.lat, r.lng, r.status, r.created_at, r.resolved_at
+  FROM public.reports r
+  WHERE coalesce(r.moderation_status, 'approved') = 'approved'
+    AND r.lng BETWEEN p_west AND p_east
+    AND r.lat BETWEEN p_south AND p_north
   ORDER BY r.created_at DESC
   LIMIT LEAST(GREATEST(coalesce(p_limit, 500), 1), 2000);
 $$;
