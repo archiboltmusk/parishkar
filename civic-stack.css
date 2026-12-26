@@ -186,6 +186,43 @@
   color: var(--accent, #0f766e);
   text-decoration: underline;
 }
+.cs-row-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.cs-row-link:hover {
+  color: var(--accent, #0f766e);
+}
+.cs-row-chev {
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0.5;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.cs-row-link:hover .cs-row-chev {
+  opacity: 1;
+  transform: translateX(2px);
+}
+.cs-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 2px 2px 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+.cs-links a {
+  color: var(--accent, #0f766e);
+  text-decoration: none;
+}
+.cs-links a:hover {
+  text-decoration: underline;
+}
 
 .cs-pill {
   display: inline-block;

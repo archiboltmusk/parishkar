@@ -513,10 +513,14 @@
     }
 
     if (acNo || mla) {
+      const mlaTitle = `${esc(mla?.name || `AC #${acNo}`)}${acNo ? ` <span class="cs-pill">AC ${esc(acNo)}</span>` : ''}`;
+      const mlaVal = acNo
+        ? `<a class="cs-row-link" href="kasa.html?rep=ac:${encodeURIComponent(acNo)}"><span>${mlaTitle}</span><span class="cs-row-chev" aria-hidden="true">›</span></a>`
+        : mlaTitle;
       rows.push(
         `<div class="cs-row">` +
         `<div class="cs-row-label">Your MLA (State Assembly)</div>` +
-        `<div class="cs-row-val">${esc(mla?.name || `AC #${acNo}`)}${acNo ? ` <span class="cs-pill">AC ${esc(acNo)}</span>` : ''}</div>` +
+        `<div class="cs-row-val">${mlaVal}</div>` +
         `<div class="cs-row-sub">${mla ? `${esc(mla.person)}${mla.party ? ` (${esc(mla.party)})` : ''}` : 'Leader record unavailable'}</div>` +
         `</div>`
       );
@@ -529,10 +533,14 @@
       const mpLink = mplads?.url
         ? ` · <a href="${esc(mplads.url)}" target="_blank" rel="noopener">MPLADS source</a>`
         : '';
+      const mpTitle = `${esc(mp?.name || pcName || `PC #${pcNo}`)}${pcNo ? ` <span class="cs-pill">PC ${esc(pcNo)}</span>` : ''}`;
+      const mpVal = pcNo
+        ? `<a class="cs-row-link" href="kasa.html?rep=pc:${encodeURIComponent(pcNo)}"><span>${mpTitle}</span><span class="cs-row-chev" aria-hidden="true">›</span></a>`
+        : mpTitle;
       rows.push(
         `<div class="cs-row">` +
         `<div class="cs-row-label">Your MP (Parliament)</div>` +
-        `<div class="cs-row-val">${esc(mp?.name || pcName || `PC #${pcNo}`)}${pcNo ? ` <span class="cs-pill">PC ${esc(pcNo)}</span>` : ''}</div>` +
+        `<div class="cs-row-val">${mpVal}</div>` +
         `<div class="cs-row-sub">${mp ? `${esc(mp.person)}${mp.party ? ` (${esc(mp.party)})` : ''}` : 'Leader record unavailable'}</div>` +
         `<div class="cs-row-sub">${mpStats}${mpLink}</div>` +
         `</div>`
@@ -664,14 +672,22 @@
         mlaAff && mlaAff.assets != null ? `Assets ${fmtInrCrore(mlaAff.assets)}` : '',
         mlaAff && mlaAff.cases != null ? `${esc(mlaAff.cases)} cases` : '',
       ].filter(Boolean).join(' · ');
+      const mlaTitle = `${esc(acP.name || 'AC')}${acP.ac != null ? ` <span class="cs-pill">AC ${esc(acP.ac)}</span>` : ''}`;
+      const mlaHref = bundle.slug && acP.name
+        ? `mla.html?state=${encodeURIComponent(bundle.slug)}&seat=${encodeURIComponent(slugKey(acP.name))}`
+        : '';
+      const mlaVal = mlaHref
+        ? `<a class="cs-row-link" href="${esc(mlaHref)}"><span>${mlaTitle}</span><span class="cs-row-chev" aria-hidden="true">›</span></a>`
+        : mlaTitle;
       rows.push(
         `<div class="cs-row">` +
         `<div class="cs-row-label">Your MLA (State Assembly)</div>` +
-        `<div class="cs-row-val">${esc(acP.name || 'AC')}${acP.ac != null ? ` <span class="cs-pill">AC ${esc(acP.ac)}</span>` : ''}</div>` +
+        `<div class="cs-row-val">${mlaVal}</div>` +
         `<div class="cs-row-sub">${mlaSub}${mlaAff && mlaAff.url ? ` · <a href="${esc(mlaAff.url)}" target="_blank" rel="noopener">MyNeta</a>` : ''}</div>` +
         `</div>`
       );
 
+      const mpSeatName = acP.pc || (mpSeat && mpSeat.name) || '';
       const mpName = (mpSeat && mpSeat.mp && mpSeat.mp.name) || acP.mp || (mlaSeat && mlaSeat.mp) || '';
       const mpParty = (mpSeat && mpSeat.mp && mpSeat.mp.party) || acP.mp_party || (mlaSeat && mlaSeat.mpParty) || '';
       const mplads = mpSeat && mpSeat.mplads;
@@ -684,14 +700,30 @@
         prs && prs.attendance != null ? `PRS ${esc(prs.attendance)}% att.` : '',
         prs && prs.url ? `<a href="${esc(prs.url)}" target="_blank" rel="noopener">PRS</a>` : '',
       ].filter(Boolean).join(' · ');
+      const mpTitle = esc(mpSeatName || 'Lok Sabha');
+      const mpHref = bundle.slug && mpSeatName
+        ? `mp.html?state=${encodeURIComponent(bundle.slug)}&seat=${encodeURIComponent(slugKey(mpSeatName))}`
+        : '';
+      const mpVal = mpHref
+        ? `<a class="cs-row-link" href="${esc(mpHref)}"><span>${mpTitle}</span><span class="cs-row-chev" aria-hidden="true">›</span></a>`
+        : mpTitle;
       rows.push(
         `<div class="cs-row">` +
         `<div class="cs-row-label">Your MP (Parliament)</div>` +
-        `<div class="cs-row-val">${esc(acP.pc || (mpSeat && mpSeat.name) || 'Lok Sabha')}</div>` +
+        `<div class="cs-row-val">${mpVal}</div>` +
         `<div class="cs-row-sub">${mpName ? `${esc(mpName)}${mpParty ? ` (${esc(mpParty)})` : ''}` : 'Leader record unavailable'}</div>` +
         (mpMeta ? `<div class="cs-row-sub">${mpMeta}</div>` : '') +
         `</div>`
       );
+
+      if (bundle.slug) {
+        rows.push(
+          `<div class="cs-links">` +
+          `<a href="mla.html?state=${encodeURIComponent(bundle.slug)}">All MLAs →</a>` +
+          (bundle.name ? `<a href="promises.html?state=${encodeURIComponent(bundle.name)}">Promises →</a>` : '') +
+          `</div>`
+        );
+      }
     }
 
     const rtiParams = new URLSearchParams();

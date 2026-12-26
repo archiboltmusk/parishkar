@@ -2059,7 +2059,7 @@ async function addIndiaLayers(){
     const pop = sp?.population?.[String(f.properties.code)];
     if (pop) f.properties.pop = pop;
   }
-  mainMap.addSource('in-states', { type: 'geojson', data: g, attribution: idx?.attribution + (sp ? ' Population: Census of India 2011 (Basic Statistics, Andaman & Nicobar DES, Table 32).' : '') });
+  mainMap.addSource('in-states', { type: 'geojson', data: g, attribution: [idx?.attribution, sp ? 'Population: Census of India 2011 (Basic Statistics, Andaman & Nicobar DES, Table 32).' : ''].filter(Boolean).join(' ') });
   mainMap.addLayer({ id: 'in-states-fill', type: 'fill', source: 'in-states',
     filter: ['all', ['has', 'pop'], ['!=', ['get', 'code'], 19]],
     paint: { 'fill-color': ['step', ['get', 'pop'], '#ebe8e2', 5000000, '#d3cec5', 20000000, '#b5ada1', 50000000, '#8c8377', 100000000, '#5b5249'], 'fill-opacity': .25 } }, 'clusters');
@@ -8238,7 +8238,7 @@ function showSwUpdateBanner(){
   const b = document.createElement('div');
   b.id = 'k-sw-update';
   b.setAttribute('role', 'status');
-  b.style.cssText = 'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9999;background:#0F172A;color:#fff;padding:8px 14px;border-radius:999px;font:600 13px/1.2 system-ui,sans-serif;display:flex;align-items:center;gap:10px;box-shadow:0 10px 28px rgba(0,0,0,.28);';
+  b.style.cssText = 'position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:9999;background:#0F172A;color:#fff;padding:8px 14px;border-radius:999px;font:600 13px/1.2 system-ui,sans-serif;display:flex;align-items:center;gap:10px;box-shadow:0 10px 28px rgba(0,0,0,.28);';
   b.innerHTML = '<span>Update ready</span><button type="button" style="border:0;border-radius:999px;background:#DC2626;color:#fff;padding:5px 10px;font:700 12px/1 system-ui,sans-serif;cursor:pointer;">Reload</button>';
   b.querySelector('button').addEventListener('click', () => location.reload());
   document.body.appendChild(b);
