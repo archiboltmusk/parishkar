@@ -7,7 +7,7 @@
   'use strict';
 
   var ARCHIVE_PATH = 'places/parishkar-boundaries.pmtiles';
-  var LOCAL_RUNTIME = 'vendor/pmtiles-3.2.0/pmtiles.js';
+  var LOCAL_RUNTIME = 'vendor/pmtiles-4.5.0/pmtiles.js';
   var LAYERS = [
     'in_states',
     'wb_districts',
