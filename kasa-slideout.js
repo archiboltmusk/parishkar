@@ -24,6 +24,7 @@
     "cadre.html": { title: "IAS & IPS Directory", mode: "wide" },
     "audit.html": { title: "Asset-Jump Audit", mode: "wide" },
     "rti-ledger.html": { title: "RTI Ledger", mode: "wide" },
+    "bribe-log.html": { title: "Official Fee vs. Asked", mode: "wide" },
     "power-tree.html": { title: "Who do I call?", mode: "narrow" },
     "mlalad.html": { title: "MP & MLA Funds", mode: "wide" },
     "escalate.html": { title: "Escalate report", mode: "narrow" },

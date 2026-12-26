@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Official Fee vs. Asked — Parishkar</title>
+<meta name="description" content="Zero-PII pattern tracker comparing official statutory government fees against demanded bribes. Never names individuals, auto-masks personal details, and exports CC BY 4.0 CSV/JSON.">
+<meta property="og:title" content="Official Fee vs. Asked — Parishkar">
+<meta property="og:description" content="Anonymous, zero-PII fee vs. bribe demand tracker with official portal links, auto-masking, and open CC BY 4.0 exports.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kasa.css">
+<style>
+  .bl-wrap{max-width:1140px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;color:var(--text-hi);}
+  .bl-wrap h1{font-family:var(--serif);font-size:clamp(2.1rem,4.5vw,3.3rem);color:var(--pk-text);line-height:1.06;letter-spacing:-.02em;margin:0;}
+  .bl-wrap h1 em{color:var(--pk-accent);font-style:italic;}
+  .bl-sub{margin-top:.8rem;max-width:780px;line-height:1.6;color:var(--text-md);}
+  .bl-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem;}
+  .bl-btn{background:var(--pk-accent);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.5rem 1.05rem;font:inherit;font-size:.84rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;transition:opacity .15s,border-color .15s;}
+  .bl-btn:hover{opacity:.92;color:#ffffff;}
+  .bl-btn.is-sec{background:var(--pk-surface,rgba(var(--cream-rgb),.04));color:var(--text-hi);border-color:var(--pk-border,var(--border));}
+  .bl-btn.is-sec:hover{opacity:1;border-color:var(--pk-accent);color:var(--pk-accent);}
+  .bl-btn.is-sm{padding:.26rem .62rem;font-size:.76rem;}
+  .bl-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1px;background:var(--pk-border,var(--border));border:1px solid var(--pk-border,var(--border));border-radius:16px;overflow:hidden;margin:1.6rem 0 1.4rem;}
+  .bl-tile{background:var(--pk-surface);padding:1.15rem 1.25rem;}
+  .bl-tile-n{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:700;color:var(--pk-text);line-height:1.1;}
+  .bl-tile-n.is-warn{color:#b45309;}
+  .bl-tile-n.is-ok{color:#15803d;}
+  .bl-tile-l{margin-top:.4rem;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-md);}
+  .bl-tile-s{margin-top:.25rem;font-size:.78rem;color:var(--text-lo);}
+  .bl-card{background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.35rem 1.45rem;margin-top:1.3rem;}
+  .bl-card h2{font-family:var(--serif);font-size:1.32rem;color:var(--pk-text);margin:0 0 .5rem;}
+  .bl-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.7rem;margin-top:.85rem;}
+  .bl-form label{display:flex;flex-direction:column;gap:.28rem;font-size:.78rem;font-weight:600;color:var(--text-md);}
+  .bl-form label.is-wide{grid-column:1 / -1;}
+  .bl-form input,.bl-form select,.bl-form textarea{background:var(--pk-surface-2,var(--pk-surface));border:1px solid var(--pk-border,var(--border));border-radius:10px;color:var(--text-hi);padding:.48rem .72rem;font:inherit;font-size:.86rem;}
+  .bl-form textarea{min-height:66px;resize:vertical;}
+  .bl-hint{margin-top:.55rem;font-size:.8rem;color:var(--text-md);background:var(--pk-surface-2,rgba(var(--cream-rgb),.04));border:1px solid var(--pk-border,var(--border));border-radius:10px;padding:.55rem .8rem;line-height:1.45;}
+  .bl-hint a{color:var(--pk-accent);font-weight:600;text-decoration:none;}
+  .bl-hint a:hover{text-decoration:underline;}
+  .bl-mask-warn{margin-top:.55rem;font-size:.78rem;color:#b45309;font-weight:600;}
+  .bl-filters{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;}
+  .bl-filters input,.bl-filters select{background:var(--pk-surface-2,var(--pk-surface));border:1px solid var(--pk-border,var(--border));border-radius:999px;color:var(--text-hi);padding:.34rem .75rem;font:inherit;font-size:.8rem;}
+  .bl-scroll{overflow-x:auto;}
+  .bl-table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:.55rem;}
+  .bl-table th,.bl-table td{padding:.62rem .55rem;border-bottom:1px solid var(--pk-border,var(--border));text-align:left;vertical-align:top;color:var(--text-hi);}
+  .bl-table th{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--text-md);font-weight:500;white-space:nowrap;}
+  .bl-pill{display:inline-block;padding:.14rem .5rem;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface-2,rgba(var(--cream-rgb),.04));color:var(--text-md);}
+  .bl-pill.is-over{color:#b91c1c;border-color:rgba(185,28,28,.4);background:rgba(185,28,28,.08);}
+  .bl-pill.is-ok{color:#15803d;border-color:rgba(21,128,61,.35);background:rgba(21,128,61,.08);}
+  .bl-pill.is-soon{color:#b45309;border-color:rgba(180,83,9,.4);background:rgba(180,83,9,.08);}
+  .bl-meta{font-family:var(--mono);font-size:11px;color:var(--text-lo);margin:.35rem 0;}
+  .bl-table a{color:var(--pk-accent);text-decoration:none;font-weight:600;}
+  .bl-table a:hover{text-decoration:underline;}
+  .bl-footer{margin-top:2.8rem;padding-top:1.5rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .bl-footer a{color:var(--pk-accent);text-decoration:none;}
+  .bl-footer a:hover{text-decoration:underline;}
+  @media(max-width:640px){.bl-tiles{grid-template-columns:1fr 1fr;}.bl-card{padding:1.05rem .95rem;}}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="stylesheet" href="subpages-clean.css">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Official Fee vs. Asked — Parishkar">
+<meta name="twitter:description" content="Zero-PII pattern log comparing official statutory government fees against demanded bribes, with CC BY 4.0 exports.">
+</head>
+<body>
+<nav class="k-nav">
+  <a href="index.html" class="k-nav-logo k-wordmark" aria-label="Parishkar home"><img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24"><span class="k-wordmark-first">Parishkar</span></a>
+  <div class="k-nav-links">
+    <a href="index.html">Home</a>
+    <a href="analytics.html">Numbers</a>
+    <a href="kasa.html">Parishkar</a>
+  </div>
+  <div class="k-nav-right"><a href="kasa.html" class="k-nav-cta">Report →</a></div>
+</nav>
+
+<main class="bl-wrap">
+  <h1>Official Fee <em>vs. Asked</em></h1>
+  <div class="legal-callout nk-inshort" style="margin:1rem 0 1.2rem;">
+    <div class="nk-inshort-label">Zero-PII · Patterns, never names</div>
+    <p>This log tracks <strong>systemic fee vs. demand patterns</strong> — never individual officer names, phone numbers, emails, Aadhaar/PAN IDs, or IP addresses. Entries stay in <strong>your browser's localStorage</strong> until you choose to export them under <strong>CC BY 4.0</strong> (CSV or JSON). Phone numbers, emails, and ID-like sequences are auto-masked before saving.</p>
+  </div>
+  <p class="bl-sub">People usually pay extra because they don't know the real statutory fee or can't afford the delay. Check the official fee and portal first, log any unofficial demand without identifying anyone, and keep a permanent open-data export so records survive even if a website goes offline.</p>
+  <div class="bl-actions">
+    <button type="button" id="bl-csv" class="bl-btn">Export CSV ↓</button>
+    <button type="button" id="bl-json" class="bl-btn is-sec">Export JSON (CC BY 4.0) ↓</button>
+    <a href="bribe-incident-note.txt" download class="bl-btn is-sec">Private Worksheet (.txt) ↓</a>
+    <a href="rti-letter.html" class="bl-btn is-sec">Draft Section 6(1) RTI →</a>
+    <a href="rti-ledger.html" class="bl-btn is-sec">RTI SLA Ledger →</a>
+  </div>
+
+  <div class="bl-tiles" aria-label="Fee vs asked summary">
+    <div class="bl-tile"><div class="bl-tile-n" id="bl-t-tot">0</div><div class="bl-tile-l">Logged Patterns</div><div class="bl-tile-s">Stored locally in this browser</div></div>
+    <div class="bl-tile"><div class="bl-tile-n is-warn" id="bl-t-gap">—</div><div class="bl-tile-l">Avg Extra Asked</div><div class="bl-tile-s">Demanded − official fee</div></div>
+    <div class="bl-tile"><div class="bl-tile-n is-ok" id="bl-t-ref">0%</div><div class="bl-tile-l">Refused to Pay</div><div class="bl-tile-s">Zero money handed over</div></div>
+    <div class="bl-tile"><div class="bl-tile-n is-ok" id="bl-t-won">0%</div><div class="bl-tile-l">Refused &amp; Got Work Done</div><div class="bl-tile-s">Completed via official route</div></div>
+  </div>
+
+  <section class="bl-card">
+    <h2>Log an Unofficial Fee Demand</h2>
+    <form class="bl-form" id="bl-form">
+      <label>Service (auto-fills official fee)
+        <select id="bl-service" required></select>
+      </label>
+      <label>State / UT
+        <input type="text" id="bl-state" list="bl-state-list" placeholder="e.g. West Bengal" required>
+        <datalist id="bl-state-list"></datalist>
+      </label>
+      <label>City / Town / Block
+        <input type="text" id="bl-city" placeholder="e.g. Purulia" required>
+      </label>
+      <label>Department / Office type
+        <input type="text" id="bl-dept" placeholder="e.g. Passport Office" required>
+      </label>
+      <label>Date of incident
+        <input type="date" id="bl-date" required>
+      </label>
+      <label>Official fee (₹, optional)
+        <input type="number" id="bl-official" min="0" step="1" placeholder="Leave blank if varies">
+      </label>
+      <label>Amount asked (₹)
+        <input type="number" id="bl-asked" min="0" step="1" placeholder="e.g. 1500" required>
+      </label>
+      <label>Amount paid (₹, 0 if refused)
+        <input type="number" id="bl-paid" min="0" step="1" value="0" required>
+      </label>
+      <label>Mode requested
+        <select id="bl-mode">
+          <option value="cash">Cash</option>
+          <option value="upi">UPI / Digital</option>
+          <option value="agent">Agent / Middleman</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label>Outcome
+        <select id="bl-outcome">
+          <option value="refused_done">Refused — still got work done</option>
+          <option value="refused_blocked">Refused — delayed / blocked</option>
+          <option value="paid_done">Paid — got work done</option>
+          <option value="paid_blocked">Paid — still delayed / no help</option>
+          <option value="pending">Pending / unknown</option>
+        </select>
+      </label>
+      <label class="is-wide">Short factual note (no names, phone numbers, or IDs)
+        <textarea id="bl-note" maxlength="320" placeholder="Example: Asked for extra payment for faster verification; official receipt not offered."></textarea>
+      </label>
+      <div style="display:flex;align-items:flex-end;">
+        <button type="submit" class="bl-btn" style="width:100%;justify-content:center;">+ Add Pattern to Log</button>
+      </div>
+    </form>
+    <div id="bl-service-hint" class="bl-hint" hidden></div>
+    <div id="bl-mask-warn" class="bl-mask-warn" hidden></div>
+  </section>
+
+  <section class="bl-card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;">
+      <div>
+        <h2 style="margin:0;">Your Logged Patterns</h2>
+        <span class="bl-meta" id="bl-count">0 entries · CC BY 4.0 exportable</span>
+      </div>
+      <div class="bl-filters">
+        <input type="search" id="bl-search" placeholder="Filter by city, dept, service…">
+        <select id="bl-filter-outcome">
+          <option value="">All outcomes</option>
+          <option value="refused_done">Refused &amp; done</option>
+          <option value="refused_blocked">Refused &amp; blocked</option>
+          <option value="paid_done">Paid &amp; done</option>
+          <option value="paid_blocked">Paid &amp; blocked</option>
+          <option value="pending">Pending</option>
+        </select>
+      </div>
+    </div>
+    <div class="bl-scroll">
+      <table class="bl-table">
+        <thead>
+          <tr>
+            <th>Outcome</th>
+            <th>Service / Office</th>
+            <th>Official</th>
+            <th>Asked</th>
+            <th>Paid</th>
+            <th>Extra</th>
+            <th>Mode / Date</th>
+            <th>Community</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bl-body"><tr><td colspan="9" style="color:var(--text-lo);">No patterns logged yet. Use the form above to record an unofficial fee demand without naming individuals.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bl-card">
+    <h2>Indicative Official Fees &amp; Direct Portals</h2>
+    <p class="bl-meta">Verify exact current rates on each official portal before paying anyone at a counter or through an agent.</p>
+    <div class="bl-scroll">
+      <table class="bl-table">
+        <thead>
+          <tr><th>Service</th><th>Department</th><th>Official Fee</th><th>Timeline / SLA</th><th>Official Portal</th></tr>
+        </thead>
+        <tbody id="bl-ref-body"><tr><td colspan="5" style="color:var(--text-lo);">Loading official fee schedule…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="bl-footer">
+    <a href="rti-ledger.html">RTI Ledger</a>
+    <a href="rti-letter.html">Draft RTI</a>
+    <a href="offices.html">Offices &amp; PIOs</a>
+    <a href="friction-map.html">Friction Map</a>
+    <a href="scams.html">Common Scams</a>
+    <a href="open-data.html">Open data</a>
+  </div>
+</main>
+<script src="bribe-log.js" defer></script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>

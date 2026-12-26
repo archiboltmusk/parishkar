@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-27",
+  "note": "Indicative statutory fee schedule and official portals to help citizens check the real fee before paying. Always confirm exact current rates on the linked official portal.",
+  "services": [
+    {
+      "id": "rti_central",
+      "department": "RTI / Information",
+      "service": "RTI Application (Central s.6(1))",
+      "official_fee": 10,
+      "fee_note": "₹0 for BPL applicants (s.7(5))",
+      "sla": "30 days (48 hrs life or liberty)",
+      "portal": "https://rtionline.gov.in/"
+    },
+    {
+      "id": "cpgrams",
+      "department": "Grievance / Administration",
+      "service": "CPGRAMS Public Grievance Filing",
+      "official_fee": 0,
+      "fee_note": "Free online",
+      "sla": "Target 30 days",
+      "portal": "https://pgportal.gov.in/"
+    },
+    {
+      "id": "gst_reg",
+      "department": "Tax / GST",
+      "service": "GST Registration",
+      "official_fee": 0,
+      "fee_note": "Free on official portal",
+      "sla": "Verify on portal",
+      "portal": "https://www.gst.gov.in/"
+    },
+    {
+      "id": "passport_fresh",
+      "department": "Passport Office",
+      "service": "Passport — Fresh Normal (36 pages, adult)",
+      "official_fee": 1500,
+      "fee_note": "Verify current fee for booklet size / Tatkaal on portal",
+      "sla": "Verify on portal",
+      "portal": "https://www.passportindia.gov.in/"
+    },
+    {
+      "id": "pcc",
+      "department": "Passport Office / Police",
+      "service": "Police Clearance Certificate (via Passport Seva)",
+      "official_fee": 500,
+      "fee_note": "Confirm latest Passport Seva fee schedule",
+      "sla": "Verify on portal",
+      "portal": "https://www.passportindia.gov.in/"
+    },
+    {
+      "id": "aadhaar_update",
+      "department": "Aadhaar / Identity",
+      "service": "Aadhaar Demographic Update (at centre)",
+      "official_fee": 50,
+      "fee_note": "Check UIDAI schedule for biometric vs demographic",
+      "sla": "Verify on portal",
+      "portal": "https://myaadhaar.uidai.gov.in/"
+    },
+    {
+      "id": "pan_new",
+      "department": "Income Tax / PAN",
+      "service": "PAN Card (new / reprint)",
+      "official_fee": 107,
+      "fee_note": "Approx. physical card rate; e-PAN lower — confirm on portal",
+      "sla": "Verify on portal",
+      "portal": "https://www.onlineservices.nsdl.com/"
+    },
+    {
+      "id": "rto_dl",
+      "department": "RTO / Transport",
+      "service": "Learner's / Driving Licence / Vehicle RC",
+      "official_fee": null,
+      "fee_note": "Varies by state & vehicle class (CMVR + state fee)",
+      "sla": "Verify on Parivahan",
+      "portal": "https://parivahan.gov.in/"
+    },
+    {
+      "id": "land_mutation",
+      "department": "Revenue / Land Records",
+      "service": "Land Mutation / RoR / Khata / Patta",
+      "official_fee": null,
+      "fee_note": "Varies by state (e.g. Banglarbhumi in WB)",
+      "sla": "Verify on state portal",
+      "portal": "https://banglarbhumi.gov.in/"
+    },
+    {
+      "id": "municipal_cert",
+      "department": "Municipal Corporation / GP",
+      "service": "Birth / Death Certificate / Trade Licence",
+      "official_fee": null,
+      "fee_note": "Varies by state, ULB, and late-registration window",
+      "sla": "Verify with ULB / state portal",
+      "portal": ""
+    },
+    {
+      "id": "state_cert",
+      "department": "Revenue / e-District",
+      "service": "Caste / Income / Residence Certificate",
+      "official_fee": null,
+      "fee_note": "Varies by state (often ₹0–₹50 via e-District)",
+      "sla": "Verify on state e-District",
+      "portal": ""
+    },
+    {
+      "id": "police_verif",
+      "department": "Police",
+      "service": "FIR Copy / Traffic Challan / Verification",
+      "official_fee": 0,
+      "fee_note": "Official challans paid only via receipt/portal; FIR copy is free",
+      "sla": "Varies by service",
+      "portal": "https://echallan.parivahan.gov.in/"
+    },
+    {
+      "id": "electricity",
+      "department": "Electricity Board / DISCOM",
+      "service": "New Connection / Meter / Load Change",
+      "official_fee": null,
+      "fee_note": "Only official DISCOM demand note with receipt",
+      "sla": "State SERC timeline",
+      "portal": ""
+    },
+    {
+      "id": "other",
+      "department": "Other Government Department",
+      "service": "Other public service",
+      "official_fee": null,
+      "fee_note": "Enter official fee if known",
+      "sla": "Check Citizen's Charter",
+      "portal": ""
+    }
+  ]
+}
