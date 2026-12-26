@@ -1,6 +1,8 @@
 /* Zero-PII Official Fee vs. Asked pattern tracker (bribe-log.html).
  * - Stores entries locally in localStorage (no account, no IP, no personal names).
  * - Auto-masks phone numbers, emails, Aadhaar-like 12-digit IDs, and PAN-like codes.
+ * - Reads approved public rows from Supabase kasa_fee_demand_public_v when online,
+ *   and submits new entries as pending via kasa_submit_fee_demand RPC.
  * - Exports clean CC BY 4.0 CSV & JSON snapshots so records survive any outage.
  */
 (function () {
@@ -44,7 +46,8 @@
 
   function save() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      var localOnly = entries.filter(function (e) { return e.source !== 'supabase'; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(localOnly));
     } catch (_) {}
   }
 
@@ -73,6 +76,87 @@
       if (services[i].id === id) return services[i];
     }
     return null;
+  }
+
+  function sbCfg() {
+    var c = window.KASA_CONFIG || {};
+    return (c.SUPABASE_URL && c.SUPABASE_ANON_KEY) ? { url: c.SUPABASE_URL.replace(/\/$/, ''), key: c.SUPABASE_ANON_KEY } : null;
+  }
+
+  function sbHeaders(cfg, extra) {
+    var h = { apikey: cfg.key, Authorization: 'Bearer ' + cfg.key };
+    if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
+    return h;
+  }
+
+  function fetchPublicRows() {
+    var cfg = sbCfg();
+    if (!cfg) return;
+    fetch(cfg.url + '/rest/v1/kasa_fee_demand_public_v?select=*&limit=200', { headers: sbHeaders(cfg) })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        if (!Array.isArray(rows) || !rows.length) return;
+        var seen = {};
+        entries.forEach(function (e) { seen[e.id] = true; });
+        var added = false;
+        rows.forEach(function (r) {
+          if (!r || !r.id || seen[r.id]) return;
+          entries.push({
+            id: r.id,
+            reported_on: r.reported_on,
+            state: r.state,
+            city: r.city,
+            department: r.department,
+            service_id: r.service_id || 'other',
+            service_name: r.service_name,
+            official_fee: r.official_fee_inr,
+            asked: r.asked_inr,
+            paid: r.paid_inr,
+            mode: r.mode,
+            outcome: r.outcome,
+            note: r.note_masked || '',
+            helpful: r.helpful_count || 0,
+            flags: r.flag_count || 0,
+            source: 'supabase'
+          });
+          added = true;
+        });
+        if (added) renderTable();
+      })
+      .catch(function () {});
+  }
+
+  function submitToSupabase(entry) {
+    var cfg = sbCfg();
+    if (!cfg) return;
+    fetch(cfg.url + '/rest/v1/rpc/kasa_submit_fee_demand', {
+      method: 'POST',
+      headers: sbHeaders(cfg, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify({
+        p_state: entry.state,
+        p_city: entry.city,
+        p_department: entry.department,
+        p_service_id: entry.service_id,
+        p_service_name: entry.service_name,
+        p_official_fee_inr: entry.official_fee,
+        p_asked_inr: entry.asked,
+        p_paid_inr: entry.paid,
+        p_mode: entry.mode,
+        p_outcome: entry.outcome,
+        p_note: entry.note,
+        p_reported_on: entry.reported_on
+      })
+    }).catch(function () {});
+  }
+
+  function voteInSupabase(id, vote) {
+    var cfg = sbCfg();
+    if (!cfg || !id || String(id).indexOf('bl_') === 0) return;
+    fetch(cfg.url + '/rest/v1/rpc/kasa_vote_fee_demand', {
+      method: 'POST',
+      headers: sbHeaders(cfg, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ p_id: id, p_vote: vote })
+    }).catch(function () {});
   }
 
   function updateServiceHint() {
@@ -177,8 +261,10 @@
         ? (e.asked - e.official_fee > 0 ? '+' + fmtINR(e.asked - e.official_fee) : fmtINR(e.asked - e.official_fee))
         : '—';
       var noteHtml = e.note ? '<div style="font-size:.76rem;color:var(--text-lo);margin-top:3px;max-width:260px;">' + esc(e.note) + '</div>' : '';
+      var srcTag = e.source === 'supabase' ? ' <span class="bl-pill" style="font-size:.66rem;">Public</span>' : '';
+      var delBtn = e.source === 'supabase' ? '—' : '<button type="button" class="bl-btn is-sec is-sm" data-del="' + esc(e.id) + '">Delete</button>';
       return '<tr>' +
-        '<td><span class="bl-pill ' + oc.cls + '">' + esc(oc.text) + '</span></td>' +
+        '<td><span class="bl-pill ' + oc.cls + '">' + esc(oc.text) + '</span>' + srcTag + '</td>' +
         '<td><strong>' + esc(e.service_name) + '</strong><div style="font-size:.78rem;color:var(--text-md);">' + esc(e.department) + ' · ' + esc(e.city) + ', ' + esc(e.state) + '</div>' + noteHtml + '</td>' +
         '<td>' + (e.official_fee != null ? fmtINR(e.official_fee) : 'Varies') + '</td>' +
         '<td><strong>' + fmtINR(e.asked) + '</strong></td>' +
@@ -189,7 +275,7 @@
           '<button type="button" class="bl-btn is-sec is-sm" data-vote="helpful" data-id="' + esc(e.id) + '">Helpful (' + (e.helpful || 0) + ')</button> ' +
           '<button type="button" class="bl-btn is-sec is-sm" data-vote="flag" data-id="' + esc(e.id) + '">Flag (' + (e.flags || 0) + ')</button>' +
         '</td>' +
-        '<td><button type="button" class="bl-btn is-sec is-sm" data-del="' + esc(e.id) + '">Delete</button></td>' +
+        '<td>' + delBtn + '</td>' +
       '</tr>';
     }).join('');
   }
@@ -301,11 +387,13 @@
           outcome: (document.getElementById('bl-outcome') || {}).value || 'pending',
           note: noteRes.text,
           helpful: 0,
-          flags: 0
+          flags: 0,
+          source: 'local'
         };
         entries.unshift(entry);
         save();
         renderTable();
+        submitToSupabase(entry);
         var warn = document.getElementById('bl-mask-warn');
         if (warn) {
           if (stateRes.masked || cityRes.masked || deptRes.masked || noteRes.masked) {
@@ -348,6 +436,7 @@
           }
           save();
           renderTable();
+          voteInSupabase(id, vote);
         }
       });
     }
@@ -362,6 +451,7 @@
     if (jsonBtn) jsonBtn.addEventListener('click', exportJSON);
 
     renderTable();
+    fetchPublicRows();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
