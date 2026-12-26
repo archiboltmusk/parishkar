@@ -5,6 +5,8 @@
 
   var COLS = 'id,created_at,ward_no,category,severity,status,landmark,photo_url,resolved_at,area_kind,block_name';
   var cachedPromise = null;
+  var lastError = null;
+  var contractorsPromise = null;
 
   // Exact block mapping from city.js for Purulia district assembly constituencies (AC 238-246)
   var AC_BLOCKS = {
@@ -85,9 +87,19 @@
     document.head.appendChild(st);
   }
 
-  function load() {
+  function loadContractors() {
+    if (contractorsPromise) return contractorsPromise;
+    contractorsPromise = fetch('data/ward-contractors.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+    return contractorsPromise;
+  }
+
+  function load(force) {
     injectStyles();
+    if (force) cachedPromise = null;
     if (cachedPromise) return cachedPromise;
+    lastError = null;
     var cfg = window.PARISHKAR_CONFIG || window.KASA_CONFIG;
     if (!cfg || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) {
       cachedPromise = Promise.resolve([]);
@@ -99,7 +111,16 @@
         apikey: cfg.SUPABASE_ANON_KEY,
         Authorization: 'Bearer ' + cfg.SUPABASE_ANON_KEY
       }
-    }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    }).then(function (r) {
+      if (!r.ok) {
+        lastError = 'HTTP ' + r.status;
+        return [];
+      }
+      return r.json();
+    }).catch(function () {
+      lastError = 'network';
+      return [];
+    });
     return cachedPromise;
   }
 
@@ -138,6 +159,21 @@
   function renderPanel(container, rows, opts) {
     if (!container) return;
     injectStyles();
+    if (lastError && (!rows || !rows.length)) {
+      container.innerHTML =
+        '<div class="mp-box" style="border-color:rgba(220,38,38,.35);background:rgba(220,38,38,.04);">' +
+          '<p class="mp-text" style="margin:0 0 .5rem;font-weight:700;color:var(--text-main,#111827);">Reports could not load right now.</p>' +
+          '<p class="mp-text" style="margin:0 0 .7rem;">You appear online, so a VPN, ad blocker, Private DNS, or office Wi-Fi may be blocking the API request.</p>' +
+          '<button type="button" class="rr-pill is-active" id="rr-retry-btn">Retry loading</button>' +
+        '</div>';
+      var rBtn = container.querySelector('#rr-retry-btn');
+      if (rBtn) rBtn.addEventListener('click', function () {
+        rBtn.textContent = 'Retrying…';
+        rBtn.disabled = true;
+        load(true).then(function (fresh) { renderPanel(container, fresh, opts); });
+      });
+      return;
+    }
     if (!rows || !rows.length) {
       var note = opts && opts.emptyNote ? opts.emptyNote : 'No live civic reports linked to this constituency yet.';
       container.innerHTML = '<div class="mp-box"><p class="mp-text" style="margin:0;">' + esc(note) + ' <a href="' + esc((opts && opts.mapHref) || 'kasa.html') + '">Open the report map →</a></p></div>';
@@ -148,6 +184,7 @@
     var fixedRows = rows.filter(isResolved);
     var ages = openRows.map(ageDays).sort(function (a, b) { return a - b; });
     var medianWait = ages.length ? ages[Math.floor(ages.length / 2)] : 0;
+    var oldestWait = ages.length ? ages[ages.length - 1] : 0;
 
     // 12-week histogram
     var now = Date.now();
@@ -175,7 +212,6 @@
       else if (d < 90) waitBins[2]++;
       else waitBins[3]++;
     });
-    var openTotal = Math.max(1, ages.length);
     var waitMeta = [
       { label: 'Under 1 wk', color: '#fca5a5' },
       { label: '1–4 wks', color: '#ef4444' },
@@ -191,6 +227,47 @@
     }).join('');
     var agingHtml = ages.length
       ? '<div class="rr-age-wrap"><div class="rr-age-ttl">How long open reports have waited</div><div class="rr-age-bar" role="img" aria-label="Open report wait time breakdown">' + waitSegs + '</div><div class="rr-age-leg">' + waitLeg + '</div></div>'
+      : '';
+
+    // 4-tier severity breakdown for open reports (Minor, Moderate, Severe, Critical)
+    var sevBins = [0, 0, 0, 0];
+    openRows.forEach(function (r) {
+      var sv = String(r.severity || '').trim().toLowerCase();
+      if (sv === 'critical' || sv === 'urgent' || sv === '4') sevBins[3]++;
+      else if (sv === 'severe' || sv === 'high' || sv === '3') sevBins[2]++;
+      else if (sv === 'moderate' || sv === 'medium' || sv === '2') sevBins[1]++;
+      else if (sv === 'minor' || sv === 'low' || sv === '1') sevBins[0]++;
+    });
+    var sevTotal = sevBins[0] + sevBins[1] + sevBins[2] + sevBins[3];
+    var sevMeta = [
+      { label: 'Minor', color: '#94a3b8' },
+      { label: 'Moderate', color: '#f59e0b' },
+      { label: 'Severe', color: '#ea580c' },
+      { label: 'Critical', color: '#991b1b' }
+    ];
+    var sevSegs = sevBins.map(function (c, i) {
+      if (!c) return '';
+      return '<div style="flex:' + c + ';background:' + sevMeta[i].color + ';" title="' + sevMeta[i].label + ': ' + c + '"></div>';
+    }).join('');
+    var sevLeg = sevBins.map(function (c, i) {
+      return '<div><b><span class="rr-age-dot" style="background:' + sevMeta[i].color + ';"></span>' + c + '</b><span>' + sevMeta[i].label + '</span></div>';
+    }).join('');
+    var severityHtml = sevTotal > 0
+      ? '<div class="rr-age-wrap"><div class="rr-age-ttl">By severity</div><div class="rr-age-bar" role="img" aria-label="Open report severity breakdown">' + sevSegs + '</div><div class="rr-age-leg">' + sevLeg + '</div></div>'
+      : '';
+
+    // 1-tap escalation letter CTA pre-filled with open count and oldest wait
+    var rtiParams = new URLSearchParams();
+    rtiParams.set('topic', 'Civic sanitation and unresolved public complaints');
+    rtiParams.set('open_count', String(openRows.length));
+    if (oldestWait) rtiParams.set('days_overdue', String(oldestWait));
+    if (opts && opts.areaLabel) rtiParams.set('area', opts.areaLabel);
+    if (opts && opts.dept) rtiParams.set('dept', opts.dept);
+    var escalateHtml = openRows.length
+      ? '<div class="rr-from" style="margin-top:.75rem;border-color:rgba(15,23,42,.15);background:var(--pk-surface-2,#f8fafc);">' +
+          '<span><strong>Not cleared yet?</strong> Ready letter with ' + openRows.length.toLocaleString('en-IN') + ' open report' + (openRows.length === 1 ? '' : 's') + (oldestWait ? ' (oldest ' + oldestWait + 'd)' : '') + '.</span>' +
+          '<a class="mp-btn" style="padding:.4rem .85rem;font-size:.78rem;text-decoration:none;" href="rti-letter.html?' + esc(rtiParams.toString()) + '" target="_top">Write to the Officer →</a>' +
+        '</div>'
       : '';
 
     var state = {
@@ -227,11 +304,14 @@
         '<div><b>' + fixedRows.length.toLocaleString('en-IN') + '</b><span>Cleared</span></div>' +
         '<div><b>' + medianWait + '</b><span>Median days wait</span></div>' +
       '</div>' +
+      escalateHtml +
+      severityHtml +
       agingHtml +
       '<div class="rr-spark-wrap">' +
         '<div class="rr-spark" role="img" aria-label="12-week report volume trend">' + bars + '</div>' +
         '<div class="rr-spark-meta"><span>12 weeks ago</span><span>This week (' + bins[11] + ')</span></div>' +
       '</div>' +
+      '<div id="rr-contractors-slot"></div>' +
       '<div class="rr-ctl-row">' +
         '<div class="rr-ctl-grp" role="group" aria-label="Filter reports by status">' +
           '<button type="button" class="rr-pill" data-rr-status="all">All (' + rows.length + ')</button>' +
@@ -301,6 +381,26 @@
       });
     });
     paintGrid();
+
+    var cKey = opts && opts.areaKey;
+    if (cKey) {
+      loadContractors().then(function (reg) {
+        var items = reg && reg.areas && reg.areas[cKey];
+        if (!Array.isArray(items) || !items.length) return;
+        var slot = container.querySelector('#rr-contractors-slot');
+        if (!slot) return;
+        slot.innerHTML =
+          '<div class="rr-age-wrap"><div class="rr-age-ttl">Sanitation Contractors</div>' +
+          items.map(function (c) {
+            var src = safeUrl(c.source_url);
+            return '<div style="display:flex;justify-content:space-between;gap:.5rem;padding:.3rem 0;border-top:1px solid var(--line,#e5e7eb);font-size:.82rem;">' +
+              '<span><strong>' + esc(c.name) + '</strong>' + (c.scope ? ' · ' + esc(c.scope) : '') + '</span>' +
+              (src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">Source ↗</a>' : '') +
+            '</div>';
+          }).join('') +
+          '</div>';
+      });
+    }
   }
 
   function renderFromBanner(container, reportId, repName, xHandle) {

@@ -192,6 +192,7 @@
     var qVillage = (qs.get('village') || '').trim();
     var qTopic = (qs.get('topic') || '').trim();
     var qDept = (qs.get('dept') || '').trim();
+    var qOpenCount = (qs.get('open_count') || '').trim();
     var qOverdue = (qs.get('days_overdue') || '').trim();
     var qCase = (qs.get('case') || '').trim();
     var qLat = (qs.get('lat') || '').trim();
@@ -210,10 +211,11 @@
     }
 
     var issueParts = [];
+    if (qOpenCount) issueParts.push(qOpenCount + ' open report' + (qOpenCount === '1' ? '' : 's'));
     if (qTopic) issueParts.push('Category: ' + qTopic);
     if (activeDeptCtx) issueParts.push('Department: ' + activeDeptCtx);
     if (locParts.length) issueParts.push('Location: ' + locParts.join(', '));
-    if (qOverdue) issueParts.push(qOverdue + ' days overdue');
+    if (qOverdue) issueParts.push(qOverdue + ' days oldest wait');
     if (qCase) issueParts.push('Case ID: ' + qCase);
     if (qLat && qLng) issueParts.push('GPS: ' + qLat + ', ' + qLng);
     if (issueParts.length) {

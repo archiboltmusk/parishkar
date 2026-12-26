@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-27",
+  "note": "Public waste/sanitation contractors mapped by area key (e.g., ac:242, ward:kolkata-1, municipality:purulia). Only add entries backed by a verified government tender, municipal notice, or published news source URL.",
+  "areas": {}
+}
