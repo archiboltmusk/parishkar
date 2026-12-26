@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0.0",
+  "updated": "2026-12-27",
+  "license": "CC BY 4.0",
+  "repo": "https://github.com/archiboltmusk/parishkar",
+  "accountability_schema": "accountability-schema.json",
+  "enums": {
+    "statuses": [
+      "proposed",
+      "piloted",
+      "adopted",
+      "blocked"
+    ],
+    "difficulties": [
+      "small",
+      "medium",
+      "large"
+    ],
+    "roles": [
+      "law_policy",
+      "data_rti",
+      "code_api",
+      "translation",
+      "domain_expert"
+    ]
+  },
+  "sectors": [
+    {
+      "id": "industry",
+      "label": "Industry",
+      "ref": null
+    },
+    {
+      "id": "welfare",
+      "label": "Welfare",
+      "ref": null
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "ref": null
+    },
+    {
+      "id": "healthcare",
+      "label": "Healthcare",
+      "ref": null
+    },
+    {
+      "id": "law_order",
+      "label": "Law & Order",
+      "ref": null
+    },
+    {
+      "id": "anti_corrupt",
+      "label": "Anti-Corrupt",
+      "ref": null
+    },
+    {
+      "id": "women_safety",
+      "label": "Women Safety",
+      "ref": null
+    },
+    {
+      "id": "employment",
+      "label": "Employment",
+      "ref": null
+    },
+    {
+      "id": "judiciary",
+      "label": "Judiciary",
+      "ref": "data/judiciary-upgrades.json"
+    }
+  ],
+  "reforms": [
+    {
+      "id": "industry-clearance-clock",
+      "sector": "industry",
+      "title": "Public district clearance clock for Silpasathi applications",
+      "target_system": "Silpasathi Single-Window / DIC Purulia",
+      "loophole": "2025-26 Capex RE fell 33% vs BE and CAG flagged >25% budget-to-actual deviation in 44 Capital Voted grants, while district clearance turnaround times remain unpublished.",
+      "fix": "Publish application ID, department holding the file, and days pending past the 21-day SLA so delays are visible without exposing applicant PII.",
+      "source_label": "CAG SFAR 2024-25 Ch. 2",
+      "source_url": "https://www.digitalreports.cag.gov.in/sfar/westbengal/chapter/2",
+      "status": "proposed",
+      "difficulty": "medium",
+      "role": "code_api",
+      "contributor": "@archiboltmusk",
+      "updated": "2026-12-26"
+    },
+    {
+      "id": "welfare-cess-utr-tracker",
+      "sector": "welfare",
+      "title": "Block-level welfare cess & rural tap delivery ledger",
+      "target_system": "PFMS / BOCWW Board / JJM Dashboard",
+      "loophole": "CAG flagged ₹2,776.79 cr unspent BOCWW worker welfare cess and ₹1,809.66 cr cess not transferred, while Purulia rural tap coverage stood at 32.45%.",
+      "fix": "Publish quarterly block-wise fund transfers, pending beneficiary disbursements, and grievance disposal times in machine-readable CSV/JSON.",
+      "source_label": "CAG SFAR 2024-25 Ch. 3",
+      "source_url": "https://www.digitalreports.cag.gov.in/sfar/westbengal/chapter/3",
+      "status": "proposed",
+      "difficulty": "small",
+      "role": "data_rti",
+      "contributor": "@archiboltmusk",
+      "updated": "2026-12-26"
+    },
+    {
+      "id": "education-teacher-rationalization",
+      "sector": "education",
+      "title": "Open teacher-deployment & zero-enrolment mismatch map",
+      "target_system": "UDISE+ / School Education Dept.",
+      "loophole": "UDISE+ 2024-25 recorded 3,812 zero-enrolment schools holding 17,965 teachers alongside 6,482 single-teacher schools and 520 zero-teacher schools.",
+      "fix": "Publish an annual block-level rationalisation ledger pairing surplus-teacher and zero-teacher schools with dated transfer milestones and lab/broadband readiness flags.",
+      "source_label": "MoE UDISE+ 2024-25 Booklet",
+      "source_url": "https://dashboard.udiseplus.gov.in/report2026/static/media/UDISE+2024_25_Booklet_existing.118ba29d4773e6372f72.pdf",
+      "status": "proposed",
+      "difficulty": "small",
+      "role": "data_rti",
+      "contributor": "@archiboltmusk",
+      "updated": "2026-12-26"
+    },
+    {
+      "id": "healthcare-phc-readiness-ledger",
+      "sector": "healthcare",
+      "title": "Block PHC staffing, medicine stockout & anaemia outcome tracker",
+      "target_system": "Dept. of Health & Family Welfare / CMOH",
+      "loophole": "Purulia recorded 77.9% child anaemia and 57.8% 4+ ANC visits alongside urban-skewed allocations (Urban BE ₹9,025 cr vs Rural ₹3,164 cr) and unpublished PHC vacancy dashboards.",
+      "fix": "Publish monthly PHC-level doctor/nurse attendance, essential medicine availability, diagnostic uptime, and maternal-death audit follow-up status.",
+      "source_label": "PRS WB Budget Analysis 2026-27",
+      "source_url": "https://prsindia.org/budgets/states/west-bengal-budget-analysis-2026-27",
+      "status": "proposed",
+      "difficulty": "medium",
+      "role": "domain_expert",
+      "contributor": "@archiboltmusk",
+      "updated": "2026-12-26"
+    },
+    {
+      "id": "law-order-station-sla-audit",
+      "sector": "law_order",
+      "title": "Police station complaint SLA & custody-compliance dashboard",
+      "target_system": "State Home Dept. / Police Complaints Authority",
+      "loophole": "High IPC chargesheeting rate (90.6%, NCRB 2022) coexists with unpublished station-level complaint disposal times and departmental inquiry outcomes.",
+      "fix": "Publish anonymised monthly station-wise FIR registration turnaround, chargesheet delay causes, and Police Complaints Authority disposal counts.",
+      "source_label": "NCRB Crime in India 2022 Book 1",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/nationalcrimerecordsbureau/custom/1701607577CrimeinIndia2022Book1.pdf",
+      "status": "proposed",
+      "difficulty": "small",
+      "role": "law_policy",
+      "contributor": "@archiboltmusk",
+      "updated": "2026-12-26"
+    },
+    {
+      "id": "anti-corrupt-uc-aging-clock",
+      "sector": "anti_corrupt",
+      "title": "Public Utilisation Certificate (UC) aging & excess-spend clock",
+      "target_system": "PFMS / IFMS / Finance Dept. / PAC",
+      "loophole": "CAG flagged 3,76,251 pending Utilisation Certificates worth ₹1,35,686.44 cr and ₹26,876.61 cr spent without budget provision, with no public officer-level accountability log.",
+      "fix": "Attach a public days-overdue aging clock to every pending UC above ₹10 lakh and auto-link repeated PAC/CAG objections to tender pre-qualification reviews.",
+      "source_label": "CAG SFAR 2024-25 Ch. 3",
+      "source_url": "https://www.digitalreports.cag.gov.in/sfar/westbengal/chapter/3",
+      "status": "proposed",
+      "difficulty": "medium",
+      "role": "code_api",
+      "contributor": "@archiboltmusk",
+      "updated": "2026-12-26"
+    },
+    {
+      "id": "women-safety-fast-track-scorecard",
+      "sector": "women_safety",
+      "title": "Sakhi One-Stop Centre & fast-track court timeline scorecard",
+      "target_system": "WCD Dept. / Home Dept. / Fast-Track Courts",
+      "loophole": "West Bengal logged 34,738 crimes against women (NCRB 2022) and Purulia had 37% girls married under 18 (NFHS-5), yet One-Stop Centre caseloads and conviction timelines remain unpublished.",
+      "fix": "Publish district-level monthly counts of helpline response times, protection-order enforcement, and fast-track court disposal durations without disclosing survivor identities.",
+      "source_label": "NCRB Crime in India 2022 Book 1",
+      "source_url": "https://www.ncrb.mha.gov.in/uploads/nationalcrimerecordsbureau/custom/1701607577CrimeinIndia2022Book1.pdf",
+      "status": "proposed",
+      "difficulty": "small",
+      "role": "data_rti",
+      "contributor": "@archiboltmusk",
+      "updated": "2026-12-26"
+    },
+    {
+      "id": "employment-wage-delay-register",
+      "sector": "employment",
+      "title": "Rural wage-delay compensation & job-card grievance register",
+      "target_system": "Labour Dept. / Rural Development Dept.",
+      "loophole": "WB unemployment stood at 3.5% vs India 3.2% (PLFS 2023-24) with a 25.5% mid-year Rural Dev RE cut, while wage-delay compensation claims and payments are not published openly.",
+      "fix": "Publish block-level average days from muster-roll closure to bank credit, overdue compensation owed, and resolved job-card grievance counts.",
+      "source_label": "MoSPI PLFS Annual Report 2023-24",
+      "source_url": "https://www.mospi.gov.in/sites/default/files/publication_reports/AnnualReport_PLFS2023-24L2.pdf",
+      "status": "proposed",
+      "difficulty": "small",
+      "role": "data_rti",
+      "contributor": "@archiboltmusk",
+      "updated": "2026-12-26"
+    },
+    {
+      "id": "judiciary-open-registry-link",
+      "sector": "judiciary",
+      "title": "See 11 detailed judiciary loophole & AI-audit upgrades",
+      "target_system": "CIS 4.0 / NSTEP / JDTR / SC Draft AI Rules",
+      "loophole": "5.31 Cr district pending cases (23.39 L undated), 306/1,122 High Court vacancies (27.27%), 70.9% Phase III spend, and 1.61/6.21 Cr NSTEP e-processes delivered.",
+      "fix": "Maintained in detail in data/judiciary-upgrades.json (rendered by courts.html) covering orphan-case SLA flags, NSTEP fallback routing, citation verification, and AI audit manifests.",
+      "source_label": "NJDG / DoJ via GetNyay (Dec 2026)",
+      "source_url": "https://getnyay.in/data/court-archive",
+      "status": "proposed",
+      "difficulty": "medium",
+      "role": "code_api",
+      "contributor": "@archiboltmusk",
+      "updated": "2026-12-26"
+    },
+    {
+      "id": "healthcare-oope-pollution-tracker",
+      "sector": "healthcare",
+      "title": "Track hospitalization out-of-pocket spend and pollution-linked respiratory load",
+      "target_system": "District Health & Family Welfare / Public Health Facilities",
+      "loophole": "NSO 80th Round Survey recorded median out-of-pocket medical expenditure of ₹11,285 per hospitalization in 2025, while Business Standard reported pollution-linked health insurance claims nearly doubling to 12-13% in FY26.",
+      "fix": "Publish district-level monthly counts of respiratory outpatient/inpatient visits alongside local AQI readings and cashless scheme empanelment status without exposing patient PII.",
+      "source_label": "NSO 80th Round Survey (PIB, Apr 2026)",
+      "source_url": "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2256538&reg=3&lang=1",
+      "status": "proposed",
+      "difficulty": "medium",
+      "role": "data_rti",
+      "contributor": "@archiboltmusk",
+      "updated": "2026-12-27"
+    },
+    {
+      "id": "education-fln-block-dashboard",
+      "sector": "education",
+      "title": "Block-level foundational literacy & numeracy (FLN) progress ledger",
+      "target_system": "District Primary Education / Samagra Shiksha",
+      "loophole": "ASER 2024 shows rural enrollment above 95% (ages 6-14) but only 33.7% of Std III students can subtract, 30.7% of Std V can divide, and 45.8% of Std VIII can do basic arithmetic.",
+      "fix": "Publish anonymized annual block-level FLN outcomes and teacher/student attendance averages so gaps below state benchmarks trigger targeted remedial support.",
+      "source_label": "ASER 2024 National Findings",
+      "source_url": "https://asercentre.org/wp-content/uploads/2022/12/ASER-2024-National-findings.pdf",
+      "status": "proposed",
+      "difficulty": "medium",
+      "role": "data_rti",
+      "contributor": "@archiboltmusk",
+      "updated": "2026-12-27"
+    },
+    {
+      "id": "industry-rd-urban-transit-climate",
+      "sector": "industry",
+      "title": "Open urban waste, transit & climate adaptation expenditure ledger",
+      "target_system": "Urban Local Bodies & State Finance / Planning Dept.",
+      "loophole": "Economic Survey 2025-26 flags climate finance, urban water/sanitation/waste efficiency, and low private R&D (41% of 0.64% GDP total) as binding constraints, while state fiscal deficits reached 3.2% of GDP in 2024-25.",
+      "fix": "Publish municipal capital works, waste-processing utilization, and public-transit allocations in one open schema linked to GPS-verified ward reports.",
+      "source_label": "Economic Survey 2025-26 (PRS India)",
+      "source_url": "https://prsindia.org/policy/report-summaries/economic-survey-2025-26",
+      "status": "proposed",
+      "difficulty": "large",
+      "role": "code_api",
+      "contributor": "@archiboltmusk",
+      "updated": "2026-12-27"
+    },
+    {
+      "id": "law-order-vacancy-forensic-ledger",
+      "sector": "law_order",
+      "title": "District police vacancy, rural station coverage & independent forensics audit",
+      "target_system": "State Police / Directorate of Forensic Science",
+      "loophole": "India Justice Report 2025 records 1 civil police officer per 831 people (vs UN benchmark 1:450), 28% officer-level vacancies, 131% prison occupancy, and a 38% drop in paralegal volunteers since 2019.",
+      "fix": "Publish quarterly district sanctioned-vs-filled posts, forensic lab pendency, and paralegal volunteer headcounts with direct RTI links for missing stations.",
+      "source_label": "India Justice Report 2025",
+      "source_url": "https://ruralindiaonline.org/library/resource/india-justice-report-2025",
+      "status": "proposed",
+      "difficulty": "medium",
+      "role": "law_policy",
+      "contributor": "@archiboltmusk",
+      "updated": "2026-12-27"
+    }
+  ]
+}

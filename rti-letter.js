@@ -15,6 +15,7 @@
   // Blocks: {c: 'p' | 'h' | 'item' | 'sub', t: text}. 'item' = numbered particular, 'sub' = indented line.
   var activeHealthCtx = null;
   var activeIssueCtx = null;
+  var activeDeptCtx = null;
 
   function blocks(input) {
     var f = {};
@@ -53,7 +54,7 @@
     return [
       { c: 'p', t: 'To,' },
       { c: 'p', t: 'The State Public Information Officer / Central Public Information Officer' },
-      { c: 'p', t: 'Office of the District Magistrate & District Collector' },
+      { c: 'p', t: activeDeptCtx ? ('Department / Office: ' + activeDeptCtx) : 'Office of the District Magistrate & District Collector' },
       { c: 'p', t: 'District: ' + blank(f.district) },
       { c: 'p', t: 'State: ' + blank(f.state) },
       { c: 'p', t: 'PIN: ' + blank(f.pin) },
@@ -190,10 +191,13 @@
     var qBlock = (qs.get('block') || '').trim();
     var qVillage = (qs.get('village') || '').trim();
     var qTopic = (qs.get('topic') || '').trim();
+    var qDept = (qs.get('dept') || '').trim();
     var qOverdue = (qs.get('days_overdue') || '').trim();
     var qCase = (qs.get('case') || '').trim();
     var qLat = (qs.get('lat') || '').trim();
     var qLng = (qs.get('lng') || '').trim();
+
+    if (qDept) activeDeptCtx = qDept.slice(0, 120);
 
     var locParts = [];
     if (qVillage) locParts.push(qVillage);
@@ -207,6 +211,7 @@
 
     var issueParts = [];
     if (qTopic) issueParts.push('Category: ' + qTopic);
+    if (activeDeptCtx) issueParts.push('Department: ' + activeDeptCtx);
     if (locParts.length) issueParts.push('Location: ' + locParts.join(', '));
     if (qOverdue) issueParts.push(qOverdue + ' days overdue');
     if (qCase) issueParts.push('Case ID: ' + qCase);

@@ -1,0 +1,120 @@
+name: Judiciary Upgrade / Loophole
+description: Propose a sourced judiciary system upgrade, loophole fix, or RTI-verified court finding for data/judiciary-upgrades.json.
+title: "[Judiciary] "
+labels: ["judiciary", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing to the open **Parishkar Judiciary Upgrade Registry**.
+        Every entry must cite **at least one primary or verifiable public source** (NJDG, DoJ, PIB, court order, RTI reply, or peer-reviewed policy report).
+        No party politics, no unverified rumours, and no AI predictions of verdicts or bail.
+
+  - type: input
+    id: title
+    attributes:
+      label: Short title (action-oriented)
+      description: Example — Auto-flag orphan cases with no next hearing date
+      placeholder: Keep it under 90 characters
+    validations:
+      required: true
+
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Pipeline layer
+      options:
+        - intake
+        - listing
+        - summons
+        - digitization
+        - ai_audit
+        - translation
+        - governance
+    validations:
+      required: true
+
+  - type: input
+    id: target_system
+    attributes:
+      label: Target court / IT system
+      placeholder: e.g. CIS 4.0, NSTEP, ICJS, JDTR, SUVAS, SC Draft AI Regulations
+    validations:
+      required: true
+
+  - type: textarea
+    id: loophole
+    attributes:
+      label: Loophole or bottleneck (facts + numbers only)
+      description: Describe the exact failure point with verified figures where available.
+    validations:
+      required: true
+
+  - type: textarea
+    id: fix
+    attributes:
+      label: Proposed upgrade or rule-level fix
+      description: What concrete technical, procedural, or statutory change closes this loophole?
+    validations:
+      required: true
+
+  - type: input
+    id: source_url
+    attributes:
+      label: Primary source URL (required)
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: input
+    id: source_label
+    attributes:
+      label: Source label & date
+      placeholder: e.g. PIB Delhi (11 Dec 2025) or NJDG (3 Dec 2026)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: Best skill area to help implement
+      options:
+        - law_policy
+        - data_rti
+        - code_api
+        - translation
+    validations:
+      required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Contribution size
+      options:
+        - small
+        - medium
+        - large
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Current status
+      options:
+        - proposed
+        - piloted
+        - adopted
+        - blocked
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Grounding & licence confirmation
+      options:
+        - label: This cites a verifiable public source (no unverified guesses or personal accusations).
+          required: true
+        - label: I agree to release this contribution under CC BY 4.0 (data) / MIT (code).
+          required: true

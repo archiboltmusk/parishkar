@@ -200,6 +200,8 @@
         <button type="button" class="ac-btn is-sec" id="download-csv-btn" data-i18n="btn_csv">⬇ Download Underlying CSV</button>
         <button type="button" class="ac-btn is-sec" id="ac-lang-toggle" aria-label="Switch between English and Bengali">বাংলা</button>
         <a href="rti-letter.html" class="ac-btn is-sec" data-i18n="btn_rti">Draft Sector RTI →</a>
+        <a href="reforms.html" class="ac-btn is-sec" data-i18n="btn_reforms">Reforms Registry →</a>
+        <a href="courts.html" class="ac-btn is-sec" data-i18n="btn_courts">Judiciary Hub →</a>
         <a href="promises.html" class="ac-btn is-sec" data-i18n="btn_promises">Promise Tracker →</a>
         <a href="data.html" class="ac-btn is-sec" data-i18n="btn_data">Purulia Data →</a>
       </div>
@@ -667,8 +669,11 @@
       '<a class="ac-src-chip" href="' + src.url + '" target="_blank" rel="noopener">' + src.label + ' ↗</a>'
     ).join('');
 
+    const reformHref = s.id === 'judiciary' ? 'courts.html' : ('reforms.html?sector=' + encodeURIComponent(s.id));
+    const reformLabel = s.id === 'judiciary' ? 'Judiciary Hub →' : ('Open ' + s.name + ' Reforms →');
     document.getElementById('ld-actions').innerHTML =
-      '<a class="ac-btn" href="rti-letter.html">Draft RTI for ' + s.name + ' →</a>' +
+      '<a class="ac-btn" href="rti-letter.html?topic=' + encodeURIComponent(s.name) + '&amp;dept=' + encodeURIComponent(s.incumbent) + '">Draft RTI for ' + s.name + ' →</a>' +
+      '<a class="ac-btn is-sec" href="' + reformHref + '">' + reformLabel + '</a>' +
       '<a class="ac-btn is-sec" href="' + s.localLink.href + '">' + s.localLink.label + '</a>' +
       '<a class="ac-btn is-sec" href="escalate.html">Escalate Issue →</a>';
   }
@@ -754,7 +759,7 @@
       kicker: 'West Bengal & Purulia • Updated Dec 2026 • Primary Official Records',
       titleHtml: 'Sector Accountability <em>Gap Radar</em>',
       sub: 'A single policy score only measures what a government claims it stands for. Accountability requires three separate layers on every axis: what was promised, what was delivered in official audits and surveys, and whether any consequence followed a failure. Click any vertex to inspect the primary evidence ledger.',
-      btn_formula: 'Score Formula ↓', btn_csv: '⬇ Download Underlying CSV', btn_rti: 'Draft Sector RTI →', btn_promises: 'Promise Tracker →', btn_data: 'Purulia Data →',
+      btn_formula: 'Score Formula ↓', btn_csv: '⬇ Download Underlying CSV', btn_rti: 'Draft Sector RTI →', btn_reforms: 'Reforms Registry →', btn_courts: 'Judiciary Hub →', btn_promises: 'Promise Tracker →', btn_data: 'Purulia Data →',
       kpi_score: 'Avg Accountability Score', kpi_score_s: 'Out of 10 across 8 sectors',
       kpi_gap: 'Avg Promise–Delivery Gap', kpi_gap_s: 'Larger gap = higher rhetoric vs outcome',
       kpi_uc: 'Pending CAG UCs (WB)', kpi_uc_s: '3,76,251 certificates across 53 depts',
@@ -768,7 +773,7 @@
       kicker: 'পশ্চিমবঙ্গ ও পুরুলিয়া • হালনাগাদ ডিসেম্বর ২০২৬ • সরকারি নথিভিত্তিক',
       titleHtml: 'খাতভিত্তিক জবাবদিহি <em>ফাঁক রাডার</em>',
       sub: 'একটি মাত্র নীতি-স্কোর শুধু সরকারের দাবি দেখায়। প্রকৃত জবাবদিহির জন্য প্রতিটি খাতে তিনটি স্তর জরুরি: কী প্রতিশ্রুতি দেওয়া হয়েছিল, সরকারি অডিট ও সমীক্ষায় কী বাস্তবায়িত হয়েছে, এবং ব্যর্থতার পর কোনো ব্যবস্থা নেওয়া হয়েছে কি না। প্রতিটি বিন্দুতে ক্লিক করে প্রামাণ্য নথি দেখুন।',
-      btn_formula: 'স্কোরের সূত্র ↓', btn_csv: '⬇ CSV ডেটা ডাউনলোড', btn_rti: 'খাতভিত্তিক RTI লিখুন →', btn_promises: 'প্রতিশ্রুতি ট্র্যাকার →', btn_data: 'পুরুলিয়া তথ্য →',
+      btn_formula: 'স্কোরের সূত্র ↓', btn_csv: '⬇ CSV ডেটা ডাউনলোড', btn_rti: 'খাতভিত্তিক RTI লিখুন →', btn_reforms: 'সংস্কার তালিকা →', btn_courts: 'বিচারব্যবস্থা হাব →', btn_promises: 'প্রতিশ্রুতি ট্র্যাকার →', btn_data: 'পুরুলিয়া তথ্য →',
       kpi_score: 'গড় জবাবদিহি স্কোর', kpi_score_s: '৮টি খাতে ১০-এর মধ্যে',
       kpi_gap: 'গড় প্রতিশ্রুতি–বাস্তবায়ন ফাঁক', kpi_gap_s: 'বড় ফাঁক = কথার তুলনায় কাজ কম',
       kpi_uc: 'বকেয়া CAG ইউসি (পশ্চিমবঙ্গ)', kpi_uc_s: '৫৩টি দপ্তরে ৩,৭৬,২৫১ শংসাপত্র',

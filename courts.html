@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Judiciary Upgrades — Parishkar</title>
+<meta name="description" content="Open, source-verified registry of Indian judiciary loopholes, e-Courts Phase III metrics, citation verification tools, and community-submitted fixes.">
+<meta property="og:title" content="Judiciary Upgrades — Parishkar">
+<meta property="og:description" content="Explore verified 2026 Indian court bottlenecks, check citations, file RTIs, and submit sourced judiciary upgrades.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="kasa-icon-192.png">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site-shell.css">
+<link rel="stylesheet" href="subpages-clean.css">
+<style>
+  .ju-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; font-family: var(--pk-font-sans); color: var(--pk-text); }
+  .ju-hero-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; }
+  .ju-verified-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--pk-border); background: var(--pk-surface); font-family: var(--pk-font-mono); font-size: 0.76rem; color: var(--pk-text-muted); }
+  .ju-verified-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pk-ok); }
+
+  .ju-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0 32px; }
+  .ju-kpi { background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: var(--pk-radius-card); padding: 18px; box-shadow: var(--pk-shadow-sm); }
+  .ju-kpi-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--pk-text-muted); font-family: var(--pk-font-mono); }
+  .ju-kpi-val { font-size: 1.95rem; font-weight: 800; color: var(--pk-text); margin: 6px 0; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .ju-kpi-detail { font-size: 0.85rem; color: var(--pk-text-muted); line-height: 1.45; margin: 0 0 8px; }
+  .ju-kpi-src { font-size: 0.78rem; color: var(--pk-accent); text-decoration: none; font-weight: 600; }
+  .ju-kpi-src:hover { text-decoration: underline; }
+
+  .ju-section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 36px 0 16px; }
+  .ju-section-head h2 { margin: 0; font-size: 1.45rem; font-weight: 800; color: var(--pk-text); }
+  .ju-section-head p { margin: 4px 0 0; font-size: 0.92rem; color: var(--pk-text-muted); max-width: 660px; }
+
+  .ju-toolbar { background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: var(--pk-radius-card); padding: 16px; display: grid; gap: 12px; margin-bottom: 18px; box-shadow: var(--pk-shadow-sm); }
+  .ju-toolbar-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ju-chips-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ju-search { flex: 1 1 240px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--pk-border); border-radius: 10px; background: var(--pk-surface-alt); color: var(--pk-text); font: inherit; font-size: 0.92rem; }
+  .ju-select { min-height: 40px; padding: 8px 12px; border: 1px solid var(--pk-border); border-radius: 10px; background: var(--pk-surface-alt); color: var(--pk-text); font: inherit; font-size: 0.88rem; }
+  .ju-chip { display: inline-flex; align-items: center; white-space: nowrap; flex-shrink: 0; padding: 6px 12px; border-radius: var(--pk-radius-pill); border: 1px solid var(--pk-border); background: var(--pk-surface-alt); color: var(--pk-text); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+  .ju-chip[aria-pressed="true"] { background: var(--pk-cta-bg); color: #ffffff; border-color: transparent; }
+
+  .ju-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--pk-border); background: var(--pk-surface); color: var(--pk-text); font: inherit; font-size: 0.84rem; font-weight: 600; text-decoration: none; cursor: pointer; min-height: 36px; }
+  .ju-btn:hover { border-color: var(--pk-accent); }
+  .ju-btn-sm { padding: 5px 10px; font-size: 0.78rem; min-height: 30px; }
+  .ju-btn-primary { background: var(--pk-cta-bg); color: #ffffff; border-color: transparent; }
+  .ju-btn-primary:hover { background: var(--pk-accent-strong); border-color: transparent; }
+  .ju-btn-ghost { background: transparent; border-style: dashed; }
+
+  .ju-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+  .ju-card { background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: var(--pk-radius-card); padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--pk-shadow-sm); scroll-margin-top: var(--ps-sticky-offset, 96px); }
+  .ju-card.is-target { border-color: var(--pk-accent); box-shadow: 0 0 0 2px rgba(220,38,38,0.22); }
+  .ju-card-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .ju-badge { font-family: var(--pk-font-mono); font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: var(--pk-surface-alt); color: var(--pk-text-muted); border: 1px solid var(--pk-border); text-transform: uppercase; letter-spacing: 0.03em; }
+  .ju-badge-status-proposed { color: var(--pk-warn); border-color: currentColor; }
+  .ju-badge-status-piloted { color: var(--pk-ok); border-color: currentColor; }
+  .ju-badge-status-adopted { color: var(--pk-ok); border-color: currentColor; }
+  .ju-badge-status-blocked { color: var(--pk-bad); border-color: currentColor; }
+  .ju-card h3 { margin: 0; font-size: 1.04rem; font-weight: 700; line-height: 1.35; color: var(--pk-text); }
+  .ju-sys { font-family: var(--pk-font-mono); font-size: 0.76rem; color: var(--pk-text-muted); }
+  .ju-block-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--pk-text-muted); margin-bottom: 2px; }
+  .ju-card p { margin: 0; font-size: 0.88rem; line-height: 1.52; color: var(--pk-text); }
+  .ju-card-actions { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--pk-border); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .ju-card-btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .ju-card-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.8rem; }
+  .ju-card-links a { color: var(--pk-accent); font-weight: 600; text-decoration: none; }
+  .ju-card-links a:hover { text-decoration: underline; }
+
+  .ju-details { background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: var(--pk-radius-card); box-shadow: var(--pk-shadow-sm); overflow: hidden; scroll-margin-top: var(--ps-sticky-offset, 96px); }
+  .ju-details > summary { list-style: none; cursor: pointer; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-weight: 800; font-size: 1.12rem; color: var(--pk-text); }
+  .ju-details > summary::-webkit-details-marker { display: none; }
+  .ju-summary-sub { font-weight: 500; font-size: 0.86rem; color: var(--pk-text-muted); }
+  .ju-panel { padding: 0 20px 20px; border-top: 1px solid var(--pk-border); }
+  .ju-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; padding-top: 18px; }
+  .ju-field { display: flex; flex-direction: column; gap: 5px; }
+  .ju-field-full { grid-column: 1 / -1; }
+  .ju-field label { font-size: 0.84rem; font-weight: 700; color: var(--pk-text); }
+  .ju-field input, .ju-field select, .ju-field textarea { padding: 9px 12px; border: 1px solid var(--pk-border); border-radius: 10px; background: var(--pk-surface-alt); color: var(--pk-text); font: inherit; font-size: 0.9rem; }
+  .ju-field [aria-invalid="true"] { border-color: var(--pk-bad); box-shadow: 0 0 0 1px var(--pk-bad); }
+  .ju-field-err { font-size: 0.78rem; color: var(--pk-bad); font-weight: 600; min-height: 1em; }
+  .ju-field textarea { min-height: 78px; resize: vertical; }
+  .ju-form-note { font-size: 0.8rem; color: var(--pk-text-muted); margin: 0; }
+  .ju-output { margin-top: 14px; padding: 12px; border-radius: 10px; border: 1px solid var(--pk-border); background: var(--pk-surface-alt); font-family: var(--pk-font-mono); font-size: 0.78rem; color: var(--pk-text); white-space: pre-wrap; word-break: break-word; max-height: 240px; overflow: auto; }
+
+  .ju-rights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .ju-right-card { background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: var(--pk-radius-card); padding: 16px; }
+  .ju-right-card h3 { margin: 0 0 6px; font-size: 0.98rem; font-weight: 700; }
+  .ju-right-card p { margin: 0; font-size: 0.86rem; color: var(--pk-text-muted); line-height: 1.5; }
+  .ju-right-card a { color: var(--pk-accent); font-weight: 600; text-decoration: none; }
+  .ju-right-card a:hover { text-decoration: underline; }
+
+  .ju-count { font-family: var(--pk-font-mono); font-size: 0.82rem; color: var(--pk-text-muted); }
+  .ju-toast { margin-left: 8px; font-size: 0.82rem; font-weight: 600; color: var(--pk-ok); }
+  .ju-draft-tag { font-family: var(--pk-font-mono); font-size: 0.74rem; color: var(--pk-text-muted); }
+
+  :focus-visible { outline: 3px solid var(--pk-focus-ring); outline-offset: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+  @media (max-width: 640px) {
+    .ju-chips-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; scrollbar-width: thin; }
+    .ju-hero-meta { justify-content: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Primary navigation">
+  <a href="index.html" class="nav-logo k-wordmark" aria-label="Parishkar home">
+    <img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24">
+    <span class="k-wordmark-first">Parishkar</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nl-item">Home</a>
+    <a href="blueprint.html" class="nl-item">Blueprint</a>
+    <a href="reforms.html" class="nl-item">Reforms</a>
+    <a href="courts.html" class="nl-item nl-active" aria-current="page">Judiciary</a>
+  </div>
+  <div class="nav-right">
+    <a href="rti-letter.html" class="nav-cta">Write RTI →</a>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+  <section class="page-hd">
+    <div class="page-hd-label" data-i18n="kicker">Open Civic Registry · CC BY 4.0</div>
+    <h1 class="page-hd-title" data-i18n-html="title">Indian Judiciary<br><em>Loopholes &amp; Upgrades.</em></h1>
+    <p class="page-hd-sub" data-i18n="sub">Source-verified bottlenecks across India's courts and e-Courts Phase III — open to law students, RTI activists, translators, and engineers to verify and extend via GitHub Issues or Pull Requests.</p>
+    <div class="ju-hero-meta">
+      <span class="ju-verified-badge" id="ju-verified-badge"><span class="ju-verified-dot" aria-hidden="true"></span><span id="ju-verified-text">Last verified: loading…</span></span>
+      <button type="button" class="ju-btn ju-btn-primary" id="ju-jump-submit" data-i18n="btn_submit_jump">+ Submit a Fix</button>
+      <a href="reforms.html" class="ju-btn" data-i18n="btn_all_reforms">All 9 Sectors →</a>
+    </div>
+  </section>
+
+  <div class="ju-wrap">
+    <section aria-labelledby="metrics-heading">
+      <h2 id="metrics-heading" class="sr-only">Verified 2026 Judiciary Snapshot</h2>
+      <div id="ju-kpis" class="ju-kpis" aria-live="polite">
+        <div class="pk-skel-stack"><span class="pk-skel pk-skel-row"></span><span class="pk-skel"></span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="registry-heading">
+      <div class="ju-section-head">
+        <div>
+          <h2 id="registry-heading" data-i18n="reg_h">Open Upgrade &amp; Loophole Registry</h2>
+          <p data-i18n="reg_sub">Filter by pipeline layer, skill role, or status. Every item cites a public government or court-monitoring source.</p>
+        </div>
+        <div class="ju-toolbar-row" role="group" aria-label="Export filtered registry">
+          <button type="button" class="ju-btn" id="ju-export-json" data-i18n="btn_json">Export JSON</button>
+          <button type="button" class="ju-btn" id="ju-export-csv" data-i18n="btn_csv">Export CSV</button>
+          <button type="button" class="ju-btn" id="ju-export-md" data-i18n="btn_md">Export Brief (.md)</button>
+        </div>
+      </div>
+
+      <div class="ju-toolbar" role="search" aria-label="Filter judiciary upgrades">
+        <div class="ju-toolbar-row">
+          <label for="ju-search" class="sr-only">Search upgrades and loopholes</label>
+          <input type="search" id="ju-search" class="ju-search" placeholder="Search loopholes, fixes, CIS 4.0, NSTEP, SUVAS…">
+          <label for="ju-role" class="sr-only">Filter by contributor role</label>
+          <select id="ju-role" class="ju-select">
+            <option value="all">All roles</option>
+            <option value="law_policy">Law &amp; Policy</option>
+            <option value="data_rti">Data &amp; RTI</option>
+            <option value="code_api">Code / API</option>
+            <option value="translation">Translation (EN/BN/HI)</option>
+          </select>
+          <label for="ju-status" class="sr-only">Filter by status</label>
+          <select id="ju-status" class="ju-select">
+            <option value="all">All statuses</option>
+            <option value="proposed">Proposed</option>
+            <option value="piloted">Piloted</option>
+            <option value="adopted">Adopted</option>
+            <option value="blocked">Blocked</option>
+          </select>
+          <button type="button" class="ju-btn ju-btn-ghost ju-btn-sm" id="ju-clear-filters" hidden data-i18n="btn_clear">Clear filters</button>
+          <span class="ju-count" id="ju-count" aria-live="polite">Loading…</span>
+        </div>
+        <div class="ju-chips-row" id="ju-layer-chips" role="group" aria-label="Pipeline layer filters"></div>
+      </div>
+
+      <div id="ju-grid" class="ju-grid" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="submit-heading" style="margin-top:36px;">
+      <details class="ju-details" id="ju-submit-details">
+        <summary>
+          <span>
+            <span id="submit-heading" data-i18n="sub_h">Submit a Judiciary Fix (Zero Backend)</span>
+            <span class="ju-summary-sub" style="display:block;margin-top:3px;" data-i18n="sub_hint">Expand to open a pre-formatted GitHub Issue or copy PR JSON · Drafts auto-save locally</span>
+          </span>
+          <span class="ju-btn ju-btn-sm">+ Open / Close</span>
+        </summary>
+        <div class="ju-panel">
+          <form id="ju-form" class="ju-form" novalidate>
+            <div class="ju-field ju-field-full">
+              <label for="f-title">Short title *</label>
+              <input type="text" id="f-title" required maxlength="100" placeholder="e.g. Auto-assign trial dates for remand cases past 60 days">
+              <span class="ju-field-err" id="err-f-title" role="alert"></span>
+            </div>
+            <div class="ju-field">
+              <label for="f-layer">Pipeline layer *</label>
+              <select id="f-layer" required>
+                <option value="intake">intake</option>
+                <option value="listing">listing</option>
+                <option value="summons">summons</option>
+                <option value="digitization">digitization</option>
+                <option value="ai_audit">ai_audit</option>
+                <option value="translation">translation</option>
+                <option value="governance">governance</option>
+              </select>
+            </div>
+            <div class="ju-field">
+              <label for="f-system">Target system *</label>
+              <input type="text" id="f-system" required placeholder="e.g. CIS 4.0 / NSTEP / ICJS / JDTR">
+              <span class="ju-field-err" id="err-f-system" role="alert"></span>
+            </div>
+            <div class="ju-field">
+              <label for="f-role">Best role to help *</label>
+              <select id="f-role" required>
+                <option value="law_policy">Law &amp; Policy</option>
+                <option value="data_rti">Data &amp; RTI</option>
+                <option value="code_api">Code / API</option>
+                <option value="translation">Translation</option>
+              </select>
+            </div>
+            <div class="ju-field">
+              <label for="f-diff">Contribution size *</label>
+              <select id="f-diff" required>
+                <option value="small">small (~1 hr)</option>
+                <option value="medium">medium (~1 day)</option>
+                <option value="large">large (~1 week+)</option>
+              </select>
+            </div>
+            <div class="ju-field ju-field-full">
+              <label for="f-loophole">Loophole or bottleneck (facts + numbers) *</label>
+              <textarea id="f-loophole" required placeholder="State the exact failure point with verified figures where available."></textarea>
+              <span class="ju-field-err" id="err-f-loophole" role="alert"></span>
+            </div>
+            <div class="ju-field ju-field-full">
+              <label for="f-fix">Proposed fix or upgrade *</label>
+              <textarea id="f-fix" required placeholder="Describe the concrete technical, procedural, or rule-level fix."></textarea>
+              <span class="ju-field-err" id="err-f-fix" role="alert"></span>
+            </div>
+            <div class="ju-field">
+              <label for="f-source-label">Source label &amp; date *</label>
+              <input type="text" id="f-source-label" required placeholder="e.g. PIB Delhi (11 Dec 2025)">
+              <span class="ju-field-err" id="err-f-source-label" role="alert"></span>
+            </div>
+            <div class="ju-field">
+              <label for="f-source-url">Primary HTTPS source URL *</label>
+              <input type="url" id="f-source-url" required placeholder="https://...">
+              <span class="ju-field-err" id="err-f-source-url" role="alert"></span>
+            </div>
+            <div class="ju-field ju-field-full">
+              <div class="ju-toolbar-row">
+                <button type="submit" class="ju-btn ju-btn-primary">Open pre-filled GitHub Issue →</button>
+                <button type="button" class="ju-btn" id="ju-copy-json">Copy PR JSON snippet</button>
+                <button type="button" class="ju-btn ju-btn-ghost ju-btn-sm" id="ju-clear-draft">Clear draft</button>
+                <span class="ju-draft-tag" id="ju-draft-status" aria-live="polite"></span>
+                <span class="ju-toast" id="ju-form-msg" role="status" aria-live="polite"></span>
+              </div>
+              <p class="ju-form-note">Contributions must cite a public HTTPS source (NJDG, DoJ, PIB, court order, or RTI reply). Data licence: CC BY 4.0.</p>
+            </div>
+          </form>
+          <pre id="ju-json-preview" class="ju-output" hidden></pre>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="rights-heading">
+      <div class="ju-section-head">
+        <div>
+          <h2 id="rights-heading" data-i18n="rights_h">Litigant Safeguards &amp; Citation Verification</h2>
+          <p data-i18n="rights_sub">Grounded in the Supreme Court AI Committee's June 2026 Draft Regulations for Use of AI in Courts.</p>
+        </div>
+      </div>
+      <div class="ju-rights-grid">
+        <article class="ju-right-card">
+          <h3>Human Judge Primacy</h3>
+          <p>Draft rules bar AI from deciding verdicts, sentencing, bail eligibility, flight-risk scoring, recidivism prediction, and witness credibility. <a href="https://www.scobserver.in/journal/order-in-the-digital-court-artificial-intelligence-regulations-supreme-court/" target="_blank" rel="noopener">Read draft analysis ↗</a></p>
+        </article>
+        <article class="ju-right-card">
+          <h3>Verify Every Case Citation</h3>
+          <p>Always cross-check cited precedents against the official e-Courts Judgment Search Portal (1.69 crore judgments) and the National Judicial Data Grid before filing or relying on an order.</p>
+        </article>
+        <article class="ju-right-card">
+          <h3>Translation &amp; Record Accuracy</h3>
+          <p>If an AI-translated order (SUVAS / PANINI) or ASR transcript affecting your rights contains an error, formally request a certified human verification from the same court.</p>
+        </article>
+        <article class="ju-right-card">
+          <h3>Track Phase III on the Ground</h3>
+          <p>Compare local district infrastructure against official <a href="https://dashboard.doj.gov.in/ecourts-projects-phaseIII/" target="_blank" rel="noopener">DoJ e-Courts Phase III Dashboard</a> figures and <a href="https://getnyay.in/data/court-archive" target="_blank" rel="noopener">NJDG archive snapshots</a>, then file a 30-day RTI when local numbers lag.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="ft-brand">
+    <div class="ft-wordmark">
+      <img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24">
+      <span class="k-wordmark-first">Parishkar</span>
+    </div>
+    <span>Open civic record · Judiciary Upgrade Registry</span>
+  </div>
+  <div class="ft-links">
+    <a href="kasa.html">Map</a>
+    <a href="accountability.html">Accountability</a>
+    <a href="reforms.html">Reforms</a>
+    <a href="rti-letter.html">Write RTI</a>
+    <a href="offices.html">Offices</a>
+    <a href="accessibility.html">Accessibility</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </div>
+</footer>
+
+<script src="site-shell.js" defer></script>
+<script>
+(function () {
+  'use strict';
+
+  const DRAFT_KEY = 'pk_ju_draft_v1';
+  const FORM_IDS = ['f-title', 'f-layer', 'f-system', 'f-role', 'f-diff', 'f-loophole', 'f-fix', 'f-source-label', 'f-source-url'];
+  const REQUIRED_IDS = ['f-title', 'f-system', 'f-loophole', 'f-fix', 'f-source-label', 'f-source-url'];
+
+  const I18N = {
+    en: {
+      kicker: 'Open Civic Registry · CC BY 4.0',
+      title: 'Indian Judiciary<br><em>Loopholes &amp; Upgrades.</em>',
+      sub: "Source-verified bottlenecks across India's courts and e-Courts Phase III — open to law students, RTI activists, translators, and engineers to verify and extend via GitHub Issues or Pull Requests.",
+      btn_submit_jump: '+ Submit a Fix', btn_all_reforms: 'All 9 Sectors →',
+      reg_h: 'Open Upgrade & Loophole Registry',
+      reg_sub: 'Filter by pipeline layer, skill role, or status. Every item cites a public government or court-monitoring source.',
+      btn_json: 'Export JSON', btn_csv: 'Export CSV', btn_md: 'Export Brief (.md)', btn_clear: 'Clear filters',
+      sub_h: 'Submit a Judiciary Fix (Zero Backend)',
+      sub_hint: 'Expand to open a pre-formatted GitHub Issue or copy PR JSON · Drafts auto-save locally',
+      rights_h: 'Litigant Safeguards & Citation Verification',
+      rights_sub: "Grounded in the Supreme Court AI Committee's June 2026 Draft Regulations for Use of AI in Courts.",
+      copy_link: 'Copy link', copied: 'Copied!', file_rti: 'File RTI',
+      verified_prefix: 'Last verified: ',
+    },
+    bn: {
+      kicker: 'ওপেন নাগরিক তালিকা · CC BY 4.0',
+      title: 'ভারতের বিচারব্যবস্থা<br><em>ফাঁক ও সংস্কার।</em>',
+      sub: 'ভারতের আদালত ও e-Courts Phase III-এর প্রমাণিত সমস্যা — আইনজীবী, RTI কর্মী, অনুবাদক ও ডেভেলপারদের জন্য উন্মুক্ত।',
+      btn_submit_jump: '+ সংস্কার প্রস্তাব দিন', btn_all_reforms: 'সব ৯টি খাত →',
+      reg_h: 'উন্মুক্ত সংস্কার ও ত্রুটি তালিকা',
+      reg_sub: 'ধাপ, ভূমিকা বা অবস্থা অনুযায়ী ফিল্টার করুন। প্রতিটি তথ্যের সরকারি সূত্র যুক্ত আছে।',
+      btn_json: 'JSON ডাউনলোড', btn_csv: 'CSV ডাউনলোড', btn_md: 'ব্রিফ (.md)', btn_clear: 'ফিল্টার মুছুন',
+      sub_h: 'বিচারব্যবস্থার সংস্কার জমা দিন',
+      sub_hint: 'GitHub Issue খুলুন বা PR JSON কপি করুন · খসড়া স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকে',
+      rights_h: 'বিচারপ্রার্থীর সুরক্ষা ও উদ্ধৃতি যাচাই',
+      rights_sub: 'সুপ্রিম কোর্ট AI কমিটির জুন ২০২৬ খসড়া নীতিমালার ভিত্তিতে।',
+      copy_link: 'লিঙ্ক কপি', copied: 'কপি হয়েছে!', file_rti: 'RTI লিখুন',
+      verified_prefix: 'সর্বশেষ যাচাই: ',
+    },
+    hi: {
+      kicker: 'ओपन नागरिक रजिस्ट्री · CC BY 4.0',
+      title: 'भारतीय न्यायपालिका<br><em>कमियाँ और सुधार।</em>',
+      sub: 'भारत के न्यायालयों और e-Courts Phase III की सत्यापित समस्याएँ — वकीलों, RTI कार्यकर्ताओं, अनुवादकों और डेवलपर्स के लिए खुली।',
+      btn_submit_jump: '+ सुधार जोड़ें', btn_all_reforms: 'सभी 9 सेक्टर →',
+      reg_h: 'ओपन सुधार और कमी रजिस्ट्री',
+      reg_sub: 'चरण, भूमिका या स्थिति से फ़िल्टर करें। हर प्रविष्टि का आधिकारिक स्रोत जुड़ा है।',
+      btn_json: 'JSON निर्यात', btn_csv: 'CSV निर्यात', btn_md: 'ब्रीफ़ (.md)', btn_clear: 'फ़िल्टर हटाएँ',
+      sub_h: 'न्यायिक सुधार जमा करें',
+      sub_hint: 'GitHub Issue खोलें या PR JSON कॉपी करें · ड्राफ़्ट अपने आप सेव होता है',
+      rights_h: 'वादी सुरक्षा और उद्धरण सत्यापन',
+      rights_sub: 'सुप्रीम कोर्ट AI समिति के जून 2026 मसौदा नियमों पर आधारित।',
+      copy_link: 'लिंक कॉपी', copied: 'कॉपी हुआ!', file_rti: 'RTI लिखें',
+      verified_prefix: 'अंतिम सत्यापन: ',
+    },
+  };
+
+  let curLang = 'en';
+  try {
+    const saved = localStorage.getItem('kasa_lang') || 'en';
+    if (I18N[saved]) curLang = saved;
+  } catch {}
+  let lastVerifiedDate = '';
+
+  const t = (k) => (I18N[curLang] && I18N[curLang][k]) || I18N.en[k] || k;
+
+  function applyLang(lang) {
+    curLang = I18N[lang] ? lang : 'en';
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      el.innerHTML = t(el.getAttribute('data-i18n-html'));
+    });
+    const vb = document.getElementById('ju-verified-text');
+    if (vb && lastVerifiedDate) vb.textContent = `${t('verified_prefix')}${lastVerifiedDate}`;
+    renderGrid();
+  }
+
+  const LAYER_LABELS = {
+    all: 'All layers',
+    intake: 'Intake',
+    listing: 'Listing',
+    summons: 'Summons',
+    digitization: 'Digitization',
+    ai_audit: 'AI Audit',
+    translation: 'Translation',
+    governance: 'Governance',
+  };
+  const ROLE_LABELS = {
+    law_policy: 'Law & Policy',
+    data_rti: 'Data & RTI',
+    code_api: 'Code / API',
+    translation: 'Translation',
+  };
+
+  let allUpgrades = [];
+  let repoUrl = '';
+  let activeLayer = 'all';
+
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+  const slugify = (s) => String(s || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60) || 'judiciary-upgrade';
+
+  function syncUrlParams() {
+    try {
+      const q = (document.getElementById('ju-search')?.value || '').trim();
+      const role = document.getElementById('ju-role')?.value || 'all';
+      const status = document.getElementById('ju-status')?.value || 'all';
+      const params = new URLSearchParams();
+      if (activeLayer !== 'all') params.set('layer', activeLayer);
+      if (role !== 'all') params.set('role', role);
+      if (status !== 'all') params.set('status', status);
+      if (q) params.set('q', q);
+      const qs = params.toString();
+      const next = `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`;
+      history.replaceState(null, '', next);
+      const clearBtn = document.getElementById('ju-clear-filters');
+      if (clearBtn) clearBtn.hidden = !qs;
+    } catch {}
+  }
+
+  function hydrateFiltersFromUrl() {
+    try {
+      const qs = new URLSearchParams(location.search);
+      const l = qs.get('layer');
+      if (l && LAYER_LABELS[l]) activeLayer = l;
+      const r = qs.get('role');
+      const roleEl = document.getElementById('ju-role');
+      if (r && roleEl && Array.from(roleEl.options).some((o) => o.value === r)) roleEl.value = r;
+      const s = qs.get('status');
+      const statusEl = document.getElementById('ju-status');
+      if (s && statusEl && Array.from(statusEl.options).some((o) => o.value === s)) statusEl.value = s;
+      const q = qs.get('q');
+      const qEl = document.getElementById('ju-search');
+      if (q && qEl) qEl.value = q;
+    } catch {}
+  }
+
+  function renderKpis(metrics) {
+    const el = document.getElementById('ju-kpis');
+    if (!el || !Array.isArray(metrics)) return;
+    el.innerHTML = metrics.map((m) => (
+      '<article class="ju-kpi">' +
+        `<div class="ju-kpi-label">${esc(m.label)}</div>` +
+        `<div class="ju-kpi-val">${esc(m.value)}</div>` +
+        `<p class="ju-kpi-detail">${esc(m.detail)}</p>` +
+        `<a class="ju-kpi-src" href="${esc(m.source_url)}" target="_blank" rel="noopener">${esc(m.source)}${m.as_of ? ` (${esc(m.as_of)})` : ''} ↗</a>` +
+      '</article>'
+    )).join('');
+  }
+
+  function renderLayerChips() {
+    const wrap = document.getElementById('ju-layer-chips');
+    if (!wrap) return;
+    wrap.innerHTML = Object.entries(LAYER_LABELS).map(([key, label]) => (
+      `<button type="button" class="ju-chip" data-layer="${esc(key)}" aria-pressed="${key === activeLayer ? 'true' : 'false'}">${esc(label)}</button>`
+    )).join('');
+    wrap.querySelectorAll('.ju-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeLayer = btn.dataset.layer;
+        wrap.querySelectorAll('.ju-chip').forEach((b) => {
+          b.setAttribute('aria-pressed', b.dataset.layer === activeLayer ? 'true' : 'false');
+        });
+        syncUrlParams();
+        renderGrid();
+      });
+    });
+  }
+
+  function getFiltered() {
+    const q = (document.getElementById('ju-search')?.value || '').trim().toLowerCase();
+    const role = document.getElementById('ju-role')?.value || 'all';
+    const status = document.getElementById('ju-status')?.value || 'all';
+    return allUpgrades.filter((u) => {
+      if (activeLayer !== 'all' && u.layer !== activeLayer) return false;
+      if (role !== 'all' && u.role !== role) return false;
+      if (status !== 'all' && u.status !== status) return false;
+      if (q) {
+        const hay = `${u.title} ${u.target_system} ${u.loophole} ${u.fix} ${u.source_label} ${u.layer}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderGrid() {
+    const list = getFiltered();
+    const countEl = document.getElementById('ju-count');
+    if (countEl) countEl.textContent = allUpgrades.length ? `${list.length} of ${allUpgrades.length} shown` : 'Loading…';
+    const grid = document.getElementById('ju-grid');
+    if (!grid || !allUpgrades.length) return;
+
+    if (!list.length) {
+      grid.innerHTML = '<div class="pk-zero-card"><div class="pk-zero-title">No matching upgrades</div><p class="pk-zero-sub">Try clearing filters or submit a sourced loophole below.</p></div>';
+      return;
+    }
+
+    const hashId = (location.hash || '').replace(/^#/, '');
+    grid.innerHTML = list.map((u) => {
+      const rtiQuery = new URLSearchParams({
+        topic: `Judiciary — ${u.title}`,
+        dept: u.target_system,
+      }).toString();
+      const isTarget = hashId && hashId === u.id;
+      return (
+        `<article class="ju-card${isTarget ? ' is-target' : ''}" id="${esc(u.id)}">` +
+          '<div class="ju-card-meta">' +
+            `<span class="ju-badge">${esc(LAYER_LABELS[u.layer] || u.layer)}</span>` +
+            `<span class="ju-badge ju-badge-status-${esc(u.status)}">${esc(u.status)}</span>` +
+            `<span class="ju-badge">${esc(ROLE_LABELS[u.role] || u.role)}</span>` +
+            `<span class="ju-badge">${esc(u.difficulty)}</span>` +
+          '</div>' +
+          `<h3>${esc(u.title)}</h3>` +
+          `<div class="ju-sys">Target: ${esc(u.target_system)}</div>` +
+          '<div><div class="ju-block-label">Loophole</div>' + `<p>${esc(u.loophole)}</p></div>` +
+          '<div><div class="ju-block-label">Proposed Fix</div>' + `<p>${esc(u.fix)}</p></div>` +
+          '<div class="ju-card-actions">' +
+            '<div class="ju-card-links">' +
+              `<a href="${esc(u.source_url)}" target="_blank" rel="noopener">Source: ${esc(u.source_label)} ↗</a>` +
+            '</div>' +
+            '<div class="ju-card-btn-group">' +
+              `<button type="button" class="ju-btn ju-btn-sm" data-copy-id="${esc(u.id)}">${esc(t('copy_link'))}</button>` +
+              `<a class="ju-btn ju-btn-sm" href="rti-letter.html?${esc(rtiQuery)}">${esc(t('file_rti'))}</a>` +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    grid.querySelectorAll('[data-copy-id]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-copy-id');
+        const link = `${location.origin}${location.pathname}${location.search}#${id}`;
+        try {
+          await navigator.clipboard.writeText(link);
+          btn.textContent = t('copied');
+          setTimeout(() => { btn.textContent = t('copy_link'); }, 1600);
+        } catch {
+          location.hash = id;
+        }
+      });
+    });
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function csvCell(v) {
+    return `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+  }
+
+  function wireExports() {
+    document.getElementById('ju-export-json')?.addEventListener('click', () => {
+      downloadFile('judiciary-upgrades-filtered.json', JSON.stringify(getFiltered(), null, 2), 'application/json');
+    });
+    document.getElementById('ju-export-csv')?.addEventListener('click', () => {
+      const cols = ['id', 'title', 'layer', 'target_system', 'loophole', 'fix', 'status', 'difficulty', 'role', 'source_label', 'source_url'];
+      const rows = [cols.join(',')].concat(getFiltered().map((u) => cols.map((c) => csvCell(u[c])).join(',')));
+      downloadFile('judiciary-upgrades-filtered.csv', rows.join('\n'), 'text/csv;charset=utf-8');
+    });
+    document.getElementById('ju-export-md')?.addEventListener('click', () => {
+      const md = [
+        '# Indian Judiciary Upgrades Brief',
+        '',
+        'Source: Parishkar Open Judiciary Registry (CC BY 4.0)',
+        '',
+      ].concat(getFiltered().map((u, i) => [
+        `## ${i + 1}. ${u.title}`,
+        `- **Layer:** ${u.layer} | **Target:** ${u.target_system} | **Status:** ${u.status}`,
+        `- **Loophole:** ${u.loophole}`,
+        `- **Fix:** ${u.fix}`,
+        `- **Source:** [${u.source_label}](${u.source_url})`,
+        '',
+      ].join('\n'))).join('\n');
+      downloadFile('judiciary-upgrades-brief.md', md, 'text/markdown;charset=utf-8');
+    });
+  }
+
+  function setFieldError(id, msg) {
+    const el = document.getElementById(id);
+    const err = document.getElementById(`err-${id}`);
+    if (el) {
+      if (msg) el.setAttribute('aria-invalid', 'true');
+      else el.removeAttribute('aria-invalid');
+    }
+    if (err) err.textContent = msg || '';
+  }
+
+  function readFormItem() {
+    let valid = true;
+    REQUIRED_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      const val = (el?.value || '').trim();
+      if (!val) {
+        setFieldError(id, 'Required field.');
+        valid = false;
+      } else {
+        setFieldError(id, '');
+      }
+    });
+    const source_url = (document.getElementById('f-source-url')?.value || '').trim();
+    if (source_url) {
+      try {
+        if (new URL(source_url).protocol !== 'https:') throw new Error('HTTPS required');
+      } catch {
+        setFieldError('f-source-url', 'Must be a valid https:// URL.');
+        valid = false;
+      }
+    }
+    const msg = document.getElementById('ju-form-msg');
+    if (!valid) {
+      msg.textContent = 'Please fix the highlighted fields above.';
+      return null;
+    }
+    msg.textContent = '';
+    const title = document.getElementById('f-title').value.trim();
+    return {
+      id: slugify(title),
+      title,
+      layer: document.getElementById('f-layer').value,
+      target_system: document.getElementById('f-system').value.trim(),
+      loophole: document.getElementById('f-loophole').value.trim(),
+      fix: document.getElementById('f-fix').value.trim(),
+      source_label: document.getElementById('f-source-label').value.trim(),
+      source_url,
+      status: 'proposed',
+      difficulty: document.getElementById('f-diff').value,
+      role: document.getElementById('f-role').value,
+      contributor: '@your-github-handle',
+      updated: new Date().toISOString().slice(0, 10),
+    };
+  }
+
+  function saveDraft() {
+    try {
+      const draft = {};
+      FORM_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) draft[id] = el.value;
+      });
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      const tag = document.getElementById('ju-draft-status');
+      if (tag) tag.textContent = 'Draft saved locally';
+    } catch {}
+  }
+
+  function loadDraft() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const draft = JSON.parse(raw);
+      let hasText = false;
+      FORM_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && typeof draft[id] === 'string' && draft[id]) {
+          el.value = draft[id];
+          hasText = true;
+        }
+      });
+      const tag = document.getElementById('ju-draft-status');
+      if (tag && hasText) tag.textContent = 'Restored local draft';
+    } catch {}
+  }
+
+  function wireForm() {
+    const details = document.getElementById('ju-submit-details');
+    const form = document.getElementById('ju-form');
+    const preview = document.getElementById('ju-json-preview');
+    const msg = document.getElementById('ju-form-msg');
+
+    document.getElementById('ju-jump-submit')?.addEventListener('click', () => {
+      if (details) {
+        details.open = true;
+        details.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => document.getElementById('f-title')?.focus(), 180);
+      }
+    });
+
+    loadDraft();
+    FORM_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        setFieldError(id, '');
+        saveDraft();
+      });
+      el.addEventListener('change', saveDraft);
+    });
+
+    document.getElementById('ju-clear-draft')?.addEventListener('click', () => {
+      form?.reset();
+      REQUIRED_IDS.forEach((id) => setFieldError(id, ''));
+      try { localStorage.removeItem(DRAFT_KEY); } catch {}
+      if (preview) preview.hidden = true;
+      const tag = document.getElementById('ju-draft-status');
+      if (tag) tag.textContent = 'Draft cleared';
+      msg.textContent = '';
+    });
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const item = readFormItem();
+      if (!item) return;
+      if (!repoUrl) {
+        msg.textContent = 'Repository URL unavailable — use Copy PR JSON snippet instead.';
+        return;
+      }
+      const params = new URLSearchParams({
+        template: 'judiciary-upgrade.yml',
+        title: `[Judiciary] ${item.title}`,
+        layer: item.layer,
+        target_system: item.target_system,
+        loophole: item.loophole,
+        fix: item.fix,
+        source_url: item.source_url,
+        source_label: item.source_label,
+        role: item.role,
+        difficulty: item.difficulty,
+        status: item.status,
+      });
+      window.open(`${repoUrl.replace(/\/+$/, '')}/issues/new?${params.toString()}`, '_blank', 'noopener');
+      msg.textContent = 'Opened GitHub Issue form in a new tab.';
+    });
+
+    document.getElementById('ju-copy-json')?.addEventListener('click', async () => {
+      const item = readFormItem();
+      if (!item) return;
+      const json = JSON.stringify(item, null, 2);
+      preview.textContent = json;
+      preview.hidden = false;
+      try {
+        await navigator.clipboard.writeText(json);
+        msg.textContent = 'JSON copied! Paste into data/judiciary-upgrades.json via PR.';
+      } catch {
+        msg.textContent = 'JSON ready below — copy manually.';
+      }
+    });
+  }
+
+  async function init() {
+    hydrateFiltersFromUrl();
+    renderLayerChips();
+    wireExports();
+    wireForm();
+    syncUrlParams();
+
+    const onFilterChange = () => { syncUrlParams(); renderGrid(); };
+    document.getElementById('ju-search')?.addEventListener('input', onFilterChange);
+    document.getElementById('ju-role')?.addEventListener('change', onFilterChange);
+    document.getElementById('ju-status')?.addEventListener('change', onFilterChange);
+    document.getElementById('ju-clear-filters')?.addEventListener('click', () => {
+      activeLayer = 'all';
+      document.getElementById('ju-search').value = '';
+      document.getElementById('ju-role').value = 'all';
+      document.getElementById('ju-status').value = 'all';
+      renderLayerChips();
+      syncUrlParams();
+      renderGrid();
+    });
+
+    document.addEventListener('parishkar:lang', (e) => applyLang((e && e.detail) || 'en'));
+    applyLang(curLang);
+
+    try {
+      const res = await fetch('data/judiciary-upgrades.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      repoUrl = typeof data.repo === 'string' ? data.repo : '';
+      lastVerifiedDate = data.updated || '';
+      const vb = document.getElementById('ju-verified-text');
+      if (vb) vb.textContent = lastVerifiedDate ? `${t('verified_prefix')}${lastVerifiedDate}` : 'Verified';
+      renderKpis(data.metrics || []);
+      allUpgrades = Array.isArray(data.upgrades) ? data.upgrades : [];
+      renderGrid();
+      if (location.hash) {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } catch (err) {
+      const grid = document.getElementById('ju-grid');
+      if (grid) {
+        grid.innerHTML = `<div class="pk-zero-card"><div class="pk-zero-title">Could not load judiciary registry</div><p class="pk-zero-sub">${esc(err.message)}. Make sure the site is served over HTTP rather than file://.</p></div>`;
+      }
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

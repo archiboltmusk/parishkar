@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "updated": "2026-12-23",
+  "updated": "2026-12-26",
   "methodology": {
     "formula": "Accountability Score (0-10) = 0.40 * [min(Delivery / Promise, 1) * 10] + 0.20 * GrievanceResolution + 0.20 * AuditTransparency + 0.20 * Consequence",
     "weights": {
@@ -486,6 +486,60 @@
       },
       "accountability_score": 3.7,
       "updated": "2026-12-23"
+    },
+    {
+      "id": "judiciary",
+      "sector": "Judiciary",
+      "jurisdiction": "India (National baseline · Purulia District / Calcutta HC RTI pending)",
+      "responsible": {
+        "department": "Dept. of Justice (MoLJ), e-Committee SCI & District Court Administration",
+        "officer": "PIO / Registrar (High Court) & District Judge Court Office, Purulia",
+        "contact": "RTI Pending — verify via District Court / DLSA directory",
+        "grievance_route": "e-Sewa Kendra / DLSA / RTI Sec 6(1) (30d SLA) · Draft AI Reg. 52 (proposed)"
+      },
+      "promise": {
+        "text": "Timely, paperless, AI-assisted justice backed by ₹7,210 cr e-Courts Project Phase III (2023–2027) covering digitization, Virtual Courts, CIS 4.0, and e-Summons.",
+        "score": 8.0,
+        "challenger_bjp_score": 8.0,
+        "source": "PIB — Ministry of Law & Justice (11 Dec 2025)",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2202162",
+        "date": "2025-12"
+      },
+      "delivery": {
+        "indicator": "Pendency backlog, HC judge fill rate, Phase III utilization & NSTEP delivery",
+        "value": "5.31 Cr district pending (23.39 L undated, 46.61 L >10 yrs); 306/1,122 HC posts vacant (27.27%); 70.9% Phase III spend; 1.61/6.21 Cr NSTEP delivered",
+        "score": 3.8,
+        "source": "NJDG / DoJ Statement via GetNyay (Dec 2026) & DoJ Phase III Dashboard",
+        "url": "https://getnyay.in/data/court-archive",
+        "date": "2026-12"
+      },
+      "gap": 4.2,
+      "benchmark_need": 8.5,
+      "grievances": {
+        "status": "rti_pending",
+        "received": null,
+        "resolved": null,
+        "avg_days": null,
+        "sla_days": 30,
+        "score": 2.5,
+        "note": "District-level adjournment attribution, NSTEP delivery failures, and e-Courts grievance turnaround are not published in an open ledger; SC Draft AI Reg. 52 grievance mechanism is still in draft."
+      },
+      "audit": {
+        "flag": "pending",
+        "score": 4.5,
+        "note": "NJDG and DoJ Phase III Dashboard publish macro totals (753.60 Cr pages digitized, 474 paperless courts, 174 SD-WAN sites), but quarterly district-complex audits and AI-use audit manifests are not yet published.",
+        "link": "https://dashboard.doj.gov.in/ecourts-projects-phaseIII/"
+      },
+      "consequence": {
+        "status": "rti_pending",
+        "penalty": null,
+        "policy_change": false,
+        "public_hearing": false,
+        "score": 1.5,
+        "note": "No public SLA register tracking corrective action for orphan/undated cases, unserved summons, or fake AI citations; June 2026 Draft AI Regulations remain under consultation."
+      },
+      "accountability_score": 3.6,
+      "updated": "2026-12-26"
     }
   ]
 }

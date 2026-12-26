@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Reform Registry — Parishkar</title>
+<meta name="description" content="Source-verified civic reform loopholes and upgrades across all 9 Parishkar accountability sectors, open for public contribution via GitHub.">
+<meta property="og:title" content="Open Reform Registry — Parishkar">
+<meta property="og:description" content="Browse, export, and submit verified civic reform fixes across Industry, Welfare, Education, Healthcare, Law &amp; Order, Anti-Corruption, Women Safety, Employment, and Judiciary.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="kasa-icon-192.png">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site-shell.css">
+<link rel="stylesheet" href="subpages-clean.css">
+<style>
+  .rf-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; font-family: var(--pk-font-sans); color: var(--pk-text); }
+  .rf-hero-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; }
+  .rf-verified-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--pk-border); background: var(--pk-surface); font-family: var(--pk-font-mono); font-size: 0.76rem; color: var(--pk-text-muted); }
+  .rf-verified-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pk-ok); }
+
+  .rf-callout { background: var(--pk-surface); border: 1px solid var(--pk-border); border-left: 4px solid var(--pk-accent); border-radius: var(--pk-radius-card); padding: 14px 18px; margin: 20px 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; box-shadow: var(--pk-shadow-sm); }
+  .rf-callout p { margin: 0; font-size: 0.9rem; color: var(--pk-text); line-height: 1.45; }
+  .rf-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0 28px; }
+  .rf-kpi { background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: var(--pk-radius-card); padding: 16px; box-shadow: var(--pk-shadow-sm); }
+  .rf-kpi-label { font-family: var(--pk-font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--pk-text-muted); }
+  .rf-kpi-val { font-size: 1.7rem; font-weight: 800; color: var(--pk-text); margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+
+  .rf-section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 32px 0 14px; }
+  .rf-section-head h2 { margin: 0; font-size: 1.42rem; font-weight: 800; color: var(--pk-text); }
+  .rf-section-head p { margin: 4px 0 0; font-size: 0.9rem; color: var(--pk-text-muted); max-width: 660px; }
+
+  .rf-toolbar { background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: var(--pk-radius-card); padding: 16px; display: grid; gap: 12px; margin-bottom: 18px; box-shadow: var(--pk-shadow-sm); }
+  .rf-toolbar-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .rf-chips-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .rf-search { flex: 1 1 240px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--pk-border); border-radius: 10px; background: var(--pk-surface-alt); color: var(--pk-text); font: inherit; font-size: 0.92rem; }
+  .rf-select { min-height: 40px; padding: 8px 12px; border: 1px solid var(--pk-border); border-radius: 10px; background: var(--pk-surface-alt); color: var(--pk-text); font: inherit; font-size: 0.88rem; }
+  .rf-chip { display: inline-flex; align-items: center; white-space: nowrap; flex-shrink: 0; gap: 5px; padding: 6px 12px; border-radius: var(--pk-radius-pill); border: 1px solid var(--pk-border); background: var(--pk-surface-alt); color: var(--pk-text); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+  .rf-chip[aria-pressed="true"] { background: var(--pk-cta-bg); color: #ffffff; border-color: transparent; }
+  .rf-chip-score { font-family: var(--pk-font-mono); font-size: 0.72rem; opacity: 0.85; font-variant-numeric: tabular-nums; }
+
+  .rf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--pk-border); background: var(--pk-surface); color: var(--pk-text); font: inherit; font-size: 0.84rem; font-weight: 600; text-decoration: none; cursor: pointer; min-height: 36px; }
+  .rf-btn:hover { border-color: var(--pk-accent); }
+  .rf-btn-sm { padding: 5px 10px; font-size: 0.78rem; min-height: 30px; }
+  .rf-btn-primary { background: var(--pk-cta-bg); color: #ffffff; border-color: transparent; }
+  .rf-btn-primary:hover { background: var(--pk-accent-strong); border-color: transparent; }
+  .rf-btn-ghost { background: transparent; border-style: dashed; }
+
+  .rf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+  .rf-card { background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: var(--pk-radius-card); padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--pk-shadow-sm); scroll-margin-top: var(--ps-sticky-offset, 96px); }
+  .rf-card.is-target { border-color: var(--pk-accent); box-shadow: 0 0 0 2px rgba(220,38,38,0.22); }
+  .rf-card-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .rf-badge { font-family: var(--pk-font-mono); font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: var(--pk-surface-alt); color: var(--pk-text-muted); border: 1px solid var(--pk-border); text-transform: uppercase; letter-spacing: 0.03em; }
+  .rf-badge-status-proposed { color: var(--pk-warn); border-color: currentColor; }
+  .rf-badge-status-piloted { color: var(--pk-ok); border-color: currentColor; }
+  .rf-badge-status-adopted { color: var(--pk-ok); border-color: currentColor; }
+  .rf-badge-status-blocked { color: var(--pk-bad); border-color: currentColor; }
+  .rf-card h3 { margin: 0; font-size: 1.04rem; font-weight: 700; line-height: 1.35; color: var(--pk-text); }
+  .rf-sys { font-family: var(--pk-font-mono); font-size: 0.76rem; color: var(--pk-text-muted); }
+  .rf-block-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--pk-text-muted); margin-bottom: 2px; }
+  .rf-card p { margin: 0; font-size: 0.88rem; line-height: 1.52; color: var(--pk-text); }
+  .rf-card-actions { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--pk-border); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .rf-card-btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .rf-card-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.8rem; }
+  .rf-card-links a { color: var(--pk-accent); font-weight: 600; text-decoration: none; }
+  .rf-card-links a:hover { text-decoration: underline; }
+
+  .rf-details { background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: var(--pk-radius-card); box-shadow: var(--pk-shadow-sm); overflow: hidden; scroll-margin-top: var(--ps-sticky-offset, 96px); }
+  .rf-details > summary { list-style: none; cursor: pointer; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-weight: 800; font-size: 1.12rem; color: var(--pk-text); }
+  .rf-details > summary::-webkit-details-marker { display: none; }
+  .rf-summary-sub { font-weight: 500; font-size: 0.86rem; color: var(--pk-text-muted); }
+  .rf-panel { padding: 0 20px 20px; border-top: 1px solid var(--pk-border); }
+  .rf-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; padding-top: 18px; }
+  .rf-field { display: flex; flex-direction: column; gap: 5px; }
+  .rf-field-full { grid-column: 1 / -1; }
+  .rf-field label { font-size: 0.84rem; font-weight: 700; color: var(--pk-text); }
+  .rf-field input, .rf-field select, .rf-field textarea { padding: 9px 12px; border: 1px solid var(--pk-border); border-radius: 10px; background: var(--pk-surface-alt); color: var(--pk-text); font: inherit; font-size: 0.9rem; }
+  .rf-field [aria-invalid="true"] { border-color: var(--pk-bad); box-shadow: 0 0 0 1px var(--pk-bad); }
+  .rf-field-err { font-size: 0.78rem; color: var(--pk-bad); font-weight: 600; min-height: 1em; }
+  .rf-field textarea { min-height: 78px; resize: vertical; }
+  .rf-form-note { font-size: 0.8rem; color: var(--pk-text-muted); margin: 0; }
+  .rf-output { margin-top: 14px; padding: 12px; border-radius: 10px; border: 1px solid var(--pk-border); background: var(--pk-surface-alt); font-family: var(--pk-font-mono); font-size: 0.78rem; color: var(--pk-text); white-space: pre-wrap; word-break: break-word; max-height: 240px; overflow: auto; }
+
+  .rf-count { font-family: var(--pk-font-mono); font-size: 0.82rem; color: var(--pk-text-muted); }
+  .rf-toast { margin-left: 8px; font-size: 0.82rem; font-weight: 600; color: var(--pk-ok); }
+  .rf-draft-tag { font-family: var(--pk-font-mono); font-size: 0.74rem; color: var(--pk-text-muted); }
+
+  :focus-visible { outline: 3px solid var(--pk-focus-ring); outline-offset: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+  @media (max-width: 640px) {
+    .rf-chips-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; scrollbar-width: thin; }
+    .rf-hero-meta { justify-content: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Primary navigation">
+  <a href="index.html" class="nav-logo k-wordmark" aria-label="Parishkar home">
+    <img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24">
+    <span class="k-wordmark-first">Parishkar</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nl-item">Home</a>
+    <a href="accountability.html" class="nl-item">Accountability</a>
+    <a href="reforms.html" class="nl-item nl-active" aria-current="page">Reforms</a>
+    <a href="courts.html" class="nl-item">Judiciary</a>
+  </div>
+  <div class="nav-right">
+    <a href="rti-letter.html" class="nav-cta">Write RTI →</a>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+  <section class="page-hd">
+    <div class="page-hd-label" data-i18n="kicker">Open Civic Registry · CC BY 4.0</div>
+    <h1 class="page-hd-title" data-i18n-html="title">Nine Sectors.<br><em>Zero Hidden Loopholes.</em></h1>
+    <p class="page-hd-sub" data-i18n="sub">One source-verified registry covering every accountability sector in Parishkar — built so doctors, teachers, lawyers, RTI activists, and developers can submit concrete system fixes via GitHub.</p>
+    <div class="rf-hero-meta">
+      <span class="rf-verified-badge"><span class="rf-verified-dot" aria-hidden="true"></span><span id="rf-verified-text">Last verified: loading…</span></span>
+      <button type="button" class="rf-btn rf-btn-primary" id="rf-jump-submit" data-i18n="btn_submit_jump">+ Submit a Reform</button>
+      <a href="accountability.html" class="rf-btn" data-i18n="btn_radar">Sector Radar →</a>
+    </div>
+  </section>
+
+  <div class="rf-wrap">
+    <div class="rf-kpis" id="rf-kpis" aria-live="polite">
+      <div class="rf-kpi"><div class="rf-kpi-label">Sectors Covered</div><div class="rf-kpi-val" id="kpi-sectors">—</div></div>
+      <div class="rf-kpi"><div class="rf-kpi-label">Registry Entries</div><div class="rf-kpi-val" id="kpi-reforms">—</div></div>
+      <div class="rf-kpi"><div class="rf-kpi-label">Detailed Judiciary Items</div><div class="rf-kpi-val" id="kpi-judiciary">—</div></div>
+      <div class="rf-kpi"><div class="rf-kpi-label">Schema Licence</div><div class="rf-kpi-val" style="font-size:1.35rem;padding-top:6px;">CC BY 4.0</div></div>
+    </div>
+
+    <aside class="rf-callout" aria-label="Detailed judiciary registry link">
+      <p><strong>Judiciary deep dive:</strong> Looking for the 11 e-Courts Phase III, NSTEP, citation-verification, and AI Audit Manifest upgrades?</p>
+      <a class="rf-btn rf-btn-primary" href="courts.html">Open Judiciary Hub →</a>
+    </aside>
+
+    <section aria-labelledby="registry-heading">
+      <div class="rf-section-head">
+        <div>
+          <h2 id="registry-heading" data-i18n="reg_h">All-Sector Reform Registry</h2>
+          <p data-i18n="reg_sub">Filter by accountability sector, contributor role, or status. Every entry cites a public HTTPS source.</p>
+        </div>
+        <div class="rf-toolbar-row" role="group" aria-label="Export filtered reforms">
+          <button type="button" class="rf-btn" id="rf-export-json" data-i18n="btn_json">Export JSON</button>
+          <button type="button" class="rf-btn" id="rf-export-csv" data-i18n="btn_csv">Export CSV</button>
+          <button type="button" class="rf-btn" id="rf-export-md" data-i18n="btn_md">Export Brief (.md)</button>
+        </div>
+      </div>
+
+      <div class="rf-toolbar" role="search" aria-label="Filter sector reforms">
+        <div class="rf-toolbar-row">
+          <label for="rf-search" class="sr-only">Search sector reforms</label>
+          <input type="search" id="rf-search" class="rf-search" placeholder="Search loopholes, fixes, PFMS, UDISE+, CMOH, NSTEP…">
+          <label for="rf-role" class="sr-only">Filter by contributor role</label>
+          <select id="rf-role" class="rf-select">
+            <option value="all">All roles</option>
+            <option value="domain_expert">Domain Expert</option>
+            <option value="law_policy">Law &amp; Policy</option>
+            <option value="data_rti">Data &amp; RTI</option>
+            <option value="code_api">Code / API</option>
+            <option value="translation">Translation</option>
+          </select>
+          <label for="rf-status" class="sr-only">Filter by status</label>
+          <select id="rf-status" class="rf-select">
+            <option value="all">All statuses</option>
+            <option value="proposed">Proposed</option>
+            <option value="piloted">Piloted</option>
+            <option value="adopted">Adopted</option>
+            <option value="blocked">Blocked</option>
+          </select>
+          <button type="button" class="rf-btn rf-btn-ghost rf-btn-sm" id="rf-clear-filters" hidden data-i18n="btn_clear">Clear filters</button>
+          <span class="rf-count" id="rf-count" aria-live="polite">Loading…</span>
+        </div>
+        <div class="rf-chips-row" id="rf-sector-chips" role="group" aria-label="Sector filters"></div>
+      </div>
+
+      <div id="rf-grid" class="rf-grid" aria-live="polite">
+        <div class="pk-skel-stack"><span class="pk-skel pk-skel-row"></span><span class="pk-skel"></span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="submit-heading" style="margin-top:36px;">
+      <details class="rf-details" id="rf-submit-details">
+        <summary>
+          <span>
+            <span id="submit-heading" data-i18n="sub_h">Submit a Reform (Zero Backend)</span>
+            <span class="rf-summary-sub" style="display:block;margin-top:3px;" data-i18n="sub_hint">Expand to open a pre-filled GitHub Issue or copy PR JSON · Drafts auto-save locally</span>
+          </span>
+          <span class="rf-btn rf-btn-sm">+ Open / Close</span>
+        </summary>
+        <div class="rf-panel">
+          <form id="rf-form" class="rf-form" novalidate>
+            <div class="rf-field rf-field-full">
+              <label for="rf-f-title">Short title *</label>
+              <input type="text" id="rf-f-title" required maxlength="100" placeholder="e.g. Publish block-wise PHC medicine stockout logs monthly">
+              <span class="rf-field-err" id="err-rf-f-title" role="alert"></span>
+            </div>
+            <div class="rf-field">
+              <label for="rf-f-sector">Accountability sector *</label>
+              <select id="rf-f-sector" required></select>
+            </div>
+            <div class="rf-field">
+              <label for="rf-f-system">Target department or IT system *</label>
+              <input type="text" id="rf-f-system" required placeholder="e.g. PFMS / UDISE+ / CMOH / CIS 4.0">
+              <span class="rf-field-err" id="err-rf-f-system" role="alert"></span>
+            </div>
+            <div class="rf-field">
+              <label for="rf-f-role">Best role to help *</label>
+              <select id="rf-f-role" required>
+                <option value="domain_expert">Domain Expert</option>
+                <option value="law_policy">Law &amp; Policy</option>
+                <option value="data_rti">Data &amp; RTI</option>
+                <option value="code_api">Code / API</option>
+                <option value="translation">Translation</option>
+              </select>
+            </div>
+            <div class="rf-field">
+              <label for="rf-f-diff">Contribution size *</label>
+              <select id="rf-f-diff" required>
+                <option value="small">small (~1 hr)</option>
+                <option value="medium">medium (~1 day)</option>
+                <option value="large">large (~1 week+)</option>
+              </select>
+            </div>
+            <div class="rf-field rf-field-full">
+              <label for="rf-f-loophole">Loophole or bottleneck (facts + numbers) *</label>
+              <textarea id="rf-f-loophole" required placeholder="State the exact failure point with verified public figures where available."></textarea>
+              <span class="rf-field-err" id="err-rf-f-loophole" role="alert"></span>
+            </div>
+            <div class="rf-field rf-field-full">
+              <label for="rf-f-fix">Proposed fix or upgrade *</label>
+              <textarea id="rf-f-fix" required placeholder="Describe the concrete technical, procedural, or rule-level fix."></textarea>
+              <span class="rf-field-err" id="err-rf-f-fix" role="alert"></span>
+            </div>
+            <div class="rf-field">
+              <label for="rf-f-source-label">Source label &amp; date *</label>
+              <input type="text" id="rf-f-source-label" required placeholder="e.g. CAG SFAR 2024-25 Ch. 3">
+              <span class="rf-field-err" id="err-rf-f-source-label" role="alert"></span>
+            </div>
+            <div class="rf-field">
+              <label for="rf-f-source-url">Primary HTTPS source URL *</label>
+              <input type="url" id="rf-f-source-url" required placeholder="https://...">
+              <span class="rf-field-err" id="err-rf-f-source-url" role="alert"></span>
+            </div>
+            <div class="rf-field rf-field-full">
+              <div class="rf-toolbar-row">
+                <button type="submit" class="rf-btn rf-btn-primary">Open pre-filled GitHub Issue →</button>
+                <button type="button" class="rf-btn" id="rf-copy-json">Copy PR JSON snippet</button>
+                <button type="button" class="rf-btn rf-btn-ghost rf-btn-sm" id="rf-clear-draft">Clear draft</button>
+                <span class="rf-draft-tag" id="rf-draft-status" aria-live="polite"></span>
+                <span class="rf-toast" id="rf-form-msg" role="status" aria-live="polite"></span>
+              </div>
+              <p class="rf-form-note">Every entry must cite a public HTTPS source (CAG, PRS, NJDG, DoJ, PIB, UDISE+, NCRB, PLFS, court order, or RTI reply). Licence: CC BY 4.0.</p>
+            </div>
+          </form>
+          <pre id="rf-json-preview" class="rf-output" hidden></pre>
+        </div>
+      </details>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="ft-brand">
+    <div class="ft-wordmark">
+      <img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24">
+      <span class="k-wordmark-first">Parishkar</span>
+    </div>
+    <span>Open civic record · Multi-Sector Reform Registry</span>
+  </div>
+  <div class="ft-links">
+    <a href="kasa.html">Map</a>
+    <a href="accountability.html">Accountability</a>
+    <a href="courts.html">Judiciary</a>
+    <a href="rti-letter.html">Write RTI</a>
+    <a href="offices.html">Offices</a>
+    <a href="accessibility.html">Accessibility</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </div>
+</footer>
+
+<script src="site-shell.js" defer></script>
+<script>
+(function () {
+  'use strict';
+
+  const DRAFT_KEY = 'pk_rf_draft_v1';
+  const FORM_IDS = ['rf-f-title', 'rf-f-sector', 'rf-f-system', 'rf-f-role', 'rf-f-diff', 'rf-f-loophole', 'rf-f-fix', 'rf-f-source-label', 'rf-f-source-url'];
+  const REQUIRED_IDS = ['rf-f-title', 'rf-f-system', 'rf-f-loophole', 'rf-f-fix', 'rf-f-source-label', 'rf-f-source-url'];
+
+  const I18N = {
+    en: {
+      kicker: 'Open Civic Registry · CC BY 4.0',
+      title: 'Nine Sectors.<br><em>Zero Hidden Loopholes.</em>',
+      sub: 'One source-verified registry covering every accountability sector in Parishkar — built so doctors, teachers, lawyers, RTI activists, and developers can submit concrete system fixes via GitHub.',
+      btn_submit_jump: '+ Submit a Reform', btn_radar: 'Sector Radar →',
+      reg_h: 'All-Sector Reform Registry',
+      reg_sub: 'Filter by accountability sector, contributor role, or status. Every entry cites a public HTTPS source.',
+      btn_json: 'Export JSON', btn_csv: 'Export CSV', btn_md: 'Export Brief (.md)', btn_clear: 'Clear filters',
+      sub_h: 'Submit a Reform (Zero Backend)',
+      sub_hint: 'Expand to open a pre-filled GitHub Issue or copy PR JSON · Drafts auto-save locally',
+      copy_link: 'Copy link', copied: 'Copied!', file_rti: 'File RTI',
+      verified_prefix: 'Last verified: ',
+    },
+    bn: {
+      kicker: 'ওপেন নাগরিক তালিকা · CC BY 4.0',
+      title: 'নয়টি খাত।<br><em>কোনো লুকানো ফাঁক নয়।</em>',
+      sub: 'পরিষ্কার-এর প্রতিটি জবাবদিহি খাতের জন্য একটি প্রামাণ্য তালিকা — চিকিৎসক, শিক্ষক, আইনজীবী, RTI কর্মী ও ডেভেলপারদের জন্য উন্মুক্ত।',
+      btn_submit_jump: '+ সংস্কার জমা দিন', btn_radar: 'সেক্টর রাডার →',
+      reg_h: 'সব খাতের সংস্কার তালিকা',
+      reg_sub: 'খাত, ভূমিকা বা অবস্থা অনুযায়ী ফিল্টার করুন। প্রতিটি তথ্যের সরকারি সূত্র যুক্ত আছে।',
+      btn_json: 'JSON ডাউনলোড', btn_csv: 'CSV ডাউনলোড', btn_md: 'ব্রিফ (.md)', btn_clear: 'ফিল্টার মুছুন',
+      sub_h: 'একটি সংস্কার জমা দিন',
+      sub_hint: 'GitHub Issue খুলুন বা PR JSON কপি করুন · খসড়া স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকে',
+      copy_link: 'লিঙ্ক কপি', copied: 'কপি হয়েছে!', file_rti: 'RTI লিখুন',
+      verified_prefix: 'সর্বশেষ যাচাই: ',
+    },
+    hi: {
+      kicker: 'ओपन नागरिक रजिस्ट्री · CC BY 4.0',
+      title: 'नौ सेक्टर।<br><em>कोई छिपी कमी नहीं।</em>',
+      sub: 'परिष्कार के हर जवाबदेही सेक्टर के लिए एक सत्यापित रजिस्ट्री — डॉक्टरों, शिक्षकों, वकीलों, RTI कार्यकर्ताओं और डेवलपर्स के लिए खुली।',
+      btn_submit_jump: '+ सुधार जोड़ें', btn_radar: 'सेक्टर राडार →',
+      reg_h: 'सभी सेक्टर सुधार रजिस्ट्री',
+      reg_sub: 'सेक्टर, भूमिका या स्थिति के अनुसार फ़िल्टर करें। हर प्रविष्टि में आधिकारिक स्रोत है।',
+      btn_json: 'JSON निर्यात', btn_csv: 'CSV निर्यात', btn_md: 'ब्रीफ़ (.md)', btn_clear: 'फ़िल्टर हटाएँ',
+      sub_h: 'सुधार जमा करें',
+      sub_hint: 'GitHub Issue खोलें या PR JSON कॉपी करें · ड्राफ़्ट अपने आप सेव होता है',
+      copy_link: 'लिंक कॉपी', copied: 'कॉपी हुआ!', file_rti: 'RTI लिखें',
+      verified_prefix: 'अंतिम सत्यापन: ',
+    },
+  };
+
+  let curLang = 'en';
+  try {
+    const saved = localStorage.getItem('kasa_lang') || 'en';
+    if (I18N[saved]) curLang = saved;
+  } catch {}
+  let lastVerifiedDate = '';
+  const t = (k) => (I18N[curLang] && I18N[curLang][k]) || I18N.en[k] || k;
+
+  function applyLang(lang) {
+    curLang = I18N[lang] ? lang : 'en';
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      el.innerHTML = t(el.getAttribute('data-i18n-html'));
+    });
+    const vb = document.getElementById('rf-verified-text');
+    if (vb && lastVerifiedDate) vb.textContent = `${t('verified_prefix')}${lastVerifiedDate}`;
+    renderGrid();
+  }
+
+  const ROLE_LABELS = {
+    domain_expert: 'Domain Expert',
+    law_policy: 'Law & Policy',
+    data_rti: 'Data & RTI',
+    code_api: 'Code / API',
+    translation: 'Translation',
+  };
+
+  let sectors = [];
+  let sectorLabels = {};
+  let sectorScores = {};
+  let allReforms = [];
+  let repoUrl = '';
+  let activeSector = 'all';
+
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+  const slugify = (s) => String(s || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60) || 'sector-reform';
+
+  function syncUrlParams() {
+    try {
+      const q = (document.getElementById('rf-search')?.value || '').trim();
+      const role = document.getElementById('rf-role')?.value || 'all';
+      const status = document.getElementById('rf-status')?.value || 'all';
+      const params = new URLSearchParams();
+      if (activeSector !== 'all') params.set('sector', activeSector);
+      if (role !== 'all') params.set('role', role);
+      if (status !== 'all') params.set('status', status);
+      if (q) params.set('q', q);
+      const qs = params.toString();
+      history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
+      const clearBtn = document.getElementById('rf-clear-filters');
+      if (clearBtn) clearBtn.hidden = !qs;
+    } catch {}
+  }
+
+  function hydrateFiltersFromUrl() {
+    try {
+      const qs = new URLSearchParams(location.search);
+      const sec = qs.get('sector');
+      if (sec) activeSector = sec;
+      const r = qs.get('role');
+      const roleEl = document.getElementById('rf-role');
+      if (r && roleEl && Array.from(roleEl.options).some((o) => o.value === r)) roleEl.value = r;
+      const s = qs.get('status');
+      const statusEl = document.getElementById('rf-status');
+      if (s && statusEl && Array.from(statusEl.options).some((o) => o.value === s)) statusEl.value = s;
+      const q = qs.get('q');
+      const qEl = document.getElementById('rf-search');
+      if (q && qEl) qEl.value = q;
+    } catch {}
+  }
+
+  function renderSectorChips() {
+    const wrap = document.getElementById('rf-sector-chips');
+    if (!wrap) return;
+    if (activeSector !== 'all' && !sectors.some((s) => s.id === activeSector)) activeSector = 'all';
+    const allChip = `<button type="button" class="rf-chip" data-sector="all" aria-pressed="${activeSector === 'all' ? 'true' : 'false'}">All sectors</button>`;
+    const items = sectors.map((s) => {
+      const score = sectorScores[s.id];
+      const badge = score != null ? ` <span class="rf-chip-score">${esc(score)}/10</span>` : '';
+      return `<button type="button" class="rf-chip" data-sector="${esc(s.id)}" aria-pressed="${activeSector === s.id ? 'true' : 'false'}">${esc(s.label)}${badge}</button>`;
+    }).join('');
+    wrap.innerHTML = allChip + items;
+    wrap.querySelectorAll('.rf-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeSector = btn.dataset.sector;
+        wrap.querySelectorAll('.rf-chip').forEach((b) => {
+          b.setAttribute('aria-pressed', b.dataset.sector === activeSector ? 'true' : 'false');
+        });
+        syncUrlParams();
+        renderGrid();
+      });
+    });
+  }
+
+  function populateSectorSelect() {
+    const sel = document.getElementById('rf-f-sector');
+    if (!sel) return;
+    sel.innerHTML = sectors.map((s) => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join('');
+  }
+
+  function getFiltered() {
+    const q = (document.getElementById('rf-search')?.value || '').trim().toLowerCase();
+    const role = document.getElementById('rf-role')?.value || 'all';
+    const status = document.getElementById('rf-status')?.value || 'all';
+    return allReforms.filter((r) => {
+      if (activeSector !== 'all' && r.sector !== activeSector) return false;
+      if (role !== 'all' && r.role !== role) return false;
+      if (status !== 'all' && r.status !== status) return false;
+      if (q) {
+        const hay = `${r.title} ${r.sector} ${r.target_system} ${r.loophole} ${r.fix} ${r.source_label}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderGrid() {
+    const list = getFiltered();
+    const countEl = document.getElementById('rf-count');
+    if (countEl) countEl.textContent = allReforms.length ? `${list.length} of ${allReforms.length} shown` : 'Loading…';
+    const grid = document.getElementById('rf-grid');
+    if (!grid || !allReforms.length) return;
+
+    if (!list.length) {
+      grid.innerHTML = '<div class="pk-zero-card"><div class="pk-zero-title">No matching reforms</div><p class="pk-zero-sub">Try clearing filters or submit a sourced reform below.</p></div>';
+      return;
+    }
+
+    const hashId = (location.hash || '').replace(/^#/, '');
+    grid.innerHTML = list.map((r) => {
+      const score = sectorScores[r.sector];
+      const isTarget = hashId && hashId === r.id;
+      const rtiQuery = new URLSearchParams({
+        topic: `${sectorLabels[r.sector] || r.sector} — ${r.title}`,
+        dept: r.target_system,
+      }).toString();
+      const actionBtn = r.sector === 'judiciary'
+        ? '<a class="rf-btn rf-btn-sm rf-btn-primary" href="courts.html">Open Judiciary Hub →</a>'
+        : `<a class="rf-btn rf-btn-sm" href="rti-letter.html?${esc(rtiQuery)}">${esc(t('file_rti'))}</a>`;
+      return (
+        `<article class="rf-card${isTarget ? ' is-target' : ''}" id="${esc(r.id)}">` +
+          '<div class="rf-card-meta">' +
+            `<span class="rf-badge">${esc(sectorLabels[r.sector] || r.sector)}${score != null ? ` · ${esc(score)}/10` : ''}</span>` +
+            `<span class="rf-badge rf-badge-status-${esc(r.status)}">${esc(r.status)}</span>` +
+            `<span class="rf-badge">${esc(ROLE_LABELS[r.role] || r.role)}</span>` +
+            `<span class="rf-badge">${esc(r.difficulty)}</span>` +
+          '</div>' +
+          `<h3>${esc(r.title)}</h3>` +
+          `<div class="rf-sys">Target: ${esc(r.target_system)}</div>` +
+          '<div><div class="rf-block-label">Loophole</div>' + `<p>${esc(r.loophole)}</p></div>` +
+          '<div><div class="rf-block-label">Proposed Fix</div>' + `<p>${esc(r.fix)}</p></div>` +
+          '<div class="rf-card-actions">' +
+            '<div class="rf-card-links">' +
+              `<a href="${esc(r.source_url)}" target="_blank" rel="noopener">Source: ${esc(r.source_label)} ↗</a>` +
+            '</div>' +
+            '<div class="rf-card-btn-group">' +
+              `<button type="button" class="rf-btn rf-btn-sm" data-copy-id="${esc(r.id)}">${esc(t('copy_link'))}</button>` +
+              actionBtn +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    grid.querySelectorAll('[data-copy-id]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-copy-id');
+        const link = `${location.origin}${location.pathname}${location.search}#${id}`;
+        try {
+          await navigator.clipboard.writeText(link);
+          btn.textContent = t('copied');
+          setTimeout(() => { btn.textContent = t('copy_link'); }, 1600);
+        } catch {
+          location.hash = id;
+        }
+      });
+    });
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function csvCell(v) {
+    return `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+  }
+
+  function wireExports() {
+    document.getElementById('rf-export-json')?.addEventListener('click', () => {
+      downloadFile('reforms-registry-filtered.json', JSON.stringify(getFiltered(), null, 2), 'application/json');
+    });
+    document.getElementById('rf-export-csv')?.addEventListener('click', () => {
+      const cols = ['id', 'sector', 'title', 'target_system', 'loophole', 'fix', 'status', 'difficulty', 'role', 'source_label', 'source_url'];
+      const rows = [cols.join(',')].concat(getFiltered().map((r) => cols.map((c) => csvCell(r[c])).join(',')));
+      downloadFile('reforms-registry-filtered.csv', rows.join('\n'), 'text/csv;charset=utf-8');
+    });
+    document.getElementById('rf-export-md')?.addEventListener('click', () => {
+      const md = [
+        '# Parishkar Multi-Sector Reform Brief',
+        '',
+        'Source: Parishkar Open Reform Registry (CC BY 4.0)',
+        '',
+      ].concat(getFiltered().map((r, i) => [
+        `## ${i + 1}. [${sectorLabels[r.sector] || r.sector}] ${r.title}`,
+        `- **Target:** ${r.target_system} | **Status:** ${r.status} | **Role:** ${r.role}`,
+        `- **Loophole:** ${r.loophole}`,
+        `- **Fix:** ${r.fix}`,
+        `- **Source:** [${r.source_label}](${r.source_url})`,
+        '',
+      ].join('\n'))).join('\n');
+      downloadFile('reforms-brief.md', md, 'text/markdown;charset=utf-8');
+    });
+  }
+
+  function setFieldError(id, msg) {
+    const el = document.getElementById(id);
+    const err = document.getElementById(`err-${id}`);
+    if (el) {
+      if (msg) el.setAttribute('aria-invalid', 'true');
+      else el.removeAttribute('aria-invalid');
+    }
+    if (err) err.textContent = msg || '';
+  }
+
+  function readFormItem() {
+    let valid = true;
+    REQUIRED_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!(el?.value || '').trim()) {
+        setFieldError(id, 'Required field.');
+        valid = false;
+      } else {
+        setFieldError(id, '');
+      }
+    });
+    const source_url = (document.getElementById('rf-f-source-url')?.value || '').trim();
+    if (source_url) {
+      try {
+        if (new URL(source_url).protocol !== 'https:') throw new Error('HTTPS required');
+      } catch {
+        setFieldError('rf-f-source-url', 'Must be a valid https:// URL.');
+        valid = false;
+      }
+    }
+    const msg = document.getElementById('rf-form-msg');
+    if (!valid) {
+      msg.textContent = 'Please fix the highlighted fields above.';
+      return null;
+    }
+    msg.textContent = '';
+    const title = document.getElementById('rf-f-title').value.trim();
+    const sector = document.getElementById('rf-f-sector').value;
+    return {
+      id: `${sector}-${slugify(title)}`.slice(0, 64),
+      sector,
+      title,
+      target_system: document.getElementById('rf-f-system').value.trim(),
+      loophole: document.getElementById('rf-f-loophole').value.trim(),
+      fix: document.getElementById('rf-f-fix').value.trim(),
+      source_label: document.getElementById('rf-f-source-label').value.trim(),
+      source_url,
+      status: 'proposed',
+      difficulty: document.getElementById('rf-f-diff').value,
+      role: document.getElementById('rf-f-role').value,
+      contributor: '@your-github-handle',
+      updated: new Date().toISOString().slice(0, 10),
+    };
+  }
+
+  function saveDraft() {
+    try {
+      const draft = {};
+      FORM_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) draft[id] = el.value;
+      });
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      const tag = document.getElementById('rf-draft-status');
+      if (tag) tag.textContent = 'Draft saved locally';
+    } catch {}
+  }
+
+  function loadDraft() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const draft = JSON.parse(raw);
+      let hasText = false;
+      FORM_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && typeof draft[id] === 'string' && draft[id]) {
+          el.value = draft[id];
+          hasText = true;
+        }
+      });
+      const tag = document.getElementById('rf-draft-status');
+      if (tag && hasText) tag.textContent = 'Restored local draft';
+    } catch {}
+  }
+
+  function wireForm() {
+    const details = document.getElementById('rf-submit-details');
+    const form = document.getElementById('rf-form');
+    const preview = document.getElementById('rf-json-preview');
+    const msg = document.getElementById('rf-form-msg');
+
+    document.getElementById('rf-jump-submit')?.addEventListener('click', () => {
+      if (details) {
+        details.open = true;
+        details.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => document.getElementById('rf-f-title')?.focus(), 180);
+      }
+    });
+
+    FORM_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        setFieldError(id, '');
+        saveDraft();
+      });
+      el.addEventListener('change', saveDraft);
+    });
+
+    document.getElementById('rf-clear-draft')?.addEventListener('click', () => {
+      form?.reset();
+      REQUIRED_IDS.forEach((id) => setFieldError(id, ''));
+      try { localStorage.removeItem(DRAFT_KEY); } catch {}
+      if (preview) preview.hidden = true;
+      const tag = document.getElementById('rf-draft-status');
+      if (tag) tag.textContent = 'Draft cleared';
+      msg.textContent = '';
+    });
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const item = readFormItem();
+      if (!item) return;
+      if (!repoUrl) {
+        msg.textContent = 'Repository URL unavailable — copy the PR JSON snippet instead.';
+        return;
+      }
+      const params = new URLSearchParams({
+        template: 'sector-reform.yml',
+        title: `[Reform] ${item.title}`,
+        sector: item.sector,
+        target_system: item.target_system,
+        loophole: item.loophole,
+        fix: item.fix,
+        source_url: item.source_url,
+        source_label: item.source_label,
+        role: item.role,
+        difficulty: item.difficulty,
+      });
+      window.open(`${repoUrl.replace(/\/+$/, '')}/issues/new?${params.toString()}`, '_blank', 'noopener');
+      msg.textContent = 'Opened GitHub Issue form in a new tab.';
+    });
+
+    document.getElementById('rf-copy-json')?.addEventListener('click', async () => {
+      const item = readFormItem();
+      if (!item) return;
+      const json = JSON.stringify(item, null, 2);
+      preview.textContent = json;
+      preview.hidden = false;
+      try {
+        await navigator.clipboard.writeText(json);
+        msg.textContent = 'JSON copied! Paste into data/reforms-registry.json via PR.';
+      } catch {
+        msg.textContent = 'JSON ready below — copy manually.';
+      }
+    });
+  }
+
+  async function init() {
+    hydrateFiltersFromUrl();
+    wireExports();
+    wireForm();
+    syncUrlParams();
+
+    const onFilterChange = () => { syncUrlParams(); renderGrid(); };
+    document.getElementById('rf-search')?.addEventListener('input', onFilterChange);
+    document.getElementById('rf-role')?.addEventListener('change', onFilterChange);
+    document.getElementById('rf-status')?.addEventListener('change', onFilterChange);
+    document.getElementById('rf-clear-filters')?.addEventListener('click', () => {
+      activeSector = 'all';
+      document.getElementById('rf-search').value = '';
+      document.getElementById('rf-role').value = 'all';
+      document.getElementById('rf-status').value = 'all';
+      renderSectorChips();
+      syncUrlParams();
+      renderGrid();
+    });
+
+    document.addEventListener('parishkar:lang', (e) => applyLang((e && e.detail) || 'en'));
+    applyLang(curLang);
+
+    try {
+      const [regRes, accRes, judRes] = await Promise.all([
+        fetch('data/reforms-registry.json'),
+        fetch('accountability-schema.json').catch(() => null),
+        fetch('data/judiciary-upgrades.json').catch(() => null),
+      ]);
+      if (!regRes.ok) throw new Error(`HTTP ${regRes.status}`);
+      const reg = await regRes.json();
+      repoUrl = typeof reg.repo === 'string' ? reg.repo : '';
+      lastVerifiedDate = reg.updated || '';
+      const vb = document.getElementById('rf-verified-text');
+      if (vb) vb.textContent = lastVerifiedDate ? `${t('verified_prefix')}${lastVerifiedDate}` : 'Verified';
+
+      sectors = Array.isArray(reg.sectors) ? reg.sectors : [];
+      sectors.forEach((s) => { sectorLabels[s.id] = s.label; });
+      allReforms = Array.isArray(reg.reforms) ? reg.reforms : [];
+
+      if (accRes && accRes.ok) {
+        const acc = await accRes.json();
+        (acc.sectors || []).forEach((s) => {
+          if (s && s.id && typeof s.accountability_score === 'number') {
+            sectorScores[s.id] = s.accountability_score;
+          }
+        });
+      }
+      if (judRes && judRes.ok) {
+        const jud = await judRes.json();
+        const kJud = document.getElementById('kpi-judiciary');
+        if (kJud) kJud.textContent = Array.isArray(jud.upgrades) ? String(jud.upgrades.length) : '—';
+      }
+
+      const kSec = document.getElementById('kpi-sectors');
+      const kRef = document.getElementById('kpi-reforms');
+      if (kSec) kSec.textContent = String(sectors.length);
+      if (kRef) kRef.textContent = String(allReforms.length);
+
+      renderSectorChips();
+      populateSectorSelect();
+      loadDraft();
+      renderGrid();
+      if (location.hash) {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } catch (err) {
+      const grid = document.getElementById('rf-grid');
+      if (grid) {
+        grid.innerHTML = `<div class="pk-zero-card"><div class="pk-zero-title">Could not load reforms registry</div><p class="pk-zero-sub">${esc(err.message)}. Serve the site over HTTP rather than file://.</p></div>`;
+      }
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

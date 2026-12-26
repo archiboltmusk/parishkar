@@ -20,6 +20,23 @@ Pick one size, comment on the issue (or open one) so nobody doubles up, then sen
 
 Read [CLAUDE.md](CLAUDE.md) first: it maps every page, module and RPC, so you only open the files you need.
 
+## Contributing to Judiciary Upgrades
+
+`courts.html` reads from a single CC BY 4.0 registry at `data/judiciary-upgrades.json` — no build step or backend required.
+
+- **Lawyers & law students (`law_policy`):** submit sourced procedural/rule loopholes, statutory citations, or gaps in draft AI regulations (no AI verdict/bail predictions).
+- **RTI activists (`data_rti`):** use the **File RTI** button on any card in `courts.html` to verify local district numbers (NSTEP delivery, Phase III hardware, undated cases) and submit public replies with a verifiable `https://` source URL.
+- **Translators (`translation`):** propose accurate Bengali or Hindi wording for litigant safeguards, intake checklists, and card labels so filings are clear outside English.
+- **Developers (`code_api`):** add structured upgrade entries, open-schema/API specs for `CIS 4.0` / `ICJS` / `NSTEP`, or accessibility improvements on `courts.html`.
+
+**How to submit:**
+1. Open `courts.html` → **Submit a Judiciary Fix** to generate either a pre-filled **GitHub Issue** (`.github/ISSUE_TEMPLATE/judiciary-upgrade.yml`) or a copyable **JSON snippet**.
+2. To open a PR directly, paste your entry into `data/judiciary-upgrades.json` with a primary `https://` source URL and run:
+   ```sh
+   node tests/check_judiciary_schema.mjs
+   ```
+   CI runs the same validator in `.github/workflows/kasa-tests.yml` before merge.
+
 ## Running it locally
 
 Any static file server works:
