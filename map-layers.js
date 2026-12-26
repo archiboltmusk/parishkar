@@ -682,6 +682,13 @@
     map.addLayer({ id: 'money-states-line', type: 'line', source: 'money-states', layout: { visibility: 'none' }, paint: { 'line-color': '#0a0805', 'line-width': 0.6 } });
     map.addSource('money-seats', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({ id: 'money-seats-fill', type: 'fill', source: 'money-seats', layout: { visibility: 'none' }, paint: { 'fill-color': ['get', 'c'], 'fill-opacity': 0.85, 'fill-outline-color': '#0a0805' } });
+    if (window.ParishkarPMTiles && typeof window.ParishkarPMTiles.ensure === 'function') {
+      window.ParishkarPMTiles.ensure().then(pm => {
+        if (!pm || !map || map.getSource('parishkar-boundaries')) return;
+        map.addSource('parishkar-boundaries', { type: 'vector', url: pm.url });
+        document.dispatchEvent(new CustomEvent('kasa-pmtiles-ready', { detail: pm }));
+      }).catch(() => {});
+    }
 
     const el = document.getElementById('k-map');
     note = document.createElement('p');
