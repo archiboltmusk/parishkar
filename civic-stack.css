@@ -261,9 +261,9 @@
   cursor: pointer;
 }
 .cs-btn-primary {
-  background: var(--accent, #0f766e);
+  background: var(--pk-accent, #dc2626);
   color: #ffffff;
-  border-color: var(--accent, #0f766e);
+  border-color: var(--pk-accent, #dc2626);
 }
 
 .cs-card-foot {

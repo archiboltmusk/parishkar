@@ -128,7 +128,20 @@
   }
 
   function isResolved(r) {
-    return r && (r.status === 'resolved' || r.status === 'closed' || !!r.resolved_at);
+    return r && (r.status === 'resolved' || r.status === 'closed' || r.status === 'verified_fixed' || !!r.resolved_at);
+  }
+
+  function twoPartyLabel(r) {
+    if (!r) return { label: 'Reported', cls: '' };
+    var st = String(r.status || '').toLowerCase();
+    var rc = Number(r.reopen_count || 0);
+    if (st === 'disputed' || (!isResolved(r) && rc > 0)) return { label: 'Disputed', cls: 'is-reopened' };
+    if (st === 'verified_fixed' || (isResolved(r) && r.closure_distance_m != null && Number(r.closure_distance_m) <= 50)) {
+      return { label: 'Verified Fixed', cls: 'is-verified' };
+    }
+    if (st === 'claimed_fixed' || isResolved(r)) return { label: 'Claimed Fixed', cls: '' };
+    if (st === 'acknowledged' || st === 'in_progress') return { label: 'Acknowledged', cls: '' };
+    return { label: 'Reported', cls: '' };
   }
 
   function ageDays(r) {
@@ -357,11 +370,15 @@
           var inner = p
             ? '<img src="' + esc(p) + '" alt="' + esc(r.landmark || r.category || 'Civic report') + '" loading="lazy">'
             : '<div class="rr-tile-ph">' + esc(r.landmark || r.category || 'Report') + '</div>';
+          var tp = twoPartyLabel(r);
           var vbadge = '';
-          if (fx && r.closure_distance_m != null && Number(r.closure_distance_m) <= 50) {
-            vbadge = '<span class="rr-vbadge is-verified">Verified &le;50m</span>';
-          } else if (r.reopen_count && Number(r.reopen_count) > 0) {
-            vbadge = '<span class="rr-vbadge is-reopened">Reopened &times;' + Number(r.reopen_count) + '</span>';
+          if (tp.label === 'Verified Fixed') {
+            vbadge = '<span class="rr-vbadge is-verified">Verified Fixed</span>';
+          } else if (tp.label === 'Disputed') {
+            var rc = Number(r.reopen_count || 0);
+            vbadge = '<span class="rr-vbadge is-reopened">Disputed' + (rc > 0 ? ' &times;' + rc : '') + '</span>';
+          } else if (tp.label === 'Claimed Fixed' || tp.label === 'Acknowledged') {
+            vbadge = '<span class="rr-vbadge">' + esc(tp.label) + '</span>';
           }
           var reopenBtn = fx
             ? '<button type="button" class="rr-reopen-btn" data-rr-reopen="' + esc(r.id) + '" title="Mark still not fixed" style="position:absolute;right:6px;bottom:6px;border:0;border-radius:999px;padding:2px 6px;font-family:\'JetBrains Mono\',monospace;font-size:9px;font-weight:700;background:rgba(185,28,28,.92);color:#fff;cursor:pointer;">Not fixed?</button>'
