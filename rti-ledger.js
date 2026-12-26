@@ -3,6 +3,15 @@
 (async function () {
   const KEY = 'parishkar_rti_ledger_v1';
   const DAY = 86400000;
+  const OUTCOMES = [
+    { id: 'pending', label: 'Pending' },
+    { id: 'full', label: 'Full reply' },
+    { id: 'partial', label: 'Partial / evasive' },
+    { id: 'transferred', label: 'Transferred s.6(3)' },
+    { id: 'no_reply', label: 'No reply' },
+    { id: 'appeal_won', label: 'Appeal won' }
+  ];
+  const RESOLVED_OUTCOMES = { full: true, partial: true, appeal_won: true };
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -31,6 +40,14 @@
   function save(arr) {
     try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (_) {}
   }
+  function getOutcome(x) {
+    if (x && x.outcome) return x.outcome;
+    return x && x.answered ? 'full' : 'pending';
+  }
+  function outcomeLabel(id) {
+    const hit = OUTCOMES.find(o => o.id === id);
+    return hit ? hit.label : 'Pending';
+  }
   function addDays(iso, n) {
     const dt = new Date(iso + 'T00:00:00+05:30');
     dt.setTime(dt.getTime() + n * DAY);
@@ -51,20 +68,31 @@
       const due = addDays(x.filed, sla);
       const firstAppealEnd = addDays(due, 30);
       const left = daysFromNow(due);
+      const outcome = getOutcome(x);
+      const isClosed = !!RESOLVED_OUTCOMES[outcome];
 
       let badge = '';
-      if (x.answered) {
+      if (isClosed) {
         ans++;
-        badge = '<span class="rlg-pill is-ok">Answered</span>';
-      } else if (left < 0) {
+        const pillCls = outcome === 'partial' ? 'is-soon' : 'is-ok';
+        badge = `<span class="rlg-pill ${pillCls}">${esc(outcomeLabel(outcome))}</span>`;
+      } else if (outcome === 'no_reply' || left < 0) {
         over++;
-        badge = `<span class="rlg-pill is-over">Overdue ${Math.abs(left)}d</span>`;
+        badge = outcome === 'no_reply'
+          ? '<span class="rlg-pill is-over">No reply</span>'
+          : `<span class="rlg-pill is-over">Overdue ${Math.abs(left)}d</span>`;
+      } else if (outcome === 'transferred') {
+        badge = '<span class="rlg-pill is-soon">Transferred s.6(3)</span>';
       } else if (left <= 7) {
         soon++;
         badge = `<span class="rlg-pill is-soon">Due in ${left}d</span>`;
       } else {
         badge = `<span class="rlg-pill">On track (${left}d)</span>`;
       }
+
+      const optsHtml = OUTCOMES.map(o =>
+        `<option value="${o.id}"${o.id === outcome ? ' selected' : ''}>${esc(o.label)}</option>`
+      ).join('');
 
       const appealHref = `rti-letter.html?state=${encodeURIComponent(x.state)}&subject=${encodeURIComponent('First Appeal s.19(1): ' + x.subject)}`;
       return `<tr>
@@ -75,7 +103,7 @@
         <td style="white-space:nowrap;">${esc(due)}</td>
         <td style="white-space:nowrap;">${esc(firstAppealEnd)}</td>
         <td style="white-space:nowrap;font-size:.8rem;">
-          <a href="#" data-act="toggle" data-idx="${idx}">${x.answered ? 'Reopen' : 'Mark answered'}</a> ·
+          <select data-act="outcome" data-idx="${idx}" aria-label="RTI outcome" style="padding:2px 6px;border-radius:8px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface-2,var(--pk-surface));color:inherit;font:inherit;font-size:.76rem;margin-right:.3rem;">${optsHtml}</select>
           <a href="${esc(appealHref)}">Appeal →</a> ·
           <a href="#" data-act="del" data-idx="${idx}" style="color:var(--text-lo);">Delete</a>
         </td>
@@ -101,11 +129,23 @@
     const ref = $('rlg-ref').value.trim();
     const slaDays = Number($('rlg-mode').value) || 30;
     if (!dept || !subject) return;
-    items.unshift({ state, dept, subject, filed, ref, slaDays, answered: false });
+    items.unshift({ state, dept, subject, filed, ref, slaDays, answered: false, outcome: 'pending' });
     save(items);
     $('rlg-dept').value = '';
     $('rlg-subj').value = '';
     $('rlg-ref').value = '';
+    render();
+  });
+
+  $('rlg-body').addEventListener('change', e => {
+    const sel = e.target.closest('select[data-act="outcome"]');
+    if (!sel) return;
+    const idx = Number(sel.dataset.idx);
+    if (isNaN(idx) || !items[idx]) return;
+    const val = sel.value;
+    items[idx].outcome = val;
+    items[idx].answered = !!RESOLVED_OUTCOMES[val];
+    save(items);
     render();
   });
 
@@ -115,20 +155,20 @@
     e.preventDefault();
     const idx = Number(a.dataset.idx);
     if (isNaN(idx) || !items[idx]) return;
-    if (a.dataset.act === 'toggle') items[idx].answered = !items[idx].answered;
-    else if (a.dataset.act === 'del') items.splice(idx, 1);
+    if (a.dataset.act === 'del') items.splice(idx, 1);
     save(items);
     render();
   });
 
   $('rlg-csv').addEventListener('click', () => {
     const cell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const header = 'state,department_pio,subject,reference,filed_date,sla_days,due_date,first_appeal_window,status';
+    const header = 'state,department_pio,subject,reference,filed_date,sla_days,due_date,first_appeal_window,status,outcome';
     const lines = items.map(x => {
       const sla = Number(x.slaDays) || 30;
       const due = addDays(x.filed, sla);
-      const status = x.answered ? 'answered' : (daysFromNow(due) < 0 ? 'overdue' : 'pending');
-      return [cell(x.state), cell(x.dept), cell(x.subject), cell(x.ref), cell(x.filed), sla, cell(due), cell(addDays(due, 30)), cell(status)].join(',');
+      const outcome = getOutcome(x);
+      const status = RESOLVED_OUTCOMES[outcome] ? 'answered' : (outcome === 'no_reply' || daysFromNow(due) < 0 ? 'overdue' : 'pending');
+      return [cell(x.state), cell(x.dept), cell(x.subject), cell(x.ref), cell(x.filed), sla, cell(due), cell(addDays(due, 30)), cell(status), cell(outcome)].join(',');
     });
     const blob = new Blob(['\ufeff' + [header, ...lines].join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
