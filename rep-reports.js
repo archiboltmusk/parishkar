@@ -191,8 +191,19 @@
       return;
     }
     if (!rows || !rows.length) {
-      var note = opts && opts.emptyNote ? opts.emptyNote : 'No live civic reports linked to this constituency yet.';
-      container.innerHTML = '<div class="mp-box"><p class="mp-text" style="margin:0;">' + esc(note) + ' <a href="' + esc((opts && opts.mapHref) || 'kasa.html') + '">Open the report map →</a></p></div>';
+      var note = opts && opts.emptyNote ? opts.emptyNote : 'No reports here yet — be the first to log a spot in 15 seconds.';
+      var baseMap = (opts && opts.mapHref) || 'kasa.html';
+      var sep = baseMap.indexOf('?') === -1 ? '?' : '&';
+      container.innerHTML =
+        '<div class="mp-box">' +
+          '<p class="mp-text" style="margin:0 0 .65rem;font-weight:700;">' + esc(note) + '</p>' +
+          '<div class="rr-from-btns">' +
+            '<a class="rr-pill is-active" style="text-decoration:none;" href="' + esc(baseMap + sep + 'report=new&cat=garbage') + '" target="_top">Garbage</a>' +
+            '<a class="rr-pill" style="text-decoration:none;" href="' + esc(baseMap + sep + 'report=new&cat=drain') + '" target="_top">Drain</a>' +
+            '<a class="rr-pill" style="text-decoration:none;" href="' + esc(baseMap + sep + 'report=new&cat=road') + '" target="_top">Road</a>' +
+            '<a class="rr-pill" style="text-decoration:none;" href="' + esc(baseMap) + '" target="_top">Open map →</a>' +
+          '</div>' +
+        '</div>';
       return;
     }
 
@@ -485,10 +496,12 @@
     var tweetText = (xHandle ? '@' + xHandle + ' ' : '') +
       'Civic report in ' + (repName || 'your constituency') + '\'s area on Parishkar: ' + link;
     var tweetUrl = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(tweetText);
+    var waUrl = 'https://wa.me/?text=' + encodeURIComponent(tweetText);
     container.innerHTML =
       '<div class="rr-from">' +
         '<span>Opened from a civic report</span>' +
         '<div class="rr-from-btns">' +
+          '<a class="mp-btn mp-btn-sec" style="padding:.35rem .75rem;font-size:.78rem;" href="' + esc(waUrl) + '" target="_blank" rel="noopener">WhatsApp</a>' +
           '<a class="mp-btn mp-btn-sec" style="padding:.35rem .75rem;font-size:.78rem;" href="' + esc(tweetUrl) + '" target="_blank" rel="noopener">' +
             (xHandle ? 'Tag @' + esc(xHandle) : 'Post on X') + '</a>' +
           '<button type="button" class="mp-btn mp-btn-sec" style="padding:.35rem .75rem;font-size:.78rem;" id="rr-copy-rep">Copy report link</button>' +
