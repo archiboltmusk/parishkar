@@ -55,6 +55,8 @@ SELECT
 FROM public.reports
 WHERE coalesce(moderation_status, 'approved') = 'approved';
 
+DROP FUNCTION IF EXISTS public.kasa_reports_in_bbox(double precision, double precision, double precision, double precision, integer);
+
 CREATE OR REPLACE FUNCTION public.kasa_reports_in_bbox(
   p_west DOUBLE PRECISION,
   p_south DOUBLE PRECISION,
