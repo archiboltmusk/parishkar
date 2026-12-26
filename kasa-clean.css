@@ -5813,3 +5813,55 @@ html[data-theme="dark"] .ku-launch-sub {
     width: 100%;
   }
 }
+
+/* Simple / Full view mode toggle (defaults to Simple for a calm first screen) */
+body[data-kasa-mode="simple"] .cs-bar,
+body[data-kasa-mode="simple"] .cs-card {
+  display: none !important;
+}
+.k-mode-toggle {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 960;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+.k-mode-toggle:hover {
+  background: #ffffff;
+  border-color: rgba(220, 38, 38, 0.5);
+  color: #dc2626;
+}
+.k-mode-toggle[aria-pressed="true"] {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+html[data-theme="dark"] .k-mode-toggle {
+  background: rgba(24, 24, 27, 0.94);
+  color: #f4f4f5;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+html[data-theme="dark"] .k-mode-toggle[aria-pressed="true"] {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+@media (max-width: 640px) {
+  .k-mode-toggle {
+    bottom: 72px;
+    right: 10px;
+    padding: 6px 11px;
+    font-size: 11px;
+  }
+}

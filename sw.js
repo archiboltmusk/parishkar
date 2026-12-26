@@ -2,7 +2,7 @@
    - keeps the page usable offline (reports queue and upload later)
    - shows "new report near you" alerts and opens the report when tapped */
 
-const VERSION = 'kasa-v2-602';
+const VERSION = 'kasa-v2-603';
 const SHELL = [
   'kasa.html',
   'courts.html',
@@ -11,6 +11,7 @@ const SHELL = [
   'data/reforms-registry.json',
   'data/ward-contractors.json',
   'pmtiles-layers.js?v=594',
+  'kasa-mode.js?v=603',
   'civic-stack.css',
   'civic-stack.js',
   'city.html',
