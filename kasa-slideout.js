@@ -293,6 +293,8 @@
         '<button type="button" data-so-nav="health-check.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">Health</button>' +
         '<button type="button" data-so-nav="bribe-log.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">RTPS SLA</button>' +
         '<button type="button" data-so-nav="reforms.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">Reforms</button>' +
+        '<a href="kasa.html?report=new" data-no-slideout="1" style="padding:.26rem .58rem;border-radius:7px;border:1px solid #15803d;color:#15803d;background:transparent;text-decoration:none;font-size:.72rem;font-weight:700;">Report Live</a>' +
+        '<button type="button" id="k-slideout-wa-report" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(21,128,61,.55);background:transparent;color:#15803d;font-size:.72rem;cursor:pointer;">WA Report Link</button>' +
         '<button type="button" data-so-nav="rti-letter.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid currentColor;background:transparent;color:inherit;font-size:.72rem;font-weight:600;cursor:pointer;">Draft RTI</button>' +
         '<button type="button" id="k-slideout-copy" style="margin-left:auto;padding:.26rem .55rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.71rem;cursor:pointer;">Copy link</button>' +
       '</div>';
@@ -315,6 +317,14 @@
         if (!b) return;
         var target = b.getAttribute("data-so-nav");
         if (target) open(target);
+      });
+    }
+    var waRepBtn = drawer.querySelector("#k-slideout-wa-report");
+    if (waRepBtn) {
+      waRepBtn.addEventListener("click", function () {
+        var repUrl = location.origin + location.pathname + "?report=new";
+        var msg = "Report a civic issue with a live camera photo & GPS on Parishkar: " + repUrl;
+        window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
       });
     }
     var copyLinkBtn = drawer.querySelector("#k-slideout-copy");

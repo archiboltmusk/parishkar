@@ -47,10 +47,29 @@
     });
     return { byBlock: byBlock, totalSchools: schools.length };
   }
+  /* Generic district-data registry (add any district JSON set here without duplicating layer code) */
+  var DISTRICT_CONFIGS = {
+    purulia: {
+      label: "Purulia Data",
+      bounds: { west: 85.6, east: 87.0, south: 22.6, north: 23.8, minZoom: 8 },
+      blocksUrl: "places/purulia_blocks.json",
+      schoolsUrl: "places/purulia_schools.json",
+      mpladsUrl: "places/purulia_mplads_works.json",
+      utilitiesUrl: "places/purulia_utilities.json",
+      facilitiesUrl: "places/purulia_facilities.json",
+      hubUrl: "purulia.html",
+      schoolsAuditUrl: "purulia-schools-audit.html",
+      mpUrl: "mp.html?state=west-bengal&seat=35"
+    }
+  };
+  var ACTIVE_CFG = DISTRICT_CONFIGS.purulia;
+  window.ParishkarDistrictConfigs = DISTRICT_CONFIGS;
+
   function isNearPurulia(map) {
     try {
+      var bd = ACTIVE_CFG.bounds;
       var b = map.getBounds();
-      return b.getEast() >= 85.6 && b.getWest() <= 87.0 && b.getNorth() >= 22.6 && b.getSouth() <= 23.8 && map.getZoom() >= 8;
+      return b.getEast() >= bd.west && b.getWest() <= bd.east && b.getNorth() >= bd.south && b.getSouth() <= bd.north && map.getZoom() >= bd.minZoom;
     } catch (_) {
       return false;
     }
@@ -85,10 +104,10 @@
     window.__puruliaDataLayerLoaded = true;
 
     Promise.all([
-      fetch("places/purulia_blocks.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      fetch("places/purulia_mplads_works.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      fetch("places/purulia_utilities.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      fetch("places/purulia_facilities.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      fetch(ACTIVE_CFG.blocksUrl).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch(ACTIVE_CFG.mpladsUrl).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch(ACTIVE_CFG.utilitiesUrl).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch(ACTIVE_CFG.facilitiesUrl).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
       var blocksDoc = res[0];
       var mpladsDoc = res[1];
@@ -128,7 +147,7 @@
 
       function ensureSchoolsLoaded() {
         if (schoolsPromise) return schoolsPromise;
-        schoolsPromise = fetch("places/purulia_schools.json")
+        schoolsPromise = fetch(ACTIVE_CFG.schoolsUrl)
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (doc) {
             if (!doc) return schAgg;
