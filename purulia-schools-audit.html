@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purulia School Audit — Parishkar</title>
+<meta name="description" content="4,049 Purulia schools across 20 blocks: UDISE code hygiene checks, possible duplicate pairs, UDISE+ 2025-26 WB vs India benchmarks, and local field inspection checklist.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kasa.css">
+<link rel="stylesheet" href="purulia-ui.css">
+<style>
+  .sa-wrap{max-width:1140px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;color:var(--text-hi);}
+  .sa-wrap h1{font-family:var(--serif);font-size:clamp(2.1rem,4.5vw,3.2rem);color:var(--pk-text);line-height:1.06;letter-spacing:-.02em;margin:0;}
+  .sa-wrap h1 em{color:var(--pk-accent);font-style:italic;}
+  .sa-sub{margin-top:.75rem;max-width:780px;line-height:1.6;color:var(--text-md);}
+  .sa-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem;}
+  .sa-btn{background:var(--pk-accent);color:#fff;border:1px solid transparent;border-radius:999px;padding:.48rem 1rem;font:inherit;font-size:.84rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer;}
+  .sa-btn.is-sec{background:var(--pk-surface);color:var(--text-hi);border-color:var(--pk-border,var(--border));}
+  .sa-btn.is-sec:hover{border-color:var(--pk-accent);color:var(--pk-accent);}
+  .sa-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.85rem;margin:1.5rem 0 1.2rem;}
+  .sa-kpi{background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1rem 1.1rem;}
+  .sa-kpi strong{display:block;font-family:var(--serif);font-size:1.75rem;color:var(--pk-text);line-height:1.1;}
+  .sa-kpi span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-md);margin-top:.3rem;}
+  .sa-card{background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.3rem 1.4rem;margin-top:1.2rem;}
+  .sa-card h2{font-family:var(--serif);font-size:1.32rem;color:var(--pk-text);margin:0 0 .45rem;}
+  .sa-meta{font-family:var(--mono);font-size:11px;color:var(--text-lo);margin:.25rem 0 .65rem;}
+  .sa-ctl{display:flex;flex-wrap:wrap;gap:.55rem;margin:.7rem 0;align-items:center;}
+  .sa-ctl input,.sa-ctl select{background:var(--pk-surface-2,var(--pk-surface));border:1px solid var(--pk-border,var(--border));border-radius:999px;color:var(--text-hi);padding:.42rem .85rem;font:inherit;font-size:.84rem;}
+  .sa-scroll{overflow-x:auto;}
+  .sa-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+  .sa-table th,.sa-table td{padding:.55rem .5rem;border-bottom:1px solid var(--pk-border,var(--border));text-align:left;vertical-align:top;color:var(--text-hi);}
+  .sa-table th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-md);font-weight:500;white-space:nowrap;}
+  .sa-pill{display:inline-block;padding:.12rem .48rem;border-radius:999px;font-size:.7rem;font-weight:700;white-space:nowrap;border:1px solid rgba(180,83,9,.35);background:rgba(180,83,9,.08);color:#b45309;margin-right:.25rem;}
+  .sa-pill.red{border-color:rgba(185,28,28,.35);background:rgba(185,28,28,.08);color:#b91c1c;}
+  .sa-chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.55rem;margin-top:.7rem;}
+  .sa-chk label{display:flex;gap:.55rem;align-items:flex-start;border:1px solid var(--pk-border,var(--border));border-radius:12px;padding:.65rem .8rem;font-size:.83rem;line-height:1.4;cursor:pointer;}
+  .sa-chk input{margin-top:.15rem;accent-color:var(--pk-accent);}
+  .sa-blocks{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem;}
+  .sa-bchip{border:1px solid var(--pk-border,var(--border));background:var(--pk-surface-2,transparent);color:var(--text-hi);border-radius:999px;padding:.28rem .68rem;font-family:var(--mono);font-size:11px;cursor:pointer;}
+  .sa-bchip.is-active{background:var(--pk-accent);border-color:var(--pk-accent);color:#fff;}
+  .sa-footer{margin-top:2.4rem;padding-top:1.3rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .sa-footer a{color:var(--pk-accent);text-decoration:none;}
+</style>
+</head>
+<body>
+<main class="sa-wrap">
+  <h1>Purulia <em>School Audit</em></h1>
+  <p class="sa-sub">Directory hygiene, UDISE+ 2025–26 West Bengal vs India benchmarks, and a local-only field inspection checklist covering electricity, girls' toilets, single-teacher status, science labs, pupil-teacher ratio, and mid-day meal headcount verification. Data-hygiene flags do not allege ghost enrollment or wrongdoing.</p>
+
+  <div class="sa-actions">
+    <a class="sa-btn" href="schools.html">← Schools Overview</a>
+    <a class="sa-btn is-sec" href="purulia.html">Purulia District Hub</a>
+    <a class="sa-btn is-sec" href="verify.html">BSA s.63 Hash Checker</a>
+    <button class="sa-btn is-sec" id="saExportBtn" type="button">Export Filtered CSV</button>
+  </div>
+
+  <section class="sa-kpis" aria-label="Purulia school audit metrics">
+    <div class="sa-kpi"><strong id="saTotal">—</strong><span>Total Schools</span></div>
+    <div class="sa-kpi"><strong id="saBlocks">—</strong><span>CD Blocks</span></div>
+    <div class="sa-kpi"><strong id="saBadUdise">—</strong><span>Non-11-Digit UDISE</span></div>
+    <div class="sa-kpi"><strong id="saDupRows">—</strong><span>Same Name+Village Rows</span></div>
+    <div class="sa-kpi"><strong id="saDupGroups">—</strong><span>Duplicate Pairs/Groups</span></div>
+  </section>
+
+  <section class="sa-card">
+    <h2>UDISE+ 2025–26 Benchmarks (WB vs India)</h2>
+    <p class="sa-meta" id="saBmMeta">Loading official UDISE+ 2025–26 benchmarks…</p>
+    <div class="sa-scroll">
+      <table class="sa-table">
+        <thead><tr><th>Indicator</th><th>West Bengal</th><th>India</th><th>WB Rank</th></tr></thead>
+        <tbody id="saBmTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sa-card">
+    <h2>Field Inspection &amp; Ghost-Enrollment Checklist (local only)</h2>
+    <p class="sa-meta">Tick items during a community or SMDC school visit. Nothing is uploaded.</p>
+    <div class="sa-chk" id="saChecklist">
+      <label><input type="checkbox"><span><strong>Working electricity</strong> in every active classroom</span></label>
+      <label><input type="checkbox"><span><strong>Functional girls' toilet</strong> (running water &amp; lockable door)</span></label>
+      <label><input type="checkbox"><span><strong>Teacher count vs PTR</strong> (not running as a single-teacher school)</span></label>
+      <label><input type="checkbox"><span><strong>Science lab / kit</strong> available for upper primary or secondary</span></label>
+      <label><input type="checkbox"><span><strong>Mid-day meal headcount</strong> matches same-day attendance register</span></label>
+      <label><input type="checkbox"><span><strong>Rationalization / merger notice</strong> posted if enrollment &lt; 50</span></label>
+    </div>
+    <p class="sa-meta" id="saChkStatus" style="margin-top:.65rem;">0 of 6 field checks ticked.</p>
+  </section>
+
+  <section class="sa-card">
+    <h2>Purulia School Directory &amp; Hygiene Flags</h2>
+    <div class="sa-blocks" id="saBlockChips"></div>
+    <div class="sa-ctl">
+      <input type="search" id="saSearch" placeholder="Search school, village, GP, or UDISE…" aria-label="Search schools">
+      <select id="saFlagFilter" aria-label="Filter by hygiene flag">
+        <option value="">All schools</option>
+        <option value="any">Any hygiene flag</option>
+        <option value="bad_udise">Non-11-digit UDISE</option>
+        <option value="dup_name">Same name + village</option>
+      </select>
+    </div>
+    <p class="sa-meta" id="saMeta">Loading schools…</p>
+    <div class="sa-scroll">
+      <table class="sa-table">
+        <thead><tr><th>School Name</th><th>UDISE Code</th><th>Block</th><th>Panchayat</th><th>Village</th><th>Flags</th></tr></thead>
+        <tbody id="saTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="sa-footer">
+    <a href="schools.html">Schools</a>
+    <a href="purulia.html">Purulia Hub</a>
+    <a href="anomalies.html">Public Record Flags</a>
+    <a href="rti-letter.html">Draft RTI</a>
+  </footer>
+</main>
+<script src="purulia-schools-audit.js"></script>
+</body>
+</html>
