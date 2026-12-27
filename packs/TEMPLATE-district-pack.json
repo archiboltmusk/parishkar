@@ -1,0 +1,67 @@
+{
+  "slug": "replace-with-district-slug",
+  "name": "Replace With District Name",
+  "state": "replace-with-state-slug",
+  "district_slug": "replace-with-district-slug",
+  "ulb_id": null,
+  "ac_slug": null,
+  "pc_slug": null,
+  "mla_file": "places/mla/replace-with-state-slug.json",
+  "center": [
+    0.0,
+    0.0
+  ],
+  "zoom": 13,
+  "languages": [
+    "en",
+    "hi"
+  ],
+  "boundaries": {
+    "wards": null,
+    "blocks": null,
+    "towns": null,
+    "gps": null,
+    "villages": null
+  },
+  "routing": {
+    "garbage": {
+      "primary_body": "Replace With Municipality (Sanitation)",
+      "escalation_body": "Replace With District Magistrate"
+    },
+    "drain": {
+      "primary_body": "Replace With Municipality (Engineering)",
+      "escalation_body": "Replace With District Magistrate"
+    },
+    "road": {
+      "primary_body": "Replace With Municipality / PWD Roads",
+      "escalation_body": "Replace With District Magistrate"
+    },
+    "water": {
+      "primary_body": "Replace With Water Supply / PHE",
+      "escalation_body": "Replace With District Magistrate"
+    },
+    "streetlight": {
+      "primary_body": "Replace With Municipality (Electrical)",
+      "escalation_body": "Replace With Electricity Board / DM"
+    }
+  },
+  "sla_days": {
+    "garbage": 2,
+    "drain": 5,
+    "road": 14,
+    "water": 3,
+    "streetlight": 5
+  },
+  "seasonal_anchors": [
+    {
+      "id": "monsoon-drainage",
+      "label": "Monsoon Drainage Audit",
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ]
+}

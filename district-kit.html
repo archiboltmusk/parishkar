@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>District Pack Blueprint Kit — Parishkar</title>
+<meta name="description" content="Zero-backend interactive District Pack JSON generator matching Parishkar's packs/schema.json.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kasa.css">
+<style>
+  .dk-wrap{max-width:1020px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;}
+  .dk-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pk-accent);margin-bottom:.5rem;}
+  .dk-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--pk-text);}
+  .dk-sub{margin:.85rem 0 1.4rem;max-width:760px;line-height:1.65;color:var(--text-md);font-size:.98rem;}
+  .dk-card{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.35rem 1.45rem;margin-bottom:1.15rem;}
+  .dk-card h2{font-family:var(--serif);font-size:1.25rem;margin:0 0 .55rem;color:var(--pk-text);}
+  .dk-card p,.dk-card li{font-size:.92rem;line-height:1.6;color:var(--text-md);}
+  .dk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-top:.7rem;}
+  .dk-field label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-lo);margin-bottom:.3rem;}
+  .dk-input{font:inherit;font-size:.9rem;padding:.5rem .65rem;border-radius:8px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,#fff);color:var(--pk-text);width:100%;box-sizing:border-box;}
+  .dk-pre{background:var(--pk-surface,#fff);border:1px solid var(--pk-border,var(--border));border-radius:10px;padding:.9rem;font-family:var(--mono);font-size:.82rem;line-height:1.5;overflow-x:auto;max-height:460px;color:var(--pk-text);}
+  .dk-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.85rem;}
+  .dk-btn{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.55rem .95rem;border-radius:8px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,#fff);color:var(--pk-text);cursor:pointer;text-decoration:none;}
+  .dk-btn:hover{border-color:var(--pk-accent);color:var(--pk-accent);}
+  .dk-btn-primary{background:#DC2626;border-color:#DC2626;color:#fff;}
+  .dk-btn-primary:hover{background:#B91C1C;border-color:#B91C1C;color:#fff;}
+  .dk-footer{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1rem 1.25rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .dk-footer a{color:var(--pk-accent);text-decoration:none;}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="subpages-clean.css">
+<link rel="canonical" href="https://archiboltmusk.github.io/parishkar/district-kit.html">
+<meta property="og:image" content="https://archiboltmusk.github.io/parishkar/og-bengal.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "District Pack Blueprint Kit \u2014 Parishkar", "url": "https://archiboltmusk.github.io/parishkar/district-kit.html", "description": "Zero-backend interactive District Pack JSON generator matching Parishkar's packs/schema.json.", "isPartOf": {"@type": "WebSite", "name": "Parishkar", "url": "https://archiboltmusk.github.io/parishkar/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Parishkar", "item": "https://archiboltmusk.github.io/parishkar/"}, {"@type": "ListItem", "position": 2, "name": "District Pack Blueprint Kit", "item": "https://archiboltmusk.github.io/parishkar/district-kit.html"}]}}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="District Pack Blueprint Kit — Parishkar">
+<meta property="og:description" content="Zero-backend interactive District Pack JSON generator matching Parishkar's packs/schema.json.">
+<meta property="og:url" content="https://archiboltmusk.github.io/parishkar/district-kit.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="District Pack Blueprint Kit — Parishkar">
+<meta name="twitter:description" content="Zero-backend interactive District Pack JSON generator matching Parishkar's packs/schema.json.">
+</head>
+<body>
+
+<nav class="k-nav">
+  <a href="index.html" class="k-nav-logo k-wordmark" aria-label="Parishkar home"><img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24"><span class="k-wordmark-first">Parishkar</span></a>
+  <div class="k-nav-links">
+    <a href="index.html">Home</a>
+    <a href="ward-scorecard.html">Scorecards</a>
+    <a href="voice-rights.html">Voice &amp; Rights</a>
+    <a href="court-delay.html">Court Delay</a>
+  </div>
+  <div class="k-nav-right">
+    <a href="kasa.html#report" class="k-nav-cta">Report →</a>
+  </div>
+</nav>
+
+<main class="dk-wrap">
+  <div class="dk-kicker">Replication Kit • Matches packs/schema.json • Zero Backend</div>
+  <h1 class="dk-title">Plug-and-Play District Pack Kit</h1>
+  <div class="legal-callout nk-inshort" style="margin:1rem 0 1.4rem;">
+    <div class="nk-inshort-label">In short</div>
+    <p>Spin up Parishkar for any Indian district or municipality by filling in one JSON config file — no HTML/JS cloning required.</p>
+  </div>
+  <p class="dk-sub">Fill in your district's coordinates, languages, routing authorities, and SLA days below. Download <code>&lt;slug&gt;.json</code> and drop it into <code>packs/</code> following <code>packs/TEMPLATE-district-pack.json</code> and <code>packs/README.md</code>.</p>
+  <section class="dk-card">
+    <h2>1. Configure Your District Pack</h2>
+    <div class="dk-grid">
+      <div class="dk-field"><label for="dSlug">Slug (lowercase-hyphen) *</label><input id="dSlug" class="dk-input" value="example-district"></div>
+      <div class="dk-field"><label for="dName">District Name *</label><input id="dName" class="dk-input" value="Example District"></div>
+      <div class="dk-field"><label for="dState">State Slug *</label><input id="dState" class="dk-input" value="west-bengal"></div>
+      <div class="dk-field"><label for="dUlb">ULB / Municipality ID</label><input id="dUlb" class="dk-input" value="example-municipality"></div>
+      <div class="dk-field"><label for="dLat">Center Latitude *</label><input id="dLat" class="dk-input" type="number" step="0.0001" value="23.0000"></div>
+      <div class="dk-field"><label for="dLng">Center Longitude *</label><input id="dLng" class="dk-input" type="number" step="0.0001" value="86.0000"></div>
+      <div class="dk-field"><label for="dZoom">Default Map Zoom</label><input id="dZoom" class="dk-input" type="number" value="13"></div>
+      <div class="dk-field"><label for="dLangs">Languages (comma-sep)</label><input id="dLangs" class="dk-input" value="en, bn, hi"></div>
+    </div>
+    <h3 style="font-family:var(--serif);font-size:1.05rem;margin:1rem 0 .35rem;color:var(--pk-text);">Routing &amp; SLA Days</h3>
+    <div class="dk-grid">
+      <div class="dk-field"><label for="rPrimary">Default Primary Body</label><input id="rPrimary" class="dk-input" value="Municipal Body / Local Dept"></div>
+      <div class="dk-field"><label for="rEsc">Default Escalation Body</label><input id="rEsc" class="dk-input" value="District Magistrate"></div>
+      <div class="dk-field"><label for="sGarb">Garbage SLA (days)</label><input id="sGarb" class="dk-input" type="number" min="1" value="2"></div>
+      <div class="dk-field"><label for="sDrain">Drain SLA (days)</label><input id="sDrain" class="dk-input" type="number" min="1" value="5"></div>
+      <div class="dk-field"><label for="sRoad">Road SLA (days)</label><input id="sRoad" class="dk-input" type="number" min="1" value="14"></div>
+      <div class="dk-field"><label for="sWater">Water SLA (days)</label><input id="sWater" class="dk-input" type="number" min="1" value="3"></div>
+      <div class="dk-field"><label for="sLight">Streetlight SLA (days)</label><input id="sLight" class="dk-input" type="number" min="1" value="5"></div>
+    </div>
+  </section>
+  <section class="dk-card">
+    <h2>2. Live JSON Preview</h2>
+    <pre class="dk-pre" id="dkPreview"></pre>
+    <div class="dk-row">
+      <button type="button" class="dk-btn dk-btn-primary" id="btnDkDownload">Download &lt;slug&gt;.json</button>
+      <button type="button" class="dk-btn" id="btnDkCopy">Copy JSON</button>
+      <a class="dk-btn" href="packs/TEMPLATE-district-pack.json">View Template JSON</a>
+      <a class="dk-btn" href="packs/schema.json">View Schema</a>
+      <span id="dkMsg" role="status" aria-live="polite" style="font-size:.86rem;color:var(--text-lo);"></span>
+    </div>
+  </section>
+  <section class="dk-card">
+    <h2>3. Fork &amp; Pull-Request Checklist</h2>
+    <ol>
+      <li>Save the downloaded file as <code>packs/&lt;slug&gt;.json</code>.</li>
+      <li>Add your district entry to <code>packs/index.json</code>.</li>
+      <li>Supply verified boundary GeoJSONs (<code>wards</code>, <code>blocks</code>, <code>towns</code>) or keep fields <code>null</code> until ready.</li>
+      <li>Verify every key matches <code>packs/schema.json</code> and run <code>python3 tools/check-site-health.py</code> before opening a PR.</li>
+    </ol>
+  </section>
+  <div class="dk-footer">
+    <a href="ward-scorecard.html">Ward Scorecards</a><a href="voice-rights.html">Voice &amp; Rights Flow</a><a href="human-capital-audit.html">Human Capital Audit</a><a href="court-delay.html">Court Delay Tracker</a>
+  </div>
+</main>
+
+<script>
+(() => {
+  const val = (id) => document.getElementById(id).value.trim();
+  const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '') || 'example-district';
+  function buildJson() {
+    const slug = slugify(val('dSlug')); const primary = val('rPrimary') || 'Local Municipality'; const esc = val('rEsc') || 'District Magistrate';
+    const langs = val('dLangs').split(',').map(x => x.trim()).filter(Boolean);
+    return {
+      slug, name: val('dName') || 'Example District', state: slugify(val('dState') || 'state-slug'), district_slug: slug,
+      ulb_id: val('dUlb') || null, ac_slug: slug, pc_slug: slug, mla_file: `places/mla/${slugify(val('dState') || 'state-slug')}.json`,
+      center: [Number(val('dLat')) || 23.0, Number(val('dLng')) || 86.0], zoom: Number(val('dZoom')) || 13,
+      languages: langs.length ? langs : ['en'],
+      boundaries: { wards: `${slug}_wards.geojson`, blocks: `${slug}_blocks.geojson`, towns: `${slug}_towns.geojson`, gps: `${slug}_gps.geojson`, villages: 'places/villages/index.json' },
+      routing: { garbage: { primary_body: primary, escalation_body: esc }, drain: { primary_body: primary, escalation_body: esc }, road: { primary_body: primary, escalation_body: esc }, water: { primary_body: primary, escalation_body: esc }, streetlight: { primary_body: primary, escalation_body: esc } },
+      sla_days: { garbage: Math.max(1, parseInt(val('sGarb'), 10) || 2), drain: Math.max(1, parseInt(val('sDrain'), 10) || 5), road: Math.max(1, parseInt(val('sRoad'), 10) || 14), water: Math.max(1, parseInt(val('sWater'), 10) || 3), streetlight: Math.max(1, parseInt(val('sLight'), 10) || 5) },
+      seasonal_anchors: [{ id: 'monsoon-drainage', label: 'Monsoon Drainage Audit', months: [6, 7, 8, 9] }]
+    };
+  }
+  const render = () => { document.getElementById('dkPreview').textContent = JSON.stringify(buildJson(), null, 2); };
+  document.querySelectorAll('.dk-input').forEach(i => i.addEventListener('input', render));
+  document.getElementById('btnDkDownload').addEventListener('click', () => {
+    const obj = buildJson(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {type: 'application/json'})); a.download = `${obj.slug}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500); document.getElementById('dkMsg').textContent = `Downloaded ${obj.slug}.json`;
+  });
+  document.getElementById('btnDkCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(JSON.stringify(buildJson(), null, 2)); document.getElementById('dkMsg').textContent = 'JSON copied.'; }
+    catch { document.getElementById('dkMsg').textContent = 'Select and copy the JSON preview manually.'; }
+  });
+  render();
+})();
+</script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>

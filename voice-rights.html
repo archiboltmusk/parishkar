@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice-First Grievance &amp; Rights Flow — Parishkar</title>
+<meta name="description" content="Offline Bengali, Hindi, and English voice/text civic grievance router with statutory SLAs, FAA pathway, and RTI draft generator.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kasa.css">
+<style>
+  .vr-wrap{max-width:980px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;}
+  .vr-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pk-accent);margin-bottom:.5rem;}
+  .vr-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--pk-text);}
+  .vr-card{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.35rem 1.45rem;margin-bottom:1.15rem;}
+  .vr-card h2{font-family:var(--serif);font-size:1.25rem;margin:0 0 .55rem;color:var(--pk-text);}
+  .vr-card p,.vr-card li{font-size:.92rem;line-height:1.6;color:var(--text-md);}
+  .vr-langs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem;}
+  .vr-pill{font-family:var(--mono);font-size:11.5px;font-weight:700;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,#fff);color:var(--pk-text);cursor:pointer;}
+  .vr-pill[aria-pressed="true"]{background:#111827;color:#fff;border-color:#111827;}
+  :root[data-theme="dark"] .vr-pill[aria-pressed="true"]{background:#F9FAFB;color:#111827;border-color:#F9FAFB;}
+  .vr-textarea{font:inherit;font-size:.98rem;line-height:1.55;width:100%;min-height:110px;padding:.8rem;border-radius:10px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,#fff);color:var(--pk-text);box-sizing:border-box;}
+  .vr-row{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin-top:.85rem;}
+  .vr-btn{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.55rem .95rem;border-radius:8px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,#fff);color:var(--pk-text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;}
+  .vr-btn:hover{border-color:var(--pk-accent);color:var(--pk-accent);}
+  .vr-btn-primary{background:#DC2626;border-color:#DC2626;color:#fff;}
+  .vr-btn-primary:hover{background:#B91C1C;border-color:#B91C1C;color:#fff;}
+  .vr-btn-mic[data-listening="true"]{background:#15803D;border-color:#15803D;color:#fff;}
+  .vr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;margin-top:.8rem;}
+  .vr-kv{padding:.8rem .95rem;border-radius:10px;border:1px solid var(--pk-border,var(--border));}
+  .vr-kv-l{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-lo);}
+  .vr-kv-v{font-size:.94rem;font-weight:600;color:var(--pk-text);margin-top:.2rem;}
+  .vr-draft{width:100%;min-height:175px;font-family:var(--mono);font-size:.82rem;line-height:1.55;padding:.8rem;border-radius:10px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,#fff);color:var(--pk-text);box-sizing:border-box;margin-top:.6rem;}
+  .vr-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0;}
+  .vr-chip{font-size:.82rem;padding:.3rem .65rem;border-radius:999px;border:1px solid var(--pk-border,var(--border));background:transparent;color:var(--text-md);cursor:pointer;}
+  .vr-chip:hover{border-color:var(--pk-accent);color:var(--pk-accent);}
+  .vr-footer{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1rem 1.25rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .vr-footer a{color:var(--pk-accent);text-decoration:none;}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="subpages-clean.css">
+<link rel="canonical" href="https://archiboltmusk.github.io/parishkar/voice-rights.html">
+<meta property="og:image" content="https://archiboltmusk.github.io/parishkar/og-bengal.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Voice-First Grievance &amp; Rights Flow \u2014 Parishkar", "url": "https://archiboltmusk.github.io/parishkar/voice-rights.html", "description": "Offline Bengali, Hindi, and English voice/text civic grievance router with statutory SLAs, FAA pathway, and RTI draft generator.", "isPartOf": {"@type": "WebSite", "name": "Parishkar", "url": "https://archiboltmusk.github.io/parishkar/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Parishkar", "item": "https://archiboltmusk.github.io/parishkar/"}, {"@type": "ListItem", "position": 2, "name": "Voice-First Grievance &amp; Rights Flow", "item": "https://archiboltmusk.github.io/parishkar/voice-rights.html"}]}}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Voice-First Grievance &amp; Rights Flow — Parishkar">
+<meta property="og:description" content="Offline Bengali, Hindi, and English voice/text civic grievance router with statutory SLAs, FAA pathway, and RTI draft generator.">
+<meta property="og:url" content="https://archiboltmusk.github.io/parishkar/voice-rights.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Voice-First Grievance &amp; Rights Flow — Parishkar">
+<meta name="twitter:description" content="Offline Bengali, Hindi, and English voice/text civic grievance router with statutory SLAs, FAA pathway, and RTI draft generator.">
+</head>
+<body>
+
+<nav class="k-nav">
+  <a href="index.html" class="k-nav-logo k-wordmark" aria-label="Parishkar home"><img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24"><span class="k-wordmark-first">Parishkar</span></a>
+  <div class="k-nav-links">
+    <a href="index.html">Home</a>
+    <a href="rti-letter.html">RTI Letter</a>
+    <a href="offices.html">Offices &amp; PIOs</a>
+    <a href="helplines.html">Helplines</a>
+  </div>
+  <div class="k-nav-right">
+    <a href="kasa.html#report" class="k-nav-cta">Report →</a>
+  </div>
+</nav>
+
+<main class="vr-wrap">
+  <div class="vr-kicker">বাংলা • हिन्दी • English • 100% Offline Classifier</div>
+  <h1 class="vr-title">Voice-First Grievance &amp; Rights Flow</h1>
+  <div class="legal-callout nk-inshort" style="margin:1rem 0 1.4rem;">
+    <div class="nk-inshort-label">In short</div>
+    <p>Speak or type what went wrong in Bengali, Hindi, or English. Everything is classified right in your browser — showing your statutory SLA deadline, escalation path, and a copyable draft.</p>
+  </div>
+  <section class="vr-card">
+    <h2>1. Choose Language &amp; Describe the Issue</h2>
+    <div class="vr-langs" role="group" aria-label="Language selection">
+      <button type="button" class="vr-pill" data-lang="bn-IN" aria-pressed="true">বাংলা (bn-IN)</button>
+      <button type="button" class="vr-pill" data-lang="hi-IN" aria-pressed="false">हिन्दी (hi-IN)</button>
+      <button type="button" class="vr-pill" data-lang="en-IN" aria-pressed="false">English (en-IN)</button>
+    </div>
+    <textarea id="vrInput" class="vr-textarea" placeholder="Type or tap Speak… e.g. 'জল আসছে না ৪ দিন ধরে', 'सड़क पर लाइट खराब है', or 'Mid-day meal stopped at primary school'"></textarea>
+    <div class="vr-chips" aria-label="Quick examples">
+      <button type="button" class="vr-chip" data-ex="Ward 4-এ পানীয় জল আসছে না এবং নর্দমা জমে আছে">জল ও নর্দমা</button>
+      <button type="button" class="vr-chip" data-ex="सड़क टूटी है और स्ट्रीट लाइट बंद है">सड़क / लाइट</button>
+      <button type="button" class="vr-chip" data-ex="Primary school mid-day meal irregular and teacher absent">School / MDM</button>
+      <button type="button" class="vr-chip" data-ex="Asked for bribe to clear ration card / pension application">Bribe / Ration</button>
+    </div>
+    <div class="vr-row">
+      <button type="button" class="vr-btn vr-btn-primary vr-btn-mic" id="btnMic" data-listening="false">Speak Now</button>
+      <button type="button" class="vr-btn" id="btnClassify">Classify &amp; Draft</button>
+      <span id="vrStatus" role="status" aria-live="polite" style="font-size:.86rem;color:var(--text-lo);"></span>
+    </div>
+  </section>
+  <section class="vr-card" id="vrResult" hidden>
+    <h2>2. Matched Authority, Statutory SLA &amp; Escalation</h2>
+    <div class="vr-grid">
+      <div class="vr-kv"><div class="vr-kv-l">Category</div><div class="vr-kv-v" id="outCat">—</div></div>
+      <div class="vr-kv"><div class="vr-kv-l">Primary Body</div><div class="vr-kv-v" id="outBody">—</div></div>
+      <div class="vr-kv"><div class="vr-kv-l">Statutory SLA</div><div class="vr-kv-v" id="outSla">—</div></div>
+      <div class="vr-kv"><div class="vr-kv-l">Escalation / FAA Pathway</div><div class="vr-kv-v" id="outEsc">—</div></div>
+    </div>
+    <p id="outNote" style="margin-top:.85rem;"></p>
+    <h3 style="font-family:var(--serif);font-size:1.05rem;margin:1rem 0 .25rem;color:var(--pk-text);">Ready-to-Copy Grievance / RTI Sec 4(1)(b) Draft</h3>
+    <textarea id="outDraft" class="vr-draft" readonly aria-label="Generated grievance and RTI draft"></textarea>
+    <div class="vr-row">
+      <button type="button" class="vr-btn vr-btn-primary" id="btnCopy">Copy Draft</button>
+      <a class="vr-btn" id="lnkRti" href="rti-letter.html">Open RTI Letter Generator →</a>
+      <a class="vr-btn" href="offices.html">Find PIO / Office →</a>
+      <a class="vr-btn" href="helplines.html">Emergency Helplines →</a>
+    </div>
+  </section>
+  <section class="vr-card">
+    <h2>Statutory Timelines Reference</h2>
+    <ul>
+      <li><strong>Local civic delivery (water, garbage, drain, streetlight):</strong> Target 2–14 days per municipal/PHE pack schedule (see <a href="ward-scorecard.html">Ward Scorecards</a>).</li>
+      <li><strong>CPGRAMS public grievance portal:</strong> 21-day standard redressal timeline.</li>
+      <li><strong>RTI Act, 2005 — Section 6 &amp; 4(1)(b):</strong> 30 days for standard PIO reply (48 hours if life or liberty is involved); if unanswered or denied, file a First Appeal to the First Appellate Authority (FAA) within 30 days under Section 19(1).</li>
+    </ul>
+  </section>
+  <div class="vr-footer">
+    <a href="rti-letter.html">RTI Letter Generator</a><a href="ward-scorecard.html">Ward Scorecards</a><a href="human-capital-audit.html">Human Capital Audit</a><a href="court-delay.html">Court Delay Tracker</a><a href="offices.html">Offices &amp; PIOs</a><a href="helplines.html">Helplines</a>
+  </div>
+</main>
+
+<script>
+(() => {
+  const RULES = [
+    { id: 'water_sanitation', label: 'Water / Sanitation / Drain', body: 'Municipality (Sanitation / Engineering) or PHE', sla: 'Local: 2–5 days | CPGRAMS: 21 days | RTI: 30 days', esc: 'District Magistrate / First Appellate Authority (FAA) under RTI Sec 19(1)', note: 'Record date, ward number, and photo evidence of water disruption, overflowing drain, or uncollected waste.', kw: ['water','jal','জল','পানি','पानी','drain','নর্দমা','নালা','नाला','garbage','waste','ময়লা','ময়লা','আবর্জনা','कचरा','toilet','শৌচালয়','शौचालय','sanitation','pipe','পাইপ'] },
+    { id: 'roads_light', label: 'Roads / Streetlight', body: 'Municipality (Electrical / PWD Roads)', sla: 'Local: 5–14 days | CPGRAMS: 21 days | RTI: 30 days', esc: 'WBSEDCL / Executive Engineer / District Magistrate + FAA', note: 'Note nearest pole number or landmark for streetlight outages and pothole/road-breakage reports.', kw: ['road','street','light','streetlight','dark','পোস্ট','রাস্তা','আলো','লাইট','সড়ক','सड़क','लाइट','अंधेरा','बत्ती','pothole','গর্ত','गड्ढा','bridge','সেতু','पुल'] },
+    { id: 'health_doctor', label: 'Health / Clinic / Fake Doctor', body: 'CMOH Office / Block Primary Health Centre', sla: 'Urgent safety: 48 hrs (life/liberty RTI) | CPGRAMS: 21 days | RTI: 30 days', esc: 'West Bengal Clinical Establishments Regulatory Commission / Director of Health Services / FAA', note: 'For immediate medical emergencies call 102 or 108. Keep prescription or clinic board photo if reporting unqualified practice.', kw: ['health','hospital','doctor','fake','medicine','হাসপাতাল','ডাক্তার','ওষুধ','স্বাস্থ্য','अस्पताल','डॉक्टर','दवा','क्लीनिक','clinic','ambulance','অ্যাম্বুলেন্স','pregnancy','maternal','anganwadi'] },
+    { id: 'school_mdm', label: 'School / Mid-Day Meal', body: 'District Inspector of Schools (Primary/Secondary) / BDO', sla: 'Local: 7 days | CPGRAMS: 21 days | RTI: 30 days', esc: 'District Magistrate / State Mid-Day Meal Authority + FAA', note: 'Use the Human Capital Audit page to record teacher presence, drinking water, girls toilet status, and mid-day meal dates.', kw: ['school','teacher','mid-day','mdm','meal','toilet','স্কুল','শিক্ষক','মিড-ডে','খাবার','বিদ্যালয়','स्कूल','शिक्षक','भोजन','मिड डे','छात्रा','student','পড়াশোনা'] },
+    { id: 'court_delay', label: 'Court / Case Delay / Consumer Dispute', body: 'District Legal Services Authority (DLSA) / e-Courts / Consumer Forum', sla: 'Check next hearing date on e-Courts; Lok Adalat & Consumer Helpline for faster resolution', esc: 'State Consumer Commission / High Court Registry / District Judge (admin)', note: 'Parishkar provides process tracking only, not legal advice. See Court Delay Tracker for adjournment logs.', kw: ['court','case','adjourn','judge','lawyer','hearing','consumer','msme','কোর্ট','মামলা','আদালত','বিচার','कोर्ट','केस','तारीख','अदालत','भुगतान','payment delay'] },
+    { id: 'bribe_corruption', label: 'Bribe / Corruption / Extortion', body: 'District Magistrate / Anti-Corruption Vigilance Wing', sla: 'CPGRAMS: 21 days | RTI: 30 days (file-movement log)', esc: 'West Bengal State Vigilance Commission / Lokayukta / FAA', note: 'Log date, office, amount demanded, and exact service sought; avoid naming unverified individuals publicly.', kw: ['bribe','corrupt','commission','cut money','money','demand','ঘুষ','টাকা','দুর্নীতি','কাটমানি','रिश्वत','पैसा','भ्रष्टाचार','ghush'] },
+    { id: 'pension_ration', label: 'Pension / Ration / Entitlement', body: 'Food & Supplies Dept / BDO / Social Welfare Office', sla: 'CPGRAMS: 21 days | RTI: 30 days (pending-status & rejection reason)', esc: 'Sub-Divisional Officer (SDO) / District Magistrate + FAA', note: 'Cite your application reference number (never publish Aadhaar or full ID numbers publicly).', kw: ['ration','pension','card','scheme','allowance','lakshmi','রেশন','পেনশন','কার্ড','ভাতা','লক্ষ্মী','राशन','पेंशन','कार्ड','भत्ता','कन्याश्री','kanyashree'] }
+  ];
+  const FALLBACK = { id: 'general_civic', label: 'General Civic / Administrative Grievance', body: 'Concerned Block / Municipal Office or District Magistrate', sla: 'CPGRAMS: 21 days | RTI Act Sec 4(1)(b)/6: 30 days', esc: 'First Appellate Authority (FAA) under RTI Sec 19(1) after 30 days', note: 'Include exact ward/village, date observed, and requested action.' };
+  let activeLang = 'bn-IN';
+  const langPills = document.querySelectorAll('.vr-pill[data-lang]');
+  langPills.forEach(p => p.addEventListener('click', () => { activeLang = p.getAttribute('data-lang'); langPills.forEach(x => x.setAttribute('aria-pressed', String(x === p))); }));
+  document.querySelectorAll('.vr-chip[data-ex]').forEach(c => c.addEventListener('click', () => { document.getElementById('vrInput').value = c.getAttribute('data-ex'); classify(); }));
+  function matchRule(text) {
+    const t = text.toLowerCase(); let best = null, bestScore = 0;
+    for (const r of RULES) { let s = 0; for (const k of r.kw) if (t.includes(k.toLowerCase())) s++; if (s > bestScore) { bestScore = s; best = r; } }
+    return best || FALLBACK;
+  }
+  function classify() {
+    const text = (document.getElementById('vrInput').value || '').trim();
+    if (!text) { document.getElementById('vrStatus').textContent = 'Please speak or type your issue first.'; return; }
+    const r = matchRule(text); const today = new Date().toISOString().slice(0, 10);
+    document.getElementById('outCat').textContent = r.label;
+    document.getElementById('outBody').textContent = r.body;
+    document.getElementById('outSla').textContent = r.sla;
+    document.getElementById('outEsc').textContent = r.esc;
+    document.getElementById('outNote').textContent = r.note;
+    document.getElementById('outDraft').value = `Date: ${today}\nTo: The Public Information Officer (PIO) / Concerned Officer\nOffice: ${r.body}\n\nSubject: Grievance & Information Request — ${r.label} (RTI Act, 2005 Sec. 6(1) & 4(1)(b))\n\nSir/Madam,\nI wish to place on record the following civic issue observed by me:\n"${text}"\n\nPlease provide within the statutory timeline (${r.sla}):\n1. Date on which this complaint was logged and the officer/department assigned.\n2. Current action taken, work order status, and expected completion date.\n3. Copy of the applicable citizen charter / SLA standard for this service.\n\nIf no reply is received within 30 days (48 hours if life or liberty is involved), I reserve the right to file a First Appeal with the First Appellate Authority (FAA) under Section 19(1) of the RTI Act, 2005.\n\nApplicant Name: [Your Name]\nWard / Village / Address: [Your Location]\nPhone / Email: [Optional Contact]`;
+    document.getElementById('lnkRti').href = 'rti-letter.html?topic=' + encodeURIComponent(r.label) + '&issue=' + encodeURIComponent(text.slice(0, 260));
+    document.getElementById('vrResult').hidden = false;
+    document.getElementById('vrStatus').textContent = 'Classified locally.';
+  }
+  document.getElementById('btnClassify').addEventListener('click', classify);
+  document.getElementById('btnCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('outDraft').value); document.getElementById('vrStatus').textContent = 'Draft copied to clipboard.'; }
+    catch { document.getElementById('outDraft').select(); document.getElementById('vrStatus').textContent = 'Select and copy the draft box manually.'; }
+  });
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const micBtn = document.getElementById('btnMic'); let rec = null;
+  if (!SpeechRec) { micBtn.disabled = true; document.getElementById('vrStatus').textContent = 'Browser lacks Web Speech API — please type your issue above.'; }
+  else {
+    micBtn.addEventListener('click', () => {
+      if (micBtn.getAttribute('data-listening') === 'true' && rec) { rec.stop(); return; }
+      rec = new SpeechRec(); rec.lang = activeLang; rec.interimResults = false; rec.maxAlternatives = 1;
+      micBtn.setAttribute('data-listening', 'true'); micBtn.textContent = 'Listening… (Tap to Stop)';
+      document.getElementById('vrStatus').textContent = `Listening in ${activeLang}…`;
+      rec.onresult = (ev) => { const tr = ev.results?.[0]?.[0]?.transcript || ''; const box = document.getElementById('vrInput'); box.value = box.value ? (box.value + ' ' + tr) : tr; classify(); };
+      rec.onerror = (ev) => { document.getElementById('vrStatus').textContent = 'Voice input unavailable (' + ev.error + '). Please type your issue.'; };
+      rec.onend = () => { micBtn.setAttribute('data-listening', 'false'); micBtn.textContent = 'Speak Now'; };
+      rec.start();
+    });
+  }
+})();
+</script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>District Contract &amp; Court-Delay View — Parishkar</title>
+<meta name="description" content="Plain-language guides for Consumer Helpline / e-Daakhil, Lok Adalat, MSME Samadhaan / ODR, and e-Courts plus a local Case Delay Counter.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kasa.css">
+<style>
+  .cd-wrap{max-width:1020px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;}
+  .cd-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pk-accent);margin-bottom:.5rem;}
+  .cd-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--pk-text);}
+  .cd-sub{margin:.85rem 0 1.4rem;max-width:760px;line-height:1.65;color:var(--text-md);font-size:.98rem;}
+  .cd-guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.95rem;margin-bottom:1.25rem;}
+  .cd-guide{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:14px;padding:1.15rem 1.2rem;display:flex;flex-direction:column;gap:.45rem;}
+  .cd-guide h2{font-family:var(--serif);font-size:1.12rem;margin:0;color:var(--pk-text);}
+  .cd-guide p{font-size:.88rem;line-height:1.55;color:var(--text-md);margin:0;flex:1;}
+  .cd-guide a{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--pk-accent);text-decoration:none;margin-top:.25rem;}
+  .cd-card{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.35rem 1.45rem;margin-bottom:1.15rem;}
+  .cd-card h2{font-family:var(--serif);font-size:1.25rem;margin:0 0 .55rem;color:var(--pk-text);}
+  .cd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem;margin-top:.7rem;}
+  .cd-field label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-lo);margin-bottom:.3rem;}
+  .cd-input,.cd-select{font:inherit;font-size:.9rem;padding:.5rem .65rem;border-radius:8px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,#fff);color:var(--pk-text);width:100%;box-sizing:border-box;}
+  .cd-toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.9rem 0 .2rem;}
+  .cd-btn{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.5rem .85rem;border-radius:8px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,#fff);color:var(--pk-text);cursor:pointer;}
+  .cd-btn:hover{border-color:var(--pk-accent);color:var(--pk-accent);}
+  .cd-btn-primary{background:#DC2626;border-color:#DC2626;color:#fff;}
+  .cd-btn-primary:hover{background:#B91C1C;border-color:#B91C1C;color:#fff;}
+  .cd-table-wrap{overflow-x:auto;}
+  .cd-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:680px;}
+  .cd-table th,.cd-table td{padding:.6rem;text-align:left;border-bottom:1px solid var(--pk-border,var(--border));vertical-align:top;}
+  .cd-table th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-lo);}
+  .cd-footer{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1rem 1.25rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .cd-footer a{color:var(--pk-accent);text-decoration:none;}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="subpages-clean.css">
+<link rel="canonical" href="https://archiboltmusk.github.io/parishkar/court-delay.html">
+<meta property="og:image" content="https://archiboltmusk.github.io/parishkar/og-bengal.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "District Contract &amp; Court-Delay View \u2014 Parishkar", "url": "https://archiboltmusk.github.io/parishkar/court-delay.html", "description": "Plain-language guides for Consumer Helpline / e-Daakhil, Lok Adalat, MSME Samadhaan / ODR, and e-Courts plus a local Case Delay Counter.", "isPartOf": {"@type": "WebSite", "name": "Parishkar", "url": "https://archiboltmusk.github.io/parishkar/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Parishkar", "item": "https://archiboltmusk.github.io/parishkar/"}, {"@type": "ListItem", "position": 2, "name": "District Contract &amp; Court-Delay View", "item": "https://archiboltmusk.github.io/parishkar/court-delay.html"}]}}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="District Contract &amp; Court-Delay View — Parishkar">
+<meta property="og:description" content="Plain-language guides for Consumer Helpline / e-Daakhil, Lok Adalat, MSME Samadhaan / ODR, and e-Courts plus a local Case Delay Counter.">
+<meta property="og:url" content="https://archiboltmusk.github.io/parishkar/court-delay.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="District Contract &amp; Court-Delay View — Parishkar">
+<meta name="twitter:description" content="Plain-language guides for Consumer Helpline / e-Daakhil, Lok Adalat, MSME Samadhaan / ODR, and e-Courts plus a local Case Delay Counter.">
+</head>
+<body>
+
+<nav class="k-nav">
+  <a href="index.html" class="k-nav-logo k-wordmark" aria-label="Parishkar home"><img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24"><span class="k-wordmark-first">Parishkar</span></a>
+  <div class="k-nav-links">
+    <a href="index.html">Home</a>
+    <a href="courts.html">Courts</a>
+    <a href="rti-letter.html">RTI Letter</a>
+    <a href="offices.html">Offices</a>
+  </div>
+  <div class="k-nav-right">
+    <a href="kasa.html#report" class="k-nav-cta">Report →</a>
+  </div>
+</nav>
+
+<main class="cd-wrap">
+  <div class="cd-kicker">Contract Enforcement • Faster Dispute Forums • Local Adjournment Log</div>
+  <h1 class="cd-title">District Contract &amp; Court-Delay View</h1>
+  <div class="legal-callout nk-inshort" style="margin:1rem 0 1.4rem;">
+    <div class="nk-inshort-label">In short</div>
+    <p>General process guide only — not legal advice. Use official portals below for faster resolution of consumer, small-business, or settlement disputes, and log adjournments privately in your browser.</p>
+  </div>
+  <p class="cd-sub">Long civil delays hurt families and small firms most. Pair this operational tracker with our judiciary accountability overview on <a href="courts.html">Courts</a>.</p>
+  <section class="cd-guides" aria-label="Official dispute resolution pathways">
+    <article class="cd-guide"><h2>Consumer Forum (e-Daakhil / NCH)</h2><p>Online consumer grievance redressal (call 1915 / 1800-11-4000) and pan-India e-Daakhil / e-Jagriti filing for defective goods or service deficiency.</p><a href="https://consumerhelpline.gov.in/" target="_blank" rel="noopener">National Consumer Helpline →</a></article>
+    <article class="cd-guide"><h2>Lok Adalat (NALSA)</h2><p>Compromise and settlement forum run by Legal Services Authorities (toll-free 15100) for pending or pre-litigation compoundable disputes.</p><a href="https://nalsa.gov.in/lok-adalats/" target="_blank" rel="noopener">NALSA Lok Adalats →</a></article>
+    <article class="cd-guide"><h2>MSME Samadhaan / ODR</h2><p>Statutory delayed-payment mechanism for Udyam-registered micro and small enterprises under Sections 15–24 of the MSMED Act, 2006.</p><a href="https://odr.msme.gov.in/" target="_blank" rel="noopener">Open MSME ODR Portal →</a></article>
+    <article class="cd-guide"><h2>e-Courts Case Status</h2><p>Official CNR, filing-number, party-name, and advocate lookup for District and Taluka court daily orders and next hearing dates.</p><a href="https://services.ecourts.gov.in/ecourtindia_v6/casestatus/" target="_blank" rel="noopener">Check e-Courts →</a></article>
+  </section>
+  <section class="cd-card">
+    <h2>Local Case Delay &amp; Adjournment Counter</h2>
+    <p style="font-size:.9rem;color:var(--text-md);">Stored strictly in your browser (<code>localStorage</code>). Track days elapsed since filing and count adjournments cleanly before meeting counsel or legal aid.</p>
+    <form id="cdForm">
+      <div class="cd-grid">
+        <div class="cd-field"><label for="cdLabel">Short Label / Case Type *</label><input id="cdLabel" class="cd-input" required placeholder="e.g. MSME invoice dispute"></div>
+        <div class="cd-field"><label for="cdForum">Forum *</label><select id="cdForum" class="cd-select"><option>District Civil Court</option><option>Consumer Commission (e-Daakhil)</option><option>Lok Adalat</option><option>MSME Facilitation Council</option><option>Other Tribunal</option></select></div>
+        <div class="cd-field"><label for="cdFiled">Filing Date *</label><input id="cdFiled" class="cd-input" type="date" required></div>
+        <div class="cd-field"><label for="cdNext">Next Hearing Date</label><input id="cdNext" class="cd-input" type="date"></div>
+        <div class="cd-field"><label for="cdAdj">Adjournments So Far</label><input id="cdAdj" class="cd-input" type="number" min="0" value="0"></div>
+      </div>
+      <div class="cd-toolbar"><button type="submit" class="cd-btn cd-btn-primary">Add Case Locally</button><span id="cdMsg" role="status" aria-live="polite" style="font-size:.86rem;color:var(--text-lo);"></span></div>
+    </form>
+  </section>
+  <section class="cd-card">
+    <h2>Tracked Cases (<span id="cdCount">0</span>)</h2>
+    <div class="cd-toolbar" style="margin-top:.3rem;margin-bottom:.8rem;">
+      <button type="button" class="cd-btn" id="btnCdCsv">Export CSV</button>
+      <button type="button" class="cd-btn" id="btnCdClear">Clear Local Cases</button>
+    </div>
+    <div class="cd-table-wrap"><table class="cd-table"><thead><tr><th>Case</th><th>Forum</th><th>Filed</th><th>Days Elapsed</th><th>Adjournments</th><th>Next Hearing</th><th>Action</th></tr></thead><tbody id="cdTbody"></tbody></table></div>
+    <p id="cdEmpty" style="margin-top:.8rem;color:var(--text-lo);">◷ No cases tracked locally yet. Add a case above to calculate elapsed days and log adjournments.</p>
+  </section>
+  <div class="cd-footer">
+    <a href="courts.html">Courts Overview</a><a href="voice-rights.html">Voice &amp; Rights Flow</a><a href="rti-letter.html">RTI Letter Generator</a><a href="district-kit.html">District Pack Kit</a>
+  </div>
+</main>
+
+<script>
+(() => {
+  const KEY = 'parishkar_court_delays_v1';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+  const save = (rows) => localStorage.setItem(KEY, JSON.stringify(rows));
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const daysSince = (iso) => { if (!iso) return '—'; const d = Math.floor((Date.now() - new Date(iso + 'T00:00:00').getTime()) / 86400000); return d >= 0 ? d + ' d' : '0 d'; };
+  function render() {
+    const rows = load(); document.getElementById('cdCount').textContent = rows.length;
+    const tb = document.getElementById('cdTbody'), em = document.getElementById('cdEmpty');
+    if (!rows.length) { tb.innerHTML = ''; em.style.display = 'block'; return; }
+    em.style.display = 'none';
+    tb.innerHTML = rows.map((r, i) => `<tr><td><strong>${esc(r.label)}</strong></td><td>${esc(r.forum)}</td><td><code>${esc(r.filed)}</code></td><td>${daysSince(r.filed)}</td><td><strong>${Number(r.adj || 0)}</strong> <button type="button" class="cd-btn" style="padding:.15rem .45rem;margin-left:.3rem;" data-inc="${i}">+1</button></td><td><code>${esc(r.next || '—')}</code></td><td><button type="button" class="cd-btn" style="padding:.25rem .5rem;" data-del="${i}">Remove</button></td></tr>`).join('');
+  }
+  document.getElementById('cdForm').addEventListener('submit', (e) => {
+    e.preventDefault(); const rows = load();
+    rows.unshift({ label: document.getElementById('cdLabel').value.trim(), forum: document.getElementById('cdForum').value, filed: document.getElementById('cdFiled').value, next: document.getElementById('cdNext').value, adj: Number(document.getElementById('cdAdj').value || 0) });
+    save(rows); e.target.reset(); document.getElementById('cdMsg').textContent = 'Case saved locally.'; render();
+  });
+  document.getElementById('cdTbody').addEventListener('click', (e) => {
+    const rows = load(); const inc = e.target.getAttribute('data-inc'), del = e.target.getAttribute('data-del');
+    if (inc !== null) { rows[Number(inc)].adj = Number(rows[Number(inc)].adj || 0) + 1; save(rows); render(); }
+    else if (del !== null) { rows.splice(Number(del), 1); save(rows); render(); }
+  });
+  document.getElementById('btnCdCsv').addEventListener('click', () => {
+    const cols = ['label','forum','filed','daysElapsed','adj','next'];
+    const cell = (v) => '"' + String(v ?? '').replace(/"/g,'""') + '"';
+    const lines = [cols.join(',')].concat(load().map(r => [r.label, r.forum, r.filed, daysSince(r.filed), r.adj, r.next].map(cell).join(',')));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'})); a.download = 'parishkar-court-delay-log.csv'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  });
+  document.getElementById('btnCdClear').addEventListener('click', () => { if (!confirm('Remove all locally tracked cases?')) return; localStorage.removeItem(KEY); render(); });
+  render();
+})();
+</script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>

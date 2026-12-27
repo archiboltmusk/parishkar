@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ward-Level Execution Scorecards — Parishkar</title>
+<meta name="description" content="Sortable ward-level civic execution scorecard schema with zero fabricated metrics and local CSV/JSON audit import/export.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kasa.css">
+<style>
+  .ws-wrap{max-width:1080px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;}
+  .ws-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pk-accent);margin-bottom:.5rem;}
+  .ws-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3.1rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--pk-text);}
+  .ws-sub{margin:.85rem 0 1.4rem;max-width:760px;line-height:1.65;color:var(--text-md);font-size:.98rem;}
+  .ws-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin:1.25rem 0 1.4rem;}
+  .ws-stat{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:14px;padding:1rem 1.1rem;}
+  .ws-stat-lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-lo);}
+  .ws-stat-val{font-family:var(--serif);font-size:1.55rem;font-weight:800;color:var(--pk-text);margin-top:.2rem;}
+  .ws-card{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.35rem 1.45rem;margin-bottom:1.15rem;}
+  .ws-card h2{font-family:var(--serif);font-size:1.25rem;margin:0 0 .55rem;color:var(--pk-text);}
+  .ws-card p,.ws-card li{font-size:.92rem;line-height:1.6;color:var(--text-md);}
+  .ws-toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0 1rem;}
+  .ws-btn{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.5rem .85rem;border-radius:8px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,#fff);color:var(--pk-text);cursor:pointer;}
+  .ws-btn:hover{border-color:var(--pk-accent);color:var(--pk-accent);}
+  .ws-btn-primary{background:#DC2626;border-color:#DC2626;color:#fff;}
+  .ws-btn-primary:hover{background:#B91C1C;border-color:#B91C1C;color:#fff;}
+  .ws-input{font:inherit;font-size:.9rem;padding:.5rem .65rem;border-radius:8px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,#fff);color:var(--pk-text);width:100%;box-sizing:border-box;}
+  .ws-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem;margin-top:.75rem;}
+  .ws-field label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-lo);margin-bottom:.3rem;}
+  .ws-table-wrap{overflow-x:auto;}
+  .ws-table{width:100%;border-collapse:collapse;font-size:.87rem;min-width:740px;}
+  .ws-table th,.ws-table td{padding:.65rem;text-align:left;border-bottom:1px solid var(--pk-border,var(--border));vertical-align:top;}
+  .ws-table th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-lo);cursor:pointer;user-select:none;white-space:nowrap;}
+  .ws-table th:hover{color:var(--pk-accent);}
+  .ws-empty{padding:1.25rem;border:1px dashed var(--pk-border,var(--border));border-radius:12px;text-align:center;color:var(--text-md);font-size:.92rem;}
+  .ws-badge{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;padding:.18rem .5rem;border-radius:999px;background:rgba(180,83,9,.12);color:#B45309;}
+  .ws-badge-ok{background:rgba(21,128,61,.12);color:#15803D;}
+  .ws-badge-bad{background:rgba(185,28,28,.12);color:#B91C1C;}
+  :root[data-theme="dark"] .ws-badge-ok{background:rgba(74,222,128,.16);color:#4ADE80;}
+  :root[data-theme="dark"] .ws-badge{background:rgba(251,191,36,.16);color:#FBBF24;}
+  :root[data-theme="dark"] .ws-badge-bad{background:rgba(248,113,113,.16);color:#F87171;}
+  .ws-footer{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1rem 1.25rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .ws-footer a{color:var(--pk-accent);text-decoration:none;}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="subpages-clean.css">
+<link rel="canonical" href="https://archiboltmusk.github.io/parishkar/ward-scorecard.html">
+<meta property="og:image" content="https://archiboltmusk.github.io/parishkar/og-bengal.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Ward-Level Execution Scorecards \u2014 Parishkar", "url": "https://archiboltmusk.github.io/parishkar/ward-scorecard.html", "description": "Sortable ward-level civic execution scorecard schema with zero fabricated metrics and local CSV/JSON audit import/export.", "isPartOf": {"@type": "WebSite", "name": "Parishkar", "url": "https://archiboltmusk.github.io/parishkar/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Parishkar", "item": "https://archiboltmusk.github.io/parishkar/"}, {"@type": "ListItem", "position": 2, "name": "Ward-Level Execution Scorecards", "item": "https://archiboltmusk.github.io/parishkar/ward-scorecard.html"}]}}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ward-Level Execution Scorecards — Parishkar">
+<meta property="og:description" content="Sortable ward-level civic execution scorecard schema with zero fabricated metrics and local CSV/JSON audit import/export.">
+<meta property="og:url" content="https://archiboltmusk.github.io/parishkar/ward-scorecard.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ward-Level Execution Scorecards — Parishkar">
+<meta name="twitter:description" content="Sortable ward-level civic execution scorecard schema with zero fabricated metrics and local CSV/JSON audit import/export.">
+</head>
+<body>
+
+<nav class="k-nav">
+  <a href="index.html" class="k-nav-logo k-wordmark" aria-label="Parishkar home"><img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24"><span class="k-wordmark-first">Parishkar</span></a>
+  <div class="k-nav-links">
+    <a href="index.html">Home</a>
+    <a href="ward.html">Wards</a>
+    <a href="municipality.html">Municipality</a>
+    <a href="offices.html">Offices &amp; PIOs</a>
+  </div>
+  <div class="k-nav-right">
+    <a href="kasa.html#report" class="k-nav-cta">Report →</a>
+  </div>
+</nav>
+
+<main class="ws-wrap">
+  <div class="ws-kicker">Local Execution • Zero Fabricated Metrics • Stored in Your Browser</div>
+  <h1 class="ws-title">Ward-Level Execution Scorecards</h1>
+  <div class="legal-callout nk-inshort" style="margin:1rem 0 1.4rem;">
+    <div class="nk-inshort-label">In short</div>
+    <p>Log verified ward execution metrics locally, sort across wards to spot bottlenecks, and export or share CSV/JSON snapshots. No sample numbers are pre-filled as live government data.</p>
+  </div>
+  <p class="ws-sub">National averages hide where delivery actually stalls. This scorecard tracks six core execution indicators per municipal ward: <strong>Ward #</strong>, <strong>SLA Closure %</strong>, <strong>Median Days-to-Fix</strong>, <strong>Repeat-Failure Hotspots</strong>, <strong>Budget Utilized %</strong>, and <strong>Last Audited Date</strong>. Cross-check ward boundaries in <a href="ward.html">Wards</a>, budgets in <a href="municipality.html">Municipality</a>, and PIO contacts in <a href="offices.html">Offices &amp; PIOs</a>.</p>
+  <section class="ws-stats" aria-label="Scorecard summary">
+    <div class="ws-stat"><div class="ws-stat-lbl">Wards Logged</div><div class="ws-stat-val" id="statCount">0</div></div>
+    <div class="ws-stat"><div class="ws-stat-lbl">Avg SLA Closure</div><div class="ws-stat-val" id="statSla">—</div></div>
+    <div class="ws-stat"><div class="ws-stat-lbl">Avg Days-to-Fix</div><div class="ws-stat-val" id="statDays">—</div></div>
+    <div class="ws-stat"><div class="ws-stat-lbl">Avg Budget Used</div><div class="ws-stat-val" id="statBudget">—</div></div>
+  </section>
+  <section class="ws-card">
+    <h2>Sortable Ward Execution Table</h2>
+    <div class="ws-toolbar">
+      <input type="search" id="wsFilter" class="ws-input" style="max-width:260px;" placeholder="Filter ward or hotspot..." aria-label="Filter wards">
+      <button type="button" class="ws-btn" id="btnExportCsv">Export CSV</button>
+      <button type="button" class="ws-btn" id="btnExportJson">Export JSON</button>
+      <label class="ws-btn" for="wsImportFile">Import CSV / JSON</label>
+      <input type="file" id="wsImportFile" accept=".json,.csv" hidden>
+      <button type="button" class="ws-btn" id="btnClear">Clear Local Data</button>
+    </div>
+    <div class="ws-table-wrap">
+      <table class="ws-table" id="wsTable">
+        <thead>
+          <tr>
+            <th data-sort="ward" tabindex="0">Ward # ↕</th>
+            <th data-sort="sla" tabindex="0">SLA Closure % ↕</th>
+            <th data-sort="days" tabindex="0">Median Days ↕</th>
+            <th data-sort="hotspot" tabindex="0">Repeat-Failure Hotspot ↕</th>
+            <th data-sort="budget" tabindex="0">Budget Utilized % ↕</th>
+            <th data-sort="audited" tabindex="0">Last Audited ↕</th>
+            <th>Source / Action</th>
+          </tr>
+        </thead>
+        <tbody id="wsTbody"></tbody>
+      </table>
+    </div>
+    <div class="ws-empty" id="wsEmpty"><strong>◷ Awaiting verified data.</strong> No ward audits are stored in this browser yet. Add your first verified RTI/citizen entry below, or import a CSV/JSON file compiled from municipal disclosures.</div>
+  </section>
+  <section class="ws-card">
+    <h2>Log a Verified Ward Audit Entry</h2>
+    <p>Every field stays locally in your browser (<code>localStorage</code>). Leave optional fields blank rather than estimating.</p>
+    <form id="wsForm">
+      <div class="ws-grid">
+        <div class="ws-field"><label for="fWard">Ward # / Name *</label><input id="fWard" class="ws-input" required placeholder="e.g. Ward 7"></div>
+        <div class="ws-field"><label for="fSla">SLA Closure % (0–100)</label><input id="fSla" class="ws-input" type="number" min="0" max="100" step="0.1" placeholder="e.g. 68"></div>
+        <div class="ws-field"><label for="fDays">Median Days-to-Fix</label><input id="fDays" class="ws-input" type="number" min="0" step="0.5" placeholder="e.g. 6"></div>
+        <div class="ws-field"><label for="fBudget">Budget Utilized % (0–100)</label><input id="fBudget" class="ws-input" type="number" min="0" max="100" step="0.1" placeholder="e.g. 54"></div>
+        <div class="ws-field"><label for="fAudited">Last Audited Date *</label><input id="fAudited" class="ws-input" type="date" required></div>
+        <div class="ws-field"><label for="fSource">Source Reference (RTI / Audit URL)</label><input id="fSource" class="ws-input" placeholder="e.g. RTI memo no. or portal link"></div>
+      </div>
+      <div class="ws-field" style="margin-top:.8rem;"><label for="fHotspot">Repeat-Failure Hotspots</label><input id="fHotspot" class="ws-input" placeholder="e.g. Blocked culvert near Station Road, 3 recurring streetlights"></div>
+      <div class="ws-toolbar" style="margin-top:1rem;margin-bottom:0;">
+        <button type="submit" class="ws-btn ws-btn-primary">Save Ward Entry Locally</button>
+        <span id="wsMsg" role="status" aria-live="polite" style="font-size:.86rem;color:var(--text-lo);"></span>
+      </div>
+    </form>
+  </section>
+  <div class="ws-footer">
+    <a href="ward.html">Wards</a><a href="municipality.html">Municipality</a><a href="offices.html">Offices &amp; PIOs</a><a href="voice-rights.html">Voice &amp; Rights Flow</a><a href="human-capital-audit.html">Human Capital Audit</a><a href="rti-letter.html">RTI Letter Generator</a>
+  </div>
+</main>
+
+<script>
+(() => {
+  const KEY = 'parishkar_ward_scorecards_v1';
+  let sortCol = 'ward', sortAsc = true;
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+  const save = (rows) => localStorage.setItem(KEY, JSON.stringify(rows));
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const badgeForSla = (v) => {
+    if (v === '' || v == null || isNaN(v)) return '<span class="ws-badge">◷ Unverified</span>';
+    const n = Number(v);
+    if (n >= 80) return `<span class="ws-badge ws-badge-ok">✓ ${n}%</span>`;
+    if (n >= 50) return `<span class="ws-badge">◷ ${n}%</span>`;
+    return `<span class="ws-badge ws-badge-bad">▲ ${n}%</span>`;
+  };
+  function avg(rows, field) {
+    const nums = rows.map(r => r[field]).filter(v => v !== '' && v != null && !isNaN(v)).map(Number);
+    return nums.length ? (nums.reduce((a,b) => a + b, 0) / nums.length).toFixed(1) : '—';
+  }
+  function render() {
+    const q = (document.getElementById('wsFilter').value || '').toLowerCase().trim();
+    const rows = load();
+    document.getElementById('statCount').textContent = rows.length;
+    const slaAvg = avg(rows, 'sla'), daysAvg = avg(rows, 'days'), budAvg = avg(rows, 'budget');
+    document.getElementById('statSla').textContent = slaAvg === '—' ? '—' : slaAvg + '%';
+    document.getElementById('statDays').textContent = daysAvg === '—' ? '—' : daysAvg + 'd';
+    document.getElementById('statBudget').textContent = budAvg === '—' ? '—' : budAvg + '%';
+    const filtered = rows.map((r, i) => ({...r, _i: i})).filter(r => !q || `${r.ward} ${r.hotspot} ${r.source}`.toLowerCase().includes(q));
+    filtered.sort((a, b) => {
+      let va = a[sortCol], vb = b[sortCol];
+      if (['sla','days','budget'].includes(sortCol)) {
+        va = va === '' || va == null ? -1 : Number(va); vb = vb === '' || vb == null ? -1 : Number(vb);
+        return sortAsc ? va - vb : vb - va;
+      }
+      va = String(va || '').toLowerCase(); vb = String(vb || '').toLowerCase();
+      return sortAsc ? va.localeCompare(vb, undefined, {numeric:true}) : vb.localeCompare(va, undefined, {numeric:true});
+    });
+    const tbody = document.getElementById('wsTbody'), empty = document.getElementById('wsEmpty');
+    if (!filtered.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+    tbody.innerHTML = filtered.map(r => `<tr>
+      <td><strong>${esc(r.ward)}</strong></td>
+      <td>${badgeForSla(r.sla)}</td>
+      <td>${r.days !== '' && r.days != null ? esc(r.days) + ' d' : '—'}</td>
+      <td>${esc(r.hotspot || '—')}</td>
+      <td>${r.budget !== '' && r.budget != null ? esc(r.budget) + '%' : '—'}</td>
+      <td><code>${esc(r.audited || '—')}</code></td>
+      <td>${r.source ? esc(r.source) + '<br>' : ''}<button type="button" class="ws-btn" style="margin-top:.25rem;padding:.25rem .5rem;" data-del="${r._i}">Remove</button></td>
+    </tr>`).join('');
+  }
+  document.getElementById('wsTbody').addEventListener('click', (e) => {
+    const idx = e.target.getAttribute('data-del'); if (idx === null) return;
+    const rows = load(); rows.splice(Number(idx), 1); save(rows); render();
+  });
+  document.querySelectorAll('#wsTable th[data-sort]').forEach(th => {
+    const toggle = () => { const col = th.getAttribute('data-sort'); if (sortCol === col) sortAsc = !sortAsc; else { sortCol = col; sortAsc = true; } render(); };
+    th.addEventListener('click', toggle);
+    th.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+  document.getElementById('wsFilter').addEventListener('input', render);
+  document.getElementById('wsForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const rows = load();
+    rows.push({ ward: document.getElementById('fWard').value.trim(), sla: document.getElementById('fSla').value.trim(), days: document.getElementById('fDays').value.trim(), budget: document.getElementById('fBudget').value.trim(), hotspot: document.getElementById('fHotspot').value.trim(), audited: document.getElementById('fAudited').value.trim(), source: document.getElementById('fSource').value.trim() });
+    save(rows); e.target.reset();
+    document.getElementById('fAudited').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('wsMsg').textContent = 'Saved locally in your browser.';
+    render();
+  });
+  function download(name, text, mime) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type: mime})); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+  document.getElementById('btnExportJson').addEventListener('click', () => download('parishkar-ward-scorecards.json', JSON.stringify(load(), null, 2), 'application/json'));
+  document.getElementById('btnExportCsv').addEventListener('click', () => {
+    const cols = ['ward','sla','days','hotspot','budget','audited','source'];
+    const cell = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    download('parishkar-ward-scorecards.csv', [cols.join(',')].concat(load().map(r => cols.map(c => cell(r[c])).join(','))).join('\n'), 'text/csv');
+  });
+  document.getElementById('wsImportFile').addEventListener('change', (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const raw = String(reader.result || '').trim();
+        let incoming = [];
+        if (f.name.endsWith('.json') || raw.startsWith('[')) {
+          incoming = JSON.parse(raw); if (!Array.isArray(incoming)) throw new Error('JSON must be an array');
+        } else {
+          const lines = raw.split(/\r?\n/).filter(Boolean);
+          const parseLine = (l) => (l.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || []).map(x => x.replace(/^"|"$/g,'').replace(/""/g,'"'));
+          const hdr = parseLine(lines[0]).map(h => h.toLowerCase());
+          incoming = lines.slice(1).map(l => { const vals = parseLine(l); const o = {}; ['ward','sla','days','hotspot','budget','audited','source'].forEach(k => { const i = hdr.indexOf(k); o[k] = i >= 0 ? (vals[i] || '') : ''; }); return o; }).filter(r => r.ward);
+        }
+        save(load().concat(incoming)); document.getElementById('wsMsg').textContent = `Imported ${incoming.length} record(s).`; render();
+      } catch (err) { document.getElementById('wsMsg').textContent = 'Import failed: ' + err.message; }
+      e.target.value = '';
+    };
+    reader.readAsText(f);
+  });
+  document.getElementById('btnClear').addEventListener('click', () => { if (!confirm('Remove all locally saved ward scorecard entries from this browser?')) return; localStorage.removeItem(KEY); render(); });
+  document.getElementById('fAudited').value = new Date().toISOString().slice(0, 10);
+  render();
+})();
+</script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>

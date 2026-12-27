@@ -18,7 +18,7 @@
       offline: 'Offline — showing cached page',
       hub_accountability: 'Accountability', hub_stats: 'Data & Stats', hub_action: 'Track & Escalate',
       hub_community: 'Community', hub_layers: 'Civic Layers', hub_admin: 'Operations', hub_about: 'About',
-      t_wards: 'Wards', t_municipality: 'Municipality', t_mp: 'MP & MLA', t_offices: 'Offices',
+      t_wards: 'Wards', t_ward_scorecard: 'Ward Scorecards', t_voice_rights: 'Voice & Rights', t_human_capital: 'Human Capital', t_court_delay: 'Court Delays', t_district_kit: 'District Kit', t_municipality: 'Municipality', t_mp: 'MP & MLA', t_offices: 'Offices',
       t_promises: 'Promises', t_sector_audit: 'Sector Radar', t_reforms: 'Reforms', t_courts: 'Judiciary', t_works: 'Public Works', t_money: 'Tax & Spending', t_mlalad: 'MLA / MP Funds', t_rtivault: 'RTI Vault', t_demands12: 'Demands & Queue', t_events: 'Events', t_jago: 'Jago', t_pdigest: 'Purulia Digest',
       t_overview: 'Overview', t_districts: 'Districts', t_cities: 'Cities', t_profile: 'District Profile', t_record: 'Public Record', t_opendata: 'Open Data',
       t_case: 'Track Case', t_escalate: 'Escalate', t_rtiletter: 'Draft RTI', t_rti: 'RTI Tracker', t_helplines: 'Helplines', t_scams: 'Scams in India', t_radar: 'Audit Radar', t_friction: 'Friction Map', t_healthcheck: 'Clinic Check', t_degreeguide: 'Degree Guide',
@@ -39,7 +39,7 @@
       offline: 'অফলাইন — সংরক্ষিত পাতা দেখাচ্ছে',
       hub_accountability: 'জবাবদিহি', hub_stats: 'তথ্য ও পরিসংখ্যান', hub_action: 'ট্র্যাক ও পদক্ষেপ',
       hub_community: 'সমাজ ও দল', hub_layers: 'নাগরিক পরিষেবা', hub_admin: 'পরিচালনা', hub_about: 'পরিচিতি',
-      t_wards: 'ওয়ার্ড', t_municipality: 'পৌরসভা', t_mp: 'সাংসদ ও বিধায়ক', t_offices: 'দপ্তর',
+      t_wards: 'ওয়ার্ড', t_ward_scorecard: 'ওয়ার্ড স্কোরকার্ড', t_voice_rights: 'ভয়েস ও অধিকার', t_human_capital: 'স্কুল ও নিরাপত্তা', t_court_delay: 'মামলার বিলম্ব', t_district_kit: 'জেলা প্যাক কিট', t_municipality: 'পৌরসভা', t_mp: 'সাংসদ ও বিধায়ক', t_offices: 'দপ্তর',
       t_promises: 'প্রতিশ্রুতি', t_sector_audit: 'খাতভিত্তিক জবাবদিহি', t_reforms: 'সংস্কার', t_courts: 'বিচারব্যবস্থা', t_works: 'সরকারি কাজ', t_money: 'কর ও ব্যয়', t_mlalad: 'বিধায়ক/সাংসদ তহবিল', t_rtivault: 'RTI ভল্ট', t_demands12: 'দাবি ও তালিকা', t_events: 'অনুষ্ঠান', t_jago: 'জাগো', t_pdigest: 'পুরুলিয়া ডাইজেস্ট',
       t_overview: 'সারসংক্ষেপ', t_districts: 'জেলা তুলনা', t_cities: 'শহরসমূহ', t_profile: 'জেলা তথ্য', t_record: 'সরকারি নথি', t_opendata: 'ওপেন ডেটা',
       t_case: 'কেস ট্র্যাক', t_escalate: 'ঊর্ধ্বতন অভিযোগ', t_rtiletter: 'RTI চিঠি', t_rti: 'RTI ট্র্যাকার', t_helplines: 'হেল্পলাইন', t_scams: 'ভারতের প্রতারণা', t_radar: 'অডিট রাডার', t_friction: 'ঘর্ষণ মানচিত্র', t_healthcheck: 'ক্লিনিক যাচাই', t_degreeguide: 'ডিগ্রি নির্দেশিকা',
@@ -60,7 +60,7 @@
       offline: 'ऑफ़लाइन — सहेजा गया पेज दिख रहा है',
       hub_accountability: 'जवाबदेही', hub_stats: 'डेटा और आंकड़े', hub_action: 'ट्रैक और कार्रवाई',
       hub_community: 'समुदाय', hub_layers: 'नागरिक सेवाएं', hub_admin: 'संचालन', hub_about: 'परिचय',
-      t_wards: 'वार्ड', t_municipality: 'नगरपालिका', t_mp: 'सांसद और विधायक', t_offices: 'कार्यालय',
+      t_wards: 'वार्ड', t_ward_scorecard: 'वार्ड स्कोरकार्ड', t_voice_rights: 'आवाज़ और अधिकार', t_human_capital: 'मानव पूंजी ऑडिट', t_court_delay: 'कोर्ट देरी ट्रैकर', t_district_kit: 'ज़िला पैक किट', t_municipality: 'नगरपालिका', t_mp: 'सांसद और विधायक', t_offices: 'कार्यालय',
       t_promises: 'वादे', t_sector_audit: 'सेक्टर जवाबदेही', t_reforms: 'सुधार', t_courts: 'न्यायपालिका', t_works: 'सरकारी काम', t_money: 'कर और खर्च', t_mlalad: 'विधायक/सांसद निधि', t_rtivault: 'RTI वॉल्ट', t_demands12: 'मांगें और कतार', t_events: 'कार्यक्रम', t_jago: 'जागो', t_pdigest: 'पुरुलिया डाइजेस्ट',
       t_overview: 'सारांश', t_districts: 'ज़िले', t_cities: 'शहर', t_profile: 'ज़िला प्रोफ़ाइल', t_record: 'सार्वजनिक रिकॉर्ड', t_opendata: 'ओपन डेटा',
       t_case: 'केस ट्रैक', t_escalate: 'उच्च शिकायत', t_rtiletter: 'RTI पत्र', t_rti: 'RTI ट्रैकर', t_helplines: 'हेल्पलाइन', t_scams: 'भारत के घोटाले', t_radar: 'ऑडिट राडार', t_friction: 'घर्षण मानचित्र', t_healthcheck: 'क्लिनिक जाँच', t_degreeguide: 'डिग्री गाइड',
@@ -104,6 +104,7 @@
       k: 'hub_accountability',
       tabs: [
         { href: 'ward.html', k: 't_wards' },
+        { href: 'ward-scorecard.html', k: 't_ward_scorecard' },
         { href: 'municipality.html', k: 't_municipality' },
         { href: 'mp.html', k: 't_mp' },
         { href: 'offices.html', k: 't_offices' },
@@ -111,6 +112,7 @@
         { href: 'accountability.html', k: 't_sector_audit' },
         { href: 'reforms.html', k: 't_reforms' },
         { href: 'courts.html', k: 't_courts' },
+        { href: 'court-delay.html', k: 't_court_delay' },
         { href: 'works.html', k: 't_works' },
         { href: 'money.html', k: 't_money' },
         { href: 'mlalad.html', k: 't_mlalad' }
@@ -133,6 +135,7 @@
         { href: 'case.html', k: 't_case' },
         { href: 'escalate.html', k: 't_escalate' },
         { href: 'rti-letter.html', k: 't_rtiletter' },
+        { href: 'voice-rights.html', k: 't_voice_rights' },
         { href: 'rti.html', k: 't_rti' },
         { href: 'rti-vault.html', k: 't_rtivault' },
         { href: 'demands.html', k: 't_demands12' },
@@ -166,6 +169,7 @@
         { href: 'toilets.html', k: 't_toilets' },
         { href: 'waste.html', k: 't_waste' },
         { href: 'schools.html', k: 't_schools' },
+        { href: 'human-capital-audit.html', k: 't_human_capital' },
         { href: 'add-town.html', k: 't_addtown' }
       ]
     },
@@ -183,6 +187,7 @@
         { href: 'solve.html', k: 't_solve' },
         { href: 'twin.html', k: 't_twin' },
         { href: 'blueprint.html', k: 't_blueprint' },
+        { href: 'district-kit.html', k: 't_district_kit' },
         { href: 'how-it-works.html', k: 't_lifecycle' },
         { href: 'methodology.html', k: 't_how' },
         { href: 'faq.html', k: 't_faq' },
@@ -227,6 +232,9 @@
         { href: 'jago.html', k: 't_jago_short', sub: 'Gaps, 20 BDOs, free skills & clubs' },
         { href: 'reforms.html', k: 't_reforms', sub: '9-sector open loophole & reform registry' },
         { href: 'courts.html', k: 't_courts', sub: 'Judiciary bottlenecks, AI audit & fixes' },
+        { href: 'court-delay.html', k: 't_court_delay', sub: 'Dispute portals & adjournment counter' },
+        { href: 'ward-scorecard.html', k: 't_ward_scorecard', sub: 'Sortable ward SLA & budget logger' },
+        { href: 'voice-rights.html', k: 't_voice_rights', sub: 'BN/HI/EN voice router & RTI draft' },
         { href: 'demands.html', k: 't_demands_charter', sub: '12-point printable govt memorandum' },
         { href: 'power-tree.html', k: 't_powertree', sub: '3-step ladder for any civic problem' },
         { href: 'cadre.html', k: 't_cadre', sub: 'Serving officers & place of posting' },
@@ -244,6 +252,7 @@
         { href: 'toilets.html', k: 't_toilets', sub: 'Usability checks & RTI status' },
         { href: 'waste.html', k: 't_waste', sub: 'Where the town’s waste goes' },
         { href: 'schools.html', k: 't_schools', sub: 'Resident-verified school checks' },
+        { href: 'human-capital-audit.html', k: 't_human_capital', sub: 'Schools, Anganwadi & women safety logs' },
         { href: 'scams.html', k: 't_scams', sub: 'BillScan GST verifier & common scams' },
         { href: 'radar.html', k: 't_radar', sub: 'Local audit checks & photo verification' },
         { href: 'friction-map.html', k: 't_friction', sub: 'Log delays & red tape privately' },
@@ -262,6 +271,7 @@
         { href: 'faq.html', k: 't_faq', sub: 'GPS, photos, SLA & appeals' },
         { href: 'accessibility.html', k: 't_accessibility', sub: 'Screen reader, contrast & access help' },
         { href: 'rules.html', k: 't_rules', sub: 'Community rules, Privacy & Terms' },
+        { href: 'district-kit.html', k: 't_district_kit', sub: 'Generate a JSON pack for any district' },
         { href: 'changelog.html', k: 't_changelog', sub: 'Release & feature history' }
       ]
     }

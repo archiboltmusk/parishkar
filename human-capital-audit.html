@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Capital &amp; Women's Safety Audits — Parishkar</title>
+<meta name="description" content="Citizen-verified local audit logger for Schools, Anganwadi Nutrition, and Women's Safety with CSV/JSON export.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kasa.css">
+<style>
+  .hc-wrap{max-width:1040px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;}
+  .hc-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pk-accent);margin-bottom:.5rem;}
+  .hc-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--pk-text);}
+  .hc-sub{margin:.85rem 0 1.4rem;max-width:760px;line-height:1.65;color:var(--text-md);font-size:.98rem;}
+  .hc-tabs{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.15rem;}
+  .hc-tab{font-family:var(--mono);font-size:11.5px;font-weight:700;padding:.55rem .95rem;border-radius:10px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,#fff);color:var(--pk-text);cursor:pointer;}
+  .hc-tab[aria-selected="true"]{background:#DC2626;border-color:#DC2626;color:#fff;}
+  .hc-card{background:var(--pk-surface,rgba(var(--cream-rgb),.02));border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.35rem 1.45rem;margin-bottom:1.15rem;}
+  .hc-card h2{font-family:var(--serif);font-size:1.25rem;margin:0 0 .5rem;color:var(--pk-text);}
+  .hc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;margin-top:.75rem;}
+  .hc-field label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-lo);margin-bottom:.3rem;}
+  .hc-input{font:inherit;font-size:.9rem;padding:.5rem .65rem;border-radius:8px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,#fff);color:var(--pk-text);width:100%;box-sizing:border-box;}
+  .hc-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.55rem;margin-top:.85rem;}
+  .hc-check{display:flex;align-items:center;gap:.5rem;padding:.55rem .7rem;border:1px solid var(--pk-border,var(--border));border-radius:10px;font-size:.9rem;cursor:pointer;}
+  .hc-toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.9rem 0 .2rem;}
+  .hc-btn{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.5rem .85rem;border-radius:8px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface,#fff);color:var(--pk-text);cursor:pointer;}
+  .hc-btn:hover{border-color:var(--pk-accent);color:var(--pk-accent);}
+  .hc-btn-primary{background:#DC2626;border-color:#DC2626;color:#fff;}
+  .hc-btn-primary:hover{background:#B91C1C;border-color:#B91C1C;color:#fff;}
+  .hc-help{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.7rem;}
+  .hc-help-badge{font-family:var(--mono);font-size:11.5px;font-weight:700;padding:.35rem .7rem;border-radius:999px;background:rgba(185,28,28,.1);color:#B91C1C;text-decoration:none;}
+  :root[data-theme="dark"] .hc-help-badge{background:rgba(248,113,113,.16);color:#F87171;}
+  .hc-table-wrap{overflow-x:auto;}
+  .hc-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:680px;}
+  .hc-table th,.hc-table td{padding:.6rem;text-align:left;border-bottom:1px solid var(--pk-border,var(--border));vertical-align:top;}
+  .hc-table th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-lo);}
+  .hc-footer{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1rem 1.25rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .hc-footer a{color:var(--pk-accent);text-decoration:none;}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="subpages-clean.css">
+<link rel="canonical" href="https://archiboltmusk.github.io/parishkar/human-capital-audit.html">
+<meta property="og:image" content="https://archiboltmusk.github.io/parishkar/og-bengal.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Human Capital &amp; Women's Safety Audits \u2014 Parishkar", "url": "https://archiboltmusk.github.io/parishkar/human-capital-audit.html", "description": "Citizen-verified local audit logger for Schools, Anganwadi Nutrition, and Women's Safety with CSV/JSON export.", "isPartOf": {"@type": "WebSite", "name": "Parishkar", "url": "https://archiboltmusk.github.io/parishkar/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Parishkar", "item": "https://archiboltmusk.github.io/parishkar/"}, {"@type": "ListItem", "position": 2, "name": "Human Capital &amp; Women's Safety Audits", "item": "https://archiboltmusk.github.io/parishkar/human-capital-audit.html"}]}}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Human Capital &amp; Women's Safety Audits — Parishkar">
+<meta property="og:description" content="Citizen-verified local audit logger for Schools, Anganwadi Nutrition, and Women's Safety with CSV/JSON export.">
+<meta property="og:url" content="https://archiboltmusk.github.io/parishkar/human-capital-audit.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Human Capital &amp; Women's Safety Audits — Parishkar">
+<meta name="twitter:description" content="Citizen-verified local audit logger for Schools, Anganwadi Nutrition, and Women's Safety with CSV/JSON export.">
+</head>
+<body>
+
+<nav class="k-nav">
+  <a href="index.html" class="k-nav-logo k-wordmark" aria-label="Parishkar home"><img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24"><span class="k-wordmark-first">Parishkar</span></a>
+  <div class="k-nav-links">
+    <a href="index.html">Home</a>
+    <a href="schools.html">Schools</a>
+    <a href="health-check.html">Health</a>
+    <a href="toilets.html">Toilets</a>
+    <a href="helplines.html">Helplines</a>
+  </div>
+  <div class="k-nav-right">
+    <a href="kasa.html#report" class="k-nav-cta">Report →</a>
+  </div>
+</nav>
+
+<main class="hc-wrap">
+  <div class="hc-kicker">Schools • Anganwadi Nutrition • Women's Safety • Local-First</div>
+  <h1 class="hc-title">Human Capital &amp; Women's Safety Audits</h1>
+  <div class="legal-callout nk-inshort" style="margin:1rem 0 1.4rem;">
+    <div class="nk-inshort-label">In short</div>
+    <p>Run quick, factual field checks for schools, Anganwadi centres, and safe-commute spots. Everything saves locally in your browser until you export CSV/JSON.</p>
+  </div>
+  <p class="hc-sub">Long-term prosperity depends on learning, early-childhood nutrition, and whether women can travel safely to study or work. Pair these logs with <a href="schools.html">Schools</a>, <a href="health-check.html">Health Check</a>, <a href="toilets.html">Public Toilets</a>, and <a href="helplines.html">Helplines</a>.</p>
+  <div class="hc-help" aria-label="Safety helplines">
+    <a class="hc-help-badge" href="tel:181">181 — Women Helpline</a>
+    <a class="hc-help-badge" href="tel:1091">1091 — Police Women Helpline</a>
+    <a class="hc-help-badge" href="tel:112">112 — Emergency Response</a>
+  </div>
+  <div class="hc-tabs" role="tablist" aria-label="Audit pillars" style="margin-top:1.15rem;">
+    <button type="button" class="hc-tab" role="tab" data-pillar="school" aria-selected="true">Schools &amp; Learning</button>
+    <button type="button" class="hc-tab" role="tab" data-pillar="anganwadi" aria-selected="false">Anganwadi / Nutrition</button>
+    <button type="button" class="hc-tab" role="tab" data-pillar="safety" aria-selected="false">Women's Safety &amp; Commute</button>
+  </div>
+  <section class="hc-card">
+    <h2 id="hcFormTitle">Log a Schools &amp; Learning Check</h2>
+    <form id="hcForm">
+      <div class="hc-grid">
+        <div class="hc-field"><label for="hcPlace">School / Centre / Spot Name *</label><input id="hcPlace" class="hc-input" required placeholder="e.g. Ward 5 Primary School"></div>
+        <div class="hc-field"><label for="hcWard">Ward / Village / Block *</label><input id="hcWard" class="hc-input" required placeholder="e.g. Purulia Ward 5"></div>
+        <div class="hc-field"><label for="hcDate">Audit Date *</label><input id="hcDate" class="hc-input" type="date" required></div>
+      </div>
+      <div class="hc-checks" id="hcChecks"></div>
+      <div class="hc-field" style="margin-top:.85rem;"><label for="hcNotes">Factual Observation (no unverified names)</label><input id="hcNotes" class="hc-input" placeholder="e.g. Dark 150m stretch between bus stand and lane entrance at 7pm"></div>
+      <div class="hc-toolbar"><button type="submit" class="hc-btn hc-btn-primary">Save Audit Locally</button><span id="hcMsg" role="status" aria-live="polite" style="font-size:.86rem;color:var(--text-lo);"></span></div>
+    </form>
+  </section>
+  <section class="hc-card">
+    <h2>Saved Local Audits (<span id="hcCount">0</span>)</h2>
+    <div class="hc-toolbar" style="margin-top:.4rem;margin-bottom:.85rem;">
+      <button type="button" class="hc-btn" id="btnHcCsv">Export CSV</button>
+      <button type="button" class="hc-btn" id="btnHcJson">Export JSON</button>
+      <button type="button" class="hc-btn" id="btnHcClear">Clear Local Audits</button>
+    </div>
+    <div class="hc-table-wrap"><table class="hc-table"><thead><tr><th>Date</th><th>Pillar</th><th>Location</th><th>Checks Passed</th><th>Notes</th><th>Action</th></tr></thead><tbody id="hcTbody"></tbody></table></div>
+    <p id="hcEmpty" style="margin-top:.8rem;color:var(--text-lo);">◷ No local audits logged yet. Select a pillar above and save your first verified field check.</p>
+  </section>
+  <div class="hc-footer">
+    <a href="schools.html">Schools</a><a href="health-check.html">Health Check</a><a href="toilets.html">Public Toilets</a><a href="helplines.html">Helplines</a><a href="ward-scorecard.html">Ward Scorecards</a><a href="voice-rights.html">Voice &amp; Rights Flow</a>
+  </div>
+</main>
+
+<script>
+(() => {
+  const KEY = 'parishkar_human_capital_audits_v1';
+  const PILLARS = {
+    school: { title: 'Log a Schools & Learning Check', label: 'Schools & Learning', items: ['Teacher present on schedule', 'Safe drinking water available', "Functional girls' toilet (water & lock)", 'Mid-day meal served on time'] },
+    anganwadi: { title: 'Log an Anganwadi / Nutrition Check', label: 'Anganwadi / Nutrition', items: ['Centre open during scheduled hours', 'Take-home ration (THR) regular', 'Working weighing scale available', 'Growth chart updated'] },
+    safety: { title: "Log a Women's Safety & Safe Commute Check", label: "Women's Safety", items: ['Streetlights working after dusk', 'No unsafe dark-spot stretch', 'Safe bus stop / footpath access', 'Helpline signage visible (181 / 1091 / 112)'] }
+  };
+  let pillar = 'school';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+  const save = (rows) => localStorage.setItem(KEY, JSON.stringify(rows));
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function renderChecks() {
+    const cfg = PILLARS[pillar]; document.getElementById('hcFormTitle').textContent = cfg.title;
+    document.getElementById('hcChecks').innerHTML = cfg.items.map((lbl, i) => `<label class="hc-check"><input type="checkbox" name="chk" value="${esc(lbl)}" id="chk_${i}"><span>${esc(lbl)}</span></label>`).join('');
+  }
+  function renderTable() {
+    const rows = load(); document.getElementById('hcCount').textContent = rows.length;
+    const tb = document.getElementById('hcTbody'), em = document.getElementById('hcEmpty');
+    if (!rows.length) { tb.innerHTML = ''; em.style.display = 'block'; return; }
+    em.style.display = 'none';
+    tb.innerHTML = rows.map((r, i) => `<tr><td><code>${esc(r.date)}</code></td><td>${esc(r.pillarLabel)}</td><td><strong>${esc(r.place)}</strong><br><span style="color:var(--text-lo);font-size:.82rem;">${esc(r.ward)}</span></td><td>${r.passed.length}/${r.total} passed<br><span style="color:var(--text-lo);font-size:.8rem;">${esc(r.passed.join(' · ') || 'None checked')}</span></td><td>${esc(r.notes || '—')}</td><td><button type="button" class="hc-btn" style="padding:.25rem .5rem;" data-del="${i}">Remove</button></td></tr>`).join('');
+  }
+  document.querySelectorAll('.hc-tab[data-pillar]').forEach(t => t.addEventListener('click', () => { pillar = t.getAttribute('data-pillar'); document.querySelectorAll('.hc-tab').forEach(x => x.setAttribute('aria-selected', String(x === t))); renderChecks(); }));
+  document.getElementById('hcForm').addEventListener('submit', (e) => {
+    e.preventDefault(); const cfg = PILLARS[pillar];
+    const passed = Array.from(document.querySelectorAll('#hcChecks input:checked')).map(i => i.value);
+    const rows = load(); rows.unshift({ date: document.getElementById('hcDate').value, pillar, pillarLabel: cfg.label, place: document.getElementById('hcPlace').value.trim(), ward: document.getElementById('hcWard').value.trim(), passed, total: cfg.items.length, notes: document.getElementById('hcNotes').value.trim() });
+    save(rows); e.target.reset(); document.getElementById('hcDate').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('hcMsg').textContent = 'Saved locally in your browser.'; renderTable();
+  });
+  document.getElementById('hcTbody').addEventListener('click', (e) => { const i = e.target.getAttribute('data-del'); if (i === null) return; const rows = load(); rows.splice(Number(i), 1); save(rows); renderTable(); });
+  function download(name, text, mime) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type: mime})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1500); }
+  document.getElementById('btnHcJson').addEventListener('click', () => download('parishkar-human-capital-audits.json', JSON.stringify(load(), null, 2), 'application/json'));
+  document.getElementById('btnHcCsv').addEventListener('click', () => {
+    const cols = ['date','pillarLabel','place','ward','passedCount','total','passed','notes'];
+    const cell = (v) => '"' + String(v ?? '').replace(/"/g,'""') + '"';
+    download('parishkar-human-capital-audits.csv', [cols.join(',')].concat(load().map(r => [r.date, r.pillarLabel, r.place, r.ward, r.passed.length, r.total, r.passed.join('; '), r.notes].map(cell).join(','))).join('\n'), 'text/csv');
+  });
+  document.getElementById('btnHcClear').addEventListener('click', () => { if (!confirm('Remove all locally saved human capital audits?')) return; localStorage.removeItem(KEY); renderTable(); });
+  document.getElementById('hcDate').value = new Date().toISOString().slice(0, 10); renderChecks(); renderTable();
+})();
+</script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>
