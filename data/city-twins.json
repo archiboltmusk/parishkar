@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0.0",
+  "updated": "2026-12-27",
+  "licence": "CC BY 4.0",
+  "cities": [
+    {
+      "id": "kalyani",
+      "name": { "en": "Kalyani", "bn": "কল্যাণী", "hi": "कल्याणी" },
+      "subtitle": {
+        "en": "East India's Bio-AI, Genomics & MedTech Corridor (Nadia–Hooghly Twin Bank)",
+        "bn": "পূর্ব ভারতের বায়ো-AI, জিনোমিক্স ও মেডটেক করিডোর (নদিয়া–হুগলি)",
+        "hi": "पूर्वी भारत का बायो-AI, जीनोमिक्स और मेडटेक कॉरिडोर (नदिया–हुगली)"
+      },
+      "thesis": "Instead of chasing saturated generic IT services, Kalyani can scale like Hyderabad's Genome Valley by linking its existing science-and-medicine anchors (AIIMS, NIBMG, IISER, IIIT, BCKV) to brownfield industrial plots and a sub-45-minute Kolkata Airport / New Town express corridor.",
+      "anchors": [
+        { "name": "AIIMS Kalyani", "role": "Clinical trials, tertiary care, medical-device validation" },
+        { "name": "NIBMG Kalyani", "role": "National Institute of Biomedical Genomics — genomics & bio-data" },
+        { "name": "IISER Kolkata (Mohanpur)", "role": "Pure science, wet-lab research & deep-tech spinouts" },
+        { "name": "IIIT Kalyani", "role": "AI, computational biology & software engineering talent" },
+        { "name": "BCKV & Univ. of Kalyani", "role": "Agri-biotech, life sciences & regional graduate pipeline" },
+        { "name": "Kalyani Expressway & Ishwar Gupta Setu", "role": "Road/rail spine to Kolkata Airport and Tribeni–Bansberia twin bank" }
+      ],
+      "defaults": {
+        "corridor_label": "Kalyani ↔ Kolkata Airport / New Town (~46 km)",
+        "distanceKm": 46,
+        "baseSpeedKmh": 42,
+        "signalBottlenecks": 10,
+        "delayPerSignalMin": 2.5,
+        "signalRemovalPct": 70,
+        "expressSpeedBoostPct": 35,
+        "land_label": "Kalyani Industrial Estate & Haringhata Brownfield Plots",
+        "idleAcres": 120,
+        "activatePct": 40,
+        "far": 2.5,
+        "sqmPerWorkspace": 18,
+        "drain_label": "Hooghly Floodplain Ward Catchment (20,000 m²)",
+        "rainMm": 70,
+        "blockedPct": 50,
+        "drainLps": 340
+      },
+      "bottlenecks": [
+        {
+          "title": "No Unified Single-Window Authority",
+          "why": "Approvals split across Kalyani Municipality, KMDA, Nadia district, and WBIDC slow down lab and office setup.",
+          "fix": "Create a unified Kalyani Innovation & Urban Authority with 30-day deemed clearances and a public Silpasathi days-pending clock.",
+          "solve_sector": "industry",
+          "rti_topic": "Application-wise days pending on Silpasathi and list of unutilised industrial plots in Kalyani",
+          "rti_dept": "WBIDC / DIC Nadia / Kalyani Municipality"
+        },
+        {
+          "title": "Perceived Commute Isolation from Kolkata Airport",
+          "why": "Executives and founders treat Kalyani as too far when traffic bottlenecks stretch travel past 75–90 minutes.",
+          "fix": "Make Kalyani Expressway signal-free and run dedicated AC rail/bus express shuttles to Dum Dum / Airport under 45 minutes.",
+          "solve_sector": "urban_civic",
+          "rti_topic": "Kalyani Expressway grade-separator completion dates and Sealdah–Kalyani express rail feasibility",
+          "rti_dept": "KMDA / PWD West Bengal / Eastern Railway"
+        },
+        {
+          "title": "Land Acquisition Friction",
+          "why": "Acquiring fresh agricultural land in West Bengal stalls projects for years before construction begins.",
+          "fix": "Repurpose idle public and industrial estate plots (Kalyani Industrial Estate, Haringhata) into vertical plug-and-play wet labs via PPP.",
+          "solve_sector": "industry",
+          "rti_topic": "Inventory of vacant or non-operational industrial plots in Kalyani Industrial Estate",
+          "rti_dept": "WBSIDC / WBIDC"
+        },
+        {
+          "title": "Graduate & Doctor Brain Drain",
+          "why": "AIIMS, IISER, and IIIT graduates leave for Bengaluru or Hyderabad because walkable mixed-use urban life and startup offices are scarce.",
+          "fix": "Rezone central blocks for 15-minute mixed-use living, startup housing, incubator labs, and twin-bank expansion across Ishwar Gupta Setu.",
+          "solve_sector": "employment",
+          "rti_topic": "Master-plan mixed-use zoning rules and startup incubator space availability in Kalyani",
+          "rti_dept": "Kalyani Municipality / Urban Development & Municipal Affairs Dept"
+        },
+        {
+          "title": "Contract & Utility Trust Deficit",
+          "why": "Private biotech/medtech capital needs reliable 33kV power, fast commercial dispute resolution, and transparent municipal SLAs.",
+          "fix": "Publish feeder-level outage logs, run a dedicated commercial arbitration desk, and track ward SLAs publicly on Parishkar.",
+          "solve_sector": "anti_corrupt",
+          "rti_topic": "Feeder-level power outage hours and municipal grievance disposal times in Kalyani",
+          "rti_dept": "WBSEDCL / Kalyani Municipality"
+        }
+      ]
+    },
+    {
+      "id": "purulia",
+      "name": { "en": "Purulia", "bn": "পুরুলিয়া", "hi": "पुरुलिया" },
+      "subtitle": {
+        "en": "Eastern India's Green Energy, Crafts Export & Rural Health Accountability Frontier",
+        "bn": "পূর্ব ভারতের সবুজ শক্তি, হস্তশিল্প রপ্তানি ও স্বাস্থ্য জবাবদিহির মডেল",
+        "hi": "पूर्वी भारत का हरित ऊर्जा, शिल्प निर्यात और स्वास्थ्य जवाबदेही मॉडल"
+      },
+      "thesis": "Purulia starts with 29.7% forest cover, an operational 900 MW pumped-storage hydro plant, 2 GI tags (Chhau mask, Bengal Dokra), and Deben Mahata GMC — yet lags at 21.6% irrigation and 32.45% rural tap water. Clearing water, feeder power, and Silpasathi bottlenecks first unlocks self-sustaining district growth.",
+      "anchors": [
+        { "name": "900 MW Purulia Pumped Storage", "role": "Operational grid-balancing asset at Ayodhya Hills (WBSEDCL)" },
+        { "name": "Deben Mahata GMC", "role": "Anchor medical college & specialist retention engine" },
+        { "name": "2 Registered GI Tags", "role": "Purulia Chhau Mask & Bengal Dokra export protection" },
+        { "name": "29.7% Forest Cover", "role": "Sal seed cold-press, mahua cooperatives & agro-processing base" },
+        { "name": "NH-32 & Adra Rail Hub", "role": "Freight and passenger spine linking Ranchi, Kolkata & Odisha ports" },
+        { "name": "20 Blocks · Parishkar Record", "role": "Live GPS reporting, RTI Vault & 9-sector accountability radar" }
+      ],
+      "defaults": {
+        "corridor_label": "Purulia Town ↔ Ranchi / Adra Corridor (~120 km)",
+        "distanceKm": 120,
+        "baseSpeedKmh": 45,
+        "signalBottlenecks": 8,
+        "delayPerSignalMin": 3,
+        "signalRemovalPct": 65,
+        "expressSpeedBoostPct": 40,
+        "land_label": "Barren Laterite Solar & Crafts/Agro Cluster Plots",
+        "idleAcres": 250,
+        "activatePct": 35,
+        "far": 1.2,
+        "sqmPerWorkspace": 35,
+        "drain_label": "Purulia Town Ward Catchment (20,000 m²)",
+        "rainMm": 60,
+        "blockedPct": 55,
+        "drainLps": 300
+      },
+      "bottlenecks": [
+        {
+          "title": "Water Stress & 32.45% Rural Tap Coverage",
+          "why": "Hard-rock geology and single-crop kharif paddy (83%) leave villages vulnerable to dry summers and seasonal migration.",
+          "fix": "Desilt abandoned pukurs, build nala check-dams via rural jobs works with QR signboards, and publish monthly JJM tap-connection audits.",
+          "solve_sector": "urban_civic",
+          "rti_topic": "Block-wise Jal Jeevan Mission functional tap connections and pukur desilting work orders in Purulia",
+          "rti_dept": "PHED Purulia / District Magistrate Purulia"
+        },
+        {
+          "title": "Feeder Outages & Unseparated Power Lines",
+          "why": "Small agro-processing, cold storage, and craft kilns cannot run profitably on erratic rural feeders.",
+          "fix": "Publish feeder-level outage logs, separate agriculture vs industrial feeders under RDSS, and pilot captive solar microgrids.",
+          "solve_sector": "industry",
+          "rti_topic": "Block-wise 33kV/11kV feeder outage hours and RDSS upgrade status in Purulia",
+          "rti_dept": "WBSEDCL Purulia Regional Office"
+        },
+        {
+          "title": "Primary Health & Nutrition Gaps",
+          "why": "NFHS-5 shows 77.9% child anaemia and declining 4+ ANC visits (57.8%), compounded by unverified rural practitioners.",
+          "fix": "Publish monthly PHC doctor attendance and medicine stockout logs while enforcing NMC UPIR clinic verification.",
+          "solve_sector": "healthcare",
+          "rti_topic": "Block PHC doctor vacancy, medicine stockout register, and Clinical Establishment inspections in Purulia",
+          "rti_dept": "CMOH Purulia"
+        },
+        {
+          "title": "Invisible Silpasathi Clearance Delays",
+          "why": "Local entrepreneurs and outside investors avoid districts where permit timelines are opaque.",
+          "fix": "Publish every Purulia Silpasathi application with its days-pending count and set up a dedicated district facilitation desk.",
+          "solve_sector": "industry",
+          "rti_topic": "Days pending for every Purulia MSME/industrial application on Silpasathi portal",
+          "rti_dept": "General Manager, DIC Purulia"
+        },
+        {
+          "title": "Seasonal Out-Migration & Marginal Work",
+          "why": "Census 2011 recorded 6.36 lakh marginal workers (more than main workers), driving distress migration.",
+          "fix": "Scale GI-tagged Dokra/Chhau FPO exports, sal-butter/millet processing clusters, and PG expansion at Deben Mahata GMC.",
+          "solve_sector": "employment",
+          "rti_topic": "Muster-roll wage delay compensation and GI artisan FPO support schemes in Purulia",
+          "rti_dept": "District Magistrate / Assistant Labour Commissioner, Purulia"
+        }
+      ]
+    }
+  ]
+}

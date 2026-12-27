@@ -2,9 +2,14 @@
    - keeps the page usable offline (reports queue and upload later)
    - shows "new report near you" alerts and opens the report when tapped */
 
-const VERSION = 'kasa-v2-605';
+const VERSION = 'kasa-v2-607';
 const SHELL = [
   'kasa.html',
+  'solve.html',
+  'data/solve-playbooks.json',
+  'twin.html',
+  'data/city-twins.json',
+  'system-twin.js',
   'courts.html',
   'data/judiciary-upgrades.json',
   'reforms.html',

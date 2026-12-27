@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Solve Anything — Parishkar</title>
+<meta name="description" content="The 6-step Parishkar Loop: Prove, Measure, Pin the Owner, Escalate with Law, Model the Fix, and Lock the Reform — wired into every civic sector.">
+<meta property="og:title" content="How to Solve Anything — Parishkar">
+<meta property="og:description" content="A repeatable 6-step civic operating system showing the exact legal, data, and digital-twin path to solve any public problem.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://archiboltmusk.github.io/parishkar/og-bengal.jpg">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="kasa-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site-shell.css">
+<link rel="stylesheet" href="subpages-clean.css">
+<style>
+  .sv-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; font-family: var(--pk-font-sans); color: var(--pk-text); }
+  .sv-hero-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; }
+  .sv-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--pk-border); background: var(--pk-surface); font-family: var(--pk-font-mono); font-size: 0.76rem; color: var(--pk-text-muted); }
+  .sv-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pk-ok); }
+
+  .sv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--pk-border); background: var(--pk-surface); color: var(--pk-text); font: inherit; font-size: 0.84rem; font-weight: 600; text-decoration: none; cursor: pointer; min-height: 36px; }
+  .sv-btn:hover { border-color: var(--pk-accent); }
+  .sv-btn-sm { padding: 5px 11px; font-size: 0.78rem; min-height: 32px; }
+  .sv-btn-primary { background: var(--pk-cta-bg); color: #ffffff; border-color: transparent; }
+  .sv-btn-primary:hover { background: var(--pk-accent-strong); border-color: transparent; }
+
+  .sv-contrast { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 20px 0 32px; }
+  .sv-c-card { background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: var(--pk-radius-card); padding: 18px 20px; box-shadow: var(--pk-shadow-sm); }
+  .sv-c-bad { border-top: 4px solid var(--pk-bad); }
+  .sv-c-good { border-top: 4px solid var(--pk-ok); }
+  .sv-c-kicker { font-family: var(--pk-font-mono); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+  .sv-c-bad .sv-c-kicker { color: var(--pk-bad); }
+  .sv-c-good .sv-c-kicker { color: var(--pk-ok); }
+  .sv-c-card h2 { margin: 0 0 8px; font-size: 1.15rem; font-weight: 800; color: var(--pk-text); }
+  .sv-c-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.9rem; line-height: 1.5; color: var(--pk-text); }
+
+  .sv-sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 32px 0 14px; }
+  .sv-sec-head h2 { margin: 0; font-size: 1.42rem; font-weight: 800; color: var(--pk-text); }
+  .sv-sec-head p { margin: 4px 0 0; font-size: 0.9rem; color: var(--pk-text-muted); max-width: 680px; }
+
+  .sv-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .sv-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: var(--pk-radius-pill); border: 1px solid var(--pk-border); background: var(--pk-surface); color: var(--pk-text); font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .sv-chip[aria-pressed="true"] { background: var(--pk-cta-bg); color: #ffffff; border-color: transparent; }
+  .sv-chip-score { font-family: var(--pk-font-mono); font-size: 0.72rem; opacity: 0.85; font-variant-numeric: tabular-nums; }
+
+  .sv-banner { background: var(--pk-surface); border: 1px solid var(--pk-border); border-left: 4px solid var(--pk-accent); border-radius: var(--pk-radius-card); padding: 16px 18px; margin-bottom: 18px; display: grid; gap: 10px; box-shadow: var(--pk-shadow-sm); }
+  .sv-banner-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .sv-banner h3 { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--pk-text); }
+  .sv-sla { font-family: var(--pk-font-mono); font-size: 0.76rem; padding: 4px 10px; border-radius: 999px; background: var(--pk-surface-alt); border: 1px solid var(--pk-border); color: var(--pk-text-muted); }
+  .sv-banner-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; font-size: 0.88rem; line-height: 1.5; }
+  .sv-banner-box { background: var(--pk-surface-alt); border: 1px solid var(--pk-border); border-radius: 10px; padding: 10px 12px; }
+  .sv-banner-label { font-family: var(--pk-font-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--pk-text-muted); margin-bottom: 3px; }
+
+  .sv-progress-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .sv-prog-track { flex: 1 1 220px; height: 10px; border-radius: 999px; background: var(--pk-surface-alt); border: 1px solid var(--pk-border); overflow: hidden; }
+  .sv-prog-fill { height: 100%; width: 0%; background: var(--pk-ok); transition: width 0.2s ease; }
+  .sv-prog-text { font-family: var(--pk-font-mono); font-size: 0.8rem; font-weight: 700; color: var(--pk-text); }
+
+  .sv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .sv-step { background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: var(--pk-radius-card); padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--pk-shadow-sm); }
+  .sv-step.is-done { border-color: var(--pk-ok); }
+  .sv-step-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sv-step-num { font-family: var(--pk-font-mono); font-size: 0.76rem; font-weight: 800; padding: 3px 9px; border-radius: 6px; background: var(--pk-surface-alt); border: 1px solid var(--pk-border); color: var(--pk-accent); }
+  .sv-step.is-done .sv-step-num { background: var(--pk-ok); color: #ffffff; border-color: transparent; }
+  .sv-check-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600; color: var(--pk-text-muted); cursor: pointer; }
+  .sv-check-label input { width: 16px; height: 16px; accent-color: var(--pk-ok); cursor: pointer; }
+  .sv-step h4 { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--pk-text); }
+  .sv-step p { margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--pk-text); }
+  .sv-step-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--pk-border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+  .sv-twin { background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: var(--pk-radius-card); padding: 20px; margin-top: 32px; box-shadow: var(--pk-shadow-sm); }
+  .sv-twin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+  .sv-field { display: flex; flex-direction: column; gap: 5px; }
+  .sv-field label { font-size: 0.82rem; font-weight: 700; color: var(--pk-text); display: flex; justify-content: space-between; gap: 8px; }
+  .sv-field input[type="range"] { width: 100%; accent-color: var(--pk-accent); }
+  .sv-twin-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; }
+  .sv-kpi { background: var(--pk-surface-alt); border: 1px solid var(--pk-border); border-radius: 12px; padding: 12px 14px; }
+  .sv-kpi-l { font-family: var(--pk-font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--pk-text-muted); }
+  .sv-kpi-v { font-size: 1.35rem; font-weight: 800; color: var(--pk-text); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .sv-kpi-v.is-warn { color: var(--pk-bad); }
+  .sv-kpi-v.is-ok { color: var(--pk-ok); }
+  .sv-note { margin: 12px 0 0; font-size: 0.8rem; color: var(--pk-text-muted); line-height: 1.45; }
+
+  .sv-toast { font-size: 0.82rem; font-weight: 600; color: var(--pk-ok); }
+  :focus-visible { outline: 3px solid var(--pk-focus-ring); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .sv-chips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+    .sv-hero-meta { justify-content: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Primary navigation">
+  <a href="index.html" class="nav-logo k-wordmark" aria-label="Parishkar home">
+    <img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24">
+    <span class="k-wordmark-first">Parishkar</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nl-item">Home</a>
+    <a href="solve.html" class="nl-item nl-active" aria-current="page">Solve Anything</a>
+    <a href="accountability.html" class="nl-item">Accountability</a>
+    <a href="reforms.html" class="nl-item">Reforms</a>
+  </div>
+  <div class="nav-right">
+    <a href="kasa.html#report" class="nav-cta">Report →</a>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+  <section class="page-hd">
+    <div class="page-hd-label" data-i18n="kicker">The Parishkar Method · 6-Step Civic OS</div>
+    <h1 class="page-hd-title" data-i18n-html="title">The Perfect Way to<br><em>Solve Anything.</em></h1>
+    <p class="page-hd-sub" data-i18n="sub">Every civic or systemic bottleneck—from a choked drain or fake clinic to a stalled court case or industrial permit—breaks down under the same six moves: Prove, Measure, Pin the Owner, Escalate with Law, Model the Fix, and Lock the Reform.</p>
+    <div class="sv-hero-meta">
+      <span class="sv-pill"><span class="sv-dot" aria-hidden="true"></span><span id="sv-count-pill">10 domain playbooks · CC BY 4.0</span></span>
+      <a href="#router" class="sv-btn sv-btn-primary" data-i18n="cta_start">Pick a Problem →</a>
+      <a href="reforms.html" class="sv-btn" data-i18n="cta_reforms">Open Reform Registry</a>
+    </div>
+  </section>
+
+  <div class="sv-wrap">
+    <section class="sv-contrast" aria-label="Why most complaints fail versus the Parishkar Loop">
+      <article class="sv-c-card sv-c-bad">
+        <div class="sv-c-kicker" data-i18n="bad_k">Why 95% of Complaints Die in 48 Hours</div>
+        <h2 data-i18n="bad_h">Noise Without Proof or a Clock</h2>
+        <ul class="sv-c-list">
+          <li data-i18n="bad_1">Vague social-media rant with no GPS coordinates, date, or docket ID.</li>
+          <li data-i18n="bad_2">Blaming "the system" instead of naming the SPIO, BDO, Councillor, or Judge Registry.</li>
+          <li data-i18n="bad_3">Zero statutory clock (no CPGRAMS 21-day or RTI 30-day trail), so files sit untouched.</li>
+          <li data-i18n="bad_4">Even if patched once, the underlying loophole stays open and breaks again next monsoon.</li>
+        </ul>
+      </article>
+      <article class="sv-c-card sv-c-good">
+        <div class="sv-c-kicker" data-i18n="good_k">The 6-Step Parishkar Loop</div>
+        <h2 data-i18n="good_h">Evidence + Law + Verifiable Fix</h2>
+        <ul class="sv-c-list">
+          <li data-i18n="good_1"><strong>Prove &amp; Measure:</strong> Live GPS evidence paired with official baseline data (CAG, NJDG, UDISE+, NFHS).</li>
+          <li data-i18n="good_2"><strong>Pin the Owner:</strong> Attach the exact responsible office, statutory SLA, and public fund ledger.</li>
+          <li data-i18n="good_3"><strong>Escalate with Law:</strong> Trigger timed legal levers—Local SLA → 21d CPGRAMS → 30d RTI → First Appeal.</li>
+          <li data-i18n="good_4"><strong>Model &amp; Lock:</strong> Hand officials a transparent fix model and log the root reform so it stays fixed.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="router" aria-labelledby="router-heading">
+      <div class="sv-sec-head">
+        <div>
+          <h2 id="router-heading" data-i18n="router_h">1. Choose What Is Broken</h2>
+          <p data-i18n="router_sub">Select any sector to generate its exact 6-step playbook, statutory SLA clock, and pre-wired Parishkar tools. Your checklist progress saves locally on this device.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="button" class="sv-btn sv-btn-sm" id="sv-copy-md" data-i18n="btn_copy_md">Copy Action Plan (.md)</button>
+          <button type="button" class="sv-btn sv-btn-sm" id="sv-reset-prog" data-i18n="btn_reset">Reset Checklist</button>
+          <span class="sv-toast" id="sv-toast" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="sv-chips" id="sv-chips" role="group" aria-label="Problem domain selector"></div>
+
+      <div id="sv-banner" class="sv-banner" aria-live="polite"></div>
+
+      <div class="sv-progress-bar">
+        <span class="sv-prog-text" id="sv-prog-text">0 of 6 steps completed</span>
+        <div class="sv-prog-track" aria-hidden="true"><div class="sv-prog-fill" id="sv-prog-fill"></div></div>
+      </div>
+
+      <div id="sv-grid" class="sv-grid" aria-live="polite">
+        <div class="pk-skel-stack"><span class="pk-skel pk-skel-row"></span><span class="pk-skel"></span></div>
+      </div>
+    </section>
+
+    <section class="sv-twin" aria-labelledby="twin-heading">
+      <div class="sv-sec-head" style="margin-top:0;">
+        <div>
+          <h2 id="twin-heading" data-i18n="twin_h">2. Stage 05 Live Demo: Exploratory Civic Twin</h2>
+          <p data-i18n="twin_sub">Don't just say "the street floods." Adjust drain blockage below (powered by Parishkar's open <code>system-twin.js</code> 0-D storm-storage model) to prove how much overflow disappears simply by desilting drains before the monsoon.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="twin.html" class="sv-btn sv-btn-sm sv-btn-primary">Open Kalyani &amp; Purulia Twin →</a>
+          <a href="blueprint.html" class="sv-btn sv-btn-sm" data-i18n="btn_bp">Open Full Blueprint →</a>
+        </div>
+      </div>
+
+      <div class="sv-twin-grid">
+        <div class="sv-field">
+          <label for="tw-rain"><span>Rainfall (mm/hr)</span><strong id="tw-rain-v">60 mm</strong></label>
+          <input type="range" id="tw-rain" min="10" max="150" step="5" value="60">
+        </div>
+        <div class="sv-field">
+          <label for="tw-block"><span>Drain Blocked by Silt/Plastic (%)</span><strong id="tw-block-v">55%</strong></label>
+          <input type="range" id="tw-block" min="0" max="90" step="5" value="55">
+        </div>
+        <div class="sv-field">
+          <label for="tw-drain"><span>Design Drain Capacity (L/s)</span><strong id="tw-drain-v">320 L/s</strong></label>
+          <input type="range" id="tw-drain" min="100" max="800" step="20" value="320">
+        </div>
+      </div>
+
+      <div class="sv-twin-out" aria-live="polite">
+        <div class="sv-kpi"><div class="sv-kpi-l">Incoming Storm Runoff</div><div class="sv-kpi-v" id="tw-in">—</div></div>
+        <div class="sv-kpi"><div class="sv-kpi-l">Effective Drain Capacity</div><div class="sv-kpi-v" id="tw-cap">—</div></div>
+        <div class="sv-kpi"><div class="sv-kpi-l">Street Overflow (Excess)</div><div class="sv-kpi-v" id="tw-ex">—</div></div>
+      </div>
+      <p class="sv-note" id="tw-assump">Exploratory 0-D model (<code>storm-storage-0d-v1</code>, 20,000 m² ward catchment, 0.75 urban runoff coefficient, 60 min duration). Illustrates desilting impact; not a calibrated street-depth or evacuation forecast.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="ft-brand">
+    <div class="ft-wordmark">
+      <img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24">
+      <span class="k-wordmark-first">Parishkar</span>
+    </div>
+    <span>The 6-Step Civic Problem-Solving Engine</span>
+  </div>
+  <div class="ft-links">
+    <a href="kasa.html">Map</a>
+    <a href="accountability.html">Accountability</a>
+    <a href="reforms.html">Reforms</a>
+    <a href="courts.html">Judiciary</a>
+    <a href="rti-letter.html">Write RTI</a>
+    <a href="offices.html">Offices</a>
+    <a href="blueprint.html">Blueprint</a>
+    <a href="accessibility.html">Accessibility</a>
+  </div>
+</footer>
+
+<script src="system-twin.js"></script>
+<script src="site-shell.js" defer></script>
+<script>
+(function () {
+  'use strict';
+
+  const PROG_KEY = 'pk_solve_progress_v1';
+  const I18N = {
+    en: {
+      kicker: 'The Parishkar Method · 6-Step Civic OS',
+      title: 'The Perfect Way to<br><em>Solve Anything.</em>',
+      sub: 'Every civic or systemic bottleneck—from a choked drain or fake clinic to a stalled court case or industrial permit—breaks down under the same six moves: Prove, Measure, Pin the Owner, Escalate with Law, Model the Fix, and Lock the Reform.',
+      cta_start: 'Pick a Problem →', cta_reforms: 'Open Reform Registry',
+      bad_k: 'Why 95% of Complaints Die in 48 Hours', bad_h: 'Noise Without Proof or a Clock',
+      bad_1: 'Vague social-media rant with no GPS coordinates, date, or docket ID.',
+      bad_2: 'Blaming "the system" instead of naming the SPIO, BDO, Councillor, or Judge Registry.',
+      bad_3: 'Zero statutory clock (no CPGRAMS 21-day or RTI 30-day trail), so files sit untouched.',
+      bad_4: 'Even if patched once, the underlying loophole stays open and breaks again next monsoon.',
+      good_k: 'The 6-Step Parishkar Loop', good_h: 'Evidence + Law + Verifiable Fix',
+      good_1: 'Prove & Measure: Live GPS evidence paired with official baseline data (CAG, NJDG, UDISE+, NFHS).',
+      good_2: 'Pin the Owner: Attach the exact responsible office, statutory SLA, and public fund ledger.',
+      good_3: 'Escalate with Law: Trigger timed legal levers—Local SLA → 21d CPGRAMS → 30d RTI → First Appeal.',
+      good_4: 'Model & Lock: Hand officials a transparent fix model and log the root reform so it stays fixed.',
+      router_h: '1. Choose What Is Broken',
+      router_sub: 'Select any sector to generate its exact 6-step playbook, statutory SLA clock, and pre-wired Parishkar tools. Your checklist progress saves locally on this device.',
+      btn_copy_md: 'Copy Action Plan (.md)', btn_reset: 'Reset Checklist',
+      twin_h: '2. Stage 05 Live Demo: Exploratory Civic Twin',
+      twin_sub: 'Don\'t just say "the street floods." Adjust drain blockage below (powered by Parishkar\'s open system-twin.js 0-D storm-storage model) to prove how much overflow disappears simply by desilting drains before the monsoon.',
+      btn_bp: 'Open Full Blueprint →', done_label: 'Done',
+    },
+    bn: {
+      kicker: 'পরিষ্কার পদ্ধতি · ৬-ধাপের নাগরিক সিস্টেম',
+      title: 'যেকোনো সমস্যা সমাধানের<br><em>সঠিক পদ্ধতি।</em>',
+      sub: 'বন্ধ নর্দমা, ভুয়া ক্লিনিক, আটকে থাকা মামলা বা শিল্প অনুমতি—প্রতিটি সমস্যার সমাধান একই ৬টি ধাপে: প্রমাণ সংগ্রহ, তথ্য যাচাই, দায়িত্বশীল চিহ্নিতকরণ, আইনি পদক্ষেপ, সমাধান মডেল এবং স্থায়ী সংস্কার।',
+      cta_start: 'সমস্যা বেছে নিন →', cta_reforms: 'সংস্কার তালিকা দেখুন',
+      bad_k: '৯৫% অভিযোগ কেন ৪৮ ঘণ্টায় থেমে যায়', bad_h: 'প্রমাণ ও সময়সীমাহীন ক্ষোভ',
+      bad_1: 'GPS, তারিখ বা ডকেট নম্বর ছাড়া সোশ্যাল মিডিয়ায় ক্ষোভ প্রকাশ।',
+      bad_2: 'নির্দিষ্ট SPIO, BDO বা কাউন্সিলরের নাম না বলে কেবল "সিস্টেম"-কে দোষ দেওয়া।',
+      bad_3: 'কোনো আইনি সময়সীমা (২১ দিন CPGRAMS বা ৩০ দিন RTI) না থাকায় ফাইল আটকে থাকে।',
+      bad_4: 'একবার মেরামত হলেও মূল ফাঁক থেকে যায় এবং পরের বর্ষাতেই আবার ভেঙে পড়ে।',
+      good_k: '৬-ধাপের পরিষ্কার লুপ', good_h: 'প্রমাণ + আইন + যাচাইযোগ্য সমাধান',
+      good_1: 'প্রমাণ ও তথ্য: লাইভ GPS প্রমাণ এবং সরকারি তথ্য (CAG, NJDG, UDISE+, NFHS)।',
+      good_2: 'দায়িত্বশীল চিহ্নিত: নির্দিষ্ট দপ্তর, SPIO ও সরকারি তহবিল যুক্ত করুন।',
+      good_3: 'আইনি পদক্ষেপ: স্থানীয় SLA → ২১ দিন CPGRAMS → ৩০ দিন RTI → প্রথম আপিল।',
+      good_4: 'মডেল ও সংস্কার: কার্যকর সমাধান দেখান এবং মূল প্রক্রিয়াগত সংস্কার নথিভুক্ত করুন।',
+      router_h: '১. কোন সমস্যাটি সমাধান করবেন?',
+      router_sub: 'যেকোনো খাত বেছে নিন—৬ ধাপের নির্দিষ্ট চেকলিস্ট, আইনি সময়সীমা ও টুল লিঙ্ক পেয়ে যাবেন।',
+      btn_copy_md: 'অ্যাকশন প্ল্যান কপি (.md)', btn_reset: 'চেকলিস্ট রিসেট',
+      twin_h: '২. ধাপ ০৫ লাইভ ডেমো: ডিজিটাল টুইন',
+      twin_sub: 'নর্দমা কতটা বন্ধ থাকলে জল জমে তা নিচের স্লাইডার সরিয়ে নিজেই যাচাই করুন (system-twin.js)।',
+      btn_bp: 'সম্পূর্ণ ব্লুপ্রিন্ট →', done_label: 'সম্পন্ন',
+    },
+    hi: {
+      kicker: 'परिष्कार पद्धति · 6-चरणीय नागरिक प्रणाली',
+      title: 'किसी भी समस्या को हल करने का<br><em>सही तरीका।</em>',
+      sub: 'बंद नाली, फर्जी क्लिनिक, अटका कोर्ट केस या उद्योग की मंजूरी—हर समस्या इन्हीं 6 कदमों से हल होती है: सबूत, आँकड़े, जिम्मेदार तय करना, कानूनी कार्रवाई, समाधान मॉडल और स्थायी सुधार।',
+      cta_start: 'समस्या चुनें →', cta_reforms: 'सुधार रजिस्ट्री खोलें',
+      bad_k: '95% शिकायतें 48 घंटे में क्यों दम तोड़ देती हैं', bad_h: 'बिना सबूत और समयसीमा का शोर',
+      bad_1: 'GPS, तारीख या डॉकेट नंबर के बिना सोशल मीडिया पर नाराज़गी।',
+      bad_2: 'सीधे SPIO, BDO या पार्षद का नाम लेने के बजाय केवल "सिस्टम" को कोसना।',
+      bad_3: 'कोई कानूनी घड़ी (21 दिन CPGRAMS या 30 दिन RTI) न होने से फाइल अटकी रहती है।',
+      bad_4: 'एक बार ठीक होने पर भी मूल खामी बनी रहती है और समस्या लौट आती है।',
+      good_k: '6-चरणीय परिष्कार लूप', good_h: 'सबूत + कानून + सत्यापित समाधान',
+      good_1: 'सबूत और आँकड़े: लाइव GPS सबूत के साथ सरकारी आँकड़े (CAG, NJDG, UDISE+, NFHS)।',
+      good_2: 'जिम्मेदार तय करें: सटीक अधिकारी, SPIO और फंड रिकॉर्ड जोड़ें।',
+      good_3: 'कानूनी कार्रवाई: स्थानीय SLA → 21 दिन CPGRAMS → 30 दिन RTI → प्रथम अपील।',
+      good_4: 'मॉडल और सुधार: पारदर्शी समाधान दिखाएँ और स्थायी नीतिगत सुधार दर्ज करें।',
+      router_h: '1. क्या ठीक करना है चुनें',
+      router_sub: 'कोई भी सेक्टर चुनें और 6-चरणीय कार्ययोजना, कानूनी समयसीमा और सीधे टूल लिंक पाएँ।',
+      btn_copy_md: 'कार्ययोजना कॉपी (.md)', btn_reset: 'चेकलिस्ट रीसेट',
+      twin_h: '2. चरण 05 लाइव डेमो: डिजिटल ट्विन',
+      twin_sub: 'नाली जाम होने से कितना जलभराव बढ़ता है, नीचे स्लाइडर बदलकर स्वयं देखें (system-twin.js)।',
+      btn_bp: 'पूरा ब्लूप्रिंट →', done_label: 'पूर्ण',
+    },
+  };
+
+  let curLang = 'en';
+  try {
+    const saved = localStorage.getItem('kasa_lang') || 'en';
+    if (I18N[saved]) curLang = saved;
+  } catch {}
+
+  const t = (k) => (I18N[curLang] && I18N[curLang][k]) || I18N.en[k] || k;
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+  let stages = [];
+  let playbooks = [];
+  let sectorScores = {};
+  let activeId = 'urban_civic';
+  let progress = {};
+
+  function loadProgress() {
+    try { progress = JSON.parse(localStorage.getItem(PROG_KEY) || '{}') || {}; } catch { progress = {}; }
+  }
+  function saveProgress() {
+    try { localStorage.setItem(PROG_KEY, JSON.stringify(progress)); } catch {}
+  }
+
+  function applyLang(lang) {
+    curLang = I18N[lang] ? lang : 'en';
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+    renderChips();
+    renderPlaybook();
+  }
+
+  function syncUrl() {
+    try {
+      const qs = new URLSearchParams(location.search);
+      qs.set('sector', activeId);
+      history.replaceState(null, '', `${location.pathname}?${qs.toString()}${location.hash}`);
+    } catch {}
+  }
+
+  function renderChips() {
+    const wrap = document.getElementById('sv-chips');
+    if (!wrap || !playbooks.length) return;
+    wrap.innerHTML = playbooks.map((p) => {
+      const lbl = (p.label && (p.label[curLang] || p.label.en)) || p.id;
+      const sc = p.sector_id && sectorScores[p.sector_id] != null ? ` <span class="sv-chip-score">${esc(sectorScores[p.sector_id])}/10</span>` : '';
+      return `<button type="button" class="sv-chip" data-pb="${esc(p.id)}" aria-pressed="${p.id === activeId ? 'true' : 'false'}">${esc(lbl)}${sc}</button>`;
+    }).join('');
+    wrap.querySelectorAll('.sv-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeId = btn.dataset.pb;
+        syncUrl();
+        renderChips();
+        renderPlaybook();
+      });
+    });
+  }
+
+  function renderPlaybook() {
+    const pb = playbooks.find((p) => p.id === activeId) || playbooks[0];
+    if (!pb) return;
+    const lbl = (pb.label && (pb.label[curLang] || pb.label.en)) || pb.id;
+    const ex = (pb.example && (pb.example[curLang] || pb.example.en)) || '';
+    const banner = document.getElementById('sv-banner');
+    if (banner) {
+      banner.innerHTML =
+        `<div class="sv-banner-top"><h3>${esc(lbl)}</h3><span class="sv-sla">SLA: ${esc(pb.sla)}</span></div>` +
+        '<div class="sv-banner-meta">' +
+          `<div class="sv-banner-box"><div class="sv-banner-label">Typical Problem</div><div>${esc(ex)}</div></div>` +
+          `<div class="sv-banner-box"><div class="sv-banner-label">Why Ordinary Complaints Stall</div><div>${esc(pb.broken_way)}</div></div>` +
+        '</div>';
+    }
+
+    const doneMap = progress[pb.id] || {};
+    const doneCount = stages.filter((s) => doneMap[s.id]).length;
+    const progText = document.getElementById('sv-prog-text');
+    const progFill = document.getElementById('sv-prog-fill');
+    if (progText) progText.textContent = `${doneCount} of ${stages.length} steps completed`;
+    if (progFill) progFill.style.width = `${stages.length ? Math.round((doneCount / stages.length) * 100) : 0}%`;
+
+    const grid = document.getElementById('sv-grid');
+    if (!grid) return;
+    grid.innerHTML = stages.map((st) => {
+      const step = pb.steps[st.id] || {};
+      const stLabel = st[curLang] || st.en;
+      const checked = !!doneMap[st.id];
+      let href = step.href || 'kasa.html';
+      if (href === 'rti-letter.html' && pb.rti_topic) {
+        const q = new URLSearchParams({ topic: pb.rti_topic, dept: pb.rti_dept || '' }).toString();
+        href = `rti-letter.html?${q}`;
+      }
+      return (
+        `<article class="sv-step${checked ? ' is-done' : ''}">` +
+          '<div class="sv-step-top">' +
+            `<span class="sv-step-num">${esc(st.num)} · ${esc(stLabel)}</span>` +
+            `<label class="sv-check-label"><input type="checkbox" data-step="${esc(st.id)}"${checked ? ' checked' : ''}><span>${esc(t('done_label'))}</span></label>` +
+          '</div>' +
+          `<h4>${esc(stLabel)}</h4>` +
+          `<p>${esc(step.action || '')}</p>` +
+          '<div class="sv-step-foot">' +
+            `<a class="sv-btn sv-btn-sm sv-btn-primary" href="${esc(href)}">${esc(step.cta || 'Open Tool')} →</a>` +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    grid.querySelectorAll('input[data-step]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        if (!progress[pb.id]) progress[pb.id] = {};
+        progress[pb.id][cb.dataset.step] = cb.checked;
+        saveProgress();
+        renderPlaybook();
+      });
+    });
+  }
+
+  function wireActions() {
+    const toast = document.getElementById('sv-toast');
+    const flash = (msg) => {
+      if (!toast) return;
+      toast.textContent = msg;
+      setTimeout(() => { if (toast.textContent === msg) toast.textContent = ''; }, 2200);
+    };
+
+    document.getElementById('sv-copy-md')?.addEventListener('click', async () => {
+      const pb = playbooks.find((p) => p.id === activeId);
+      if (!pb) return;
+      const doneMap = progress[pb.id] || {};
+      const lines = [
+        `# Parishkar 6-Step Action Plan — ${pb.label.en}`,
+        `- **Statutory SLA:** ${pb.sla}`,
+        `- **Target Problem:** ${pb.example.en}`,
+        '',
+      ].concat(stages.map((st) => {
+        const s = pb.steps[st.id] || {};
+        return `- [${doneMap[st.id] ? 'x' : ' '}] **${st.num}. ${st.en}:** ${s.action} (${s.href})`;
+      }));
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        flash('Action plan copied as Markdown!');
+      } catch {
+        flash('Clipboard unavailable.');
+      }
+    });
+
+    document.getElementById('sv-reset-prog')?.addEventListener('click', () => {
+      delete progress[activeId];
+      saveProgress();
+      renderPlaybook();
+      flash('Checklist reset.');
+    });
+  }
+
+  function wireTwinDemo() {
+    const rainEl = document.getElementById('tw-rain');
+    const blockEl = document.getElementById('tw-block');
+    const drainEl = document.getElementById('tw-drain');
+    const fmtKL = (litres) => `${(litres / 1000).toLocaleString('en-IN', { maximumFractionDigits: 1 })} kL`;
+
+    function update() {
+      if (!window.ParishkarTwin || !rainEl || !blockEl || !drainEl) return;
+      const rainMm = Number(rainEl.value);
+      const blockedPct = Number(blockEl.value);
+      const drainLps = Number(drainEl.value);
+      document.getElementById('tw-rain-v').textContent = `${rainMm} mm`;
+      document.getElementById('tw-block-v').textContent = `${blockedPct}%`;
+      document.getElementById('tw-drain-v').textContent = `${drainLps} L/s`;
+
+      const res = window.ParishkarTwin.rainfallStorage({
+        rainMm,
+        catchmentM2: 20000,
+        runoffCoefficient: 0.75,
+        drainLps,
+        storageLitres: 50000,
+        durationMinutes: 60,
+        blockedFraction: blockedPct / 100,
+      });
+      document.getElementById('tw-in').textContent = fmtKL(res.incomingLitres);
+      document.getElementById('tw-cap').textContent = fmtKL(res.drainCapacityLitres);
+      const exEl = document.getElementById('tw-ex');
+      exEl.textContent = res.excessLitres > 0 ? fmtKL(res.excessLitres) : '0 kL (No overflow)';
+      exEl.className = `sv-kpi-v ${res.excessLitres > 0 ? 'is-warn' : 'is-ok'}`;
+    }
+
+    [rainEl, blockEl, drainEl].forEach((el) => el && el.addEventListener('input', update));
+    update();
+  }
+
+  async function init() {
+    loadProgress();
+    wireActions();
+    wireTwinDemo();
+    document.addEventListener('parishkar:lang', (e) => applyLang((e && e.detail) || 'en'));
+
+    try {
+      const qs = new URLSearchParams(location.search);
+      const reqSec = qs.get('sector');
+      const [pbRes, accRes] = await Promise.all([
+        fetch('data/solve-playbooks.json'),
+        fetch('accountability-schema.json').catch(() => null),
+      ]);
+      if (!pbRes.ok) throw new Error(`HTTP ${pbRes.status}`);
+      const data = await pbRes.json();
+      stages = Array.isArray(data.loop_stages) ? data.loop_stages : [];
+      playbooks = Array.isArray(data.playbooks) ? data.playbooks : [];
+      if (reqSec && playbooks.some((p) => p.id === reqSec)) activeId = reqSec;
+
+      if (accRes && accRes.ok) {
+        const acc = await accRes.json();
+        (acc.sectors || []).forEach((s) => {
+          if (s && s.id && typeof s.accountability_score === 'number') sectorScores[s.id] = s.accountability_score;
+        });
+      }
+
+      const pill = document.getElementById('sv-count-pill');
+      if (pill) pill.textContent = `${playbooks.length} domain playbooks · Updated ${data.updated || ''}`;
+      applyLang(curLang);
+    } catch (err) {
+      const grid = document.getElementById('sv-grid');
+      if (grid) {
+        grid.innerHTML = `<div class="pk-zero-card"><div class="pk-zero-title">Could not load playbooks</div><p class="pk-zero-sub">${esc(err.message)}. Serve Parishkar over HTTP rather than file://.</p></div>`;
+      }
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

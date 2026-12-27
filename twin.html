@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Digital Twin — Kalyani &amp; Purulia — Parishkar</title>
+<meta name="description" content="Exploratory 0-D civic digital twin for Kalyani and Purulia: simulate corridor commute bottlenecks, brownfield industrial land activation, and monsoon drainage.">
+<meta property="og:title" content="City Digital Twin — Kalyani &amp; Purulia — Parishkar">
+<meta property="og:description" content="Test concrete fixes for Kalyani (Bio-AI &amp; MedTech corridor) and Purulia (Water, Power &amp; Green Economy) using Parishkar's open exploratory twin models.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://archiboltmusk.github.io/parishkar/og-bengal.jpg">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="kasa-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site-shell.css">
+<link rel="stylesheet" href="subpages-clean.css">
+<style>
+  .tw-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; font-family: var(--pk-font-sans); color: var(--pk-text); }
+  .tw-hero-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; }
+  .tw-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--pk-border); background: var(--pk-surface); font-family: var(--pk-font-mono); font-size: 0.76rem; color: var(--pk-text-muted); }
+  .tw-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pk-warn); }
+
+  .tw-switch { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 18px 0 22px; }
+  .tw-city-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--pk-border); background: var(--pk-surface); color: var(--pk-text); font: inherit; font-size: 0.92rem; font-weight: 700; cursor: pointer; box-shadow: var(--pk-shadow-sm); }
+  .tw-city-btn[aria-pressed="true"] { background: var(--pk-cta-bg); color: #ffffff; border-color: transparent; }
+
+  .tw-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--pk-border); background: var(--pk-surface); color: var(--pk-text); font: inherit; font-size: 0.84rem; font-weight: 600; text-decoration: none; cursor: pointer; min-height: 36px; }
+  .tw-btn:hover { border-color: var(--pk-accent); }
+  .tw-btn-sm { padding: 5px 11px; font-size: 0.78rem; min-height: 30px; }
+  .tw-btn-primary { background: var(--pk-cta-bg); color: #ffffff; border-color: transparent; }
+  .tw-btn-primary:hover { background: var(--pk-accent-strong); border-color: transparent; }
+
+  .tw-thesis { background: var(--pk-surface); border: 1px solid var(--pk-border); border-left: 4px solid var(--pk-accent); border-radius: var(--pk-radius-card); padding: 18px 20px; margin-bottom: 24px; box-shadow: var(--pk-shadow-sm); }
+  .tw-thesis h2 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 800; color: var(--pk-text); }
+  .tw-thesis p { margin: 0; font-size: 0.94rem; line-height: 1.55; color: var(--pk-text); }
+  .tw-anchors { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 14px; }
+  .tw-anchor { background: var(--pk-surface-alt); border: 1px solid var(--pk-border); border-radius: 10px; padding: 10px 12px; }
+  .tw-anchor strong { display: block; font-size: 0.88rem; color: var(--pk-text); margin-bottom: 2px; }
+  .tw-anchor span { font-size: 0.8rem; color: var(--pk-text-muted); line-height: 1.4; }
+
+  .tw-sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 32px 0 14px; }
+  .tw-sec-head h2 { margin: 0; font-size: 1.4rem; font-weight: 800; color: var(--pk-text); }
+  .tw-sec-head p { margin: 4px 0 0; font-size: 0.9rem; color: var(--pk-text-muted); max-width: 680px; }
+
+  .tw-sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .tw-sim { background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: var(--pk-radius-card); padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--pk-shadow-sm); }
+  .tw-sim-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .tw-sim h3 { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--pk-text); }
+  .tw-tag { font-family: var(--pk-font-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: var(--pk-surface-alt); border: 1px solid var(--pk-border); color: var(--pk-warn); }
+  .tw-sub { font-size: 0.82rem; color: var(--pk-text-muted); margin: -6px 0 0; }
+
+  .tw-ctrl { display: flex; flex-direction: column; gap: 4px; }
+  .tw-ctrl label { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; font-weight: 600; color: var(--pk-text); }
+  .tw-ctrl input[type="range"] { width: 100%; accent-color: var(--pk-accent); }
+
+  .tw-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 4px; }
+  .tw-kpi { background: var(--pk-surface-alt); border: 1px solid var(--pk-border); border-radius: 10px; padding: 10px 12px; }
+  .tw-kpi-l { font-family: var(--pk-font-mono); font-size: 0.68rem; text-transform: uppercase; color: var(--pk-text-muted); }
+  .tw-kpi-v { font-size: 1.2rem; font-weight: 800; color: var(--pk-text); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .tw-kpi-v.is-ok { color: var(--pk-ok); }
+  .tw-kpi-v.is-bad { color: var(--pk-bad); }
+  .tw-assump { font-size: 0.76rem; color: var(--pk-text-muted); line-height: 1.45; margin: auto 0 0; padding-top: 8px; border-top: 1px solid var(--pk-border); }
+
+  .tw-bn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+  .tw-bn { background: var(--pk-surface); border: 1px solid var(--pk-border); border-radius: var(--pk-radius-card); padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--pk-shadow-sm); }
+  .tw-bn h3 { margin: 0; font-size: 1.02rem; font-weight: 800; color: var(--pk-text); }
+  .tw-bn-label { font-family: var(--pk-font-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--pk-text-muted); margin-bottom: 2px; }
+  .tw-bn p { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--pk-text); }
+  .tw-bn-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--pk-border); display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .tw-toast { font-size: 0.82rem; font-weight: 600; color: var(--pk-ok); }
+  :focus-visible { outline: 3px solid var(--pk-focus-ring); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav aria-label="Primary navigation">
+  <a href="index.html" class="nav-logo k-wordmark" aria-label="Parishkar home">
+    <img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24">
+    <span class="k-wordmark-first">Parishkar</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nl-item">Home</a>
+    <a href="solve.html" class="nl-item">Solve Anything</a>
+    <a href="twin.html" class="nl-item nl-active" aria-current="page">Digital Twin</a>
+    <a href="blueprint.html" class="nl-item">Blueprint</a>
+  </div>
+  <div class="nav-right">
+    <a href="kasa.html#report" class="nav-cta">Report →</a>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+  <section class="page-hd">
+    <div class="page-hd-label" data-i18n="kicker">Exploratory Civic Twin · system-twin.js</div>
+    <h1 class="page-hd-title" data-i18n-html="title">Model the Fix.<br><em>Before Spending a Rupee.</em></h1>
+    <p class="page-hd-sub" data-i18n="sub">Compare Kalyani and Purulia using open, assumption-transparent 0-D models for corridor commute bottlenecks, brownfield industrial land activation, and monsoon drainage—wired straight into Parishkar's 6-step legal and reform loop.</p>
+    <div class="tw-hero-meta">
+      <span class="tw-pill"><span class="tw-dot" aria-hidden="true"></span><span>Classification: Exploratory 0-D · No invented forecasts</span></span>
+      <a href="solve.html" class="tw-btn">← 6-Step Solve Playbook</a>
+      <button type="button" class="tw-btn tw-btn-primary" id="tw-export-md">Export City Brief (.md)</button>
+      <span class="tw-toast" id="tw-toast" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <div class="tw-wrap">
+    <div class="tw-switch" id="tw-switch" role="group" aria-label="Choose city twin"></div>
+
+    <section class="tw-thesis" id="tw-thesis" aria-live="polite"></section>
+
+    <section aria-labelledby="sim-heading">
+      <div class="tw-sec-head">
+        <div>
+          <h2 id="sim-heading" data-i18n="sim_h">1. Interactive Bottleneck Simulators</h2>
+          <p data-i18n="sim_sub">Adjust real policy levers—signal-free expressways, brownfield industrial estate activation, and pre-monsoon drain desilting—to see how structural bottlenecks move.</p>
+        </div>
+        <button type="button" class="tw-btn tw-btn-sm" id="tw-reset-sliders">Reset City Defaults</button>
+      </div>
+
+      <div class="tw-sim-grid">
+        <article class="tw-sim" aria-labelledby="sim-commute-h">
+          <div class="tw-sim-head">
+            <h3 id="sim-commute-h">Corridor Commute</h3>
+            <span class="tw-tag">0-D Exploratory</span>
+          </div>
+          <p class="tw-sub" id="lbl-corridor">—</p>
+          <div class="tw-ctrl">
+            <label for="s-sig-rem"><span>Signal/Junction Bottlenecks Removed</span><strong id="v-sig-rem">70%</strong></label>
+            <input type="range" id="s-sig-rem" min="0" max="100" step="5" value="70">
+          </div>
+          <div class="tw-ctrl">
+            <label for="s-spd-boost"><span>Express Shuttle / Road Speed Gain</span><strong id="v-spd-boost">+35%</strong></label>
+            <input type="range" id="s-spd-boost" min="0" max="80" step="5" value="35">
+          </div>
+          <div class="tw-kpis" aria-live="polite">
+            <div class="tw-kpi"><div class="tw-kpi-l">Baseline Time</div><div class="tw-kpi-v" id="o-c-base">—</div></div>
+            <div class="tw-kpi"><div class="tw-kpi-l">Upgraded Time</div><div class="tw-kpi-v" id="o-c-up">—</div></div>
+            <div class="tw-kpi"><div class="tw-kpi-l">Minutes Saved</div><div class="tw-kpi-v is-ok" id="o-c-save">—</div></div>
+            <div class="tw-kpi"><div class="tw-kpi-l">&lt; 45 Min Target</div><div class="tw-kpi-v" id="o-c-45">—</div></div>
+          </div>
+          <p class="tw-assump" id="a-commute">—</p>
+        </article>
+
+        <article class="tw-sim" aria-labelledby="sim-land-h">
+          <div class="tw-sim-head">
+            <h3 id="sim-land-h">Brownfield Land Activation</h3>
+            <span class="tw-tag">0-D Exploratory</span>
+          </div>
+          <p class="tw-sub" id="lbl-land">—</p>
+          <div class="tw-ctrl">
+            <label for="s-act-pct"><span>Idle Industrial Plots Activated</span><strong id="v-act-pct">40%</strong></label>
+            <input type="range" id="s-act-pct" min="5" max="100" step="5" value="40">
+          </div>
+          <div class="tw-ctrl">
+            <label for="s-far"><span>Permitted Vertical FAR</span><strong id="v-far">2.5</strong></label>
+            <input type="range" id="s-far" min="1.0" max="4.0" step="0.25" value="2.5">
+          </div>
+          <div class="tw-kpis" aria-live="polite">
+            <div class="tw-kpi"><div class="tw-kpi-l">Activated Land</div><div class="tw-kpi-v" id="o-l-acres">—</div></div>
+            <div class="tw-kpi"><div class="tw-kpi-l">Built-Up Floor Area</div><div class="tw-kpi-v" id="o-l-sqm">—</div></div>
+            <div class="tw-kpi" style="grid-column:1 / -1;"><div class="tw-kpi-l">Exploratory Lab / Office Workspace Capacity</div><div class="tw-kpi-v is-ok" id="o-l-jobs">—</div></div>
+          </div>
+          <p class="tw-assump" id="a-land">—</p>
+        </article>
+
+        <article class="tw-sim" aria-labelledby="sim-drain-h">
+          <div class="tw-sim-head">
+            <h3 id="sim-drain-h">Monsoon Drain &amp; Flood Stress</h3>
+            <span class="tw-tag">0-D Exploratory</span>
+          </div>
+          <p class="tw-sub" id="lbl-drain">—</p>
+          <div class="tw-ctrl">
+            <label for="s-rain"><span>Hourly Rainfall</span><strong id="v-rain">70 mm</strong></label>
+            <input type="range" id="s-rain" min="15" max="150" step="5" value="70">
+          </div>
+          <div class="tw-ctrl">
+            <label for="s-block"><span>Drain Blocked by Silt / Waste</span><strong id="v-block">50%</strong></label>
+            <input type="range" id="s-block" min="0" max="90" step="5" value="50">
+          </div>
+          <div class="tw-kpis" aria-live="polite">
+            <div class="tw-kpi"><div class="tw-kpi-l">Storm Runoff</div><div class="tw-kpi-v" id="o-d-in">—</div></div>
+            <div class="tw-kpi"><div class="tw-kpi-l">Drain Capacity</div><div class="tw-kpi-v" id="o-d-cap">—</div></div>
+            <div class="tw-kpi" style="grid-column:1 / -1;"><div class="tw-kpi-l">Street Overflow (Excess)</div><div class="tw-kpi-v" id="o-d-ex">—</div></div>
+          </div>
+          <p class="tw-assump" id="a-drain">—</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="bn-heading">
+      <div class="tw-sec-head">
+        <div>
+          <h2 id="bn-heading" data-i18n="bn_h">2. Bottleneck-to-Action Matrix</h2>
+          <p data-i18n="bn_sub">Every structural bottleneck below links straight into Parishkar's 6-step Solve Playbook and a pre-filled statutory RTI draft.</p>
+        </div>
+        <a href="reforms.html" class="tw-btn tw-btn-sm">Open 9-Sector Reform Registry →</a>
+      </div>
+      <div id="tw-bn-grid" class="tw-bn-grid" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="ft-brand">
+    <div class="ft-wordmark">
+      <img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24">
+      <span class="k-wordmark-first">Parishkar</span>
+    </div>
+    <span>Exploratory City Digital Twin · Kalyani &amp; Purulia</span>
+  </div>
+  <div class="ft-links">
+    <a href="solve.html">Solve Anything</a>
+    <a href="blueprint.html">Blueprint</a>
+    <a href="accountability.html">Accountability</a>
+    <a href="reforms.html">Reforms</a>
+    <a href="rti-letter.html">Write RTI</a>
+    <a href="offices.html">Offices</a>
+    <a href="accessibility.html">Accessibility</a>
+  </div>
+</footer>
+
+<script src="system-twin.js"></script>
+<script src="site-shell.js" defer></script>
+<script>
+(function () {
+  'use strict';
+
+  const I18N = {
+    en: {
+      kicker: 'Exploratory Civic Twin · system-twin.js',
+      title: 'Model the Fix.<br><em>Before Spending a Rupee.</em>',
+      sub: 'Compare Kalyani and Purulia using open, assumption-transparent 0-D models for corridor commute bottlenecks, brownfield industrial land activation, and monsoon drainage—wired straight into Parishkar\'s 6-step legal and reform loop.',
+      sim_h: '1. Interactive Bottleneck Simulators',
+      sim_sub: 'Adjust real policy levers—signal-free expressways, brownfield industrial estate activation, and pre-monsoon drain desilting—to see how structural bottlenecks move.',
+      bn_h: '2. Bottleneck-to-Action Matrix',
+      bn_sub: 'Every structural bottleneck below links straight into Parishkar\'s 6-step Solve Playbook and a pre-filled statutory RTI draft.',
+    },
+    bn: {
+      kicker: 'নাগরিক ডিজিটাল টুইন · system-twin.js',
+      title: 'খরচের আগেই<br><em>সমাধান যাচাই করুন।</em>',
+      sub: 'কল্যাণী ও পুরুলিয়ার যাতায়াত, শিল্প-জমি এবং বর্ষার নিকাশি সমস্যা উন্মুক্ত 0-D মডেলে পরীক্ষা করুন এবং সরাসরি RTI ও সংস্কার তালিকায় যুক্ত করুন।',
+      sim_h: '১. ইন্টারেক্টিভ সমস্যা সিমুলেটর',
+      sim_sub: 'সিগন্যাল-মুক্ত সড়ক, অব্যবহৃত শিল্প-জমি ব্যবহার এবং নর্দমা সংস্কারের প্রভাব নিচে স্লাইডার সরিয়ে দেখুন।',
+      bn_h: '২. মূল বাধা ও সমাধান তালিকা',
+      bn_sub: 'প্রতিটি বাধার পাশে সরাসরি ৬-ধাপের সমাধান গাইড এবং RTI খসড়ার লিঙ্ক রয়েছে।',
+    },
+    hi: {
+      kicker: 'नागरिक डिजिटल ट्विन · system-twin.js',
+      title: 'खर्च से पहले<br><em>समाधान का मॉडल देखें।</em>',
+      sub: 'कल्याणी और पुरुलिया के यातायात, औद्योगिक भूमि और जल निकासी अवरोधों को खुले 0-D मॉडल में परखें और सीधे RTI व सुधार रजिस्ट्री से जोड़ें।',
+      sim_h: '1. इंटरैक्टिव अवरोध सिम्युलेटर',
+      sim_sub: 'सिग्नल-मुक्त मार्ग, खाली औद्योगिक प्लॉट और नाली सफाई के असर को स्लाइडर बदलकर देखें।',
+      bn_h: '2. मुख्य अवरोध और समाधान सूची',
+      bn_sub: 'हर अवरोध के साथ 6-चरणीय समाधान गाइड और तैयार RTI ड्राफ़्ट लिंक जुड़ा है।',
+    },
+  };
+
+  let curLang = 'en';
+  try {
+    const s = localStorage.getItem('kasa_lang') || 'en';
+    if (I18N[s]) curLang = s;
+  } catch {}
+
+  const t = (k) => (I18N[curLang] && I18N[curLang][k]) || I18N.en[k] || k;
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+  let cities = [];
+  let activeCityId = 'kalyani';
+
+  function getCity() {
+    return cities.find((c) => c.id === activeCityId) || cities[0];
+  }
+
+  function applyLang(lang) {
+    curLang = I18N[lang] ? lang : 'en';
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+    renderSwitch();
+    renderCity(false);
+  }
+
+  function renderSwitch() {
+    const wrap = document.getElementById('tw-switch');
+    if (!wrap || !cities.length) return;
+    wrap.innerHTML = cities.map((c) => {
+      const name = (c.name && (c.name[curLang] || c.name.en)) || c.id;
+      return `<button type="button" class="tw-city-btn" data-city="${esc(c.id)}" aria-pressed="${c.id === activeCityId ? 'true' : 'false'}">${esc(name)} Twin</button>`;
+    }).join('');
+    wrap.querySelectorAll('.tw-city-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCityId = btn.dataset.city;
+        try {
+          const qs = new URLSearchParams(location.search);
+          qs.set('city', activeCityId);
+          history.replaceState(null, '', `${location.pathname}?${qs.toString()}`);
+        } catch {}
+        renderSwitch();
+        renderCity(true);
+      });
+    });
+  }
+
+  function runSimulators() {
+    const c = getCity();
+    if (!c || !window.ParishkarTwin) return;
+    const d = c.defaults;
+
+    const sigRem = Number(document.getElementById('s-sig-rem').value);
+    const spdBoost = Number(document.getElementById('s-spd-boost').value);
+    document.getElementById('v-sig-rem').textContent = `${sigRem}%`;
+    document.getElementById('v-spd-boost').textContent = `+${spdBoost}%`;
+    const comm = window.ParishkarTwin.corridorCommute({
+      distanceKm: d.distanceKm,
+      baseSpeedKmh: d.baseSpeedKmh,
+      signalBottlenecks: d.signalBottlenecks,
+      delayPerSignalMin: d.delayPerSignalMin,
+      signalRemovalPct: sigRem,
+      expressSpeedBoostPct: spdBoost,
+    });
+    document.getElementById('o-c-base').textContent = `${Math.round(comm.baselineMinutes)} min`;
+    document.getElementById('o-c-up').textContent = `${Math.round(comm.upgradedMinutes)} min`;
+    document.getElementById('o-c-save').textContent = `−${Math.round(comm.minutesSaved)} min`;
+    const c45 = document.getElementById('o-c-45');
+    c45.textContent = comm.under45Min ? 'YES (Met)' : 'Not yet';
+    c45.className = `tw-kpi-v ${comm.under45Min ? 'is-ok' : 'is-bad'}`;
+    document.getElementById('a-commute').textContent = comm.assumptions;
+
+    const actPct = Number(document.getElementById('s-act-pct').value);
+    const far = Number(document.getElementById('s-far').value);
+    document.getElementById('v-act-pct').textContent = `${actPct}%`;
+    document.getElementById('v-far').textContent = far.toFixed(2);
+    const land = window.ParishkarTwin.brownfieldActivation({
+      idleAcres: d.idleAcres,
+      activatePct: actPct,
+      far,
+      sqmPerWorkspace: d.sqmPerWorkspace,
+    });
+    document.getElementById('o-l-acres').textContent = `${land.activatedAcres.toFixed(1)} ac`;
+    document.getElementById('o-l-sqm').textContent = `${Math.round(land.builtUpSqm).toLocaleString('en-IN')} m²`;
+    document.getElementById('o-l-jobs').textContent = `~${land.workspaceCapacity.toLocaleString('en-IN')} seats`;
+    document.getElementById('a-land').textContent = land.assumptions;
+
+    const rainMm = Number(document.getElementById('s-rain').value);
+    const blockPct = Number(document.getElementById('s-block').value);
+    document.getElementById('v-rain').textContent = `${rainMm} mm`;
+    document.getElementById('v-block').textContent = `${blockPct}%`;
+    const dr = window.ParishkarTwin.rainfallStorage({
+      rainMm,
+      catchmentM2: 20000,
+      runoffCoefficient: 0.75,
+      drainLps: d.drainLps,
+      storageLitres: 50000,
+      durationMinutes: 60,
+      blockedFraction: blockPct / 100,
+    });
+    const fmtKL = (l) => `${(l / 1000).toLocaleString('en-IN', { maximumFractionDigits: 1 })} kL`;
+    document.getElementById('o-d-in').textContent = fmtKL(dr.incomingLitres);
+    document.getElementById('o-d-cap').textContent = fmtKL(dr.drainCapacityLitres);
+    const ex = document.getElementById('o-d-ex');
+    ex.textContent = dr.excessLitres > 0 ? fmtKL(dr.excessLitres) : '0 kL (No overflow)';
+    ex.className = `tw-kpi-v ${dr.excessLitres > 0 ? 'is-bad' : 'is-ok'}`;
+    document.getElementById('a-drain').textContent = dr.assumptions;
+  }
+
+  function resetDefaults() {
+    const c = getCity();
+    if (!c) return;
+    const d = c.defaults;
+    document.getElementById('s-sig-rem').value = d.signalRemovalPct;
+    document.getElementById('s-spd-boost').value = d.expressSpeedBoostPct;
+    document.getElementById('s-act-pct').value = d.activatePct;
+    document.getElementById('s-far').value = d.far;
+    document.getElementById('s-rain').value = d.rainMm;
+    document.getElementById('s-block').value = d.blockedPct;
+    runSimulators();
+  }
+
+  function renderCity(resetSliders) {
+    const c = getCity();
+    if (!c) return;
+    const sub = (c.subtitle && (c.subtitle[curLang] || c.subtitle.en)) || '';
+    const thesis = document.getElementById('tw-thesis');
+    if (thesis) {
+      thesis.innerHTML =
+        `<h2>${esc(sub)}</h2>` +
+        `<p>${esc(c.thesis)}</p>` +
+        '<div class="tw-anchors">' +
+          c.anchors.map((a) => `<div class="tw-anchor"><strong>${esc(a.name)}</strong><span>${esc(a.role)}</span></div>`).join('') +
+        '</div>';
+    }
+
+    document.getElementById('lbl-corridor').textContent = c.defaults.corridor_label;
+    document.getElementById('lbl-land').textContent = `${c.defaults.land_label} (${c.defaults.idleAcres} ac baseline)`;
+    document.getElementById('lbl-drain').textContent = c.defaults.drain_label;
+
+    const bnGrid = document.getElementById('tw-bn-grid');
+    if (bnGrid) {
+      bnGrid.innerHTML = c.bottlenecks.map((b) => {
+        const rtiQs = new URLSearchParams({ topic: b.rti_topic, dept: b.rti_dept }).toString();
+        return (
+          '<article class="tw-bn">' +
+            `<h3>${esc(b.title)}</h3>` +
+            `<div><div class="tw-bn-label">Why It Stalls</div><p>${esc(b.why)}</p></div>` +
+            `<div><div class="tw-bn-label">Structural Fix</div><p>${esc(b.fix)}</p></div>` +
+            '<div class="tw-bn-foot">' +
+              `<a class="tw-btn tw-btn-sm tw-btn-primary" href="solve.html?sector=${esc(b.solve_sector)}">Open 6-Step Playbook →</a>` +
+              `<a class="tw-btn tw-btn-sm" href="rti-letter.html?${esc(rtiQs)}">Draft RTI</a>` +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    if (resetSliders) resetDefaults();
+    else runSimulators();
+  }
+
+  function wireControls() {
+    ['s-sig-rem', 's-spd-boost', 's-act-pct', 's-far', 's-rain', 's-block'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', runSimulators);
+    });
+    document.getElementById('tw-reset-sliders')?.addEventListener('click', resetDefaults);
+    document.getElementById('tw-export-md')?.addEventListener('click', () => {
+      const c = getCity();
+      if (!c) return;
+      const lines = [
+        `# ${c.name.en} Digital Twin Brief — Parishkar`,
+        '',
+        c.thesis,
+        '',
+        '## Anchor Institutions & Verified Baselines',
+        ...c.anchors.map((a) => `- **${a.name}**: ${a.role}`),
+        '',
+        '## Priority Bottlenecks & Fixes',
+        ...c.bottlenecks.map((b, i) => `${i + 1}. **${b.title}** — ${b.fix} (RTI target: ${b.rti_dept})`),
+        '',
+        '_Exploratory 0-D models via Parishkar system-twin.js (CC BY 4.0)._',
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${c.id}-digital-twin-brief.md`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      const toast = document.getElementById('tw-toast');
+      if (toast) {
+        toast.textContent = 'Brief downloaded.';
+        setTimeout(() => { toast.textContent = ''; }, 2000);
+      }
+    });
+  }
+
+  async function init() {
+    wireControls();
+    document.addEventListener('parishkar:lang', (e) => applyLang((e && e.detail) || 'en'));
+    try {
+      const qs = new URLSearchParams(location.search);
+      const reqCity = qs.get('city');
+      const res = await fetch('data/city-twins.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      cities = Array.isArray(data.cities) ? data.cities : [];
+      if (reqCity && cities.some((c) => c.id === reqCity)) activeCityId = reqCity;
+      applyLang(curLang);
+      resetDefaults();
+    } catch (err) {
+      const thesis = document.getElementById('tw-thesis');
+      if (thesis) thesis.innerHTML = `<p>Could not load city twins: ${esc(err.message)}. Serve Parishkar over HTTP.</p>`;
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

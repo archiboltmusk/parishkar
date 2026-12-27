@@ -1,0 +1,475 @@
+{
+  "schema_version": "1.0.0",
+  "updated": "2026-12-27",
+  "licence": "CC BY 4.0",
+  "loop_stages": [
+    { "id": "prove", "num": "01", "en": "Prove", "bn": "প্রমাণ সংগ্রহ", "hi": "सबूत जुटाएँ" },
+    { "id": "measure", "num": "02", "en": "Measure", "bn": "তথ্য যাচাই", "hi": "आँकड़े जाँचें" },
+    { "id": "owner", "num": "03", "en": "Pin Owner", "bn": "দায়িত্বশীল চিহ্নিত", "hi": "जिम्मेदार तय करें" },
+    { "id": "escalate", "num": "04", "en": "Escalate", "bn": "আইনি পদক্ষেপ", "hi": "कानूनी कार्रवाई" },
+    { "id": "model", "num": "05", "en": "Model Fix", "bn": "সমাধান মডেল", "hi": "समाधान मॉडल" },
+    { "id": "reform", "num": "06", "en": "Lock Reform", "bn": "স্থায়ী সংস্কার", "hi": "स्थायी सुधार" }
+  ],
+  "playbooks": [
+    {
+      "id": "urban_civic",
+      "sector_id": null,
+      "label": { "en": "Roads, Drains & Water", "bn": "রাস্তা, নর্দমা ও জল", "hi": "सड़क, नाली और पानी" },
+      "example": {
+        "en": "Blocked drain, broken road, waterlogging, or dry village tap",
+        "bn": "বন্ধ নর্দমা, ভাঙা রাস্তা, জলাবদ্ধতা বা জল না আসা কল",
+        "hi": "बंद नाली, टूटी सड़क, जलभराव या सूखा नल"
+      },
+      "broken_way": "Posting an angry photo on Facebook with no GPS, no ward number, and no docket ID—forgotten in 48 hours.",
+      "sla": "7–15d Municipal / BDO · 21d CPGRAMS · 30d RTI Sec 6(1)",
+      "rti_topic": "Work order, contractor name, sanction cost, and completion status for ward infrastructure",
+      "rti_dept": "Municipality / Block Development Officer / PHED",
+      "steps": {
+        "prove": {
+          "action": "Capture a live GPS-tagged photo from the exact spot so the location and timestamp cannot be disputed.",
+          "cta": "Report on Map",
+          "href": "kasa.html#report"
+        },
+        "measure": {
+          "action": "Check the ward's open backlog, contractor history, and district baseline (e.g. tap-water and road metrics).",
+          "cta": "Open Ward & Works",
+          "href": "works.html"
+        },
+        "owner": {
+          "action": "Identify the exact Ward Councillor, Municipal Executive Officer, or BDO and SPIO responsible for that asset.",
+          "cta": "Find Exact Officer",
+          "href": "offices.html"
+        },
+        "escalate": {
+          "action": "If unresolved past the local SLA, file CPGRAMS (21d) and an RTI asking for the work order, bill paid, and inspection report.",
+          "cta": "Draft Pre-filled RTI",
+          "href": "rti-letter.html"
+        },
+        "model": {
+          "action": "Run the exploratory storm-drainage / water-balance twin below to quantify why siltation or pipe gaps cause overflow.",
+          "cta": "Open Blueprint",
+          "href": "blueprint.html"
+        },
+        "reform": {
+          "action": "Require a public QR signboard linking every public work to its contractor, warranty period, and neighbour-verified closure.",
+          "cta": "Log Systemic Reform",
+          "href": "reforms.html"
+        }
+      }
+    },
+    {
+      "id": "healthcare",
+      "sector_id": "healthcare",
+      "label": { "en": "Healthcare & Clinics", "bn": "স্বাস্থ্য ও ক্লিনিক", "hi": "स्वास्थ्य और क्लिनिक" },
+      "example": {
+        "en": "Unverified practitioner, missing PHC medicines, or illegal Schedule H/X dispensing",
+        "bn": "ভুয়া চিকিৎসক, PHC-তে ওষুধ না থাকা বা অবৈধ ওষুধ বিক্রি",
+        "hi": "फर्जी डॉक्टर, PHC में दवा की कमी या अवैध दवा बिक्री"
+      },
+      "broken_way": "Arguing verbally at the clinic counter or sharing unverified rumours without checking official registries.",
+      "sla": "21d CMOH / Drug Inspector · 30d WBMC / NMC · 30d RTI",
+      "rti_topic": "PHC doctor attendance, medicine stockout register, and Clinical Establishment registration status",
+      "rti_dept": "Chief Medical Officer of Health (CMOH) / District Drug Control",
+      "steps": {
+        "prove": {
+          "action": "Verify the practitioner's registration number against NMC UPIR / State Council and save clinic signboard + prescription proof.",
+          "cta": "Run Clinic Check",
+          "href": "health-check.html"
+        },
+        "measure": {
+          "action": "Review district health delivery gaps (ANC coverage, rural vs urban budget split, pending UCs) in the Sector Radar.",
+          "cta": "View Health Radar",
+          "href": "accountability.html#healthcare"
+        },
+        "owner": {
+          "action": "Route by violation: unregistered clinic → CMOH & DM; scope misconduct → State Medical Council; Schedule drugs → Drug Inspector.",
+          "cta": "Check Health Offices",
+          "href": "offices.html"
+        },
+        "escalate": {
+          "action": "Submit the drafted statutory complaint under the Clinical Establishments Act / Drugs & Cosmetics Act, followed by a 30-day RTI.",
+          "cta": "Draft Health RTI",
+          "href": "rti-letter.html"
+        },
+        "model": {
+          "action": "Use the Degree Guide and early-detection triage standards to show what safe, verifiable primary care looks like.",
+          "cta": "Open Degree Guide",
+          "href": "degree-guide.html"
+        },
+        "reform": {
+          "action": "Push for monthly block-wise PHC medicine stockout logs and mandatory QR registration badges on every clinic board.",
+          "cta": "Health Reforms",
+          "href": "reforms.html?sector=healthcare"
+        }
+      }
+    },
+    {
+      "id": "anti_corrupt",
+      "sector_id": "anti_corrupt",
+      "label": { "en": "Bribes, Fees & Funds", "bn": "ঘুষ, ফি ও সরকারি তহবিল", "hi": "रिश्वत, शुल्क और फंड" },
+      "example": {
+        "en": "Extra cash demanded over official fee, ghost work, or unspent MLA/MP funds",
+        "bn": "সরকারি ফির বেশি টাকা দাবি, ভুয়া কাজ বা অব্যবহৃত তহবিল",
+        "hi": "तय शुल्क से अधिक माँग, फर्जी काम या बिना खर्च फंड"
+      },
+      "broken_way": "Paying quietly out of fear of delay, leaving no statistical pattern and no audit trail.",
+      "sla": "Immediate official fee check · 21d CPGRAMS · 30d RTI Sec 6(1)",
+      "rti_topic": "Certified copy of official fee schedule, Utilisation Certificate, and sanction order",
+      "rti_dept": "District Magistrate / Finance Dept / Anti-Corruption Branch",
+      "steps": {
+        "prove": {
+          "action": "Compare the asked amount against the gazetted official fee and log the zero-PII fee-vs-asked pattern immediately.",
+          "cta": "Log Fee vs. Asked",
+          "href": "bribe-log.html"
+        },
+        "measure": {
+          "action": "Cross-check CAG audit flags (pending UCs, unspent SNA balances) and local MLA/MP area-fund spending.",
+          "cta": "Check Tax & MLALAD",
+          "href": "mlalad.html"
+        },
+        "owner": {
+          "action": "Identify the SPIO, Vigilance Officer, and Head of Office responsible for that counter or scheme.",
+          "cta": "Trace Power Tree",
+          "href": "power-tree.html"
+        },
+        "escalate": {
+          "action": "File an RTI under Sec 6(1) asking for the exact statutory fee notification, pending application queue, and UC status.",
+          "cta": "Draft Audit RTI",
+          "href": "rti-letter.html"
+        },
+        "model": {
+          "action": "Publish days-pending counters (Silpasathi / permit clocks) and faceless fee receipts so discretion disappears.",
+          "cta": "Open Friction Map",
+          "href": "friction-map.html"
+        },
+        "reform": {
+          "action": "Submit a sourced process fix to replace cash counters and manual sign-offs with time-bound digital ledgers.",
+          "cta": "Anti-Corruption Reforms",
+          "href": "reforms.html?sector=anti_corrupt"
+        }
+      }
+    },
+    {
+      "id": "judiciary",
+      "sector_id": "judiciary",
+      "label": { "en": "Courts & Case Delays", "bn": "আদালত ও মামলার বিলম্ব", "hi": "अदालत और केस में देरी" },
+      "example": {
+        "en": "Undated/orphan case, unserved summons, missing order upload, or chronic adjournments",
+        "bn": "তারিখবিহীন মামলা, সমন জারি না হওয়া বা অর্ডার আপলোড না হওয়া",
+        "hi": "बिना तारीख केस, समन न मिलना या ऑर्डर अपलोड न होना"
+      },
+      "broken_way": "Waiting passively for years without checking CNR status, NSTEP delivery logs, or e-Sewa Kendra escalation.",
+      "sla": "e-Sewa Kendra / DLSA · 30d RTI to District Judge / HC PIO",
+      "rti_topic": "Status of undated case listing, NSTEP summons delivery log, and e-Courts Phase III digitization",
+      "rti_dept": "PIO, District Judge Court Office / High Court Registry",
+      "steps": {
+        "prove": {
+          "action": "Record the 16-digit CNR number, last order date, adjournment reasons, and NSTEP summons status from e-Courts.",
+          "cta": "Open Judiciary Hub",
+          "href": "courts.html"
+        },
+        "measure": {
+          "action": "Benchmark the delay against official NJDG pendency, vacancy, and Phase III utilization data.",
+          "cta": "View Judiciary Radar",
+          "href": "accountability.html#judiciary"
+        },
+        "owner": {
+          "action": "Locate the District Judge Court PIO, e-Sewa Kendra, and District Legal Services Authority (DLSA).",
+          "cta": "Check Offices & SLA",
+          "href": "offices.html"
+        },
+        "escalate": {
+          "action": "Request listing/order upload via e-Sewa Kendra and file an administrative RTI (not challenging judicial orders) on listing rules and vacancies.",
+          "cta": "Draft Court Admin RTI",
+          "href": "rti-letter.html"
+        },
+        "model": {
+          "action": "Review the 11 e-Courts Phase III, NSTEP, citation-verification, and AI Audit Manifest upgrades.",
+          "cta": "Inspect 11 Upgrades",
+          "href": "courts.html"
+        },
+        "reform": {
+          "action": "Contribute a sourced judiciary upgrade (court-complex SLA, adjournment attribution, or NSTEP tracking) via GitHub.",
+          "cta": "Judiciary Reforms",
+          "href": "reforms.html?sector=judiciary"
+        }
+      }
+    },
+    {
+      "id": "education",
+      "sector_id": "education",
+      "label": { "en": "Schools & Education", "bn": "বিদ্যালয় ও শিক্ষা", "hi": "स्कूल और शिक्षा" },
+      "example": {
+        "en": "Single-teacher or zero-teacher school, broken toilets, or missing mid-day meal / scholarships",
+        "bn": "শিক্ষক শূন্য স্কুল, ভাঙা শৌচাগার বা মিড-ডে মিলের সমস্যা",
+        "hi": "शिक्षक की कमी, टूटे शौचालय या मिड-डे मील की समस्या"
+      },
+      "broken_way": "Complaining only to the headmaster, who has no transfer or capital-grant authority.",
+      "sla": "15d SI/DI of Schools · 21d CPGRAMS · 30d RTI Sec 6(1)",
+      "rti_topic": "Sanctioned vs posted teachers, UDISE+ infrastructure status, and school grant utilisation",
+      "rti_dept": "District Inspector of Schools (SE/PE) / School Education Dept",
+      "steps": {
+        "prove": {
+          "action": "Log resident-verified school checks (teacher presence, drinking water, usable girls' toilet) with GPS proof.",
+          "cta": "Open Schools Layer",
+          "href": "schools.html"
+        },
+        "measure": {
+          "action": "Check UDISE+ 2024–25 staffing mismatches (single-teacher vs zero-enrolment schools) and budget execution.",
+          "cta": "View Education Radar",
+          "href": "accountability.html#education"
+        },
+        "owner": {
+          "action": "Pin the Sub-Inspector (SI) of Schools, District Inspector (DI) of Schools, and SMC chairperson.",
+          "cta": "Find Education SPIO",
+          "href": "offices.html"
+        },
+        "escalate": {
+          "action": "File a 30-day RTI requesting sanctioned vs posted teachers for the block and composite school grant bills.",
+          "cta": "Draft School RTI",
+          "href": "rti-letter.html"
+        },
+        "model": {
+          "action": "Use block-level teacher-rationalisation and foundational-literacy benchmarks to propose a concrete reallocation.",
+          "cta": "Open Blueprint",
+          "href": "blueprint.html"
+        },
+        "reform": {
+          "action": "Log a sourced policy fix for transparent teacher rationalisation and public monthly attendance dashboards.",
+          "cta": "Education Reforms",
+          "href": "reforms.html?sector=education"
+        }
+      }
+    },
+    {
+      "id": "industry",
+      "sector_id": "industry",
+      "label": { "en": "Industry, Permits & Urban Growth", "bn": "শিল্প, অনুমতি ও নগর উন্নয়ন", "hi": "उद्योग, अनुमति और शहरी विकास" },
+      "example": {
+        "en": "Stalled MSME clearance, erratic industrial feeder power, or idle industrial estate plots",
+        "bn": "আটকে থাকা MSME অনুমতি, বিদ্যুতের সমস্যা বা অব্যবহৃত শিল্প জমি",
+        "hi": "अटकी MSME मंजूरी, बिजली कटौती या खाली औद्योगिक प्लॉट"
+      },
+      "broken_way": "Chasing individual officers informally while delays stay invisible to the public and investors.",
+      "sla": "Silpasathi statutory clock · 21d CPGRAMS · 30d RTI Sec 6(1)",
+      "rti_topic": "Days pending on Silpasathi applications, industrial estate plot allotment, and 33kV/11kV feeder outage logs",
+      "rti_dept": "General Manager, District Industries Centre (DIC) / WBIDC",
+      "steps": {
+        "prove": {
+          "action": "Record exact application dates, days pending, and repeated red-tape loops in the private Friction Map.",
+          "cta": "Log on Friction Map",
+          "href": "friction-map.html"
+        },
+        "measure": {
+          "action": "Compare budgeted capital outlay vs actual execution and district industrial readiness in the Sector Radar.",
+          "cta": "View Industry Radar",
+          "href": "accountability.html#industry"
+        },
+        "owner": {
+          "action": "Pin the DIC General Manager, Silpasathi nodal officer, and local WBSEDCL substation engineer.",
+          "cta": "Find Industry Offices",
+          "href": "offices.html"
+        },
+        "escalate": {
+          "action": "File an RTI asking for the application-wise days-pending table and list of unutilised industrial estate plots.",
+          "cta": "Draft Clearance RTI",
+          "href": "rti-letter.html"
+        },
+        "model": {
+          "action": "Pair brownfield industrial plots with anchor institutions (e.g. Purulia Solar/Craft/GMC or Kalyani AIIMS–NIBMG–IISER–IIIT).",
+          "cta": "View City Blueprint",
+          "href": "blueprint.html"
+        },
+        "reform": {
+          "action": "Push for deemed approvals after statutory deadlines and public monthly clearance-clock dashboards.",
+          "cta": "Industry Reforms",
+          "href": "reforms.html?sector=industry"
+        }
+      }
+    },
+    {
+      "id": "welfare",
+      "sector_id": "welfare",
+      "label": { "en": "Welfare, Ration & Pensions", "bn": "কল্যাণ, রেশন ও পেনশন", "hi": "कल्याण, राशन और पेंशन" },
+      "example": {
+        "en": "Stopped pension, missing PMAY-U / ration allotment, or delayed rural job wages",
+        "bn": "বন্ধ পেনশন, রেশন বা আবাস যোজনার তালিকা থেকে বাদ পড়া",
+        "hi": "रुकी पेंशन, राशन कटौती या आवास सूची में गड़बड़ी"
+      },
+      "broken_way": "Making repeated unreceipted visits to the block office with no acknowledgement number.",
+      "sla": "7–15d BDO · 21d CPGRAMS · 30d RTI Sec 6(1)",
+      "rti_topic": "Beneficiary verification status, reason for hold/rejection, and date of DBT release",
+      "rti_dept": "Block Development Officer (BDO) / District Social Welfare Officer",
+      "steps": {
+        "prove": {
+          "action": "Keep the application acknowledgement slip, date of submission, and bank passbook / DBT screenshot.",
+          "cta": "Track Your Case",
+          "href": "case.html"
+        },
+        "measure": {
+          "action": "Check state welfare spend vs CAG findings on unspent cess and rural tap/housing coverage.",
+          "cta": "View Welfare Radar",
+          "href": "accountability.html#welfare"
+        },
+        "owner": {
+          "action": "Identify the Block Development Officer (BDO), Inspector of Food & Supplies, and District Social Welfare SPIO.",
+          "cta": "Find Block Offices",
+          "href": "offices.html"
+        },
+        "escalate": {
+          "action": "File a 30-day RTI asking for the exact recorded reason for rejection/delay and the date of next payment.",
+          "cta": "Draft Welfare RTI",
+          "href": "rti-letter.html"
+        },
+        "model": {
+          "action": "Demand ward/GP noticeboard beneficiary lists and automated SMS status updates on every DBT hold.",
+          "cta": "Open Noticeboard",
+          "href": "noticeboard.html"
+        },
+        "reform": {
+          "action": "Submit a systemic fix to publish machine-readable block-level grievance disposal times.",
+          "cta": "Welfare Reforms",
+          "href": "reforms.html?sector=welfare"
+        }
+      }
+    },
+    {
+      "id": "law_order",
+      "sector_id": "law_order",
+      "label": { "en": "Law, Order & Scams", "bn": "আইন-শৃঙ্খলা ও প্রতারণা", "hi": "कानून-व्यवस्था और ठगी" },
+      "example": {
+        "en": "Refusal to register FIR, cyber/UPI fraud, fake GST bill, or local safety hazard",
+        "bn": "FIR না নেওয়া, সাইবার/UPI প্রতারণা বা ভুয়া GST বিল",
+        "hi": "FIR दर्ज न होना, साइबर/UPI ठगी या नकली GST बिल"
+      },
+      "broken_way": "Delaying cyber-fraud reporting past the golden hour or leaving the police station without a GD/receipt.",
+      "sla": "Immediate 112 / 1930 Cyber · SP under Sec 173(4) BNSS · 21d CPGRAMS",
+      "rti_topic": "Action taken status on written complaint / GD entry and Police Complaints Authority disposal",
+      "rti_dept": "Superintendent of Police (SP) / Cyber Crime Cell",
+      "steps": {
+        "prove": {
+          "action": "Preserve transaction IDs, call logs, fake GST bills (verify via BillScan), and stamped complaint copies.",
+          "cta": "Check Scams & BillScan",
+          "href": "scams.html"
+        },
+        "measure": {
+          "action": "Check NCRB chargesheeting vs pendency and station-level accountability gaps in the Sector Radar.",
+          "cta": "View Law & Order Radar",
+          "href": "accountability.html#law_order"
+        },
+        "owner": {
+          "action": "Call 112 (emergency) or 1930 (cyber fraud immediately); if a station refuses an FIR, escalate in writing to the SP.",
+          "cta": "Open Helplines",
+          "href": "helplines.html"
+        },
+        "escalate": {
+          "action": "Send the written complaint to the SP by registered post and follow up via CPGRAMS / Police Complaints Authority.",
+          "cta": "Escalation Ladder",
+          "href": "escalate.html"
+        },
+        "model": {
+          "action": "Use clear citizen-verified scam playbooks and public station SLA logs to prevent repeat fraud.",
+          "cta": "Open Audit Radar",
+          "href": "radar.html"
+        },
+        "reform": {
+          "action": "Push for published station-wise complaint disposal times and open Police Complaints Authority outcomes.",
+          "cta": "Law & Order Reforms",
+          "href": "reforms.html?sector=law_order"
+        }
+      }
+    },
+    {
+      "id": "women_safety",
+      "sector_id": "women_safety",
+      "label": { "en": "Women & Child Safety", "bn": "নারী ও শিশু সুরক্ষা", "hi": "महिला और बाल सुरक्षा" },
+      "example": {
+        "en": "Unsafe unlit stretch, child marriage alert, domestic violence help, or workplace harassment",
+        "bn": "অন্ধকার অনিরাপদ রাস্তা, বাল্যবিবাহ বা পারিবারিক সহিংসতা",
+        "hi": "असुरक्षित अंधेरी सड़क, बाल विवाह या घरेलू हिंसा"
+      },
+      "broken_way": "Relying on informal community mediation when statutory protection officers and helplines exist.",
+      "sla": "Immediate 181 / 112 / 1098 · Sakhi One-Stop Centre · 21d CPGRAMS",
+      "rti_topic": "Streetlight repair SLA, Sakhi One-Stop Centre caseload, and District Protection Officer action count",
+      "rti_dept": "District Protection Officer / SP / Women & Child Development Dept",
+      "steps": {
+        "prove": {
+          "action": "For immediate danger call 112 / 181 / 1098; for unsafe dark zones, pin the exact GPS spot on the map.",
+          "cta": "Open Emergency Helplines",
+          "href": "helplines.html"
+        },
+        "measure": {
+          "action": "Check district NFHS-5 child-marriage rates and NCRB trends in the Accountability Radar.",
+          "cta": "View Safety Radar",
+          "href": "accountability.html#women_safety"
+        },
+        "owner": {
+          "action": "Contact the District Protection Officer, Sakhi One-Stop Centre, Childline 1098, or SP.",
+          "cta": "Find Protection Offices",
+          "href": "offices.html"
+        },
+        "escalate": {
+          "action": "Escalate stalled protection orders or unlit public-safety blackspots via State Women's Commission and CPGRAMS.",
+          "cta": "Open Escalation Guide",
+          "href": "escalate.html"
+        },
+        "model": {
+          "action": "Adopt dark-spot safety audits (streetlights + usable public toilets + patrol visibility) at the ward level.",
+          "cta": "Open Ward Playbook",
+          "href": "ward-playbook.html"
+        },
+        "reform": {
+          "action": "Require public district scorecards on One-Stop Centre response times and fast-track court disposal.",
+          "cta": "Women Safety Reforms",
+          "href": "reforms.html?sector=women_safety"
+        }
+      }
+    },
+    {
+      "id": "employment",
+      "sector_id": "employment",
+      "label": { "en": "Jobs, Wages & Skills", "bn": "কর্মসংস্থান, মজুরি ও দক্ষতা", "hi": "रोज़गार, मजदूरी और कौशल" },
+      "example": {
+        "en": "Delayed rural wages, unpaid construction worker cess benefits, or missing skill-centre access",
+        "bn": "বকেয়া মজুরি, নির্মাণ শ্রমিক কল্যাণ বা দক্ষতা প্রশিক্ষণের অভাব",
+        "hi": "बकाया मजदूरी, निर्माण श्रमिक लाभ या कौशल प्रशिक्षण की कमी"
+      },
+      "broken_way": "Accepting verbal promises of wage payment without demanding a dated work-demand receipt.",
+      "sla": "15d wage payment + delay compensation · 21d CPGRAMS · 30d RTI",
+      "rti_topic": "Muster roll payment dates, delay compensation paid, and BOCWW worker welfare cess disbursal",
+      "rti_dept": "Assistant Labour Commissioner / Block Development Officer",
+      "steps": {
+        "prove": {
+          "action": "Keep your job card / dated work-demand receipt, muster roll number, and wage-slip dates.",
+          "cta": "Track Public Works",
+          "href": "works.html"
+        },
+        "measure": {
+          "action": "Check PLFS youth unemployment figures, Rural Dev budget execution, and CAG unspent BOCWW cess.",
+          "cta": "View Employment Radar",
+          "href": "accountability.html#employment"
+        },
+        "owner": {
+          "action": "Pin the Assistant Labour Commissioner, Block Programme Officer, and BDO.",
+          "cta": "Find Labour Offices",
+          "href": "offices.html"
+        },
+        "escalate": {
+          "action": "File an RTI requesting muster-roll payment timestamps and why statutory delay compensation was not credited.",
+          "cta": "Draft Wage RTI",
+          "href": "rti-letter.html"
+        },
+        "model": {
+          "action": "Connect youth to verified free skill pathways, local clubs, and district economic engines (solar, crafts, agro, medtech).",
+          "cta": "Explore Jago & Skills",
+          "href": "jago.html"
+        },
+        "reform": {
+          "action": "Push for automatic bank-credited delay compensation and public monthly BOCWW cess disbursement ledgers.",
+          "cta": "Employment Reforms",
+          "href": "reforms.html?sector=employment"
+        }
+      }
+    }
+  ]
+}

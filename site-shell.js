@@ -25,7 +25,7 @@
       t_groups: 'Groups', t_demands: 'Public Demands', t_adopt: 'Adopt a Spot', t_playbook: 'Ward Playbook', t_digest: 'Weekly Digest', t_calendar: 'Civic Calendar',
       t_allreports: 'All Reports', t_toilets: 'Public Toilets', t_waste: 'Waste', t_schools: 'Schools', t_addtown: 'Add Your Town',
       t_mod: 'Moderation', t_partner: 'Partner Queue',
-      t_blueprint: 'Blueprint', t_how: 'Methodology', t_lifecycle: 'How It Works', t_faq: 'Help & FAQ', t_accessibility: 'Accessibility', t_rules: 'Rules', t_grievance: 'Grievance', t_privacy: 'Privacy', t_terms: 'Terms', t_changelog: 'Changelog',
+      t_solve: 'Solve Anything', t_twin: 'Digital Twin', t_blueprint: 'Blueprint', t_how: 'Methodology', t_lifecycle: 'How It Works', t_faq: 'Help & FAQ', t_accessibility: 'Accessibility', t_rules: 'Rules', t_grievance: 'Grievance', t_privacy: 'Privacy', t_terms: 'Terms', t_changelog: 'Changelog',
       bc_home: 'Home',
       case_title: 'Still unresolved past the fix date?', case_sub: 'Take official next steps using this case record.',
       grp_tools: 'Directories & RTI', grp_layers: 'Civic Layers', grp_about: 'About & Governance', t_powertree: 'Who do I call?', t_cadre: 'IAS & IPS Directory', t_audit: 'Asset-Jump Audit', t_rtiledger: 'RTI Ledger', t_bribelog: 'Fee vs. Asked', t_mlalad_short: 'MLALAD & MPLADS', t_rtivault_short: 'Public RTI Reply Vault', t_demands_charter: 'Demands Charter', t_events_pulse: 'Pulse Events', t_jago_short: 'Jago Purulia', t_whatsapp_card: 'Weekly WhatsApp Card', util_h: 'Share or verify this page', util_wa: 'WhatsApp', util_copy: 'Copy link', util_copied: 'Copied', util_print: 'Print', util_verify: 'Verify claims', util_fix: 'Report an error'
@@ -46,7 +46,7 @@
       t_groups: 'দলসমূহ', t_demands: 'নাগরিক দাবি', t_adopt: 'এলাকা দত্তক', t_playbook: 'ওয়ার্ড প্লেবুক', t_digest: 'সাপ্তাহিক সারাংশ', t_calendar: 'নাগরিক ক্যালেন্ডার',
       t_allreports: 'সব রিপোর্ট', t_toilets: 'পাবলিক টয়লেট', t_waste: 'বর্জ্য ব্যবস্থাপনা', t_schools: 'বিদ্যালয়', t_addtown: 'শহর যোগ করুন',
       t_mod: 'মডারেশন', t_partner: 'অফিসার কিউ',
-      t_blueprint: 'পরিকল্পনা', t_how: 'পদ্ধতি', t_lifecycle: 'কীভাবে কাজ করে', t_faq: 'সহায়তা ও FAQ', t_accessibility: 'অ্যাক্সেসিবিলিটি', t_rules: 'নিয়মাবলি', t_grievance: 'অভিযোগ আধিকারিক', t_privacy: 'গোপনীয়তা', t_terms: 'শর্তাবলি', t_changelog: 'পরিবর্তন তালিকা',
+      t_solve: 'সমাধান পদ্ধতি', t_twin: 'ডিজিটাল টুইন', t_blueprint: 'পরিকল্পনা', t_how: 'পদ্ধতি', t_lifecycle: 'কীভাবে কাজ করে', t_faq: 'সহায়তা ও FAQ', t_accessibility: 'অ্যাক্সেসিবিলিটি', t_rules: 'নিয়মাবলি', t_grievance: 'অভিযোগ আধিকারিক', t_privacy: 'গোপনীয়তা', t_terms: 'শর্তাবলি', t_changelog: 'পরিবর্তন তালিকা',
       bc_home: 'হোম',
       case_title: 'নির্ধারিত তারিখের পরেও সমাধান হয়নি?', case_sub: 'এই নথি ব্যবহার করে পরবর্তী সরকারি পদক্ষেপ নিন।',
       grp_layers: 'নাগরিক পরিষেবা', grp_about: 'পরিচিতি ও নিয়ম', util_h: 'এই পাতা শেয়ার বা যাচাই করুন', util_wa: 'WhatsApp', util_copy: 'লিঙ্ক কপি', util_copied: 'কপি হয়েছে', util_print: 'প্রিন্ট', util_verify: 'তথ্য যাচাই', util_fix: 'ভুল জানান'
@@ -67,7 +67,7 @@
       t_groups: 'समूह', t_demands: 'जन मांगें', t_adopt: 'स्थान गोद लें', t_playbook: 'वार्ड प्लेबुक', t_digest: 'साप्ताहिक सार', t_calendar: 'नागरिक कैलेंडर',
       t_allreports: 'सभी रिपोर्ट', t_toilets: 'सार्वजनिक शौचालय', t_waste: 'कचरा प्रबंधन', t_schools: 'स्कूल', t_addtown: 'शहर जोड़ें',
       t_mod: 'मॉडरेशन', t_partner: 'अधिकारी कतार',
-      t_blueprint: 'ब्लूप्रिंट', t_how: 'पद्धति', t_lifecycle: 'कैसे काम करता है', t_faq: 'सहायता और FAQ', t_accessibility: 'अभिगम्यता', t_rules: 'नियम', t_grievance: 'शिकायत अधिकारी', t_privacy: 'गोपनीयता', t_terms: 'शर्तें', t_changelog: 'बदलाव लॉग',
+      t_solve: 'समाधान गाइड', t_twin: 'डिजिटल ट्विन', t_blueprint: 'ब्लूप्रिंट', t_how: 'पद्धति', t_lifecycle: 'कैसे काम करता है', t_faq: 'सहायता और FAQ', t_accessibility: 'अभिगम्यता', t_rules: 'नियम', t_grievance: 'शिकायत अधिकारी', t_privacy: 'गोपनीयता', t_terms: 'शर्तें', t_changelog: 'बदलाव लॉग',
       bc_home: 'होम',
       case_title: 'तय तारीख के बाद भी समाधान नहीं हुआ?', case_sub: 'इस रिकॉर्ड के साथ अगला आधिकारिक कदम उठाएं।',
       grp_tools: 'निर्देशिका और RTI', grp_layers: 'नागरिक सेवाएं', grp_about: 'परिचय और नियम', util_h: 'इस पेज को शेयर या जांचें', util_wa: 'WhatsApp', util_copy: 'लिंक कॉपी', util_copied: 'कॉपी हुआ', util_print: 'प्रिंट', util_verify: 'दावे जांचें', util_fix: 'गलती बताएं'
@@ -180,6 +180,8 @@
       k: 'hub_about',
       tabs: [
         { href: 'index.html', k: 't_overview' },
+        { href: 'solve.html', k: 't_solve' },
+        { href: 'twin.html', k: 't_twin' },
         { href: 'blueprint.html', k: 't_blueprint' },
         { href: 'how-it-works.html', k: 't_lifecycle' },
         { href: 'methodology.html', k: 't_how' },
@@ -219,6 +221,8 @@
     {
       k: 'grp_tools',
       items: [
+        { href: 'solve.html', k: 't_solve', sub: '6-step loop to solve any civic problem' },
+        { href: 'twin.html', k: 't_twin', sub: 'City corridor, land & drainage simulator' },
         { href: 'events.html', k: 't_events_pulse', sub: 'Runs, builders, cleanups & RSVP' },
         { href: 'jago.html', k: 't_jago_short', sub: 'Gaps, 20 BDOs, free skills & clubs' },
         { href: 'reforms.html', k: 't_reforms', sub: '9-sector open loophole & reform registry' },
