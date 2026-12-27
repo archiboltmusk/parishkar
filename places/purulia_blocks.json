@@ -56,7 +56,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Arsha",
+      "sdt_code11": "02389",
+      "hq_lat": 23.32249,
+      "hq_lng": 86.16862
     },
     {
       "slug": "bagmundi",
@@ -82,7 +86,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Bagmundi",
+      "sdt_code11": "02392",
+      "hq_lat": 23.19486,
+      "hq_lng": 86.04924
     },
     {
       "slug": "balarampur",
@@ -107,7 +115,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Balarampur",
+      "sdt_code11": "02393",
+      "hq_lat": 23.09673,
+      "hq_lng": 86.22428
     },
     {
       "slug": "barabazar",
@@ -135,7 +147,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Barabazar",
+      "sdt_code11": "02394",
+      "hq_lat": 23.03026,
+      "hq_lng": 86.36129
     },
     {
       "slug": "bundwan",
@@ -161,7 +177,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Bundwan",
+      "sdt_code11": "02397",
+      "hq_lat": 22.87723,
+      "hq_lng": 86.50501
     },
     {
       "slug": "hura",
@@ -189,7 +209,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Hura",
+      "sdt_code11": "02386",
+      "hq_lat": 23.3016,
+      "hq_lng": 86.65963
     },
     {
       "slug": "jaipur",
@@ -214,7 +238,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Jaipur",
+      "sdt_code11": "02378",
+      "hq_lat": 23.41764,
+      "hq_lng": 86.1439
     },
     {
       "slug": "jhalda-i",
@@ -242,7 +270,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Jhalda - I",
+      "sdt_code11": "02390",
+      "hq_lat": 23.36529,
+      "hq_lng": 85.97967
     },
     {
       "slug": "jhalda-ii",
@@ -269,7 +301,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Jhalda - II",
+      "sdt_code11": "02391",
+      "hq_lat": 23.40897,
+      "hq_lng": 86.09632
     },
     {
       "slug": "kashipur",
@@ -300,7 +336,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Kashipur",
+      "sdt_code11": "02385",
+      "hq_lat": 23.43296,
+      "hq_lng": 86.67024
     },
     {
       "slug": "manbazar-i",
@@ -328,7 +368,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Manbazar - I",
+      "sdt_code11": "02395",
+      "hq_lat": 23.06623,
+      "hq_lng": 86.66365
     },
     {
       "slug": "manbazar-ii",
@@ -353,7 +397,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Manbazar - II",
+      "sdt_code11": "02396",
+      "hq_lat": 22.93185,
+      "hq_lng": 86.65677
     },
     {
       "slug": "neturia",
@@ -378,7 +426,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Neturia",
+      "sdt_code11": "02383",
+      "hq_lat": 23.66579,
+      "hq_lng": 86.82825
     },
     {
       "slug": "para",
@@ -406,7 +458,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Para",
+      "sdt_code11": "02380",
+      "hq_lat": 23.50996,
+      "hq_lng": 86.506
     },
     {
       "slug": "puncha",
@@ -434,7 +490,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Puncha",
+      "sdt_code11": "02388",
+      "hq_lat": 23.1601,
+      "hq_lng": 86.65134
     },
     {
       "slug": "purulia-i",
@@ -460,7 +520,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Purulia - I",
+      "sdt_code11": "02387",
+      "hq_lat": 23.34244,
+      "hq_lng": 86.34553
     },
     {
       "slug": "purulia-ii",
@@ -487,7 +551,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Purulia - II",
+      "sdt_code11": "02379",
+      "hq_lat": 23.32935,
+      "hq_lng": 86.37409
     },
     {
       "slug": "raghunathpur-i",
@@ -512,7 +580,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Raghunathpur - I",
+      "sdt_code11": "02382",
+      "hq_lat": 23.53677,
+      "hq_lng": 86.67233
     },
     {
       "slug": "raghunathpur-ii",
@@ -536,7 +608,11 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Raghunathpur - II",
+      "sdt_code11": "02381",
+      "hq_lat": 23.61377,
+      "hq_lng": 86.55182
     },
     {
       "slug": "santuri",
@@ -560,7 +636,20 @@
       },
       "office_address": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "hq_name": "Santuri",
+      "sdt_code11": "02384",
+      "hq_lat": 23.52711,
+      "hq_lng": 86.85753
     }
-  ]
+  ],
+  "district_hq": {
+    "name": "Purulia District HQ",
+    "lat": 23.33283,
+    "lng": 86.36438,
+    "dist_code11": "340",
+    "dist_lgd": 321,
+    "source": "WEST BENGAL District Hq.geojson (Census 2011)"
+  },
+  "hq_source": "WEST BENGAL Sub District Hq.geojson (Census 2011)"
 }

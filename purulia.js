@@ -102,8 +102,11 @@
         ? `<span class="prl-pill ok">${esc(bdo.email)}</span>`
         : `<span class="prl-pill">Email missing</span>`;
       const gps = (b.gram_panchayats || []).map(esc).join(', ');
+      const hqLink = (b.hq_lat != null && b.hq_lng != null)
+        ? `<div class="prl-gps">${esc(b.sdt_code11 ? 'SDT ' + b.sdt_code11 + ' · ' : '')}${Number(b.hq_lat).toFixed(4)}, ${Number(b.hq_lng).toFixed(4)} · <a href="https://www.google.com/maps?q=${encodeURIComponent(b.hq_lat + ',' + b.hq_lng)}" target="_blank" rel="noopener noreferrer" style="color:var(--pk-accent);text-decoration:none;font-weight:600;">Map ↗</a></div>`
+        : '';
       return `<tr>
-        <td><strong>${esc(b.name)}</strong></td>
+        <td><strong>${esc(b.name)}</strong>${hqLink}</td>
         <td>${esc(b.subdivision || '—')}</td>
         <td>${esc(bdo.name || '—')}<div class="prl-gps">${esc(bdo.phone || '—')}</div>${emailTag}</td>
         <td>${b.gp_count != null ? b.gp_count : '—'}</td>
@@ -190,10 +193,13 @@
   function exportCsv() {
     downloadCsv(
       'purulia-blocks-170-gps.csv',
-      ['Block', 'Subdivision', 'BDO Name', 'BDO Phone', 'BDO Email', 'GP Count', 'Gram Panchayats'],
+      ['Block', 'Subdivision', 'SDT Code 2011', 'HQ Lat', 'HQ Lng', 'BDO Name', 'BDO Phone', 'BDO Email', 'GP Count', 'Gram Panchayats'],
       state.blocks.map((b) => [
         b.name,
         b.subdivision || '',
+        b.sdt_code11 || '',
+        b.hq_lat != null ? b.hq_lat : '',
+        b.hq_lng != null ? b.hq_lng : '',
         (b.bdo && b.bdo.name) || '',
         (b.bdo && b.bdo.phone) || '',
         (b.bdo && b.bdo.email) || '',
@@ -261,6 +267,19 @@
           const sub = c.subtotal_inr >= 1e7 ? `₹${(c.subtotal_inr / 1e7).toFixed(2)} Cr` : `₹${(c.subtotal_inr / 1e5).toFixed(1)} L`;
           return `<span class="prl-pill">₹${fmtNum(c.amount_inr)} × ${c.count} (${sub})</span>`;
         }).join('');
+      }
+      const datesEl = document.getElementById('mpladsDates');
+      const topDates = doc.top_recommendation_dates || [];
+      if (datesEl && topDates.length) {
+        datesEl.innerHTML = topDates.map((dt) =>
+          `<button type="button" class="prl-tab" data-mdate="${esc(dt.date)}" style="padding:.22rem .65rem;font-size:.73rem;">${esc(dt.date)}: ${dt.count} works</button>`
+        ).join('');
+        datesEl.querySelectorAll('[data-mdate]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.getElementById('mpladsSearch').value = btn.getAttribute('data-mdate') || '';
+            renderMplads();
+          });
+        });
       }
       const q = (document.getElementById('mpladsSearch').value || '').trim().toLowerCase();
       const band = document.getElementById('mpladsBand').value;
