@@ -86,6 +86,43 @@
     <a href="open-data.html" class="au-btn is-sec">Open Data →</a>
   </div>
 
+  <section class="au-card" aria-labelledby="cd-ipr-title" style="margin-top:1.2rem;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;">
+      <h2 id="cd-ipr-title" style="margin:0;">Immovable Property Returns (IPR) &amp; Tenure Check</h2>
+      <span class="au-badge is-ias">Annual deadline: January 31</span>
+    </div>
+    <p class="au-meta" style="margin:.45rem 0 .6rem;">IAS officers file online e-signed returns via SPARROW (<code>dopt.gov.in</code> — manual scanned uploads discontinued from Jan 2027). IPS officers file annually on <code>ips.gov.in/ips_ipr.aspx</code>. IPRs cover immovable property (land/buildings), not cash or bank deposits.</p>
+    <div class="au-ctl" style="margin:.6rem 0 0;">
+      <label style="font-size:.82rem;color:var(--text-md);display:inline-flex;align-items:center;gap:.4rem;">Posting start
+        <input type="date" id="cd-ten-start" aria-label="Posting start date">
+      </label>
+      <label style="font-size:.82rem;color:var(--text-md);display:inline-flex;align-items:center;gap:.4rem;">End / today
+        <input type="date" id="cd-ten-end" aria-label="Posting end date">
+      </label>
+      <button type="button" id="cd-ten-calc" class="au-btn is-sec" style="padding:.4rem .85rem;font-size:.8rem;">Check tenure</button>
+      <span class="au-meta" id="cd-ten-out" style="margin:0;">Calculate months in post to track transfer churn objectively.</span>
+    </div>
+  </section>
+  <script>
+    (function(){
+      var b = document.getElementById('cd-ten-calc');
+      var s = document.getElementById('cd-ten-start');
+      var e = document.getElementById('cd-ten-end');
+      var o = document.getElementById('cd-ten-out');
+      if (!b || !s || !e || !o) return;
+      e.value = new Date().toISOString().slice(0, 10);
+      b.addEventListener('click', function(){
+        if (!s.value) { o.textContent = 'Pick a posting start date first.'; return; }
+        var d1 = new Date(s.value), d2 = new Date(e.value || Date.now());
+        var days = Math.round((d2 - d1) / 86400000);
+        if (isNaN(days) || days < 0) { o.textContent = 'End date must be after start date.'; return; }
+        var months = (days / 30.4375).toFixed(1);
+        var flag = days < 270 ? ' · Short tenure (<9 mo)' : (days >= 730 ? ' · Stable (2+ yrs)' : '');
+        o.textContent = months + ' months (' + days + ' days)' + flag;
+      });
+    })();
+  </script>
+
   <div class="au-tiles" aria-label="Directory summary">
     <div class="au-tile"><div class="au-tile-n" id="cd-t-total">—</div><div class="au-tile-l">Total Officers</div><div class="au-tile-s" id="cd-t-gen">Loading…</div></div>
     <div class="au-tile"><div class="au-tile-n" id="cd-t-ias">—</div><div class="au-tile-l">IAS Officers</div><div class="au-tile-s">Administrative Service</div></div>

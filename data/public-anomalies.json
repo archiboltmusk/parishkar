@@ -47,6 +47,17 @@
       "primary_source": "Parishkar geo-tagged reports + ward tender/work order record",
       "portal": "kasa.html",
       "caveat": "Verify completion date, defect-liability period (DLP), and before/after site photos before attributing fault."
+    },
+    {
+      "id": "project_gazette_timing",
+      "label": "Gazette & Project Timing",
+      "neutral_status": "Timeline check",
+      "applies_to": "Public infrastructure / land-acquisition notification",
+      "pin_geometry": "Corridor or mouza / revenue-circle polygon",
+      "formula": "Public notification date (highway, rail, industrial zone) compared against official land-record mutation / circle-rate timeline",
+      "primary_source": "Official Gazette / NHAI notification + state land-record portal (Banglarbhumi / Bhulekh)",
+      "portal": "anomalies.html",
+      "caveat": "Shows chronology for independent verification only; land transactions near corridors can be routine."
     }
   ],
   "record_template": {
