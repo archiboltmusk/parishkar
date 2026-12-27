@@ -2,12 +2,13 @@
    - keeps the page usable offline (reports queue and upload later)
    - shows "new report near you" alerts and opens the report when tapped */
 
-const VERSION = 'kasa-v2-618';
+const VERSION = 'kasa-v2-619';
 const SHELL = [
   'index.html',
   'kasa.html',
   'purulia.html',
   'purulia.js',
+  'degree-guide.html',
   'purulia-schools-audit.html',
   'purulia-schools-audit.js',
   'places/purulia_schools.json',

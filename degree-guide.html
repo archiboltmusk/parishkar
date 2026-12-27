@@ -40,8 +40,19 @@
   .dg-section h2{margin:0 0 10px;font-size:1.2rem;font-weight:800;}
   .dg-flags{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;}
   .dg-flag{background:#FEF2F2;border:1px solid #FCA5A5;color:#7F1D1D;border-radius:11px;padding:11px 12px;font-size:13px;line-height:1.45;}
-  [data-theme="dark"] .dg-card,[data-theme="dark"] .dg-section,[data-theme="dark"] .dg-btn,[data-theme="dark"] .dg-chip{background:#141923;border-color:rgba(255,255,255,.14);color:#F1F5F9;}
-  [data-theme="dark"] .dg-scope{background:#0D1117;border-color:rgba(255,255,255,.12);color:#E2E8F0;}
+  .dg-audit-list{display:grid;gap:9px;margin:12px 0 14px;}
+  .dg-check-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;border:1px solid var(--border,#D1D5DB);background:var(--bg-canvas,#FAFAF7);font-size:13px;line-height:1.45;cursor:pointer;}
+  .dg-check-item input{margin-top:3px;accent-color:var(--accent-primary,#DC2626);width:16px;height:16px;flex:0 0 auto;cursor:pointer;}
+  .dg-calc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0 10px;}
+  .dg-field{display:flex;flex-direction:column;gap:4px;min-width:140px;flex:1 1 150px;}
+  .dg-field label{font-size:11.5px;font-weight:700;color:var(--text-secondary,#374151);font-family:'JetBrains Mono',ui-monospace,monospace;}
+  .dg-field input{border:1px solid var(--border,#D1D5DB);background:var(--bg-surface,#FFFFFF);color:var(--text-primary,#111827);border-radius:9px;padding:8px 10px;font-size:13.5px;font-weight:600;width:100%;box-sizing:border-box;}
+  .dg-meter{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--border,#D1D5DB);background:var(--bg-canvas,#FAFAF7);font-size:13px;font-weight:700;}
+  .dg-note{font-size:12px;color:var(--text-secondary,#4B5563);line-height:1.45;margin:10px 0 0;}
+  .dg-presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
+  .dg-preset{border:1px solid var(--border,#D1D5DB);background:var(--bg-surface,#FFFFFF);color:var(--text-primary,#111827);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;}
+  [data-theme="dark"] .dg-card,[data-theme="dark"] .dg-section,[data-theme="dark"] .dg-btn,[data-theme="dark"] .dg-chip,[data-theme="dark"] .dg-preset,[data-theme="dark"] .dg-field input{background:#141923;border-color:rgba(255,255,255,.14);color:#F1F5F9;}
+  [data-theme="dark"] .dg-scope,[data-theme="dark"] .dg-check-item,[data-theme="dark"] .dg-meter{background:#0D1117;border-color:rgba(255,255,255,.12);color:#E2E8F0;}
   [data-theme="dark"] .dg-flag{background:rgba(127,29,29,.25);border-color:rgba(252,165,165,.35);color:#FEE2E2;}
   [data-theme="dark"] .dg-b-mod{background:rgba(21,128,61,.2);color:#86EFAC;}
   [data-theme="dark"] .dg-b-ayush{background:rgba(29,78,216,.2);color:#93C5FD;}
@@ -82,6 +93,42 @@
   <section class="dg-section" aria-labelledby="dgFlagsHeading">
     <h2 id="dgFlagsHeading">Common Red Flags to Check Before Taking Treatment</h2>
     <div id="dgFlags" class="dg-flags"></div>
+  </section>
+
+  <section class="dg-section" id="college-audit" aria-labelledby="dgEduHeading">
+    <p class="dg-kicker" id="dgEduKicker">HIGHER EDUCATION · PLACEMENT &amp; PATENT AUDIT · LOCAL ONLY</p>
+    <h2 id="dgEduHeading">College Placement &amp; Patent-Grant Reality Check</h2>
+    <p class="dg-sub" id="dgEduSub" style="margin-bottom:10px;">Before paying private university or college fees, verify whether placement claims and NIRF/NAAC patent counts reflect real outcomes or bulk marketing. Runs completely locally in your browser.</p>
+
+    <div class="dg-meter" id="dgEduMeter" aria-live="polite">
+      <span id="dgEduCount">0 / 7 red flags checked</span>
+      <span class="dg-badge dg-b-mod" id="dgEduBadge" style="margin:0;">LOW RISK</span>
+    </div>
+    <div id="dgEduChecklist" class="dg-audit-list"></div>
+
+    <h3 id="dgPatHeading" style="margin:16px 0 6px;font-size:1.02rem;font-weight:800;">Patent Grant-Rate Calculator</h3>
+    <p class="dg-note" id="dgPatSub" style="margin-top:0;">Compare patents <strong>granted</strong> against patents <strong>filed</strong>. Bulk filings with tiny grant rates are a common ranking-inflation signal.</p>
+    <div class="dg-calc-row">
+      <div class="dg-field">
+        <label for="dgPatFiled" id="dgPatFiledLbl">PATENTS FILED</label>
+        <input type="number" id="dgPatFiled" min="0" step="1" placeholder="e.g. 6558" inputmode="numeric">
+      </div>
+      <div class="dg-field">
+        <label for="dgPatGranted" id="dgPatGrantedLbl">PATENTS GRANTED</label>
+        <input type="number" id="dgPatGranted" min="0" step="1" placeholder="e.g. 2806" inputmode="numeric">
+      </div>
+      <button type="button" class="dg-btn" id="dgPatClear">Clear</button>
+    </div>
+    <div class="dg-meter" id="dgPatResult" aria-live="polite">
+      <span id="dgPatText">Enter filed and granted counts to check conversion rate.</span>
+      <span class="dg-badge dg-b-allied" id="dgPatBadge" style="margin:0;">READY</span>
+    </div>
+    <div class="dg-presets" role="group" aria-label="Reference examples 2020 to 2025">
+      <button type="button" class="dg-preset" data-filed="6558" data-granted="2806">IITs combined (2,806 / 6,558)</button>
+      <button type="button" class="dg-preset" data-filed="796" data-granted="164">LPU (164 / 796)</button>
+      <button type="button" class="dg-preset" data-filed="2233" data-granted="2">Galgotias (2 / 2,233)</button>
+    </div>
+    <p class="dg-note" id="dgPatSource">Illustrative 2020–2025 patent figures cited from Jist (<em>Baith Ke Baat</em>, Mar 5, 2026). Always verify latest figures directly on IP India / NIRF disclosures before making admission decisions.</p>
   </section>
 </main>
 
@@ -171,7 +218,148 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  var EDU_COPY = {
+    en: {
+      kicker: 'HIGHER EDUCATION · PLACEMENT & PATENT AUDIT · LOCAL ONLY',
+      heading: 'College Placement & Patent-Grant Reality Check',
+      sub: 'Before paying private university or college fees, verify whether placement claims and NIRF/NAAC patent counts reflect real outcomes or bulk marketing. Runs completely locally in your browser.',
+      countSuffix: 'red flags checked',
+      risks: ['LOW RISK', 'CAUTION', 'HIGH RISK'],
+      patHeading: 'Patent Grant-Rate Calculator',
+      patSub: 'Compare patents granted against patents filed. Bulk filings with tiny grant rates are a common ranking-inflation signal.',
+      filedLbl: 'PATENTS FILED',
+      grantedLbl: 'PATENTS GRANTED',
+      clearBtn: 'Clear',
+      patReady: 'Enter filed and granted counts to check conversion rate.',
+      patInvalid: 'Enter a valid number of filed patents (> 0) and granted ≤ filed.',
+      patBands: ['HEALTHY CONVERSION', 'MIXED — VERIFY QUALITY', 'BULK-FILING RED FLAG'],
+      patSource: 'Illustrative 2020–2025 patent figures cited from Jist (Baith Ke Baat, Mar 5, 2026). Always verify latest figures directly on IP India / NIRF disclosures before making admission decisions.',
+      checks: [
+        '"100% of eligible" fine print — eligibility filters (e.g., 75% marks, no backlogs) shrink the batch before claiming 100% placement.',
+        'Off-campus headline package — top advertised offer is an off-campus hire rather than the median on-campus salary.',
+        'Short or unpaid internships counted as jobs — 2–3 month internships or part-time roles logged as full-time placements.',
+        'No independent placement audit — no third-party audited report separating median vs. average package and total batch size.',
+        'Patent filings vs. grants gap — advertises bulk filed patents instead of granted patents (compare using the calculator below).',
+        'Faculty vacancy warning — over 50% sanctioned professor posts vacant or heavy reliance on ad-hoc/guest teachers.',
+        'No unpromoted alumni check — haven’t spoken directly with 2–3 recent graduates about actual offers, labs, and exit salaries.'
+      ]
+    },
+    bn: {
+      kicker: 'উচ্চশিক্ষা · প্লেসমেন্ট ও পেটেন্ট অডিট · লোকাল',
+      heading: 'কলেজ প্লেসমেন্ট ও পেটেন্ট-গ্র্যান্ট বাস্তবতা যাচাই',
+      sub: 'বেসরকারি বিশ্ববিদ্যালয় বা কলেজের ফি দেওয়ার আগে যাচাই করুন প্লেসমেন্ট দাবি ও পেটেন্ট সংখ্যা আসল ফল নাকি শুধু বিজ্ঞাপন। সব তথ্য আপনার ব্রাউজারেই লোকাল থাকে।',
+      countSuffix: 'টি সতর্কতা চিহ্নিত',
+      risks: ['কম ঝুঁকি', 'সতর্কতা', 'উচ্চ ঝুঁকি'],
+      patHeading: 'পেটেন্ট গ্র্যান্ট-রেট ক্যালকুলেটর',
+      patSub: 'মোট দাখিল করা (Filed) পেটেন্টের তুলনায় অনুমোদিত (Granted) পেটেন্টের হার দেখুন। অনেক ফাইলিং কিন্তু খুব কম অনুমোদন বড় সতর্কতা সংকেত।',
+      filedLbl: 'দাখিল করা পেটেন্ট (FILED)',
+      grantedLbl: 'অনুমোদিত পেটেন্ট (GRANTED)',
+      clearBtn: 'মুছুন',
+      patReady: 'অনুপাত জানতে Filed ও Granted সংখ্যা লিখুন।',
+      patInvalid: 'সঠিক সংখ্যা লিখুন (Filed > 0 এবং Granted ≤ Filed)।',
+      patBands: ['ভালো রূপান্তর হার', 'মাঝারি — মান যাচাই করুন', 'বাল্ক-ফাইলিং সতর্কতা'],
+      patSource: '২০২০–২০২৫ সালের উদাহরণ সংখ্যাগুলি Jist (Baith Ke Baat, ৫ মার্চ ২০২৬) থেকে উদ্ধৃত। ভর্তির আগে IP India / NIRF নথিতে সর্বশেষ তথ্য যাচাই করুন।',
+      checks: [
+        '"১০০% যোগ্য ছাত্র" শর্ত — ৭৫% নম্বর বা ব্যাকলগহীন শর্ত দিয়ে ব্যাচের অর্ধেক বাদ দিয়ে ১০০% প্লেসমেন্ট দাবি।',
+        'অফ-ক্যাম্পাস প্যাকেজ শিরোনাম — সর্বোচ্চ বিজ্ঞাপিত বেতন অফ-ক্যাম্পাস চাকরি, ক্যাম্পাস মিডিয়ান বেতন নয়।',
+        'স্বল্পমেয়াদি বা অবৈতনিক ইন্টার্নশিপকে চাকরি হিসেবে দেখানো — ২–৩ মাসের ইন্টার্নশিপ বা পার্ট-টাইম কাজকে পূর্ণকালীন প্লেসমেন্ট ধরা।',
+        'নিরপেক্ষ প্লেসমেন্ট অডিট নেই — মোট ব্যাচ, মিডিয়ান বনাম গড় বেতন আলাদা করে কোনো তৃতীয় পক্ষের অডিট রিপোর্ট নেই।',
+        'পেটেন্ট ফাইলিং বনাম গ্র্যান্টের ফাঁক — অনুমোদিত পেটেন্টের বদলে কেবল ফাইল করা সংখ্যা দেখানো (নিচের ক্যালকুলেটর দেখুন)।',
+        'শিক্ষক শূন্যপদ — ৫০%-এর বেশি অধ্যাপক পদ ফাঁকা বা অস্থায়ী শিক্ষকের ওপর অতিরিক্ত নির্ভরতা।',
+        'প্রাক্তন ছাত্রদের সাথে কথা হয়নি — সাম্প্রতিক ২–৩ জন পাস করা শিক্ষার্থীর কাছ থেকে আসল চাকরি ও ল্যাবের খোঁজ নেওয়া হয়নি।' 
+      ]
+    },
+    hi: {
+      kicker: 'उच्च शिक्षा · प्लेसमेंट व पेटेंट ऑडिट · लोकल',
+      heading: 'कॉलेज प्लेसमेंट व पेटेंट-ग्रांट वास्तविकता जाँच',
+      sub: 'निजी यूनिवर्सिटी या कॉलेज की फीस भरने से पहले जाँचें कि प्लेसमेंट के दावे और NIRF/NAAC पेटेंट आँकड़े असली नतीजे हैं या केवल मार्केटिंग। यह पूरा टूल आपके ब्राउज़र में लोकल चलता है।',
+      countSuffix: 'चेतावनी संकेत चुने गए',
+      risks: ['कम जोखिम', 'सावधानी', 'उच्च जोखिम'],
+      patHeading: 'पेटेंट ग्रांट-रेट कैलकुलेटर',
+      patSub: 'दायर (Filed) पेटेंट की तुलना में स्वीकृत (Granted) पेटेंट की दर देखें। बहुत ज़्यादा फाइलिंग और बेहद कम ग्रांट रैंकिंग फुलाने का आम संकेत है।',
+      filedLbl: 'दायर पेटेंट (FILED)',
+      grantedLbl: 'स्वीकृत पेटेंट (GRANTED)',
+      clearBtn: 'साफ़ करें',
+      patReady: 'अनुपात देखने के लिए Filed और Granted संख्या भरें।',
+      patInvalid: 'सही संख्या भरें (Filed > 0 और Granted ≤ Filed)।',
+      patBands: ['स्वस्थ रूपांतरण दर', 'मिश्रित — गुणवत्ता जाँचें', 'बल्क-फाइलिंग चेतावनी'],
+      patSource: '2020–2025 के उदाहरण आँकड़े Jist (Baith Ke Baat, 5 मार्च 2026) से उद्धृत हैं। दाखिले से पहले IP India / NIRF पर नवीनतम आँकड़े ज़रूर जाँचें।',
+      checks: [
+        '"100% पात्र छात्र" की बारीक शर्त — 75% अंक या बिना बैकलॉग की शर्त लगाकर आधे बैच को बाहर कर 100% प्लेसमेंट दिखाना।',
+        'ऑफ-कैंपस पैकेज की हेडलाइन — प्रचारित सर्वोच्च पैकेज ऑफ-कैंपस ऑफर होता है, न कि कैंपस का मीडियन वेतन।',
+        'छोटी या अनपेड इंटर्नशिप को नौकरी गिनना — 2–3 महीने की इंटर्नशिप या पार्ट-टाइम रोल को फुल-टाइम प्लेसमेंट दिखाना।',
+        'स्वतंत्र प्लेसमेंट ऑडिट नहीं — कुल बैच और मीडियन बनाम औसत वेतन अलग दिखाने वाली कोई थर्ड-पार्टी ऑडिट रिपोर्ट नहीं।',
+        'पेटेंट फाइलिंग बनाम ग्रांट का अंतर — स्वीकृत पेटेंट के बजाय सिर्फ दायर पेटेंट की भारी संख्या का प्रचार (नीचे कैलकुलेटर से जाँचें)।',
+        'फैकल्टी की कमी — 50% से अधिक प्रोफेसर पद खाली होना या केवल अस्थायी/गेस्ट शिक्षकों पर निर्भरता।',
+        'पूर्व छात्रों से सीधी बात नहीं — हाल के 2–3 पासआउट छात्रों से असली ऑफर, लैब और वेतन की पुष्टि नहीं की गई।' 
+      ]
+    }
+  };
+  var eduChecked = [false, false, false, false, false, false, false];
+  var currentLang = 'en';
+
+  function updateEduMeter() {
+    var e = EDU_COPY[currentLang] || EDU_COPY.en;
+    var n = eduChecked.filter(Boolean).length;
+    document.getElementById('dgEduCount').textContent = n + ' / ' + eduChecked.length + ' ' + e.countSuffix;
+    var badge = document.getElementById('dgEduBadge');
+    if (n >= 4) { badge.className = 'dg-badge dg-b-warn'; badge.textContent = e.risks[2]; }
+    else if (n >= 2) { badge.className = 'dg-badge dg-b-allied'; badge.textContent = e.risks[1]; }
+    else { badge.className = 'dg-badge dg-b-mod'; badge.textContent = e.risks[0]; }
+  }
+
+  function updatePatentCalc() {
+    var e = EDU_COPY[currentLang] || EDU_COPY.en;
+    var rawF = document.getElementById('dgPatFiled').value.trim();
+    var rawG = document.getElementById('dgPatGranted').value.trim();
+    var txt = document.getElementById('dgPatText');
+    var badge = document.getElementById('dgPatBadge');
+    if (rawF === '' || rawG === '') {
+      txt.textContent = e.patReady;
+      badge.className = 'dg-badge dg-b-allied';
+      badge.textContent = 'READY';
+      return;
+    }
+    var f = Number(rawF), g = Number(rawG);
+    if (!isFinite(f) || !isFinite(g) || f <= 0 || g < 0 || g > f) {
+      txt.textContent = e.patInvalid;
+      badge.className = 'dg-badge dg-b-warn';
+      badge.textContent = 'CHECK';
+      return;
+    }
+    var pct = (g / f) * 100;
+    txt.textContent = g.toLocaleString() + ' / ' + f.toLocaleString() + ' = ' + pct.toFixed(pct < 1 ? 2 : 1) + '% granted';
+    if (pct >= 30) { badge.className = 'dg-badge dg-b-mod'; badge.textContent = e.patBands[0]; }
+    else if (pct >= 10) { badge.className = 'dg-badge dg-b-allied'; badge.textContent = e.patBands[1]; }
+    else { badge.className = 'dg-badge dg-b-warn'; badge.textContent = e.patBands[2]; }
+  }
+
+  function renderEdu(lang) {
+    var e = EDU_COPY[lang] || EDU_COPY.en;
+    document.getElementById('dgEduKicker').textContent = e.kicker;
+    document.getElementById('dgEduHeading').textContent = e.heading;
+    document.getElementById('dgEduSub').textContent = e.sub;
+    document.getElementById('dgPatHeading').textContent = e.patHeading;
+    document.getElementById('dgPatSub').textContent = e.patSub;
+    document.getElementById('dgPatFiledLbl').textContent = e.filedLbl;
+    document.getElementById('dgPatGrantedLbl').textContent = e.grantedLbl;
+    document.getElementById('dgPatClear').textContent = e.clearBtn;
+    document.getElementById('dgPatSource').textContent = e.patSource;
+    document.getElementById('dgEduChecklist').innerHTML = e.checks.map(function (c, i) {
+      return '<label class="dg-check-item"><input type="checkbox" data-eduidx="' + i + '"' + (eduChecked[i] ? ' checked' : '') + '><span>' + esc(c) + '</span></label>';
+    }).join('');
+    document.querySelectorAll('[data-eduidx]').forEach(function (box) {
+      box.addEventListener('change', function () {
+        eduChecked[Number(box.getAttribute('data-eduidx'))] = box.checked;
+        updateEduMeter();
+      });
+    });
+    updateEduMeter();
+    updatePatentCalc();
+  }
+
   function render(lang) {
+    currentLang = lang;
     var d = COPY[lang] || COPY.en;
     document.getElementById('dgTitle').textContent = d.title;
     document.getElementById('dgSub').textContent = d.sub;
@@ -188,6 +376,7 @@
     document.getElementById('dgFlags').innerHTML = d.flags.map(function (f) {
       return '<div class="dg-flag">• ' + esc(f) + '</div>';
     }).join('');
+    renderEdu(lang);
     document.querySelectorAll('[data-dlang]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-dlang') === lang));
     });
@@ -196,6 +385,25 @@
 
   document.querySelectorAll('[data-dlang]').forEach(function (btn) {
     btn.addEventListener('click', function () { render(btn.getAttribute('data-dlang')); });
+  });
+  var patFiledEl = document.getElementById('dgPatFiled');
+  var patGrantedEl = document.getElementById('dgPatGranted');
+  if (patFiledEl) patFiledEl.addEventListener('input', updatePatentCalc);
+  if (patGrantedEl) patGrantedEl.addEventListener('input', updatePatentCalc);
+  var patClearEl = document.getElementById('dgPatClear');
+  if (patClearEl) {
+    patClearEl.addEventListener('click', function () {
+      if (patFiledEl) patFiledEl.value = '';
+      if (patGrantedEl) patGrantedEl.value = '';
+      updatePatentCalc();
+    });
+  }
+  document.querySelectorAll('.dg-preset').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (patFiledEl) patFiledEl.value = btn.getAttribute('data-filed') || '';
+      if (patGrantedEl) patGrantedEl.value = btn.getAttribute('data-granted') || '';
+      updatePatentCalc();
+    });
   });
   var init = 'en';
   try { var sv = localStorage.getItem('kasa_lang'); if (sv && COPY[sv]) init = sv; } catch (_) {}
