@@ -1,0 +1,1327 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-28",
+  "source_file": "Works Recommended.xlsx",
+  "state": "West Bengal",
+  "constituency": "PURULIA",
+  "mp": "Shri Jyotirmay Singh Mahato",
+  "ida": "PURULIA(DISTRICT MAGISTRATE PURULIA_IDA)",
+  "note": "Recommended MPLADS works parsed directly from eSakshi/MPLADS export. Threshold-band counts (₹4.2–5.0L, ₹8.8–10.0L) are neutral statistical checks only.",
+  "totals": {
+    "works": 107,
+    "total_amount_inr": 71300562.0,
+    "total_amount_crore": 7.13,
+    "near_5l_band": 3,
+    "near_10l_band": 4
+  },
+  "by_work_type": [
+    {
+      "work": "NA-Construction of community centers and community halls",
+      "count": 8,
+      "amount_inr": 12662000.0
+    },
+    {
+      "work": "NA-Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "count": 2,
+      "amount_inr": 4512700.0
+    },
+    {
+      "work": "NA-Crematoriums/energy efficient crematoriums or structures on burial/cremation ground",
+      "count": 5,
+      "amount_inr": 3500000.0
+    },
+    {
+      "work": "NA-Construction of shelters for animals",
+      "count": 1,
+      "amount_inr": 2500000.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/294932-Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "count": 1,
+      "amount_inr": 2448548.0
+    },
+    {
+      "work": "NA-Purchase of ambulances (Four, three and two wheelers)",
+      "count": 2,
+      "amount_inr": 2000000.0
+    },
+    {
+      "work": "NA-Construction of rooms and halls in school and colleges",
+      "count": 1,
+      "amount_inr": 1500000.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/255095-Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "count": 1,
+      "amount_inr": 1380628.0
+    },
+    {
+      "work": "NA-Lighting of public spaces",
+      "count": 3,
+      "amount_inr": 1248266.0
+    },
+    {
+      "work": "NA-Providing supply pipelines for drinking water",
+      "count": 1,
+      "amount_inr": 1211892.0
+    },
+    {
+      "work": "NA-Purchase of training equipment",
+      "count": 1,
+      "amount_inr": 1200000.0
+    },
+    {
+      "work": "NA-Construction of common work sheds/ common covered sitting area",
+      "count": 3,
+      "amount_inr": 1100000.0
+    },
+    {
+      "work": "NA-Setting up of kitchen and pantries",
+      "count": 1,
+      "amount_inr": 1000000.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/204506-Installing community drinking water plants",
+      "count": 1,
+      "amount_inr": 801000.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/204507-Installing community drinking water plants",
+      "count": 1,
+      "amount_inr": 801000.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/273613-Installing community drinking water plants",
+      "count": 1,
+      "amount_inr": 799369.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/273614-Installing community drinking water plants",
+      "count": 1,
+      "amount_inr": 799369.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/273615-Installing community drinking water plants",
+      "count": 1,
+      "amount_inr": 799369.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/291736-Installing community drinking water plants",
+      "count": 1,
+      "amount_inr": 799369.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/291737-Installing community drinking water plants",
+      "count": 1,
+      "amount_inr": 799369.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/291738-Installing community drinking water plants",
+      "count": 1,
+      "amount_inr": 799369.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/291739-Installing community drinking water plants",
+      "count": 1,
+      "amount_inr": 799369.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/291740-Installing community drinking water plants",
+      "count": 1,
+      "amount_inr": 799369.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/291741-Installing community drinking water plants",
+      "count": 1,
+      "amount_inr": 799369.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/273610-Providing supply pipelines for drinking water",
+      "count": 1,
+      "amount_inr": 799369.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/273611-Providing supply pipelines for drinking water",
+      "count": 1,
+      "amount_inr": 799369.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/273612-Providing supply pipelines for drinking water",
+      "count": 1,
+      "amount_inr": 799369.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/291705-Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "count": 1,
+      "amount_inr": 454033.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/204411-Construction of footpaths and pedestrian ways",
+      "count": 1,
+      "amount_inr": 419792.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/191531-Construction of common work sheds/ common covered sitting area",
+      "count": 1,
+      "amount_inr": 401034.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/255096-Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "count": 1,
+      "amount_inr": 400738.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/292006-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 378000.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/291992-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/291993-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/291994-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/291995-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/291996-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/291997-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/291998-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/291999-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/292000-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/292001-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/292002-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/292003-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/292004-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/292005-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/255067-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/255068-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/255069-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/255070-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/255071-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/255072-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/255073-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/255074-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/255075-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/255076-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/255077-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/255078-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/255079-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/255080-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266867-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266868-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266869-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266870-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2026-2027/266871-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266872-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266873-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266874-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266875-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266876-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266877-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266878-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266879-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266880-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266881-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266882-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/266883-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 377801.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/229703-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 368266.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/229708-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 368266.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/229709-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 368266.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/229710-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 368266.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/204503-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 368266.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/204504-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 368266.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/211433-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 368266.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/211438-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 368266.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/211442-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 368266.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/211444-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 368266.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/243858-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 368266.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/243859-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 368266.0
+    },
+    {
+      "work": "WS/MP241/2025-2026/243860-Lighting of public spaces",
+      "count": 1,
+      "amount_inr": 368266.0
+    }
+  ],
+  "works": [
+    {
+      "sr": 43,
+      "category": "Normal/Others",
+      "work": "NA-Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "description": "COMMUNITY HALL WITH TOILET",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 3312700.0
+    },
+    {
+      "sr": 1,
+      "category": "Normal/Others",
+      "work": "NA-Construction of community centers and community halls",
+      "description": "Community Hall",
+      "recommended_date": "26-Jun-2025",
+      "amount_inr": 2500000.0
+    },
+    {
+      "sr": 38,
+      "category": "Normal/Others",
+      "work": "NA-Construction of shelters for animals",
+      "description": "GOAT FARMING",
+      "recommended_date": "20-Aug-2026",
+      "amount_inr": 2500000.0
+    },
+    {
+      "sr": 39,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/294932-Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "description": "PCC ROAD",
+      "recommended_date": "22-Jul-2026",
+      "amount_inr": 2448548.0
+    },
+    {
+      "sr": 4,
+      "category": "Normal/Others",
+      "work": "NA-Construction of community centers and community halls",
+      "description": "COMMUNITY HALL WITH BATHROOM AND ELECTRIC WIRING",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 2000000.0
+    },
+    {
+      "sr": 6,
+      "category": "Normal/Others",
+      "work": "NA-Construction of community centers and community halls",
+      "description": "ST COMMUNITY HALL",
+      "recommended_date": "20-Aug-2026",
+      "amount_inr": 2000000.0
+    },
+    {
+      "sr": 7,
+      "category": "Normal/Others",
+      "work": "NA-Construction of community centers and community halls",
+      "description": "community hall",
+      "recommended_date": "20-Aug-2026",
+      "amount_inr": 2000000.0
+    },
+    {
+      "sr": 18,
+      "category": "Normal/Others",
+      "work": "NA-Construction of rooms and halls in school and colleges",
+      "description": "ACR",
+      "recommended_date": "22-Jul-2026",
+      "amount_inr": 1500000.0
+    },
+    {
+      "sr": 40,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/255095-Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "description": "PCC ROAD",
+      "recommended_date": "23-Dec-2025",
+      "amount_inr": 1380628.0
+    },
+    {
+      "sr": 8,
+      "category": "Normal/Others",
+      "work": "NA-Construction of community centers and community halls",
+      "description": "COMMUNITY HALL",
+      "recommended_date": "20-Aug-2026",
+      "amount_inr": 1262000.0
+    },
+    {
+      "sr": 37,
+      "category": "Normal/Others",
+      "work": "NA-Providing supply pipelines for drinking water",
+      "description": "DEEP BORING FOR MAINTAINING ADEQUATE WATER SUPPLY",
+      "recommended_date": "20-Aug-2026",
+      "amount_inr": 1211892.0
+    },
+    {
+      "sr": 3,
+      "category": "Normal/Others",
+      "work": "NA-Construction of community centers and community halls",
+      "description": "COMMUNITY HALL",
+      "recommended_date": "23-Dec-2025",
+      "amount_inr": 1200000.0
+    },
+    {
+      "sr": 19,
+      "category": "Normal/Others",
+      "work": "NA-Purchase of training equipment",
+      "description": "GYM MATERIALS & EQUIPMENTS",
+      "recommended_date": "22-Jul-2026",
+      "amount_inr": 1200000.0
+    },
+    {
+      "sr": 44,
+      "category": "Normal/Others",
+      "work": "NA-Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "description": "Bituminous Road",
+      "recommended_date": "28-May-2025",
+      "amount_inr": 1200000.0
+    },
+    {
+      "sr": 2,
+      "category": "Normal/Others",
+      "work": "NA-Construction of community centers and community halls",
+      "description": "COMMUNITY HALL",
+      "recommended_date": "23-Dec-2025",
+      "amount_inr": 1000000.0
+    },
+    {
+      "sr": 20,
+      "category": "Normal/Others",
+      "work": "NA-Setting up of kitchen and pantries",
+      "description": "kitechen Hall",
+      "recommended_date": "20-Aug-2026",
+      "amount_inr": 1000000.0
+    },
+    {
+      "sr": 21,
+      "category": "Normal/Others",
+      "work": "NA-Purchase of ambulances (Four, three and two wheelers)",
+      "description": "MAHINDRA BOLERO AMBULANCE",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 1000000.0
+    },
+    {
+      "sr": 22,
+      "category": "Normal/Others",
+      "work": "NA-Purchase of ambulances (Four, three and two wheelers)",
+      "description": "MAHINDRA BOLEROAMBULANCE",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 1000000.0
+    },
+    {
+      "sr": 26,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/204506-Installing community drinking water plants",
+      "description": "SOLAR WATER TREATMENT PLANT AND DRINKING WATER",
+      "recommended_date": "26-Jun-2025",
+      "amount_inr": 801000.0
+    },
+    {
+      "sr": 27,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/204507-Installing community drinking water plants",
+      "description": "SOLAR WATER TREATMENT PLANT AND DRINKING WATER",
+      "recommended_date": "26-Jun-2025",
+      "amount_inr": 801000.0
+    },
+    {
+      "sr": 23,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/273613-Installing community drinking water plants",
+      "description": "SOLAR PUMP",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 799369.0
+    },
+    {
+      "sr": 24,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/273614-Installing community drinking water plants",
+      "description": "SOLAR PUMP",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 799369.0
+    },
+    {
+      "sr": 25,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/273615-Installing community drinking water plants",
+      "description": "SOLAR PUMP",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 799369.0
+    },
+    {
+      "sr": 28,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/291736-Installing community drinking water plants",
+      "description": "SOLAR PUMP",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 799369.0
+    },
+    {
+      "sr": 29,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/291737-Installing community drinking water plants",
+      "description": "SOLAR PUMP",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 799369.0
+    },
+    {
+      "sr": 30,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/291738-Installing community drinking water plants",
+      "description": "NA",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 799369.0
+    },
+    {
+      "sr": 31,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/291739-Installing community drinking water plants",
+      "description": "SOLAR PUMP",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 799369.0
+    },
+    {
+      "sr": 32,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/291740-Installing community drinking water plants",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 799369.0
+    },
+    {
+      "sr": 33,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/291741-Installing community drinking water plants",
+      "description": "NA",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 799369.0
+    },
+    {
+      "sr": 34,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/273610-Providing supply pipelines for drinking water",
+      "description": "solar pump",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 799369.0
+    },
+    {
+      "sr": 35,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/273611-Providing supply pipelines for drinking water",
+      "description": "SOLAR PUMP",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 799369.0
+    },
+    {
+      "sr": 36,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/273612-Providing supply pipelines for drinking water",
+      "description": "SOLAR PUMP",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 799369.0
+    },
+    {
+      "sr": 5,
+      "category": "Normal/Others",
+      "work": "NA-Construction of community centers and community halls",
+      "description": "CERMATION FURNACE AT BURRING GHAT AND REST ROOM",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 700000.0
+    },
+    {
+      "sr": 9,
+      "category": "Normal/Others",
+      "work": "NA-Crematoriums/energy efficient crematoriums or structures on burial/cremation ground",
+      "description": "CREMATION FURANCE AT BURING GHAT",
+      "recommended_date": "20-Aug-2026",
+      "amount_inr": 700000.0
+    },
+    {
+      "sr": 10,
+      "category": "Normal/Others",
+      "work": "NA-Crematoriums/energy efficient crematoriums or structures on burial/cremation ground",
+      "description": "CREMATION FURNACE AT BURRING GHAT AND REST ROOM",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 700000.0
+    },
+    {
+      "sr": 11,
+      "category": "Normal/Others",
+      "work": "NA-Crematoriums/energy efficient crematoriums or structures on burial/cremation ground",
+      "description": "CREMATION FURNACE AT BURRING GHAT AND REST ROOM",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 700000.0
+    },
+    {
+      "sr": 12,
+      "category": "Normal/Others",
+      "work": "NA-Crematoriums/energy efficient crematoriums or structures on burial/cremation ground",
+      "description": "buring ghat and reat room",
+      "recommended_date": "23-Dec-2025",
+      "amount_inr": 700000.0
+    },
+    {
+      "sr": 13,
+      "category": "Normal/Others",
+      "work": "NA-Crematoriums/energy efficient crematoriums or structures on burial/cremation ground",
+      "description": "BURING GHAT AND REST ROOM",
+      "recommended_date": "23-Dec-2025",
+      "amount_inr": 700000.0
+    },
+    {
+      "sr": 46,
+      "category": "Normal/Others",
+      "work": "NA-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "23-Dec-2025",
+      "amount_inr": 502000.0
+    },
+    {
+      "sr": 14,
+      "category": "Normal/Others",
+      "work": "NA-Construction of common work sheds/ common covered sitting area",
+      "description": "CYCLE SHED",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 500000.0
+    },
+    {
+      "sr": 17,
+      "category": "Normal/Others",
+      "work": "NA-Construction of common work sheds/ common covered sitting area",
+      "description": "NA",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 500000.0
+    },
+    {
+      "sr": 42,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/291705-Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "description": "PCC ROAD",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 454033.0
+    },
+    {
+      "sr": 45,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/204411-Construction of footpaths and pedestrian ways",
+      "description": "Laying of paver Block",
+      "recommended_date": "28-May-2025",
+      "amount_inr": 419792.0
+    },
+    {
+      "sr": 15,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/191531-Construction of common work sheds/ common covered sitting area",
+      "description": "Construction of Rest Room(shed)",
+      "recommended_date": "15-Apr-2025",
+      "amount_inr": 401034.0
+    },
+    {
+      "sr": 41,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/255096-Construction of roads, link roads, pathways or any other road with or without drainage system",
+      "description": "PCC ROAD",
+      "recommended_date": "23-Dec-2025",
+      "amount_inr": 400738.0
+    },
+    {
+      "sr": 72,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/292006-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 378000.0
+    },
+    {
+      "sr": 107,
+      "category": "Normal/Others",
+      "work": "NA-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "20-Aug-2026",
+      "amount_inr": 378000.0
+    },
+    {
+      "sr": 58,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/291992-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 59,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/291993-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 60,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/291994-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 61,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/291995-Lighting of public spaces",
+      "description": "NA",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 62,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/291996-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 63,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/291997-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 64,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/291998-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 65,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/291999-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 66,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/292000-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 67,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/292001-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 68,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/292002-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 69,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/292003-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 70,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/292004-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 71,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/292005-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "10-Jul-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 76,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/255067-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "22-Dec-2025",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 77,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/255068-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "22-Dec-2025",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 78,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/255069-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "22-Dec-2025",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 79,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/255070-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "22-Dec-2025",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 80,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/255071-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "22-Dec-2025",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 81,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/255072-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "22-Dec-2025",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 82,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/255073-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "22-Dec-2025",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 83,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/255074-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "22-Dec-2025",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 84,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/255075-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "22-Dec-2025",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 85,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/255076-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "22-Dec-2025",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 86,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/255077-Lighting of public spaces",
+      "description": "SOLSR LIGHT",
+      "recommended_date": "22-Dec-2025",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 87,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/255078-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "22-Dec-2025",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 88,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/255079-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "22-Dec-2025",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 89,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/255080-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "22-Dec-2025",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 90,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266867-Lighting of public spaces",
+      "description": "solar high mast light",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 91,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266868-Lighting of public spaces",
+      "description": "solar high mast light",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 92,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266869-Lighting of public spaces",
+      "description": "SOLAR HIGH MAST LIGHT",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 93,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266870-Lighting of public spaces",
+      "description": "SOLAR HIGH MAST LIGHT",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 94,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2026-2027/266871-Lighting of public spaces",
+      "description": "SOLAR HIGH MAST LIGHT",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 95,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266872-Lighting of public spaces",
+      "description": "SOLAR HIGH MAST LIGHT",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 96,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266873-Lighting of public spaces",
+      "description": "PARA",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 97,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266874-Lighting of public spaces",
+      "description": "SOLAR HIGH MAST LIGHT",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 98,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266875-Lighting of public spaces",
+      "description": "SOLAR HIGH MAST LIGHT",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 99,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266876-Lighting of public spaces",
+      "description": "SOLAR HIGH MAST LIGHT",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 100,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266877-Lighting of public spaces",
+      "description": "SOLAR HIGH MAST LGHT",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 101,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266878-Lighting of public spaces",
+      "description": "SOLAR HIGH MAST LIGHT",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 102,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266879-Lighting of public spaces",
+      "description": "SOLAR HIGH MAST LIGHT",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 103,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266880-Lighting of public spaces",
+      "description": "SOLAR HIGH MAST LIGHT",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 104,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266881-Lighting of public spaces",
+      "description": "SOLAR HIGH MAST LIGHT",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 105,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266882-Lighting of public spaces",
+      "description": "SOLAR HIGH MAST LIGHT",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 106,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/266883-Lighting of public spaces",
+      "description": "SOLAR HIGH MAST LIGHT",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 377801.0
+    },
+    {
+      "sr": 47,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/229703-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "23-Dec-2025",
+      "amount_inr": 368266.0
+    },
+    {
+      "sr": 48,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/229708-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "23-Dec-2025",
+      "amount_inr": 368266.0
+    },
+    {
+      "sr": 49,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/229709-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "23-Dec-2025",
+      "amount_inr": 368266.0
+    },
+    {
+      "sr": 50,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/229710-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "23-Dec-2025",
+      "amount_inr": 368266.0
+    },
+    {
+      "sr": 51,
+      "category": "Normal/Others",
+      "work": "NA-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "26-Jun-2025",
+      "amount_inr": 368266.0
+    },
+    {
+      "sr": 52,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/204503-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "26-Jun-2025",
+      "amount_inr": 368266.0
+    },
+    {
+      "sr": 53,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/204504-Lighting of public spaces",
+      "description": "SOLAR LIGHT",
+      "recommended_date": "26-Jun-2025",
+      "amount_inr": 368266.0
+    },
+    {
+      "sr": 54,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/211433-Lighting of public spaces",
+      "description": "Solar Light",
+      "recommended_date": "26-Jun-2025",
+      "amount_inr": 368266.0
+    },
+    {
+      "sr": 55,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/211438-Lighting of public spaces",
+      "description": "Solar Light",
+      "recommended_date": "26-Jun-2025",
+      "amount_inr": 368266.0
+    },
+    {
+      "sr": 56,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/211442-Lighting of public spaces",
+      "description": "Solar light",
+      "recommended_date": "26-Jun-2025",
+      "amount_inr": 368266.0
+    },
+    {
+      "sr": 57,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/211444-Lighting of public spaces",
+      "description": "solar light",
+      "recommended_date": "26-Jun-2025",
+      "amount_inr": 368266.0
+    },
+    {
+      "sr": 73,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/243858-Lighting of public spaces",
+      "description": "solar high mass light",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 368266.0
+    },
+    {
+      "sr": 74,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/243859-Lighting of public spaces",
+      "description": "solar high mass light",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 368266.0
+    },
+    {
+      "sr": 75,
+      "category": "Normal/Others",
+      "work": "WS/MP241/2025-2026/243860-Lighting of public spaces",
+      "description": "solar high mass light",
+      "recommended_date": "20-Feb-2026",
+      "amount_inr": 368266.0
+    },
+    {
+      "sr": 16,
+      "category": "Normal/Others",
+      "work": "NA-Construction of common work sheds/ common covered sitting area",
+      "description": "TIN SHED",
+      "recommended_date": "26-Jun-2025",
+      "amount_inr": 100000.0
+    }
+  ]
+}

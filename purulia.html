@@ -77,6 +77,7 @@
     <button class="prl-tab" data-tab="wards" role="tab" aria-selected="false" type="button">Municipality (23 Wards)</button>
     <button class="prl-tab" data-tab="facilities" role="tab" aria-selected="false" type="button">Anchor Facilities</button>
     <button class="prl-tab" data-tab="utilities" role="tab" aria-selected="false" type="button">Water &amp; Power Tracker</button>
+    <button class="prl-tab" data-tab="mplads" role="tab" aria-selected="false" type="button">MPLADS Works</button>
   </div>
 
   <section class="prl-panel is-active" id="panel-blocks" role="tabpanel">
@@ -136,6 +137,27 @@
           <tr><th>Block</th><th>Subdivision</th><th>Tap %</th><th>Dry-Season Stress</th><th>Reservoir / Scheme</th><th>WBSEDCL Substation</th></tr>
         </thead>
         <tbody id="utilTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="prl-panel" id="panel-mplads" role="tabpanel">
+    <h2>Purulia MPLADS Recommended Works</h2>
+    <p class="prl-meta" id="mpladsMeta">Loading MPLADS works…</p>
+    <div class="prl-ctl">
+      <input type="search" id="mpladsSearch" placeholder="Search work description or date…" aria-label="Search MPLADS works">
+      <select id="mpladsBand" aria-label="Filter by amount threshold band">
+        <option value="">All works</option>
+        <option value="5l">₹4.2L–5.0L band</option>
+        <option value="10l">₹8.8L–10.0L band</option>
+      </select>
+    </div>
+    <div class="prl-scroll">
+      <table class="prl-table">
+        <thead>
+          <tr><th>#</th><th>Work Type / Description</th><th>Category</th><th>Recommended</th><th>Amount (₹)</th></tr>
+        </thead>
+        <tbody id="mpladsTbody"></tbody>
       </table>
     </div>
   </section>

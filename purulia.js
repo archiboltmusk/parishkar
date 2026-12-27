@@ -184,16 +184,44 @@
 
   async function init() {
     setupTabs();
-    const [bRes, wRes, fRes, uRes] = await Promise.all([
+    function renderMplads() {
+      const doc = state.mpladsDoc;
+      if (!doc) return;
+      const q = (document.getElementById('mpladsSearch').value || '').trim().toLowerCase();
+      const band = document.getElementById('mpladsBand').value;
+      const items = (doc.works || []).filter((w) => {
+        if (band === '5l' && !(w.amount_inr >= 420000 && w.amount_inr <= 500000)) return false;
+        if (band === '10l' && !(w.amount_inr >= 880000 && w.amount_inr <= 1000000)) return false;
+        if (q) {
+          const hay = `${w.work || ''} ${w.description || ''} ${w.category || ''} ${w.recommended_date || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const sum = items.reduce((acc, w) => acc + (Number(w.amount_inr) || 0), 0);
+      const t = doc.totals || {};
+      document.getElementById('mpladsMeta').textContent = `${items.length} of ${t.works || 0} works · ₹${(sum / 1e7).toFixed(2)} Cr shown (Total: ₹${t.total_amount_crore || 0} Cr) · MP: ${doc.mp || '—'} · Near ₹5L: ${t.near_5l_band || 0}, Near ₹10L: ${t.near_10l_band || 0}`;
+      document.getElementById('mpladsTbody').innerHTML = items.map((w) => `<tr>
+        <td>${esc(w.sr)}</td>
+        <td><strong>${esc(w.description || w.work || '—')}</strong><div class="prl-gps">${esc(w.work || '')}</div></td>
+        <td>${esc(w.category || '—')}</td>
+        <td>${esc(w.recommended_date || '—')}</td>
+        <td>₹${fmtNum(w.amount_inr)}</td>
+      </tr>`).join('');
+    }
+
+    const [bRes, wRes, fRes, uRes, mRes] = await Promise.all([
       fetch('places/purulia_blocks.json'),
       fetch('places/purulia_wards.json'),
       fetch('places/purulia_facilities.json'),
       fetch('places/purulia_utilities.json'),
+      fetch('places/purulia_mplads_works.json'),
     ]);
     state.blocksDoc = await bRes.json();
     state.wardsDoc = await wRes.json();
     state.facDoc = await fRes.json();
     state.utilDoc = await uRes.json();
+    state.mpladsDoc = await mRes.json();
     state.blocks = state.blocksDoc.blocks || [];
 
     const subdivs = [...new Set(state.blocks.map((b) => b.subdivision).filter(Boolean))].sort();
@@ -218,6 +246,8 @@
     sdSel.addEventListener('change', renderBlocks);
     document.getElementById('emailFilter').addEventListener('change', renderBlocks);
     catSel.addEventListener('change', renderFacilities);
+    document.getElementById('mpladsSearch').addEventListener('input', renderMplads);
+    document.getElementById('mpladsBand').addEventListener('change', renderMplads);
     document.getElementById('exportBlocksCsv').addEventListener('click', exportCsv);
 
     renderKpis();
@@ -225,6 +255,7 @@
     renderWards();
     renderFacilities();
     renderUtilities();
+    renderMplads();
   }
 
   init().catch((err) => {
