@@ -97,7 +97,71 @@
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 250);
   }
 
+  var LEAKAGE_STAGES = [
+    {
+      id: 'policy',
+      label: '1. Policy & Rule-Making',
+      bottleneck: 'Tailored tender criteria, first-come rules, or pre-project gazette shifts',
+      record: 'Cabinet notes, gazette notifications, CAG compliance audits',
+      href: 'audit.html',
+      cta: 'Affidavit Audit →'
+    },
+    {
+      id: 'state',
+      label: '2. State & Department',
+      bottleneck: 'Fund allocation delays, ghost beneficiaries, or unspent budget lapsing',
+      record: 'State budget, e-procurement portals, scheme utilization certificates',
+      href: 'mlalad.html',
+      cta: 'MP & MLA Funds →'
+    },
+    {
+      id: 'district',
+      label: '3. District Administration',
+      bottleneck: 'Beneficiary list gatekeeping, weak quality checks, or short posting tenures',
+      record: 'District tender notices, DLP warranty clocks, IPR & transfer orders',
+      href: 'cadre.html',
+      cta: 'IAS & IPS →'
+    },
+    {
+      id: 'block',
+      label: '4. Block & Tehsil',
+      bottleneck: 'Informal "speed money", repeated visits, and broker dependency',
+      record: 'Official statutory fee schedules, RTI SLA deadlines',
+      href: 'bribe-log.html',
+      cta: 'Fee vs. Asked →'
+    },
+    {
+      id: 'panchayat',
+      label: '5. Gram Panchayat',
+      bottleneck: 'Proxy wage withdrawals, commission cuts, or paperwork-only works',
+      record: 'Social audits, geo-tagged outcome checks (monsoon / service check)',
+      href: 'rti-letter.html',
+      cta: 'Draft RTI →'
+    }
+  ];
+
+  function renderStages() {
+    var tb = document.getElementById('anm-stage-body');
+    if (!tb) return;
+    var counts = {};
+    for (var i = 0; i < records.length; i++) {
+      var st = (records[i].leakage_stage || '').toLowerCase();
+      if (st) counts[st] = (counts[st] || 0) + 1;
+    }
+    tb.innerHTML = LEAKAGE_STAGES.map(function (s) {
+      var n = counts[s.id] || 0;
+      return '<tr>' +
+        '<td><strong>' + esc(s.label) + '</strong></td>' +
+        '<td>' + esc(s.bottleneck) + '</td>' +
+        '<td style="font-size:.8rem;color:var(--text-md);">' + esc(s.record) + '</td>' +
+        '<td><span class="anm-pill">' + n + ' flagged</span></td>' +
+        '<td><a href="' + esc(s.href) + '" style="color:var(--pk-accent);font-weight:600;white-space:nowrap;">' + esc(s.cta) + '</a></td>' +
+      '</tr>';
+    }).join('');
+  }
+
   function init() {
+    renderStages();
     fetch('data/public-anomalies.json')
       .then(function (r) { return r.ok ? r.json() : { rules: [], records: [] }; })
       .then(function (d) {
@@ -105,6 +169,7 @@
         rules = Array.isArray(d.rules) ? d.rules : [];
         records = Array.isArray(d.records) ? d.records : [];
         renderRules();
+        renderStages();
         renderRecords();
       })
       .catch(function () {

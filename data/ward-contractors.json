@@ -1,7 +1,7 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "updated_at": "2026-12-28",
-  "note": "Public waste/sanitation and civil-works contractors mapped by area key (e.g., ac:242, pc:purulia, ward:kolkata-1, municipality:purulia). Includes bill-delay and defect-liability period (DLP) warranty clock fields. Only add entries backed by a verified government tender, municipal notice, or published news source URL.",
+  "note": "Public waste/sanitation and civil-works contractors mapped by area key (e.g., ac:242, pc:purulia, ward:kolkata-1, municipality:purulia). Includes bill-delay, defect-liability period (DLP) warranty clock, and outcome-vs-paperwork audit fields. Only add entries backed by a verified government tender, municipal notice, or published news source URL.",
   "entry_fields": [
     "name",
     "scope",
@@ -13,6 +13,12 @@
     "bill_paid_date",
     "warranty_months",
     "dlp_end_date",
+    "paperwork_status",
+    "outcome_verified",
+    "survived_first_monsoon",
+    "service_delivered",
+    "outcome_check_date",
+    "outcome_check_note",
     "source_url"
   ],
   "areas": {}

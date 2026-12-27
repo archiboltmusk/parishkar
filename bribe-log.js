@@ -279,9 +279,59 @@
     });
   }
 
+  function mondayOf(dateStr) {
+    var d = dateStr ? new Date(dateStr + 'T00:00:00Z') : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    var day = d.getUTCDay();
+    var diff = day === 0 ? -6 : 1 - day;
+    d.setUTCDate(d.getUTCDate() + diff);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function renderWeeklyCadence() {
+    var tb = document.getElementById('bl-week-body');
+    if (!tb) return;
+    var weeks = [];
+    var nowMon = new Date(mondayOf(new Date().toISOString().slice(0, 10)) + 'T00:00:00Z');
+    var buckets = {};
+    for (var w = 0; w < 4; w++) {
+      var d = new Date(nowMon.getTime());
+      d.setUTCDate(d.getUTCDate() - (w * 7));
+      var key = d.toISOString().slice(0, 10);
+      weeks.push(key);
+      buckets[key] = { week: key, count: 0, pub: 0, refusedDone: 0, gapSum: 0, gapCount: 0 };
+    }
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      var wk = mondayOf(e.reported_on);
+      if (!buckets[wk]) continue;
+      var b = buckets[wk];
+      b.count++;
+      if (e.source === 'supabase') b.pub++;
+      if (e.outcome === 'refused_done') b.refusedDone++;
+      if (e.official_fee != null && !isNaN(e.official_fee) && e.asked != null && !isNaN(e.asked)) {
+        b.gapSum += (Number(e.asked) - Number(e.official_fee));
+        b.gapCount++;
+      }
+    }
+    tb.innerHTML = weeks.map(function (key) {
+      var b = buckets[key];
+      var refPct = b.count ? Math.round((b.refusedDone / b.count) * 100) + '%' : '—';
+      var avgExtra = b.gapCount ? fmtINR(b.gapSum / b.gapCount) : '—';
+      return '<tr>' +
+        '<td><strong>' + esc(key) + '</strong></td>' +
+        '<td>' + b.count + '</td>' +
+        '<td>' + b.pub + '</td>' +
+        '<td>' + refPct + '</td>' +
+        '<td>' + avgExtra + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
   function renderTable() {
     renderTiles();
     renderDeptSummary();
+    renderWeeklyCadence();
     var tb = document.getElementById('bl-body');
     var cnt = document.getElementById('bl-count');
     var rows = filteredEntries();
