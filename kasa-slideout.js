@@ -54,7 +54,16 @@
     "mcc-timeline.html": { title: "MCC timeline", mode: "narrow" },
     "accountability.html": { title: "Accountability", mode: "wide" },
     "scams.html": { title: "Common scams", mode: "wide" },
-    "ward-playbook.html": { title: "Ward playbook", mode: "wide" }
+    "ward-playbook.html": { title: "Ward playbook", mode: "wide" },
+    "purulia.html": { title: "Purulia Hub", mode: "wide" },
+    "purulia-schools-audit.html": { title: "Purulia School Audit", mode: "wide" },
+    "health-check.html": { title: "Health & Chemical Safety", mode: "wide" },
+    "reforms.html": { title: "Reform Registry", mode: "wide" },
+    "friction-map.html": { title: "Friction Map", mode: "wide" },
+    "courts.html": { title: "Courts", mode: "wide" },
+    "court-delay.html": { title: "Court Delay", mode: "wide" },
+    "degree-guide.html": { title: "Degree & Placement Audit", mode: "wide" },
+    "money.html": { title: "Public Money", mode: "wide" }
   };
 
   var LOAD_TIMEOUT_MS = 10000;
@@ -259,6 +268,7 @@
           '<button type="button" class="k-slideout-close" id="k-slideout-close" aria-label="Close panel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
         '</div>' +
       '</div>' +
+      '<div class="k-slideout-pulse" id="k-slideout-pulse" hidden style="padding:.32rem .85rem;font-size:.72rem;display:flex;flex-wrap:wrap;gap:.35rem .65rem;align-items:center;border-bottom:1px solid rgba(148,163,184,.22);background:rgba(148,163,184,.07);"></div>' +
       '<div class="k-slideout-body">' +
         '<div class="k-slideout-skel" id="k-slideout-skel" aria-hidden="true">' +
           '<div class="k-slideout-skel-bar" style="height:26px;width:62%;"></div>' +
@@ -276,6 +286,15 @@
           '</div>' +
         '</div>' +
         '<iframe class="k-slideout-frame" id="k-slideout-frame" title="Panel content" loading="eager"></iframe>' +
+      '</div>' +
+      '<div class="k-slideout-actions" id="k-slideout-actions" style="display:flex;flex-wrap:wrap;gap:.35rem;padding:.45rem .75rem;border-top:1px solid rgba(148,163,184,.25);background:inherit;align-items:center;flex-shrink:0;">' +
+        '<button type="button" data-so-nav="purulia.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;font-weight:600;cursor:pointer;">Purulia Hub</button>' +
+        '<button type="button" data-so-nav="purulia-schools-audit.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">Schools</button>' +
+        '<button type="button" data-so-nav="health-check.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">Health</button>' +
+        '<button type="button" data-so-nav="bribe-log.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">RTPS SLA</button>' +
+        '<button type="button" data-so-nav="reforms.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">Reforms</button>' +
+        '<button type="button" data-so-nav="rti-letter.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid currentColor;background:transparent;color:inherit;font-size:.72rem;font-weight:600;cursor:pointer;">Draft RTI</button>' +
+        '<button type="button" id="k-slideout-copy" style="margin-left:auto;padding:.26rem .55rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.71rem;cursor:pointer;">Copy link</button>' +
       '</div>';
     document.body.appendChild(drawer);
     titleEl = drawer.querySelector("#k-slideout-title");
@@ -288,6 +307,48 @@
     frame = drawer.querySelector("#k-slideout-frame");
 
     bindSwipeClose(drawer.querySelector(".k-slideout-head"));
+
+    var actBar = drawer.querySelector("#k-slideout-actions");
+    if (actBar) {
+      actBar.addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest && ev.target.closest("[data-so-nav]");
+        if (!b) return;
+        var target = b.getAttribute("data-so-nav");
+        if (target) open(target);
+      });
+    }
+    var copyLinkBtn = drawer.querySelector("#k-slideout-copy");
+    if (copyLinkBtn) {
+      copyLinkBtn.addEventListener("click", function () {
+        var cleanUrl = openUrl ? (location.origin + new URL(openUrl, location.href).pathname + new URL(openUrl, location.href).search) : (location.origin + location.pathname);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cleanUrl).then(function () {
+            copyLinkBtn.textContent = "Copied";
+            setTimeout(function () { copyLinkBtn.textContent = "Copy link"; }, 1800);
+          }).catch(function () {});
+        }
+      });
+    }
+    var pulseEl = drawer.querySelector("#k-slideout-pulse");
+    if (pulseEl) {
+      fetch("places/purulia_mplads_works.json").then(function (r) {
+        return r.ok ? r.json() : null;
+      }).then(function (doc) {
+        if (!doc || !doc.totals) return;
+        var t = doc.totals;
+        var parts = [];
+        if (t.total_amount_crore != null && t.allocated_limit_crore != null) {
+          parts.push("<strong>Purulia MPLADS:</strong> ₹" + t.total_amount_crore + " / ₹" + t.allocated_limit_crore + " Cr");
+        }
+        if (t.cluster_works_ge_2 != null && t.works != null) {
+          parts.push(t.cluster_works_ge_2 + "/" + t.works + " exact-amount cluster works");
+        }
+        if (parts.length) {
+          pulseEl.innerHTML = parts.join(" · ");
+          pulseEl.hidden = false;
+        }
+      }).catch(function () {});
+    }
 
     drawer.querySelector("#k-slideout-retry").addEventListener("click", function () {
       if (!openUrl) return;

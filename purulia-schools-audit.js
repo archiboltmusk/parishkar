@@ -221,6 +221,16 @@
           window.print();
         });
       }
+      const qBlk = new URLSearchParams(location.search).get('block');
+      if (qBlk && blocks.includes(qBlk)) {
+        selectedBlock = qBlk;
+        pktSel.value = qBlk;
+        if (chipWrap) {
+          chipWrap.querySelectorAll('.sa-bchip').forEach((c) => {
+            c.classList.toggle('is-active', c.textContent.startsWith(qBlk + ' ('));
+          });
+        }
+      }
       updatePacket();
     }
 
