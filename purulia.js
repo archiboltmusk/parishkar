@@ -101,13 +101,20 @@
   function renderWards() {
     const doc = state.wardsDoc;
     if (!doc) return;
-    document.getElementById('wardsMeta').textContent = `${doc.address || ''} · Phone: ${doc.phone || '—'} · Area: ${doc.area_sq_km || '—'} sq. km · Census 2011 Pop: ${fmtNum(doc.census2011_population)}`;
+    document.getElementById('wardsMeta').textContent = `${doc.address || ''} · ULB ${doc.ulb_code || '—'} · GIS Area: ${doc.gis_area_sq_km_total || doc.area_sq_km || '—'} sq. km across ${doc.total_wards || '—'} wards · Census 2011 Pop: ${fmtNum(doc.census2011_population)} · ${doc.boundary_source || ''}`;
     document.getElementById('wardsTbody').innerHTML = (doc.wards || []).map((w) => {
+      const popMF = (w.census2011_male != null || w.census2011_female != null)
+        ? `${fmtNum(w.census2011_male)} / ${fmtNum(w.census2011_female)}`
+        : '—';
+      const centroid = (w.centroid_lat != null && w.centroid_lng != null)
+        ? `${Number(w.centroid_lat).toFixed(4)}, ${Number(w.centroid_lng).toFixed(4)}`
+        : '—';
       return `<tr>
         <td><strong>Ward ${esc(w.ward)}</strong></td>
+        <td>${w.area_sq_km != null ? Number(w.area_sq_km).toFixed(3) : '—'}</td>
         <td>${fmtNum(w.census2011_pop)}</td>
-        <td>${fmtNum(w.census2011_male)}</td>
-        <td>${fmtNum(w.census2011_female)}</td>
+        <td>${popMF}</td>
+        <td><span class="prl-gps">${centroid}</span></td>
         <td>${esc(w.councillor || 'Pending official source')}${w.phone ? `<div class="prl-gps">${esc(w.phone)}</div>` : ''}</td>
         <td>${w.annual_budget_inr != null ? `₹${fmtNum(w.annual_budget_inr)}` : '—'}${w.water_schedule ? `<div class="prl-gps">${esc(w.water_schedule)}</div>` : ''}</td>
       </tr>`;
