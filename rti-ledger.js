@@ -101,7 +101,7 @@
         <td><div>${esc(x.state)}</div>${x.ref ? `<div class="rlg-meta" style="margin:.1rem 0 0;">${esc(x.ref)}</div>` : ''}</td>
         <td style="white-space:nowrap;">${esc(x.filed)}</td>
         <td style="white-space:nowrap;">${esc(due)}</td>
-        <td style="white-space:nowrap;">${esc(firstAppealEnd)}</td>
+        <td style="white-space:nowrap;">${esc(firstAppealEnd)}${(!isClosed && left < 0) ? `<div class="rlg-meta" style="margin:.15rem 0 0;color:#b91c1c;font-weight:700;">s.20 max: ₹${Math.min(25000, Math.abs(left) * 250).toLocaleString('en-IN')}</div>` : ''}</td>
         <td style="white-space:nowrap;font-size:.8rem;">
           <select data-act="outcome" data-idx="${idx}" aria-label="RTI outcome" style="padding:2px 6px;border-radius:8px;border:1px solid var(--pk-border,var(--border));background:var(--pk-surface-2,var(--pk-surface));color:inherit;font:inherit;font-size:.76rem;margin-right:.3rem;">${optsHtml}</select>
           <a href="${esc(appealHref)}">Appeal →</a> ·

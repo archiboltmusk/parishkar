@@ -44,6 +44,14 @@
   :root[data-theme="dark"] .ws-badge-bad{background:rgba(248,113,113,.16);color:#F87171;}
   .ws-footer{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1rem 1.25rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
   .ws-footer a{color:var(--pk-accent);text-decoration:none;}
+  @media print{
+    .k-nav,.ws-toolbar,.ws-footer,#wsForm,#wsForm h2,#wsForm p{display:none !important;}
+    body{background:#fff !important;color:#000 !important;}
+    .ws-wrap{max-width:none;padding:0.4in 0.35in;}
+    .ws-card,.ws-stat{border:1px solid #999 !important;background:#fff !important;break-inside:avoid;}
+    .ws-table th,.ws-table td{border-bottom:1px solid #bbb !important;color:#000 !important;}
+    .ws-table{min-width:0 !important;font-size:10pt;}
+  }
 </style>
 <script src="bug-report.js"></script>
 <link rel="stylesheet" href="site-shell.css">
@@ -97,6 +105,7 @@
       <input type="search" id="wsFilter" class="ws-input" style="max-width:260px;" placeholder="Filter ward or hotspot..." aria-label="Filter wards">
       <button type="button" class="ws-btn" id="btnExportCsv">Export CSV</button>
       <button type="button" class="ws-btn" id="btnExportJson">Export JSON</button>
+      <button type="button" class="ws-btn" onclick="window.print()">Print Noticeboard Sheet</button>
       <label class="ws-btn" for="wsImportFile">Import CSV / JSON</label>
       <input type="file" id="wsImportFile" accept=".json,.csv" hidden>
       <button type="button" class="ws-btn" id="btnClear">Clear Local Data</button>

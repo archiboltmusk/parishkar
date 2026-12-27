@@ -113,6 +113,76 @@
     <div class="an-tile"><div class="an-tile-n" id="wk-t-dlp">—</div><div class="an-tile-l">Board shows the period</div><div class="an-tile-s">boards that state a defect liability period</div></div>
   </div>
 
+  <section class="an-card" id="wk-calc" style="margin-top:1.4rem;" aria-labelledby="wk-calc-title">
+    <h2 id="wk-calc-title">Bill-Delay, Warranty &amp; Monsoon-Check Calculator</h2>
+    <p class="an-card-sub">Check any road, drain, or building work locally using the dates on its site board or tender notice. Matches Parishkar's <code>data/ward-contractors.json</code> v4 audit schema.</p>
+    <div class="dg-form">
+      <label>Completion date<input type="date" id="wk-c-comp"></label>
+      <label>Warranty (months)<input type="number" id="wk-c-dlp" min="0" max="120" value="12"></label>
+      <label>Bill submitted date<input type="date" id="wk-c-bsub"></label>
+      <label>Bill paid date<input type="date" id="wk-c-bpaid"></label>
+      <label>Survived first monsoon?
+        <select id="wk-c-monsoon">
+          <option value="unknown">Not checked yet</option>
+          <option value="yes">Yes — intact</option>
+          <option value="no">No — cracks / damage</option>
+        </select>
+      </label>
+      <label>Service delivered on ground?
+        <select id="wk-c-service">
+          <option value="unknown">Not checked yet</option>
+          <option value="yes">Yes — matches paperwork</option>
+          <option value="no">No — paperwork vs. ground gap</option>
+        </select>
+      </label>
+    </div>
+    <div class="wk-actions" style="margin-top:.85rem;">
+      <button type="button" class="dg-btn" id="wk-c-btn">Check Status</button>
+    </div>
+    <div id="wk-c-out" class="an-card-sub" style="margin-top:.75rem;padding:.7rem .9rem;border:1px solid var(--pk-border,var(--border));border-radius:10px;background:var(--pk-surface-2,rgba(var(--cream-rgb),.03));display:none;"></div>
+    <script>
+    (function () {
+      var btn = document.getElementById('wk-c-btn');
+      var out = document.getElementById('wk-c-out');
+      if (!btn || !out) return;
+      btn.addEventListener('click', function () {
+        var comp = document.getElementById('wk-c-comp').value;
+        var dlp = parseInt(document.getElementById('wk-c-dlp').value, 10) || 0;
+        var bsub = document.getElementById('wk-c-bsub').value;
+        var bpaid = document.getElementById('wk-c-bpaid').value;
+        var mon = document.getElementById('wk-c-monsoon').value;
+        var svc = document.getElementById('wk-c-service').value;
+        var parts = [];
+        if (comp && dlp > 0) {
+          var d = new Date(comp + 'T00:00:00');
+          d.setMonth(d.getMonth() + dlp);
+          var endStr = d.toISOString().slice(0, 10);
+          var leftDays = Math.round((d - new Date()) / 86400000);
+          parts.push('<strong>Warranty ends:</strong> ' + endStr + (leftDays >= 0 ? ' (' + leftDays + ' days left — contractor repair applies)' : ' (expired ' + Math.abs(leftDays) + ' days ago)'));
+        }
+        if (bsub && bpaid) {
+          var lag = Math.round((new Date(bpaid + 'T00:00:00') - new Date(bsub + 'T00:00:00')) / 86400000);
+          parts.push('<strong>Bill delay:</strong> ' + lag + ' day' + (lag === 1 ? '' : 's') + (lag > 90 ? ' (long pending gap)' : ''));
+        } else if (bsub && !bpaid) {
+          var pend = Math.round((new Date() - new Date(bsub + 'T00:00:00')) / 86400000);
+          parts.push('<strong>Bill unpaid for:</strong> ' + pend + ' day' + (pend === 1 ? '' : 's'));
+        }
+        if (mon === 'no' || svc === 'no') {
+          parts.push('<strong>Outcome check:</strong> Discrepancy flagged — consider requesting the Measurement Book &amp; completion certificate under RTI below.');
+        } else if (mon === 'yes' && svc === 'yes') {
+          parts.push('<strong>Outcome check:</strong> Matches ground reality so far.');
+        }
+        if (!parts.length) {
+          out.innerHTML = 'Enter at least a completion date, bill date, or ground check result.';
+        } else {
+          out.innerHTML = parts.join(' · ');
+        }
+        out.style.display = 'block';
+      });
+    })();
+    </script>
+  </section>
+
   <div class="an-grid">
     <section class="an-card">
       <h2>Record a works board</h2>

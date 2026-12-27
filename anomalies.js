@@ -85,6 +85,40 @@
     }).join('');
   }
 
+  function exportGeoJSON() {
+    var features = [];
+    for (var i = 0; i < records.length; i++) {
+      var rec = records[i];
+      var lat = Number(rec.lat);
+      var lng = Number(rec.lng);
+      if (rec.lat == null || rec.lng == null || isNaN(lat) || isNaN(lng)) continue;
+      features.push({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [lng, lat] },
+        properties: {
+          rule_id: rec.rule_id || '',
+          subject_label: rec.subject_label || '',
+          district: rec.district || '',
+          state: rec.state || '',
+          leakage_stage: rec.leakage_stage || '',
+          metric_summary: rec.metric_summary || '',
+          source_url: rec.source_url || '',
+          filing_date: rec.filing_date || '',
+          caveat: rec.caveat || ''
+        }
+      });
+    }
+    var fc = { type: 'FeatureCollection', license: 'CC BY 4.0', features: features };
+    var blob = new Blob([JSON.stringify(fc, null, 2)], { type: 'application/geo+json;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'public-anomalies.geojson';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 250);
+  }
+
   function exportSchema() {
     var out = JSON.stringify(payload || { schema_version: 1, rules: rules, records: records }, null, 2);
     var blob = new Blob([out], { type: 'application/json;charset=utf-8;' });
@@ -181,6 +215,8 @@
     if (rf) rf.addEventListener('change', renderRecords);
     var ex = document.getElementById('anm-export-schema');
     if (ex) ex.addEventListener('click', exportSchema);
+    var gj = document.getElementById('anm-export-geojson');
+    if (gj) gj.addEventListener('click', exportGeoJSON);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

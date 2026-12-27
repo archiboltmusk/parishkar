@@ -116,6 +116,16 @@
   </section>
 
   <section class="vf-box">
+    <h2 class="vf-h">Evidence hash checker (SHA-256 · zero upload)</h2>
+    <p class="vf-note" style="margin-top:0;">Generate a tamper-proof fingerprint of any RTI reply, tender PDF, or road photo directly in your browser. Nothing leaves your device. Save the hash when you receive a file, then re-hash later to confirm it wasn't edited.</p>
+    <div style="margin-top:.75rem;display:grid;gap:.6rem;">
+      <input type="file" id="vf-hash-file" style="font-size:.86rem;">
+      <input type="text" id="vf-hash-compare" placeholder="Optional: paste a previous SHA-256 hash to verify match" style="width:100%;box-sizing:border-box;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--pk-border,var(--line));background:var(--soft);color:var(--text-main);font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+      <div id="vf-hash-out" style="display:none;padding:.65rem .8rem;border-radius:10px;border:1px solid var(--pk-border,var(--line));background:var(--soft);font-family:'JetBrains Mono',monospace;font-size:.76rem;word-break:break-all;line-height:1.5;"></div>
+    </div>
+  </section>
+
+  <section class="vf-box">
     <h2 class="vf-h">Why Parishkar doesn't trace private chats</h2>
     <p class="vf-note">In India, mandatory first-originator traceability under Rule 4(2) of the IT Rules (2021) remains contested over end-to-end encryption, privacy, and free expression (Articles 19(1)(a) and 21). Rather than reading or tracing private messages, this guide focuses on public-record verification that applies equally to claims from every political party.</p>
   </section>
@@ -161,6 +171,39 @@
     list.querySelectorAll('input[type="checkbox"]').forEach(function (cb) { cb.checked = false; });
     update();
   });
+  var hashFile = document.getElementById('vf-hash-file');
+  var hashCmp = document.getElementById('vf-hash-compare');
+  var hashOut = document.getElementById('vf-hash-out');
+  var lastHash = '';
+  function renderHash() {
+    if (!lastHash) { hashOut.style.display = 'none'; return; }
+    var cmp = (hashCmp.value || '').trim().toLowerCase();
+    var msg = '<strong>SHA-256:</strong> ' + lastHash;
+    if (cmp) {
+      msg += cmp === lastHash
+        ? '<br><span style="color:var(--ok);font-weight:700;">✓ Exact match — file is unchanged.</span>'
+        : '<br><span style="color:#b91c1c;font-weight:700;">✗ Mismatch — file differs from the saved hash.</span>';
+    }
+    hashOut.innerHTML = msg;
+    hashOut.style.display = 'block';
+  }
+  if (hashFile && window.crypto && crypto.subtle) {
+    hashFile.addEventListener('change', function () {
+      var f = hashFile.files && hashFile.files[0];
+      if (!f) return;
+      f.arrayBuffer().then(function (buf) {
+        return crypto.subtle.digest('SHA-256', buf);
+      }).then(function (digest) {
+        var bytes = Array.from(new Uint8Array(digest));
+        lastHash = bytes.map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        renderHash();
+      }).catch(function () {
+        hashOut.textContent = 'Could not compute SHA-256 in this browser context.';
+        hashOut.style.display = 'block';
+      });
+    });
+    if (hashCmp) hashCmp.addEventListener('input', renderHash);
+  }
 })();
 </script>
 <script src="site-shell.js" defer></script>
