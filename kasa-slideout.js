@@ -25,6 +25,7 @@
     "audit.html": { title: "Asset-Jump Audit", mode: "wide" },
     "rti-ledger.html": { title: "RTI Ledger", mode: "wide" },
     "bribe-log.html": { title: "Official Fee vs. Asked", mode: "wide" },
+    "anomalies.html": { title: "Public Record Flags", mode: "wide" },
     "power-tree.html": { title: "Who do I call?", mode: "narrow" },
     "mlalad.html": { title: "MP & MLA Funds", mode: "wide" },
     "escalate.html": { title: "Escalate report", mode: "narrow" },

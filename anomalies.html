@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Public Record Flags — Parishkar</title>
+<meta name="description" content="Objective, primary-source public-record discrepancy registry covering declared asset jumps, IPR non-filing compliance, fund-to-spend gaps, and work-to-report conflicts. Zero private data, Right of Reply linked.">
+<meta property="og:title" content="Public Record Flags — Parishkar">
+<meta property="og:description" content="Reproducible, math-only public-record flags linked directly to official sources, with built-in caveats and Right of Reply.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kasa.css">
+<style>
+  .anm-wrap{max-width:1140px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;color:var(--text-hi);}
+  .anm-wrap h1{font-family:var(--serif);font-size:clamp(2.1rem,4.5vw,3.3rem);color:var(--pk-text);line-height:1.06;letter-spacing:-.02em;margin:0;}
+  .anm-wrap h1 em{color:var(--pk-accent);font-style:italic;}
+  .anm-sub{margin-top:.8rem;max-width:780px;line-height:1.6;color:var(--text-md);}
+  .anm-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem;}
+  .anm-btn{background:var(--pk-accent);color:#ffffff;border:1px solid transparent;border-radius:999px;padding:.5rem 1.05rem;font:inherit;font-size:.84rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;transition:opacity .15s,border-color .15s;}
+  .anm-btn:hover{opacity:.92;color:#ffffff;}
+  .anm-btn.is-sec{background:var(--pk-surface,rgba(var(--cream-rgb),.04));color:var(--text-hi);border-color:var(--pk-border,var(--border));}
+  .anm-btn.is-sec:hover{opacity:1;border-color:var(--pk-accent);color:var(--pk-accent);}
+  .anm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin:1.5rem 0 1.2rem;}
+  .anm-rule{background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.15rem 1.25rem;display:flex;flex-direction:column;gap:.45rem;}
+  .anm-rule h3{font-family:var(--serif);font-size:1.18rem;color:var(--pk-text);margin:0;}
+  .anm-pill{display:inline-block;align-self:flex-start;padding:.14rem .5rem;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap;border:1px solid rgba(180,83,9,.35);background:rgba(180,83,9,.08);color:#b45309;}
+  .anm-rule p{margin:0;font-size:.84rem;line-height:1.48;color:var(--text-md);}
+  .anm-rule code{font-family:var(--mono);font-size:.75rem;background:var(--pk-surface-2,rgba(var(--cream-rgb),.05));padding:.12rem .35rem;border-radius:6px;color:var(--text-hi);}
+  .anm-rule a{color:var(--pk-accent);font-size:.82rem;font-weight:600;text-decoration:none;margin-top:.2rem;}
+  .anm-rule a:hover{text-decoration:underline;}
+  .anm-card{background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.35rem 1.45rem;margin-top:1.3rem;}
+  .anm-card h2{font-family:var(--serif);font-size:1.32rem;color:var(--pk-text);margin:0 0 .5rem;}
+  .anm-ctl{display:flex;flex-wrap:wrap;gap:.55rem;margin:.85rem 0 .6rem;align-items:center;}
+  .anm-ctl input,.anm-ctl select{background:var(--pk-surface-2,var(--pk-surface));border:1px solid var(--pk-border,var(--border));border-radius:999px;color:var(--text-hi);padding:.42rem .82rem;font:inherit;font-size:.84rem;}
+  .anm-scroll{overflow-x:auto;}
+  .anm-table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:.5rem;}
+  .anm-table th,.anm-table td{padding:.62rem .55rem;border-bottom:1px solid var(--pk-border,var(--border));text-align:left;vertical-align:top;color:var(--text-hi);}
+  .anm-table th{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--text-md);font-weight:500;white-space:nowrap;}
+  .anm-meta{font-family:var(--mono);font-size:11px;color:var(--text-lo);margin:.3rem 0;}
+  .anm-footer{margin-top:2.8rem;padding-top:1.5rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .anm-footer a{color:var(--pk-accent);text-decoration:none;}
+  .anm-footer a:hover{text-decoration:underline;}
+</style>
+<script src="bug-report.js"></script>
+<link rel="stylesheet" href="site-shell.css">
+<link rel="stylesheet" href="subpages-clean.css">
+</head>
+<body>
+<nav class="k-nav">
+  <a href="index.html" class="k-nav-logo k-wordmark" aria-label="Parishkar home"><img src="parishkar-mark.svg" alt="" class="k-mark-svg" width="24" height="24"><span class="k-wordmark-first">Parishkar</span></a>
+  <div class="k-nav-links">
+    <a href="index.html">Home</a>
+    <a href="analytics.html">Numbers</a>
+    <a href="kasa.html">Parishkar</a>
+  </div>
+  <div class="k-nav-right"><a href="kasa.html" class="k-nav-cta">Report →</a></div>
+</nav>
+
+<main class="anm-wrap">
+  <h1>Public Record <em>Flags</em></h1>
+  <div class="legal-callout nk-inshort" style="margin:1rem 0 1.2rem;">
+    <div class="nk-inshort-label">Objective flags · Not accusations</div>
+    <p>Every flag follows a published math or filing-compliance rule tied to a <strong>primary official record</strong> (ECI affidavit, DoPT/IPS IPR portal, MPLADS/MLALAD dashboard, CAG report, or geo-tagged Parishkar work record). Private bank balances and personal citizen data are never collected. Affected offices can submit clarifications through <a href="grievance.html" style="color:var(--pk-accent);font-weight:600;">Right of Reply</a>.</p>
+  </div>
+  <p class="anm-sub">Four reproducible rules designed to turn scattered public documents into clear, source-cited map discrepancies without defamation or guesswork.</p>
+  <div class="anm-actions">
+    <a href="audit.html" class="anm-btn">Open Affidavit Audit →</a>
+    <a href="cadre.html" class="anm-btn is-sec">IAS &amp; IPS Directory →</a>
+    <a href="mlalad.html" class="anm-btn is-sec">MP &amp; MLA Funds →</a>
+    <a href="bribe-log.html" class="anm-btn is-sec">Fee vs. Asked Log →</a>
+    <button type="button" id="anm-export-schema" class="anm-btn is-sec">Export Schema JSON ↓</button>
+    <a href="grievance.html" class="anm-btn is-sec">Right of Reply →</a>
+  </div>
+
+  <div class="anm-grid" id="anm-rules" aria-label="Objective anomaly rules"></div>
+
+  <section class="anm-card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;">
+      <h2>Verified Discrepancy Records</h2>
+      <span class="anm-meta" id="anm-count">0 verified records loaded</span>
+    </div>
+    <div class="anm-ctl">
+      <input type="search" id="anm-q" placeholder="Filter by rule, district, state, label…">
+      <select id="anm-rule-filter">
+        <option value="">All 4 rules</option>
+      </select>
+    </div>
+    <div class="anm-scroll">
+      <table class="anm-table">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Subject / Geography</th>
+            <th>Rule &amp; Metric</th>
+            <th>Primary Source</th>
+            <th>Caveat</th>
+            <th>Reply</th>
+          </tr>
+        </thead>
+        <tbody id="anm-body"><tr><td colspan="6" style="color:var(--text-lo);">Loading public-record flags…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="anm-footer">
+    <a href="audit.html">Asset-Jump Audit</a>
+    <a href="cadre.html">IAS &amp; IPS</a>
+    <a href="mlalad.html">MPLADS / MLALAD</a>
+    <a href="bribe-log.html">Fee vs. Asked</a>
+    <a href="grievance.html">Right of Reply</a>
+    <a href="open-data.html">Open data</a>
+  </div>
+</main>
+<script src="anomalies.js" defer></script>
+<script src="site-shell.js" defer></script>
+</body>
+</html>

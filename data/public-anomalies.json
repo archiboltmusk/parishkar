@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-28",
+  "license": "CC BY 4.0",
+  "notice": "Objective public-record discrepancy registry. Every record must link to a primary official source document and include a neutral caveat. Never accuse individuals of corruption or include private citizen data.",
+  "rules": [
+    {
+      "id": "affidavit_asset_jump",
+      "label": "Declared Asset Jump",
+      "neutral_status": "Data discrepancy",
+      "applies_to": "MP / MLA (public elected role)",
+      "pin_geometry": "Constituency polygon (AC / PC)",
+      "formula": "(current_assets_inr - prior_assets_inr) / prior_assets_inr >= 1.00 (100%+)",
+      "primary_source": "ECI Form 26 self-sworn election affidavits (via MyNeta / ADR)",
+      "portal": "audit.html",
+      "caveat": "Includes inheritance, land appreciation, and declared business growth; self-sworn, not an audited bank balance."
+    },
+    {
+      "id": "ipr_non_filer",
+      "label": "IPR Non-Filer",
+      "neutral_status": "Pending filing",
+      "applies_to": "IAS / IPS officer (statutory filer)",
+      "pin_geometry": "District / posting HQ point",
+      "formula": "Listed on DoPT or IPS 'yet to file' list past January 31 statutory deadline",
+      "primary_source": "DoPT SPARROW IPR portal / IPS IPR portal",
+      "portal": "cadre.html",
+      "caveat": "Shows filing compliance status only, not misconduct. IPRs cover immovable property, not cash or bank deposits."
+    },
+    {
+      "id": "fund_to_spend_gap",
+      "label": "Fund-to-Spend Gap",
+      "neutral_status": "Unspent balance",
+      "applies_to": "Constituency / Ministry / Department",
+      "pin_geometry": "Constituency or district polygon",
+      "formula": "High allocation vs. low spent % or pending Utilisation Certificate (UC)",
+      "primary_source": "MPLADS / MLALAD dashboards & CAG audit reports",
+      "portal": "mlalad.html",
+      "caveat": "Utilization lags can reflect tender cycles, land clearance delays, or pending UC paperwork."
+    },
+    {
+      "id": "work_to_report_conflict",
+      "label": "Work-to-Report Conflict",
+      "neutral_status": "Reopened after closure",
+      "applies_to": "Public tender / ward contractor",
+      "pin_geometry": "Exact ward / road GPS coordinate",
+      "formula": "Work order marked 'completed' while open/reopened citizen reports exist within 100–200m",
+      "primary_source": "Parishkar geo-tagged reports + ward tender/work order record",
+      "portal": "kasa.html",
+      "caveat": "Verify completion date, defect-liability period (DLP), and before/after site photos before attributing fault."
+    }
+  ],
+  "record_template": {
+    "id": "anom_example_001",
+    "rule_id": "work_to_report_conflict",
+    "neutral_status": "Reopened after closure",
+    "subject_label": "Ward road repair work order (no private personal details)",
+    "geography_type": "point",
+    "state": "West Bengal",
+    "district": "Purulia",
+    "lat": null,
+    "lng": null,
+    "metric_summary": "Marked complete; 2 open citizen reports within 150m",
+    "source_title": "Official tender / ECI affidavit / DoPT IPR / CAG report",
+    "source_url": "",
+    "filing_date": "YYYY-MM-DD",
+    "caveat": "Objective public-record flag only; verify primary source document."
+  },
+  "records": []
+}

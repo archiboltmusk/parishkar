@@ -28,7 +28,7 @@
       t_solve: 'Solve Anything', t_twin: 'Digital Twin', t_blueprint: 'Blueprint', t_how: 'Methodology', t_lifecycle: 'How It Works', t_faq: 'Help & FAQ', t_accessibility: 'Accessibility', t_rules: 'Rules', t_grievance: 'Grievance', t_privacy: 'Privacy', t_terms: 'Terms', t_changelog: 'Changelog',
       bc_home: 'Home',
       case_title: 'Still unresolved past the fix date?', case_sub: 'Take official next steps using this case record.',
-      grp_tools: 'Directories & RTI', grp_layers: 'Civic Layers', grp_about: 'About & Governance', t_powertree: 'Who do I call?', t_cadre: 'IAS & IPS Directory', t_audit: 'Asset-Jump Audit', t_rtiledger: 'RTI Ledger', t_bribelog: 'Fee vs. Asked', t_mlalad_short: 'MLALAD & MPLADS', t_rtivault_short: 'Public RTI Reply Vault', t_demands_charter: 'Demands Charter', t_events_pulse: 'Pulse Events', t_jago_short: 'Jago Purulia', t_whatsapp_card: 'Weekly WhatsApp Card', util_h: 'Share or verify this page', util_wa: 'WhatsApp', util_copy: 'Copy link', util_copied: 'Copied', util_print: 'Print', util_verify: 'Verify claims', util_fix: 'Report an error'
+      grp_tools: 'Directories & RTI', grp_layers: 'Civic Layers', grp_about: 'About & Governance', t_powertree: 'Who do I call?', t_cadre: 'IAS & IPS Directory', t_audit: 'Asset-Jump Audit', t_rtiledger: 'RTI Ledger', t_bribelog: 'Fee vs. Asked', t_anomalies: 'Record Flags', t_mlalad_short: 'MLALAD & MPLADS', t_rtivault_short: 'Public RTI Reply Vault', t_demands_charter: 'Demands Charter', t_events_pulse: 'Pulse Events', t_jago_short: 'Jago Purulia', t_whatsapp_card: 'Weekly WhatsApp Card', util_h: 'Share or verify this page', util_wa: 'WhatsApp', util_copy: 'Copy link', util_copied: 'Copied', util_print: 'Print', util_verify: 'Verify claims', util_fix: 'Report an error'
     },
     bn: {
       brand: 'পরিষ্কার',
@@ -143,6 +143,7 @@
         { href: 'scams.html', k: 't_scams' },
         { href: 'radar.html', k: 't_radar' },
         { href: 'bribe-log.html', k: 't_bribelog' },
+        { href: 'anomalies.html', k: 't_anomalies' },
         { href: 'friction-map.html', k: 't_friction' },
         { href: 'health-check.html', k: 't_healthcheck' },
         { href: 'degree-guide.html', k: 't_degreeguide' }
@@ -241,6 +242,7 @@
         { href: 'audit.html', k: 't_audit', sub: 'Affidavit & serious-case audit' },
         { href: 'rti-ledger.html', k: 't_rtiledger', sub: 'Pending & overdue RTI requests' },
         { href: 'bribe-log.html', k: 't_bribelog', sub: 'Zero-PII fee vs. bribe pattern log' },
+        { href: 'anomalies.html', k: 't_anomalies', sub: 'Objective public-record discrepancy rules' },
         { href: 'mlalad.html', k: 't_mlalad_short', sub: 'MLA & MP area funds + easy RTI' },
         { href: 'rti-vault.html', k: 't_rtivault_short', sub: 'Read & upload signed RTI replies' },
         { href: 'purulia-digest.html', k: 't_whatsapp_card', sub: 'Download 1080×1080 PNG briefing' }
