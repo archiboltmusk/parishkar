@@ -315,7 +315,42 @@
 
     bindSwipeClose(drawer.querySelector(".k-slideout-head"));
 
+    function isBn() {
+      try { return (localStorage.getItem("kasa_lang") || document.documentElement.lang || "en").toLowerCase().indexOf("bn") === 0; }
+      catch (_) { return false; }
+    }
     var actBar = drawer.querySelector("#k-slideout-actions");
+    function syncActionLang() {
+      if (!drawer) return;
+      var bn = isBn();
+      var rLive = drawer.querySelector('a[href="kasa.html?report=new"]');
+      if (rLive) rLive.textContent = bn ? "ছবি তুলে রিপোর্ট" : "Report Live";
+      var waBtn = drawer.querySelector("#k-slideout-wa-report");
+      if (waBtn) waBtn.textContent = bn ? "হোয়াটসঅ্যাপ" : "WhatsApp";
+      var rtiBtn = drawer.querySelector('[data-so-nav="rti-letter.html"]');
+      if (rtiBtn) rtiBtn.textContent = bn ? "RTI লিখুন" : "Draft RTI";
+      var moreSum = drawer.querySelector("#k-slideout-actions summary");
+      if (moreSum) moreSum.textContent = bn ? "আরও ▾" : "More ▾";
+      var cBtn = drawer.querySelector("#k-slideout-copy");
+      if (cBtn && cBtn.textContent !== "Copied" && cBtn.textContent !== "কপি হয়েছে") {
+        cBtn.textContent = bn ? "লিঙ্ক কপি" : "Copy clean link";
+      }
+      var mMap = {
+        "purulia.html": bn ? "পুরুলিয়া হাব" : "Purulia Hub",
+        "purulia-schools-audit.html": bn ? "স্কুল অডিট" : "Schools Audit",
+        "health-check.html": bn ? "স্বাস্থ্য ও নিরাপত্তা" : "Health & Safety",
+        "bribe-log.html": bn ? "RTPS সময়সীমা" : "RTPS SLA Timer",
+        "reforms.html": bn ? "সংস্কার তালিকা" : "Reform Registry"
+      };
+      Object.keys(mMap).forEach(function (k) {
+        var el = drawer.querySelector('[data-so-nav="' + k + '"]');
+        if (el) el.textContent = mMap[k];
+      });
+    }
+    syncActionLang();
+    try {
+      new MutationObserver(syncActionLang).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    } catch (_) {}
     if (actBar) {
       actBar.addEventListener("click", function (ev) {
         var b = ev.target && ev.target.closest && ev.target.closest("[data-so-nav]");
@@ -328,7 +363,9 @@
     if (waRepBtn) {
       waRepBtn.addEventListener("click", function () {
         var repUrl = location.origin + location.pathname + "?report=new";
-        var msg = "Report a civic issue with a live camera photo & GPS on Parishkar: " + repUrl;
+        var msg = isBn()
+          ? ("লাইভ ক্যামেরা ছবি ও GPS সহ আপনার এলাকার সমস্যা রিপোর্ট করুন Parishkar-এ: " + repUrl)
+          : ("Report a civic issue with a live camera photo & GPS on Parishkar: " + repUrl);
         window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
       });
     }

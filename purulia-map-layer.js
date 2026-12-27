@@ -7,6 +7,10 @@
   "use strict";
 
   var ESC_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  function isBn() {
+    try { return (localStorage.getItem("kasa_lang") || document.documentElement.lang || "en").toLowerCase().indexOf("bn") === 0; }
+    catch (_) { return false; }
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ESC_MAP[c]; });
   }
@@ -81,7 +85,7 @@
     btn.type = "button";
     btn.title = "Toggle Purulia Block HQs, School Hygiene & District Pulse pins";
     btn.setAttribute("aria-pressed", "true");
-    btn.textContent = "Purulia Data";
+    btn.textContent = isBn() ? "পুরুলিয়া তথ্য" : "Purulia Data";
     btn.style.cssText =
       "position:fixed;right:12px;bottom:86px;z-index:26;padding:.38rem .72rem;border-radius:999px;" +
       "border:1px solid rgba(15,23,42,.22);background:rgba(255,255,255,.94);color:#0f172a;" +
@@ -274,9 +278,14 @@
             place: p.name + " Block, Purulia",
             topic: "School hygiene & public service records"
           }).toString();
-          var waText = p.name + " Block, Purulia (Parishkar):\n" +
-            (st.total ? ("Schools: " + st.total + " · " + st.cleanPct + "% clean (" + st.badUdise + " non-11-digit UDISE)\n") : "") +
-            "Audit & RTI: " + location.origin + "/parishkar/purulia-schools-audit.html?block=" + encodeURIComponent(bUpper);
+          var bn = isBn();
+          var waText = bn
+            ? (p.name + " ব্লক, পুরুলিয়া (Parishkar):\n" +
+               (st.total ? ("স্কুল: " + st.total + " · " + st.cleanPct + "% পরিচ্ছন্ন তথ্য (" + st.badUdise + " ভুল UDISE)\n") : "") +
+               "অডিট ও RTI: " + location.origin + "/parishkar/purulia-schools-audit.html?block=" + encodeURIComponent(bUpper))
+            : (p.name + " Block, Purulia (Parishkar):\n" +
+               (st.total ? ("Schools: " + st.total + " · " + st.cleanPct + "% clean (" + st.badUdise + " non-11-digit UDISE)\n") : "") +
+               "Audit & RTI: " + location.origin + "/parishkar/purulia-schools-audit.html?block=" + encodeURIComponent(bUpper));
           var html =
             '<div style="font-size:12.5px;line-height:1.45;min-width:215px;">' +
             '<strong>' + esc(p.name) + ' Block HQ</strong>' +
@@ -287,10 +296,10 @@
             '<span style="font-size:11px;">Non-11-digit UDISE: ' + esc(st.badUdise) + ' · Dup rows: ' + esc(st.dup) + '</span>' +
             '</div>' +
             '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center;">' +
-            '<a href="#" data-prl-so="purulia-schools-audit.html?block=' + encodeURIComponent(bUpper) + '" data-prl-title="' + esc(p.name) + ' Schools" style="font-weight:700;text-decoration:underline;">Schools Audit</a>' +
-            '<a href="#" data-prl-so="bribe-log.html" data-prl-title="RTPS SLA Timer" style="text-decoration:underline;">RTPS SLA</a>' +
-            '<a href="#" data-prl-so="' + esc(rtiHref) + '" data-prl-title="Draft RTI" style="text-decoration:underline;">Draft RTI</a>' +
-            '<a href="https://wa.me/?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener" style="color:#15803d;font-weight:700;text-decoration:underline;">WhatsApp</a>' +
+            '<a href="#" data-prl-so="purulia-schools-audit.html?block=' + encodeURIComponent(bUpper) + '" data-prl-title="' + esc(p.name) + ' Schools" style="font-weight:700;text-decoration:underline;">' + (bn ? 'স্কুল অডিট' : 'Schools Audit') + '</a>' +
+            '<a href="#" data-prl-so="bribe-log.html" data-prl-title="RTPS SLA Timer" style="text-decoration:underline;">' + (bn ? 'RTPS সময়' : 'RTPS SLA') + '</a>' +
+            '<a href="#" data-prl-so="' + esc(rtiHref) + '" data-prl-title="Draft RTI" style="text-decoration:underline;">' + (bn ? 'RTI লিখুন' : 'Draft RTI') + '</a>' +
+            '<a href="https://wa.me/?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener" style="color:#15803d;font-weight:700;text-decoration:underline;">' + (bn ? 'হোয়াটসঅ্যাপ' : 'WhatsApp') + '</a>' +
             '</div></div>';
           var popup = new maplibregl.Popup({ maxWidth: "300px" })
             .setLngLat(f.geometry.coordinates)
@@ -313,10 +322,16 @@
             "Subject: RTI under RTI Act 2005 — MPLADS ₹3,77,801 × 45 solar lights cluster\n" +
             "Please provide: (1) Work order numbers & vendor names, (2) Location list (block/GP/village), " +
             "(3) Measurement book / completion status, and (4) Geotagged photos.\nFee: ₹10 IPO/court-fee stamp.";
-          var waText = "Purulia District (pc:35) — Parishkar:\n" +
-            (mt.total_amount_crore != null ? ("MPLADS: ₹" + mt.total_amount_crore + " / ₹" + mt.allocated_limit_crore + " Cr (" + mt.recommended_pct_of_limit + "%)\n") : "") +
-            (mt.cluster_works_ge_2 != null ? (mt.cluster_works_ge_2 + "/" + mt.works + " exact-amount cluster works (incl. ₹3,77,801 × 45 solar lights)\n") : "") +
-            "Explore: " + location.origin + "/parishkar/purulia.html";
+          var bn = isBn();
+          var waText = bn
+            ? ("পুরুলিয়া জেলা (pc:35) — Parishkar:\n" +
+               (mt.total_amount_crore != null ? ("MPLADS: ₹" + mt.total_amount_crore + " / ₹" + mt.allocated_limit_crore + " কোটি (" + mt.recommended_pct_of_limit + "%)\n") : "") +
+               (mt.cluster_works_ge_2 != null ? (mt.cluster_works_ge_2 + "/" + mt.works + " একই অঙ্কের কাজ (₹3,77,801 × 45 সোলার লাইট সহ)\n") : "") +
+               "দেখুন: " + location.origin + "/parishkar/purulia.html")
+            : ("Purulia District (pc:35) — Parishkar:\n" +
+               (mt.total_amount_crore != null ? ("MPLADS: ₹" + mt.total_amount_crore + " / ₹" + mt.allocated_limit_crore + " Cr (" + mt.recommended_pct_of_limit + "%)\n") : "") +
+               (mt.cluster_works_ge_2 != null ? (mt.cluster_works_ge_2 + "/" + mt.works + " exact-amount cluster works (incl. ₹3,77,801 × 45 solar lights)\n") : "") +
+               "Explore: " + location.origin + "/parishkar/purulia.html");
           var html =
             '<div style="font-size:12.5px;line-height:1.45;min-width:235px;">' +
             '<strong>Purulia District HQ (pc:35)</strong>' +
