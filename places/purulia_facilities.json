@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-28",
+  "district": "Purulia",
+  "note": "Verified public anchor facilities in Purulia district. Expand with SDH, BPHC, PHC, police station, fire station, school/college, and BL&LRO entries only with verified official sources.",
+  "entry_fields": [
+    "id",
+    "category",
+    "name",
+    "block_or_ulb",
+    "address",
+    "phone",
+    "email",
+    "beds",
+    "services",
+    "lat",
+    "lng",
+    "source_note"
+  ],
+  "facilities": [
+    {
+      "id": "purulia-dm-office",
+      "category": "administration",
+      "name": "Office of the District Magistrate, Purulia",
+      "block_or_ulb": "Purulia Municipality",
+      "address": "Purulia, West Bengal - 723101",
+      "phone": "03252222302",
+      "email": "dm-pur-wb@nic.in",
+      "beds": null,
+      "services": ["District administration", "1st Appeal (WB RTPS Caste Certificate)", "Public grievance"],
+      "lat": null,
+      "lng": null,
+      "source_note": "places/wb_officials.json"
+    },
+    {
+      "id": "purulia-municipality-hq",
+      "category": "municipality",
+      "name": "Purulia Municipality Office",
+      "block_or_ulb": "Purulia Municipality",
+      "address": "543, A.N. Mukherjee Street, P.O. Purulia, Purulia - 723101",
+      "phone": "03252-22-2409 / 3088",
+      "email": "prlmunicipality@gmail.com",
+      "beds": null,
+      "services": ["23 municipal wards", "Birth & death registration", "Trade license", "Civic works"],
+      "lat": null,
+      "lng": null,
+      "source_note": "Dept. of Municipal Affairs, WB (SUDA)"
+    },
+    {
+      "id": "dmgmch-purulia",
+      "category": "health",
+      "name": "Deben Mahata Government Medical College & Hospital",
+      "block_or_ulb": "Purulia / Hatuara",
+      "address": "Vill. Hatuara, P.O. Vivekananda Nagar, P.S. Purulia Muffasil, Purulia - 723147",
+      "phone": "03252231144",
+      "email": "prinpuruliagmch@gmail.com",
+      "beds": 1060,
+      "services": ["Tertiary teaching hospital", "MBBS (150 seats)", "OPD (~1,251/day reported)", "CT scan"],
+      "lat": null,
+      "lng": null,
+      "source_note": "Public college profile listing; verify current bed count on dmgmch.edu.in"
+    }
+  ]
+}

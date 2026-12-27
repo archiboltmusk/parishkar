@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "note": "Indicative statutory fee schedule and official portals to help citizens check the real fee before paying. Always confirm exact current rates on the linked official portal.",
   "services": [
     {
@@ -128,6 +128,51 @@
       "fee_note": "Enter official fee if known",
       "sla": "Check Citizen's Charter",
       "portal": ""
+    },
+    {
+      "id": "wb_caste_cert_rtps",
+      "department": "WB BCWD / SDO (Purulia)",
+      "service": "SC / ST / OBC Caste Certificate (WB RTPS Act, 2013)",
+      "official_fee": 0,
+      "fee_note": "Verify current portal/stamp charges; statutory SLA applies",
+      "sla": "4 weeks (Designated: SDO; 1st Appeal: DM)",
+      "portal": "http://www.purulia.gov.in/"
+    },
+    {
+      "id": "wb_birth_death_late_30d_1y",
+      "department": "Municipality / Panchayat Registrar (WB)",
+      "service": "Late Birth / Death Registration (30 days to 1 year)",
+      "official_fee": 50,
+      "fee_note": "Late fee per July 2026 WB amended rules; written permission of District Registrar required",
+      "sla": "Verify on registrar office",
+      "portal": "http://www.purulia.gov.in/"
+    },
+    {
+      "id": "wb_birth_death_late_over_1y",
+      "department": "Municipality / Panchayat / JMFC (WB)",
+      "service": "Late Birth / Death Registration (over 1 year)",
+      "official_fee": 100,
+      "fee_note": "Late fee per July 2026 WB rules; JMFC permission required beyond 2 years",
+      "sla": "Verify with Magistrate / Registrar",
+      "portal": "http://www.purulia.gov.in/"
+    },
+    {
+      "id": "purulia_mutation_bllro",
+      "department": "Land & Land Reforms (BL&LRO, Purulia)",
+      "service": "Land Mutation / Khatian Correction",
+      "official_fee": null,
+      "fee_note": "Verify exact statutory fee by land area/type on BanglarBhumi portal",
+      "sla": "Check WB RTPS notified timeline",
+      "portal": "http://www.purulia.gov.in/"
+    },
+    {
+      "id": "purulia_municipality_trade_license",
+      "department": "Purulia Municipality",
+      "service": "Trade License / Certificate of Enlistment",
+      "official_fee": null,
+      "fee_note": "Varies by trade category & floor area; verify on municipal portal",
+      "sla": "Verify at Purulia Municipality office",
+      "portal": "http://www.purulia.gov.in/"
     }
   ]
 }

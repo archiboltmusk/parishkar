@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-28",
+  "district": "Purulia",
+  "jjm_district_baseline": {
+    "homes": 547724,
+    "of_india": 755,
+    "of_wb": 22,
+    "pct": 32.45,
+    "rank_india": 750,
+    "rank_wb": 22,
+    "tap": 177745
+  },
+  "note": "District Jal Jeevan Mission baseline pulled from places/wb_district_facts.json. Block-level water-stress, reservoir, and WBSEDCL substation fields are left null until populated from verified PHE/WBSEDCL/district disclosures.",
+  "blocks": [
+    {
+      "slug": "arsha",
+      "name": "Arsha",
+      "subdivision": "Purulia Sadar",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "bagmundi",
+      "name": "Bagmundi",
+      "subdivision": "Jhalda",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "balarampur",
+      "name": "Balarampur",
+      "subdivision": "Purulia Sadar",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "barabazar",
+      "name": "Barabazar",
+      "subdivision": "Manbazar",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "bundwan",
+      "name": "Bundwan",
+      "subdivision": "Manbazar",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "hura",
+      "name": "Hura",
+      "subdivision": "Purulia Sadar",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "jaipur",
+      "name": "Jaipur",
+      "subdivision": "Jhalda",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "jhalda-i",
+      "name": "Jhalda I",
+      "subdivision": "Jhalda",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "jhalda-ii",
+      "name": "Jhalda II",
+      "subdivision": "Jhalda",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "kashipur",
+      "name": "Kashipur",
+      "subdivision": "Raghunathpur",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "manbazar-i",
+      "name": "Manbazar I",
+      "subdivision": "Manbazar",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "manbazar-ii",
+      "name": "Manbazar II",
+      "subdivision": "Manbazar",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "neturia",
+      "name": "Neturia",
+      "subdivision": "Raghunathpur",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "para",
+      "name": "Para",
+      "subdivision": "Raghunathpur",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "puncha",
+      "name": "Puncha",
+      "subdivision": "Manbazar",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "purulia-i",
+      "name": "Purulia I",
+      "subdivision": "Purulia Sadar",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "purulia-ii",
+      "name": "Purulia II",
+      "subdivision": "Purulia Sadar",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "raghunathpur-i",
+      "name": "Raghunathpur I",
+      "subdivision": "Raghunathpur",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "raghunathpur-ii",
+      "name": "Raghunathpur II",
+      "subdivision": "Raghunathpur",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    },
+    {
+      "slug": "santuri",
+      "name": "Santuri",
+      "subdivision": "Raghunathpur",
+      "jjm_tap_pct": null,
+      "dry_season_water_stress": null,
+      "nearest_reservoir_or_scheme": null,
+      "wbsedcl_substation_name": null,
+      "wbsedcl_fault_phone": null,
+      "source_url": null
+    }
+  ]
+}

@@ -1,0 +1,566 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-28",
+  "district": "Purulia",
+  "district_bn": "পুরুলিয়া",
+  "lgd": 321,
+  "area_km2": 6259.0,
+  "census2011": {
+    "female": 1433119,
+    "households": 567824,
+    "male": 1496996,
+    "population": 2930115,
+    "rural": 2556801,
+    "urban": 373314
+  },
+  "dm": {
+    "name": "Shri Sudhir Kontham",
+    "role": "District Magistrate",
+    "phone": "03252222302",
+    "email": "dm-pur-wb@nic.in"
+  },
+  "totals": {
+    "blocks": 20,
+    "subdivisions": 4,
+    "gram_panchayats": 170,
+    "bdo_with_email": 9,
+    "bdo_missing_email": 11
+  },
+  "sources": {
+    "district_officials": "https://purulia.gov.in/whos-who/",
+    "supplemental_bdos": "https://www.puruliazillaparishad.in",
+    "gp_directory": "https://www.puruliazillaparishad.in/district-gp-maps/"
+  },
+  "blocks": [
+    {
+      "slug": "arsha",
+      "name": "Arsha",
+      "subdivision": "Purulia Sadar",
+      "gp_count": 8,
+      "gram_panchayats": [
+        "Arsha",
+        "Beldih",
+        "Chatuhansa",
+        "Hensla",
+        "Hetgugui",
+        "Mankiari",
+        "Puara",
+        "Sirkabad"
+      ],
+      "bdo": {
+        "name": "Shri Partha Ghosh",
+        "phone": "8373068636",
+        "email": "arshablock@gmail.com",
+        "joined_on": null,
+        "source_url": "https://purulia.gov.in/whos-who/"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "bagmundi",
+      "name": "Bagmundi",
+      "subdivision": "Jhalda",
+      "gp_count": 8,
+      "gram_panchayats": [
+        "Ajodhya",
+        "Bagmundi",
+        "Birgram",
+        "Burda-Kalimati",
+        "Matha",
+        "Serengdih",
+        "Sindri",
+        "Tunturi-Suisa"
+      ],
+      "bdo": {
+        "name": "Arya Tah",
+        "phone": "03252250207",
+        "email": "bdo.baghmundi@gmail.com",
+        "joined_on": null,
+        "source_url": "https://purulia.gov.in/whos-who/"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "balarampur",
+      "name": "Balarampur",
+      "subdivision": "Purulia Sadar",
+      "gp_count": 7,
+      "gram_panchayats": [
+        "Balarampur",
+        "Bara-Urma",
+        "Bela",
+        "Darda",
+        "Genrua",
+        "Ghatbera-Kerowa",
+        "Tentlo"
+      ],
+      "bdo": {
+        "name": "Shri Kishor Mandal",
+        "phone": "8373068637",
+        "email": "bdo.balarampurnew@gmail.com",
+        "joined_on": null,
+        "source_url": "https://purulia.gov.in/whos-who/"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "barabazar",
+      "name": "Barabazar",
+      "subdivision": "Manbazar",
+      "gp_count": 10,
+      "gram_panchayats": [
+        "Baghabandh",
+        "Banjora",
+        "Bansbera",
+        "Barabazar",
+        "Berada",
+        "Dhelat-Bamu",
+        "Latpada",
+        "Sindri",
+        "Sukurhutu",
+        "Tumrasole"
+      ],
+      "bdo": {
+        "name": "Shri Samit Ranjan Mandal",
+        "phone": "8373068631",
+        "email": "bdo.barabazar@gmail.com",
+        "joined_on": null,
+        "source_url": "https://purulia.gov.in/whos-who/"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "bundwan",
+      "name": "Bundwan",
+      "subdivision": "Manbazar",
+      "gp_count": 8,
+      "gram_panchayats": [
+        "Bundwan",
+        "Chirudih",
+        "Dhadka",
+        "Gurur",
+        "Kuilapal",
+        "Kumra",
+        "Kunchia",
+        "Supudih"
+      ],
+      "bdo": {
+        "name": "Rudrashis Banerjee",
+        "phone": "03253257202",
+        "email": "bdo.bundwan@gmail.com",
+        "joined_on": null,
+        "source_url": "https://purulia.gov.in/whos-who/"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "hura",
+      "name": "Hura",
+      "subdivision": "Purulia Sadar",
+      "gp_count": 10,
+      "gram_panchayats": [
+        "Chatumadar",
+        "Daldali",
+        "Hura",
+        "Jabarrah",
+        "Kalabani",
+        "Keshargarh",
+        "Ladhurka",
+        "Lakhanpur",
+        "Manguria-Lalpur",
+        "Rakhera-Bishpuria"
+      ],
+      "bdo": {
+        "name": "Shri Siladitya Jana",
+        "phone": "8373068642",
+        "email": "bdo.hura@gmail.com",
+        "joined_on": null,
+        "source_url": "https://purulia.gov.in/whos-who/"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "jaipur",
+      "name": "Jaipur",
+      "subdivision": "Jhalda",
+      "gp_count": 7,
+      "gram_panchayats": [
+        "Baragram",
+        "Ghagra",
+        "Joypur",
+        "Mukundapur",
+        "Ropo",
+        "Sidhi-Jamra",
+        "Upar-Kahan"
+      ],
+      "bdo": {
+        "name": "Shri Joy Majumdar",
+        "phone": "8373068609",
+        "email": "bdo.joypur@gmail.com",
+        "joined_on": null,
+        "source_url": "https://purulia.gov.in/whos-who/"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "jhalda-i",
+      "name": "Jhalda I",
+      "subdivision": "Jhalda",
+      "gp_count": 10,
+      "gram_panchayats": [
+        "Hensahatu",
+        "Ichag",
+        "Iloo-Jargo",
+        "Jhalda-Darda",
+        "Kalma",
+        "Maru-Mosina",
+        "Mathari-Khamar",
+        "Nayadih",
+        "Pusti",
+        "Tulin"
+      ],
+      "bdo": {
+        "name": "Shri Soumya Sasmal",
+        "phone": "8373068641",
+        "email": "bdo.jhalda1@gmail.com",
+        "joined_on": null,
+        "source_url": "https://purulia.gov.in/whos-who/"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "jhalda-ii",
+      "name": "Jhalda II",
+      "subdivision": "Jhalda",
+      "gp_count": 9,
+      "gram_panchayats": [
+        "Bamnia-Belyadih",
+        "Begunkodar",
+        "Chekya",
+        "Chitmu",
+        "Hirapur-Adardih",
+        "Majhidih",
+        "Nowahatu",
+        "Rigid",
+        "Tatuara"
+      ],
+      "bdo": {
+        "name": "Avisek Chakraborty",
+        "phone": "03254260555",
+        "email": "bdojhalda2prlwb@gmail.com",
+        "joined_on": null,
+        "source_url": "https://purulia.gov.in/whos-who/"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "kashipur",
+      "name": "Kashipur",
+      "subdivision": "Raghunathpur",
+      "gp_count": 13,
+      "gram_panchayats": [
+        "Agardih-Chitra",
+        "Barrah",
+        "Beko",
+        "Gagnabaid",
+        "Gourandih",
+        "Hadalda-Upprah",
+        "Kalidaha",
+        "Kashipur",
+        "Monihara",
+        "Rangamati-Ranjandih",
+        "Simla-Dhanara",
+        "Sonaijuri",
+        "Sonathali"
+      ],
+      "bdo": {
+        "name": "Smt. Saswati Das, WBCS (Exe)",
+        "phone": "03251246238",
+        "email": null,
+        "joined_on": null,
+        "source_url": "https://www.puruliazillaparishad.in"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "manbazar-i",
+      "name": "Manbazar I",
+      "subdivision": "Manbazar",
+      "gp_count": 10,
+      "gram_panchayats": [
+        "Bamni-Majhihira",
+        "Baramasya Ramnagar",
+        "Bhalubasa",
+        "Bisri",
+        "Chandra-Pairachali",
+        "Dhanara",
+        "Gopalnagar",
+        "Jitjuri",
+        "Kamta-Jangidiri",
+        "Manbazar"
+      ],
+      "bdo": {
+        "name": "Shri Monoj Kumar Pahari, WBCS (Exe)",
+        "phone": "03253255209",
+        "email": null,
+        "joined_on": null,
+        "source_url": "https://www.puruliazillaparishad.in"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "manbazar-ii",
+      "name": "Manbazar II",
+      "subdivision": "Manbazar",
+      "gp_count": 7,
+      "gram_panchayats": [
+        "Ankro-Borokadam",
+        "Bargoria-Jamtoria",
+        "Barijagda",
+        "Boro-Jaragora",
+        "Buribandh",
+        "Dighi",
+        "Kumari"
+      ],
+      "bdo": {
+        "name": "Janab Golam Gosal Azam, WBCS (Exe)",
+        "phone": "03253252286",
+        "email": null,
+        "joined_on": null,
+        "source_url": "https://www.puruliazillaparishad.in"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "neturia",
+      "name": "Neturia",
+      "subdivision": "Raghunathpur",
+      "gp_count": 7,
+      "gram_panchayats": [
+        "Bhamuria",
+        "Digha",
+        "Guniara",
+        "Janardandi",
+        "Raibandh",
+        "Saltore",
+        "Sarbari"
+      ],
+      "bdo": {
+        "name": "Shri Ajoy Kr. Samanta, WBCS (Exe)",
+        "phone": "03251264050",
+        "email": null,
+        "joined_on": null,
+        "source_url": "https://www.puruliazillaparishad.in"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "para",
+      "name": "Para",
+      "subdivision": "Raghunathpur",
+      "gp_count": 10,
+      "gram_panchayats": [
+        "Anara",
+        "Bahara",
+        "Bhowridih",
+        "Deoli",
+        "Dubra",
+        "Jabarra Jhapra-I",
+        "Jabarra Jhapra-II",
+        "Nadiha-Surulia",
+        "Para",
+        "Udaipur-Joinagar"
+      ],
+      "bdo": {
+        "name": "Shri Goutam Mondal, WBCS (Exe)",
+        "phone": "03251266234",
+        "email": null,
+        "joined_on": null,
+        "source_url": "https://www.puruliazillaparishad.in"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "puncha",
+      "name": "Puncha",
+      "subdivision": "Manbazar",
+      "gp_count": 10,
+      "gram_panchayats": [
+        "Bagda",
+        "Chandra",
+        "Chhirudih",
+        "Jambad",
+        "Kenda",
+        "Lakhra",
+        "Na-para",
+        "Panipathar",
+        "Pirrah",
+        "Puncha"
+      ],
+      "bdo": {
+        "name": "Shri Anindya Bhattacharyya, WBCS (Exe)",
+        "phone": "03253259207",
+        "email": null,
+        "joined_on": null,
+        "source_url": "https://www.puruliazillaparishad.in"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "purulia-i",
+      "name": "Purulia I",
+      "subdivision": "Purulia Sadar",
+      "gp_count": 8,
+      "gram_panchayats": [
+        "Bhandarpuara-Chipida",
+        "Chakaltore",
+        "Dimdiha",
+        "Durku",
+        "Garafusra",
+        "Lagda",
+        "Manara",
+        "Sonaijuri"
+      ],
+      "bdo": {
+        "name": "Shri Aniruddha Ghosh, WBCS (Exe)",
+        "phone": "03252222893",
+        "email": null,
+        "joined_on": null,
+        "source_url": "https://www.puruliazillaparishad.in"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "purulia-ii",
+      "name": "Purulia II",
+      "subdivision": "Purulia Sadar",
+      "gp_count": 9,
+      "gram_panchayats": [
+        "Agoya-Narra",
+        "Belma",
+        "Bhangra",
+        "Chhara-Dumdumi",
+        "Ghonga",
+        "Golamara",
+        "Hutmura",
+        "Pindra",
+        "Raghabpur"
+      ],
+      "bdo": {
+        "name": "Shri Bijoy Giri, WBCS (Exe)",
+        "phone": "03252222790",
+        "email": null,
+        "joined_on": null,
+        "source_url": "https://www.puruliazillaparishad.in"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "raghunathpur-i",
+      "name": "Raghunathpur I",
+      "subdivision": "Raghunathpur",
+      "gp_count": 7,
+      "gram_panchayats": [
+        "Arrah",
+        "Babugram",
+        "Bero",
+        "Chorpahari",
+        "Khajura",
+        "Nutandih",
+        "Sanka"
+      ],
+      "bdo": {
+        "name": "Smt. Milan Debghoria, WBCS (Exe)",
+        "phone": "03251255278",
+        "email": null,
+        "joined_on": null,
+        "source_url": "https://www.puruliazillaparishad.in"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "raghunathpur-ii",
+      "name": "Raghunathpur II",
+      "subdivision": "Raghunathpur",
+      "gp_count": 6,
+      "gram_panchayats": [
+        "Barrah",
+        "Chelyama",
+        "Joradih",
+        "Mangalda-Moutore",
+        "Nildih",
+        "Nutandih"
+      ],
+      "bdo": {
+        "name": "Shri Anamitra Som, WBCS (Exe)",
+        "phone": "03251262393",
+        "email": null,
+        "joined_on": null,
+        "source_url": "https://www.puruliazillaparishad.in"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "slug": "santuri",
+      "name": "Santuri",
+      "subdivision": "Raghunathpur",
+      "gp_count": 6,
+      "gram_panchayats": [
+        "Balitora",
+        "Garsika",
+        "Muradih",
+        "Ramchandrpur-Kotaldih",
+        "Santuri",
+        "Tarabari"
+      ],
+      "bdo": {
+        "name": "Shri Ranjan Hait, WBCS (Exe)",
+        "phone": "03251203090",
+        "email": null,
+        "joined_on": null,
+        "source_url": "https://www.puruliazillaparishad.in"
+      },
+      "office_address": null,
+      "lat": null,
+      "lng": null
+    }
+  ]
+}
