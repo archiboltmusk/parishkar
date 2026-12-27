@@ -288,8 +288,8 @@
         '<iframe class="k-slideout-frame" id="k-slideout-frame" title="Panel content" loading="eager"></iframe>' +
       '</div>' +
       '<div class="k-slideout-actions" id="k-slideout-actions" style="display:flex;flex-wrap:wrap;gap:.35rem;padding:.45rem .75rem;border-top:1px solid rgba(148,163,184,.25);background:inherit;align-items:center;flex-shrink:0;">' +
-        '<button type="button" data-so-nav="purulia.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;font-weight:600;cursor:pointer;">Purulia Hub</button>' +
-        '<button type="button" data-so-nav="purulia-schools-audit.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">Schools</button>' +
+        '<button type="button" data-so-nav="purulia.html" data-prl-only="1" hidden style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;font-weight:600;cursor:pointer;">Purulia Hub</button>' +
+        '<button type="button" data-so-nav="purulia-schools-audit.html" data-prl-only="1" hidden style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">Schools</button>' +
         '<button type="button" data-so-nav="health-check.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">Health</button>' +
         '<button type="button" data-so-nav="bribe-log.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">RTPS SLA</button>' +
         '<button type="button" data-so-nav="reforms.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">Reforms</button>' +
@@ -330,7 +330,22 @@
       });
     }
     var pulseEl = drawer.querySelector("#k-slideout-pulse");
-    if (pulseEl) {
+    var _prlPulseLoaded = false;
+    var _prlPulseHtml = "";
+    function isPuruliaUrl(u) {
+      var s = String(u || "").toLowerCase();
+      return /purulia|seat=35\b|pc[:%]3a35\b|d=purulia|place=purulia/.test(s);
+    }
+    function applyDistrictScope(activeUrl) {
+      var showPrl = isPuruliaUrl(activeUrl);
+      if (drawer) {
+        drawer.querySelectorAll("[data-prl-only]").forEach(function (el) { el.hidden = !showPrl; });
+      }
+      if (!pulseEl) return;
+      if (!showPrl) { pulseEl.hidden = true; return; }
+      if (_prlPulseHtml) { pulseEl.innerHTML = _prlPulseHtml; pulseEl.hidden = false; return; }
+      if (_prlPulseLoaded) return;
+      _prlPulseLoaded = true;
       Promise.all([
         fetch("places/purulia_mplads_works.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
         fetch("places/outcomes.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
@@ -350,11 +365,15 @@
           parts.push("RTIs filed: " + (out.rtis_filed || 0) + " · Replies: " + (out.replies_uploaded || 0) + " · Fixed: " + (out.verified_fixed || 0));
         }
         if (parts.length) {
-          pulseEl.innerHTML = parts.join(" · ");
-          pulseEl.hidden = false;
+          _prlPulseHtml = parts.join(" · ");
+          if (isPuruliaUrl(openUrl)) {
+            pulseEl.innerHTML = _prlPulseHtml;
+            pulseEl.hidden = false;
+          }
         }
       });
     }
+    drawer.__applyDistrictScope = applyDistrictScope;
 
     drawer.querySelector("#k-slideout-retry").addEventListener("click", function () {
       if (!openUrl) return;
@@ -385,6 +404,7 @@
             if (next !== openUrl) {
               openUrl = next;
               fullLink.href = next;
+              if (drawer && drawer.__applyDistrictScope) drawer.__applyDistrictScope(next);
               if (!historyStack.length || historyStack[historyStack.length - 1].url !== next) {
                 historyStack.push({ url: next, title: resolvedTitle, mode: resolvedMode });
                 if (backBtn) backBtn.hidden = historyStack.length < 2;
@@ -512,6 +532,7 @@
     drawer.dataset.mode = mode;
     titleEl.textContent = title;
     fullLink.href = url;
+    if (drawer && drawer.__applyDistrictScope) drawer.__applyDistrictScope(url);
     if (openUrl !== url) {
       openUrl = url;
       setLoading(true);

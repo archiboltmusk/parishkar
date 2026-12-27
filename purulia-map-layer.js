@@ -213,12 +213,15 @@
         });
       }
 
-      if (isNearPurulia(map)) ensureSchoolsLoaded();
-      map.on("moveend", function () {
-        if (!schAgg.loaded && isNearPurulia(map)) ensureSchoolsLoaded();
-      });
-
       makeToggle(map, ["purulia-block-hqs", "purulia-block-hq-labels", "purulia-district-hq"], ensureSchoolsLoaded);
+      function syncPuruliaToggle() {
+        var btn = document.getElementById("k-prl-data-toggle");
+        var near = isNearPurulia(map);
+        if (btn) btn.hidden = !near;
+        if (near && !schAgg.loaded) ensureSchoolsLoaded();
+      }
+      syncPuruliaToggle();
+      map.on("moveend", syncPuruliaToggle);
 
       function wirePopupActions(container) {
         container.querySelectorAll("[data-prl-so]").forEach(function (a) {
