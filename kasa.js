@@ -7735,19 +7735,20 @@ function renderRepPhotos(all){
   draw();
 }
 
-async function openRepProfile(key){
+async function openRepProfile(key, opts){
   if (window.KasaSlideout && typeof window.KasaSlideout.open === 'function'){
     const raw = String(key || '');
+    const soOpts = opts && opts.replaceUrl ? { mode: 'narrow', replaceUrl: true } : { mode: 'narrow' };
     const mAc = raw.match(/^(?:ac|mla):(\d+)$/i);
     if (mAc){
-      window.KasaSlideout.open('mla.html?ac=' + encodeURIComponent(mAc[1]), { mode: 'narrow', title: 'MLA profile' });
+      window.KasaSlideout.open('mla.html?ac=' + encodeURIComponent(mAc[1]), { ...soOpts, title: 'MLA profile' });
       return;
     }
     const mPc = raw.match(/^(?:pc|mp):(.+)$/i);
     if (mPc){
       const slug = mPc[1].trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       if (slug){
-        window.KasaSlideout.open('mp.html?state=west-bengal&seat=' + encodeURIComponent(slug), { mode: 'narrow', title: 'MP profile' });
+        window.KasaSlideout.open('mp.html?state=west-bengal&seat=' + encodeURIComponent(slug), { ...soOpts, title: 'MP profile' });
         return;
       }
     }
@@ -7883,7 +7884,7 @@ function openDeepLink(){
     return;
   }
   // kasa.html?rep=ac:12 — a leader's profile, as shared from it.
-  if (/^(ac|pc|rs|min|mla|mp|chair):[\w .-]+$|^zp$/.test(q.get('rep') || '')) return openRepProfile(q.get('rep'));
+  if (/^(ac|pc|rs|min|mla|mp|chair):[\w .-]+$|^zp$/.test(q.get('rep') || '')) { if (q.get('panel')) return; return openRepProfile(q.get('rep'), { replaceUrl: true }); }
   const at = (q.get('at') || '').split(',').map(Number);
   if (at.length === 2 && at.every(Number.isFinite)){
     mapReady.then(() => mainMap.flyTo({ center: [at[1], at[0]], zoom: 17, duration: 1200 }));

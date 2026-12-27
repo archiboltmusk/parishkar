@@ -189,8 +189,12 @@
   function syncUrl(panelUrl, replace) {
     try {
       var u = new URL(location.href);
-      if (panelUrl) u.searchParams.set("panel", panelUrl);
-      else u.searchParams.delete("panel");
+      if (panelUrl) {
+        u.searchParams.set("panel", panelUrl);
+      } else {
+        u.searchParams.delete("panel");
+        u.searchParams.delete("rep");
+      }
       var next = u.pathname + u.search + u.hash;
       if (u.href === location.href) return;
       if (replace) history.replaceState({ kSlideoutPanel: panelUrl || "" }, "", next);
@@ -458,7 +462,7 @@
     document.body.classList.add("k-slideout-open");
     document.body.dataset.slideoutMode = mode;
     syncMapInset();
-    if (!fromPopstate && route) syncUrl(route.url, false);
+    if (!fromPopstate && route) syncUrl(route.url, !!(opts && opts.replaceUrl));
     requestAnimationFrame(function () {
       if (drawer && !drawer.hidden) {
         drawer.classList.add("is-open");
@@ -471,7 +475,9 @@
     if (!drawer) return;
     clearLoadTimer();
     var fromPopstate = !!(opts && opts.fromPopstate);
-    var replaceUrl = !!(opts && opts.replaceUrl);
+    var hasRep = false;
+    try { hasRep = new URL(location.href).searchParams.has("rep"); } catch (_) {}
+    var replaceUrl = (opts && opts.replaceUrl !== undefined) ? !!opts.replaceUrl : hasRep;
     drawer.classList.remove("is-open");
     drawer.setAttribute("aria-hidden", "true");
     document.body.classList.remove("k-slideout-open");
