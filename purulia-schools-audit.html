@@ -87,7 +87,24 @@
       <label><input type="checkbox"><span><strong>Mid-day meal headcount</strong> matches same-day attendance register</span></label>
       <label><input type="checkbox"><span><strong>Rationalization / merger notice</strong> posted if enrollment &lt; 50</span></label>
     </div>
-    <p class="sa-meta" id="saChkStatus" style="margin-top:.65rem;">0 of 6 field checks ticked.</p>
+    <div class="sa-ctl" style="margin-top:.75rem;">
+      <input type="text" id="saVisitSchool" placeholder="School name / UDISE (optional)" aria-label="Visited school name or UDISE" style="min-width:220px;">
+      <input type="text" id="saVisitNotes" placeholder="Short field observation (local only)" aria-label="Field observation notes" style="flex:1 1 240px;">
+      <button class="sa-btn is-sec" id="saCopyReportBtn" type="button">Copy Report</button>
+      <button class="sa-btn is-sec" id="saPrintBtn" type="button">Print / Save PDF</button>
+    </div>
+    <p class="sa-meta" id="saChkStatus" style="margin-top:.55rem;">0 of 6 field checks ticked.</p>
+  </section>
+
+  <section class="sa-card">
+    <h2>Block-by-Block Hygiene Breakdown (20 CD Blocks)</h2>
+    <p class="sa-meta">Click any block row to filter the school directory below. Sorted by total hygiene flags.</p>
+    <div class="sa-scroll">
+      <table class="sa-table">
+        <thead><tr><th>Block</th><th>Schools</th><th>Non-11-Digit UDISE</th><th>Dup Name+Village Rows</th><th>Clean %</th></tr></thead>
+        <tbody id="saBlockSummaryTbody"></tbody>
+      </table>
+    </div>
   </section>
 
   <section class="sa-card">

@@ -79,6 +79,34 @@
       chkStatus.textContent = `${done} of ${boxes.length} field checks ticked.`;
     });
 
+    const copyBtn = document.getElementById('saCopyReportBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const labels = Array.from(chk.querySelectorAll('label'));
+        const lines = labels.map((l) => {
+          const box = l.querySelector('input');
+          return `[${box && box.checked ? 'x' : ' '}] ${l.textContent.trim()}`;
+        });
+        const school = (document.getElementById('saVisitSchool').value || '').trim() || 'Unspecified school';
+        const notes = (document.getElementById('saVisitNotes').value || '').trim();
+        const report = [
+          `Purulia School Visit Checklist (${new Date().toISOString().slice(0, 10)})`,
+          `School / UDISE: ${school}`,
+          ...lines,
+          notes ? `Notes: ${notes}` : '',
+        ].filter(Boolean).join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(report).then(() => {
+            chkStatus.textContent = 'Copied field checklist report to clipboard (local only).';
+          }).catch(() => { chkStatus.textContent = 'Could not copy automatically — please use Print / Save PDF.'; });
+        } else {
+          chkStatus.textContent = 'Clipboard unavailable — please use Print / Save PDF.';
+        }
+      });
+    }
+    const printBtn = document.getElementById('saPrintBtn');
+    if (printBtn) printBtn.addEventListener('click', () => window.print());
+
     const [sRes, bRes] = await Promise.all([
       fetch('places/purulia_schools.json'),
       fetch('schools-benchmarks.json'),
@@ -110,6 +138,45 @@
     };
     chipWrap.appendChild(mkChip(`All (${t.schools || 0})`, ''));
     (doc.blocks || []).forEach((b) => chipWrap.appendChild(mkChip(`${b.name} (${b.schools})`, b.name)));
+
+    const statsByBlock = {};
+    allSchools.forEach((s) => {
+      const k = s.b || 'Unknown';
+      if (!statsByBlock[k]) statsByBlock[k] = { block: k, total: 0, bad: 0, dup: 0, clean: 0 };
+      const st = statsByBlock[k];
+      st.total += 1;
+      const flags = s.f || [];
+      if (flags.includes('bad_udise')) st.bad += 1;
+      if (flags.includes('dup_name')) st.dup += 1;
+      if (!flags.length) st.clean += 1;
+    });
+    const sumRows = Object.values(statsByBlock).sort((a, b) => (b.bad + b.dup) - (a.bad + a.dup) || b.total - a.total);
+    const sumTbody = document.getElementById('saBlockSummaryTbody');
+    if (sumTbody) {
+      sumTbody.innerHTML = sumRows.map((st) => {
+        const pct = st.total ? ((st.clean / st.total) * 100).toFixed(1) : '0.0';
+        const badCell = st.bad ? `<span class="sa-pill red">${st.bad}</span>` : '0';
+        const dupCell = st.dup ? `<span class="sa-pill">${st.dup}</span>` : '0';
+        return `<tr data-sablock="${esc(st.block)}" style="cursor:pointer;">
+          <td><strong>${esc(st.block)}</strong></td>
+          <td>${st.total.toLocaleString('en-IN')}</td>
+          <td>${badCell}</td>
+          <td>${dupCell}</td>
+          <td>${pct}%</td>
+        </tr>`;
+      }).join('');
+      sumTbody.querySelectorAll('[data-sablock]').forEach((tr) => {
+        tr.addEventListener('click', () => {
+          const blk = tr.getAttribute('data-sablock') || '';
+          selectedBlock = blk;
+          chipWrap.querySelectorAll('.sa-bchip').forEach((c) => {
+            c.classList.toggle('is-active', c.textContent.startsWith(blk + ' ('));
+          });
+          renderSchools();
+          document.getElementById('saSearch').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+    }
 
     document.getElementById('saBmMeta').textContent = `${(bm.source && bm.source.title) || 'UDISE+ 2025-26'} — ${(bm.source && bm.source.note) || ''}`;
     document.getElementById('saBmTbody').innerHTML = (bm.indicators || []).map((ind) => {
