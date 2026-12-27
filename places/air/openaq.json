@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T05:47Z",
+ "generated": "2026-12-27T13:18Z",
  "source": "OpenAQ API v3 (api.openaq.org)",
  "source_url": "https://openaq.org/",
  "who_pm25_24h": 15,
@@ -54,9 +54,9 @@
     "url": "https://explore.openaq.org/locations/6552084"
    },
    "pm25": {
-    "value": 95.4,
+    "value": 101.1,
     "unit": "µg/m³",
-    "utc": "2026-12-27T05:00:00Z"
+    "utc": "2026-12-27T13:00:00Z"
    }
   },
   {
@@ -90,9 +90,9 @@
     "url": "https://explore.openaq.org/locations/5614"
    },
    "pm25": {
-    "value": 54.7,
+    "value": 61.6,
     "unit": "µg/m³",
-    "utc": "2026-12-26T11:30:00Z"
+    "utc": "2026-12-27T11:00:00Z"
    }
   },
   {
@@ -126,9 +126,9 @@
     "url": "https://explore.openaq.org/locations/10904"
    },
    "pm25": {
-    "value": 56.64,
+    "value": 47.77,
     "unit": "µg/m³",
-    "utc": "2026-12-26T11:45:00Z"
+    "utc": "2026-12-27T11:15:00Z"
    }
   },
   {
@@ -174,9 +174,9 @@
     "url": "https://explore.openaq.org/locations/3409529"
    },
    "pm25": {
-    "value": 57.9,
+    "value": 65.78,
     "unit": "µg/m³",
-    "utc": "2026-12-26T12:00:00Z"
+    "utc": "2026-12-27T11:30:00Z"
    }
   },
   {
