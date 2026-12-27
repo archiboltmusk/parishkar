@@ -1,0 +1,227 @@
+(function () {
+  'use strict';
+
+  const state = {
+    blocks: [],
+    blocksDoc: null,
+    wardsDoc: null,
+    facDoc: null,
+    utilDoc: null,
+  };
+
+  function esc(val) {
+    return String(val == null ? '' : val)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function fmtNum(n) {
+    if (n == null || n === '') return '—';
+    const num = Number(n);
+    return Number.isFinite(num) ? num.toLocaleString('en-IN') : String(n);
+  }
+
+  function setupTabs() {
+    const tabs = document.querySelectorAll('.prl-tab');
+    const panels = document.querySelectorAll('.prl-panel');
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabs.forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          p.classList.toggle('is-active', p.id === `panel-${target}`);
+        });
+      });
+    });
+  }
+
+  function renderKpis() {
+    const t = state.blocksDoc && state.blocksDoc.totals ? state.blocksDoc.totals : {};
+    const c = state.blocksDoc && state.blocksDoc.census2011 ? state.blocksDoc.census2011 : {};
+    const jjm = state.utilDoc && state.utilDoc.jjm_district_baseline ? state.utilDoc.jjm_district_baseline : {};
+    document.getElementById('kpiBlocks').textContent = t.blocks != null ? t.blocks : '—';
+    document.getElementById('kpiSubdivs').textContent = t.subdivisions != null ? t.subdivisions : '—';
+    document.getElementById('kpiGps').textContent = t.gram_panchayats != null ? t.gram_panchayats : '—';
+    document.getElementById('kpiWards').textContent = state.wardsDoc && state.wardsDoc.total_wards ? state.wardsDoc.total_wards : '—';
+    document.getElementById('kpiJjm').textContent = jjm.pct != null ? `${jjm.pct}%` : '—';
+    document.getElementById('kpiPop').textContent = c.population != null ? fmtNum(c.population) : '—';
+  }
+
+  function renderBlocks() {
+    const q = (document.getElementById('blockSearch').value || '').trim().toLowerCase();
+    const sd = document.getElementById('subdivFilter').value;
+    const em = document.getElementById('emailFilter').value;
+
+    const filtered = state.blocks.filter((b) => {
+      if (sd && b.subdivision !== sd) return false;
+      const hasEmail = Boolean(b.bdo && b.bdo.email);
+      if (em === 'missing' && hasEmail) return false;
+      if (em === 'present' && !hasEmail) return false;
+      if (q) {
+        const hay = [
+          b.name,
+          b.subdivision,
+          b.bdo && b.bdo.name,
+          b.bdo && b.bdo.phone,
+          b.bdo && b.bdo.email,
+          ...(b.gram_panchayats || []),
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const meta = document.getElementById('blocksMeta');
+    const dm = state.blocksDoc && state.blocksDoc.dm;
+    meta.textContent = `Showing ${filtered.length} of ${state.blocks.length} blocks · DM: ${dm ? `${dm.name} (${dm.phone || ''})` : '—'} · Updated ${state.blocksDoc ? state.blocksDoc.updated : ''}`;
+
+    const tbody = document.getElementById('blocksTbody');
+    tbody.innerHTML = filtered.map((b) => {
+      const bdo = b.bdo || {};
+      const emailTag = bdo.email
+        ? `<span class="prl-pill ok">${esc(bdo.email)}</span>`
+        : `<span class="prl-pill">Email missing</span>`;
+      const gps = (b.gram_panchayats || []).map(esc).join(', ');
+      return `<tr>
+        <td><strong>${esc(b.name)}</strong></td>
+        <td>${esc(b.subdivision || '—')}</td>
+        <td>${esc(bdo.name || '—')}<div class="prl-gps">${esc(bdo.phone || '—')}</div>${emailTag}</td>
+        <td>${b.gp_count != null ? b.gp_count : '—'}</td>
+        <td><div class="prl-gps">${gps || '—'}</div></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function renderWards() {
+    const doc = state.wardsDoc;
+    if (!doc) return;
+    document.getElementById('wardsMeta').textContent = `${doc.address || ''} · Phone: ${doc.phone || '—'} · Area: ${doc.area_sq_km || '—'} sq. km · Census 2011 Pop: ${fmtNum(doc.census2011_population)}`;
+    document.getElementById('wardsTbody').innerHTML = (doc.wards || []).map((w) => {
+      return `<tr>
+        <td><strong>Ward ${esc(w.ward)}</strong></td>
+        <td>${fmtNum(w.census2011_pop)}</td>
+        <td>${fmtNum(w.census2011_male)}</td>
+        <td>${fmtNum(w.census2011_female)}</td>
+        <td>${esc(w.councillor || 'Pending official source')}${w.phone ? `<div class="prl-gps">${esc(w.phone)}</div>` : ''}</td>
+        <td>${w.annual_budget_inr != null ? `₹${fmtNum(w.annual_budget_inr)}` : '—'}${w.water_schedule ? `<div class="prl-gps">${esc(w.water_schedule)}</div>` : ''}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function renderFacilities() {
+    const doc = state.facDoc;
+    if (!doc) return;
+    const cat = document.getElementById('facCatFilter').value;
+    const items = (doc.facilities || []).filter((f) => !cat || f.category === cat);
+    document.getElementById('facMeta').textContent = `${items.length} verified anchor record(s) · Updated ${doc.updated || ''}`;
+    document.getElementById('facGrid').innerHTML = items.map((f) => {
+      const svcs = (f.services || []).map(esc).join(' · ');
+      return `<article class="prl-card">
+        <span class="prl-pill ok">${esc(f.category)}</span>
+        <h3>${esc(f.name)}</h3>
+        <p>${esc(f.address || '—')}</p>
+        <p>Phone: ${esc(f.phone || '—')}${f.email ? ` · ${esc(f.email)}` : ''}</p>
+        ${f.beds != null ? `<p>Beds: <strong>${fmtNum(f.beds)}</strong></p>` : ''}
+        ${svcs ? `<p>${svcs}</p>` : ''}
+        <p class="prl-meta">${esc(f.source_note || '')}</p>
+      </article>`;
+    }).join('');
+  }
+
+  function renderUtilities() {
+    const doc = state.utilDoc;
+    if (!doc) return;
+    const jjm = doc.jjm_district_baseline || {};
+    document.getElementById('utilMeta').textContent = `District JJM baseline: ${fmtNum(jjm.tap)} / ${fmtNum(jjm.homes)} homes (${jjm.pct != null ? jjm.pct + '%' : '—'}), WB rank ${jjm.rank_wb || '—'}/${jjm.of_wb || '—'}. Block-level cells remain blank until verified.`;
+    document.getElementById('utilTbody').innerHTML = (doc.blocks || []).map((b) => {
+      return `<tr>
+        <td><strong>${esc(b.name)}</strong></td>
+        <td>${esc(b.subdivision || '—')}</td>
+        <td>${b.jjm_tap_pct != null ? `${esc(b.jjm_tap_pct)}%` : '—'}</td>
+        <td>${esc(b.dry_season_water_stress || '—')}</td>
+        <td>${esc(b.nearest_reservoir_or_scheme || '—')}</td>
+        <td>${esc(b.wbsedcl_substation_name || '—')}${b.wbsedcl_fault_phone ? `<div class="prl-gps">${esc(b.wbsedcl_fault_phone)}</div>` : ''}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function exportCsv() {
+    const header = ['Block', 'Subdivision', 'BDO Name', 'BDO Phone', 'BDO Email', 'GP Count', 'Gram Panchayats'];
+    const csvEsc = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+    const rows = state.blocks.map((b) => [
+      b.name,
+      b.subdivision || '',
+      (b.bdo && b.bdo.name) || '',
+      (b.bdo && b.bdo.phone) || '',
+      (b.bdo && b.bdo.email) || '',
+      b.gp_count != null ? b.gp_count : 0,
+      (b.gram_panchayats || []).join('; '),
+    ].map(csvEsc).join(','));
+    const csv = [header.map(csvEsc).join(','), ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'purulia-blocks-170-gps.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  async function init() {
+    setupTabs();
+    const [bRes, wRes, fRes, uRes] = await Promise.all([
+      fetch('places/purulia_blocks.json'),
+      fetch('places/purulia_wards.json'),
+      fetch('places/purulia_facilities.json'),
+      fetch('places/purulia_utilities.json'),
+    ]);
+    state.blocksDoc = await bRes.json();
+    state.wardsDoc = await wRes.json();
+    state.facDoc = await fRes.json();
+    state.utilDoc = await uRes.json();
+    state.blocks = state.blocksDoc.blocks || [];
+
+    const subdivs = [...new Set(state.blocks.map((b) => b.subdivision).filter(Boolean))].sort();
+    const sdSel = document.getElementById('subdivFilter');
+    subdivs.forEach((s) => {
+      const opt = document.createElement('option');
+      opt.value = s;
+      opt.textContent = s;
+      sdSel.appendChild(opt);
+    });
+
+    const cats = [...new Set((state.facDoc.facilities || []).map((f) => f.category).filter(Boolean))].sort();
+    const catSel = document.getElementById('facCatFilter');
+    cats.forEach((c) => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      catSel.appendChild(opt);
+    });
+
+    document.getElementById('blockSearch').addEventListener('input', renderBlocks);
+    sdSel.addEventListener('change', renderBlocks);
+    document.getElementById('emailFilter').addEventListener('change', renderBlocks);
+    catSel.addEventListener('change', renderFacilities);
+    document.getElementById('exportBlocksCsv').addEventListener('click', exportCsv);
+
+    renderKpis();
+    renderBlocks();
+    renderWards();
+    renderFacilities();
+    renderUtilities();
+  }
+
+  init().catch((err) => {
+    const meta = document.getElementById('blocksMeta');
+    if (meta) meta.textContent = `Could not load Purulia data: ${err.message}`;
+  });
+})();

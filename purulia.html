@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="theme-init.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purulia District Data Hub — Parishkar</title>
+<meta name="description" content="Unified Purulia district data hub: 20 CD blocks, 4 subdivisions, 170 Gram Panchayats, 23 Purulia Municipality wards, anchor facilities, and Jal Jeevan Mission baseline.">
+<meta name="theme-color" content="#DC2626">
+<link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kasa.css">
+<link rel="stylesheet" href="purulia-ui.css">
+<style>
+  .prl-wrap{max-width:1140px;margin:0 auto;padding:3rem clamp(1.2rem,4vw,3rem) 6rem;color:var(--text-hi);}
+  .prl-wrap h1{font-family:var(--serif);font-size:clamp(2.1rem,4.5vw,3.3rem);color:var(--pk-text);line-height:1.06;letter-spacing:-.02em;margin:0;}
+  .prl-wrap h1 em{color:var(--pk-accent);font-style:italic;}
+  .prl-sub{margin-top:.8rem;max-width:780px;line-height:1.6;color:var(--text-md);}
+  .prl-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem;}
+  .prl-btn{background:var(--pk-accent);color:#fff;border:1px solid transparent;border-radius:999px;padding:.5rem 1.05rem;font:inherit;font-size:.84rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;}
+  .prl-btn.is-sec{background:var(--pk-surface);color:var(--text-hi);border-color:var(--pk-border,var(--border));}
+  .prl-btn.is-sec:hover{border-color:var(--pk-accent);color:var(--pk-accent);}
+  .prl-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.85rem;margin:1.6rem 0 1.2rem;}
+  .prl-kpi{background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1rem 1.1rem;}
+  .prl-kpi strong{display:block;font-family:var(--serif);font-size:1.75rem;color:var(--pk-text);line-height:1.1;}
+  .prl-kpi span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-md);margin-top:.3rem;}
+  .prl-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.3rem 0 1rem;}
+  .prl-tab{background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));color:var(--text-hi);border-radius:999px;padding:.45rem .95rem;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;}
+  .prl-tab.is-active{background:var(--pk-accent);border-color:var(--pk-accent);color:#fff;}
+  .prl-panel{display:none;background:var(--pk-surface);border:1px solid var(--pk-border,var(--border));border-radius:16px;padding:1.35rem 1.45rem;}
+  .prl-panel.is-active{display:block;}
+  .prl-panel h2{font-family:var(--serif);font-size:1.35rem;color:var(--pk-text);margin:0 0 .45rem;}
+  .prl-ctl{display:flex;flex-wrap:wrap;gap:.55rem;margin:.85rem 0 .7rem;align-items:center;}
+  .prl-ctl input,.prl-ctl select{background:var(--pk-surface-2,var(--pk-surface));border:1px solid var(--pk-border,var(--border));border-radius:999px;color:var(--text-hi);padding:.42rem .85rem;font:inherit;font-size:.84rem;}
+  .prl-scroll{overflow-x:auto;}
+  .prl-table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:.4rem;}
+  .prl-table th,.prl-table td{padding:.6rem .55rem;border-bottom:1px solid var(--pk-border,var(--border));text-align:left;vertical-align:top;color:var(--text-hi);}
+  .prl-table th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-md);font-weight:500;white-space:nowrap;}
+  .prl-pill{display:inline-block;padding:.14rem .5rem;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap;border:1px solid rgba(180,83,9,.35);background:rgba(180,83,9,.08);color:#b45309;}
+  .prl-pill.ok{border-color:rgba(21,128,61,.35);background:rgba(21,128,61,.08);color:#15803d;}
+  .prl-gps{font-size:.8rem;color:var(--text-md);margin-top:.25rem;line-height:1.45;}
+  .prl-meta{font-family:var(--mono);font-size:11px;color:var(--text-lo);margin:.25rem 0 .6rem;}
+  .prl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.95rem;margin-top:.75rem;}
+  .prl-card{border:1px solid var(--pk-border,var(--border));border-radius:14px;padding:1rem 1.1rem;background:var(--pk-surface-2,transparent);}
+  .prl-card h3{font-family:var(--serif);font-size:1.12rem;margin:0 0 .35rem;color:var(--pk-text);}
+  .prl-card p{margin:.25rem 0;font-size:.84rem;color:var(--text-md);line-height:1.45;}
+  .prl-footer{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid var(--pk-border,var(--border));display:flex;flex-wrap:wrap;gap:1.2rem;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+  .prl-footer a{color:var(--pk-accent);text-decoration:none;}
+  .prl-footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<main class="prl-wrap">
+  <h1>Purulia <em>District Hub</em></h1>
+  <p class="prl-sub">Unified public-record directory for Purulia (পুরুলিয়া): all 20 CD blocks, 4 subdivisions, 170 Gram Panchayats, 23 Purulia Municipality wards, anchor facilities, and Jal Jeevan Mission coverage. Blank fields stay blank rather than filled with guesses.</p>
+
+  <div class="prl-actions">
+    <a class="prl-btn" href="purulia-digest.html">Weekly Purulia Digest</a>
+    <a class="prl-btn is-sec" href="bribe-log.html">Fee &amp; Delay Log</a>
+    <a class="prl-btn is-sec" href="anomalies.html">Public Record Flags</a>
+    <a class="prl-btn is-sec" href="ward-scorecard.html">Ward Scorecard</a>
+    <button class="prl-btn is-sec" id="exportBlocksCsv" type="button">Export Blocks CSV</button>
+  </div>
+
+  <section class="prl-kpis" id="prlKpis" aria-label="Purulia summary metrics">
+    <div class="prl-kpi"><strong id="kpiBlocks">—</strong><span>CD Blocks</span></div>
+    <div class="prl-kpi"><strong id="kpiSubdivs">—</strong><span>Subdivisions</span></div>
+    <div class="prl-kpi"><strong id="kpiGps">—</strong><span>Gram Panchayats</span></div>
+    <div class="prl-kpi"><strong id="kpiWards">—</strong><span>Municipal Wards</span></div>
+    <div class="prl-kpi"><strong id="kpiJjm">—</strong><span>JJM Tap Coverage</span></div>
+    <div class="prl-kpi"><strong id="kpiPop">—</strong><span>Census 2011 Pop</span></div>
+  </section>
+
+  <div class="prl-tabs" role="tablist" aria-label="Purulia data views">
+    <button class="prl-tab is-active" data-tab="blocks" role="tab" aria-selected="true" type="button">20 Blocks &amp; 170 GPs</button>
+    <button class="prl-tab" data-tab="wards" role="tab" aria-selected="false" type="button">Municipality (23 Wards)</button>
+    <button class="prl-tab" data-tab="facilities" role="tab" aria-selected="false" type="button">Anchor Facilities</button>
+    <button class="prl-tab" data-tab="utilities" role="tab" aria-selected="false" type="button">Water &amp; Power Tracker</button>
+  </div>
+
+  <section class="prl-panel is-active" id="panel-blocks" role="tabpanel">
+    <h2>Blocks, BDOs &amp; Gram Panchayats</h2>
+    <p class="prl-meta" id="blocksMeta">Loading block directory…</p>
+    <div class="prl-ctl">
+      <input type="search" id="blockSearch" placeholder="Search block, GP, or BDO name…" aria-label="Search blocks">
+      <select id="subdivFilter" aria-label="Filter by subdivision">
+        <option value="">All subdivisions</option>
+      </select>
+      <select id="emailFilter" aria-label="Filter by email availability">
+        <option value="">All BDO records</option>
+        <option value="missing">Missing BDO email</option>
+        <option value="present">Has BDO email</option>
+      </select>
+    </div>
+    <div class="prl-scroll">
+      <table class="prl-table">
+        <thead>
+          <tr><th>Block</th><th>Subdivision</th><th>BDO &amp; Contact</th><th>GPs</th><th>Gram Panchayats</th></tr>
+        </thead>
+        <tbody id="blocksTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="prl-panel" id="panel-wards" role="tabpanel">
+    <h2>Purulia Municipality — 23 Wards</h2>
+    <p class="prl-meta" id="wardsMeta">Loading municipal profile…</p>
+    <div class="prl-scroll">
+      <table class="prl-table">
+        <thead>
+          <tr><th>Ward</th><th>Census 2011 Pop</th><th>Male</th><th>Female</th><th>Councillor / Contact</th><th>Budget / Schedule</th></tr>
+        </thead>
+        <tbody id="wardsTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="prl-panel" id="panel-facilities" role="tabpanel">
+    <h2>Verified Anchor Facilities</h2>
+    <p class="prl-meta" id="facMeta">Loading facility registry…</p>
+    <div class="prl-ctl">
+      <select id="facCatFilter" aria-label="Filter facilities by category">
+        <option value="">All categories</option>
+      </select>
+    </div>
+    <div class="prl-grid" id="facGrid"></div>
+  </section>
+
+  <section class="prl-panel" id="panel-utilities" role="tabpanel">
+    <h2>Jal Jeevan Mission &amp; Block Utility Ledger</h2>
+    <p class="prl-meta" id="utilMeta">Loading utility baseline…</p>
+    <div class="prl-scroll">
+      <table class="prl-table">
+        <thead>
+          <tr><th>Block</th><th>Subdivision</th><th>Tap %</th><th>Dry-Season Stress</th><th>Reservoir / Scheme</th><th>WBSEDCL Substation</th></tr>
+        </thead>
+        <tbody id="utilTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="prl-footer">
+    <a href="index.html">← Map Home</a>
+    <a href="purulia-digest.html">Digest</a>
+    <a href="bribe-log.html">Bribe &amp; Delay Log</a>
+    <a href="anomalies.html">Public Record Flags</a>
+    <a href="cadre.html">Cadre Directory</a>
+  </footer>
+</main>
+<script src="purulia.js"></script>
+</body>
+</html>

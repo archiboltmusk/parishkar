@@ -2,10 +2,16 @@
    - keeps the page usable offline (reports queue and upload later)
    - shows "new report near you" alerts and opens the report when tapped */
 
-const VERSION = 'kasa-v2-613';
+const VERSION = 'kasa-v2-614';
 const SHELL = [
   'index.html',
   'kasa.html',
+  'purulia.html',
+  'purulia.js',
+  'places/purulia_blocks.json',
+  'places/purulia_wards.json',
+  'places/purulia_facilities.json',
+  'places/purulia_utilities.json',
   'anomalies.html',
   'anomalies.js',
   'data/public-anomalies.json',
