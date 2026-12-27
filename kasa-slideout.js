@@ -288,15 +288,20 @@
         '<iframe class="k-slideout-frame" id="k-slideout-frame" title="Panel content" loading="eager"></iframe>' +
       '</div>' +
       '<div class="k-slideout-actions" id="k-slideout-actions" style="display:flex;flex-wrap:wrap;gap:.35rem;padding:.45rem .75rem;border-top:1px solid rgba(148,163,184,.25);background:inherit;align-items:center;flex-shrink:0;">' +
-        '<button type="button" data-so-nav="purulia.html" data-prl-only="1" hidden style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;font-weight:600;cursor:pointer;">Purulia Hub</button>' +
-        '<button type="button" data-so-nav="purulia-schools-audit.html" data-prl-only="1" hidden style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">Schools</button>' +
-        '<button type="button" data-so-nav="health-check.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">Health</button>' +
-        '<button type="button" data-so-nav="bribe-log.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">RTPS SLA</button>' +
-        '<button type="button" data-so-nav="reforms.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.72rem;cursor:pointer;">Reforms</button>' +
-        '<a href="kasa.html?report=new" data-no-slideout="1" style="padding:.26rem .58rem;border-radius:7px;border:1px solid #15803d;color:#15803d;background:transparent;text-decoration:none;font-size:.72rem;font-weight:700;">Report Live</a>' +
-        '<button type="button" id="k-slideout-wa-report" style="padding:.26rem .58rem;border-radius:7px;border:1px solid rgba(21,128,61,.55);background:transparent;color:#15803d;font-size:.72rem;cursor:pointer;">WA Report Link</button>' +
-        '<button type="button" data-so-nav="rti-letter.html" style="padding:.26rem .58rem;border-radius:7px;border:1px solid currentColor;background:transparent;color:inherit;font-size:.72rem;font-weight:600;cursor:pointer;">Draft RTI</button>' +
-        '<button type="button" id="k-slideout-copy" style="margin-left:auto;padding:.26rem .55rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);background:transparent;color:inherit;font-size:.71rem;cursor:pointer;">Copy link</button>' +
+        '<a href="kasa.html?report=new" data-no-slideout="1" style="padding:.32rem .72rem;border-radius:7px;background:#15803d;color:#fff;text-decoration:none;font-size:.74rem;font-weight:700;">Report Live</a>' +
+        '<button type="button" id="k-slideout-wa-report" style="padding:.28rem .58rem;border-radius:7px;border:1px solid rgba(21,128,61,.55);background:transparent;color:#15803d;font-size:.72rem;font-weight:600;cursor:pointer;">WhatsApp</button>' +
+        '<button type="button" data-so-nav="rti-letter.html" style="padding:.28rem .58rem;border-radius:7px;border:1px solid currentColor;background:transparent;color:inherit;font-size:.72rem;font-weight:600;cursor:pointer;">Draft RTI</button>' +
+        '<details style="position:relative;margin-left:auto;">' +
+          '<summary style="list-style:none;padding:.28rem .55rem;border-radius:7px;border:1px solid rgba(148,163,184,.45);font-size:.71rem;cursor:pointer;user-select:none;">More ▾</summary>' +
+          '<div style="position:absolute;right:0;bottom:calc(100% + 6px);min-width:155px;padding:.35rem;border-radius:9px;border:1px solid rgba(148,163,184,.35);background:var(--surface,#fff);color:inherit;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:.2rem;z-index:20;">' +
+            '<button type="button" data-so-nav="purulia.html" data-prl-only="1" hidden style="text-align:left;padding:.32rem .5rem;border:0;border-radius:6px;background:transparent;color:inherit;font-size:.74rem;cursor:pointer;">Purulia Hub</button>' +
+            '<button type="button" data-so-nav="purulia-schools-audit.html" data-prl-only="1" hidden style="text-align:left;padding:.32rem .5rem;border:0;border-radius:6px;background:transparent;color:inherit;font-size:.74rem;cursor:pointer;">Schools Audit</button>' +
+            '<button type="button" data-so-nav="health-check.html" style="text-align:left;padding:.32rem .5rem;border:0;border-radius:6px;background:transparent;color:inherit;font-size:.74rem;cursor:pointer;">Health &amp; Safety</button>' +
+            '<button type="button" data-so-nav="bribe-log.html" style="text-align:left;padding:.32rem .5rem;border:0;border-radius:6px;background:transparent;color:inherit;font-size:.74rem;cursor:pointer;">RTPS SLA Timer</button>' +
+            '<button type="button" data-so-nav="reforms.html" style="text-align:left;padding:.32rem .5rem;border:0;border-radius:6px;background:transparent;color:inherit;font-size:.74rem;cursor:pointer;">Reform Registry</button>' +
+            '<button type="button" id="k-slideout-copy" style="text-align:left;padding:.32rem .5rem;border:0;border-top:1px solid rgba(148,163,184,.25);border-radius:0 0 6px 6px;background:transparent;color:inherit;font-size:.74rem;cursor:pointer;">Copy clean link</button>' +
+          '</div>' +
+        '</details>' +
       '</div>';
     document.body.appendChild(drawer);
     titleEl = drawer.querySelector("#k-slideout-title");
