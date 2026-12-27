@@ -331,23 +331,29 @@
     }
     var pulseEl = drawer.querySelector("#k-slideout-pulse");
     if (pulseEl) {
-      fetch("places/purulia_mplads_works.json").then(function (r) {
-        return r.ok ? r.json() : null;
-      }).then(function (doc) {
-        if (!doc || !doc.totals) return;
-        var t = doc.totals;
+      Promise.all([
+        fetch("places/purulia_mplads_works.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch("places/outcomes.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      ]).then(function (res) {
+        var doc = res[0], out = res[1];
         var parts = [];
-        if (t.total_amount_crore != null && t.allocated_limit_crore != null) {
-          parts.push("<strong>Purulia MPLADS:</strong> ₹" + t.total_amount_crore + " / ₹" + t.allocated_limit_crore + " Cr");
+        if (doc && doc.totals) {
+          var t = doc.totals;
+          if (t.total_amount_crore != null && t.allocated_limit_crore != null) {
+            parts.push("<strong>Purulia MPLADS:</strong> ₹" + t.total_amount_crore + " / ₹" + t.allocated_limit_crore + " Cr");
+          }
+          if (t.cluster_works_ge_2 != null && t.works != null) {
+            parts.push(t.cluster_works_ge_2 + "/" + t.works + " cluster works");
+          }
         }
-        if (t.cluster_works_ge_2 != null && t.works != null) {
-          parts.push(t.cluster_works_ge_2 + "/" + t.works + " exact-amount cluster works");
+        if (out) {
+          parts.push("RTIs filed: " + (out.rtis_filed || 0) + " · Replies: " + (out.replies_uploaded || 0) + " · Fixed: " + (out.verified_fixed || 0));
         }
         if (parts.length) {
           pulseEl.innerHTML = parts.join(" · ");
           pulseEl.hidden = false;
         }
-      }).catch(function () {});
+      });
     }
 
     drawer.querySelector("#k-slideout-retry").addEventListener("click", function () {
