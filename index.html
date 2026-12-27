@@ -1,50 +1,356 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="theme-init.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Purulia has a garbage problem — Parishkar</title>
-<meta name="description" content="Free, zero-login civic map for Purulia &amp; West Bengal. Snap a photo with exact GPS and landmarks so cleanup crews can find and clear spots faster — marked cleaned once verified on the spot.">
-<meta property="og:title" content="Purulia has a garbage problem.">
-<meta property="og:description" content="Free, zero-login civic map. Snap a photo in 30 seconds — exact GPS and landmarks so cleanup crews can find and clear spots faster.">
+<title>Parishkar. — Snap a Public Problem. Start the Accountability Clock.</title>
+<meta name="description" content="Zero-login civic accountability OS. Snap a photo in 3 seconds, auto-route to the exact officer and politician, start a public deadline clock, and escalate with law if missed.">
+<meta property="og:title" content="Parishkar. — Snap a Public Problem. Start the Clock.">
+<meta property="og:description" content="Snap a photo in 3 seconds → auto-route to the exact officer &amp; representative → public SLA deadline → verified fix.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://archiboltmusk.github.io/parishkar/og-bengal.jpg">
 <meta property="og:url" content="https://archiboltmusk.github.io/parishkar/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Purulia has a garbage problem.">
-<meta name="twitter:description" content="Free, zero-login civic map for Purulia &amp; West Bengal. Snap a photo in 30 seconds so cleanup crews can find and clear spots faster.">
-<meta name="twitter:image" content="https://archiboltmusk.github.io/parishkar/og-bengal.jpg">
 <meta name="theme-color" content="#DC2626">
 <link rel="icon" type="image/svg+xml" href="parishkar-mark.svg">
-<link rel="canonical" href="https://archiboltmusk.github.io/parishkar/kasa.html">
+<link rel="apple-touch-icon" sizes="180x180" href="kasa-icon-192.png">
+<link rel="canonical" href="https://archiboltmusk.github.io/parishkar/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
 <script>
-  try {
-    var t = localStorage.getItem('parishkar_theme') || localStorage.getItem('kasa_theme');
-    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-  } catch (e) {}
-  window.location.replace("kasa.html" + window.location.search + window.location.hash);
+  // Preserve direct map deep-links (?pack=..., #report, #id=...)
+  if (location.hash === '#report' || /[?&](pack|id|lat|lng)=/.test(location.search)) {
+    window.location.replace('kasa.html' + location.search + location.hash);
+  }
 </script>
-<noscript><meta http-equiv="refresh" content="0; url=kasa.html"></noscript>
 <style>
-  html, body { margin: 0; background: #F8FAFC; color: #0F172A; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
-  html[data-theme="dark"], html[data-theme="dark"] body { background: #0B1120; color: #F8FAFC; }
-  noscript main { min-height: 100vh; display: grid; place-items: center; padding: 20px; text-align: center; }
-  noscript a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #DC2626; color: #fff; font-weight: 600; text-decoration: none; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--pk-bg, #FAFAF7); color: var(--pk-text, #111827); font-family: var(--pk-font-sans, "Plus Jakarta Sans", system-ui, sans-serif); -webkit-font-smoothing: antialiased; }
+  .ix-bar { max-width: 980px; margin: 0 auto; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .ix-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #DC2626; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
+  .ix-brand-dot { color: #DC2626; }
+  .ix-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ix-lang { display: inline-flex; background: var(--pk-surface, #fff); border: 1px solid var(--pk-border, #D1D5DB); border-radius: 999px; padding: 2px; }
+  .ix-lang button { border: 0; background: transparent; color: var(--pk-text-muted, #374151); font: inherit; font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+  .ix-lang button[aria-pressed="true"] { background: #DC2626; color: #fff; }
+  .ix-icon-btn { border: 1px solid var(--pk-border, #D1D5DB); background: var(--pk-surface, #fff); color: var(--pk-text, #111827); border-radius: 999px; padding: 6px 11px; font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+
+  .ix-main { max-width: 980px; margin: 0 auto; padding: 18px 18px 56px; }
+  .ix-hero { text-align: center; padding: 18px 0 26px; }
+  .ix-kicker { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--pk-border, #D1D5DB); background: var(--pk-surface, #fff); font-family: var(--pk-font-mono, monospace); font-size: 0.74rem; font-weight: 600; color: var(--pk-text-muted, #374151); }
+  .ix-kdot { width: 7px; height: 7px; border-radius: 50%; background: #15803D; }
+  .ix-h1 { margin: 14px auto 10px; max-width: 760px; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; color: var(--pk-text, #111827); }
+  .ix-h1 em { font-style: normal; color: #DC2626; }
+  .ix-sub { margin: 0 auto 22px; max-width: 620px; font-size: 1.02rem; line-height: 1.55; color: var(--pk-text-muted, #374151); }
+
+  .ix-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .ix-cta-main { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 26px; border-radius: 999px; background: #DC2626; color: #fff; font-weight: 800; font-size: 1rem; text-decoration: none; box-shadow: 0 8px 24px rgba(220,38,38,0.24); min-height: 48px; }
+  .ix-cta-main:hover { background: #B91C1C; }
+  .ix-cta-sec { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 22px; border-radius: 999px; background: var(--pk-surface, #fff); color: var(--pk-text, #111827); border: 1px solid var(--pk-border, #D1D5DB); font-weight: 700; font-size: 0.96rem; text-decoration: none; min-height: 48px; }
+  .ix-cta-sec:hover { border-color: #DC2626; }
+
+  .ix-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 28px 0 30px; }
+  .ix-step { background: var(--pk-surface, #fff); border: 1px solid var(--pk-border, #D1D5DB); border-radius: 14px; padding: 16px; }
+  .ix-step-n { font-family: var(--pk-font-mono, monospace); font-size: 0.72rem; font-weight: 700; color: #DC2626; text-transform: uppercase; letter-spacing: 0.05em; }
+  .ix-step h2 { margin: 5px 0 4px; font-size: 1rem; font-weight: 800; }
+  .ix-step p { margin: 0; font-size: 0.86rem; line-height: 1.48; color: var(--pk-text-muted, #374151); }
+
+  .ix-router { background: var(--pk-surface, #fff); border: 1px solid var(--pk-border, #D1D5DB); border-radius: 18px; padding: 20px; box-shadow: 0 4px 18px rgba(0,0,0,0.04); }
+  .ix-router-h { margin: 0 0 4px; font-size: 1.18rem; font-weight: 800; }
+  .ix-router-sub { margin: 0 0 14px; font-size: 0.88rem; color: var(--pk-text-muted, #374151); }
+  .ix-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .ix-chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--pk-border, #D1D5DB); background: var(--pk-surface-alt, #F3F4F6); color: var(--pk-text, #111827); font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+  .ix-chip[aria-pressed="true"] { background: #DC2626; color: #fff; border-color: transparent; }
+
+  .ix-chain { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; padding: 14px; border-radius: 12px; background: var(--pk-surface-alt, #F9FAFB); border: 1px solid var(--pk-border, #D1D5DB); }
+  .ix-chain-box strong { display: block; font-family: var(--pk-font-mono, monospace); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--pk-text-muted, #374151); margin-bottom: 4px; }
+  .ix-chain-box span { font-size: 0.88rem; line-height: 1.45; font-weight: 600; color: var(--pk-text, #111827); }
+  .ix-chain-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .ix-btn-sm { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 0.86rem; text-decoration: none; border: 1px solid var(--pk-border, #D1D5DB); background: var(--pk-surface, #fff); color: var(--pk-text, #111827); }
+  .ix-btn-sm.is-primary { background: #DC2626; color: #fff; border-color: transparent; }
+
+  .ix-hubs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 24px; }
+  .ix-hub { display: block; padding: 14px; border-radius: 12px; background: var(--pk-surface, #fff); border: 1px solid var(--pk-border, #D1D5DB); text-decoration: none; color: var(--pk-text, #111827); }
+  .ix-hub:hover { border-color: #DC2626; }
+  .ix-hub strong { display: block; font-size: 0.92rem; font-weight: 800; margin-bottom: 3px; }
+  .ix-hub span { font-size: 0.78rem; color: var(--pk-text-muted, #374151); }
+
+  .ix-foot { max-width: 980px; margin: 0 auto; padding: 18px; border-top: 1px solid var(--pk-border, #D1D5DB); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.8rem; color: var(--pk-text-muted, #374151); }
+  .ix-foot a { color: inherit; text-decoration: none; font-weight: 600; }
+  .ix-foot a:hover { text-decoration: underline; }
+  .ix-foot-links { display: flex; flex-wrap: wrap; gap: 14px; }
+  :focus-visible { outline: 3px solid #FFDD00; outline-offset: 2px; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Purulia has a garbage problem — Parishkar", "url": "https://archiboltmusk.github.io/parishkar/", "description": "Free, zero-login civic map for Purulia & West Bengal. Snap a photo with exact GPS and landmarks so cleanup crews can find and clear spots faster — marked cleaned once verified on the spot.", "isPartOf": {"@type": "WebSite", "name": "Parishkar", "url": "https://archiboltmusk.github.io/parishkar/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Parishkar", "item": "https://archiboltmusk.github.io/parishkar/"}]}}</script>
 </head>
 <body>
-  <noscript>
-    <main>
-      <div>
-        <p>JavaScript is disabled. Open the Parishkar Bengal map directly:</p>
-        <a href="kasa.html">Continue to map →</a>
-      </div>
-    </main>
-  </noscript>
+<header class="ix-bar">
+  <a href="index.html" class="ix-brand" aria-label="Parishkar home">
+    <img src="parishkar-mark.svg" alt="" width="24" height="24">
+    <span>Parishkar<span class="ix-brand-dot">.</span></span>
+  </a>
+  <div class="ix-tools">
+    <div class="ix-lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
+      <button type="button" data-lang="hi" aria-pressed="false">हिं</button>
+    </div>
+    <button type="button" class="ix-icon-btn" id="ixThemeBtn" aria-label="Toggle dark mode">Theme</button>
+    <a href="kasa.html" class="ix-icon-btn" data-i18n="nav_map">Open Map →</a>
+  </div>
+</header>
+
+<main class="ix-main" id="main-content" tabindex="-1">
+  <section class="ix-hero">
+    <div class="ix-kicker"><span class="ix-kdot" aria-hidden="true"></span><span data-i18n="kicker">Zero Login · Live GPS · Public SLA Clock</span></div>
+    <h1 class="ix-h1" data-i18n-html="h1">Snap a public problem.<br><em>Start the accountability clock.</em></h1>
+    <p class="ix-sub" data-i18n="sub">Routine civic problems shouldn't waste your life. Take one photo—Parishkar pins the exact officer and politician, starts a legal deadline, and escalates automatically if they miss it.</p>
+    <div class="ix-cta-row">
+      <a href="kasa.html#report" class="ix-cta-main" data-i18n="cta_snap">📷 Snap a Problem (3 sec) →</a>
+      <a href="kasa.html" class="ix-cta-sec" data-i18n="cta_map">Explore Live Map</a>
+    </div>
+  </section>
+
+  <section class="ix-steps" aria-label="How the accountability chain works">
+    <article class="ix-step">
+      <div class="ix-step-n">01 · Snap</div>
+      <h2 data-i18n="s1_h">Photo + Exact GPS</h2>
+      <p data-i18n="s1_p">Capture tamper-proof evidence from the spot in seconds—no account or password required.</p>
+    </article>
+    <article class="ix-step">
+      <div class="ix-step-n">02 · Route</div>
+      <h2 data-i18n="s2_h">Pin the Exact Chain</h2>
+      <p data-i18n="s2_p">Connects straight to the responsible Ward Councillor, BDO, SPIO, MLA, and department.</p>
+    </article>
+    <article class="ix-step">
+      <div class="ix-step-n">03 · Clock</div>
+      <h2 data-i18n="s3_h">Deadline &amp; Consequence</h2>
+      <p data-i18n="s3_p">Local SLA → 21-day CPGRAMS → 30-day RTI Sec 6(1) → public breach record if missed.</p>
+    </article>
+    <article class="ix-step">
+      <div class="ix-step-n">04 · Verify</div>
+      <h2 data-i18n="s4_h">Closed Only When Fixed</h2>
+      <p data-i18n="s4_p">A case closes only when neighbours verify the ground fix—and root loopholes enter the Reform Registry.</p>
+    </article>
+  </section>
+
+  <section class="ix-router" aria-labelledby="router-h">
+    <h2 class="ix-router-h" id="router-h" data-i18n="r_h">Tap what's broken to see who is accountable right now</h2>
+    <p class="ix-router-sub" data-i18n="r_sub">Instant routing preview—exact owner, legal timeframe, and escalation trigger.</p>
+    <div class="ix-chips" id="ixChips" role="group" aria-label="Choose a public problem"></div>
+    <div class="ix-chain" id="ixChain" aria-live="polite"></div>
+    <div class="ix-chain-actions" id="ixChainActions"></div>
+  </section>
+
+  <section class="ix-hubs" aria-label="Core Parishkar tools">
+    <a class="ix-hub" href="solve.html">
+      <strong data-i18n="h_solve">Solve Anything →</strong>
+      <span data-i18n="h_solve_s">The 6-step loop for all 10 civic sectors</span>
+    </a>
+    <a class="ix-hub" href="twin.html?city=kalyani">
+      <strong data-i18n="h_twin">City Digital Twin →</strong>
+      <span data-i18n="h_twin_s">Kalyani &amp; Purulia bottleneck simulator</span>
+    </a>
+    <a class="ix-hub" href="accountability.html">
+      <strong data-i18n="h_radar">9-Sector Radar →</strong>
+      <span data-i18n="h_radar_s">Promise vs. delivery vs. consequence</span>
+    </a>
+    <a class="ix-hub" href="rti-letter.html">
+      <strong data-i18n="h_rti">Draft RTI in 30s →</strong>
+      <span data-i18n="h_rti_s">Pre-filled Section 6(1) statutory letter</span>
+    </a>
+    <a class="ix-hub" href="reforms.html">
+      <strong data-i18n="h_ref">Reform Registry →</strong>
+      <span data-i18n="h_ref_s">Fix root loopholes permanently via GitHub</span>
+    </a>
+  </section>
+</main>
+
+<footer class="ix-foot">
+  <span><strong>Parishkar.</strong> · Open Civic Accountability OS · CC BY 4.0</span>
+  <div class="ix-foot-links">
+    <a href="offices.html">Offices &amp; SPIOs</a>
+    <a href="courts.html">Judiciary</a>
+    <a href="health-check.html">Clinic Check</a>
+    <a href="accessibility.html">Accessibility</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const CHAINS = [
+    {
+      id: 'road',
+      label: { en: 'Road / Drain', bn: 'রাস্তা / নর্দমা', hi: 'सड़क / नाली' },
+      owner: 'Ward Councillor → Municipal Executive Officer / BDO → Local MLA (MLALAD)',
+      sla: '7–15 days Local SLA · 21 days CPGRAMS · 30 days RTI',
+      consequence: 'Public overdue badge on ward scorecard + RTI for contractor bill & work order',
+      actionHref: 'kasa.html#report',
+      actionLabel: '📷 Snap Road / Drain →',
+      solveHref: 'solve.html?sector=urban_civic',
+    },
+    {
+      id: 'waste',
+      label: { en: 'Garbage / Dump', bn: 'আবর্জনা / ডাম্প', hi: 'कचरा / डंप' },
+      owner: 'Sanitary Inspector → Municipal Chairperson → District Magistrate',
+      sla: '48h–7d Municipal Cleanup · 21 days CPGRAMS · 30 days RTI',
+      consequence: 'Geo-tagged backlog stays public until neighbour photo confirms spot is clean',
+      actionHref: 'kasa.html#report',
+      actionLabel: '📷 Pin Garbage Spot →',
+      solveHref: 'solve.html?sector=urban_civic',
+    },
+    {
+      id: 'health',
+      label: { en: 'Clinic / Fake Doctor', bn: 'ক্লিনিক / ভুয়া ডাক্তার', hi: 'क्लिनिक / फर्जी डॉक्टर' },
+      owner: 'CMOH & District Magistrate → State Medical Council (WBMC) / Drug Inspector',
+      sla: '21 days CMOH / Drug Control · 30 days WBMC / RTI',
+      consequence: 'Statutory complaint under Clinical Establishments Act / Drugs & Cosmetics Act',
+      actionHref: 'health-check.html',
+      actionLabel: '🩺 Verify Clinic / Doctor →',
+      solveHref: 'solve.html?sector=healthcare',
+    },
+    {
+      id: 'bribe',
+      label: { en: 'Bribe / Permit Delay', bn: 'ঘুষ / অনুমতির বিলম্ব', hi: 'रिश्वत / मंजूरी में देरी' },
+      owner: 'Head of Office & SPIO → District Vigilance / Anti-Corruption Branch',
+      sla: 'Immediate fee verification · 21 days CPGRAMS · 30 days RTI',
+      consequence: 'Zero-PII fee-vs-asked pattern logged publicly + RTI for days-pending queue',
+      actionHref: 'bribe-log.html',
+      actionLabel: '🧾 Log Fee vs. Asked →',
+      solveHref: 'solve.html?sector=anti_corrupt',
+    },
+    {
+      id: 'court',
+      label: { en: 'Court Delay', bn: 'আদালতের বিলম্ব', hi: 'अदालत में देरी' },
+      owner: 'e-Sewa Kendra / DLSA → District Judge Court PIO / High Court Registry',
+      sla: 'e-Sewa Kendra listing request · 30 days Admin RTI',
+      consequence: 'Administrative audit trail on orphan/undated cases & NSTEP summons delivery',
+      actionHref: 'courts.html',
+      actionLabel: '⚖️ Open Judiciary Hub →',
+      solveHref: 'solve.html?sector=judiciary',
+    },
+    {
+      id: 'school',
+      label: { en: 'School / Teacher Gap', bn: 'স্কুল / শিক্ষক ঘাটতি', hi: 'स्कूल / शिक्षक कमी' },
+      owner: 'SI of Schools → District Inspector (DI) of Schools → School Education Dept',
+      sla: '15 days DI of Schools · 21 days CPGRAMS · 30 days RTI',
+      consequence: 'Public UDISE+ staffing gap record + RTI for sanctioned vs. posted teachers',
+      actionHref: 'schools.html',
+      actionLabel: '🏫 Check Schools Layer →',
+      solveHref: 'solve.html?sector=education',
+    },
+  ];
+
+  const I18N = {
+    en: {
+      nav_map: 'Open Map →', kicker: 'Zero Login · Live GPS · Public SLA Clock',
+      h1: 'Snap a public problem.<br><em>Start the accountability clock.</em>',
+      sub: 'Routine civic problems shouldn\'t waste your life. Take one photo—Parishkar pins the exact officer and politician, starts a legal deadline, and escalates automatically if they miss it.',
+      cta_snap: '📷 Snap a Problem (3 sec) →', cta_map: 'Explore Live Map',
+      s1_h: 'Photo + Exact GPS', s1_p: 'Capture tamper-proof evidence from the spot in seconds—no account or password required.',
+      s2_h: 'Pin the Exact Chain', s2_p: 'Connects straight to the responsible Ward Councillor, BDO, SPIO, MLA, and department.',
+      s3_h: 'Deadline & Consequence', s3_p: 'Local SLA → 21-day CPGRAMS → 30-day RTI Sec 6(1) → public breach record if missed.',
+      s4_h: 'Closed Only When Fixed', s4_p: 'A case closes only when neighbours verify the ground fix—and root loopholes enter the Reform Registry.',
+      r_h: 'Tap what\'s broken to see who is accountable right now',
+      r_sub: 'Instant routing preview—exact owner, legal timeframe, and escalation trigger.',
+      h_solve: 'Solve Anything →', h_solve_s: 'The 6-step loop for all 10 civic sectors',
+      h_twin: 'City Digital Twin →', h_twin_s: 'Kalyani & Purulia bottleneck simulator',
+      h_radar: '9-Sector Radar →', h_radar_s: 'Promise vs. delivery vs. consequence',
+      h_rti: 'Draft RTI in 30s →', h_rti_s: 'Pre-filled Section 6(1) statutory letter',
+      h_ref: 'Reform Registry →', h_ref_s: 'Fix root loopholes permanently via GitHub',
+    },
+    bn: {
+      nav_map: 'মানচিত্র →', kicker: 'কোনো লগইন নেই · লাইভ GPS · আইনি সময়সীমা',
+      h1: 'একটি ছবি তুলুন।<br><em>জবাবদিহির ঘড়ি চালু করুন।</em>',
+      sub: 'সাধারণ নাগরিক সমস্যায় আপনার সময় নষ্ট হওয়া উচিত নয়। একটি ছবি দিন—পরিষ্কার সঠিক আধিকারিক ও জনপ্রতিনিধিকে চিহ্নিত করে সময়সীমা চালু করবে।',
+      cta_snap: '📷 সমস্যা জানান (৩ সেকেন্ড) →', cta_map: 'লাইভ মানচিত্র দেখুন',
+      s1_h: 'ছবি + সঠিক GPS', s1_p: 'ঘটনাস্থল থেকেই প্রমাণ তুলুন—কোনো অ্যাকাউন্ট বা পাসওয়ার্ড লাগবে না।',
+      s2_h: 'সঠিক দায়িত্বশীল চিহ্নিত', s2_p: 'ওয়ার্ড কাউন্সিলর, BDO, SPIO, বিধায়ক ও সংশ্লিষ্ট দপ্তরের সাথে সরাসরি যুক্ত।',
+      s3_h: 'সময়সীমা ও পদক্ষেপ', s3_p: 'স্থানীয় SLA → ২১ দিন CPGRAMS → ৩০ দিন RTI → ব্যর্থ হলে প্রকাশ্য রেকর্ড।',
+      s4_h: 'যাচাই হলেই সমাধান', s4_p: 'এলাকাবাসী সমাধান যাচাই করলে তবেই কেস বন্ধ হয় এবং মূল ফাঁক সংস্কার তালিকায় ওঠে।',
+      r_h: 'সমস্যাটি বাছুন—এখনই দেখুন কে দায়ী ও সময়সীমা কত',
+      r_sub: 'তাৎক্ষণিক জবাবদিহি শৃঙ্খল ও আইনি পদক্ষেপ।',
+      h_solve: 'সমাধান পদ্ধতি →', h_solve_s: 'সব ১০টি খাতের ৬-ধাপের গাইড',
+      h_twin: 'ডিজিটাল টুইন →', h_twin_s: 'কল্যাণী ও পুরুলিয়া সিমুলেটর',
+      h_radar: '৯-খাত রাডার →', h_radar_s: 'প্রতিশ্রুতি বনাম কাজ ও ফলাফল',
+      h_rti: '৩০ সেকেন্ডে RTI →', h_rti_s: 'প্রস্তুত ধারা ৬(১) আবেদনপত্র',
+      h_ref: 'সংস্কার তালিকা →', h_ref_s: 'মূল ফাঁক স্থায়ীভাবে বন্ধ করুন',
+    },
+    hi: {
+      nav_map: 'नक्शा →', kicker: 'बिना लॉगिन · लाइव GPS · कानूनी समयसीमा',
+      h1: 'समस्या की फ़ोटो लें।<br><em>जवाबदेही की घड़ी शुरू करें।</em>',
+      sub: 'रोज़मर्रा की बुनियादी समस्याओं में आपका जीवन बर्बाद नहीं होना चाहिए। एक फ़ोटो डालें—परिष्कार सही अधिकारी और जनप्रतिनिधि को जोड़कर कानूनी समयसीमा शुरू करता है।',
+      cta_snap: '📷 समस्या रिपोर्ट करें (3 सेकंड) →', cta_map: 'लाइव नक्शा देखें',
+      s1_h: 'फ़ोटो + सटीक GPS', s1_p: 'मौके से तुरंत सबूत दर्ज करें—किसी लॉगिन या पासवर्ड की ज़रूरत नहीं।',
+      s2_h: 'सटीक जवाबदेही श्रृंखला', s2_p: 'सीधे पार्षद, BDO, SPIO, विधायक और संबंधित विभाग से जुड़ाव।',
+      s3_h: 'समयसीमा और कार्रवाई', s3_p: 'स्थानीय SLA → 21 दिन CPGRAMS → 30 दिन RTI → चूक होने पर सार्वजनिक रिकॉर्ड।',
+      s4_h: 'सत्यापन के बाद ही बंद', s4_p: 'नागरिकों द्वारा काम सत्यापित होने पर ही केस बंद होता है।',
+      r_h: 'समस्या चुनें और तुरंत जिम्मेदार अधिकारी व समयसीमा देखें',
+      r_sub: 'सटीक अधिकारी, कानूनी समयसीमा और अगला कदम।',
+      h_solve: 'समाधान गाइड →', h_solve_s: 'सभी 10 सेक्टर की 6-चरणीय प्रक्रिया',
+      h_twin: 'डिजिटल ट्विन →', h_twin_s: 'कल्याणी और पुरुलिया सिम्युलेटर',
+      h_radar: '9-सेक्टर राडार →', h_radar_s: 'वादा बनाम काम और परिणाम',
+      h_rti: '30 सेकंड में RTI →', h_rti_s: 'तैयार धारा 6(1) आवेदन पत्र',
+      h_ref: 'सुधार रजिस्ट्री →', h_ref_s: 'मूल खामियाँ स्थायी रूप से ठीक करें',
+    },
+  };
+
+  let curLang = 'en';
+  try {
+    const saved = localStorage.getItem('kasa_lang') || 'en';
+    if (I18N[saved]) curLang = saved;
+  } catch {}
+  let activeId = 'road';
+  const t = (k) => (I18N[curLang] && I18N[curLang][k]) || I18N.en[k] || k;
+
+  function renderChain() {
+    const item = CHAINS.find((c) => c.id === activeId) || CHAINS[0];
+    document.getElementById('ixChips').innerHTML = CHAINS.map((c) =>
+      `<button type="button" class="ix-chip" data-cid="${c.id}" aria-pressed="${c.id === activeId ? 'true' : 'false'}">${c.label[curLang] || c.label.en}</button>`
+    ).join('');
+    document.querySelectorAll('#ixChips .ix-chip').forEach((b) => {
+      b.addEventListener('click', () => { activeId = b.dataset.cid; renderChain(); });
+    });
+    document.getElementById('ixChain').innerHTML =
+      `<div class="ix-chain-box"><strong>Accountability Chain</strong><span>${item.owner}</span></div>` +
+      `<div class="ix-chain-box"><strong>Statutory Timeframe</strong><span>${item.sla}</span></div>` +
+      `<div class="ix-chain-box"><strong>If Deadline Is Missed</strong><span>${item.consequence}</span></div>`;
+    document.getElementById('ixChainActions').innerHTML =
+      `<a class="ix-btn-sm is-primary" href="${item.actionHref}">${item.actionLabel}</a>` +
+      `<a class="ix-btn-sm" href="${item.solveHref}">Open Full 6-Step Playbook →</a>`;
+  }
+
+  function applyLang(lang) {
+    curLang = I18N[lang] ? lang : 'en';
+    try { localStorage.setItem('kasa_lang', curLang); } catch {}
+    document.documentElement.lang = curLang;
+    document.querySelectorAll('.ix-lang button').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === curLang));
+    });
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+    renderChain();
+  }
+
+  document.querySelectorAll('.ix-lang button').forEach((b) => {
+    b.addEventListener('click', () => applyLang(b.dataset.lang));
+  });
+
+  document.getElementById('ixThemeBtn')?.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('parishkar_theme', next);
+      localStorage.setItem('kasa_theme', next);
+    } catch {}
+  });
+
+  applyLang(curLang);
+})();
+</script>
 </body>
 </html>
