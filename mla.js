@@ -269,6 +269,9 @@
       </div>` : '';
 
     const affHtml = a ? `
+      <h2 class="mp-h">Donor &amp; conflict-of-interest disclosures</h2>
+      <div class="mp-box"><p class="mp-src" style="margin:0 0 .35rem;">No seat-level donor or conflict-of-interest disclosure is indexed here yet. We do not display unverified figures.</p>
+      <p class="mp-src" style="margin:0;">Official portals: <a href="https://affidavit.eci.gov.in/" target="_blank" rel="noopener">ECI Affidavits ↗</a> · <a href="https://www.eci.gov.in/disclosure-of-electoral-bonds" target="_blank" rel="noopener">ECI Electoral Bonds Disclosure ↗</a></p></div>
       <h2 class="mp-h">Sworn election affidavit (MyNeta / ADR)</h2>
       <div class="mp-stats">
         <div class="mp-stat"><b>${a.assets != null ? esc(shortInr(a.assets)) : '—'}</b><span>Declared assets</span></div>

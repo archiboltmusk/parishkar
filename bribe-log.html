@@ -246,6 +246,41 @@
     </div>
   </section>
 
+  <section class="bl-card" id="rtps-sla-card">
+    <h2>Right to Public Services SLA Timer &amp; First Appeal</h2>
+    <p class="bl-meta">Check whether a delayed public service exceeds indicative statutory timelines under the West Bengal Right to Public Services (RTPS) Act, 2013. Verify the exact current notification for your service on the official department portal.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.65rem;margin:.75rem 0;">
+      <label style="display:flex;flex-direction:column;gap:.25rem;font-size:.82rem;">Service (indicative SLA)
+        <select id="rtps-service" style="padding:.48rem .6rem;border-radius:8px;border:1px solid var(--border, #d4d4d8);background:var(--surface, #fff);color:inherit;">
+          <option value="30|Caste / SC-ST-OBC Certificate (Backward Classes Welfare)">Caste Certificate — 30 days (indicative)</option>
+          <option value="15|Birth / Death Certificate (Municipality / GP)">Birth / Death Certificate — 15 days (indicative)</option>
+          <option value="15|Income / Domicile Certificate (BDO / SDO)">Income / Domicile Certificate — 15 days (indicative)</option>
+          <option value="45|Land Mutation / Record Update (BL&LRO / Banglarbhumi)">Land Mutation — 45 days (indicative)</option>
+          <option value="15|Trade License / Renewal (Municipality / e-District)">Trade License — 15 days (indicative)</option>
+          <option value="30|Ration Card Correction / Transfer (Food & Supplies)">Ration Card Service — 30 days (indicative)</option>
+          <option value="30|Driving License / Vehicle RC (Parivahan / RTO)">DL / Vehicle RC — 30 days (indicative)</option>
+          <option value="30|Other Notified Public Service">Other Service — 30 days (indicative)</option>
+        </select>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:.25rem;font-size:.82rem;">Application Date
+        <input type="date" id="rtps-date" style="padding:.46rem .6rem;border-radius:8px;border:1px solid var(--border, #d4d4d8);background:var(--surface, #fff);color:inherit;">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:.25rem;font-size:.82rem;">Application / Ack No. (optional)
+        <input type="text" id="rtps-ref" placeholder="e.g. WB/2026/..." style="padding:.48rem .6rem;border-radius:8px;border:1px solid var(--border, #d4d4d8);background:var(--surface, #fff);color:inherit;">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:.25rem;font-size:.82rem;">Office / Block / Ward
+        <input type="text" id="rtps-office" placeholder="e.g. Purulia Sadar BDO" style="padding:.48rem .6rem;border-radius:8px;border:1px solid var(--border, #d4d4d8);background:var(--surface, #fff);color:inherit;">
+      </label>
+    </div>
+    <div id="rtps-status" style="margin:.5rem 0;padding:.65rem .8rem;border-radius:8px;background:rgba(128,128,128,.08);font-size:.86rem;">Select a service and application date to calculate elapsed days.</div>
+    <textarea id="rtps-draft" rows="6" readonly style="width:100%;margin:.5rem 0;padding:.6rem;border-radius:8px;border:1px solid var(--border, #d4d4d8);background:var(--surface, #fff);color:inherit;font-size:.8rem;font-family:inherit;" placeholder="Your First Appeal / grievance draft will appear here…"></textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;">
+      <button type="button" id="rtps-copy" style="padding:.45rem .85rem;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-size:.82rem;font-weight:600;">Copy First Appeal Draft</button>
+      <a id="rtps-rti-link" href="rti-letter.html" style="font-size:.82rem;text-decoration:underline;">Escalate via RTI ↗</a>
+      <span id="rtps-copy-msg" style="font-size:.78rem;opacity:.8;"></span>
+    </div>
+  </section>
+
   <div class="bl-footer">
     <a href="rti-ledger.html">RTI Ledger</a>
     <a href="rti-letter.html">Draft RTI</a>

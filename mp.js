@@ -478,6 +478,13 @@
     }
 
     h += '<div id="mp-exec-slot"></div>';
+    h += '<div class="mp-h">Donor &amp; conflict-of-interest disclosures</div>';
+    h += '<div class="mp-box"><p class="mp-src" style="margin:0 0 .35rem;">No seat-level donor or conflict-of-interest disclosure is indexed here yet. We do not display unverified figures.</p>';
+    h += '<p class="mp-src" style="margin:0;">Official portals: ' +
+      '<a href="https://affidavit.eci.gov.in/" target="_blank" rel="noopener">ECI Affidavits ↗</a> · ' +
+      '<a href="https://www.eci.gov.in/disclosure-of-electoral-bonds" target="_blank" rel="noopener">ECI Electoral Bonds Disclosure ↗</a>' +
+      (a && a.url ? ' · <a href="' + esc(a.url) + '" target="_blank" rel="noopener">MyNeta Affidavit ↗</a>' : '') +
+      '</p></div>';
     h += '<div class="mp-h">Sworn affidavit (ADR / MyNeta)</div>';
     if (a) {
       var assetDiff = (a.assets != null && a.prevAssets != null) ? (a.assets - a.prevAssets) : null;

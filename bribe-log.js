@@ -545,3 +545,85 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* WB Right to Public Services (RTPS) SLA Timer & First Appeal Draft */
+(function () {
+  var svcEl = document.getElementById('rtps-service');
+  var dateEl = document.getElementById('rtps-date');
+  var refEl = document.getElementById('rtps-ref');
+  var officeEl = document.getElementById('rtps-office');
+  var statusEl = document.getElementById('rtps-status');
+  var draftEl = document.getElementById('rtps-draft');
+  var copyBtn = document.getElementById('rtps-copy');
+  var copyMsg = document.getElementById('rtps-copy-msg');
+  var rtiLink = document.getElementById('rtps-rti-link');
+  if (!svcEl || !dateEl || !statusEl || !draftEl) return;
+
+  function update() {
+    var parts = (svcEl.value || '30|Public Service').split('|');
+    var slaDays = parseInt(parts[0], 10) || 30;
+    var svcName = parts[1] || 'Public Service';
+    var office = (officeEl && officeEl.value.trim()) || '[Concerned Office / Block / Ward]';
+    var ref = (refEl && refEl.value.trim()) || '[Application / Acknowledgement Number]';
+    var dateVal = dateEl.value;
+
+    if (!dateVal) {
+      statusEl.textContent = 'Indicative SLA: ' + slaDays + ' days. Pick your application date to check elapsed/overdue days.';
+      draftEl.value = '';
+      return;
+    }
+    var appDate = new Date(dateVal + 'T00:00:00');
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var elapsed = Math.floor((today - appDate) / 86400000);
+    var overdue = elapsed - slaDays;
+
+    if (overdue > 0) {
+      statusEl.innerHTML = '<strong style="color:#b91c1c;">Overdue by ' + overdue + ' day(s)</strong> (' + elapsed + ' elapsed vs. ' + slaDays + '-day indicative SLA). You can file a First Appeal or RTI.';
+    } else if (elapsed >= 0) {
+      statusEl.innerHTML = '<strong style="color:#15803d;">Within indicative SLA</strong> — ' + elapsed + ' of ' + slaDays + ' day(s) elapsed (' + (slaDays - elapsed) + ' day(s) remaining).';
+    } else {
+      statusEl.textContent = 'Application date is in the future.';
+      draftEl.value = '';
+      return;
+    }
+
+    var text = 'To,\nThe Appellate Authority,\n' + office + '\n\n'
+      + 'Subject: First Appeal / Grievance regarding delayed delivery of ' + svcName + ' (Ref: ' + ref + ')\n\n'
+      + 'Respected Sir/Madam,\n'
+      + 'I submitted an application for ' + svcName + ' on ' + dateVal + ' (Ref/Ack: ' + ref + '). '
+      + 'As of today, ' + elapsed + ' day(s) have elapsed against the indicative statutory timeline of ' + slaDays + ' day(s)'
+      + (overdue > 0 ? ' (overdue by ' + overdue + ' day(s)).' : '.') + '\n\n'
+      + 'Please direct the Designated Officer to dispose of my application immediately, provide a written status update, and record the reason for delay.\n\n'
+      + 'Note: Verify exact notified timeline under the West Bengal Right to Public Services Act, 2013 before submitting.';
+    draftEl.value = text;
+
+    if (rtiLink) {
+      var u = new URLSearchParams({
+        dept: office,
+        topic: svcName + ' SLA delay',
+        days_overdue: overdue > 0 ? String(overdue) : '0',
+        case: ref
+      });
+      rtiLink.href = 'rti-letter.html?' + u.toString();
+    }
+  }
+
+  [svcEl, dateEl, refEl, officeEl].forEach(function (el) {
+    if (el) el.addEventListener('input', update);
+    if (el) el.addEventListener('change', update);
+  });
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      if (!draftEl.value) return;
+      navigator.clipboard.writeText(draftEl.value).then(function () {
+        if (copyMsg) copyMsg.textContent = 'Copied.';
+        setTimeout(function () { if (copyMsg) copyMsg.textContent = ''; }, 2500);
+      }).catch(function () {
+        draftEl.select();
+        if (copyMsg) copyMsg.textContent = 'Select & copy manually.';
+      });
+    });
+  }
+  update();
+})();

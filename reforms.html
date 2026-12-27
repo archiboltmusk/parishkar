@@ -268,6 +268,99 @@
       </details>
     </section>
   </div>
+  <section id="adoption-tracker" style="max-width:1100px;margin:2rem auto;padding:1.25rem;border:1px solid rgba(148,163,184,.3);border-radius:14px;background:rgba(148,163,184,.04);">
+    <h2 style="margin:0 0 .35rem;">India &amp; West Bengal Anti-Corruption Adoption Tracker</h2>
+    <p style="margin:0 0 .85rem;font-size:.88rem;opacity:.82;">Status of key statutory and judicial anti-corruption pillars with official source links. Filter by current status.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.85rem;" id="at-filters">
+      <button type="button" data-at="all" style="padding:.3rem .75rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-size:.78rem;font-weight:600;">All (7)</button>
+      <button type="button" data-at="enacted" style="padding:.3rem .75rem;border-radius:999px;border:1px solid rgba(148,163,184,.5);background:transparent;color:inherit;cursor:pointer;font-size:.78rem;">Enacted</button>
+      <button type="button" data-at="partial" style="padding:.3rem .75rem;border-radius:999px;border:1px solid rgba(148,163,184,.5);background:transparent;color:inherit;cursor:pointer;font-size:.78rem;">Partial / Pending</button>
+      <button type="button" data-at="struck" style="padding:.3rem .75rem;border-radius:999px;border:1px solid rgba(148,163,184,.5);background:transparent;color:inherit;cursor:pointer;font-size:.78rem;">Struck Down</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:.84rem;">
+        <thead>
+          <tr style="text-align:left;border-bottom:1px solid rgba(148,163,184,.35);">
+            <th style="padding:.5rem .6rem;">Pillar</th>
+            <th style="padding:.5rem .6rem;">Scope</th>
+            <th style="padding:.5rem .6rem;">Status</th>
+            <th style="padding:.5rem .6rem;">Key Gap / Note</th>
+            <th style="padding:.5rem .6rem;">Source</th>
+          </tr>
+        </thead>
+        <tbody id="at-tbody">
+          <tr data-at-st="enacted" style="border-bottom:1px solid rgba(148,163,184,.2);">
+            <td style="padding:.5rem .6rem;"><strong>Right to Information Act, 2005</strong></td>
+            <td style="padding:.5rem .6rem;">India / WB</td>
+            <td style="padding:.5rem .6rem;">Enacted</td>
+            <td style="padding:.5rem .6rem;">2nd ARC flagged record modernization &amp; Official Secrets Act repeal as pending.</td>
+            <td style="padding:.5rem .6rem;"><a href="https://rti.gov.in/" target="_blank" rel="noopener">rti.gov.in ↗</a></td>
+          </tr>
+          <tr data-at-st="enacted" style="border-bottom:1px solid rgba(148,163,184,.2);">
+            <td style="padding:.5rem .6rem;"><strong>WB Right to Public Services Act, 2013</strong></td>
+            <td style="padding:.5rem .6rem;">West Bengal</td>
+            <td style="padding:.5rem .6rem;">Enacted</td>
+            <td style="padding:.5rem .6rem;">Time-bound delivery framework; verify current notified SLAs per department.</td>
+            <td style="padding:.5rem .6rem;"><a href="https://edistrict.wb.gov.in/" target="_blank" rel="noopener">e-District WB ↗</a></td>
+          </tr>
+          <tr data-at-st="struck" style="border-bottom:1px solid rgba(148,163,184,.2);">
+            <td style="padding:.5rem .6rem;"><strong>Electoral Bonds Scheme (2018)</strong></td>
+            <td style="padding:.5rem .6rem;">India</td>
+            <td style="padding:.5rem .6rem;">Struck Down</td>
+            <td style="padding:.5rem .6rem;">Held unconstitutional in <em>ADR v. UOI</em> (2024 INSC 113) under Arts. 19(1)(a) &amp; 14.</td>
+            <td style="padding:.5rem .6rem;"><a href="https://www.eci.gov.in/disclosure-of-electoral-bonds" target="_blank" rel="noopener">ECI Portal ↗</a></td>
+          </tr>
+          <tr data-at-st="partial" style="border-bottom:1px solid rgba(148,163,184,.2);">
+            <td style="padding:.5rem .6rem;"><strong><em>Prakash Singh</em> Police Directives (2006)</strong></td>
+            <td style="padding:.5rem .6rem;">India / States</td>
+            <td style="padding:.5rem .6rem;">Partial / Pending</td>
+            <td style="padding:.5rem .6rem;">Separation of investigation &amp; independent Police Complaints Authorities vary by state.</td>
+            <td style="padding:.5rem .6rem;"><a href="https://indiankanoon.org/doc/1090328/" target="_blank" rel="noopener">Judgment ↗</a></td>
+          </tr>
+          <tr data-at-st="enacted" style="border-bottom:1px solid rgba(148,163,184,.2);">
+            <td style="padding:.5rem .6rem;"><strong>Lokpal &amp; Lokayuktas Act, 2013</strong></td>
+            <td style="padding:.5rem .6rem;">India / States</td>
+            <td style="padding:.5rem .6rem;">Enacted</td>
+            <td style="padding:.5rem .6rem;">CVC lacks independent investigative arm and depends on CVOs/CBI.</td>
+            <td style="padding:.5rem .6rem;"><a href="https://www.lokpal.gov.in/" target="_blank" rel="noopener">lokpal.gov.in ↗</a></td>
+          </tr>
+          <tr data-at-st="partial" style="border-bottom:1px solid rgba(148,163,184,.2);">
+            <td style="padding:.5rem .6rem;"><strong>Whistle Blowers Protection Act, 2014</strong></td>
+            <td style="padding:.5rem .6rem;">India</td>
+            <td style="padding:.5rem .6rem;">Partial / Pending</td>
+            <td style="padding:.5rem .6rem;">Enacted by Parliament; operational rules/amendments remain debated.</td>
+            <td style="padding:.5rem .6rem;"><a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener">India Code ↗</a></td>
+          </tr>
+          <tr data-at-st="partial">
+            <td style="padding:.5rem .6rem;"><strong>2nd ARC: Ethics in Governance (Report 4)</strong></td>
+            <td style="padding:.5rem .6rem;">India / States</td>
+            <td style="padding:.5rem .6rem;">Partial / Pending</td>
+            <td style="padding:.5rem .6rem;">Code of ethics, conflict-of-interest rules &amp; fast-track corruption trials only partly adopted.</td>
+            <td style="padding:.5rem .6rem;"><a href="https://darpg.gov.in/" target="_blank" rel="noopener">DARPG ↗</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <script>
+      (function(){
+        var bar = document.getElementById('at-filters');
+        var rows = Array.prototype.slice.call(document.querySelectorAll('#at-tbody tr'));
+        if (!bar) return;
+        bar.addEventListener('click', function(e){
+          var btn = e.target.closest('[data-at]');
+          if (!btn) return;
+          var st = btn.getAttribute('data-at');
+          bar.querySelectorAll('[data-at]').forEach(function(b){
+            b.style.fontWeight = (b === btn) ? '700' : '400';
+            b.style.borderColor = (b === btn) ? 'currentColor' : 'rgba(148,163,184,.5)';
+          });
+          rows.forEach(function(r){
+            r.style.display = (st === 'all' || r.getAttribute('data-at-st') === st) ? '' : 'none';
+          });
+        });
+      })();
+    </script>
+  </section>
 </main>
 
 <footer>

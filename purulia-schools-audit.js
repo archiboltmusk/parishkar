@@ -194,6 +194,36 @@
     document.getElementById('saFlagFilter').addEventListener('change', renderSchools);
     document.getElementById('saExportBtn').addEventListener('click', exportCsv);
 
+    // Social Audit Packet wiring
+    const pktSel = document.getElementById('saPacketBlock');
+    const pktStats = document.getElementById('saPacketStats');
+    const pktMeeting = document.getElementById('saPacketMeeting');
+    const pktPrint = document.getElementById('saPacketPrint');
+    if (pktSel && pktStats) {
+      const blocks = [...new Set((schools || []).map((s) => s.block).filter(Boolean))].sort();
+      pktSel.innerHTML = '<option value="">All Purulia Blocks (' + (schools || []).length + ' schools)</option>' +
+        blocks.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
+      const updatePacket = () => {
+        const b = pktSel.value;
+        const rows = b ? schools.filter((s) => s.block === b) : schools;
+        const badU = rows.filter((s) => s.flags && s.flags.includes('bad_udise')).length;
+        const dup = rows.filter((s) => s.flags && s.flags.includes('dup_name')).length;
+        const clean = rows.length - rows.filter((s) => s.flags && s.flags.length).length;
+        const pct = rows.length ? Math.round((clean / rows.length) * 100) : 0;
+        const mtg = pktMeeting && pktMeeting.value.trim() ? ` · Meeting: ${esc(pktMeeting.value.trim())}` : '';
+        pktStats.innerHTML = `<strong>${esc(b || 'All Purulia Blocks')}</strong>${mtg} — <strong>${rows.length}</strong> schools, <strong>${badU}</strong> non-11-digit UDISE, <strong>${dup}</strong> duplicate name+village rows (<strong>${pct}%</strong> clean).`;
+      };
+      pktSel.addEventListener('change', updatePacket);
+      if (pktMeeting) pktMeeting.addEventListener('input', updatePacket);
+      if (pktPrint) {
+        pktPrint.addEventListener('click', () => {
+          updatePacket();
+          window.print();
+        });
+      }
+      updatePacket();
+    }
+
     renderSchools();
   }
 

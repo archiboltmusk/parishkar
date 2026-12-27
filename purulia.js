@@ -265,7 +265,13 @@
       if (clusterEl) {
         clusterEl.innerHTML = clusters.slice(0, 5).map((c) => {
           const sub = c.subtotal_inr >= 1e7 ? `₹${(c.subtotal_inr / 1e7).toFixed(2)} Cr` : `₹${(c.subtotal_inr / 1e5).toFixed(1)} L`;
-          return `<span class="prl-pill">₹${fmtNum(c.amount_inr)} × ${c.count} (${sub})</span>`;
+          const rtiParams = new URLSearchParams({
+            dept: 'District Planning Section / MPLADS Purulia',
+            place: 'Purulia',
+            topic: `MPLADS exact-amount cluster: ₹${fmtNum(c.amount_inr)} × ${c.count} works (${sub})`,
+            open_count: String(c.count),
+          });
+          return `<span class="prl-pill">₹${fmtNum(c.amount_inr)} × ${c.count} (${sub}) <a href="rti-letter.html?${rtiParams.toString()}" style="margin-left:.3rem;text-decoration:underline;font-weight:600;" title="Pre-fill an RTI asking for work orders, measurement books & completion photos">Draft RTI ↗</a></span>`;
         }).join('');
       }
       const datesEl = document.getElementById('mpladsDates');
@@ -276,10 +282,21 @@
         ).join('');
         datesEl.querySelectorAll('[data-mdate]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            document.getElementById('mpladsSearch').value = btn.getAttribute('data-mdate') || '';
+            const dVal = btn.getAttribute('data-mdate') || '';
+            document.getElementById('mpladsSearch').value = dVal;
             renderMplads();
           });
         });
+        const topD = topDates[0];
+        if (topD && !datesEl.querySelector('[data-mdate-rti]')) {
+          const dParams = new URLSearchParams({
+            dept: 'District Planning Section / MPLADS Purulia',
+            place: 'Purulia',
+            topic: `MPLADS date burst: ${topD.count} works recommended on ${topD.date}`,
+            open_count: String(topD.count),
+          });
+          datesEl.insertAdjacentHTML('beforeend', `<a data-mdate-rti="1" href="rti-letter.html?${dParams.toString()}" class="prl-pill ok" style="text-decoration:none;font-size:.72rem;">Draft RTI for ${esc(topD.date)} burst ↗</a>`);
+        }
       }
       const q = (document.getElementById('mpladsSearch').value || '').trim().toLowerCase();
       const band = document.getElementById('mpladsBand').value;

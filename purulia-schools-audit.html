@@ -128,6 +128,31 @@
     </div>
   </section>
 
+  <section class="sa-card" id="sa-packet-card">
+    <h2>Printable Gram Sabha / Block Social Audit Packet</h2>
+    <p class="sa-meta">One-page printable summary combining the selected block's school hygiene flags, Purulia MPLADS cross-check link, field notes, and physical sign-off lines for local meetings.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0;">
+      <label style="font-size:.82rem;">Block:
+        <select id="saPacketBlock" style="padding:.38rem .6rem;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;margin-left:.3rem;">
+          <option value="">All Purulia Blocks</option>
+        </select>
+      </label>
+      <input type="text" id="saPacketMeeting" placeholder="Village / Gram Sabha / Ward Name" style="padding:.4rem .6rem;border-radius:8px;border:1px solid #cbd5e1;min-width:220px;font-size:.82rem;">
+      <button type="button" id="saPacketPrint" style="padding:.42rem .85rem;border-radius:8px;border:1px solid #0f172a;background:#0f172a;color:#fff;cursor:pointer;font-size:.82rem;font-weight:600;">Print Social Audit Packet</button>
+    </div>
+    <div id="saPacketPreview" style="padding:.85rem 1rem;border:1px dashed #94a3b8;border-radius:10px;background:rgba(148,163,184,.06);font-size:.84rem;">
+      <strong>Social Audit Sheet — Purulia District</strong><br>
+      <span id="saPacketStats">Select a block above or click any block row to populate hygiene counts.</span>
+      <div style="margin-top:.55rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem;font-size:.78rem;">
+        <div>Observer signature: ___________________</div>
+        <div>Gram Sabha / Ward rep: ___________________</div>
+        <div>Headmaster / Officer: ___________________</div>
+        <div>Date &amp; Place: ___________________</div>
+      </div>
+      <div style="margin-top:.5rem;font-size:.76rem;opacity:.85;">Cross-check: <a href="purulia.html">Purulia Hub (MPLADS ₹7.13 Cr / 107 works) ↗</a> · <a href="rti-letter.html">Draft RTI ↗</a></div>
+    </div>
+  </section>
+
   <footer class="sa-footer">
     <a href="schools.html">Schools</a>
     <a href="purulia.html">Purulia Hub</a>
