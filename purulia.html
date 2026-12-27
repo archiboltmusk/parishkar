@@ -61,6 +61,8 @@
     <a class="prl-btn is-sec" href="purulia-schools-audit.html">School Audit (4,049)</a>
     <a class="prl-btn is-sec" href="ward-scorecard.html">Ward Scorecard</a>
     <button class="prl-btn is-sec" id="exportBlocksCsv" type="button">Export Blocks CSV</button>
+    <button class="prl-btn is-sec" id="exportWardsCsv" type="button">Export Wards CSV</button>
+    <button class="prl-btn is-sec" id="exportMpladsCsv" type="button">Export MPLADS CSV</button>
   </div>
 
   <section class="prl-kpis" id="prlKpis" aria-label="Purulia summary metrics">
@@ -71,6 +73,7 @@
     <div class="prl-kpi"><strong id="kpiJjm">—</strong><span>JJM Tap Coverage</span></div>
     <div class="prl-kpi"><strong id="kpiPop">—</strong><span>Census 2011 Pop</span></div>
   </section>
+  <div id="prlGapStrip" class="prl-meta" style="display:flex;flex-wrap:wrap;gap:.45rem;margin:-.4rem 0 1rem;" aria-label="Verified data gaps and accountability checks"></div>
 
   <div class="prl-tabs" role="tablist" aria-label="Purulia data views">
     <button class="prl-tab is-active" data-tab="blocks" role="tab" aria-selected="true" type="button">20 Blocks &amp; 170 GPs</button>
@@ -144,10 +147,13 @@
   <section class="prl-panel" id="panel-mplads" role="tabpanel">
     <h2>Purulia MPLADS Recommended Works</h2>
     <p class="prl-meta" id="mpladsMeta">Loading MPLADS works…</p>
+    <div class="prl-kpis" id="mpladsSummary" style="margin:.7rem 0 .85rem;"></div>
+    <div id="mpladsClusters" style="display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .85rem;"></div>
     <div class="prl-ctl">
       <input type="search" id="mpladsSearch" placeholder="Search work description or date…" aria-label="Search MPLADS works">
       <select id="mpladsBand" aria-label="Filter by amount threshold band">
         <option value="">All works</option>
+        <option value="repeat">Repeated exact amounts (≥ 2 works)</option>
         <option value="5l">₹4.2L–5.0L band</option>
         <option value="10l">₹8.8L–10.0L band</option>
       </select>

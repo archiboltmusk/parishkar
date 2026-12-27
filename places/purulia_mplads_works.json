@@ -12,7 +12,13 @@
     "total_amount_inr": 71300562.0,
     "total_amount_crore": 7.13,
     "near_5l_band": 3,
-    "near_10l_band": 4
+    "near_10l_band": 4,
+    "allocated_limit_inr": 147000000.0,
+    "allocated_limit_crore": 14.7,
+    "recommended_pct_of_limit": 48.5,
+    "unrecommended_balance_inr": 75699438.0,
+    "unrecommended_balance_crore": 7.57,
+    "cluster_works_ge_2": 95
   },
   "by_work_type": [
     {
@@ -1322,6 +1328,101 @@
       "description": "TIN SHED",
       "recommended_date": "26-Jun-2025",
       "amount_inr": 100000.0
+    }
+  ],
+  "allocation_source_file": "Allocated Limit for Honble MPs.xlsx",
+  "identical_amount_clusters": [
+    {
+      "amount_inr": 377801.0,
+      "count": 45,
+      "subtotal_inr": 17001045.0,
+      "sample_work": "solar light"
+    },
+    {
+      "amount_inr": 368266.0,
+      "count": 14,
+      "subtotal_inr": 5155724.0,
+      "sample_work": "SOLAR LIGHT"
+    },
+    {
+      "amount_inr": 799369.0,
+      "count": 12,
+      "subtotal_inr": 9592428.0,
+      "sample_work": "SOLAR PUMP"
+    },
+    {
+      "amount_inr": 700000.0,
+      "count": 6,
+      "subtotal_inr": 4200000.0,
+      "sample_work": "CERMATION FURNACE AT BURRING GHAT AND REST ROOM"
+    },
+    {
+      "amount_inr": 1000000.0,
+      "count": 4,
+      "subtotal_inr": 4000000.0,
+      "sample_work": "COMMUNITY HALL"
+    },
+    {
+      "amount_inr": 2000000.0,
+      "count": 3,
+      "subtotal_inr": 6000000.0,
+      "sample_work": "COMMUNITY HALL WITH BATHROOM AND ELECTRIC WIRING"
+    },
+    {
+      "amount_inr": 1200000.0,
+      "count": 3,
+      "subtotal_inr": 3600000.0,
+      "sample_work": "COMMUNITY HALL"
+    },
+    {
+      "amount_inr": 2500000.0,
+      "count": 2,
+      "subtotal_inr": 5000000.0,
+      "sample_work": "Community Hall"
+    },
+    {
+      "amount_inr": 801000.0,
+      "count": 2,
+      "subtotal_inr": 1602000.0,
+      "sample_work": "SOLAR WATER TREATMENT PLANT AND DRINKING WATER"
+    },
+    {
+      "amount_inr": 500000.0,
+      "count": 2,
+      "subtotal_inr": 1000000.0,
+      "sample_work": "CYCLE SHED"
+    },
+    {
+      "amount_inr": 378000.0,
+      "count": 2,
+      "subtotal_inr": 756000.0,
+      "sample_work": "solar light"
+    }
+  ],
+  "top_recommendation_dates": [
+    {
+      "date": "10-Jul-2026",
+      "count": 37
+    },
+    {
+      "date": "20-Feb-2026",
+      "count": 20
+    },
+    {
+      "date": "22-Dec-2025",
+      "count": 14
+    },
+    {
+      "date": "26-Jun-2025",
+      "count": 11
+    },
+    {
+      "date": "23-Dec-2025",
+      "count": 11
+    },
+    {
+      "date": "20-Aug-2026",
+      "count": 8
     }
   ]
 }

@@ -45,12 +45,26 @@
     const t = state.blocksDoc && state.blocksDoc.totals ? state.blocksDoc.totals : {};
     const c = state.blocksDoc && state.blocksDoc.census2011 ? state.blocksDoc.census2011 : {};
     const jjm = state.utilDoc && state.utilDoc.jjm_district_baseline ? state.utilDoc.jjm_district_baseline : {};
+    const mt = state.mpladsDoc && state.mpladsDoc.totals ? state.mpladsDoc.totals : {};
     document.getElementById('kpiBlocks').textContent = t.blocks != null ? t.blocks : '—';
     document.getElementById('kpiSubdivs').textContent = t.subdivisions != null ? t.subdivisions : '—';
     document.getElementById('kpiGps').textContent = t.gram_panchayats != null ? t.gram_panchayats : '—';
     document.getElementById('kpiWards').textContent = state.wardsDoc && state.wardsDoc.total_wards ? state.wardsDoc.total_wards : '—';
     document.getElementById('kpiJjm').textContent = jjm.pct != null ? `${jjm.pct}%` : '—';
     document.getElementById('kpiPop').textContent = c.population != null ? fmtNum(c.population) : '—';
+
+    const missingEmail = state.blocks.filter((b) => !(b.bdo && b.bdo.email)).length;
+    const missingWardCounc = ((state.wardsDoc && state.wardsDoc.wards) || []).filter((w) => !w.councillor).length;
+    const strip = document.getElementById('prlGapStrip');
+    if (strip) {
+      strip.innerHTML = [
+        `<span class="prl-pill">${missingEmail}/${state.blocks.length} BDOs missing email</span>`,
+        `<span class="prl-pill">${missingWardCounc} ward councillors pending</span>`,
+        jjm.rank_wb ? `<span class="prl-pill">JJM WB rank ${jjm.rank_wb}/${jjm.of_wb || 22}</span>` : '',
+        mt.recommended_pct_of_limit != null ? `<span class="prl-pill ok">MPLADS ${mt.recommended_pct_of_limit}% of ₹${mt.allocated_limit_crore} Cr limit</span>` : '',
+        mt.cluster_works_ge_2 ? `<span class="prl-pill">${mt.cluster_works_ge_2}/${mt.works} works in exact-amount clusters</span>` : '',
+      ].filter(Boolean).join('');
+    }
   }
 
   function renderBlocks() {
@@ -158,28 +172,70 @@
     }).join('');
   }
 
-  function exportCsv() {
-    const header = ['Block', 'Subdivision', 'BDO Name', 'BDO Phone', 'BDO Email', 'GP Count', 'Gram Panchayats'];
+  function downloadCsv(filename, header, rowArr) {
     const csvEsc = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
-    const rows = state.blocks.map((b) => [
-      b.name,
-      b.subdivision || '',
-      (b.bdo && b.bdo.name) || '',
-      (b.bdo && b.bdo.phone) || '',
-      (b.bdo && b.bdo.email) || '',
-      b.gp_count != null ? b.gp_count : 0,
-      (b.gram_panchayats || []).join('; '),
-    ].map(csvEsc).join(','));
+    const rows = rowArr.map((r) => r.map(csvEsc).join(','));
     const csv = [header.map(csvEsc).join(','), ...rows].join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'purulia-blocks-170-gps.csv';
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
+  }
+
+  function exportCsv() {
+    downloadCsv(
+      'purulia-blocks-170-gps.csv',
+      ['Block', 'Subdivision', 'BDO Name', 'BDO Phone', 'BDO Email', 'GP Count', 'Gram Panchayats'],
+      state.blocks.map((b) => [
+        b.name,
+        b.subdivision || '',
+        (b.bdo && b.bdo.name) || '',
+        (b.bdo && b.bdo.phone) || '',
+        (b.bdo && b.bdo.email) || '',
+        b.gp_count != null ? b.gp_count : 0,
+        (b.gram_panchayats || []).join('; '),
+      ])
+    );
+  }
+
+  function exportWardsCsv() {
+    const wards = (state.wardsDoc && state.wardsDoc.wards) || [];
+    downloadCsv(
+      'purulia-23-wards.csv',
+      ['Ward', 'Area Sq Km', 'Census 2011 Pop', 'Male', 'Female', 'Centroid Lat', 'Centroid Lng', 'Councillor', 'Phone'],
+      wards.map((w) => [
+        w.ward,
+        w.area_sq_km != null ? w.area_sq_km : '',
+        w.census2011_pop != null ? w.census2011_pop : '',
+        w.census2011_male != null ? w.census2011_male : '',
+        w.census2011_female != null ? w.census2011_female : '',
+        w.centroid_lat != null ? w.centroid_lat : '',
+        w.centroid_lng != null ? w.centroid_lng : '',
+        w.councillor || '',
+        w.phone || '',
+      ])
+    );
+  }
+
+  function exportMpladsCsv() {
+    const works = (state.mpladsDoc && state.mpladsDoc.works) || [];
+    downloadCsv(
+      'purulia-mplads-works.csv',
+      ['Sr', 'Category', 'Work Type', 'Description', 'Recommended Date', 'Amount INR'],
+      works.map((w) => [
+        w.sr,
+        w.category || '',
+        w.work || '',
+        w.description || '',
+        w.recommended_date || '',
+        w.amount_inr != null ? w.amount_inr : '',
+      ])
+    );
   }
 
   async function init() {
@@ -187,9 +243,29 @@
     function renderMplads() {
       const doc = state.mpladsDoc;
       if (!doc) return;
+      const t = doc.totals || {};
+      const summaryEl = document.getElementById('mpladsSummary');
+      if (summaryEl && t.allocated_limit_crore != null) {
+        summaryEl.innerHTML = [
+          `<div class="prl-kpi"><strong>₹${esc(t.allocated_limit_crore)} Cr</strong><span>Allocated Limit</span></div>`,
+          `<div class="prl-kpi"><strong>₹${esc(t.total_amount_crore)} Cr</strong><span>Recommended (${esc(t.recommended_pct_of_limit)}%)</span></div>`,
+          `<div class="prl-kpi"><strong>₹${esc(t.unrecommended_balance_crore)} Cr</strong><span>Unrecommended Balance</span></div>`,
+          `<div class="prl-kpi"><strong>${esc(t.cluster_works_ge_2 || 0)}</strong><span>Works in Exact Clusters</span></div>`,
+        ].join('');
+      }
+      const clusters = doc.identical_amount_clusters || [];
+      const repeatSet = new Set(clusters.map((c) => Number(c.amount_inr)));
+      const clusterEl = document.getElementById('mpladsClusters');
+      if (clusterEl) {
+        clusterEl.innerHTML = clusters.slice(0, 5).map((c) => {
+          const sub = c.subtotal_inr >= 1e7 ? `₹${(c.subtotal_inr / 1e7).toFixed(2)} Cr` : `₹${(c.subtotal_inr / 1e5).toFixed(1)} L`;
+          return `<span class="prl-pill">₹${fmtNum(c.amount_inr)} × ${c.count} (${sub})</span>`;
+        }).join('');
+      }
       const q = (document.getElementById('mpladsSearch').value || '').trim().toLowerCase();
       const band = document.getElementById('mpladsBand').value;
       const items = (doc.works || []).filter((w) => {
+        if (band === 'repeat' && !repeatSet.has(Number(w.amount_inr))) return false;
         if (band === '5l' && !(w.amount_inr >= 420000 && w.amount_inr <= 500000)) return false;
         if (band === '10l' && !(w.amount_inr >= 880000 && w.amount_inr <= 1000000)) return false;
         if (q) {
@@ -199,15 +275,17 @@
         return true;
       });
       const sum = items.reduce((acc, w) => acc + (Number(w.amount_inr) || 0), 0);
-      const t = doc.totals || {};
-      document.getElementById('mpladsMeta').textContent = `${items.length} of ${t.works || 0} works · ₹${(sum / 1e7).toFixed(2)} Cr shown (Total: ₹${t.total_amount_crore || 0} Cr) · MP: ${doc.mp || '—'} · Near ₹5L: ${t.near_5l_band || 0}, Near ₹10L: ${t.near_10l_band || 0}`;
-      document.getElementById('mpladsTbody').innerHTML = items.map((w) => `<tr>
-        <td>${esc(w.sr)}</td>
-        <td><strong>${esc(w.description || w.work || '—')}</strong><div class="prl-gps">${esc(w.work || '')}</div></td>
-        <td>${esc(w.category || '—')}</td>
-        <td>${esc(w.recommended_date || '—')}</td>
-        <td>₹${fmtNum(w.amount_inr)}</td>
-      </tr>`).join('');
+      document.getElementById('mpladsMeta').textContent = `${items.length} of ${t.works || 0} works · ₹${(sum / 1e7).toFixed(2)} Cr shown · MP: ${doc.mp || '—'} · Near ₹5L: ${t.near_5l_band || 0}, Near ₹10L: ${t.near_10l_band || 0}`;
+      document.getElementById('mpladsTbody').innerHTML = items.map((w) => {
+        const badge = repeatSet.has(Number(w.amount_inr)) ? ' <span class="prl-pill" style="font-size:.66rem;">Cluster</span>' : '';
+        return `<tr>
+          <td>${esc(w.sr)}</td>
+          <td><strong>${esc(w.description || w.work || '—')}</strong>${badge}<div class="prl-gps">${esc(w.work || '')}</div></td>
+          <td>${esc(w.category || '—')}</td>
+          <td>${esc(w.recommended_date || '—')}</td>
+          <td>₹${fmtNum(w.amount_inr)}</td>
+        </tr>`;
+      }).join('');
     }
 
     const [bRes, wRes, fRes, uRes, mRes] = await Promise.all([
@@ -249,6 +327,8 @@
     document.getElementById('mpladsSearch').addEventListener('input', renderMplads);
     document.getElementById('mpladsBand').addEventListener('change', renderMplads);
     document.getElementById('exportBlocksCsv').addEventListener('click', exportCsv);
+    document.getElementById('exportWardsCsv').addEventListener('click', exportWardsCsv);
+    document.getElementById('exportMpladsCsv').addEventListener('click', exportMpladsCsv);
 
     renderKpis();
     renderBlocks();
