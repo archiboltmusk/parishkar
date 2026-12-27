@@ -511,7 +511,7 @@ async function init(){
   await Promise.all([loadReports(), loadWards(), loadWardGeo(), loadCommunities()]);
   renderAll();
   renderTrust();
-  mapReady.then(() => { addWardLayers(); updateMap(); });
+  mapReady.then(() => { addWardLayers(); updateMap(); if (window.initPuruliaDataLayer) window.initPuruliaDataLayer(mainMap); });
   // Block outlines for village reports; not needed for the first paint.
   Promise.all([mapReady, loadBlockGeo()]).then(addBlockLayers);
   Promise.all([mapReady, loadLocalGeo()]).then(addLocalLayers);
