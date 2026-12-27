@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-28",
+  "source": "data/ward-contractors.json",
+  "methodology": "Herfindahl-Hirschman Index (HHI, 0-10000) computed from each vendor's share (%) of total awarded tender value (or contract count when values are absent) per area. Bands: <1500 low, 1500-2499 moderate, >=2500 high. Neutral statistical check only.",
+  "totals": {
+    "areas_analyzed": 0,
+    "unique_vendors": 0,
+    "contracts": 0,
+    "high_concentration_areas": 0
+  },
+  "areas": []
+}

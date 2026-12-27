@@ -1,0 +1,47 @@
+name: Tender Red-Flag Screen (Weekly)
+
+on:
+  schedule:
+    - cron: "42 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Screen available tender JSON batches
+        run: |
+          INPUT=""
+          for candidate in data/tenders-latest.json data/tenders.json places/in/tenders.json; do
+            if [ -f "$candidate" ]; then
+              INPUT="$candidate"
+              break
+            fi
+          done
+          if [ -z "$INPUT" ]; then
+            echo "No tender batch JSON present yet; skipping screening run."
+            exit 0
+          fi
+          echo "Screening $INPUT"
+          python3 tools/screen_tenders.py "$INPUT" > data/tender-red-flags.json
+      - name: Commit screening report if changed
+        run: |
+          if [ ! -f data/tender-red-flags.json ]; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tender-red-flags.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(tenders): weekly tender red-flag screen"
+            git push
+          else
+            echo "No changes to commit."
+          fi

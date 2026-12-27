@@ -1,0 +1,35 @@
+name: Sync Public Anomalies (Weekly)
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Sync affidavit asset-jump flags into data/public-anomalies.json
+        run: python3 tools/sync-public-anomalies.py
+      - name: Refresh vendor concentration and feed integrity checks
+        run: |
+          python3 tools/build-vendor-concentration.py
+          python3 tools/watch-portal-removals.py
+      - name: Commit updated files if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/public-anomalies.json data/vendor-concentration.json data/feed-integrity.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): weekly public anomalies, vendor concentration & integrity sync"
+            git push
+          else
+            echo "No changes to commit."
+          fi

@@ -1,0 +1,92 @@
+name: Tenure Ledger Refresh (Weekly)
+
+on:
+  schedule:
+    - cron: "5 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Rebuild tenure ledger and diff short-tenure churn
+        run: |
+          python3 - << 'EOF'
+          import datetime as dt, json, subprocess, sys
+          from pathlib import Path
+
+          ledger = Path("places/in/tenure_ledger.json")
+          prev = {}
+          if ledger.exists():
+              try:
+                  old = json.loads(ledger.read_text(encoding="utf-8"))
+                  for d in old.get("desks", []):
+                      key = f"{d.get('state','')}|{d.get('districtSlug','')}|{d.get('role','')}"
+                      prev[key] = d.get("currentHolder") or ""
+              except Exception:
+                  pass
+
+          subprocess.run([sys.executable, "tools/build-tenure-ledger.py"], check=True)
+
+          changes = []
+          short_tenures = []
+          if ledger.exists():
+              new = json.loads(ledger.read_text(encoding="utf-8"))
+              today = dt.date.today()
+              for d in new.get("desks", []):
+                  key = f"{d.get('state','')}|{d.get('districtSlug','')}|{d.get('role','')}"
+                  holder = d.get("currentHolder") or ""
+                  if key in prev and prev[key] and holder and prev[key] != holder:
+                      changes.append({
+                          "desk": key,
+                          "previous_holder": prev[key],
+                          "current_holder": holder,
+                          "checked": d.get("checked"),
+                      })
+                  joined = d.get("joinedOn") or ""
+                  if joined:
+                      try:
+                          jd = dt.date.fromisoformat(joined[:10])
+                          months = round((today - jd).days / 30.44, 1)
+                          if 0 <= months < 9.0:
+                              short_tenures.append({
+                                  "desk": key,
+                                  "holder": holder,
+                                  "joined_on": joined[:10],
+                                  "months_in_post": months,
+                              })
+                      except ValueError:
+                          pass
+
+          summary = {
+              "schema_version": 1,
+              "checked_at": dt.date.today().isoformat(),
+              "threshold_months": 9,
+              "incumbent_changes_count": len(changes),
+              "incumbent_changes": changes,
+              "short_tenures_count": len(short_tenures),
+              "short_tenures": short_tenures,
+          }
+          Path("data/tenure-churn-diff.json").write_text(
+              json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+          )
+          print(f"Tenure churn diff: {len(changes)} change(s), {len(short_tenures)} desk(s) < 9 months.")
+          EOF
+      - name: Commit tenure updates if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add places/in/tenure_ledger.json data/tenure-churn-diff.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(cadre): weekly tenure ledger refresh and churn diff"
+            git push
+          else
+            echo "No changes to commit."
+          fi

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-27T21:05:14+00:00",
+  "shrink_threshold_pct": 20,
+  "alert_count": 0,
+  "alerts": [],
+  "feeds": {
+    "data/official-fees.json": {
+      "exists": true,
+      "bytes": 4541,
+      "sha256": "564eb04a29f3afe7a8995a63f2986cb8520f74022caedb6d1d42b6076f3dfc76",
+      "row_count": 4
+    },
+    "data/public-anomalies.json": {
+      "exists": true,
+      "bytes": 451489,
+      "sha256": "2fce5fdab58f80210f6621aaa7359d0b1445c4fbe61e94b458a5a25106a2e4f3",
+      "row_count": 511
+    },
+    "data/ward-contractors.json": {
+      "exists": true,
+      "bytes": 835,
+      "sha256": "b7c6796b5cdb9247ab528e4e9787530e1619b4ee79c5963014fc0255c196ab5f",
+      "row_count": 0
+    },
+    "data/vendor-concentration.json": {
+      "exists": true,
+      "bytes": 499,
+      "sha256": "d9de54b30eefabf7f43bf80c2ea45b73a4abba2928d51ee2c4dd77821c34b297",
+      "row_count": 0
+    },
+    "places/in/anomaly_audit.json": {
+      "exists": true,
+      "bytes": 1291816,
+      "sha256": "a996f662985d8044c18d0b290af22bde98883d868e3a869ea77f0d8bd48ed061",
+      "row_count": 4360
+    },
+    "places/in/tenure_ledger.json": {
+      "exists": true,
+      "bytes": 11094,
+      "sha256": "6344b4c840ccf1353516a8bdccbe9155504f8bbc3d17b3ae9eca2e0fedd5fa9f",
+      "row_count": 21
+    }
+  }
+}
