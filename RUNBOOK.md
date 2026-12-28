@@ -110,7 +110,7 @@ If you ever need to widen `kasa_public_reports` again: `create or replace view` 
 Parishkar takes reports from the whole district. The server places each report from its GPS point (`kasa_private.locate`): inside a Purulia municipality ward it's "town" with that ward; otherwise it's "rural" with its CD block; outside every block it's refused.
 
 - Boundary data lives in `kasa_private.areas`, generated from `purulia_blocks.geojson` (OpenStreetMap blocks) and `purulia_wards.geojson` by `tools/build-areas.py`. To update it, change the GeoJSON, run the script, and put the output in a new migration.
-- `purulia_wards.geojson` has 22 of the 23 wards. Near the town edge, the reporter's chosen ward decides (within `town_ward_margin_m`).
+- `purulia_wards.geojson` has all 23 wards (WBAMRUT GIS via BharatAtlas, CC0-1.0). Near the town edge, the reporter's chosen ward decides (within `town_ward_margin_m`).
 - Jhalda and Raghunathpur municipalities have no ward map yet, so their reports count under their block. Adding their ward outlines to the areas data would fix that.
 - Rural cleanups use `rural_verify_quorum`, `rural_min_distinct_networks` and `rural_claim_expiry_days`.
 - Village accountability shows roles (Pradhan, BDO, DM, CDPO, BMOH and others), not names. MLA and MP names are shown only for Purulia town.

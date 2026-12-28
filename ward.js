@@ -470,7 +470,7 @@
   const cmpBody = $('wd-cmp-body');
   if (cmpBtn && cmpModal && cmpA && cmpB && cmpBody){
     const fillCmp = () => {
-      const opts = Array.from({ length: 22 }, (_, i) => `<option value="${i + 1}">Ward ${i + 1}</option>`).join('');
+      const opts = Array.from({ length: 23 }, (_, i) => `<option value="${i + 1}">Ward ${i + 1}</option>`).join('');
       cmpA.innerHTML = opts;
       cmpB.innerHTML = opts;
       cmpA.value = String((area && area.kind === 'ward' && area.id) ? area.id : 1);

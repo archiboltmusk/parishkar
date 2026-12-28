@@ -121,9 +121,8 @@ only after "Add to Home Screen".
 
 ## 7. Ward boundaries
 
-`purulia_wards.geojson` is a traced map and has **no boundary for ward 23**
-(reports there ask the reporter to pick the ward). Get the current boundaries
-from Purulia Municipality or the West Bengal State Election Commission, then:
+`purulia_wards.geojson` includes all **23 wards** (WBAMRUT GIS via BharatAtlas, CC0-1.0).
+If you ever replace it with newer boundaries from Purulia Municipality or the West Bengal State Election Commission, first run:
 
 ```
 node tools/validate-wards.mjs official_wards.geojson
