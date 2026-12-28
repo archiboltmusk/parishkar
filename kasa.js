@@ -377,23 +377,36 @@ function setLang(lang){
 }
 
 function loadTheme(){
-  // theme-init.js sets data-theme before first paint; white unless dark was chosen
-  state.theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  // theme-init.js sets data-theme before first paint; white unless dark or marauder was chosen
+  const attr = document.documentElement.getAttribute('data-theme');
+  state.theme = (attr === 'dark' || attr === 'marauder') ? attr : 'light';
   const btn = document.getElementById('k-theme-toggle');
-  if (btn) btn.innerHTML = '<span aria-hidden="true">' + (state.theme === 'light' ? '🌙' : '☀️') + '</span>';
+  if (btn) {
+    const icon = state.theme === 'light' ? '🌙' : (state.theme === 'dark' ? '🗺️' : '☀️');
+    btn.innerHTML = '<span aria-hidden="true">' + icon + '</span>';
+    btn.title = state.theme === 'light' ? 'Switch to dark mode' : (state.theme === 'dark' ? "Switch to Marauder's Map theme" : 'Switch to light mode');
+    btn.setAttribute('aria-label', btn.title);
+  }
 }
 
 function setTheme(theme){
-  if (!['light', 'dark'].includes(theme)) return;
+  if (!['light', 'dark', 'marauder'].includes(theme)) return;
   state.theme = theme;
   document.documentElement.setAttribute('data-theme', theme);
-  try { localStorage.setItem('parishkar_theme', theme); } catch (e) {}
+  try {
+    localStorage.setItem('parishkar_theme', theme);
+    localStorage.setItem('kasa_theme', theme);
+  } catch (e) {}
   const btn = document.getElementById('k-theme-toggle');
-  if (btn) btn.textContent = theme === 'light' ? '🌙' : '☀️';
+  if (btn) {
+    btn.textContent = theme === 'light' ? '🌙' : (theme === 'dark' ? '🗺️' : '☀️');
+    btn.title = theme === 'light' ? 'Switch to dark mode' : (theme === 'dark' ? "Switch to Marauder's Map theme" : 'Switch to light mode');
+    btn.setAttribute('aria-label', btn.title);
+  }
 }
 
 function toggleTheme(){
-  const newTheme = (state.theme === 'light') ? 'dark' : 'light';
+  const newTheme = state.theme === 'light' ? 'dark' : (state.theme === 'dark' ? 'marauder' : 'light');
   setTheme(newTheme);
 }
 

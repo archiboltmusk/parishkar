@@ -2,14 +2,28 @@
   // Use Parishkar's own theme key & data-theme attribute (matches theme-init.js & kasa.css)
   const root = document.documentElement;
   if (!root.getAttribute("data-theme")) {
-    const saved = localStorage.getItem("theme") || localStorage.getItem("pk-theme") || "light";
-    root.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
+    const saved =
+      localStorage.getItem("parishkar_theme") ||
+      localStorage.getItem("kasa_theme") ||
+      localStorage.getItem("theme") ||
+      localStorage.getItem("pk-theme") ||
+      "light";
+    root.setAttribute("data-theme", (saved === "dark" || saved === "marauder") ? saved : "light");
+  }
+
+  function nextTheme(cur) {
+    if (cur === "light") return "dark";
+    if (cur === "dark") return "marauder";
+    return "light";
   }
 
   function syncThemeBtn(btn) {
-    const isDark = root.getAttribute("data-theme") === "dark";
-    btn.textContent = isDark ? "☀" : "☾";
-    btn.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+    const cur = root.getAttribute("data-theme");
+    const theme = (cur === "dark" || cur === "marauder") ? cur : "light";
+    btn.textContent = theme === "light" ? "☾" : (theme === "dark" ? "🗺" : "☀");
+    btn.title = theme === "light"
+      ? "Switch to dark mode"
+      : (theme === "dark" ? "Switch to Marauder's Map theme" : "Switch to light mode");
     btn.setAttribute("aria-label", btn.title);
   }
 
@@ -21,10 +35,15 @@
     btn.className = "pk-theme-btn no-print";
     syncThemeBtn(btn);
     btn.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      const cur = root.getAttribute("data-theme") || "light";
+      const next = nextTheme(cur);
       root.setAttribute("data-theme", next);
-      localStorage.setItem("theme", next);
-      localStorage.setItem("pk-theme", next);
+      try {
+        localStorage.setItem("parishkar_theme", next);
+        localStorage.setItem("kasa_theme", next);
+        localStorage.setItem("theme", next);
+        localStorage.setItem("pk-theme", next);
+      } catch (e) {}
       syncThemeBtn(btn);
     });
     actions.insertBefore(btn, actions.firstChild);

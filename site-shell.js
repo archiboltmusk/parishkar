@@ -280,10 +280,34 @@
   ];
 
   function currentTheme() {
-    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    var t = document.documentElement.getAttribute('data-theme');
+    return (t === 'dark' || t === 'marauder') ? t : 'light';
+  }
+
+  function themeIconSvg(theme) {
+    if (theme === 'dark') {
+      return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18 3 21V6l6-3 6 3 6-3v15l-6 3-6-3Z"/><path d="M9 3v15M15 6v15"/></svg>';
+    }
+    if (theme === 'marauder') {
+      return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    }
+    return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  }
+
+  function themeNextLabel(theme) {
+    if (theme === 'light') return 'Switch to dark mode';
+    if (theme === 'dark') return "Switch to Marauder's Map theme";
+    return 'Switch to light mode';
+  }
+
+  function nextTheme(theme) {
+    if (theme === 'light') return 'dark';
+    if (theme === 'dark') return 'marauder';
+    return 'light';
   }
 
   function applyTheme(next) {
+    if (next !== 'light' && next !== 'dark' && next !== 'marauder') next = 'light';
     document.documentElement.setAttribute('data-theme', next);
     try {
       localStorage.setItem('parishkar_theme', next);
@@ -291,9 +315,9 @@
     } catch (e) {}
     var btn = document.getElementById('psThemeBtn');
     if (btn) {
-      btn.innerHTML = next === 'dark' ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-      btn.setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-      btn.title = next === 'dark' ? 'Light mode' : 'Dark mode';
+      btn.innerHTML = themeIconSvg(next);
+      btn.setAttribute('aria-label', themeNextLabel(next));
+      btn.title = next === 'marauder' ? "Marauder's Map theme" : (next === 'dark' ? 'Dark mode' : 'Light mode');
     }
   }
 
@@ -367,7 +391,8 @@
       return '<a class="ps-link" href="' + item.href + '"' + active + ' data-ps-i18n="' + item.k + '">' + tr(item.k) + '</a>';
     }).join('');
 
-    var themeIcon = currentTheme() === 'dark' ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    var curTheme = currentTheme();
+    var themeIcon = themeIconSvg(curTheme);
     nav.innerHTML =
       '<a class="ps-brand" href="kasa.html" aria-label="Parishkar Map">' +
         '<span class="ps-brand-dot" aria-hidden="true"></span>' +
@@ -375,7 +400,7 @@
       '</a>' +
       '<div class="ps-links">' + linksHtml + '</div>' +
       '<div class="ps-actions" id="psActions">' +
-        '<button type="button" class="ps-icon-btn" id="psThemeBtn" aria-label="Toggle color theme" title="Toggle theme">' + themeIcon + '</button>' +
+        '<button type="button" class="ps-icon-btn" id="psThemeBtn" aria-label="' + themeNextLabel(curTheme) + '" title="' + (curTheme === 'marauder' ? "Marauder's Map theme" : (curTheme === 'dark' ? 'Dark mode' : 'Light mode')) + '">' + themeIcon + '</button>' +
         '<a class="ps-cta" href="kasa.html#report" data-ps-i18n="cta_report">' + tr('cta_report') + '</a>' +
         '<button type="button" class="ps-icon-btn" id="psMoreBtn" aria-label="Open menu" aria-expanded="false" aria-controls="psDrawer">☰ <span data-ps-i18n="btn_more">' + tr('btn_more') + '</span></button>' +
       '</div>';
@@ -558,7 +583,7 @@
     }
 
     document.getElementById('psThemeBtn').addEventListener('click', function () {
-      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+      applyTheme(nextTheme(currentTheme()));
     });
     document.getElementById('psMoreBtn').addEventListener('click', function () {
       setDrawer(!drawer.classList.contains('is-open'));

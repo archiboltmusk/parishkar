@@ -84,6 +84,56 @@
   --pk-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
 }
 
+[data-theme="marauder"] {
+  --bg-canvas: #F4E9D2;
+  --bg-surface: #FBF4E4;
+  --text-primary: #2B1B12;
+  --text-secondary: #5C4332;
+  --accent-primary: #7F1D1D;
+  --status-ok: #1B5E3A;
+  --status-warn: #9A6300;
+  --status-danger: #7F1D1D;
+
+  --pk-accent: #7F1D1D;
+  --pk-accent-strong: #641515;
+  --pk-accent-soft: rgba(127, 29, 29, 0.12);
+  --pk-cta-bg: #7F1D1D;
+  --pk-cta-solid: #7F1D1D;
+
+  --pk-focus-ring: #C89B3C;
+  --pk-focus-ink: #2B1B12;
+
+  --pk-ok: #1B5E3A;
+  --pk-warn: #9A6300;
+  --pk-bad: #7F1D1D;
+
+  --pk-bg: rgba(244, 233, 210, 0.94);
+  --pk-bg-strong: rgba(251, 244, 228, 0.97);
+  --pk-surface: #FBF4E4;
+  --pk-surface-alt: #EFE2C6;
+  --pk-border: rgba(92, 67, 50, 0.24);
+  --pk-text: #2B1B12;
+  --pk-text-muted: #5C4332;
+
+  --pk-blur: blur(10px) sepia(0.18);
+  --pk-highlight: inset 0 1px 0 rgba(255, 250, 235, 0.65);
+  --pk-shadow: 0 6px 20px rgba(43, 27, 18, 0.14), 0 1px 3px rgba(43, 27, 18, 0.10);
+  --pk-shadow-sm: 0 1px 3px rgba(43, 27, 18, 0.12);
+
+  --pk-font-sans: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, 'Noto Serif Bengali', 'Noto Sans Devanagari', 'Noto Sans Ol Chiki', serif;
+  --serif: var(--pk-font-sans);
+}
+
+[data-theme="marauder"] body {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(200, 155, 60, 0.11) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 82%, rgba(127, 29, 29, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(251, 244, 228, 0.45) 0%, transparent 72%);
+  color: var(--text-primary);
+  font-family: var(--pk-font-sans);
+}
+
 /* Indic Script Typography & Numeric Alignment (Bengali / Devanagari / Ol Chiki) */
 :lang(bn),
 :lang(hi) {

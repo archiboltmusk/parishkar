@@ -47,6 +47,19 @@
   --text-md:rgba(var(--cream-rgb),.68);
   --text-lo:rgba(var(--cream-rgb),.55);
 }
+[data-theme="marauder"]{
+  --cream-rgb:43,27,18; --panel-hover:#e8d8b7;
+  --ink:#F4E9D2; --ink2:#FBF4E4; --ink3:#EFE2C6; --ink4:#E3D1AE;
+  --amber:#7F1D1D; --amber2:#641515;
+  --green:#1B5E3A; --red:#7F1D1D; --orange:#9A6300; --violet:#5C4332;
+  --cream:#2B1B12;
+  --border:rgba(92,67,50,.24);
+  --border2:rgba(127,29,29,.34);
+  --text-hi:rgba(43,27,18,.95);
+  --text-md:rgba(43,27,18,.74);
+  --text-lo:rgba(43,27,18,.58);
+  --serif:Georgia,'Palatino Linotype','Book Antiqua',Palatino,'Noto Serif Bengali','Noto Sans Devanagari','Noto Sans Ol Chiki',serif;
+}
 
 *{box-sizing:border-box;margin:0;padding:0;}
 html,body{background:var(--ink);color:var(--cream);font-family:var(--serif);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
@@ -1422,3 +1435,57 @@ body[data-app-layout] .k-toast.k-toast-warn{background:#0f172a;color:#ffffff;bor
 
 .k-wc-stats{display:flex;flex-wrap:wrap;align-items:center;gap:4px;}
 .k-wc-sep{opacity:.55;}
+
+/* ── Marauder's Map (Harry Potter) optional theme overrides for kasa.html ── */
+[data-theme="marauder"] body[data-app-layout]{
+  --serif:Georgia,'Palatino Linotype','Book Antiqua',Palatino,'Noto Serif Bengali','Noto Sans Devanagari','Noto Sans Ol Chiki',serif;
+  --amber:#7F1D1D; --amber2:#641515;
+  --green:#1B5E3A; --red:#7F1D1D; --orange:#9A6300; --violet:#5C4332;
+  --ink:#F4E9D2; --ink2:#FBF4E4; --ink3:#EFE2C6; --ink4:#E3D1AE;
+  --cream:#2B1B12;
+  --border:rgba(92,67,50,.26); --border2:rgba(127,29,29,.36);
+  --text-hi:#2B1B12; --text-md:#5C4332; --text-lo:#735640;
+  --line-ink:#3D2618;
+  background:#F4E9D2;
+  color:#2B1B12;
+}
+[data-theme="marauder"] body[data-app-layout] .k-nav,
+[data-theme="marauder"] body[data-app-layout] .k-map-section,
+[data-theme="marauder"] body[data-app-layout] .k-ward-card,
+[data-theme="marauder"] body[data-app-layout] .k-still{
+  background:#FBF4E4;
+  border-color:rgba(92,67,50,.28);
+  color:#2B1B12;
+}
+[data-theme="marauder"] body[data-app-layout] .k-map-pill{
+  background:rgba(251,244,228,.92);
+  border-color:#3D2618;
+  color:#2B1B12;
+}
+[data-theme="marauder"] body[data-app-layout] .k-filter-select,
+[data-theme="marauder"] body[data-app-layout] .k-nearby-btn,
+[data-theme="marauder"] body[data-app-layout] .k-filter-toggle,
+[data-theme="marauder"] body[data-app-layout] .k-find-input{
+  background-color:#FBF4E4;
+  border-color:#3D2618;
+  color:#2B1B12;
+}
+[data-theme="marauder"] body[data-app-layout] .maplibregl-ctrl-group,
+[data-theme="marauder"] body[data-app-layout] .maplibregl-ctrl-group button{
+  background:#FBF4E4!important;
+  border-color:#3D2618!important;
+  color:#2B1B12!important;
+}
+[data-theme="marauder"] body[data-app-layout] .maplibregl-ctrl-attrib{
+  background:#FBF4E4!important;
+  border-color:rgba(92,67,50,.3)!important;
+  color:#5C4332!important;
+}
+[data-theme="marauder"] body[data-app-layout] .k-map-report-btn{
+  background:#7F1D1D;
+  color:#FBF4E4;
+  border-color:#3D2618;
+}
+[data-theme="marauder"] #k-map canvas{
+  filter:sepia(0.42) contrast(1.04) brightness(0.96);
+}
