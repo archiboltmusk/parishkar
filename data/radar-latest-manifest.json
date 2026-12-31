@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-30T08:27:10Z",
+  "generated_at": "2026-12-31T08:29:54Z",
   "file_count": 1,
   "files": [
     {
       "path": "data/radar-latest-report.json",
       "bytes": 1517,
-      "sha256": "9fcc983fcdde9acb0cd329543211bae6be44ccb80be7742a091e00c560749e8b"
+      "sha256": "4836707a2daf5965ea6533df42c937f96ee241df2517735b8a21cca1332ffb0b"
     }
   ],
-  "manifest_sha256": "368ca5c9491c5895c3bb998c1c0b56eaf9a48451befc4aa8e401c412b2e53fdc"
+  "manifest_sha256": "507c3b756f77612ebb7b8eac20a4a577eb4d61b66acc14da2eda7c04b77ff35d"
 }
