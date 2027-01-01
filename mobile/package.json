@@ -18,7 +18,7 @@
     "expo-network": "~57.0.2",
     "expo-notifications": "57.0.21",
     "expo-sqlite": "~57.0.4",
-    "expo-status-bar": "~57.0.1",
+    "expo-status-bar": "~58.0.6",
     "expo-system-ui": "~57.0.4",
     "expo-task-manager": "~57.0.21",
     "expo-web-browser": "~57.0.3",
